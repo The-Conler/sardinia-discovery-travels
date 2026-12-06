@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { TouchEvent } from "react";
 import { PK } from "./copy";
-import { PACKAGES, ZONES } from "./packages";
+import { PACKAGES } from "./packages";
 import type { SamplePackage } from "./packages";
 
 const FOCUS: Record<string, string> = {
@@ -55,14 +55,12 @@ export function PackageHero({
   const t = PK[lang];
   const slides = HERO_SLIDES;
   const root = useRef<HTMLElement>(null);
-  const thumbs = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const gen = useRef(0);
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [reveal, setReveal] = useState(false);
   const [prog, setProg] = useState({ key: 0, delay: "0s" });
-  const [mark, setMark] = useState({ left: 0, width: 0 });
   const [motionOk, setMotionOk] = useState(true);
   const reduced = useRef(false);
   const slideToken = gen.current;
@@ -111,7 +109,6 @@ export function PackageHero({
       let hasOut = false;
       const jobs: { sel: string; kind: "chars" | "lines" | "words"; outY: number; inY: number; stagger: number }[] = [
         { sel: ".pk-slidehero-title", kind: "chars", outY: -120, inY: 120, stagger: 0.02 },
-        { sel: ".pk-slidehero-loc", kind: "words", outY: -120, inY: 120, stagger: 0.08 },
       ];
       for (const job of jobs) {
         if (host.querySelector(`${job.sel}.is-out`)) hasOut = true;
@@ -153,26 +150,6 @@ export function PackageHero({
     };
   }, [index, lang]);
 
-  useLayoutEffect(() => {
-    const row = thumbs.current;
-    const btn = row?.querySelectorAll<HTMLButtonElement>("button")[index];
-    if (!btn) return;
-    setMark({ left: btn.offsetLeft, width: btn.offsetWidth });
-  }, [index, lang, slides.length]);
-
-  useEffect(() => {
-    const row = thumbs.current;
-    if (!row) return;
-    const measure = () => {
-      const btn = row.querySelectorAll<HTMLButtonElement>("button")[index];
-      if (!btn) return;
-      setMark({ left: btn.offsetLeft, width: btn.offsetWidth });
-    };
-    const ro = new ResizeObserver(measure);
-    ro.observe(row);
-    return () => ro.disconnect();
-  }, [index]);
-
   const onTouchStart = (event: TouchEvent<HTMLElement>) => {
     const point = event.changedTouches[0];
     touch.current = { x: point.clientX, y: point.clientY };
@@ -194,7 +171,12 @@ export function PackageHero({
   const previous = leaving == null ? null : slides[leaving];
   const total = pad(slides.length);
   const copyOf = (pkg: SamplePackage) => pkg[lang];
-  const placeOf = (pkg: SamplePackage) => (pkg.zone ? ZONES.find((z) => z.id === pkg.zone)?.[lang] ?? "" : "");
+  const advance = (event: { target: EventTarget; currentTarget: EventTarget; animationName: string }) => {
+    if (event.target !== event.currentTarget) return;
+    if (!String(event.animationName).includes("pk-hero-fill")) return;
+    if (gen.current !== slideToken) return;
+    go((index + 1) % slides.length, false);
+  };
 
   return (
     <section
@@ -224,40 +206,47 @@ export function PackageHero({
       <div className="pk-slidehero-shade" aria-hidden="true" />
       <div className="pk-slidehero-ui">
         <div className="pk-slidehero-titlewrap">
-          {previous ? (
-            <p className="pk-slidehero-title is-out" aria-hidden="true">{copyOf(previous).title}</p>
-          ) : null}
-          <h1 className="pk-slidehero-title is-in" key={`${current.slug}-${lang}`}>{copyOf(current).title}</h1>
+          <div className="pk-slidehero-titles">
+            {previous ? (
+              <p className="pk-slidehero-title is-out" aria-hidden="true">{copyOf(previous).title}</p>
+            ) : null}
+            <h1 className="pk-slidehero-title is-in" key={`${current.slug}-${lang}`}>{copyOf(current).title}</h1>
+          </div>
+          <div className="pk-slidehero-meter">
+            <p className="pk-slidehero-count" aria-hidden="true">
+              <span>{pad(index + 1)}</span>
+              <span className="pk-slidehero-count-muted"> — {total}</span>
+            </p>
+            <div className="pk-slidehero-segs" aria-hidden="true">
+              {slides.map((pkg, i) => (
+                <span key={pkg.slug} className={i === index ? "is-on" : ""}>
+                  {i === index ? (
+                    motionOk ? (
+                      <i key={prog.key} style={{ animationDelay: prog.delay }} onAnimationEnd={advance} />
+                    ) : <i className="is-full" />
+                  ) : null}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
         <div className="pk-slidehero-bar">
           <a className="pk-slidehero-explore" href="#pk-packages" onClick={onExplore}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h12" />
             </svg>
-            {t.heroCta}
+            <span>{t.heroCta}</span>
+            <span className="pk-slidehero-go" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+            </span>
           </a>
-          <div className="pk-slidehero-meta">
-            {placeOf(current) || (previous && placeOf(previous)) ? (
-              <p className="pk-slidehero-locwrap">
-                {previous && placeOf(previous) ? (
-                  <span className="pk-slidehero-loc is-out" aria-hidden="true">{placeOf(previous)}</span>
-                ) : null}
-                {placeOf(current) ? <span className="pk-slidehero-loc is-in" key={`loc-${current.slug}-${lang}`}>{placeOf(current)}</span> : null}
-              </p>
-            ) : null}
-            {placeOf(current) ? <span className="pk-slidehero-dash" aria-hidden="true" /> : null}
-            <p className="pk-slidehero-count" aria-hidden="true">
-              <span>{pad(index + 1)}</span>
-              <span className="pk-slidehero-count-muted"> — {total}</span>
-            </p>
-          </div>
         </div>
         <div className="pk-slidehero-bottom">
           <div className="pk-slidehero-descwrap">
             <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
           </div>
           <div className="pk-slidehero-switcher">
-            <div className="pk-slidehero-thumbs" ref={thumbs} role="tablist" aria-label={t.nav}>
+            <div className="pk-slidehero-thumbs" role="tablist" aria-label={t.nav}>
               {slides.map((pkg, i) => (
                 <button
                   key={pkg.slug}
@@ -273,22 +262,7 @@ export function PackageHero({
                 </button>
               ))}
             </div>
-            <div className="pk-slidehero-progress" aria-hidden="true">
-              <span className="pk-slidehero-seg" style={{ width: mark.width, transform: `translateX(${mark.left}px)` }}>
-                {motionOk ? (
-                  <i
-                    key={prog.key}
-                    style={{ animationDelay: prog.delay }}
-                    onAnimationEnd={(event) => {
-                      if (event.target !== event.currentTarget) return;
-                      if (!String(event.animationName).includes("pk-hero-fill")) return;
-                      if (gen.current !== slideToken) return;
-                      go((index + 1) % slides.length, false);
-                    }}
-                  />
-                ) : <i className="is-full" />}
-              </span>
-            </div>
+            <div className="pk-slidehero-thumbline" aria-hidden="true" />
           </div>
         </div>
       </div>
