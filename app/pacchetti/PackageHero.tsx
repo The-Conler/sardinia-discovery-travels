@@ -111,7 +111,6 @@ export function PackageHero({
       let hasOut = false;
       const jobs: { sel: string; kind: "chars" | "lines" | "words"; outY: number; inY: number; stagger: number }[] = [
         { sel: ".pk-slidehero-title", kind: "chars", outY: -120, inY: 120, stagger: 0.02 },
-        { sel: ".pk-slidehero-desc", kind: "lines", outY: 120, inY: -120, stagger: 0.1 },
         { sel: ".pk-slidehero-loc", kind: "words", outY: -120, inY: 120, stagger: 0.08 },
       ];
       for (const job of jobs) {
@@ -237,23 +236,25 @@ export function PackageHero({
             </svg>
             {t.heroCta}
           </a>
-          <p className="pk-slidehero-locwrap">
-            {previous && placeOf(previous) ? (
-              <span className="pk-slidehero-loc is-out" aria-hidden="true">{placeOf(previous)}</span>
+          <div className="pk-slidehero-meta">
+            {placeOf(current) || (previous && placeOf(previous)) ? (
+              <p className="pk-slidehero-locwrap">
+                {previous && placeOf(previous) ? (
+                  <span className="pk-slidehero-loc is-out" aria-hidden="true">{placeOf(previous)}</span>
+                ) : null}
+                {placeOf(current) ? <span className="pk-slidehero-loc is-in" key={`loc-${current.slug}-${lang}`}>{placeOf(current)}</span> : null}
+              </p>
             ) : null}
-            {placeOf(current) ? <span className="pk-slidehero-loc is-in" key={`loc-${current.slug}-${lang}`}>{placeOf(current)}</span> : null}
-          </p>
-          <p className="pk-slidehero-count" aria-hidden="true">
-            <span>{pad(index + 1)}</span>
-            <span className="pk-slidehero-count-muted"> — {total}</span>
-          </p>
+            {placeOf(current) ? <span className="pk-slidehero-dash" aria-hidden="true" /> : null}
+            <p className="pk-slidehero-count" aria-hidden="true">
+              <span>{pad(index + 1)}</span>
+              <span className="pk-slidehero-count-muted"> — {total}</span>
+            </p>
+          </div>
         </div>
         <div className="pk-slidehero-bottom">
           <div className="pk-slidehero-descwrap">
-            {previous ? (
-              <p className="pk-slidehero-desc is-out" aria-hidden="true">{copyOf(previous).intro}</p>
-            ) : null}
-            <p className="pk-slidehero-desc is-in" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
+            <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
           </div>
           <div className="pk-slidehero-switcher">
             <div className="pk-slidehero-thumbs" ref={thumbs} role="tablist" aria-label={t.nav}>
@@ -271,22 +272,23 @@ export function PackageHero({
                   <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} />
                 </button>
               ))}
-              <i className="pk-slidehero-underline" style={{ width: mark.width, transform: `translateX(${mark.left}px)` }} />
             </div>
-            {motionOk ? (
-              <div className="pk-slidehero-progress" aria-hidden="true">
-                <i
-                  key={prog.key}
-                  style={{ animationDelay: prog.delay }}
-                  onAnimationEnd={(event) => {
-                    if (event.target !== event.currentTarget) return;
-                    if (!String(event.animationName).includes("pk-hero-fill")) return;
-                    if (gen.current !== slideToken) return;
-                    go((index + 1) % slides.length, false);
-                  }}
-                />
-              </div>
-            ) : null}
+            <div className="pk-slidehero-progress" aria-hidden="true">
+              <span className="pk-slidehero-seg" style={{ width: mark.width, transform: `translateX(${mark.left}px)` }}>
+                {motionOk ? (
+                  <i
+                    key={prog.key}
+                    style={{ animationDelay: prog.delay }}
+                    onAnimationEnd={(event) => {
+                      if (event.target !== event.currentTarget) return;
+                      if (!String(event.animationName).includes("pk-hero-fill")) return;
+                      if (gen.current !== slideToken) return;
+                      go((index + 1) % slides.length, false);
+                    }}
+                  />
+                ) : <i className="is-full" />}
+              </span>
+            </div>
           </div>
         </div>
       </div>
