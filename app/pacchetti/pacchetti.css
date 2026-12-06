@@ -368,6 +368,17 @@ body:has(.pk-detail) { background: #161412; }
 .pk-examples { scroll-margin-top: calc(140 * var(--pu)); }
 .pk-examples-block { outline: none; }
 .pk-examples-block:focus-visible { outline: 2px solid var(--ht-teal, #2f7f88); outline-offset: 4px; }
+.pk-examples-block .ht-head--stays {
+  position: relative;
+  display: block;
+  text-align: center;
+}
+.pk-examples-block .ht-lead { margin-inline: auto; }
+.pk-examples-block .ht-stays-side {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
 .pk-stories {
   --px: calc(1px / var(--site-zoom, 1));
   --su: calc(1rem / var(--site-zoom, 1));
