@@ -39,8 +39,8 @@
       "_framework-BgSIrAUN.js"
     ]
   },
-  "_packages-B4SGkhI_.js": {
-    "file": "_next/static/chunks/packages-B4SGkhI_.js",
+  "_packages-D-i8nm1r.js": {
+    "file": "_next/static/chunks/packages-D-i8nm1r.js",
     "name": "packages"
   },
   "_rolldown-runtime-C60lm6uB.js": {
@@ -177,7 +177,7 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-C_WrMY3j.js",
+    "file": "_next/static/chunks/HotelsView-BhQbYo_F.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
@@ -220,26 +220,26 @@
     ]
   },
   "app/pacchetti/PackageDetail.tsx": {
-    "file": "_next/static/chunks/PackageDetail-B7TxbzDO.js",
+    "file": "_next/static/chunks/PackageDetail-C1dFDcGE.js",
     "name": "PackageDetail",
     "src": "app/pacchetti/PackageDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_packages-B4SGkhI_.js",
+      "_packages-D-i8nm1r.js",
       "_siteLang-BMzs4Hgp.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackagesView.tsx": {
-    "file": "_next/static/chunks/PackagesView-Bx8wykj4.js",
+    "file": "_next/static/chunks/PackagesView-BUqJtubP.js",
     "name": "PackagesView",
     "src": "app/pacchetti/PackagesView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
       "_icons-LSYtyaMf.js",
-      "_packages-B4SGkhI_.js",
+      "_packages-D-i8nm1r.js",
       "_siteLang-BMzs4Hgp.js",
       "_framework-BgSIrAUN.js"
     ]
@@ -281,7 +281,7 @@
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-Cyby1-A-.js",
+    "file": "_next/static/chunks/layout-segment-context-CY3efZuN.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -292,7 +292,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-BS_fCcWJ.js",
+    "file": "_next/static/chunks/script-DugtnJog.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -303,7 +303,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-DIccpF8v.js",
+    "file": "_next/static/chunks/index-BpdfsqMq.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
