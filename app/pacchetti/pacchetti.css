@@ -20,6 +20,29 @@
   background: var(--dark);
 }
 .pk-page .ht-page { background: transparent; }
+.pk-nsp-page {
+  box-sizing: border-box;
+  width: min(100%, calc(1120 * var(--pu)));
+  margin: 0 auto;
+  padding: calc(128 * var(--pu)) var(--pk-gutter) calc(56 * var(--pu));
+}
+.pk-nsp-back { margin: 0 0 calc(16 * var(--pu)); }
+.pk-nsp-back a { color: rgba(248, 244, 238, 0.8); text-decoration: none; }
+.pk-nsp-back a:hover { color: #fff; }
+.pk-nsp-page .nsp-facts .pk-euro { color: #7fd3d6; font-weight: 600; }
+.pk-nsp-page .nsp-timeline li {
+  grid-template-columns: 9.5rem 18px minmax(0, 1fr);
+  column-gap: 10px;
+}
+.pk-nsp-page .nsp-timeline li::before { left: calc(9.5rem + 19px); }
+@media (min-width: 1024px) {
+  .pk-nsp-page .nsp-timeline li { grid-template-columns: 34em 18px minmax(0, 1fr); }
+  .pk-nsp-page .nsp-timeline li::before { left: calc(34em + 19px); }
+}
+@media (max-width: 1023.98px) {
+  .pk-nsp-page .nsp { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 14px 16px 16px; }
+  .pk-nsp-page .nsp-foot { position: static; margin: 18px 0 0; padding: 12px 0 0; background: transparent; }
+}
 @media (min-width: 1024px) {
   .pk-page {
     --pk-gutter: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom)));

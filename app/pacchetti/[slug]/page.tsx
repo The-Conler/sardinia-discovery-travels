@@ -6,8 +6,6 @@ import { SiteFooter } from "../../SiteFooter";
 import { PACKAGES, packageBySlug } from "../packages";
 import { PackageDetail } from "../PackageDetail";
 import "../pacchetti.css";
-import "../../off-road/offroad.css";
-import "../../hotels/hotels.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
