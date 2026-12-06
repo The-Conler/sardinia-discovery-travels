@@ -154,7 +154,7 @@
     ]
   },
   "app/destinations/RegionHighlights.tsx": {
-    "file": "_next/static/chunks/RegionHighlights-lgwsES5T.js",
+    "file": "_next/static/chunks/RegionHighlights-BQvp4ClW.js",
     "name": "RegionHighlights",
     "src": "app/destinations/RegionHighlights.tsx",
     "isDynamicEntry": true,
@@ -176,7 +176,7 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-BJ5UIz1o.js",
+    "file": "_next/static/chunks/HotelsView-B0wedng_.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
@@ -281,7 +281,7 @@
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-bMbB0pWv.js",
+    "file": "_next/static/chunks/layout-segment-context-XDQjMUSq.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -292,7 +292,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-D6nk0fgq.js",
+    "file": "_next/static/chunks/script-Ekxsg5C-.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -303,7 +303,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-CV8V5LLw.js",
+    "file": "_next/static/chunks/index-C5CCBwjB.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
