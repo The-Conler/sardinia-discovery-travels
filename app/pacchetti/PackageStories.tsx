@@ -445,7 +445,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
   }, [lang, engine]);
 
   return (
-    <section className="ht-section ht-stays pk-examples-block" aria-labelledby="pk-examples-title" ref={root} tabIndex={0}>
+    <section id="pk-packages" className="ht-section ht-stays pk-examples-block ht-page pk-examples" aria-labelledby="pk-examples-title" ref={root} tabIndex={0}>
       <div className="ht-inner">
         <div className="ht-head ht-head--stays">
           <div>

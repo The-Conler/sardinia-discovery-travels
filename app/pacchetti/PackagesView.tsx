@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import gsap from "gsap";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
 import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
@@ -8,12 +10,12 @@ import type { DurationId, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { PackageHero } from "./PackageHero";
 import { PackageExamples } from "./PackageStories";
+import { sectionTransition01 } from "./sectionTransition01";
 
 export function PackagesView() {
   const lang = useSiteLang();
   const t = PK[lang];
   const root = useRef<HTMLDivElement>(null);
-  const sentinel = useRef<HTMLDivElement>(null);
   const [stuck, setStuck] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -29,7 +31,7 @@ export function PackagesView() {
   }), [duration, zone, theme]);
 
   useEffect(() => {
-    const el = sentinel.current;
+    const el = root.current?.querySelector(".pk-slidehero");
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => {
       const next = !entry.isIntersecting;
@@ -38,6 +40,53 @@ export function PackagesView() {
     }, { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
     io.observe(el);
     return () => io.disconnect();
+  }, []);
+
+  useLayoutEffect(() => {
+    const main = root.current?.closest("main");
+    if (!main) return;
+    let ctx: gsap.Context | undefined;
+    let cancelled = false;
+    const start = () => {
+      if (cancelled || ctx) return;
+      const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTop: (v?: number) => number; wrapper: () => Element } | undefined } }).ScrollSmoother?.get?.();
+      if (smoother) {
+        const scroller = smoother.wrapper();
+        ScrollTrigger.scrollerProxy(scroller, {
+          scrollTop(value) {
+            if (arguments.length) smoother.scrollTop(value);
+            return smoother.scrollTop();
+          },
+          getBoundingClientRect() {
+            return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight, bottom: window.innerHeight, right: window.innerWidth };
+          },
+        });
+        ScrollTrigger.defaults({ scroller });
+      }
+      ctx = gsap.context(() => {
+        sectionTransition01(main);
+      }, main);
+      ScrollTrigger.refresh();
+    };
+    let tries = 0;
+    const boot = window.setInterval(() => {
+      tries += 1;
+      const ready = (window as unknown as { ScrollSmoother?: { get?: () => unknown } }).ScrollSmoother?.get?.()
+        || !document.getElementById("smooth-wrapper")
+        || tries > 40;
+      if (!ready) return;
+      window.clearInterval(boot);
+      start();
+    }, 40);
+    return () => {
+      cancelled = true;
+      window.clearInterval(boot);
+      ctx?.revert();
+      ScrollTrigger.getAll().forEach((trigger) => {
+        const target = trigger.trigger;
+        if (target instanceof Element && main.contains(target)) trigger.kill();
+      });
+    };
   }, []);
 
   useEffect(() => {
@@ -85,12 +134,9 @@ export function PackagesView() {
     <div className="pk-page" ref={root}>
       <PackageHero lang={lang} onExplore={explorePackages} />
 
-      <div className="pk-search-sentinel" ref={sentinel} aria-hidden="true" />
       {bar}
 
-      <div className="ht-page pk-examples" id="pk-packages">
-        <PackageExamples lang={lang} />
-      </div>
+      <PackageExamples lang={lang} />
 
       <section className="pk-works" aria-labelledby="pk-works-title">
         <div className="pk-works-head">

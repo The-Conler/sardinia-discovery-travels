@@ -255,6 +255,9 @@ export function PackageHero({
     <section
       ref={root}
       className={`pk-slidehero${drawerOpen ? " is-open" : ""}${cursorOn ? " is-cursor" : ""}`}
+      data-st-01="parallax"
+      data-st-y="300"
+      data-st-opacity="0.5"
       aria-roledescription="carousel"
       aria-label={t.nav}
       onTouchStart={onTouchStart}
