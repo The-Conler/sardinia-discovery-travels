@@ -86,6 +86,23 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
       introX: number;
     };
     const entries: Entry[] = cards.map((card, story) => ({ card, story, p: 0, x: Number.NaN, scale: Number.NaN, k: story, introX: 0 }));
+    const mirrors = entries.flatMap((entry) => {
+      const make = () => {
+        const node = entry.card.cloneNode(true) as HTMLElement;
+        node.classList.add("is-mirror");
+        node.setAttribute("aria-hidden", "true");
+        node.dataset.mirrorOf = String(entry.story);
+        node.querySelectorAll<HTMLElement>("*").forEach((el) => {
+          el.style.opacity = "";
+          el.style.visibility = "";
+          el.style.transform = "";
+        });
+        node.querySelectorAll("a, button").forEach((el) => el.setAttribute("tabindex", "-1"));
+        track.appendChild(node);
+        return node;
+      };
+      return [make(), make()];
+    });
     let y = Math.floor(count / 2);
     const pos = { x: 0 };
     const metrics = { view: 0, open: 0, closed: 0, gap: 0, step: 0, delta: 0, center: 0 };
@@ -176,6 +193,25 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
           entry.scale = scale;
           gsap.set(entry.card, { x, scaleX: scale, scaleY: scale });
         }
+      });
+      let minLeft = Infinity;
+      let maxRight = -Infinity;
+      order.forEach((_entry, index) => {
+        const x = lefts[index] + shifts[index];
+        const scale = scales[index];
+        const width = widths[index];
+        const visualLeft = x + (width * (1 - scale)) / 2;
+        const visualRight = visualLeft + width * scale;
+        if (visualLeft < minLeft) minLeft = visualLeft;
+        if (visualRight > maxRight) maxRight = visualRight;
+      });
+      const period = maxRight + metrics.gap - minLeft;
+      mirrors.forEach((node, index) => {
+        const entry = entries[Number(node.dataset.mirrorOf)];
+        const side = index % 2 === 0 ? -1 : 1;
+        node.style.setProperty("--p", entry.card.style.getPropertyValue("--p") || "0");
+        node.classList.toggle("is-active", entry.card.classList.contains("is-active"));
+        gsap.set(node, { x: entry.x + side * period, scaleX: entry.scale || 1, scaleY: entry.scale || 1 });
       });
       dots.forEach((dot, index) => {
         const value = Math.round((storyP[index] || 0) * 1000) / 1000;
@@ -292,6 +328,13 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
       if (target.closest("a")) return;
       const card = target.closest<HTMLElement>(".pk-story");
       if (!card || card.classList.contains("is-active")) return;
+      if (card.classList.contains("is-mirror")) {
+        const entry = entries[Number(card.dataset.mirrorOf)];
+        if (!entry) return;
+        measure();
+        go(entry.k);
+        return;
+      }
       const entry = entries.find((item) => item.card === card);
       if (!entry) return;
       measure();
@@ -384,6 +427,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
 
     return () => {
       kill();
+      mirrors.forEach((node) => node.remove());
       stops.forEach((stop) => stop());
       gsap.ticker.remove(onTick);
       observer.disconnect();
