@@ -272,7 +272,7 @@ export function PackagesView() {
             onPointerCancel={endDrag}
             onDragStart={(e) => e.preventDefault()}
           >
-            {PACKAGES.map((p) => (
+            {[...PACKAGES.filter((p) => p.slug === "pacchetto-carnevale"), ...PACKAGES.filter((p) => p.slug !== "pacchetto-carnevale")].map((p) => (
               <DealCard key={p.slug} pkg={p} lang={lang} saved={saved.has(p.slug)} onSave={() => toggleSaved(p.slug)} />
             ))}
           </div>
@@ -440,14 +440,13 @@ function DealCard({ pkg, lang, saved, onSave }: { pkg: SamplePackage; lang: "it"
       </div>
       <div className="ht-card-body">
         <h3 className="ht-card-title">{copy.title}</h3>
-        <p className="ht-card-meta"><HIcon name="clock" size={16} />{copy.notes?.[0] ?? when}</p>
-        {copy.notes?.slice(1).map((note) => <p className="ht-card-meta" key={note}>{note}</p>)}
+        <p className="ht-card-meta"><span className="pk-meta-ico"><HIcon name="calendar" size={14} /></span>{when}</p>
         <p className="ht-card-text">{copy.intro}</p>
-        {pkg.example ? <ul className="ht-amen">
+        <ul className="ht-amen">
           {CHIPS[pkg.theme].map((chip) => (
             <li key={chip.icon}><HIcon name={chip.icon} size={12} />{chip[lang]}</li>
           ))}
-        </ul> : null}
+        </ul>
         <div className="pk-card-foot">
           <p className="ht-price">
             {pkg.priceFrom != null ? <span className="ht-price-from">{t.from}</span> : null}
