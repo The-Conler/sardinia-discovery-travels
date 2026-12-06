@@ -45,8 +45,6 @@ const exploreItems = [
   { title: "The Blue Zone", description: "Culture, longevity, and authentic local living.", image: "/explore/blue-zone.png" },
   { title: "Top Events", description: "", href: "/#top-events", image: "/about/gruppo-folk.webp" },
   { title: "Food & Wine", description: "Traditional flavors, shared tables, and local stories.", image: "/explore/food-expierences.png" },
-  { title: "Tailor Made Tours", description: "Custom routes designed around your pace and interests.", image: "/explore/tailor-made-tours.png" },
-  { title: "private transfer", description: "Smooth private rides across the island.", href: "/private-transfers", image: "/explore/private-transfer.png" },
 ];
 
 const experienceItems = [
@@ -74,6 +72,14 @@ const experienceItems = [
     title: "boat tour",
     description: "Clear-water routes, hidden coves, and sea caves.",
     image: "/experiences/boat-tour.webp",
+  },
+  {
+    title: "Private transfer",
+    titleIt: "Trasferimento privato",
+    description: "Smooth private rides across the island.",
+    descriptionIt: "Spostamenti privati e comodi in tutta l'isola.",
+    href: "/private-transfers",
+    image: "/explore/private-transfer.png",
   },
 ];
 
@@ -811,20 +817,26 @@ export function HomeView() {
 
             {renderedDropdown === "experiences" && (
               <div className="dropdown-panel experiences-panel">
-                {experienceItems.map((item) => (
+                {experienceItems.map((item) => {
+                  const it = selectedLanguage.code === "it";
+                  const title = it && "titleIt" in item && item.titleIt ? item.titleIt : item.title;
+                  const description = it && "descriptionIt" in item && item.descriptionIt ? item.descriptionIt : item.description;
+                  const href = "href" in item && item.href ? item.href : item.title === "hotel" ? "/hotels" : item.title === "off road" ? "/off-road" : "#experiences";
+                  return (
                   <a
                     className="experience-card"
-                    href={item.title === "hotel" ? "/hotels" : item.title === "off road" ? "/off-road" : "#experiences"}
+                    href={href}
                     key={item.title}
                   >
                     <span
                       className="experience-card-image"
                       style={{ backgroundImage: `url(${item.image})` }}
                     />
-                    <span className="experience-card-title">{item.title}</span>
-                    <small>{item.description}</small>
+                    <span className="experience-card-title">{title}</span>
+                    <small>{description}</small>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             )}
 
