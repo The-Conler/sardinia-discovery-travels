@@ -1062,6 +1062,11 @@
 .pk-pricebox .pk-pill { margin-top: calc(10 * var(--pu)); }
 .pk-buybar { display: none; }
 
+/* Package detail reuses the tour-page fact cards. The values are phrases, so they wrap instead of being cut. */
+.pk-tour .ort-stat { height: auto; min-height: calc(76 * var(--iu, var(--hu))); padding-block: calc(12 * var(--iu, var(--hu))); }
+.pk-tour .ort-stat-text strong { white-space: normal; overflow: visible; text-overflow: unset; }
+.pk-tour .ort-tile .or-ty-home { align-self: flex-start; margin-top: calc(8 * var(--hu)); }
+
 #pk-packages { scroll-margin-top: calc(128 * var(--pu)); }
 
 @media (min-width: 861px) {
