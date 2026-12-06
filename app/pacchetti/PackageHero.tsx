@@ -279,27 +279,25 @@ export function PackageHero({
             </div>
           </div>
         </div>
-        <div className="pk-slidehero-bar">
-          <div className="pk-slidehero-explore">
-            <a href="#pk-packages" onClick={onExplore}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 7h16M4 12h16M4 17h12" />
-              </svg>
-              <span>{t.heroCta}</span>
-            </a>
-            <button
-              type="button"
-              className="pk-slidehero-go"
-              aria-expanded={drawerOpen}
-              aria-label={`${t.peek} ${copyOf(current).title}`}
-              onClick={(event) => { event.stopPropagation(); openDrawer(event.currentTarget); }}
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-            </button>
-          </div>
-        </div>
         <div className="pk-slidehero-bottom">
-          <div className="pk-slidehero-descwrap">
+          <div className="pk-slidehero-copy">
+            <div className="pk-slidehero-explore">
+              <a href="#pk-packages" onClick={onExplore}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7h16M4 12h16M4 17h12" />
+                </svg>
+                <span>{t.heroCta}</span>
+              </a>
+              <button
+                type="button"
+                className="pk-slidehero-go"
+                aria-expanded={drawerOpen}
+                aria-label={`${t.peek} ${copyOf(current).title}`}
+                onClick={(event) => { event.stopPropagation(); openDrawer(event.currentTarget); }}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+              </button>
+            </div>
             <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
           </div>
           <div className="pk-slidehero-switcher">
