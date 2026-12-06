@@ -1342,7 +1342,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 .experiences-panel {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  width: min(calc((100vw - 48px) / var(--site-zoom, 1)), calc(1680px / var(--site-zoom, 1)));
+  width: min(calc(90 * var(--vw)), 1440px);
   height: 500px;
   margin-top: 26px;
   background: rgba(9, 4, 3, 0.88);
@@ -1358,7 +1358,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   flex-direction: column;
   justify-content: flex-end;
   min-height: 500px;
-  padding: 0 34px 42px;
+  padding: 0 16px 22px;
   overflow: hidden;
   background: #120806;
   box-shadow:
@@ -1439,18 +1439,18 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 }
 
 .experience-card-title {
-  margin-bottom: 10px;
-  font-size: 28px;
+  margin-bottom: 6px;
+  font-size: 22px;
   font-weight: 800;
-  line-height: 1.08;
+  line-height: 1.1;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72);
 }
 
 .experience-card small {
-  max-width: 245px;
+  max-width: none;
   color: rgba(248, 244, 238, 0.72);
-  font-size: 22px;
-  line-height: 1.28;
+  font-size: 15px;
+  line-height: 1.25;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.72);
 }
 
