@@ -1,10 +1,9 @@
 {
-  "_MosaicReveal-BD7Dd91N.js": {
-    "file": "_next/static/chunks/MosaicReveal-BD7Dd91N.js",
+  "_MosaicReveal-BnbFJ3Fp.js": {
+    "file": "_next/static/chunks/MosaicReveal-BnbFJ3Fp.js",
     "name": "MosaicReveal",
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_siteZoom-DBTy2P6x.js",
       "_framework-BgSIrAUN.js"
     ],
     "css": [
@@ -15,13 +14,13 @@
     "file": "_next/static/css/MosaicReveal.BsB7YxNW.css",
     "src": "_MosaicReveal.BsB7YxNW.css"
   },
-  "_TourCard-m7GQSJnb.js": {
-    "file": "_next/static/chunks/TourCard-m7GQSJnb.js",
+  "_TourCard-aFgXqypU.js": {
+    "file": "_next/static/chunks/TourCard-aFgXqypU.js",
     "name": "TourCard",
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-LSYtyaMf.js",
-      "_ui-CO9ZtTJL.js",
+      "_icons-DKTmdqoZ.js",
+      "_ui-CcOSBOGD.js",
       "_framework-BgSIrAUN.js"
     ]
   },
@@ -32,38 +31,34 @@
       "_rolldown-runtime-C60lm6uB.js"
     ]
   },
-  "_icons-LSYtyaMf.js": {
-    "file": "_next/static/chunks/icons-LSYtyaMf.js",
+  "_icons-DKTmdqoZ.js": {
+    "file": "_next/static/chunks/icons-DKTmdqoZ.js",
     "name": "icons",
     "imports": [
       "_framework-BgSIrAUN.js"
     ]
   },
-  "_packages-yih-vJTF.js": {
-    "file": "_next/static/chunks/packages-yih-vJTF.js",
+  "_packages-CVgKcCnQ.js": {
+    "file": "_next/static/chunks/packages-CVgKcCnQ.js",
     "name": "packages"
   },
   "_rolldown-runtime-C60lm6uB.js": {
     "file": "_next/static/chunks/rolldown-runtime-C60lm6uB.js",
     "name": "rolldown-runtime"
   },
-  "_siteLang-BMzs4Hgp.js": {
-    "file": "_next/static/chunks/siteLang-BMzs4Hgp.js",
+  "_siteLang-n8L4SkOr.js": {
+    "file": "_next/static/chunks/siteLang-n8L4SkOr.js",
     "name": "siteLang",
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
       "_framework-BgSIrAUN.js"
     ]
   },
-  "_siteZoom-DBTy2P6x.js": {
-    "file": "_next/static/chunks/siteZoom-DBTy2P6x.js",
-    "name": "siteZoom"
-  },
-  "_ui-CO9ZtTJL.js": {
-    "file": "_next/static/chunks/ui-CO9ZtTJL.js",
+  "_ui-CcOSBOGD.js": {
+    "file": "_next/static/chunks/ui-CcOSBOGD.js",
     "name": "ui",
     "imports": [
-      "_icons-LSYtyaMf.js",
+      "_icons-DKTmdqoZ.js",
       "_framework-BgSIrAUN.js"
     ]
   },
@@ -86,33 +81,33 @@
     ]
   },
   "app/HomeView.tsx": {
-    "file": "_next/static/chunks/HomeView-CyvYvQq0.js",
+    "file": "_next/static/chunks/HomeView-CdgTKBM1.js",
     "name": "HomeView",
     "src": "app/HomeView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
       "app/FloatingActions.tsx",
-      "_MosaicReveal-BD7Dd91N.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_MosaicReveal-BnbFJ3Fp.js",
+      "_siteLang-n8L4SkOr.js",
       "_useLanguageMenu-CMG2uwpI.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/SiteHeader.tsx": {
-    "file": "_next/static/chunks/SiteHeader-BBTH4Mlt.js",
+    "file": "_next/static/chunks/SiteHeader-DF1JK7WG.js",
     "name": "SiteHeader",
     "src": "app/SiteHeader.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_siteLang-n8L4SkOr.js",
       "_useLanguageMenu-CMG2uwpI.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/about/AboutView.tsx": {
-    "file": "_next/static/chunks/AboutView-nwE3_jfp.js",
+    "file": "_next/static/chunks/AboutView-DES3T3wP.js",
     "name": "AboutView",
     "src": "app/about/AboutView.tsx",
     "isDynamicEntry": true,
@@ -121,32 +116,31 @@
     ]
   },
   "app/boat-tours/page.tsx": {
-    "file": "_next/static/chunks/page-8b0_GAMD.js",
+    "file": "_next/static/chunks/page-DKLSMKwT.js",
     "name": "page",
     "src": "app/boat-tours/page.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
       "app/FloatingActions.tsx",
-      "_MosaicReveal-BD7Dd91N.js",
+      "_MosaicReveal-BnbFJ3Fp.js",
       "app/SiteHeader.tsx",
-      "_siteZoom-DBTy2P6x.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/contact/ContactForm.tsx": {
-    "file": "_next/static/chunks/ContactForm-CqDUvxHx.js",
+    "file": "_next/static/chunks/ContactForm-COX5qWwJ.js",
     "name": "ContactForm",
     "src": "app/contact/ContactForm.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/destinations/north-sardinia/BookingSteps.tsx": {
-    "file": "_next/static/chunks/BookingSteps-DoBPI4-E.js",
+    "file": "_next/static/chunks/BookingSteps-C6WzKZ09.js",
     "name": "BookingSteps",
     "src": "app/destinations/north-sardinia/BookingSteps.tsx",
     "isDynamicEntry": true,
@@ -155,19 +149,8 @@
       "_framework-BgSIrAUN.js"
     ]
   },
-  "app/destinations/north-sardinia/ExperienceBrowser.tsx": {
-    "file": "_next/static/chunks/ExperienceBrowser-B7SpEYhN.js",
-    "name": "ExperienceBrowser",
-    "src": "app/destinations/north-sardinia/ExperienceBrowser.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-C60lm6uB.js",
-      "_siteZoom-DBTy2P6x.js",
-      "_framework-BgSIrAUN.js"
-    ]
-  },
   "app/destinations/north-sardinia/NorthDestinations.tsx": {
-    "file": "_next/static/chunks/NorthDestinations-BA2ns_OD.js",
+    "file": "_next/static/chunks/NorthDestinations-iIGRyvm5.js",
     "name": "NorthDestinations",
     "src": "app/destinations/north-sardinia/NorthDestinations.tsx",
     "isDynamicEntry": true,
@@ -177,16 +160,16 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-DE_W-Vjg.js",
+    "file": "_next/static/chunks/HotelsView-D_Df1G9W.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
       "virtual:vinext-app-browser-entry",
-      "_icons-LSYtyaMf.js",
-      "_ui-CO9ZtTJL.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_icons-DKTmdqoZ.js",
+      "_ui-CcOSBOGD.js",
+      "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ],
     "dynamicImports": [
@@ -194,58 +177,58 @@
     ]
   },
   "app/off-road/OffRoadView.tsx": {
-    "file": "_next/static/chunks/OffRoadView-CbwF2wtD.js",
+    "file": "_next/static/chunks/OffRoadView-BY3lJ1KC.js",
     "name": "OffRoadView",
     "src": "app/off-road/OffRoadView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-LSYtyaMf.js",
-      "_ui-CO9ZtTJL.js",
-      "_TourCard-m7GQSJnb.js",
+      "_icons-DKTmdqoZ.js",
+      "_ui-CcOSBOGD.js",
+      "_TourCard-aFgXqypU.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/off-road/TourDetail.tsx": {
-    "file": "_next/static/chunks/TourDetail-Ergo592M.js",
+    "file": "_next/static/chunks/TourDetail-CtUpY7LV.js",
     "name": "TourDetail",
     "src": "app/off-road/TourDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-LSYtyaMf.js",
-      "_ui-CO9ZtTJL.js",
-      "_TourCard-m7GQSJnb.js",
+      "_icons-DKTmdqoZ.js",
+      "_ui-CcOSBOGD.js",
+      "_TourCard-aFgXqypU.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackageDetail.tsx": {
-    "file": "_next/static/chunks/PackageDetail-B9EyQhKC.js",
+    "file": "_next/static/chunks/PackageDetail-CJKKqxHZ.js",
     "name": "PackageDetail",
     "src": "app/pacchetti/PackageDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_packages-yih-vJTF.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_packages-CVgKcCnQ.js",
+      "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackagesView.tsx": {
-    "file": "_next/static/chunks/PackagesView-E7HYadBv.js",
+    "file": "_next/static/chunks/PackagesView-CZdPVy5n.js",
     "name": "PackagesView",
     "src": "app/pacchetti/PackagesView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-LSYtyaMf.js",
-      "_packages-yih-vJTF.js",
-      "_siteLang-BMzs4Hgp.js",
+      "_icons-DKTmdqoZ.js",
+      "_packages-CVgKcCnQ.js",
+      "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/private-transfers/TransferBooking.tsx": {
-    "file": "_next/static/chunks/TransferBooking-82QNZugs.js",
+    "file": "_next/static/chunks/TransferBooking-BH4sJu2j.js",
     "name": "TransferBooking",
     "src": "app/private-transfers/TransferBooking.tsx",
     "isDynamicEntry": true,
@@ -255,7 +238,7 @@
     ]
   },
   "app/private-transfers/TransferFaq.tsx": {
-    "file": "_next/static/chunks/TransferFaq-B_764v0s.js",
+    "file": "_next/static/chunks/TransferFaq-OIshPxkP.js",
     "name": "TransferFaq",
     "src": "app/private-transfers/TransferFaq.tsx",
     "isDynamicEntry": true,
@@ -265,7 +248,7 @@
     ]
   },
   "app/private-transfers/TransferHowItWorks.tsx": {
-    "file": "_next/static/chunks/TransferHowItWorks-D04hnNUp.js",
+    "file": "_next/static/chunks/TransferHowItWorks-DlrCvCu5.js",
     "name": "TransferHowItWorks",
     "src": "app/private-transfers/TransferHowItWorks.tsx",
     "isDynamicEntry": true,
@@ -275,13 +258,13 @@
     ]
   },
   "node_modules/number-flow/dist/index.mjs": {
-    "file": "_next/static/chunks/dist-VROS4CKz.js",
+    "file": "_next/static/chunks/dist-BrncPpO3.js",
     "name": "dist",
     "src": "node_modules/number-flow/dist/index.mjs",
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-NiToDeZL.js",
+    "file": "_next/static/chunks/layout-segment-context-DCAQIW9h.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -292,7 +275,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-8JYAVdVt.js",
+    "file": "_next/static/chunks/script-Dtu8zsG1.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -303,7 +286,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-CREgfxld.js",
+    "file": "_next/static/chunks/index-Cy50Asij.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -330,8 +313,7 @@
       "app/about/AboutView.tsx",
       "app/off-road/TourDetail.tsx",
       "app/destinations/north-sardinia/BookingSteps.tsx",
-      "app/SiteHeader.tsx",
-      "app/destinations/north-sardinia/ExperienceBrowser.tsx"
+      "app/SiteHeader.tsx"
     ]
   }
 }
