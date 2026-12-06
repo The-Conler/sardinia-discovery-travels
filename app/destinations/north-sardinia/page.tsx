@@ -4,11 +4,9 @@ import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
 import { FloatingActions } from "../../FloatingActions";
 import "./north-sardinia.css";
-import { ExperienceBrowser } from "./ExperienceBrowser";
-import type { ExperienceCard } from "./ExperienceBrowser";
 import { NorthDestinations } from "./NorthDestinations";
 import { BookingSteps } from "./BookingSteps";
-import data from "../../../data/experiences-data.json";
+import { RegionHighlights } from "../RegionHighlights";
 
 export const metadata: Metadata = pageMeta({
   title: "North Sardinia | Sardinia Discovery Travels",
@@ -19,37 +17,6 @@ export const metadata: Metadata = pageMeta({
 
 // "What you'll find in the north" cards. Photos: Pexels, credits in /workspace/north/source.md.
 // TODO(links): there are no pages for these places yet, so each card links to "#".
-const GROUPS = [
-  { slug: "boat-tours", label: "Boat tour" },
-  { slug: "food-wine", label: "Food & Wine" },
-  { slug: "culture-city-tours", label: "City tour" },
-  { slug: "culture-artisan-crafts", label: "Artisan crafts" },
-  { slug: "culture-historical-sites", label: "Historical sites" },
-  { slug: "local-events", label: "Local events" },
-  { slug: "adventure", label: "Adventure" },
-] as const;
-
-function maxGuests(participants: string | null) {
-  if (!participants) return null;
-  const matches = [...participants.matchAll(/max\s+(\d+)/gi)];
-  if (matches.length !== 1) return null;
-  const n = Number(matches[0][1]);
-  return Number.isFinite(n) ? n : null;
-}
-
-const highlights: ExperienceCard[] = data.experiences.map((item) => ({
-  title: item.name,
-  category: GROUPS.find((group) => group.slug === item.group_slug)?.label ?? item.group,
-  image: item.image ? `${data._meta.image_base_path}${item.image}` : null,
-  text: item.text,
-  duration: item.facts.duration,
-  times: item.facts.times,
-  period: item.facts.period,
-  location: item.facts.location,
-  maxGuests: maxGuests(item.facts.participants),
-  gallery: item.gallery.map((file) => `${data._meta.image_base_path}${file}`),
-}));
-
 const destinations = [
   { name: "Costa Smeralda", line: "Beaches and harbours", image: "/destinations/north/nd-costa-smeralda.webp", href: "#" },
   { name: "La Maddalena Archipelago", line: "Islands and boat days", image: "/destinations/north/nd-la-maddalena.webp", href: "#" },
@@ -72,9 +39,8 @@ export default function NorthSardiniaPage() {
             </picture>
           </div>
           <div className="north-discovery-content">
-            <ExperienceBrowser
-              experiences={GROUPS.map((group) => ({ title: group.label }))}
-              highlights={highlights}
+            <RegionHighlights
+              region="north"
               heading={<div className="north-discovery-heading"><h1 id="north-title">North Sardinia</h1><p>Find your next island experience.</p></div>}
             />
           </div>

@@ -848,8 +848,7 @@ export function HomeView() {
                       className={`destination-option ${
                         activeDestination === index ? "is-active" : ""
                       }`}
-                      href={item.title === "North Sardinia" ? "/destinations/north-sardinia" : undefined}
-                      aria-disabled={item.title !== "North Sardinia"}
+                      href={item.title === "North Sardinia" ? "/destinations/north-sardinia" : item.title === "South Sardinia" ? "/destinations/south-sardinia" : item.title === "West Sardinia" ? "/destinations/west-sardinia" : item.title === "East Sardinia" ? "/destinations/east-sardinia" : item.title === "Interlands" ? "/destinations/interlands" : "/destinations/islands"}
                       key={item.title}
                       onFocus={() => setActiveDestination(index)}
                       onMouseEnter={() => setActiveDestination(index)}

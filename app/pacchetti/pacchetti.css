@@ -39,7 +39,7 @@ body:has(.pk-page) main { position: relative; }
 }
 .pk-page .north-step-title { white-space: normal; overflow-wrap: break-word; min-width: 0; flex: none; }
 .pk-page .north-step-body { width: 100%; min-width: 0; display: block; }
-.pk-page .north-step-peek { display: none; }
+.pk-page .north-step-line { display: none; }
 .pk-page .north-step-more,
 .pk-page .north-step.is-active .north-step-more {
   position: relative;

@@ -4,17 +4,28 @@ import { createPortal } from "react-dom";
 import { siteZoom } from "../../siteZoom";
 
 type Experience = { title: string };
+export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
+export type DetailBody = {
+  lead: string | null;
+  extra: string | null;
+  modeLabel: string | null;
+  mode: string | null;
+  facts: FactRow[];
+  included: string[];
+  notIncluded: string[];
+  itinerary: string[];
+  options: string[];
+  notes: string[];
+  other: { label: string; value: string }[];
+};
 export type ExperienceCard = {
   title: string;
   category: string;
   image: string | null;
-  text: string | null;
-  duration: string | null;
-  times: string | null;
-  period: string | null;
-  location: string | null;
-  maxGuests: number | null;
   gallery: string[];
+  labels: { included: string; excluded: string; itinerary: string; options: string; notes: string; gallery: string };
+  body: DetailBody;
+  variants: { label: string; body: DetailBody }[];
 };
 
 // Real icons from the Lucide icon set (ISC-licensed), inlined verbatim.
@@ -110,24 +121,59 @@ function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: Experience
   );
 }
 
-type Tab = "itinerary" | "included" | "gallery" | "see";
+type Tab = "included" | "excluded" | "itinerary" | "options" | "notes" | "gallery";
+
+function FactList({ rows }: { rows: FactRow[] }) {
+  if (!rows.length) return null;
+  return (
+    <dl className="nsp-facts">
+      {rows.map(row => (
+        <div data-anim key={row.label}><dt><Line name={row.icon} /> {row.label}</dt><dd>{row.value}</dd></div>
+      ))}
+    </dl>
+  );
+}
+
+function BulletList({ items }: { items: string[] }) {
+  if (!items.length) return null;
+  return <ul className="nsp-list">{items.map(item => <li key={item}><Line name="check" />{item}</li>)}</ul>;
+}
+
+function BodyCopy({ body }: { body: DetailBody }) {
+  return (
+    <>
+      {body.lead ? <p data-anim className="nsp-summary">{body.lead}</p> : null}
+      {body.extra ? <p data-anim className="nsp-summary">{body.extra}</p> : null}
+      {body.mode ? <p data-anim className="nsp-summary"><strong>{body.modeLabel}</strong> {body.mode}</p> : null}
+      <FactList rows={body.facts} />
+      {body.other.length > 0 && (
+        <dl className="nsp-facts">
+          {body.other.map(row => <div data-anim key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
+        </dl>
+      )}
+    </>
+  );
+}
 
 function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: boolean; onClose?: () => void; ghost?: string | null }) {
   const gallery = h.gallery;
   const n = gallery.length;
   const [slide, setSlide] = useState(0);
-  const [tab, setTab] = useState<Tab>("gallery");
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const [variant, setVariant] = useState(0);
   const step = (dir: number) => { if (n) setSlide(i => (i + dir + n) % n); };
   const nav = (dir: number) => setLightbox(i => (i === null || !n ? i : (i + dir + n) % n));
-  const tabs: [Tab, string][] = n ? [["gallery", "Gallery"]] : [];
-  const facts = [
-    h.duration ? { icon: "timer" as const, label: "Duration", value: h.duration } : null,
-    h.times ? { icon: "clock" as const, label: "Start times", value: h.times } : null,
-    h.period ? { icon: "calendar" as const, label: "Period", value: h.period } : null,
-    h.maxGuests != null ? { icon: "users" as const, label: "Group size", value: `Max ${h.maxGuests}` } : null,
-    h.location ? { icon: "pin" as const, label: "Meeting point", value: h.location } : null,
-  ].filter((row) => row !== null);
+  const tabs: [Tab, string][] = [
+    h.body.included.length ? ["included", h.labels.included] as [Tab, string] : null,
+    h.body.notIncluded.length ? ["excluded", h.labels.excluded] as [Tab, string] : null,
+    h.body.itinerary.length ? ["itinerary", h.labels.itinerary] as [Tab, string] : null,
+    h.body.options.length ? ["options", h.labels.options] as [Tab, string] : null,
+    h.body.notes.length ? ["notes", h.labels.notes] as [Tab, string] : null,
+    n ? ["gallery", h.labels.gallery] as [Tab, string] : null,
+  ].filter((tab): tab is [Tab, string] => tab !== null);
+  const [tab, setTab] = useState<Tab>(tabs[0]?.[0] ?? "gallery");
+  const active = tabs.some(([id]) => id === tab) ? tab : tabs[0]?.[0];
+  const chosen = h.variants[variant] ?? h.variants[0];
   return (
     <aside className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
       {onClose && (
@@ -154,30 +200,51 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         <div className="nsp-intro">
           <h3 data-anim className="nsp-title">{h.title}</h3>
           <p data-anim className="nsp-cat">{h.category}</p>
-          {h.text ? <p data-anim className="nsp-summary">{h.text}</p> : null}
-          {facts.length > 0 && (
-            <dl className="nsp-facts">
-              {facts.map(row => (
-                <div data-anim key={row.label}><dt><Line name={row.icon} /> {row.label}</dt><dd>{row.value}</dd></div>
-              ))}
-            </dl>
-          )}
+          <BodyCopy body={h.body} />
         </div>
       </div>
-      {tabs.length > 0 && (
-        <div data-anim className="nsp-tabs" role="tablist" aria-label="Experience details">
-          {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id} className="nsp-tab" onClick={() => setTab(id)}>{label}</button>)}
-        </div>
-      )}
-      {n > 0 && (
-        <div className="nsp-mid">
-          <div data-anim className="nsp-tabbody" key={tab}>
-            {tab === "gallery" && (
-              <div className="nsp-gallery">
-                {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" /></button>)}
-              </div>
-            )}
+      {tabs.length > 0 && active && (
+        <>
+          <div data-anim className="nsp-tabs" role="tablist" aria-label="Experience details">
+            {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={active === id} className="nsp-tab" onClick={() => setTab(id)}>{label}</button>)}
           </div>
+          <div className="nsp-mid">
+            <div data-anim className="nsp-tabbody" key={active}>
+              {active === "included" && <BulletList items={h.body.included} />}
+              {active === "excluded" && <BulletList items={h.body.notIncluded} />}
+              {active === "itinerary" && (
+                <ol className="nsp-timeline">
+                  {h.body.itinerary.map(stepText => (
+                    <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>
+                  ))}
+                </ol>
+              )}
+              {active === "options" && <BulletList items={h.body.options} />}
+              {active === "notes" && <BulletList items={h.body.notes} />}
+              {active === "gallery" && n > 0 && (
+                <div className="nsp-gallery">
+                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" /></button>)}
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+      {h.variants.length > 0 && chosen && (
+        <div className="nsp-mid">
+          <div className="nsp-tabs" role="tablist" aria-label="Variants">
+            {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="nsp-tab" onClick={() => setVariant(i)}>{item.label}</button>)}
+          </div>
+          <BodyCopy body={chosen.body} />
+          <BulletList items={chosen.body.included} />
+          <BulletList items={chosen.body.notIncluded} />
+          {chosen.body.itinerary.length > 0 && (
+            <ol className="nsp-timeline">
+              {chosen.body.itinerary.map(stepText => <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>)}
+            </ol>
+          )}
+          <BulletList items={chosen.body.options} />
+          <BulletList items={chosen.body.notes} />
         </div>
       )}
       <div data-anim className="nsp-foot">
