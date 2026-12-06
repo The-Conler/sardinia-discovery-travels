@@ -166,44 +166,6 @@ const work = [
   },
 ];
 
-const portalBits = [
-  {
-    label: "Beaches and coastlines",
-    icon: (
-      <Icon>
-        <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-      </Icon>
-    ),
-  },
-  {
-    label: "Historical landmarks",
-    icon: (
-      <Icon>
-        <path d="M3 21h18" />
-        <path d="M5 21V7l7-4 7 4v14" />
-      </Icon>
-    ),
-  },
-  {
-    label: "Architecture",
-    icon: (
-      <Icon>
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <path d="M9 22V12h6v10" />
-      </Icon>
-    ),
-  },
-  {
-    label: "Villages and ruins",
-    icon: (
-      <Icon>
-        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
-        <circle cx="12" cy="10" r="3" />
-      </Icon>
-    ),
-  },
-];
-
 export function AboutView() {
   return (
     <div className="ab-page">
@@ -343,38 +305,6 @@ export function AboutView() {
                 <p>{item.text}</p>
               </article>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="ab-section" aria-labelledby="ab-portal-title">
-        <div className="ab-inner">
-          <div className="ab-portal">
-            <div className="ab-portal-copy">
-              <p className="ab-kicker">Our portal</p>
-              <h2 id="ab-portal-title" className="ab-title">
-                Explore the beauty of Sardinia through our portal
-              </h2>
-              <p className="ab-body">
-                Your gateway to the island&apos;s beaches, historical landmarks, and architectural treasures. Whether you want pristine coastlines, ancient ruins, or charming villages, Sardinia Discovery Travels offers a curated guide to the best destinations the island has to offer.
-              </p>
-              <ul className="ab-portal-list">
-                {portalBits.map((bit) => (
-                  <li key={bit.label}>
-                    {bit.label}
-                    <span className="ab-chip-arrow"><ArrowIcon /></span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <figure className="ab-portal-media">
-              <img
-                src="/about/gruppo-folk.webp"
-                alt="Traditional Sardinian folk group in costume"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
           </div>
         </div>
       </section>
