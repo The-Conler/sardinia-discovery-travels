@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PK } from "./copy";
 import { THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
@@ -87,13 +88,15 @@ export function PackageDrawer({
       }
     };
     document.addEventListener("keydown", onKey);
-    panel.querySelector<HTMLElement>(".pk-drawer-close")?.focus();
+    panel.querySelector<HTMLElement>(".pk-drawer-close")?.focus({ preventScroll: true });
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
   const heading = zone ? `${zone} | ${copy.title}` : copy.title;
 
-  return (
+  return createPortal(
+    <>
+    <button type="button" className="pk-drawer-dim" aria-label={t.close} onClick={onClose} />
     <div
       ref={root}
       className="pk-drawer"
@@ -177,5 +180,7 @@ export function PackageDrawer({
         <a className="pk-drawer-full" href={`/pacchetti/${pkg.slug}`}>{t.fullPage}</a>
       </footer>
     </div>
+    </>,
+    document.body,
   );
 }
