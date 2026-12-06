@@ -9,24 +9,6 @@ import { useSiteLang } from "../siteLang";
 import { PackageHero } from "./PackageHero";
 import { PackageExamples } from "./PackageStories";
 
-const ZONE_CARD: Record<ZoneId, { src: string; focus: string; icon: "waves" | "arch" | "mountains" | "cliff" | "nuraghe"; shape: string }> = {
-  nord: { src: "/destinations/north/nd-costa-smeralda.webp", focus: "center 34%", icon: "waves", shape: "M18 108C8 62 62 18 108 64c28 28 8 78-28 74-22-2-48-6-62-30z" },
-  sud: { src: "/destinations/south-sardinia.png", focus: "center 42%", icon: "arch", shape: "M118 28c48-8 78 48 42 92-28 34-86 18-98-22-8-28 18-62 56-70z" },
-  est: { src: "/off-road/hero-supramonte-track.webp", focus: "center 40%", icon: "mountains", shape: "M12 96C28 42 96 16 146 72c28 32-6 86-58 78C42 142-2 128 12 96z" },
-  ovest: { src: "/destinations/west-sardinia.png", focus: "center 48%", icon: "cliff", shape: "M46 36c52-28 118 8 102 68-14 48-92 62-124 18C8 90 14 52 46 36z" },
-  interno: { src: "/destinations/interlands.png", focus: "center 30%", icon: "nuraghe", shape: "M86 22c52 8 74 62 40 104-32 40-96 8-104-40-6-34 22-72 64-64z" },
-};
-
-/* Destination one-liners already on the site. English only; the Italian
-   packages view uses the same sentences because no Italian version exists. */
-const ZONE_LINE: Record<ZoneId, string> = {
-  nord: "Granite coastlines, refined towns, and luminous bays.",
-  sud: "Soft beaches, ancient routes, and sun-warmed villages.",
-  est: "Blue coves, mountain trails, and dramatic sea roads.",
-  ovest: "Wild cliffs, surf horizons, and untouched shores.",
-  interno: "Mountain villages, vineyards, and slow inland rituals.",
-};
-
 export function PackagesView() {
   const lang = useSiteLang();
   const t = PK[lang];
@@ -65,11 +47,6 @@ export function PackagesView() {
     io.observe(footer);
     return () => io.disconnect();
   }, []);
-
-  function pickZone(id: ZoneId) {
-    setZone(id);
-    document.getElementById("pk-packages")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
 
   function explorePackages(event?: { preventDefault: () => void }) {
     event?.preventDefault();
@@ -115,38 +92,6 @@ export function PackagesView() {
         <PackageExamples lang={lang} />
       </div>
 
-      <section className="pk-block ht-section ht-page pk-areas">
-        <div className="pk-areas-inner">
-          <div className="ht-head">
-            <div>
-              <p className="ht-kicker">{lang === "it" ? "Zone" : "Areas"}</p>
-              <h2 className="ht-title">{t.zones}</h2>
-              <p className="ht-lead">{t.zonesLead}</p>
-            </div>
-          </div>
-          <div className="pk-areas-track" role="list">
-            {ZONES.map((z) => {
-              const card = ZONE_CARD[z.id];
-              return (
-                <button key={z.id} type="button" className={`pk-ticket pk-area pk-area--${z.id}${zone === z.id ? " is-on" : ""}`} role="listitem" onClick={() => pickZone(z.id)}>
-                  <img src={card.src} alt="" style={{ objectPosition: card.focus }} />
-                  <span className="pk-ticket-shade" aria-hidden="true" />
-                  <span className="pk-ticket-lower">
-                    <ZoneIcon name={card.icon} />
-                    <h3>{z[lang]}</h3>
-                    <span className="pk-ticket-when">{ZONE_LINE[z.id]}</span>
-                    <span className="pk-ticket-cta">
-                      {t.discover}
-                      <span className="pk-ticket-arrow" aria-hidden="true">→</span>
-                    </span>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       <section className="pk-works" aria-labelledby="pk-works-title">
         <div className="pk-works-head">
           <p className="pk-works-label">{t.nav}</p>
@@ -166,34 +111,6 @@ export function PackagesView() {
         </ol>
       </section>
     </div>
-  );
-}
-
-function ZoneIcon({ name }: { name: "waves" | "arch" | "mountains" | "cliff" | "nuraghe" }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  return (
-    <svg className="pk-area-icon" viewBox="0 0 24 24" aria-hidden="true">
-      {name === "waves" && (
-        <>
-          <path d="M2 8c1.2 1 2.2 1.4 3.4 1.4 2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2c1.2 0 2.2.4 3.4 1.4" {...common} />
-          <path d="M2 14c1.2 1 2.2 1.4 3.4 1.4 2.2 0 2.2-2 4.4-2s2.2 2 4.4 2 2.2-2 4.4-2c1.2 0 2.2.4 3.4 1.4" {...common} />
-        </>
-      )}
-      {name === "arch" && <path d="M4 20V11a8 8 0 0 1 16 0v9M4 20h16" {...common} />}
-      {name === "mountains" && <path d="M3 19 9 8l4 6 2.5-3.5L21 19H3z" {...common} />}
-      {name === "cliff" && (
-        <>
-          <path d="M14 17 18 6l3 2v9" {...common} />
-          <path d="M3 17c1.2 1 2.2 1.4 3.4 1.4C8.6 18.4 8.6 16.4 11 16.4s2.4 2 4.6 2" {...common} />
-        </>
-      )}
-      {name === "nuraghe" && (
-        <>
-          <path d="M7 20V12a5 5 0 0 1 10 0v8M6 20h12" {...common} />
-          <path d="M9 16h.01M12 14h.01M15 16h.01" {...common} />
-        </>
-      )}
-    </svg>
   );
 }
 
