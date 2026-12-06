@@ -4,10 +4,8 @@ import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
 import { FloatingActions } from "../../FloatingActions";
 import "./north-sardinia.css";
-import { ExperienceBrowser } from "./ExperienceBrowser";
 import { NorthDestinations } from "./NorthDestinations";
 import { BookingSteps } from "./BookingSteps";
-import { highlights } from "./highlights";
 
 export const metadata: Metadata = pageMeta({
   title: "North Sardinia | Sardinia Discovery Travels",
@@ -25,14 +23,6 @@ const destinations = [
   { name: "Alghero", line: "Old town and sea walls", image: "/destinations/north/nd-alghero.webp", href: "#" },
   { name: "Stintino", line: "Beaches and shallow water", image: "/destinations/north/nd-stintino.webp", href: "#" },
 ];
-const experiences = [
-  { title: "4×4 Tours", image: "/experiences/off-road.png", text: "Head inland for an off-road discovery of northern Sardinia." },
-  { title: "Boat Rentals", image: "/experiences/boat-tour.webp", text: "Choose your day at sea: yacht, catamaran, or gommone (RIB)." },
-  { title: "Cooking Classes", image: "/experiences/cooking-class.png", text: "Get hands-on with local recipes and share the pleasure of a Sardinian table." },
-  { title: "Hotels", image: "/experiences/hotel.png", text: "Find a base that suits your route, from coastal days to inland discoveries." },
-  { title: "Private Transfers", image: "/explore/private-transfer.png", text: "Connect your airport, ferry port, hotel, and experiences with a private transfer." },
-  { title: "Wine Tasting", image: "/explore/food-expierences.png", text: "Make time for local wines and the stories behind them." },
-];
 export default function NorthSardiniaPage() {
   return <>
     <SiteHeader />
@@ -48,11 +38,7 @@ export default function NorthSardiniaPage() {
             </picture>
           </div>
           <div className="north-discovery-content">
-            <ExperienceBrowser
-              experiences={experiences}
-              highlights={highlights}
-              heading={<div className="north-discovery-heading"><h1 id="north-title">North Sardinia</h1><p>Find your next island experience.</p></div>}
-            />
+            <div className="north-discovery-heading"><h1 id="north-title">North Sardinia</h1><p>Find your next island experience.</p></div>
           </div>
         </section>
         <NorthDestinations items={destinations} />
