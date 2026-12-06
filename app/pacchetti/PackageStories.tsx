@@ -445,9 +445,9 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                         </div>
                       ))}
                     </dl>
-                    <a className="pk-story-cta" href={`/pacchetti/${pkg.slug}`}>
-                      {t.discover}
-                      <span className="pk-story-cta-go" aria-hidden="true"><HIcon name="arrowRight" size={14} /></span>
+                    <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
+                      <div className="inner">{t.discover}</div>
+                      <div className="circle" aria-hidden="true"><span>→</span></div>
                     </a>
                   </div>
                 </article>
