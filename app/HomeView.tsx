@@ -83,6 +83,18 @@ const experienceItems = [
   },
 ];
 
+function destinationHref(title: string) {
+  const slug: Record<string, string> = {
+    "North Sardinia": "north-sardinia",
+    "South Sardinia": "south-sardinia",
+    "West Sardinia": "west-sardinia",
+    "East Sardinia": "east-sardinia",
+    Interlands: "interlands",
+    Islands: "islands",
+  };
+  return `/destinations/${slug[title] ?? "north-sardinia"}`;
+}
+
 const destinationItems = [
   {
     title: "North Sardinia",
@@ -934,6 +946,15 @@ export function HomeView() {
                   </a>
                 ))}
               </nav>
+
+              <div className="site-menu-destinations">
+                <p className="site-menu-kicker">Destinations</p>
+                <nav className="site-menu-destination-links" aria-label="Destinations">
+                  {destinationItems.map((item) => (
+                    <a href={destinationHref(item.title)} key={item.title} onClick={closeSiteMenu}>{item.title}</a>
+                  ))}
+                </nav>
+              </div>
 
               <div className="site-menu-divider" aria-hidden="true" />
 

@@ -15,7 +15,7 @@ export function PackagesView() {
   const lang = useSiteLang();
   const t = PK[lang];
   const root = useRef<HTMLDivElement>(null);
-  const [stuck, setStuck] = useState(false);
+  const [inCollection, setInCollection] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [duration, setDuration] = useState<DurationId | "all">("all");
@@ -33,9 +33,7 @@ export function PackagesView() {
     const el = root.current?.querySelector(".pk-slidehero");
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => {
-      const next = !entry.isIntersecting;
-      setStuck(next);
-      if (!next) setFiltersOpen(false);
+      if (entry.isIntersecting) setFiltersOpen(false);
     }, { rootMargin: "-72px 0px 0px 0px", threshold: 0 });
     io.observe(el);
     return () => io.disconnect();
@@ -82,6 +80,51 @@ export function PackagesView() {
   }, []);
 
   useEffect(() => {
+    const section = document.getElementById("pk-packages");
+    if (!section) return;
+    // The hero stays pinned over the start of the collection, so the bar
+    // follows the collection itself: on once the collection reaches the top,
+    // off once its bottom rises to the bar and How it works is underneath.
+    let frame = 0;
+    const update = () => {
+      const r = section.getBoundingClientRect();
+      const edge = 96;
+      setInCollection(r.top < edge && r.bottom > edge + 72);
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true, capture: true });
+    const scroller = document.getElementById("smooth-wrapper");
+    scroller?.addEventListener("scroll", onScroll, { passive: true });
+    type ST = { addEventListener: (t: string, fn: () => void) => void; removeEventListener: (t: string, fn: () => void) => void };
+    let scrollTrigger: ST | undefined;
+    const attach = () => {
+      const next = (window as unknown as { ScrollTrigger?: ST }).ScrollTrigger;
+      if (!next || scrollTrigger) return;
+      scrollTrigger = next;
+      next.addEventListener("scroll", onScroll);
+    };
+    attach();
+    const boot = window.setInterval(() => {
+      attach();
+      if (scrollTrigger) window.clearInterval(boot);
+    }, 40);
+    const io = new IntersectionObserver(onScroll);
+    io.observe(section);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearInterval(boot);
+      window.removeEventListener("scroll", onScroll, true);
+      scroller?.removeEventListener("scroll", onScroll);
+      scrollTrigger?.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
     const footer = document.querySelector("footer");
     if (!footer) return;
     const io = new IntersectionObserver(([entry]) => setOverFooter(entry.isIntersecting), { threshold: 0 });
@@ -120,7 +163,7 @@ export function PackagesView() {
       </div>
     </div>
   );
-  const bar = stuck && typeof document !== "undefined" ? createPortal(stuckBar, document.body) : null;
+  const bar = inCollection && !overFooter && typeof document !== "undefined" ? createPortal(stuckBar, document.body) : null;
 
   return (
     <div className="pk-page" ref={root}>

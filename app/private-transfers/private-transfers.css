@@ -211,6 +211,9 @@
 
 .pt-faq-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;align-items:start}
 @media(max-width:900px){.pt-faq-cols{grid-template-columns:1fr}}
+@media(max-width:520px){
+  .pt-field-row:has(input[type="date"]){grid-template-columns:minmax(0,1fr)}
+}
 
 /* How it works — interactive journey steps */
 .pt-block.pt-hiw{max-width:none;margin-top:70px;padding:60px max(24px,calc((100% - 1180px)/2)) 90px;background:var(--background);color:var(--foreground)}

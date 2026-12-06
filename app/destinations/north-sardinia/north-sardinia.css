@@ -515,9 +515,11 @@
      left, the detail panel on the right. */
   .north-split-body{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(1.4 * var(--vw));align-items:start}
   .north-split-body.is-open{grid-template-columns:minmax(0,44fr) minmax(0,51fr)}
-  /* Open: the left column takes the panel's height and scrolls inside it. */
-  .north-split-body.is-open .north-split-left{align-self:stretch}
-  .north-split-body.is-open .north-split-left-inner{position:absolute;inset:0;display:flex;flex-direction:column}
+  /* Open: the list grows with its cards up to the viewport, then scrolls.
+     A short detail panel must not clip the rows beside it. */
+  .north-split-body.is-open{align-items:start}
+  .north-split-body.is-open .north-split-left{align-self:start;max-height:calc(100 * var(--vh) - calc(8 * var(--vw)))}
+  .north-split-body.is-open .north-split-left-inner{position:relative;inset:auto;display:flex;flex-direction:column;max-height:calc(100 * var(--vh) - calc(8 * var(--vw)));min-height:0}
   .north-discovery--hero .north-split .north-results-heading{margin:0 0 calc(1 * var(--vw))}
   .north-discovery--hero .north-split .north-results-heading h2{font-size:calc(1.7 * var(--vw))}
   .north-split-list{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:max-content;gap:calc(.9 * var(--vw))}
@@ -533,10 +535,11 @@
   .north-split-go{right:calc(.85 * var(--vw));bottom:calc(.85 * var(--vw));width:calc(2.4 * var(--vw));height:calc(2.4 * var(--vw))}
   .north-split-card:hover{transform:translateY(-3px)}
 
-  .nsp-pane{border-radius:calc(1.6 * var(--vw))}
-  .nsp{border-radius:calc(1.6 * var(--vw));padding:calc(1.2 * var(--vw))}
-  .nsp-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(1.3 * var(--vw))}
-  .nsp-carousel{aspect-ratio:16/11;border-radius:calc(1 * var(--vw))}
+  .nsp-pane{align-self:start;border-radius:calc(1.6 * var(--vw));max-height:calc(100 * var(--vh) - calc(8 * var(--vw)));overflow:hidden}
+  .nsp{display:flex;flex-direction:column;max-height:calc(100 * var(--vh) - calc(8 * var(--vw)));overflow:hidden;border-radius:calc(1.6 * var(--vw));padding:calc(1.2 * var(--vw))}
+  .nsp-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+  .nsp-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(1.3 * var(--vw));align-items:start}
+  .nsp-carousel{align-self:start;aspect-ratio:16/11;border-radius:calc(1 * var(--vw))}
   .nsp-arrow{width:calc(2.2 * var(--vw));height:calc(2.2 * var(--vw))}
   .nsp-arrow.prev{left:calc(.7 * var(--vw))}
   .nsp-arrow.next{right:calc(.7 * var(--vw))}
@@ -547,9 +550,9 @@
   .nsp-facts>div{padding:calc(.5 * var(--vw)) 0;font-size:calc(.8 * var(--vw))}
   .nsp-facts dt{gap:calc(.45 * var(--vw))}
   .nsp-facts svg,.nsp-notes svg,.nsp-list svg,.nsp-checks svg{width:calc(.95 * var(--vw));height:calc(.95 * var(--vw))}
-  .nsp-tabs{gap:calc(.45 * var(--vw));margin:calc(1.1 * var(--vw)) 0 calc(1 * var(--vw))}
+  .nsp-tabs{flex-wrap:wrap;gap:calc(.45 * var(--vw));margin:calc(1.1 * var(--vw)) 0 calc(1 * var(--vw))}
   .nsp-tab{height:calc(2.2 * var(--vw));padding:0 calc(1 * var(--vw));font-size:calc(.8 * var(--vw))}
-  .nsp-mid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:calc(1.6 * var(--vw));min-height:calc(13 * var(--vw))}
+  .nsp-mid{grid-template-columns:minmax(0,1fr);gap:calc(1 * var(--vw));min-height:0}
   .nsp-timeline li{grid-template-columns:calc(3.2 * var(--vw)) calc(1.1 * var(--vw)) minmax(0,1fr);column-gap:calc(.6 * var(--vw));padding-bottom:calc(.85 * var(--vw))}
   .nsp-timeline li::before{left:calc(4.35 * var(--vw));top:calc(1.2 * var(--vw))}
   .nsp-timeline .t{font-size:calc(.78 * var(--vw));line-height:1.4}

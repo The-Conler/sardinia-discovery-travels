@@ -7,7 +7,7 @@ const journeys = [
     ["Book your airport transfer", "Choose your airport and accommodation. Add your arrival date, flight number and any extras."],
     ["We follow your flight", "We use your flight details to coordinate your pickup if your arrival time changes."],
     ["Meet in arrivals", "Find your private driver in the arrivals hall with a name sign, ready to help with your luggage."],
-    ["Arrive at your hotel", "Settle into your Mercedes and travel directly to your hotel, villa or apartment."]
+    ["Arrive at your hotel", "Settle in and travel directly to your hotel, villa or apartment."]
   ] },
   { label: "Hotel → Airport", steps: [
     ["Plan your departure", "Enter your accommodation, departure airport and pickup time. Add your flight details when booking."],

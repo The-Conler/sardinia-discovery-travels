@@ -735,7 +735,30 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   min-height: 0;
   padding-top: 18px;
   padding-right: 36px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
+
+.site-menu-destinations { margin-top: 16px; }
+.site-menu-destinations .site-menu-kicker { margin-bottom: 8px; }
+.site-menu-destination-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+}
+.site-menu-destination-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: rgba(246, 241, 234, 0.92);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.site-menu-destination-links a:hover,
+.site-menu-destination-links a:focus-visible { color: #fff; }
 
 .site-menu-kicker {
   margin: 0 0 18px;

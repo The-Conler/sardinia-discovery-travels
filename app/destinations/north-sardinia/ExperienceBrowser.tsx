@@ -181,6 +181,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
         </button>
       )}
+      <div className="nsp-scroll">
       <div className="nsp-top">
         <div className="nsp-carousel">
           {n ? (
@@ -250,6 +251,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
       <div data-anim className="nsp-foot">
         <a className="nsp-reserve" href="/contact">Ask about this <Line name="arrow" /></a>
         <a className="nsp-avail" href="/contact"><Line name="calendar" /> View availability</a>
+      </div>
       </div>
       {lightbox !== null && n > 0 && typeof document !== "undefined" && <Lightbox images={gallery} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
     </aside>

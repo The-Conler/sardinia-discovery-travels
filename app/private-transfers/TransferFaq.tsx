@@ -16,7 +16,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I bring extra luggage, a bike or sports gear?",
-    a: "Yes. Standard luggage is included; oversized items such as bikes, golf bags or extra suitcases can be added as extras when you book so we send a vehicle with enough space.",
+    a: "Yes. Standard luggage is included; oversized items such as bikes, golf bags or extra suitcases can be added as extras when you book so there is enough space.",
   },
   {
     q: "Do you provide child and booster seats?",
