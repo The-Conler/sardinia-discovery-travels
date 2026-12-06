@@ -47,8 +47,17 @@ body:has(.pk-detail) { background: #161412; }
   .pk-nsp-page .nsp-timeline li { grid-template-columns: 34em 18px minmax(0, 1fr); }
   .pk-nsp-page .nsp-timeline li::before { left: calc(34em + 19px); }
 }
+/* The detail page is a full page, not the drawer. Drop the panel chrome so
+   the gallery and copy sit on the page background, inside the page gutters. */
+.pk-nsp-page .nsp {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.pk-nsp-page .nsp-tabs { margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
 @media (max-width: 1023.98px) {
-  .pk-nsp-page .nsp { border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 14px 16px 16px; }
   .pk-nsp-page .nsp-foot { position: static; margin: 18px 0 0; padding: 12px 0 0; background: transparent; }
 }
 @media (min-width: 1024px) {
