@@ -271,8 +271,10 @@ button {
 
 .travel-header.is-scrolled {
   top: 46px;
-  /* Wide enough for the centred links plus the Partner, EN and Menu group. */
-  width: min(calc(86 * var(--vw)), 1700px);
+  /* Wide enough that the centred links and the Partner / appointment / EN / Menu
+     group each keep their own column. 1700px (850px on screen) let the pills
+     cover Destinations and About. */
+  width: min(calc(96 * var(--vw)), 2400px);
 }
 
 .travel-header::after {
