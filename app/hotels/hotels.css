@@ -747,51 +747,33 @@
 .range-slider *,
 .range-slider *::before,
 .range-slider *::after { box-sizing: border-box; }
-.range-slider {
-  --slider-track: #161412;
+.ht-page .range-slider {
+  --slider-track: #3a3a3a;
   --slider-text: var(--ht-cream, #f8f4ee);
   --slider-muted: var(--ht-muted, #b9b1a7);
   --slider-thumb: #fff;
   --slider-focus: #2f7f88;
-  --slider-radius: calc(8 * var(--hu, 1px));
+  --slider-radius: 999px;
   --slider-detail-duration: 182ms;
   --slider-thumb-duration: 260ms;
   --slider-thumb-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
   width: 100%;
   color: var(--slider-text);
 }
-.range-slider .meta { display: flex; align-items: baseline; justify-content: space-between; gap: calc(16 * var(--hu, 1px)); margin-bottom: calc(12 * var(--hu, 1px)); font-size: calc(17 * var(--hu, 1px)); line-height: 1.35; }
-.range-slider .value { color: var(--slider-muted); font-variant-numeric: tabular-nums; line-height: 1; --number-flow-mask-height: 0.14em; --number-flow-mask-width: 0.2em; }
-.range-slider .control { position: relative; height: calc(40 * var(--hu, 1px)); touch-action: none; user-select: none; cursor: grab; }
-.range-slider .control:active { cursor: grabbing; }
-.range-slider .track { position: relative; height: 100%; border-radius: var(--slider-radius); will-change: width, transform; }
-.range-slider .track-clip { position: absolute; inset: 0; overflow: hidden; background: var(--slider-track); border-radius: inherit; }
-.range-slider .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: color-mix(in srgb, var(--slider-text) 15%, transparent); transition: background-color var(--slider-detail-duration) ease; }
-/* Beats the contact form's :not(.is-set) fill, which dropped this track to 8% and made it disappear. */
+.ht-page .range-slider .meta { display: flex; align-items: baseline; justify-content: space-between; gap: calc(16 * var(--hu, 1px)); margin-bottom: calc(10 * var(--hu, 1px)); line-height: 1.2; }
+.ht-page .range-slider .label { color: var(--slider-muted); font-size: calc(13 * var(--hu, 1px)); font-weight: 500; }
+.ht-page .range-slider .value { color: #f4f1ec; font-size: calc(22 * var(--hu, 1px)); font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1; --number-flow-mask-height: 0.14em; --number-flow-mask-width: 0.2em; }
+.ht-page .range-slider .control { position: relative; height: calc(24 * var(--hu, 1px)); touch-action: none; user-select: none; cursor: grab; }
+.ht-page .range-slider .control:active { cursor: grabbing; }
+.ht-page .range-slider .track { position: absolute; top: 50%; left: 0; width: 100%; height: calc(8 * var(--hu, 1px)); margin-top: calc(-4 * var(--hu, 1px)); border-radius: 999px; will-change: width, transform; }
+.ht-page .range-slider .track-clip { position: absolute; inset: 0; overflow: hidden; background: #3a3a3a; border-radius: inherit; }
 .ht-page .range-slider .fill,
-.ht-page .range-slider:not(.is-set) .fill { background: color-mix(in srgb, var(--slider-text) 32%, transparent); }
-.ht-page .range-slider.is-active .fill { background: color-mix(in srgb, var(--slider-text) 42%, transparent); }
-.range-slider .ticks { position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none; }
-.range-slider .ticks span { position: absolute; top: 50%; width: calc(4 * var(--hu, 1px)); height: calc(4 * var(--hu, 1px)); background: color-mix(in srgb, var(--slider-text) 25%, transparent); border-radius: 999px; opacity: 0; transform: translate(-50%, -50%); transition: opacity var(--slider-detail-duration) ease; }
-.range-slider .thumb { position: absolute; top: 50%; left: 0; z-index: 2; width: calc(6 * var(--hu, 1px)); height: calc(20 * var(--hu, 1px)); border-radius: calc(2 * var(--hu, 1px)); outline: none; transform-origin: center; will-change: left, transform; }
-.range-slider .thumb:focus-visible { outline: 2px solid var(--slider-focus); outline-offset: calc(3 * var(--hu, 1px)); }
-/* The site-wide focus ring (!important, #3fd2d6) would replace this slider's #2f7f88 ring. */
+.ht-page .range-slider:not(.is-set) .fill,
+.ht-page .range-slider.is-active .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: #2f7f88; transition: background-color var(--slider-detail-duration) ease; }
+.ht-page .range-slider .ticks { display: none; }
+.ht-page .range-slider .thumb { position: absolute; top: 50%; left: 0; z-index: 2; box-sizing: border-box; width: calc(24 * var(--hu, 1px)); height: calc(24 * var(--hu, 1px)); border: calc(3 * var(--hu, 1px)) solid #2f7f88; border-radius: 50%; background: #fff; outline: none; transform-origin: center; will-change: left, transform; }
 .ht-page .range-slider .thumb:focus-visible { outline: 2px solid #2f7f88 !important; outline-offset: calc(3 * var(--hu, 1px)) !important; }
-.range-slider .thumb-mark { display: block; width: 100%; height: 100%; background: var(--slider-thumb); border-radius: calc(2 * var(--hu, 1px)); box-shadow: 0 0 1px rgb(255 255 255 / 0.43); opacity: 0; transform: scale(0); transform-origin: center; transition: opacity var(--slider-detail-duration) ease, transform var(--slider-thumb-duration) var(--slider-thumb-ease); }
-.range-slider.is-active .fill { background: color-mix(in srgb, var(--slider-text) 22%, transparent); }
-.range-slider .control:hover .ticks span,
-.range-slider .control:hover .thumb-mark,
-.range-slider.is-active .ticks span,
-.range-slider.is-active .thumb-mark,
-.range-slider:has(.thumb:focus-visible) .ticks span,
-.range-slider:has(.thumb:focus-visible) .thumb-mark { opacity: 1; }
-.range-slider .control:hover .thumb-mark,
-.range-slider.is-active .thumb-mark,
-.range-slider:has(.thumb:focus-visible) .thumb-mark { transform: scale(1); }
-.range-slider.is-pointer-input .thumb:focus-visible { outline: none; }
-.range-slider.is-pointer-input:not(.is-active) .control:not(:hover) .ticks span,
-.range-slider.is-pointer-input:not(.is-active) .control:not(:hover) .thumb-mark { opacity: 0; }
-.range-slider.is-pointer-input:not(.is-active) .control:not(:hover) .thumb-mark { transform: scale(0); }
+.ht-page .range-slider .thumb-mark { display: none; }
 .ht-stars { display: flex; flex-wrap: wrap; gap: calc(8 * var(--hu)); }
 .ht-star { display: grid; place-items: center; width: calc(44 * var(--hu)); height: calc(44 * var(--hu)); margin: 0; padding: 0; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: calc(12 * var(--hu)); background: transparent; color: rgba(248, 244, 238, 0.42); cursor: pointer; }
 .ht-star.is-on { color: #f8f4ee; border-color: #2f7f88; background: rgba(47, 127, 136, 0.2); }
