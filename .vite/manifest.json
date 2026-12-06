@@ -176,7 +176,7 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-Bj-GuYFC.js",
+    "file": "_next/static/chunks/HotelsView-BbPShwZX.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
@@ -231,7 +231,7 @@
     ]
   },
   "app/pacchetti/PackagesView.tsx": {
-    "file": "_next/static/chunks/PackagesView-CB_JMTIZ.js",
+    "file": "_next/static/chunks/PackagesView-ClBenKwf.js",
     "name": "PackagesView",
     "src": "app/pacchetti/PackagesView.tsx",
     "isDynamicEntry": true,
@@ -281,7 +281,7 @@
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-DFheIjJb.js",
+    "file": "_next/static/chunks/layout-segment-context-BHcbTyVA.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -292,7 +292,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-CDHttN-I.js",
+    "file": "_next/static/chunks/script-B2jn703z.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -303,7 +303,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-B5fEN9Ai.js",
+    "file": "_next/static/chunks/index-CGNV8Q0J.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
