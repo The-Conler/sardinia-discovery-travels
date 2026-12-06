@@ -62,7 +62,7 @@ type Fields = {
   adults: number;
   children: number;
   childAges: string[];
-  /** Quads or buggies wanted; only asked on a quad or buggy tour page. */
+  /** Quads wanted; only asked on a quad tour page. */
   vehicles: number;
   pickup: Choice<typeof PICKUP>;
   stayPlace: string;
@@ -140,11 +140,8 @@ type Errors = Record<string, string>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ages = (d: Fields) => Array.from({ length: d.children }, (_, i) => d.childAges[i] ?? "");
 const needsPickup = (d: Fields) => d.pickup === "Yes, pick us up";
-/** "Quads" or "Buggies" when the chosen tour is driven by the guests, else "". */
-const vehicleWord = (tourName: string) => {
-  const g = TOURS.find((t) => t.name === tourName)?.group;
-  return g === "Quad tours" ? "Quads" : g === "Buggy rides" ? "Buggies" : "";
-};
+/** "Quads" when the chosen tour is a quad tour, else "". */
+const vehicleWord = (tourName: string) => (TOURS.find((t) => t.name === tourName)?.group === "Quad tours" ? "Quads" : "");
 
 // Required only where it matters: name, email, the tour date, and stay dates in order.
 function stepErrors(id: StepId, d: Fields, split = false): Errors {
@@ -910,7 +907,6 @@ export function OffRoadRequestForm({ snapshot, today, lockTour, sectionId = "req
         <legend className="ct-legend ht-legend">Pickup</legend>
         <Field
           label={lockTour ? "Pickup or meeting point?" : "Would you like us to pick you up?"}
-          hint={!lockTour || lockTour.id === "mountain-full-day" ? "The full day tour includes a transfer from where you stay." : undefined}
           as="div"
         >
           <Pills label="Would you like us to pick you up" options={PICKUP} value={f.pickup} onChange={(v) => set("pickup", v)} icons={{ "Yes, pick us up": "car", "We meet you there": "pin" }} />

@@ -4,6 +4,8 @@ import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
 import { FloatingActions } from "../../FloatingActions";
 import "./north-sardinia.css";
+import "../../hotels/hotels.css";
+import { Experiences } from "./Experiences";
 import { NorthDestinations } from "./NorthDestinations";
 import { BookingSteps } from "./BookingSteps";
 
@@ -39,6 +41,7 @@ export default function NorthSardiniaPage() {
           </div>
           <div className="north-discovery-content">
             <div className="north-discovery-heading"><h1 id="north-title">North Sardinia</h1><p>Find your next island experience.</p></div>
+            <Experiences />
           </div>
         </section>
         <NorthDestinations items={destinations} />
