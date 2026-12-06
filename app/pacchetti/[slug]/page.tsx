@@ -11,6 +11,8 @@ import "../../hotels/hotels.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamic = "force-static";
+
 export function generateStaticParams() {
   return PACKAGES.map((p) => ({ slug: p.slug }));
 }
