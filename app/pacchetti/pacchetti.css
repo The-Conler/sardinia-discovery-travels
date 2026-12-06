@@ -1412,16 +1412,17 @@ body:has(.pk-detail) { background: #161412; }
   z-index: 30;
   display: grid;
   place-items: center;
-  width: calc(150 * var(--pu));
-  height: calc(150 * var(--pu));
+  width: calc(112 * var(--pu));
+  height: calc(112 * var(--pu));
   border-radius: 50%;
-  background: rgba(47, 127, 136, 0.65);
+  background: rgba(47, 127, 136, 0.32);
   color: #fff;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
-  font-size: calc(18 * var(--pu));
+  font-size: calc(20 * var(--pu));
   line-height: 1;
   pointer-events: none;
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(calc(12px / var(--site-zoom, 1)));
+  backdrop-filter: blur(calc(12px / var(--site-zoom, 1)));
   transform: translate(-50%, -50%) scale(0);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
