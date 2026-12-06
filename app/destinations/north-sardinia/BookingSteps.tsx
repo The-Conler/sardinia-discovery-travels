@@ -15,9 +15,9 @@ import { Fragment, useState, type ReactNode } from "react";
 //  - that each part is booked with local partners (step 3).
 // All names in the small mock screens (Emma, Marco) are example names.
 
-type IconKind = "calendar" | "users" | "plane" | "chat" | "clock" | "tag" | "check" | "card" | "file" | "car" | "phone" | "pin";
+export type BookingIcon = "calendar" | "users" | "plane" | "chat" | "clock" | "tag" | "check" | "card" | "file" | "car" | "phone" | "pin";
 
-function Ico({ kind }: { kind: IconKind }) {
+export function BookingIco({ kind }: { kind: BookingIcon }) {
   const p = { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
   switch (kind) {
     case "calendar": return <svg {...p}><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></svg>;
@@ -35,9 +35,9 @@ function Ico({ kind }: { kind: IconKind }) {
   }
 }
 
-type Step = { n: string; title: string; line: string; text: string; checks: { icon: IconKind; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode };
+export type BookingStep = { n: string; title: string; line: string; text: string; checks: { icon: BookingIcon; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode };
 
-const steps: Step[] = [
+const northSteps: BookingStep[] = [
   {
     n: "1",
     title: "Ask",
@@ -52,9 +52,9 @@ const steps: Step[] = [
       <div className="north-mock">
         <div className="north-mock-head"><span className="north-mock-avatar">E</span><div><strong>New request</strong><span>Emma, from the contact form</span></div></div>
         <div className="north-mock-rows">
-          <span><Ico kind="calendar" /> 12 to 19 June</span>
-          <span><Ico kind="users" /> 2 adults, 2 children</span>
-          <span><Ico kind="plane" /> Olbia Airport</span>
+          <span><BookingIco kind="calendar" /> 12 to 19 June</span>
+          <span><BookingIco kind="users" /> 2 adults, 2 children</span>
+          <span><BookingIco kind="plane" /> Olbia Airport</span>
         </div>
       </div>
     ),
@@ -91,9 +91,9 @@ const steps: Step[] = [
       <div className="north-mock">
         <div className="north-mock-head"><span className="north-mock-avatar is-brand">S</span><div><strong>Booking summary</strong><span>Emma, 12 to 19 June</span></div></div>
         <ul className="north-mock-list">
-          <li><Ico kind="check" /> Catamaran day, La Maddalena</li>
-          <li><Ico kind="check" /> Private transfer from Olbia</li>
-          <li className="is-muted"><Ico kind="card" /> Deposit received</li>
+          <li><BookingIco kind="check" /> Catamaran day, La Maddalena</li>
+          <li><BookingIco kind="check" /> Private transfer from Olbia</li>
+          <li className="is-muted"><BookingIco kind="card" /> Deposit received</li>
         </ul>
       </div>
     ),
@@ -117,15 +117,31 @@ const steps: Step[] = [
   },
 ];
 
-export function BookingSteps() {
+const NORTH_LABEL = "How booking works";
+const NORTH_TITLE = <>From first message to <span className="north-steps-accent">the island</span>.</>;
+const NORTH_SUB = "What happens after you write to us, and what you get at each step.";
+
+export function BookingSteps({
+  steps = northSteps,
+  label = NORTH_LABEL,
+  title = NORTH_TITLE,
+  subtitle = NORTH_SUB,
+  titleId = "steps-title",
+}: {
+  steps?: BookingStep[];
+  label?: string;
+  title?: ReactNode;
+  subtitle?: string;
+  titleId?: string;
+} = {}) {
   const [active, setActive] = useState(0);
   const canHover = () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (min-width: 1024px)").matches;
   return (
-    <section className="north-steps" aria-labelledby="steps-title">
+    <section className="north-steps" aria-labelledby={titleId}>
       <div className="north-steps-head">
-        <p className="north-steps-label">How booking works</p>
-        <h2 id="steps-title">From first message to <span className="north-steps-accent">the island</span>.</h2>
-        <p className="north-steps-sub">What happens after you write to us, and what you get at each step.</p>
+        <p className="north-steps-label">{label}</p>
+        <h2 id={titleId}>{title}</h2>
+        {subtitle ? <p className="north-steps-sub">{subtitle}</p> : null}
       </div>
       <ol className="north-steps-row">
         {steps.map((s, i) => {
@@ -143,7 +159,7 @@ export function BookingSteps() {
                 <div className="north-step-more-inner">
                   <p className="north-step-text">{s.text}</p>
                   <ul className="north-step-checks">
-                    {s.checks.map(c => <li key={c.label}><span className={`north-step-ico is-${c.tone}`}><Ico kind={c.icon} /></span>{c.label}</li>)}
+                    {s.checks.map(c => <li key={c.label}><span className={`north-step-ico is-${c.tone}`}><BookingIco kind={c.icon} /></span>{c.label}</li>)}
                   </ul>
                   <div className="north-step-mock">{s.mock}</div>
                 </div>

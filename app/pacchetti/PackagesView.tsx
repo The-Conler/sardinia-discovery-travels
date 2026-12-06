@@ -9,6 +9,7 @@ import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
 import type { DurationId, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { PackageHero } from "./PackageHero";
+import { PackageHow } from "./PackageHow";
 import { PackageExamples } from "./PackageStories";
 import { sectionTransition01 } from "./sectionTransition01";
 
@@ -138,24 +139,7 @@ export function PackagesView() {
 
       <PackageExamples lang={lang} />
 
-      <section className="pk-works" aria-labelledby="pk-works-title">
-        <div className="pk-works-head">
-          <p className="pk-works-label">{t.nav}</p>
-          <h2 id="pk-works-title">{t.why}</h2>
-        </div>
-        <ol className="pk-works-row">
-          {t.whyItems.map((item, index) => (
-            <li className="pk-works-card" key={item.title}>
-              <div className="pk-works-top">
-                <span className="pk-works-n" aria-hidden="true">{index + 1}</span>
-                <h3 className="pk-works-title">{item.title}</h3>
-              </div>
-              <p className="pk-works-text">{item.text}</p>
-              <span className="pk-works-glow" aria-hidden="true" />
-            </li>
-          ))}
-        </ol>
-      </section>
+      <PackageHow lang={lang} />
     </div>
   );
 }
