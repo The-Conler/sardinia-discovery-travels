@@ -1,4 +1,12 @@
 {
+  "_BookingSteps-CD7P3cXK.js": {
+    "file": "_next/static/chunks/BookingSteps-CD7P3cXK.js",
+    "name": "BookingSteps",
+    "imports": [
+      "_rolldown-runtime-C60lm6uB.js",
+      "_framework-BgSIrAUN.js"
+    ]
+  },
   "_MosaicReveal-BnbFJ3Fp.js": {
     "file": "_next/static/chunks/MosaicReveal-BnbFJ3Fp.js",
     "name": "MosaicReveal",
@@ -38,8 +46,8 @@
       "_framework-BgSIrAUN.js"
     ]
   },
-  "_packages-Nb35qJAs.js": {
-    "file": "_next/static/chunks/packages-Nb35qJAs.js",
+  "_packages-BnULKrwe.js": {
+    "file": "_next/static/chunks/packages-BnULKrwe.js",
     "name": "packages"
   },
   "_rolldown-runtime-C60lm6uB.js": {
@@ -139,16 +147,6 @@
       "_framework-BgSIrAUN.js"
     ]
   },
-  "app/destinations/north-sardinia/BookingSteps.tsx": {
-    "file": "_next/static/chunks/BookingSteps-C6WzKZ09.js",
-    "name": "BookingSteps",
-    "src": "app/destinations/north-sardinia/BookingSteps.tsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_rolldown-runtime-C60lm6uB.js",
-      "_framework-BgSIrAUN.js"
-    ]
-  },
   "app/destinations/north-sardinia/Experiences.tsx": {
     "file": "_next/static/chunks/Experiences-CXiy4-SS.js",
     "name": "Experiences",
@@ -171,7 +169,7 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-GrgdFlgd.js",
+    "file": "_next/static/chunks/HotelsView-DE2J_bgn.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
@@ -214,26 +212,27 @@
     ]
   },
   "app/pacchetti/PackageDetail.tsx": {
-    "file": "_next/static/chunks/PackageDetail-BS9rr84l.js",
+    "file": "_next/static/chunks/PackageDetail-B8i58rJX.js",
     "name": "PackageDetail",
     "src": "app/pacchetti/PackageDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_packages-Nb35qJAs.js",
+      "_packages-BnULKrwe.js",
       "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackagesView.tsx": {
-    "file": "_next/static/chunks/PackagesView-9B7J9TEC.js",
+    "file": "_next/static/chunks/PackagesView-CYjDhbA8.js",
     "name": "PackagesView",
     "src": "app/pacchetti/PackagesView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
+      "_BookingSteps-CD7P3cXK.js",
       "_icons-UBx5H69M.js",
-      "_packages-Nb35qJAs.js",
+      "_packages-BnULKrwe.js",
       "_siteLang-n8L4SkOr.js",
       "_framework-BgSIrAUN.js"
     ]
@@ -275,7 +274,7 @@
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-CHyUBYEu.js",
+    "file": "_next/static/chunks/layout-segment-context-BS4JZryB.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -286,7 +285,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-BvMHvxck.js",
+    "file": "_next/static/chunks/script-BFd_cuLS.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -297,7 +296,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-nrNcU-uz.js",
+    "file": "_next/static/chunks/index-DsFopbFQ.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
@@ -324,7 +323,7 @@
       "app/off-road/OffRoadView.tsx",
       "app/about/AboutView.tsx",
       "app/off-road/TourDetail.tsx",
-      "app/destinations/north-sardinia/BookingSteps.tsx",
+      "_BookingSteps-CD7P3cXK.js",
       "app/SiteHeader.tsx"
     ]
   }
