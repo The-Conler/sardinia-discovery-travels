@@ -6,7 +6,6 @@ import { PK } from "./copy";
 import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
 import type { DurationId, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
-import { HIcon } from "../hotels/icons";
 import { PackageHero } from "./PackageHero";
 import { PackageExamples } from "./PackageStories";
 
@@ -148,26 +147,23 @@ export function PackagesView() {
         </div>
       </section>
 
-      <section className="pk-block ht-section ht-page">
-        <div className="ht-inner">
-          <div className="ht-head">
-            <div>
-              <p className="ht-kicker">{t.nav}</p>
-              <h2 className="ht-title">{t.why}</h2>
-            </div>
-          </div>
-          <ol className="ht-steps">
-            {t.whyItems.map((item) => (
-              <li className="ht-step" key={item.title}>
-                <span className="ht-step-top">
-                  <span className="ht-step-badge"><HIcon name={item.icon} size={26} /></span>
-                </span>
-                <h3 className="ht-step-title">{item.title}</h3>
-                <p className="ht-step-text">{item.text}</p>
-              </li>
-            ))}
-          </ol>
+      <section className="pk-works" aria-labelledby="pk-works-title">
+        <div className="pk-works-head">
+          <p className="pk-works-label">{t.nav}</p>
+          <h2 id="pk-works-title">{t.why}</h2>
         </div>
+        <ol className="pk-works-row">
+          {t.whyItems.map((item, index) => (
+            <li className="pk-works-card" key={item.title}>
+              <div className="pk-works-top">
+                <span className="pk-works-n" aria-hidden="true">{index + 1}</span>
+                <h3 className="pk-works-title">{item.title}</h3>
+              </div>
+              <p className="pk-works-text">{item.text}</p>
+              <span className="pk-works-glow" aria-hidden="true" />
+            </li>
+          ))}
+        </ol>
       </section>
     </div>
   );
