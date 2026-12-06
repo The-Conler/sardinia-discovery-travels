@@ -3,13 +3,13 @@ import type { DetailBody, ExperienceCard, FactRow } from "./north-sardinia/Exper
 import type { SiteLang } from "../siteLang";
 
 export const EXPERIENCE_GROUPS = [
-  { slug: "boat-tours", label: "Boat tour" },
-  { slug: "food-wine", label: "Food & Wine" },
-  { slug: "culture-city-tours", label: "City tour" },
-  { slug: "culture-artisan-crafts", label: "Artisan crafts" },
-  { slug: "culture-historical-sites", label: "Historical sites" },
-  { slug: "local-events", label: "Local events" },
-  { slug: "adventure", label: "Adventure" },
+  { slug: "boat-tours", label: "Boat tour", labelIt: "Tour in barca" },
+  { slug: "food-wine", label: "Food & Wine", labelIt: "Cibo e vino" },
+  { slug: "culture-city-tours", label: "City tour", labelIt: "Tour della città" },
+  { slug: "culture-artisan-crafts", label: "Artisan crafts", labelIt: "Artigianato" },
+  { slug: "culture-historical-sites", label: "Historical sites", labelIt: "Siti storici" },
+  { slug: "local-events", label: "Local events", labelIt: "Eventi locali" },
+  { slug: "adventure", label: "Adventure", labelIt: "Avventura" },
 ] as const;
 
 type Lang = SiteLang;
@@ -121,20 +121,224 @@ const LABELS = {
   },
 } as const;
 
+type RegionId = "north" | "south" | "west" | "east" | "interlands" | "islands";
+
+const REGION_PATTERNS: Record<RegionId, RegExp> = {
+  north: /\b(north|nord)\b/i,
+  south: /\b(south|sud)\b/i,
+  west: /\b(west|ovest)\b/i,
+  east: /\b(east|est)\b/i,
+  interlands: /\b(interlands|entroterra|centro)\b|(?<!historic\s)(?<!city\s)\bcentre\b/i,
+  islands: /\b(islands|isole)\b/i,
+};
+
+const LABEL_PREFIX = /^(durata|dove|max|min|minimo|fascia oraria|partecipanti|persone|orario|orari|modalit[aà]|tipologia(?:\s+imbarcazione)?|porto di partenza|location|descrizione|foto|consigli utili|destinazioni|destinations|non include|cosa include)\s*:\s*/i;
+
+const INTERNAL_VALUE = /original text|testo originale|possibil[ei]\s+partner|possible\s+partners?/i;
+
+const STOPWORDS = new Set(["north", "south", "west", "east", "nord", "sud", "est", "ovest", "centre", "centro", "interlands", "islands", "isole", "section", "checklist", "possible", "partners", "partner", "experience", "esperienza", "esperienze", "area", "with", "from", "dove", "durata", "min", "max", "modalita", "privata", "condivisa", "shared", "private", "half", "full", "guide", "guida", "mode", "stazzo", "stazzu"]);
+
+export type Unattributable = { id: string; name: string; field: string; value: string; reason: string };
+
+const unattributable: Unattributable[] = [];
+const seenUnattributable = new Set<string>();
+
+function noteUnattributable(item: Unattributable) {
+  const key = `${item.id}|${item.field}|${item.value}`;
+  if (seenUnattributable.has(key)) return;
+  seenUnattributable.add(key);
+  unattributable.push(item);
+}
+
+function regionsIn(value: string): RegionId[] {
+  return (Object.keys(REGION_PATTERNS) as RegionId[]).filter((id) => REGION_PATTERNS[id].test(value));
+}
+
+function assignedRegion(line: string): RegionId | null {
+  const explicit = line.match(/=\s*(north|south|west|east|interlands|islands|centre|centro|nord|sud|est|ovest)\b/i);
+  if (explicit) {
+    const word = explicit[1].toLowerCase();
+    if (word === "centre" || word === "centro") return "interlands";
+    if (word === "nord") return "north";
+    if (word === "sud") return "south";
+    if (word === "est") return "east";
+    if (word === "ovest") return "west";
+    return word as RegionId;
+  }
+  const hits = regionsIn(line);
+  return hits.length === 1 ? hits[0] : null;
+}
+
+function tokens(value: string): string[] {
+  return (value.toLowerCase().match(/[a-zàèéìòù]{5,}/g) ?? []).filter((word) => !STOPWORDS.has(word.normalize("NFD").replace(/\p{M}/gu, "")) && !STOPWORDS.has(word));
+}
+
+function clausesOf(raw: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let depth = 0;
+  const source = raw.replace(/\s*;\s+/g, " / ");
+  for (let i = 0; i < source.length; i += 1) {
+    const ch = source[i];
+    if (ch === "(") depth += 1;
+    if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth === 0 && source.slice(i, i + 3) === " / ") {
+      if (current.trim()) parts.push(current.trim());
+      current = "";
+      i += 2;
+      continue;
+    }
+    current += ch;
+  }
+  if (current.trim()) parts.push(current.trim());
+  return parts;
+}
+
+function stripLabels(value: string): string {
+  let next = value.trim();
+  let prev = "";
+  while (next && next !== prev) {
+    prev = next;
+    next = next.replace(LABEL_PREFIX, "").trim();
+  }
+  return next;
+}
+
+function cleanClauses(raw: string | null | undefined): string[] {
+  if (!raw?.trim()) return [];
+  const out: string[] = [];
+  for (const clause of clausesOf(raw)) {
+    if (INTERNAL_VALUE.test(clause)) continue;
+    const cleaned = stripLabels(clause);
+    if (!cleaned || INTERNAL_VALUE.test(cleaned) || /^[-–—./]+$/.test(cleaned)) continue;
+    if (INTERNAL_VALUE.test(raw) && /^[-–]/.test(cleaned)) continue;
+    const bare = cleaned.replace(/[()]/g, " ").replace(/\b(north|south|west|east|nord|sud|est|ovest|centre|centro|interlands|entroterra|islands|isole)\b/gi, "").replace(/[:\-–]/g, " ").trim();
+    if (!bare || /^(destinazioni|destinations|luoghi|places|location)$/i.test(bare)) continue;
+    if (!out.some((item) => item.toLowerCase() === cleaned.toLowerCase())) out.push(cleaned);
+  }
+  return out;
+}
+
 function text(en: string | null | undefined, it: string | null | undefined, lang: Lang) {
-  const chosen = lang === "it" && it && it.trim() ? it : en;
+  const chosen = lang === "it" ? it : en;
   const value = chosen?.trim();
   return value ? value : null;
 }
 
-function list(en: string[] | null | undefined, it: string[] | null | undefined, lang: Lang) {
-  const chosen = lang === "it" && it && it.some((item) => item.trim()) ? it : en;
-  return (chosen ?? []).map((item) => item.trim()).filter(Boolean);
+type Tagged = { text: string; region: RegionId | null };
+
+function tagClauses(raw: string | null | undefined, basis: string[]): Tagged[] {
+  const clauses = cleanClauses(raw);
+  const tagged = clauses.map((clause) => ({ text: clause, region: assignedRegion(clause) }));
+  const known = new Map<string, RegionId>();
+  for (const line of basis) {
+    const region = assignedRegion(line);
+    if (!region) continue;
+    for (const token of tokens(line)) known.set(token, region);
+  }
+  for (const clause of tagged) {
+    if (clause.region) {
+      for (const token of tokens(clause.text)) known.set(token, clause.region);
+    }
+  }
+  return tagged.map((clause) => {
+    if (clause.region) return clause;
+    const hits = new Set(tokens(clause.text).map((token) => known.get(token)).filter((region): region is RegionId => !!region));
+    return hits.size === 1 ? { ...clause, region: [...hits][0] } : clause;
+  });
 }
 
-function participants(facts: Facts, lang: Lang) {
+function fieldForRegion(en: string | null | undefined, it: string | null | undefined, lang: Lang, region: RegionId, multi: boolean, basis: string[], entry: { id: string; name: string }, field: string): string | null {
+  const raw = text(en, it, lang);
+  if (!raw) return null;
+  if (!multi) {
+    const clauses = cleanClauses(raw);
+    return clauses.length ? clauses.join(" · ") : null;
+  }
+  const tagged = tagClauses(raw, basis);
+  const regionTagged = tagged.some((clause) => clause.region);
+  if (!regionTagged) {
+    if (tagged.length > 1) {
+      noteUnattributable({ id: entry.id, name: entry.name, field, value: raw.trim(), reason: "Several values are joined together and none is marked with a region." });
+      return null;
+    }
+    return tagged[0]?.text ?? null;
+  }
+  const mine = tagged.filter((clause) => clause.region === region).map((clause) => clause.text);
+  for (const clause of tagged) {
+    if (!clause.region) {
+      noteUnattributable({ id: entry.id, name: entry.name, field, value: clause.text, reason: "This part sits beside region-specific values but is not marked with a region." });
+    }
+  }
+  return mine.length ? mine.join(" · ") : null;
+}
+
+type Variant = Block & { label?: string | null; label_it?: string | null };
+type Entry = Block & {
+  id: string;
+  name: string;
+  group: string;
+  group_slug: string;
+  regions?: string[] | null;
+  regions_basis?: string[] | null;
+  variants?: Variant[] | null;
+  image?: string | null;
+  gallery?: string[] | null;
+};
+
+const FACT_KEYS = ["duration", "times", "days", "period", "participants", "location", "meeting_point", "departure_port", "ports", "boat_types", "languages", "ages", "requirements", "what_to_bring", "operator"] as const;
+type FactKey = (typeof FACT_KEYS)[number];
+
+type Scope = {
+  region: RegionId;
+  multi: boolean;
+  basis: string[];
+  entry: { id: string; name: string };
+  covered: Set<string>;
+};
+
+const entries = data.experiences as unknown as Entry[];
+
+function displayClause(clause: Tagged): string {
+  return clause.region ? clause.text.replace(/^(north|south|west|east|nord|sud|est|ovest|centre|centro|interlands|islands|isole)\s*:\s*/i, "").trim() : clause.text;
+}
+
+function valueFor(en: string | null | undefined, it: string | null | undefined, lang: Lang, scope: Scope, field: string, splitByRegion: boolean): string | null {
+  const raw = text(en, it, lang);
+  if (!raw || scope.covered.has(field)) return null;
+  const tagged = tagClauses(raw, scope.basis);
+  if (!tagged.length) return null;
+  const regionTagged = tagged.some((clause) => clause.region);
+  const joined = tagged.map((clause) => clause.text).join(" · ");
+  if (!scope.multi || !splitByRegion || !regionTagged) {
+    if (scope.multi && regionsIn(joined).length > 1) {
+      noteUnattributable({ id: scope.entry.id, name: scope.entry.name, field, value: raw.trim(), reason: "The text names more than one region and cannot be split between them." });
+      return null;
+    }
+    return joined || null;
+  }
+  for (const clause of tagged) {
+    if (!clause.region) {
+      noteUnattributable({ id: scope.entry.id, name: scope.entry.name, field, value: clause.text, reason: "This part sits beside region-specific values but is not marked with a region." });
+    }
+  }
+  const mine = tagged.filter((clause) => clause.region === scope.region).map(displayClause).filter(Boolean);
+  return mine.length ? mine.join(" · ") : null;
+}
+
+function participantValue(facts: Facts, lang: Lang, scope: Scope): string | null {
+  if (scope.covered.has("participants")) return null;
   const written = text(facts.participants, facts.participants_it, lang);
-  if (written) return written;
+  const clauses = written ? cleanClauses(written) : [];
+  const onlyRange = clauses.length > 0 && clauses.length <= 2 && clauses.every((clause) => /^(min|max)\b/i.test(clause) || /^\d+$/.test(clause));
+  if (onlyRange && (facts.participants_min != null || facts.participants_max != null)) {
+    const min = facts.participants_min;
+    const max = facts.participants_max;
+    if (min != null && max != null) return `Min ${min}, max ${max}`;
+    if (min != null) return `Min ${min}`;
+    return max != null ? `Max ${max}` : null;
+  }
+  if (written) return valueFor(facts.participants, facts.participants_it, lang, scope, "participants", true);
   const min = facts.participants_min;
   const max = facts.participants_max;
   if (min != null && max != null) return `Min ${min}, max ${max}`;
@@ -143,14 +347,50 @@ function participants(facts: Facts, lang: Lang) {
   return null;
 }
 
-function bodyFrom(block: Block, lang: Lang): DetailBody {
+function listFor(en: string[] | null | undefined, it: string[] | null | undefined, lang: Lang, scope: Scope, field: string): string[] {
+  const chosen = (lang === "it" ? it : en)?.filter((item) => item.trim() && !INTERNAL_VALUE.test(item)) ?? [];
+  const anyRegion = chosen.some((item) => assignedRegion(item));
+  const out: string[] = [];
+  for (const item of chosen) {
+    const region = assignedRegion(item);
+    if (scope.multi && region && region !== scope.region) continue;
+    if (scope.multi && !region && anyRegion) {
+      noteUnattributable({ id: scope.entry.id, name: scope.entry.name, field, value: item.trim(), reason: "This item sits beside region-specific items but is not marked with a region." });
+      continue;
+    }
+    const cleaned = cleanClauses(item).join(" · ");
+    if (cleaned) out.push(cleaned);
+  }
+  return out;
+}
+
+function otherRows(block: Block, lang: Lang, scope: Scope) {
+  const rows: { label: string; value: string }[] = [];
+  for (const row of block.other ?? []) {
+    const label = row.label.trim();
+    const value = text(row.value, row.value_it, lang);
+    if (!label || !value) continue;
+    if (/original|unlabelled|partner|internal|data gap/i.test(label) || INTERNAL_VALUE.test(value)) continue;
+    if (/to be (developed|inserted|filled)|da (sviluppare|inserire|compilare)/i.test(value)) continue;
+    const tagged = tagClauses(value, scope.basis);
+    if (scope.multi && tagged.length > 1 && !tagged.some((clause) => clause.region)) {
+      noteUnattributable({ id: scope.entry.id, name: scope.entry.name, field: label, value: value.trim(), reason: "Several values are joined together and none is marked with a region." });
+      continue;
+    }
+    const shown = valueFor(row.value, row.value_it, lang, scope, label, true);
+    if (shown) rows.push({ label, value: shown });
+  }
+  return rows;
+}
+
+function bodyFrom(block: Block, lang: Lang, scope: Scope): DetailBody {
   const L = LABELS[lang];
   const facts = block.facts;
   const rows: FactRow[] = [];
   if (facts) {
-    const times = text(facts.times, facts.times_it, lang);
-    const days = text(facts.days, facts.days_it, lang);
-    const period = text(facts.period, facts.period_it, lang);
+    const times = valueFor(facts.times, facts.times_it, lang, scope, "times", true);
+    const days = valueFor(facts.days, facts.days_it, lang, scope, "days", true);
+    const period = valueFor(facts.period, facts.period_it, lang, scope, "period", true);
     if (times) rows.push({ icon: "clock", label: L.times, value: [times, days, period].filter(Boolean).join(" · ") });
     else {
       if (days) rows.push({ icon: "calendar", label: L.days, value: days });
@@ -159,36 +399,34 @@ function bodyFrom(block: Block, lang: Lang): DetailBody {
     const add = (icon: FactRow["icon"], label: string, value: string | null) => {
       if (value) rows.push({ icon, label, value });
     };
-    add("timer", L.duration, text(facts.duration, facts.duration_it, lang));
-    add("users", L.participants, participants(facts, lang));
-    add("globe", L.languages, text(facts.languages, facts.languages_it, lang));
-    add("users", L.ages, text(facts.ages, facts.ages_it, lang));
-    add("pin", L.location, text(facts.location, facts.location_it, lang));
-    add("pin", L.meeting, text(facts.meeting_point, facts.meeting_point_it, lang));
-    add("pin", L.departure, text(facts.departure_port, facts.departure_port_it, lang));
-    add("pin", L.ports, text(facts.ports, facts.ports_it, lang));
-    add("check", L.boats, text(facts.boat_types, facts.boat_types_it, lang));
-    add("check", L.requirements, text(facts.requirements, facts.requirements_it, lang));
-    add("check", L.bring, text(facts.what_to_bring, facts.what_to_bring_it, lang));
-    add("users", L.operator, text(facts.operator, facts.operator_it, lang));
+    add("timer", L.duration, valueFor(facts.duration, facts.duration_it, lang, scope, "duration", true));
+    add("users", L.participants, participantValue(facts, lang, scope));
+    add("globe", L.languages, valueFor(facts.languages, facts.languages_it, lang, scope, "languages", false));
+    add("users", L.ages, valueFor(facts.ages, facts.ages_it, lang, scope, "ages", false));
+    add("pin", L.location, valueFor(facts.location, facts.location_it, lang, scope, "location", true));
+    add("pin", L.meeting, valueFor(facts.meeting_point, facts.meeting_point_it, lang, scope, "meeting_point", true));
+    add("pin", L.departure, valueFor(facts.departure_port, facts.departure_port_it, lang, scope, "departure_port", true));
+    add("pin", L.ports, valueFor(facts.ports, facts.ports_it, lang, scope, "ports", true));
+    add("check", L.boats, valueFor(facts.boat_types, facts.boat_types_it, lang, scope, "boat_types", false));
+    add("check", L.requirements, valueFor(facts.requirements, facts.requirements_it, lang, scope, "requirements", false));
+    add("check", L.bring, valueFor(facts.what_to_bring, facts.what_to_bring_it, lang, scope, "what_to_bring", false));
+    add("users", L.operator, valueFor(facts.operator, facts.operator_it, lang, scope, "operator", true));
   }
-  const lead = text(block.short_description, block.short_description_it, lang);
-  const prose = text(block.text, block.text_it, lang);
-  const mode = text(block.mode, block.mode_it, lang);
+  const lead = valueFor(block.short_description, block.short_description_it, lang, scope, "short_description", false);
+  const prose = valueFor(block.text, block.text_it, lang, scope, "text", false);
+  const mode = valueFor(block.mode, block.mode_it, lang, scope, "mode", false);
   return {
     lead,
     extra: prose && prose !== lead ? prose : null,
     modeLabel: mode ? L.mode : null,
     mode,
     facts: rows,
-    included: list(block.included, block.included_it, lang),
-    notIncluded: list(block.not_included, block.not_included_it, lang),
-    itinerary: list(block.itinerary, block.itinerary_it, lang),
-    options: list(block.options, block.options_it, lang),
-    notes: list(block.notes, block.notes_it, lang),
-    other: (block.other ?? [])
-      .map((row) => ({ label: row.label.trim(), value: text(row.value, row.value_it, lang) ?? "" }))
-      .filter((row) => row.label && row.value),
+    included: listFor(block.included, block.included_it, lang, scope, "included"),
+    notIncluded: listFor(block.not_included, block.not_included_it, lang, scope, "not_included"),
+    itinerary: listFor(block.itinerary, block.itinerary_it, lang, scope, "itinerary"),
+    options: listFor(block.options, block.options_it, lang, scope, "options"),
+    notes: listFor(block.notes, block.notes_it, lang, scope, "notes"),
+    other: otherRows(block, lang, scope),
   };
 }
 
@@ -199,16 +437,74 @@ function hasBody(body: DetailBody) {
   );
 }
 
+function variantHas(variant: Variant, key: FactKey) {
+  const facts = variant.facts;
+  if (!facts) return false;
+  if (key === "participants") return Boolean(facts.participants || facts.participants_it || facts.participants_min != null || facts.participants_max != null);
+  return Boolean(facts[key] || facts[`${key}_it` as keyof Facts]);
+}
+
+function variantRegion(variant: Variant, entry: Entry): RegionId | null {
+  const regions = (entry.regions ?? []) as RegionId[];
+  const blob = [variant.label, variant.label_it, variant.facts?.location, variant.facts?.location_it].filter(Boolean).join(" \n ");
+  const hits = regionsIn(blob).filter((id) => regions.includes(id));
+  if (hits.length === 1) return hits[0];
+  const placeHits = new Set<RegionId>();
+  for (const line of entry.regions_basis ?? []) {
+    const region = assignedRegion(line);
+    if (!region || !regions.includes(region)) continue;
+    const lineTokens = new Set(tokens(line));
+    if (tokens(blob).some((token) => lineTokens.has(token))) placeHits.add(region);
+  }
+  if (placeHits.size === 1) return [...placeHits][0];
+  if (regions.length === 1) return regions[0];
+  return null;
+}
+
+function variantLabel(variant: Variant, lang: Lang) {
+  const raw = text(variant.label, variant.label_it, lang);
+  const cleaned = raw ? cleanClauses(raw).join(" · ") : "";
+  if (cleaned) return cleaned;
+  const place = text(variant.facts?.location, variant.facts?.location_it, lang);
+  const location = place ? cleanClauses(place).join(" · ") : "";
+  return location || null;
+}
+
+const PAGE_REGIONS: RegionId[] = ["north", "south", "west", "east", "interlands", "islands"];
+
 export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
+  const page = region as RegionId;
   const labels = LABELS[lang];
   const base = data._meta.image_base_path;
-  return data.experiences
-    .filter((item) => (item.regions ?? []).includes(region))
+  return entries
+    .filter((item) => (item.regions ?? []).includes(page))
     .map((item) => {
-      const category = EXPERIENCE_GROUPS.find((group) => group.slug === item.group_slug)?.label ?? item.group;
-      const variants = (item.variants ?? [])
-        .map((variant) => ({ label: text(variant.label, variant.label_it, lang) ?? variant.label, body: bodyFrom(variant, lang) }))
-        .filter((variant) => variant.label && hasBody(variant.body));
+      const group = EXPERIENCE_GROUPS.find((entry) => entry.slug === item.group_slug);
+      const category = (lang === "it" ? group?.labelIt : group?.label) ?? item.group;
+      const multi = (item.regions ?? []).length > 1;
+      const basis = item.regions_basis ?? [];
+      const scopeFor = (covered: Set<string>): Scope => ({ region: page, multi, basis, entry: { id: item.id, name: item.name }, covered });
+      const shown = (item.variants ?? []).flatMap((variant) => {
+        const where = variantRegion(variant, item);
+        if (!where) {
+          noteUnattributable({
+            id: item.id,
+            name: item.name,
+            field: "variant",
+            value: [variant.label, variant.label_it].filter(Boolean).join(" / "),
+            reason: "The variant does not say which region it belongs to.",
+          });
+          return [];
+        }
+        if (where !== page) return [];
+        const label = variantLabel(variant, lang);
+        const body = bodyFrom(variant, lang, scopeFor(new Set()));
+        return label && hasBody(body) ? [{ label, body }] : [];
+      });
+      const covered = new Set<string>();
+      for (const variant of item.variants ?? []) {
+        for (const key of FACT_KEYS) if (variantHas(variant, key)) covered.add(key);
+      }
       return {
         title: item.name,
         category,
@@ -222,13 +518,27 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
           notes: labels.notes,
           gallery: labels.gallery,
         },
-        body: bodyFrom(item, lang),
-        variants,
+        body: bodyFrom(item, lang, scopeFor(covered)),
+        variants: shown,
       };
     });
 }
 
 export function groupsFor(cards: ExperienceCard[]) {
   const present = new Set(cards.map((card) => card.category));
-  return EXPERIENCE_GROUPS.filter((group) => present.has(group.label)).map((group) => ({ title: group.label }));
+  return EXPERIENCE_GROUPS.flatMap((group) => {
+    if (present.has(group.label)) return [{ title: group.label }];
+    if (present.has(group.labelIt)) return [{ title: group.labelIt }];
+    return [];
+  });
+}
+
+export function collectAttributionGaps(): Unattributable[] {
+  unattributable.length = 0;
+  seenUnattributable.clear();
+  for (const region of PAGE_REGIONS) {
+    cardsForRegion(region, "en");
+    cardsForRegion(region, "it");
+  }
+  return unattributable;
 }

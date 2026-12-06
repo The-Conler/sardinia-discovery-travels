@@ -2,6 +2,7 @@
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { siteZoom } from "../../siteZoom";
+import { useSiteLang } from "../../siteLang";
 
 type Experience = { title: string };
 export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
@@ -103,9 +104,10 @@ function Line({ name, className }: { name: LineName; className?: string }) {
 }
 
 function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: ExperienceCard; active: boolean; saved: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void }) {
+  const lang = useSiteLang();
   return (
     <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}`}>
-      {h.image ? <img src={h.image} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">Photo coming soon</p>}
+      {h.image ? <img src={h.image} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
       <div className="north-split-shade" />
       {/* The whole card selects it; the heart sits above this button. */}
       <button type="button" className="north-split-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
@@ -174,6 +176,9 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
   const [tab, setTab] = useState<Tab>(tabs[0]?.[0] ?? "gallery");
   const active = tabs.some(([id]) => id === tab) ? tab : tabs[0]?.[0];
   const chosen = h.variants[variant] ?? h.variants[0];
+  const lang = useSiteLang();
+  const ask = lang === "it" ? "Chiedi di questa" : "Ask about this";
+  const availability = lang === "it" ? "Vedi disponibilità" : "View availability";
   return (
     <aside className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
       {onClose && (
@@ -190,7 +195,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {ghost && <img src={ghost} alt="" className="nsp-ghost" />}
             </button>
           ) : (
-            <p className="north-split-ph">Photo coming soon</p>
+            <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>
           )}
           {n > 1 && <>
             <button type="button" className="nsp-arrow prev" onClick={() => step(-1)} aria-label="Previous photo"><Line name="left" /></button>
@@ -233,9 +238,11 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
       )}
       {h.variants.length > 0 && chosen && (
         <div className="nsp-mid">
-          <div className="nsp-tabs" role="tablist" aria-label="Variants">
-            {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="nsp-tab" onClick={() => setVariant(i)}>{item.label}</button>)}
-          </div>
+          {h.variants.length > 1 && (
+            <div className="nsp-tabs" role="tablist" aria-label="Variants">
+              {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="nsp-tab" onClick={() => setVariant(i)}>{item.label}</button>)}
+            </div>
+          )}
           <BodyCopy body={chosen.body} />
           <BulletList items={chosen.body.included} />
           <BulletList items={chosen.body.notIncluded} />
@@ -249,8 +256,8 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         </div>
       )}
       <div data-anim className="nsp-foot">
-        <a className="nsp-reserve" href="/contact">Ask about this <Line name="arrow" /></a>
-        <a className="nsp-avail" href="/contact"><Line name="calendar" /> View availability</a>
+        <a className="nsp-reserve" href="/contact">{ask} <Line name="arrow" /></a>
+        <a className="nsp-avail" href="/contact"><Line name="calendar" /> {availability}</a>
       </div>
       </div>
       {lightbox !== null && n > 0 && typeof document !== "undefined" && <Lightbox images={gallery} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
