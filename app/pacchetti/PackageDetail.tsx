@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { HIcon } from "../hotels/icons";
 import { PK } from "./copy";
-import { THEMES, ZONES, formatEuro } from "./packages";
+import { COMING_SOON, THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 
@@ -17,13 +17,14 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const zone = ZONES.find((z) => z.id === pkg.zone)?.[lang] ?? "";
   const contact = `/contact?package=${pkg.slug}&lang=${lang}`;
   const length = t.nights(pkg.days, pkg.nights);
-  const price = formatEuro(pkg.priceFrom);
+  const price = packagePrice(pkg.priceFrom);
+  const fare = pkg.priceFrom == null;
   const stats = [
     { icon: "clock", label: t.duration, value: length },
-    { icon: "pin", label: t.zone, value: zone },
+    zone ? { icon: "pin", label: t.zone, value: zone } : null,
     { icon: "compass", label: t.theme, value: theme },
-    { icon: "wallet", label: t.from, value: price },
-  ];
+    { icon: "wallet", label: fare ? t.per : t.from, value: price },
+  ].filter((x): x is { icon: string; label: string; value: string } => !!x);
 
   return (
     <div className="ht-page or-page or-tour pk-tour">
@@ -37,12 +38,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             <HIcon name="arrowLeft" size={16} />
             {t.nav}
           </a>
-          <p className="or-card-type">{t.example}</p>
+          {pkg.example ? <p className="or-card-type">{t.example}</p> : null}
           <h1 id="pk-title" className="ort-title">{copy.title}</h1>
           <p className="ort-lead">{copy.intro}</p>
+          {copy.notes?.length ? <ul className="or-chips">{copy.notes.map((note) => <li key={note}>{note}</li>)}</ul> : null}
           <ul className="or-chips">
             <li><HIcon name="clock" size={16} />{length}</li>
-            <li><HIcon name="pin" size={16} />{zone}</li>
+            {zone ? <li><HIcon name="pin" size={16} />{zone}</li> : null}
             <li><HIcon name="compass" size={16} />{theme}</li>
           </ul>
           <div className="ort-actions">
@@ -57,15 +59,18 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       <section className="ht-section ort-info">
         <div className="ht-inner">
           <div className="ort-overview">
-            <p className="ort-info-lead">{copy.intro}</p>
+            <div>
+              <p className="ort-info-lead">{copy.intro}</p>
+              {copy.notes?.length ? <ul className="ort-list">{copy.notes.map((note) => <li key={note}><span><strong>{note}</strong></span></li>)}</ul> : null}
+            </div>
             <aside className="ort-tile">
-              <p className="or-card-type">{t.example}</p>
+              {pkg.example ? <p className="or-card-type">{t.example}</p> : null}
               <p className="or-bar-value">
                 <span>{t.per}</span>
-                <strong>{t.from} {price}</strong>
+                <strong>{fare ? price : `${t.from} ${price}`}</strong>
               </p>
-              <p className="ort-info-sub">{length} · {zone}</p>
-              <p className="ort-info-sub">{t.priceNote}</p>
+              <p className="ort-info-sub">{[length, zone].filter(Boolean).join(" · ")}</p>
+              {pkg.example ? <p className="ort-info-sub">{t.priceNote}</p> : null}
               <a className="or-ty-home" href={contact}>
                 {t.request}
                 <HIcon name="arrowRight" size={16} />
@@ -73,7 +78,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             </aside>
           </div>
 
-          <ul className="ort-stats" style={{ gridTemplateColumns: "repeat(4, minmax(0, 1fr))" }}>
+          <ul className="ort-stats" style={{ gridTemplateColumns: `repeat(${stats.length}, minmax(0, 1fr))` }}>
             {stats.map((x) => (
               <li key={x.label} className="ort-stat">
                 <span className="ort-stat-icon"><HIcon name={x.icon} size={20} /></span>
@@ -136,17 +141,17 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <div className="ort-rule" />
 
           <section aria-labelledby="pk-dates">
-            <h2 id="pk-dates" className="ht-title ort-h2 ort-h2--sm">{t.dates}</h2>
-            <ul className="ort-list">
+            <h2 id="pk-dates" className="ht-title ort-h2 ort-h2--sm">{pkg.example ? t.dates : pkg.dates.map((d) => d[lang]).join(", ")}</h2>
+            {pkg.example ? <ul className="ort-list">
               {pkg.dates.map((d) => (
                 <li key={d.en}>
                   <span className="ort-row-icon"><HIcon name="calendar" size={18} /></span>
                   <span><strong>{d[lang]}</strong></span>
                 </li>
               ))}
-            </ul>
-            <p className="ort-info-lead">{t.from} {price} {t.per}</p>
-            <p className="ort-info-sub">{t.priceNote}</p>
+            </ul> : null}
+            <p className="ort-info-lead">{fare ? `${price} ${t.per}` : `${t.from} ${price} ${t.per}`}</p>
+            {pkg.example ? <p className="ort-info-sub">{t.priceNote}</p> : null}
           </section>
         </div>
       </section>

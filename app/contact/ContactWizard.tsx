@@ -196,7 +196,7 @@ function PackageChosen({ slug }: { slug: string }) {
   return (
     <label className="ct-package">
       <span>{PK[lang].chosen}</span>
-      <input readOnly value={`${pkg[lang].title} (${PK[lang].example})`} />
+      <input readOnly value={pkg.example ? `${pkg[lang].title} (${PK[lang].example})` : pkg[lang].title} />
     </label>
   );
 }

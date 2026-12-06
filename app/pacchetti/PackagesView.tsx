@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand, formatEuro } from "./packages";
+import { COMING_SOON, DURATIONS, PACKAGES, THEMES, ZONES, durationBand, formatEuro } from "./packages";
 import type { DurationId, SamplePackage, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HIcon } from "../hotels/icons";
@@ -377,8 +377,8 @@ const CHIPS: Record<ThemeId, { icon: string; it: string; en: string }[]> = {
   ],
 };
 
-function euroMark(amount: number) {
-  return `€${formatEuro(amount).replace(/\s*€$/, "")}`;
+function euroMark(amount: number | null) {
+  return amount == null ? COMING_SOON : `€${formatEuro(amount).replace(/\s*€$/, "")}`;
 }
 
 const TICKET_NAME: Record<string, { it: string; en: string }> = {
@@ -427,28 +427,30 @@ function DealCard({ pkg, lang, saved, onSave }: { pkg: SamplePackage; lang: "it"
   const t = PK[lang];
   const copy = pkg[lang];
   const zone = ZONES.find((z) => z.id === pkg.zone)?.[lang] ?? "";
+  const when = [t.nights(pkg.days, pkg.nights), zone].filter(Boolean).join(", ");
   return (
     <article className="ht-card" role="listitem" aria-label={copy.title}>
       <img className="ht-card-img" src={pkg.images[0]} alt="" loading="lazy" decoding="async" draggable={false} style={{ objectPosition: CARD_FOCUS[pkg.slug] ?? "center" }} />
       <div className="ht-card-shade" aria-hidden="true" />
       <div className="ht-card-top">
-        <span className="pk-badge">{t.example}</span>
+        {pkg.example ? <span className="pk-badge">{t.example}</span> : <span />}
         <button type="button" className={`ht-heart${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={lang === "it" ? `Salva ${copy.title}` : `Save ${copy.title}`} onClick={onSave}>
           <HIcon name="heart" size={13} />
         </button>
       </div>
       <div className="ht-card-body">
         <h3 className="ht-card-title">{copy.title}</h3>
-        <p className="ht-card-meta"><HIcon name="clock" size={16} />{t.nights(pkg.days, pkg.nights)}, {zone}</p>
+        <p className="ht-card-meta"><HIcon name="clock" size={16} />{copy.notes?.[0] ?? when}</p>
+        {copy.notes?.slice(1).map((note) => <p className="ht-card-meta" key={note}>{note}</p>)}
         <p className="ht-card-text">{copy.intro}</p>
-        <ul className="ht-amen">
+        {pkg.example ? <ul className="ht-amen">
           {CHIPS[pkg.theme].map((chip) => (
             <li key={chip.icon}><HIcon name={chip.icon} size={12} />{chip[lang]}</li>
           ))}
-        </ul>
+        </ul> : null}
         <div className="pk-card-foot">
           <p className="ht-price">
-            <span className="ht-price-from">{t.from}</span>
+            {pkg.priceFrom != null ? <span className="ht-price-from">{t.from}</span> : null}
             <strong>{euroMark(pkg.priceFrom)}</strong>
             <span className="ht-price-night">/{lang === "it" ? "persona" : "person"}</span>
           </p>
@@ -471,8 +473,8 @@ function PackageCard({ pkg, lang }: { pkg: SamplePackage; lang: "it" | "en" }) {
       <div className="pk-ticket-lower">
         <h3>{TICKET_NAME[pkg.slug]?.[lang] ?? copy.title}</h3>
         <p className="pk-ticket-when"><HIcon name="calendar" size={14} />{t.nights(pkg.days, pkg.nights)}</p>
-        <p className="pk-ticket-from">{t.from}</p>
-        <p className="pk-ticket-price">{formatEuro(pkg.priceFrom)}</p>
+        {pkg.priceFrom != null ? <p className="pk-ticket-from">{t.from}</p> : null}
+        <p className="pk-ticket-price">{pkg.priceFrom == null ? COMING_SOON : formatEuro(pkg.priceFrom)}</p>
         <p className="pk-ticket-per">{t.per}</p>
         <a className="pk-ticket-cta" href={`/pacchetti/${pkg.slug}`}>
           {t.discover}

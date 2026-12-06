@@ -12,21 +12,24 @@ export type DurationId = "short" | "mid" | "long";
 export type PackageCopy = {
   title: string;
   intro: string;
+  /** Extra lines that belong to this trip, shown as written. */
+  notes?: string[];
   days: { title: string; text: string }[];
   included: string[];
   excluded: string[];
 };
 
 export type SamplePackage = {
-  /** EXAMPLE: this flag stays true until a real trip replaces the sample. */
-  example: true;
+  /** False for a real trip. Example trips keep the example badge. */
+  example: boolean;
   slug: string;
   theme: ThemeId;
-  zone: ZoneId;
+  /** Null when the trip is not one of the five areas. */
+  zone: ZoneId | null;
   days: number;
   nights: number;
-  /** EXAMPLE price in euros. Not a real fare. */
-  priceFrom: number;
+  /** Null when the fare is not published yet. */
+  priceFrom: number | null;
   /** Local site images only. */
   images: string[];
   /** EXAMPLE date ranges. Not real departures. */
@@ -247,14 +250,99 @@ export const PACKAGES: SamplePackage[] = [
       excluded: ["Lunches and dinners", "Shopping", "Flights"],
     },
   },
+  {
+    example: false,
+    slug: "pacchetto-carnevale",
+    theme: "cultura",
+    zone: null,
+    days: 8,
+    nights: 7,
+    priceFrom: null,
+    images: ["/pacchetti/carnevale-placeholder.png"],
+    dates: [
+      { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
+    ],
+    it: {
+      title: "Pacchetto Carnevale",
+      intro: "Un tour dedicato alla scoperta delle 3 principali tipologie di carnevale che viene vissuto in Sardegna: Carnevale di Tempio, la Sartiglia e il Carnevale Barbaricino. Durante le giornate saranno previste ulteriori attività extra e tour personalizzati a tema culturale ed enogastronomico, come la visita al sito archeologico di Tharros e di Mont'e Prama, un'esperienza legata alla lavorazione del formaggio sardo e due pranzi tipici tradizionali, in aggiunta, chiaramente, alla partecipazione ai tre eventi nelle tre città del carnevale.",
+      notes: [
+        "8 giorni (7 notti) – dal 3 al 10 febbraio 2027",
+        "Gruppo privato (12 persone)",
+        "Prenotazione in camera doppia con colazione inclusa",
+      ],
+      days: [
+        { title: "3 febbraio", text: "Arrivo del gruppo all'aeroporto di Olbia e accoglienza da parte della guida. Trasferimento verso l'hotel Tramas di Olbia. In serata sarà prevista una cena di benvenuto, dove verrà illustrato con maggiori dettagli tutto l'itinerario dei giorni successivi." },
+        { title: "4 febbraio – Carnevale di Tempio", text: "Partenza da Olbia direzione Tempio e visita della città nella mattinata. A seguire pranzo tipico e poi sfilata dei carri allegorici del Giovedì Grasso. Terminata la sfilata, rientro ad Olbia." },
+        { title: "5 febbraio", text: "Partenza direzione Oristano. Arrivo in hotel e sistemazione. Nel pomeriggio visita al sito archeologico di Tharros con visita guidata, a fine visita rientro ad Oristano." },
+        { title: "6 febbraio", text: "Partenza verso Cabras, visita al sito archeologico di Mont'e Prama e museo dei Giganti. A seguire pranzo tipico in un ittiturismo. Primo pomeriggio, rientro a Oristano e tempo libero in città." },
+        { title: "7 febbraio – La Sartiglia", text: "Intera giornata dedicata a vivere l'esperienza della Sartiglia. Saranno previsti dei posti a sedere in tribuna per ammirare la corsa alla stella." },
+        { title: "8 febbraio", text: "Partenza in direzione Seulo per esperienza dedicata alla lavorazione del formaggio con pranzo tipico a seguire. Nel pomeriggio si proseguirà verso Dorgali." },
+        { title: "9 febbraio – Carnevale Barbaricino", text: "Partenza in direzione Mamoiada per assistere alla sfilata delle maschere tradizionali. Pranzo libero e poi nel pomeriggio, proseguimento verso Ottana per continuare l'esperienza dedicata alle maschere tradizionali. Tardo pomeriggio, rientro a Dorgali." },
+        { title: "10 febbraio", text: "Rientro verso Olbia per volo di rientro." },
+      ],
+      included: [
+        "7 notti in camera doppia (matrimoniale o 2 letti singoli) – colazione inclusa",
+        "Minibus con autista dedicato",
+        "Tour leader – guida dedicata",
+        "Biglietti di ingresso a tutte le esperienze",
+        "2 pranzi tipici",
+        "Esperienza formaggi",
+      ],
+      excluded: [
+        "Tasse di soggiorno",
+        "Eventuali esperienze extra (su richiesta)",
+        "Tutto quello non presente nella sezione \"Incluso\"",
+      ],
+    },
+    en: {
+      title: "Carnival package",
+      intro: "A tour devoted to the three main kinds of carnival lived in Sardinia: the Carnival of Tempio, the Sartiglia and the Carnevale Barbaricino. During the days there will be further extra activities and tailored tours on culture and food and wine, such as a visit to the archaeological site of Tharros and of Mont'e Prama, an experience of Sardinian cheese making and two traditional typical lunches, in addition, of course, to taking part in the three events in the three carnival towns.",
+      notes: [
+        "8 days (7 nights) – from 3 to 10 February 2027",
+        "Private group (12 people)",
+        "Double room booking with breakfast included",
+      ],
+      days: [
+        { title: "3 February", text: "The group arrives at Olbia airport and is met by the guide. Transfer to the Hotel Tramas in Olbia. In the evening a welcome dinner is planned, where the itinerary of the following days will be explained in more detail." },
+        { title: "4 February – Carnival of Tempio", text: "Departure from Olbia toward Tempio and a visit of the town in the morning. Then a typical lunch and the parade of floats of Giovedì Grasso. After the parade, return to Olbia." },
+        { title: "5 February", text: "Departure toward Oristano. Arrival at the hotel and check-in. In the afternoon a visit to the archaeological site of Tharros with a guided visit; at the end of the visit, return to Oristano." },
+        { title: "6 February", text: "Departure toward Cabras, visit to the archaeological site of Mont'e Prama and the Museo dei Giganti. Then a typical lunch at an ittiturismo. Early afternoon, return to Oristano and free time in town." },
+        { title: "7 February – The Sartiglia", text: "The whole day is given to the Sartiglia. Seats in the stands are planned, to watch the corsa alla stella." },
+        { title: "8 February", text: "Departure toward Seulo for a cheese-making experience, followed by a typical lunch. In the afternoon, continue toward Dorgali." },
+        { title: "9 February – Carnevale Barbaricino", text: "Departure toward Mamoiada to see the parade of traditional masks. Lunch is free, then in the afternoon continue toward Ottana to go on with the traditional masks. Late afternoon, return to Dorgali." },
+        { title: "10 February", text: "Return toward Olbia for the flight home." },
+      ],
+      included: [
+        "7 nights in a double room (double bed or 2 single beds) – breakfast included",
+        "Minibus with a dedicated driver",
+        "Tour leader – dedicated guide",
+        "Entrance tickets to all the experiences",
+        "2 typical lunches",
+        "Cheese experience",
+      ],
+      excluded: [
+        "Tourist taxes",
+        "Any extra experiences (on request)",
+        "Everything that is not in the \"Included\" section",
+      ],
+    },
+  },
 ];
 
 export function packageBySlug(slug: string) {
   return PACKAGES.find((p) => p.slug === slug);
 }
 
-/** English title plus the example mark, for the request summary. */
+/** Shown wherever a package has no published fare. */
+export const COMING_SOON = "Coming soon";
+
+export function packagePrice(amount: number | null) {
+  return amount == null ? COMING_SOON : formatEuro(amount);
+}
+
+/** English title, with the example mark only on example trips. */
 export function packageLabel(slug: string) {
   const pkg = packageBySlug(slug);
-  return pkg ? `${pkg.en.title} (example)` : "";
+  if (!pkg) return "";
+  return pkg.example ? `${pkg.en.title} (example)` : pkg.en.title;
 }
