@@ -400,8 +400,7 @@
   .north-discovery--hero .north-discovery-heading h1{font-size:46px}
   .north-discovery--hero .north-discovery-heading>p:last-child{font-size:17px;margin-top:6px}
   .north-discovery--hero .north-cat-label{font-size:11px;margin-bottom:10px}
-  .north-discovery--hero .north-categories{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity;margin:0 -16px 28px;padding:2px 16px 4px;scroll-padding:0 16px}
-  .north-discovery--hero .north-categories::-webkit-scrollbar{display:none}
+  .north-discovery--hero .north-categories{flex-wrap:wrap;overflow:visible;margin:0 0 20px;padding:0 56px 0 0;gap:8px}
   .north-discovery--hero .north-category{height:40px;padding:0 16px;scroll-snap-align:start}
   .north-discovery--hero .north-results-heading h2{font-size:23px}
   .north-view-all{font-size:14px}
@@ -630,7 +629,8 @@
   .nsp-checks li{gap:6px;font-size:12px}
 }
 @media (max-width:640px){
-  .north-split-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scroll-padding:0 16px}
+  .north-split-list{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x mandatory;margin:0 52px 0 -16px;padding:0 12px 8px 16px;scroll-padding:0 16px}
+  .north-split-card>img{object-position:center 42%}
   .north-split-list::-webkit-scrollbar{display:none}
   .north-split-card{scroll-snap-align:start;aspect-ratio:4/3}
   .north-discovery--hero .north-split .north-results-heading{margin-bottom:14px}
