@@ -15,7 +15,7 @@ import { Fragment, useState, type ReactNode } from "react";
 //  - that each part is booked with local partners (step 3).
 // All names in the small mock screens (Emma, Marco) are example names.
 
-export type BookingIcon = "calendar" | "users" | "plane" | "send" | "compass" | "chat" | "clock" | "tag" | "check" | "card" | "file" | "car" | "phone" | "pin";
+export type BookingIcon = "calendar" | "users" | "plane" | "send" | "compass" | "chat" | "clock" | "tag" | "check" | "card" | "coins" | "file" | "car" | "phone" | "pin";
 
 export function BookingIco({ kind }: { kind: BookingIcon }) {
   const p = { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -29,6 +29,7 @@ export function BookingIco({ kind }: { kind: BookingIcon }) {
     case "clock": return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>;
     case "tag": return <svg {...p}><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z" /><circle cx="7.5" cy="7.5" r=".5" /></svg>;
     case "card": return <svg {...p}><rect width="20" height="14" x="2" y="5" rx="2" /><path d="M2 10h20" /></svg>;
+    case "coins": return <svg {...p}><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></svg>;
     case "file": return <svg {...p}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m9 15 2 2 4-4" /></svg>;
     case "car": return <svg {...p}><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg>;
     case "phone": return <svg {...p}><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>;

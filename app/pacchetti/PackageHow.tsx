@@ -18,58 +18,55 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
   const duration = t.nights(pkg.days, pkg.nights);
   const dates = pkg.dates[0]?.[lang] ?? "";
   const price = `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}`;
+  const priceShort = `${t.from} ${packagePrice(pkg.priceFrom)}`;
   const chosen = pkg.example ? `${copy.title} (${t.example})` : copy.title;
   const [choose, request, plan] = t.whyItems;
-  const tones = ["teal", "cyan", "sand"] as const;
+  const tones = ["teal", "teal", "sand"] as const;
 
   const steps: BookingStep[] = [
     {
       n: "1",
       title: choose.title,
       line: choose.line,
-      peek: "compass",
       text: choose.text,
       checks: [
         { icon: "calendar", tone: "teal", label: `${t.duration}: ${duration}` },
-        { icon: "tag", tone: "cyan", label: `${t.theme}: ${theme}` },
-        { icon: "file", tone: "sand", label: `${t.factPrice}: ${price}` },
+        { icon: "tag", tone: "teal", label: `${t.theme}: ${theme}` },
+        { icon: "coins", tone: "sand", label: `${t.factPrice}: ${price}` },
       ],
       mock: (
-        <div className="north-mock">
-          <div className="north-mock-head"><span className="north-mock-avatar is-brand">{copy.title.slice(0, 1)}</span><div><strong>{copy.title}</strong><span>{theme}</span></div></div>
-          <div className="north-mock-rows">
-            <span><BookingIco kind="calendar" /> {duration}</span>
-            <span><BookingIco kind="tag" /> {price}</span>
-          </div>
-        </div>
+        <a className="pk-step-pack" href={`/pacchetti/${pkg.slug}`}>
+          <img src={pkg.images[0]} alt="" />
+          <span className="pk-step-pack-copy">
+            <strong>{copy.title}</strong>
+            <span className="pk-step-pack-sub">{theme}</span>
+            <span className="pk-step-pack-meta">
+              <span><BookingIco kind="calendar" /> {duration}</span>
+              <span><BookingIco kind="tag" /> {priceShort}</span>
+            </span>
+          </span>
+          <span className="pk-step-pack-go" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </span>
+        </a>
       ),
     },
     {
       n: "2",
       title: request.title,
       line: request.line,
-      peek: "send",
       text: request.text,
       checks: [
         { icon: "file", tone: "teal", label: `${t.chosen}: ${chosen}` },
-        { icon: "users", tone: "cyan", label: `First name: Emma (${t.example})` },
+        { icon: "users", tone: "teal", label: `First name: Emma (${t.example})` },
         { icon: "calendar", tone: "sand", label: `Rough dates: ${dates}` },
       ],
-      mock: (
-        <div className="north-mock">
-          <div className="north-mock-head"><span className="north-mock-avatar">E</span><div><strong>Emma ({t.example})</strong><span>First name</span></div></div>
-          <div className="north-mock-rows">
-            <span><BookingIco kind="file" /> {t.chosen}: {chosen}</span>
-            <span><BookingIco kind="calendar" /> Rough dates: {dates}</span>
-          </div>
-        </div>
-      ),
+      mock: null,
     },
     {
       n: "3",
       title: plan.title,
       line: plan.line,
-      peek: "check",
       text: plan.text,
       checks: plan.checks.map((label, i) => ({ icon: (["file", "tag", "check"] as BookingIcon[])[i], tone: tones[i], label })),
       mock: (

@@ -25,47 +25,127 @@ body:has(.pk-page) main { position: relative; }
 .pk-page > .pk-examples-block { position: relative; z-index: 1; }
 .pk-page > .pk-examples-block { background: #161412; }
 .pk-page .north-steps { background: #161412; }
-/* Long step titles wrap inside the card. The open panel is the card's own
-   width, so its text, checks and mock keep the same left padding as card 1. */
-.pk-page .north-step-hit { width: 100%; min-width: 0; align-items: flex-start; }
-.pk-page .north-step-title { white-space: normal; overflow-wrap: break-word; min-width: 0; flex: 1 1 auto; }
-.pk-page .north-step-body { width: 100%; min-width: 0; }
-.pk-page .north-step-line,
-.pk-page .north-step-more { max-width: 100%; min-width: 0; justify-self: start; }
-.pk-page .north-step-line { width: 100%; }
-/* Closed cards keep a line icon and the step's short line at the bottom.
-   The open panel is taken out of flow so its hidden text does not push that
-   line below the card. */
-.pk-page .north-step-peek {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
-  gap: 10px;
+/* Closed cards show the step itself: number above the title, the paragraph,
+   icon rows, and (on the first card) the example package. Opening a card
+   only widens it. */
+.pk-page .north-steps-row { height: auto; align-items: stretch; }
+.pk-page .north-step { height: auto; }
+.pk-page .north-step-hit {
   width: 100%;
   min-width: 0;
-  align-self: end;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
 }
-.pk-page .north-step-peek-ico {
-  display: grid;
-  place-items: center;
-  color: #11b6bb;
+.pk-page .north-step-title { white-space: normal; overflow-wrap: break-word; min-width: 0; flex: none; }
+.pk-page .north-step-body { width: 100%; min-width: 0; display: block; }
+.pk-page .north-step-peek { display: none; }
+.pk-page .north-step-more,
+.pk-page .north-step.is-active .north-step-more {
+  position: relative;
+  inset: auto;
+  visibility: visible;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
 }
-.pk-page .north-step-peek-ico svg { width: 22px; height: 22px; }
-@media (min-width: 1024px) {
-  .pk-page .north-step-peek { gap: calc(0.75 * var(--vw)); }
-  .pk-page .north-step-peek-ico svg { width: calc(1.7 * var(--vw)); height: calc(1.7 * var(--vw)); }
-  .pk-page .north-step-more {
-    position: absolute;
-    inset: 0;
-    width: auto;
-    height: auto;
-    max-width: none;
-  }
+.pk-page .north-step-more-inner { height: auto; }
+.pk-page .north-step-more-inner > *,
+.pk-page .north-step.is-active .north-step-more-inner > * {
+  opacity: 1;
+  transform: none;
 }
+.pk-page .north-step-text {
+  color: rgba(248, 244, 238, 0.62);
+  overflow-wrap: break-word;
+}
+.pk-page .north-step-checks {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 14px 0;
+  padding: 12px 0;
+}
+.pk-page .north-step-checks li { min-width: 0; overflow-wrap: break-word; }
+.pk-page .north-step-mock { margin-top: 0; }
+.pk-page .north-step-mock:empty { display: none; }
 .pk-page .north-step-text,
 .pk-page .north-step-mock,
 .pk-page .north-mock { max-width: 100%; }
+.pk-step-pack {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.pk-step-pack img {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pk-step-pack-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
+.pk-step-pack-copy strong {
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+.pk-step-pack-sub { color: rgba(248, 244, 238, 0.55); font-size: 13px; }
+.pk-step-pack-meta { display: flex; flex-wrap: wrap; gap: 6px 10px; margin-top: 2px; }
+.pk-step-pack-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(248, 244, 238, 0.82);
+  font-size: 12px;
+}
+.pk-step-pack-meta svg { flex: none; color: #11b6bb; }
+.pk-step-pack-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(17, 182, 187, 0.7);
+  border-radius: 50%;
+  color: #11b6bb;
+}
+@media (min-width: 1024px) {
+  .pk-page .north-step-hit { gap: calc(0.75 * var(--vw)); }
+  .pk-page .north-step-checks { margin: calc(0.9 * var(--vw)) 0; padding: calc(0.7 * var(--vw)) 0; }
+  .pk-step-pack {
+    gap: calc(0.65 * var(--vw));
+    padding: calc(0.5 * var(--vw));
+    border-radius: calc(0.9 * var(--vw));
+  }
+  .pk-step-pack img {
+    width: calc(3.4 * var(--vw));
+    height: calc(3.4 * var(--vw));
+    border-radius: calc(0.55 * var(--vw));
+  }
+  .pk-step-pack-copy strong { font-size: calc(0.95 * var(--vw)); }
+  .pk-step-pack-sub { font-size: calc(0.72 * var(--vw)); }
+  .pk-step-pack-meta span { font-size: calc(0.7 * var(--vw)); gap: calc(0.3 * var(--vw)); }
+  .pk-step-pack-go { width: calc(2 * var(--vw)); height: calc(2 * var(--vw)); }
+  .pk-step-pack-go svg { width: calc(0.85 * var(--vw)); height: calc(0.85 * var(--vw)); }
+}
+@media (max-width: 1023.98px) {
+  .pk-page .north-step-body,
+  .pk-page .north-step.is-active .north-step-body { display: block; grid-template-rows: none; }
+  .pk-page .north-step-more,
+  .pk-page .north-step.is-active .north-step-more { overflow: visible; height: auto; }
+}
 [data-st-01]:not([data-st-01="pin"]) { will-change: transform; }
 .pk-nsp-page {
   box-sizing: border-box;
