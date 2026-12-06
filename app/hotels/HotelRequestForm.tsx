@@ -5,8 +5,11 @@ import { flushSync } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
 import { HIcon } from "./icons";
 import { Stepper, scrollToEl } from "./ui";
-import { AREAS, BUDGETS, EXTRAS, STAY_TYPES } from "./hotelsData";
+import { AREAS, EXTRAS, STAY_TYPES } from "./hotelsData";
 import type { Area, StayType } from "./hotelsData";
+import { useSiteLang } from "../siteLang";
+import type { SiteLang } from "../siteLang";
+import { BUDGET_DEFAULT, BudgetRange } from "./BudgetRange";
 
 export type SearchSnapshot = {
   area: Area | "";
@@ -64,7 +67,8 @@ type Fields = {
   legs: Leg[];
   area: Area | "Not sure" | "";
   stayType: StayType | "Any" | "";
-  budget: string;
+  stars: number;
+  budget: number;
   beds: string[];
   extras: string[];
   dietary: string;
@@ -112,7 +116,8 @@ const EMPTY: Fields = {
   legs: [EMPTY_LEG, EMPTY_LEG],
   area: "",
   stayType: "",
-  budget: "",
+  stars: 0,
+  budget: BUDGET_DEFAULT,
   beds: [],
   extras: [],
   dietary: "",
@@ -216,6 +221,26 @@ const capitalise = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 const join = (parts: (string | false | undefined | null)[]) => parts.filter(Boolean).join(", ");
 const ageText = (a: string) => (a === "Under 1" ? "under 1" : a === "1" ? "1 year" : `${a} years`);
 
+const FORM_COPY = {
+  en: {
+    budget: "Budget per night",
+    stars: "Hotel category",
+    star: (n: number) => (n === 1 ? "1 star" : `${n} stars`),
+  },
+  it: {
+    budget: "Budget a notte",
+    stars: "Categoria hotel",
+    star: (n: number) => (n === 1 ? "1 stella" : `${n} stelle`),
+  },
+} as const;
+
+const euro = (n: number, lang: SiteLang) =>
+  new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-IE", {
+    style: "currency",
+    currency: "EUR",
+    maximumFractionDigits: 0,
+  }).format(n);
+
 /* ---------- Payload: only what applies, no empty fields ---------- */
 
 function clean<T extends Record<string, unknown>>(o: T): Partial<T> {
@@ -253,6 +278,7 @@ export function buildPayload(d: Fields) {
       area: manyStays(d) ? "" : d.area,
       stays: manyStays(d) ? d.legs.map((l) => clean({ area: l.area, checkIn: l.in, checkOut: l.out })) : [],
       type: d.stayType,
+      hotelCategory: d.stayType === "Hotels" && d.stars ? d.stars : "",
       budgetPerNight: d.budget,
       beds: d.beds,
       extras: d.extras,
@@ -392,7 +418,8 @@ const Lines = ({ lines }: { lines: (string | false | undefined)[] }) => {
   );
 };
 
-function summaryGroups(d: Fields): { id: StepId; title: string; tiles: ReactNode[] }[] {
+function summaryGroups(d: Fields, lang: SiteLang): { id: StepId; title: string; tiles: ReactNode[] }[] {
+  const copy = FORM_COPY[lang];
   const flight = d.arrival === "Flight";
   const ferry = d.arrival === "Ferry";
   const nights = d.checkIn && d.checkOut ? nightsBetween(d.checkIn, d.checkOut) : 0;
@@ -454,7 +481,8 @@ function summaryGroups(d: Fields): { id: StepId; title: string; tiles: ReactNode
       title: "Your place",
       tiles: [
         d.stayType && <Tile key="ty" icon="bed" label="Type of stay">{d.stayType}</Tile>,
-        d.budget && <Tile key="bu" icon="wallet" label="Budget per night">{d.budget}</Tile>,
+        d.stayType === "Hotels" && d.stars > 0 && <Tile key="st" icon="star" label={copy.stars}>{copy.star(d.stars)}</Tile>,
+        <Tile key="bu" icon="wallet" label={copy.budget}>{euro(d.budget, lang)}</Tile>,
         d.beds.length > 0 && <Tile key="be" icon="bed" label="Beds">{d.beds.join(", ")}</Tile>,
         checkTimes && <Tile key="ct" icon="clock" label="Check in and out">{checkTimes}</Tile>,
         d.extras.length > 0 && <Tile key="ex" icon="checkCircle" label="Extras" wide><PillList items={d.extras} /></Tile>,
@@ -508,9 +536,10 @@ function summaryGroups(d: Fields): { id: StepId; title: string; tiles: ReactNode
 }
 
 function Summary({ data, onEdit }: { data: Fields; onEdit?: (id: StepId) => void }) {
+  const lang = useSiteLang();
   return (
     <div className="ht-sum-groups">
-      {summaryGroups(data).map((g) => (
+      {summaryGroups(data, lang).map((g) => (
         <section key={g.id} className="ht-sum-group" aria-label={g.title}>
           <div className="ht-sum-head">
             <h4 className="ht-sum-title">{g.title}</h4>
@@ -575,6 +604,8 @@ function ThankYou({ data: d, onStays, onReset }: { data: Fields; onStays: () => 
 /* ---------- The form ---------- */
 
 export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot | null; today: string }) {
+  const lang = useSiteLang();
+  const copy = FORM_COPY[lang];
   const [f, setF] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   // The request as it was sent; shown in the thank you summary.
@@ -923,11 +954,33 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
       <fieldset className="ct-group ht-group">
         <legend className="ct-legend ht-legend">Your place</legend>
         <Field label="Type of stay" as="div">
-          <Pills label="Type of stay" options={[...STAY_TYPES.map((t) => t.id), "Any"] as const} value={f.stayType} onChange={(v) => set("stayType", v)} />
+          <Pills
+            label="Type of stay"
+            options={[...STAY_TYPES.map((t) => t.id), "Any"] as const}
+            value={f.stayType}
+            onChange={(v) => setF((p) => ({ ...p, stayType: v, stars: v === "Hotels" ? p.stars : 0 }))}
+          />
         </Field>
-        <Field label="Budget per night" as="div">
-          <Pills label="Budget per night" options={BUDGETS} value={f.budget} onChange={(v) => set("budget", v)} />
-        </Field>
+        {f.stayType === "Hotels" && (
+          <Field label={copy.stars} as="div">
+            <div className="ht-stars" role="radiogroup" aria-label={copy.stars}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  role="radio"
+                  aria-checked={f.stars === n}
+                  aria-label={copy.star(n)}
+                  className={`ht-star${f.stars >= n ? " is-on" : ""}`}
+                  onClick={() => set("stars", n)}
+                >
+                  <HIcon name="star" size={18} />
+                </button>
+              ))}
+            </div>
+          </Field>
+        )}
+        <BudgetRange label={copy.budget} lang={lang} value={f.budget} onChange={(n) => set("budget", n)} />
         <Field label="Beds" optional as="div">
           <MultiPills label="Beds" options={BEDS.map((label) => ({ label }))} value={f.beds} onChange={(v) => set("beds", v)} />
         </Field>
