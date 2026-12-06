@@ -8,6 +8,7 @@ import { COMING_SOON, DURATIONS, PACKAGES, THEMES, ZONES, durationBand, formatEu
 import type { DurationId, SamplePackage, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HIcon } from "../hotels/icons";
+import { PackageHero } from "./PackageHero";
 
 const ZONE_CARD: Record<ZoneId, { src: string; focus: string; icon: "waves" | "arch" | "mountains" | "cliff" | "nuraghe"; shape: string }> = {
   nord: { src: "/destinations/north/nd-costa-smeralda.webp", focus: "center 34%", icon: "waves", shape: "M18 108C8 62 62 18 108 64c28 28 8 78-28 74-22-2-48-6-62-30z" },
@@ -142,7 +143,6 @@ export function PackagesView() {
     document.getElementById("pk-packages")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  const hero = "/destinations/north/nd-costa-smeralda.webp";
   function explorePackages(event?: { preventDefault: () => void }) {
     event?.preventDefault();
     const el = document.getElementById("pk-packages");
@@ -178,64 +178,7 @@ export function PackagesView() {
 
   return (
     <div className="pk-page" ref={root}>
-      <section className="pk-hero pk-hero-home ht-page">
-        <img src={hero} alt="" />
-        <div className="pk-shade" />
-        <div className="ht-hero-inner">
-          <div className="pk-hero-copy">
-            <p className="ht-kicker">{t.kicker}</p>
-            <h1 className="ht-title ht-title--xl">{t.title}</h1>
-            <p className="ht-lead">{t.heroSub}</p>
-            <a className="button-02" href="#pk-packages" onClick={explorePackages}>
-              <span className="inner">{t.heroCta}</span>
-              <span className="circle" aria-hidden="true"><span>→</span></span>
-            </a>
-          </div>
-          <form className="ht-search" role="search" aria-label={t.search} onSubmit={(event) => { event.preventDefault(); explorePackages(event); }}>
-            <div className="ht-search-fields">
-              <label className="ht-sf">
-                <span className="ht-sf-label">{t.duration}</span>
-                <span className="ht-sf-box">
-                  <HIcon name="calendar" size={20} />
-                  <select value={duration} aria-label={t.duration} onChange={(event) => setDuration(event.target.value as DurationId | "all")}>
-                    <option value="all">{t.anyLength}</option>
-                    {DURATIONS.map((item) => <option key={item.id} value={item.id}>{item[lang]}</option>)}
-                  </select>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </span>
-              </label>
-              <label className="ht-sf">
-                <span className="ht-sf-label">{t.zone}</span>
-                <span className="ht-sf-box">
-                  <HIcon name="pin" size={20} />
-                  <select value={zone} aria-label={t.zone} onChange={(event) => setZone(event.target.value as ZoneId | "all")}>
-                    <option value="all">{t.allAreas}</option>
-                    {ZONES.map((item) => <option key={item.id} value={item.id}>{item[lang]}</option>)}
-                  </select>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </span>
-              </label>
-              <label className="ht-sf">
-                <span className="ht-sf-label">{t.theme}</span>
-                <span className="ht-sf-box">
-                  <HIcon name="mountain" size={20} />
-                  <select value={theme} aria-label={t.theme} onChange={(event) => setTheme(event.target.value as ThemeId | "all")}>
-                    <option value="all">{t.allThemes}</option>
-                    {THEMES.map((item) => <option key={item.id} value={item.id}>{item[lang]}</option>)}
-                  </select>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </span>
-              </label>
-            </div>
-            <div className="ht-search-foot">
-              <button type="submit" className="ht-search-btn">
-                <HIcon name="search" size={18} />
-                {t.search}
-              </button>
-            </div>
-          </form>
-        </div>
-      </section>
+      <PackageHero lang={lang} onExplore={explorePackages} />
 
       <div className="pk-search-sentinel" ref={sentinel} aria-hidden="true" />
       {bar}
