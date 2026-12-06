@@ -2582,6 +2582,16 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .site-footer-bottom a {
   font-size: clamp(0.684rem, 0.648rem + calc(0.144 * var(--vw)), 0.806rem);
 }
+@media (max-width: 1023.98px) {
+  .site-footer-socials a,
+  .site-footer-links a,
+  .site-footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+}
 
 .site-footer-links {
   display: grid;
@@ -4792,6 +4802,17 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .brev-card:hover { transform: scale(1.03); box-shadow: 0 24px 60px rgba(0,0,0,.45); position: relative; z-index: 2; }
 .boat-hero .boat-hero-coast { position: absolute; left: 50%; bottom: clamp(80px, calc(11 * var(--vh)), 120px); z-index: 2; transform: translateX(-50%); margin: 0; width: max-content; max-width: calc(92 * var(--vw)); text-align: center; color: #f8f4ee; font-size: clamp(2.2rem, calc(4.6 * var(--vw)), 4.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; text-shadow: 0 4px 40px rgba(0,0,0,.35); }
 @media (max-width: 640px) { .boat-hero .boat-hero-coast { width: auto; bottom: 90px; font-size: 2.2rem; } }
+/* On a phone or tablet the booking card is tall and covers the title that sits
+   on the bottom of the photo. Keep the title in the photo, above the card. */
+@media (max-width: 900px) {
+  .boat-hero .boat-hero-coast {
+    top: 16%;
+    bottom: auto;
+    width: calc(100% - 36px);
+    max-width: none;
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+}
 
 @media (min-width: 900px) { .brev-head h2 { white-space: nowrap; } }
 
