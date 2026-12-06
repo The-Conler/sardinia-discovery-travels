@@ -66,8 +66,27 @@ export function PackageHero({
   const [prog, setProg] = useState({ key: 0, delay: "0s" });
   const [motionOk, setMotionOk] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const aim = useRef({ x: 0, y: 0, on: false });
+  const spot = useRef({ x: 0, y: 0 });
+  const [cursorOn, setCursorOn] = useState(false);
   openRef.current = drawerOpen;
+
+  useEffect(() => {
+    let frame = 0;
+    const loop = () => {
+      const el = cursorRef.current;
+      if (el) {
+        spot.current.x += (aim.current.x - spot.current.x) * 0.22;
+        spot.current.y += (aim.current.y - spot.current.y) * 0.22;
+        el.style.left = `${spot.current.x}px`;
+        el.style.top = `${spot.current.y}px`;
+      }
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   const reduced = useRef(false);
   const slideToken = gen.current;
 
@@ -162,7 +181,8 @@ export function PackageHero({
   };
   const openDrawer = (from: HTMLElement) => {
     opener.current = from;
-    setCursor(null);
+    aim.current.on = false;
+    setCursorOn(false);
     setDrawerOpen(true);
   };
   const closeDrawer = () => {
@@ -196,22 +216,28 @@ export function PackageHero({
     go((index + 1) % slides.length, false);
   };
 
+  const hideCursor = () => {
+    aim.current.on = false;
+    setCursorOn(false);
+  };
   const onMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
-    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-    if (openRef.current || zoom >= 1 && !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      setCursor(null);
-      return;
-    }
-    if (!window.matchMedia("(min-width: 1024px)").matches) {
-      setCursor(null);
-      return;
-    }
+    const fine = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
     const target = event.target as HTMLElement;
-    if (target.closest("a, button, .pk-slidehero-switcher, .pk-slidehero-meter")) {
-      setCursor(null);
+    if (!fine || openRef.current || target.closest("a, button, .pk-slidehero-switcher, .pk-slidehero-meter, .pk-slidehero-explore")) {
+      hideCursor();
       return;
     }
-    setCursor({ x: event.clientX / zoom, y: event.clientY / zoom });
+    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+    const x = event.clientX / zoom;
+    const y = event.clientY / zoom;
+    if (!aim.current.on) {
+      spot.current.x = x;
+      spot.current.y = y;
+    }
+    aim.current.x = x;
+    aim.current.y = y;
+    aim.current.on = true;
+    setCursorOn(true);
   };
 
   const onHeroClick = (event: ReactMouseEvent<HTMLElement>) => {
@@ -227,13 +253,13 @@ export function PackageHero({
   return (
     <section
       ref={root}
-      className={`pk-slidehero${drawerOpen ? " is-open" : ""}`}
+      className={`pk-slidehero${drawerOpen ? " is-open" : ""}${cursorOn ? " is-cursor" : ""}`}
       aria-roledescription="carousel"
       aria-label={t.nav}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       onMouseMove={onMouseMove}
-      onMouseLeave={() => setCursor(null)}
+      onMouseLeave={hideCursor}
       onClick={onHeroClick}
     >
       <div className="pk-slidehero-media" aria-hidden="true">
@@ -321,9 +347,7 @@ export function PackageHero({
           </div>
         </div>
       </div>
-      {cursor ? (
-        <div className="pk-slidehero-cursor" style={{ left: cursor.x, top: cursor.y }}>{t.peek}</div>
-      ) : null}
+      <div ref={cursorRef} className={`pk-slidehero-cursor${cursorOn ? " is-on" : ""}`} aria-hidden="true">{t.peek}</div>
       {drawerOpen ? <PackageDrawer pkg={current} lang={lang} onClose={closeDrawer} /> : null}
     </section>
   );
