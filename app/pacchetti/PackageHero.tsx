@@ -228,8 +228,9 @@ export function PackageHero({
       return;
     }
     const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-    const x = event.clientX / zoom;
-    const y = event.clientY / zoom;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / zoom;
+    const y = (event.clientY - rect.top) / zoom;
     if (!aim.current.on) {
       spot.current.x = x;
       spot.current.y = y;
