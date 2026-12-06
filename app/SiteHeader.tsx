@@ -98,6 +98,10 @@ export function SiteHeader() {
     if (switchTimer.current) window.clearTimeout(switchTimer.current);
 
     if (!activeDropdown) {
+      if (!renderedDropdown) {
+        setIsDropdownSwitching(false);
+        return;
+      }
       setIsDropdownSwitching(true);
       switchTimer.current = window.setTimeout(() => {
         setRenderedDropdown(null);
@@ -106,18 +110,9 @@ export function SiteHeader() {
       return;
     }
 
-    if (!renderedDropdown) {
+    if (renderedDropdown !== activeDropdown) {
       setRenderedDropdown(activeDropdown);
       setIsDropdownSwitching(false);
-      return;
-    }
-
-    if (renderedDropdown !== activeDropdown) {
-      setIsDropdownSwitching(true);
-      switchTimer.current = window.setTimeout(() => {
-        setRenderedDropdown(activeDropdown);
-        window.requestAnimationFrame(() => setIsDropdownSwitching(false));
-      }, 190);
     }
   }, [activeDropdown, renderedDropdown]);
 
@@ -211,11 +206,22 @@ export function SiteHeader() {
 
   const openDropdown = (menu: DropdownKey) => {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    if (switchTimer.current) window.clearTimeout(switchTimer.current);
     if (menu === "explore" && activeDropdown !== "explore") setActiveExplore(0);
     if (menu === "destinations" && activeDropdown !== "destinations") setActiveDestination(0);
     setIsLanguageOpen(false);
+    setIsDropdownSwitching(false);
     closeSiteMenu();
+    setRenderedDropdown(menu);
     setActiveDropdown(menu);
+  };
+
+  const closeDropdown = () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    if (switchTimer.current) window.clearTimeout(switchTimer.current);
+    setIsDropdownSwitching(false);
+    setActiveDropdown(null);
+    setRenderedDropdown(null);
   };
 
   const scheduleClose = () => {
@@ -241,12 +247,12 @@ export function SiteHeader() {
 
           <div className="nav-links">
             <NavButton label="Experiences" active={activeDropdown === "experiences"} onOpen={() => openDropdown("experiences")} />
-            <a className="nav-link nav-link-static" href="/pacchetti">
+            <a className="nav-link nav-link-static" href="/pacchetti" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
               {selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}
             </a>
             <NavButton label="Explore" active={activeDropdown === "explore"} onOpen={() => openDropdown("explore")} />
             <NavButton label="Destinations" active={activeDropdown === "destinations"} onOpen={() => openDropdown("destinations")} />
-            <a className="nav-link nav-link-static" href="/about">
+            <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
               About
             </a>
           </div>

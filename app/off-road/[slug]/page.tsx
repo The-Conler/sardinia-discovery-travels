@@ -12,6 +12,8 @@ import "../offroad.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamic = "force-static";
+
 export function generateStaticParams() {
   return TOURS.map((t) => ({ slug: t.id }));
 }

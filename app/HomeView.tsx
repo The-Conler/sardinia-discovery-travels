@@ -349,6 +349,10 @@ export function HomeView() {
     }
 
     if (!activeDropdown) {
+      if (!renderedDropdown) {
+        setIsDropdownSwitching(false);
+        return;
+      }
       setIsDropdownSwitching(true);
       switchTimer.current = window.setTimeout(() => {
         setRenderedDropdown(null);
@@ -357,18 +361,9 @@ export function HomeView() {
       return;
     }
 
-    if (!renderedDropdown) {
+    if (renderedDropdown !== activeDropdown) {
       setRenderedDropdown(activeDropdown);
       setIsDropdownSwitching(false);
-      return;
-    }
-
-    if (renderedDropdown !== activeDropdown) {
-      setIsDropdownSwitching(true);
-      switchTimer.current = window.setTimeout(() => {
-        setRenderedDropdown(activeDropdown);
-        window.requestAnimationFrame(() => setIsDropdownSwitching(false));
-      }, 190);
     }
   }, [activeDropdown, renderedDropdown]);
 
@@ -602,6 +597,9 @@ export function HomeView() {
     if (closeTimer.current) {
       window.clearTimeout(closeTimer.current);
     }
+    if (switchTimer.current) {
+      window.clearTimeout(switchTimer.current);
+    }
     if (menu === "explore" && activeDropdown !== "explore") {
       setActiveExplore(0);
     }
@@ -609,9 +607,23 @@ export function HomeView() {
       setActiveDestination(0);
     }
     setIsLanguageOpen(false);
+    setIsDropdownSwitching(false);
     setOpenTripField(null);
     closeSiteMenu();
+    setRenderedDropdown(menu);
     setActiveDropdown(menu);
+  };
+
+  const closeDropdown = () => {
+    if (closeTimer.current) {
+      window.clearTimeout(closeTimer.current);
+    }
+    if (switchTimer.current) {
+      window.clearTimeout(switchTimer.current);
+    }
+    setIsDropdownSwitching(false);
+    setActiveDropdown(null);
+    setRenderedDropdown(null);
   };
 
   const scheduleClose = () => {
@@ -655,7 +667,7 @@ export function HomeView() {
                 active={activeDropdown === "experiences"}
                 onOpen={() => openDropdown("experiences")}
               />
-              <a className="nav-link nav-link-static" href="/pacchetti">
+              <a className="nav-link nav-link-static" href="/pacchetti" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
                 {selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}
               </a>
               <NavButton
@@ -668,7 +680,7 @@ export function HomeView() {
                 active={activeDropdown === "destinations"}
                 onOpen={() => openDropdown("destinations")}
               />
-              <a className="nav-link nav-link-static" href="/about">
+              <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
                 About
               </a>
             </div>
