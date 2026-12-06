@@ -22,9 +22,23 @@ export const PK = {
     examples: "COLLEZIONE DI VIAGGI",
     why: "Come funziona",
     whyItems: [
-      { icon: "check", title: "Esempi", text: "I viaggi in questa pagina sono esempi." },
-      { icon: "calendar", title: "Prezzo di partenza", text: "Il prezzo è un da, a persona." },
-      { icon: "mail", title: "Una richiesta", text: "Richiedi un viaggio apre il modulo con quel pacchetto." },
+      {
+        title: "Scegli un pacchetto",
+        line: "I viaggi in questa pagina sono esempi.",
+        text: "Sfoglia i viaggi di esempio. Ognuno mostra durata, tema e un prezzo di partenza a persona.",
+      },
+      {
+        title: "Invia una richiesta",
+        line: "Richiedi un viaggio apre il modulo con quel pacchetto.",
+        text: "Richiedi apre il modulo con quel pacchetto già compilato. Aggiungi date, gruppo e dettagli.",
+      },
+      {
+        title: "Ricevi il piano e conferma",
+        line: "Un piano con i prezzi, pronto quando ti svegli.",
+        text: "Ti rispondiamo con un piano e i prezzi per i tuoi giorni. Molti dei nostri clienti sono negli Stati Uniti, quindi la risposta di solito ti aspetta al mattino. Quando il piano ti convince, lo confermi.",
+        reply: "Ti rispondiamo con un piano e i prezzi per i tuoi giorni.",
+        checks: ["Un piano giorno per giorno", "Prezzi per ogni parte", "Conferma il piano"],
+      },
     ],
     filters: "Filtri",
     duration: "Durata",
@@ -75,9 +89,23 @@ export const PK = {
     examples: "TRAVEL COLLECTION",
     why: "How it works",
     whyItems: [
-      { icon: "check", title: "Examples", text: "The trips on this page are examples." },
-      { icon: "calendar", title: "A from-price", text: "The price is a starting price, per person." },
-      { icon: "mail", title: "One request", text: "Requesting a trip opens the form with that package filled in." },
+      {
+        title: "Choose a package",
+        line: "The trips on this page are examples.",
+        text: "Browse the example trips. Each one shows a duration, a theme and a starting price per person.",
+      },
+      {
+        title: "Send one request",
+        line: "Requesting a trip opens the form with that package filled in.",
+        text: "Request opens the form with that package already filled in. You add dates, group and details.",
+      },
+      {
+        title: "Get your plan and confirm",
+        line: "A plan with prices, ready when you wake up.",
+        text: "We reply with a plan and prices for your days. Many of our clients are in the US, so the reply is usually waiting for you in the morning. When the plan feels right, confirm it.",
+        reply: "We reply with a plan and prices for your days.",
+        checks: ["A day by day plan", "Prices for each part", "Confirm the plan"],
+      },
     ],
     filters: "Filters",
     duration: "Duration",
