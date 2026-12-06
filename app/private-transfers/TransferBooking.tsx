@@ -171,7 +171,7 @@ export function TransferBooking() {
         <div><dt>Passengers</dt><dd>{passengers} {passengers === 1 ? "passenger" : "passengers"}</dd></div>
         {extrasTotal > 0 && <div className="pt-summary-total"><dt>Estimated price</dt><dd>{eur(extrasTotal)}</dd></div>}
       </dl>
-      <p className="pt-summary-note">Test estimate. Final quote confirmed by email — minimum €100.</p>
+      <p className="pt-summary-note">Test estimate. Final quote confirmed by email.</p>
     </aside>
   );
 
