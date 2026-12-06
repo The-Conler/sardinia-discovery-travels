@@ -22,9 +22,17 @@
 .pk-page .ht-page { background: transparent; }
 .pk-nsp-page {
   box-sizing: border-box;
-  width: min(100%, calc(1120 * var(--pu)));
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   padding: calc(128 * var(--pu)) var(--pk-gutter) calc(56 * var(--pu));
+  background: #161412;
+}
+body:has(.pk-detail) { background: #161412; }
+@media (min-width: 1024px) {
+  .pk-nsp-page {
+    padding-left: clamp(32px, calc(5.5 * var(--vw)), 110px);
+    padding-right: clamp(32px, calc(5.5 * var(--vw)), 110px);
+  }
 }
 .pk-nsp-back { margin: 0 0 calc(16 * var(--pu)); }
 .pk-nsp-back a { color: rgba(248, 244, 238, 0.8); text-decoration: none; }
