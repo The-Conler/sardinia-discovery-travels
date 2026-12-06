@@ -382,16 +382,17 @@ body:has(.pk-detail) { background: #161412; }
 .pk-stories {
   --px: calc(1px / var(--site-zoom, 1));
   --su: calc(1rem / var(--site-zoom, 1));
-  /* Visual sizes, capped by both the window width and its height. */
-  --pk-open-w: min(calc(720 * var(--px)), calc((100vw - 48px) / var(--site-zoom, 1)));
-  --pk-open-h: min(calc(420 * var(--px)), calc(55vh / var(--site-zoom, 1)), calc(var(--pk-open-w) * 420 / 720));
-  --pk-card-w: min(calc(230 * var(--px)), calc(16vw / var(--site-zoom, 1)), calc(var(--pk-open-w) * 230 / 720));
-  --pk-card-h: min(calc(380 * var(--px)), calc(var(--pk-open-h) * 380 / 420));
+  /* Visual sizes. The cards row stays under 460px and never more than 55vh.
+     The open card is narrower than the previous 720px frame. */
+  --pk-open-h: min(calc(340 * var(--px)), calc(55vh / var(--site-zoom, 1)));
+  --pk-open-w: min(calc(500 * var(--px)), calc((100vw - 64px) / var(--site-zoom, 1)), calc(var(--pk-open-h) * 500 / 340));
+  --pk-card-w: calc(var(--pk-open-w) * 230 / 720);
+  --pk-card-h: calc(var(--pk-open-h) * 380 / 420);
   --pk-info-w: calc(var(--pk-open-w) * 260 / 720);
-  --pk-gap: calc(16 * var(--px));
+  --pk-gap: calc(12 * var(--px));
   --pk-pad: 0px;
   --pk-col-gap: 0px;
-  --pk-radius: calc(20 * var(--px));
+  --pk-radius: calc(14 * var(--px));
   --pk-media-radius: var(--pk-radius);
   --pk-media-c-w: var(--pk-card-w);
   --pk-media-c-h: var(--pk-card-h);
@@ -452,7 +453,7 @@ body:has(.pk-detail) { background: #161412; }
   right: 0;
   bottom: 0;
   left: 0;
-  height: calc(11.25 * var(--su));
+  height: calc(var(--pk-card-h) * 0.42);
   background: linear-gradient(to bottom, transparent, #2a2827);
   opacity: calc(1 - var(--p));
   pointer-events: none;
@@ -460,9 +461,9 @@ body:has(.pk-detail) { background: #161412; }
 .pk-story-caption {
   position: absolute;
   z-index: 2;
-  right: calc(1.375 * var(--su));
-  bottom: calc(1.375 * var(--su));
-  left: calc(1.375 * var(--su));
+  right: calc(12 * var(--px, 1px));
+  bottom: calc(12 * var(--px, 1px));
+  left: calc(12 * var(--px, 1px));
   display: flex;
   flex-direction: column;
   gap: calc(0.35 * var(--su));
@@ -470,8 +471,8 @@ body:has(.pk-detail) { background: #161412; }
 }
 .pk-story-clip { overflow: clip; margin: 0; }
 .pk-story-text { display: flex; align-items: center; gap: 0.4em; margin: 0; }
-.pk-story-name { font-size: calc(1.35 * var(--su)); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
-.pk-story-when { color: rgba(248, 244, 238, 0.78); font-size: calc(0.9 * var(--su)); font-weight: 400; }
+.pk-story-name { font-size: calc(15 * var(--px, 1px)); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.pk-story-when { color: rgba(248, 244, 238, 0.78); font-size: calc(12 * var(--px, 1px)); font-weight: 400; }
 .pk-story-info {
   position: absolute;
   z-index: 1;
@@ -484,13 +485,13 @@ body:has(.pk-detail) { background: #161412; }
   width: var(--pk-info-w);
   max-width: var(--pk-info-w);
   height: var(--pk-media-o-h);
-  padding: calc(24 * var(--px, 1px));
+  padding: calc(16 * var(--px, 1px));
   overflow: hidden;
   pointer-events: none;
 }
 .pk-story.is-active .pk-story-info { pointer-events: auto; }
-.pk-story-head { display: flex; flex-direction: column; gap: calc(8 * var(--px, 1px)); min-width: 0; }
-.pk-story-open-title { font-size: min(calc(26 * var(--px, 1px)), calc(var(--pk-open-h) * 0.062)); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
+.pk-story-head { display: flex; flex-direction: column; gap: calc(6 * var(--px, 1px)); min-width: 0; }
+.pk-story-open-title { font-size: min(calc(18 * var(--px, 1px)), calc(var(--pk-open-h) * 0.06)); font-weight: 500; letter-spacing: -0.03em; line-height: 1.15; }
 .pk-story-open-title .pk-story-text { display: block; overflow-wrap: anywhere; }
 .pk-story-desc {
   display: -webkit-box;
@@ -499,18 +500,18 @@ body:has(.pk-detail) { background: #161412; }
   margin: 0;
   overflow: hidden;
   color: rgba(248, 244, 238, 0.68);
-  font-size: min(calc(14 * var(--px, 1px)), calc(var(--pk-open-h) * 0.034));
+  font-size: min(calc(12 * var(--px, 1px)), calc(var(--pk-open-h) * 0.04));
   font-weight: 400;
   line-height: 1.4;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
 }
-.pk-story-rows { margin: calc(10 * var(--px, 1px)) 0 0; min-width: 0; }
+.pk-story-rows { margin: calc(8 * var(--px, 1px)) 0 0; min-width: 0; }
 .pk-story-row {
   display: grid;
-  gap: 0.15em;
+  gap: 0.1em;
   min-width: 0;
-  padding: calc(6 * var(--px, 1px)) 0;
+  padding: calc(4 * var(--px, 1px)) 0;
   border-top: 1px solid rgba(248, 244, 238, 0.14);
 }
 .pk-story-row dt {
@@ -519,24 +520,21 @@ body:has(.pk-detail) { background: #161412; }
   gap: 0.4em;
   margin: 0;
   color: rgba(248, 244, 238, 0.62);
-  font-size: min(calc(12 * var(--px, 1px)), calc(var(--pk-open-h) * 0.029));
+  font-size: min(calc(11 * var(--px, 1px)), calc(var(--pk-open-h) * 0.037));
 }
-.pk-story-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: min(calc(14 * var(--px, 1px)), calc(var(--pk-open-h) * 0.034)); font-weight: 500; }
-/* Hover-reveal pill. Scoped under the carousel so the site-wide .button-02
-   (and the packages-page size overrides) cannot restyle it. px values are the
-   spec; zoom cancels the desktop site zoom so 48px is 48px on screen. */
+.pk-story-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-size: min(calc(12 * var(--px, 1px)), calc(var(--pk-open-h) * 0.04)); font-weight: 500; }
+/* Hover-reveal pill, scaled with the card. Scoped so the site-wide .button-02 cannot restyle it. */
 .pk-stories .pk-story-cta.button-02 {
-  zoom: calc(1 / var(--site-zoom, 1));
   color: #1f1d1c;
   position: relative;
   display: flex;
   align-items: center;
   align-self: flex-start;
-  height: 48px;
+  height: calc(34 * var(--px, 1px));
   margin-top: auto;
   padding: 0;
   background: transparent;
-  font-size: 16px;
+  font-size: calc(13 * var(--px, 1px));
   text-decoration: none;
 }
 .pk-stories .pk-story-cta.button-02 .inner,
@@ -544,24 +542,24 @@ body:has(.pk-detail) { background: #161412; }
   background-color: #f8f4ee;
   color: #1f1d1c;
   border-radius: 999px;
-  height: 48px;
+  height: calc(34 * var(--px, 1px));
   display: flex;
   align-items: center;
   justify-content: center;
   text-wrap: nowrap;
-  font-size: 16px;
+  font-size: calc(13 * var(--px, 1px));
   transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 .pk-stories .pk-story-cta.button-02 .inner {
   width: 100%;
-  padding-inline: 60px;
+  padding-inline: calc(18 * var(--px, 1px));
   position: relative;
   z-index: 1;
 }
 .pk-stories .pk-story-cta.button-02 .circle {
   position: absolute;
   right: 0;
-  width: 48px;
+  width: calc(34 * var(--px, 1px));
   scale: 0;
   transform-origin: left center;
   overflow: visible;
@@ -574,7 +572,7 @@ body:has(.pk-detail) { background: #161412; }
   transform: translateX(-100%);
   transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s;
 }
-.pk-stories .pk-story-cta.button-02:hover .inner { width: calc(100% - 52px); }
+.pk-stories .pk-story-cta.button-02:hover .inner { width: calc(100% - calc(38 * var(--px, 1px))); }
 .pk-stories .pk-story-cta.button-02:hover .circle { scale: 1; }
 .pk-stories .pk-story-cta.button-02:hover .circle span { transform: translateX(0); }
 .pk-stories-foot {
@@ -637,7 +635,12 @@ body:has(.pk-detail) { background: #161412; }
   .pk-story-open-title { font-size: 1.7rem; }
   .pk-story-row dt { font-size: 0.78rem; }
   .pk-story-row dd { font-size: 0.98rem; }
-  .pk-stories .pk-story-cta.button-02 { margin-top: 0.8rem; }
+  .pk-stories .pk-story-cta.button-02 { height: 2.5rem; margin-top: 0.8rem; font-size: 0.9rem; }
+  .pk-stories .pk-story-cta.button-02 .inner,
+  .pk-stories .pk-story-cta.button-02 .circle { height: 2.5rem; font-size: 0.9rem; }
+  .pk-stories .pk-story-cta.button-02 .inner { padding-inline: 1.1rem; }
+  .pk-stories .pk-story-cta.button-02 .circle { width: 2.5rem; }
+  .pk-stories .pk-story-cta.button-02:hover .inner { width: calc(100% - 2.7rem); }
   .pk-examples .ht-stays-side { display: none; }
   .pk-stories-arrows { display: flex; }
   .pk-stories-foot { justify-content: space-between; align-items: center; padding: 0 16px 8px; }
