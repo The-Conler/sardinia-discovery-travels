@@ -4,7 +4,7 @@ import { useState } from "react";
 const FAQS: { q: string; a: string }[] = [
   {
     q: "How is the price calculated?",
-    a: "Every transfer is a fixed price based on the distance between your pickup and drop-off and the vehicle you choose. The total you see before booking is the total you pay — there are no surge fees, night surcharges or hidden extras.",
+    a: "Every transfer is a fixed price based on the distance between your pickup and drop-off. The total you see before booking is the total you pay — there are no surge fees, night surcharges or hidden extras.",
   },
   {
     q: "What happens when my flight is delayed?",
@@ -16,7 +16,7 @@ const FAQS: { q: string; a: string }[] = [
   },
   {
     q: "Can I bring extra luggage, a bike or sports gear?",
-    a: "Yes. Standard luggage is included with every vehicle; oversized items such as bikes, golf bags or extra suitcases can be added as extras when you book so we send a vehicle with enough space.",
+    a: "Yes. Standard luggage is included; oversized items such as bikes, golf bags or extra suitcases can be added as extras when you book so we send a vehicle with enough space.",
   },
   {
     q: "Do you provide child and booster seats?",

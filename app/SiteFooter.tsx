@@ -34,7 +34,7 @@ export function SiteFooter() {
               <a href="#">Blue Zone</a>
               <a href="#">Cooking Classes</a>
               <a href="/off-road">4x4 Off Road</a>
-              <a href="#">Private Transfers</a>
+              <a href="/private-transfers">Private Transfers</a>
               <a href="/hotels">Hotels</a>
             </div>
           </div>

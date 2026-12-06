@@ -199,7 +199,10 @@
   .pt-routes-row{grid-template-columns:1fr;gap:6px;padding:18px 20px}
   .pt-routes-row span{display:flex;justify-content:space-between}
   .pt-routes-row span::before{content:attr(data-label);color:#8fb7b3;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-  .pt-grid,.pt-grid-summary{grid-template-columns:1fr}
+  .pt-grid,.pt-grid-summary{grid-template-columns:minmax(0,1fr)}
+  .pt-grid>*,.pt-field-row,.pt-field{min-width:0}
+  .pt-field input,.pt-field select,.pt-field textarea{min-width:0;width:100%;max-width:100%}
+  .pt-widget>.pt-steps>.pt-step::after{content:none}
   .pt-summary{position:static}
   .pt-included-list{grid-template-columns:1fr}
   .pt-step-label{display:none}

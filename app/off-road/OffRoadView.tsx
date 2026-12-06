@@ -6,8 +6,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { HIcon } from "../hotels/icons";
 import { Stepper, scrollToEl } from "../hotels/ui";
-import { PHOTO_CREDITS, TOUR_GROUPS, TOUR_KINDS, TOURS } from "./offRoadData";
-import type { TourGroup, TourKind } from "./offRoadData";
+import { AREAS, INCLUDED, PHOTO_CREDITS, TOUR_GROUPS, TOUR_KINDS, TOURS } from "./offRoadData";
+import type { Area, TourGroup, TourKind } from "./offRoadData";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import type { SearchSnapshot } from "./OffRoadRequestForm";
@@ -17,11 +17,12 @@ function Kicker({ children }: { children: ReactNode }) {
 }
 
 export function OffRoadView() {
+  const [area, setArea] = useState<Area | "">("");
   const [kind, setKind] = useState<TourKind | "">("");
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
-  const [applied, setApplied] = useState<{ kind: TourKind | "" }>({ kind: "" });
+  const [applied, setApplied] = useState<{ area: Area | ""; kind: TourKind | "" }>({ area: "", kind: "" });
   const [group, setGroup] = useState<TourGroup | "">("");
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
   const [groupOpen, setGroupOpen] = useState(false);
@@ -56,7 +57,7 @@ export function OffRoadView() {
   const groupSummary = `${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}`;
 
   const visible = useMemo(
-    () => TOURS.filter((t) => (!group || t.group === group) && (!applied.kind || t.kind === applied.kind)),
+    () => TOURS.filter((t) => (!group || t.group === group) && (!applied.area || t.area === applied.area) && (!applied.kind || t.kind === applied.kind)),
     [applied, group],
   );
 
@@ -67,20 +68,38 @@ export function OffRoadView() {
   const runSearch = (e?: FormEvent) => {
     e?.preventDefault();
     setGroupOpen(false);
-    setApplied({ kind });
-    setSnapshot({ area: "", kind, date, adults, children, tour: "", at: Date.now() });
+    setApplied({ area, kind });
+    setSnapshot({ area, kind, date, adults, children, tour: "", at: Date.now() });
     resetTrack();
     requestAnimationFrame(() => scrollToEl(toursRef.current));
   };
 
+  const pickArea = (a: Area) => {
+    const next = applied.area === a ? "" : a;
+    setArea(next);
+    setApplied((p) => ({ ...p, area: next }));
+    setSnapshot({ area: next, kind, date, adults, children, tour: "", at: Date.now() });
+    resetTrack();
+    if (next) requestAnimationFrame(() => scrollToEl(toursRef.current));
+  };
+
   const clearFilters = () => {
     setGroup("");
+    setArea("");
     setKind("");
-    setApplied({ kind: "" });
+    setApplied({ area: "", kind: "" });
     resetTrack();
   };
 
-  const toursTitle = group && !applied.kind ? group : applied.kind ? `${applied.kind} tours` : "Off road tours";
+  const toursTitle = group && !applied.kind && !applied.area
+    ? group
+    : applied.kind
+    ? applied.area
+      ? `${applied.kind} tours in ${applied.area}`
+      : `${applied.kind} tours`
+    : applied.area
+      ? `Tours in ${applied.area}`
+      : "Off road tours";
 
   /* ---------- carousel: arrows, mouse drag, touch swipe (native) ---------- */
   const [canPrev, setCanPrev] = useState(false);
@@ -172,6 +191,22 @@ export function OffRoadView() {
           <form className="ht-search" role="search" aria-label="Search off road tours" onSubmit={runSearch}>
             <div className="ht-search-fields">
               <label className="ht-sf">
+                <span className="ht-sf-label">Area</span>
+                <span className="ht-sf-box">
+                  <HIcon name="pin" size={20} />
+                  <select value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Area">
+                    <option value="">Any area</option>
+                    {AREAS.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.id}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
+                </span>
+              </label>
+
+              <label className="ht-sf">
                 <span className="ht-sf-label">Date</span>
                 <span className="ht-sf-box ht-sf-dates">
                   <HIcon name="calendar" size={20} />
@@ -231,6 +266,46 @@ export function OffRoadView() {
         </div>
       </section>
 
+      {/* Areas */}
+      <section className="ht-section" id="areas" aria-labelledby="ht-areas-title">
+        <div className="ht-inner">
+          <div className="ht-head">
+            <div>
+              <Kicker>Areas</Kicker>
+              <h2 id="ht-areas-title" className="ht-title">
+                Where the <span className="ht-title-muted">tracks go</span>
+              </h2>
+            </div>
+            <p className="ht-lead">Four parts of the island with mountain roads and open ground. Choose one to see the tours there.</p>
+          </div>
+          <div className="ht-areas" role="list">
+            {AREAS.map((a) => (
+              <div key={a.id} role="listitem" className="ht-area-item">
+                <button
+                  type="button"
+                  className={`ht-area${applied.area === a.id ? " is-on" : ""}`}
+                  aria-pressed={applied.area === a.id}
+                  onClick={() => pickArea(a.id)}
+                >
+                  <img className="ht-area-img" src={a.img} alt="" loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
+                  <span className="ht-area-shade" aria-hidden="true" />
+                  <span className="ht-area-body">
+                    <span className="ht-area-text">
+                      <span className="ht-area-label" aria-hidden="true">{a.id}</span>
+                      <span className="ht-area-name">{a.id}</span>
+                      <span className="ht-area-desc">{a.text}</span>
+                    </span>
+                    <span className="ht-area-arrow" aria-hidden="true">
+                      <HIcon name="arrowRight" size={18} />
+                    </span>
+                  </span>
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Tours carousel */}
       <section className="ht-section ht-stays" id="tours" ref={toursRef} aria-labelledby="ht-stays-title">
         <div className="ht-inner">
@@ -256,7 +331,7 @@ export function OffRoadView() {
             </div>
             <div className="ht-stays-side">
               <div className="ht-stays-tools">
-                {(applied.kind || group) && (
+                {(applied.area || applied.kind || group) && (
                   <button type="button" className="ht-clear" onClick={clearFilters}>
                     Clear filters
                   </button>
@@ -306,6 +381,30 @@ export function OffRoadView() {
             </div>
           </div>
         )}
+      </section>
+
+      {/* What is included */}
+      <section className="ht-section" id="included" aria-labelledby="or-included-title">
+        <div className="ht-inner">
+          <div className="ht-head">
+            <div>
+              <Kicker>On the tour</Kicker>
+              <h2 id="or-included-title" className="ht-title">What is included</h2>
+            </div>
+            <p className="ht-lead">What our current 4x4 tours list. For a tailored tour we agree everything with you before you book.</p>
+          </div>
+          <ol className="ht-steps">
+            {INCLUDED.map((s) => (
+              <li className="ht-step" key={s.title}>
+                <span className="ht-step-top">
+                  <span className="ht-step-badge"><HIcon name={s.icon} size={26} /></span>
+                </span>
+                <h3 className="ht-step-title">{s.title}</h3>
+                <p className="ht-step-text">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* How booking works */}

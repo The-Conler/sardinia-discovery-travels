@@ -152,6 +152,13 @@ export function TransferBooking() {
 
   const passengers = adults + children;
   const extrasTotal = EXTRAS.reduce((s, e) => s + (extras[e.id] || 0) * e.price, 0);
+  // The "from" price before the vehicle picker was the cheapest vehicle: the
+  // Mercedes E-Class sedan, base €100 plus €1.30 per km (never below €100),
+  // times 1.9 for a return. Extras are added in the summary. No vehicle is shown.
+  const routeFare = route
+    ? (tripType === "return" ? 1.9 : 1) * Math.max(100, 100 + 1.3 * route.km)
+    : null;
+  const fromEstimate = routeFare == null ? null : Math.round(routeFare);
   const pickupPlaceholder = pickupType === "airport" ? "Select airport or ferry port…" : pickupType === "hotel" ? "Search your hotel or resort…" : "Search any address in Sardinia…";
 
   const canStep1 = !!from && !!to && !(from.lat === to.lat && from.lng === to.lng) && !!date && (tripType === "oneway" || !!returnDate);
@@ -169,7 +176,7 @@ export function TransferBooking() {
         <div><dt>Distance</dt><dd>{route ? `${route.km} km${tripType === "return" ? " each way" : ""}` : "—"}</dd></div>
         <div><dt>Travel time</dt><dd>{route ? fmtTime(route.minutes) : "—"}</dd></div>
         <div><dt>Passengers</dt><dd>{passengers} {passengers === 1 ? "passenger" : "passengers"}</dd></div>
-        {extrasTotal > 0 && <div className="pt-summary-total"><dt>Estimated price</dt><dd>{eur(extrasTotal)}</dd></div>}
+        {routeFare != null && <div className="pt-summary-total"><dt>Estimated price</dt><dd>{eur(routeFare + extrasTotal)}</dd></div>}
       </dl>
       <p className="pt-summary-note">Test estimate. Final quote confirmed by email.</p>
     </aside>
@@ -249,6 +256,7 @@ export function TransferBooking() {
             <div className="pt-metrics">
               <div><span className="pt-metric-k">Total distance</span><strong>{route ? `${route.km} km` : "—"}</strong></div>
               <div><span className="pt-metric-k">Total time</span><strong>{route ? fmtTime(route.minutes) : "—"}</strong></div>
+              <div className="pt-metric-price"><span className="pt-metric-k">Estimated price</span><strong>{fromEstimate ? `from €${fromEstimate}` : "—"}</strong></div>
             </div>
           </div>
 

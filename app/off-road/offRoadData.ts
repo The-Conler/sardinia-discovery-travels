@@ -1,6 +1,13 @@
 export type Area = "Gallura" | "Supramonte" | "Barbagia" | "Ogliastra";
 export type TourKind = "Half day" | "Full day";
 
+export const AREAS: { id: Area; img: string; pos?: string; text: string }[] = [
+  { id: "Gallura", img: "/off-road/area-gallura.webp", pos: "50% 55%", text: "Granite hills around Tempio Pausania and the tracks up Monte Limbara." },
+  { id: "Supramonte", img: "/off-road/area-supramonte.webp", pos: "50% 50%", text: "Limestone plateaus and canyons above Oliena, Dorgali and Baunei." },
+  { id: "Barbagia", img: "/off-road/area-barbagia.webp", pos: "50% 45%", text: "Mountain villages, chestnut woods and the slopes of the Gennargentu." },
+  { id: "Ogliastra", img: "/off-road/area-ogliastra.webp", pos: "50% 55%", text: "High ground between the Gennargentu and the east coast." },
+];
+
 export const TOUR_KINDS: TourKind[] = ["Half day", "Full day"];
 
 export type Fact = { icon: string; label: string };
@@ -94,9 +101,19 @@ const CLIENT_TOURS: Tour[] = [
 
 export const TOURS: Tour[] = CLIENT_TOURS;
 
+// What the live site lists as included on its 4x4 tours (sardiniadiscoverytravels.com/our-tours).
+// TODO: confirm with the team which of these apply to every tour.
+export const INCLUDED: { icon: string; title: string; text: string }[] = [
+  { icon: "user", title: "An experienced guide", text: "Listed with the full day tour on mountain tracks." },
+  { icon: "car", title: "Private transfer", text: "From where you stay on the full day tour, for up to 5 people within 50 km of the start." },
+];
 
 export const PHOTO_CREDITS: { file: string; title: string; author: string; license: string; url: string }[] = [
   { file: "Hero", title: "Supramonte, Richtung Scala e’ Pradu", author: "Falk2", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:14_674_Supramonte,_Richtung_Scala_e%E2%80%99_Pradu.jpg" },
+  { file: "Gallura", title: "Monte Limbara (05)", author: "Gianni Careddu", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Monte_Limbara_(05).jpg" },
+  { file: "Supramonte", title: "Supramonte view from Punta Sos Nidos", author: "Rafael Brix", license: "CC BY 2.5", url: "https://commons.wikimedia.org/wiki/File:Supramonte_view-from-Punta-Sos-Nidos-to-North-East_2.jpg" },
+  { file: "Barbagia", title: "Gennargentu view 1996", author: "JopkeB", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Gennargentu_view_1996.jpg" },
+  { file: "Ogliastra", title: "Talana Orrunori, vista Gennargentu", author: "Enzo Encius", license: "CC BY 3.0", url: "https://commons.wikimedia.org/wiki/File:Talana_Orrunori,_vista_Gennargentu.jpg" },
 ];
 
 export const STAY_AREAS = ["North", "South", "East", "West", "Inland", "Not sure"] as const;

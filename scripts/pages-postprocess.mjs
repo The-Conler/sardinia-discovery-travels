@@ -28,6 +28,8 @@ for (const f of walk(out)) {
   // Vite's modulepreload base and srcset candidates (", /path 2x").
   s = s.replace(/=function\(e\)\{return`\/`\+e\}/g, `=function(e){return\`${BASE}/\`+e}`);
   s = s.replace(new RegExp(`(, )/(${[...new Set(names)].map(esc).join("|")})/`, "g"), `$1${BASE}/$2/`);
+  // Home-page hashes written as "/#section" otherwise resolve at the domain root and 404 on GitHub Pages.
+  s = s.replace(/(["'`])\/#([A-Za-z0-9_-]+)/g, `$1${BASE}/#$2`);
   if (s !== o) { fs.writeFileSync(f, s); n++; }
 }
 console.log("rewrote", n, "files; prefixes:", names.length);
