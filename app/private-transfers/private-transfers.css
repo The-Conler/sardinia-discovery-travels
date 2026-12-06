@@ -184,64 +184,6 @@
 .pt-routes-row:not(.pt-routes-head):hover{background:rgba(17,182,187,.06)}
 .pt-routes-price{font-weight:700;color:#fff !important;justify-self:start}
 
-/* Fleet — cinematic photo cards with white hover panel */
-.pt-fleet-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:40px}
-/* Flip card: perspective on the card, preserve-3d inner, two faces */
-.pt-fleet-card{position:relative;aspect-ratio:16/12;perspective:1800px;outline:none}
-.pt-fleet-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(0.22,1,0.36,1);will-change:transform}
-.pt-fleet-card:hover .pt-fleet-inner,.pt-fleet-card:focus-within .pt-fleet-inner,.pt-fleet-card:focus-visible .pt-fleet-inner{transform:rotateY(180deg)}
-.pt-fleet-front,.pt-fleet-back{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 20px 50px -30px rgba(0,0,0,.8);overflow:hidden;}
-/* Let backface culling follow the actual angle, including interrupted flips.
-   Separate and clip the faces to keep their contents on their own Safari layers. */
-.pt-fleet-front{background:#0e0d0c;transform:translateZ(1px)}
-.pt-fleet-back{transform:rotateY(180deg) translateZ(1px);background:#f7f5f1}
-.pt-fleet-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:22px}
-.pt-fleet-face{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:22px 24px;border-radius:22px;background:linear-gradient(180deg,rgba(10,9,8,.15) 0%,rgba(10,9,8,0) 34%,rgba(10,9,8,.78) 100%)}
-.pt-fleet-face-foot{margin-top:auto}
-.pt-fleet-fliphint{align-self:center;margin-top:14px;font-size:12px;letter-spacing:.06em;color:rgba(255,255,255,.72)}
-.pt-fleet-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#06272c;background:var(--accent);padding:6px 12px;border-radius:999px}
-.pt-fleet-face-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.pt-fleet-face-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.pt-fleet-face-foot h3{margin:0;font-size:1.5rem;font-weight:500;letter-spacing:-.02em;color:#fff}
-.pt-fleet-spec{margin:6px 0 0;color:rgba(255,255,255,.8);font-size:.95rem}
-.pt-fleet-price{margin:0;font-size:1.5rem;font-weight:700;color:#fff;line-height:1;white-space:nowrap}
-.pt-fleet-price span{display:block;font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px}
-/* White info panel = the back face content */
-.pt-fleet-panel{position:absolute;inset:0;color:#1f1d1c;padding:22px 26px;display:flex;flex-direction:column}
-.pt-fleet-panel-media{position:relative;flex:1;min-height:0;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pt-fleet-panel-media figure{margin:0;overflow:hidden;border-radius:12px;min-height:0}
-.pt-fleet-panel-media img{width:100%;height:100%;object-fit:cover;display:block}
-.pt-fleet-media-cap{position:absolute;right:10px;bottom:10px;margin:0;font-size:11px;letter-spacing:.04em;color:#fff;background:rgba(10,9,8,.72);padding:4px 9px;border-radius:999px}
-.pt-fleet-tag-dark{color:#fff;background:#1f1d1c}
-@media(prefers-reduced-motion:reduce){.pt-fleet-inner{transition:none}}
-
-/* Rating cluster (avatars + score + recommend) */
-.pt-rating{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.pt-rating-avatars{display:flex;flex:none}
-.pt-rating-avatars img{width:30px;height:30px;border-radius:50%;object-fit:cover;margin-left:-9px;box-shadow:0 0 0 2px currentColor}
-.pt-rating-avatars img:first-child{margin-left:0}
-.pt-rating-score{display:inline-flex;align-items:center;gap:6px;font-weight:700}
-.pt-rating-score b{font-size:1.15rem;line-height:1}
-.pt-rating-score i{font-style:normal;color:var(--accent);letter-spacing:1px;font-size:.85rem}
-.pt-rating-recommend{font-size:.85rem;opacity:.85}
-/* light = over the photo face, compact pill top-right */
-.pt-rating-light{color:#fff;flex-wrap:nowrap;gap:8px;background:rgba(10,9,8,.66);padding:7px 13px 7px 9px;border-radius:999px;box-shadow:0 6px 20px -10px rgba(0,0,0,.7)}
-.pt-rating-light .pt-rating-avatars img{width:26px;height:26px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
-.pt-rating-light .pt-rating-score b{font-size:1rem}
-.pt-rating-light .pt-rating-recommend{color:rgba(255,255,255,.85);white-space:nowrap}
-/* dark = inside white panel */
-.pt-rating-dark{color:#161413;margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,0,0,.1)}
-.pt-rating-dark .pt-rating-avatars img{box-shadow:0 0 0 2px #f7f5f1}
-.pt-rating-dark .pt-rating-recommend{color:#6b665f}
-.pt-fleet-panel h3{margin:12px 0 0;font-size:1.4rem;font-weight:600;letter-spacing:-.02em;color:#161413}
-.pt-fleet-desc{margin:8px 0 0;color:#524e49;line-height:1.45;font-size:.95rem}
-.pt-fleet-feats{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.pt-fleet-feats li{display:flex;align-items:flex-start;gap:10px;color:#39352f;font-size:.94rem;line-height:1.35}
-.pt-fleet-feats li span{flex:none;display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:var(--accent);color:#06272c;font-size:11px;font-weight:800;margin-top:1px}
-.pt-fleet-panel-foot{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(0,0,0,.1)}
-.pt-fleet-panel-foot span{color:#6b665f;font-size:.9rem}
-.pt-fleet-panel-foot strong{font-size:1.25rem;color:#161413}
-
 /* FAQ — separate rounded cards */
 .pt-faq-list{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
 .pt-faq-list li{border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);overflow:hidden;transition:background .35s var(--ease-luxury),border-color .35s var(--ease-luxury)}
@@ -264,9 +206,7 @@
 .pt-terms-foot{margin:38px 0 0;color:#8797a3;font-size:.92rem;line-height:1.6;max-width:1000px}
 
 @media(max-width:900px){
-  .pt-steps,.pt-incl2-grid,.pt-terms-grid,.pt-fleet-grid{grid-template-columns:1fr}
-  .pt-fleet-panel{grid-template-columns:1fr;overflow-y:auto}
-  .pt-fleet-panel-media{display:none}
+  .pt-steps,.pt-incl2-grid,.pt-terms-grid{grid-template-columns:1fr}
   .pt-routes-head{display:none}
   .pt-routes-row{grid-template-columns:1fr;gap:6px;padding:18px 20px}
   .pt-routes-row span{display:flex;justify-content:space-between}
