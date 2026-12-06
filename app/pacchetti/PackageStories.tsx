@@ -481,7 +481,6 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                       <HIcon name={THEME_ICON[pkg.theme]} size={13} />
                       {theme?.[lang] ?? ""}
                     </p>
-                    <span className="pk-story-ring" aria-hidden="true" />
                     <div className="pk-story-caption">
                       <p className="pk-story-clip pk-story-name"><span className="pk-story-text">{copy.title}</span></p>
                       <p className="pk-story-clip pk-story-when">
