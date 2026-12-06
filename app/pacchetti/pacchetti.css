@@ -25,6 +25,16 @@ body:has(.pk-page) main { position: relative; }
 .pk-page > .pk-examples-block { position: relative; z-index: 1; }
 .pk-page > .pk-examples-block { background: #161412; }
 .pk-page .north-steps { background: #161412; }
+/* Long step titles wrap inside the card. The open panel is the card's own
+   width, so its text, checks and mock keep the same left padding as card 1. */
+.pk-page .north-step-hit { width: 100%; min-width: 0; align-items: flex-start; }
+.pk-page .north-step-title { white-space: normal; overflow-wrap: break-word; min-width: 0; flex: 1 1 auto; }
+.pk-page .north-step-body { width: 100%; min-width: 0; }
+.pk-page .north-step-line,
+.pk-page .north-step-more { width: 100%; max-width: 100%; min-width: 0; justify-self: start; }
+.pk-page .north-step-text,
+.pk-page .north-step-mock,
+.pk-page .north-mock { max-width: 100%; }
 [data-st-01]:not([data-st-01="pin"]) { will-change: transform; }
 .pk-nsp-page {
   box-sizing: border-box;
