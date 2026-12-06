@@ -57,7 +57,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
     Object.assign(overlay.style, {
       position: "absolute",
       inset: "0",
-      zIndex: "2",
+      zIndex: "1",
       pointerEvents: "none",
       background: color,
       opacity: "0",
@@ -70,7 +70,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
   const resetOverlay = (section: HTMLElement) => {
     const existingOverlay = section.querySelector("[data-st-overlay-el]");
     if (existingOverlay) {
-      gsap.set(existingOverlay, { opacity: 0 });
+      g.set(existingOverlay, { opacity: 0 });
     }
   };
 
@@ -117,6 +117,15 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
 
   const scope = isScope(scopeOrConfig) ? scopeOrConfig : document;
   const config = getConfig(isScope(scopeOrConfig) ? maybeConfig : scopeOrConfig);
+  // ScrollSmoother (loaded on window) only updates its own ScrollTrigger.
+  // The bundled copy cannot see that scroll, so its scrub jumps to the end
+  // and the hero — thumbnails included — is already translated at rest.
+  const hosted = typeof window !== "undefined"
+    ? (window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger })
+    : {};
+  const g = hosted.gsap ?? gsap;
+  const ST = hosted.ScrollTrigger ?? ScrollTrigger;
+  g.registerPlugin(ST);
   const mobileStrategy = getMobileStrategy(config);
   const isMobile = isMobileViewport(config);
   const sections = scope.querySelectorAll<HTMLElement>("[data-st-01]");
@@ -141,8 +150,8 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
       const previousSection = section.previousElementSibling;
       if (!previousSection) return;
 
-      gsap.set(previousSection, { zIndex: 1 });
-      gsap.set(section, {
+      g.set(previousSection, { zIndex: 1 });
+      g.set(section, {
         position: "sticky",
         bottom: 0,
         zIndex: 0,
@@ -152,7 +161,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
 
       if (y === 0 && opacity === null) return;
 
-      const timeline = gsap.timeline({
+      const timeline = g.timeline({
         scrollTrigger: {
           trigger: previousSection,
           start: "bottom bottom",
@@ -173,7 +182,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
 
       if (opacity !== null) {
         const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
-        gsap.set(overlay, { opacity });
+        g.set(overlay, { opacity });
         timeline.to(overlay, { opacity: 0, ease: "none" }, 0);
       }
 
@@ -184,7 +193,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
     if (!nextSection) return;
 
     if (mode === "pin") {
-      ScrollTrigger.create({
+      ST.create({
         trigger: nextSection,
         start: "top bottom",
         end: "top top",
@@ -195,7 +204,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
       if (configuredMode === "parallax" && opacity !== null) {
         const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
 
-        gsap.timeline({
+        g.timeline({
           scrollTrigger: {
             trigger: nextSection,
             start: "top bottom",
@@ -225,13 +234,13 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
 
     if (opacity === null) {
       resetOverlay(section);
-      gsap.to(section, { ...tween, scrollTrigger });
+      g.to(section, { ...tween, scrollTrigger });
       return;
     }
 
     const overlay = getOverlayElement(section, getOverlayColor(section, config.overlayColor));
 
-    gsap.timeline({ scrollTrigger })
+    g.timeline({ scrollTrigger })
       .to(section, tween, 0)
       .to(overlay, { opacity, ease: "none" }, 0);
   });

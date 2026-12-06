@@ -50,24 +50,16 @@ export function PackagesView() {
     let cancelled = false;
     const start = () => {
       if (cancelled || ctx) return;
-      const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTop: (v?: number) => number; wrapper: () => Element } | undefined } }).ScrollSmoother?.get?.();
-      if (smoother) {
-        const scroller = smoother.wrapper();
-        ScrollTrigger.scrollerProxy(scroller, {
-          scrollTop(value) {
-            if (arguments.length) smoother.scrollTop(value);
-            return smoother.scrollTop();
-          },
-          getBoundingClientRect() {
-            return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight, bottom: window.innerHeight, right: window.innerWidth };
-          },
-        });
-        ScrollTrigger.defaults({ scroller });
-      }
-      ctx = gsap.context(() => {
+      // Same GSAP the page scroller uses. A second copy cannot see that
+      // scroll, so the hero parallax would already be at its end on load.
+      const hosted = window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger };
+      const g = hosted.gsap ?? gsap;
+      const ST = hosted.ScrollTrigger ?? ScrollTrigger;
+      g.registerPlugin(ST);
+      ctx = g.context(() => {
         sectionTransition01(main);
       }, main);
-      ScrollTrigger.refresh();
+      ST.refresh();
     };
     let tries = 0;
     const boot = window.setInterval(() => {
@@ -83,10 +75,6 @@ export function PackagesView() {
       cancelled = true;
       window.clearInterval(boot);
       ctx?.revert();
-      ScrollTrigger.getAll().forEach((trigger) => {
-        const target = trigger.trigger;
-        if (target instanceof Element && main.contains(target)) trigger.kill();
-      });
     };
   }, []);
 
