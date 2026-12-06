@@ -1,8 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
 import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
@@ -46,28 +44,33 @@ export function PackagesView() {
   useLayoutEffect(() => {
     const main = root.current?.closest("main");
     if (!main) return;
-    let ctx: gsap.Context | undefined;
+    let ctx: { revert: () => void } | undefined;
     let cancelled = false;
     const start = () => {
-      if (cancelled || ctx) return;
-      // Same GSAP the page scroller uses. A second copy cannot see that
-      // scroll, so the hero parallax would already be at its end on load.
-      const hosted = window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger };
-      const g = hosted.gsap ?? gsap;
-      const ST = hosted.ScrollTrigger ?? ScrollTrigger;
-      g.registerPlugin(ST);
-      ctx = g.context(() => {
+      if (cancelled || ctx) return false;
+      // Only the CDN GSAP that owns ScrollSmoother. The bundled copy's
+      // ScrollTrigger is a different plugin, so a tween on the wrong one
+      // warns "Missing plugin: scrollTrigger" and runs immediately.
+      const hosted = window as unknown as {
+        gsap?: { registerPlugin: (...p: unknown[]) => void; context: (fn: () => void, scope?: Element) => { revert: () => void } };
+        ScrollTrigger?: { refresh: () => void };
+      };
+      if (!hosted.gsap || !hosted.ScrollTrigger) return false;
+      hosted.gsap.registerPlugin(hosted.ScrollTrigger);
+      ctx = hosted.gsap.context(() => {
         sectionTransition01(main);
       }, main);
-      ST.refresh();
+      hosted.ScrollTrigger.refresh();
+      return true;
     };
     let tries = 0;
     const boot = window.setInterval(() => {
       tries += 1;
-      const ready = (window as unknown as { ScrollSmoother?: { get?: () => unknown } }).ScrollSmoother?.get?.()
-        || !document.getElementById("smooth-wrapper")
-        || tries > 40;
-      if (!ready) return;
+      const pluginsReady = Boolean((window as unknown as { gsap?: unknown; ScrollTrigger?: unknown }).gsap)
+        && Boolean((window as unknown as { ScrollTrigger?: unknown }).ScrollTrigger);
+      const scrollerReady = (window as unknown as { ScrollSmoother?: { get?: () => unknown } }).ScrollSmoother?.get?.()
+        || !document.getElementById("smooth-wrapper");
+      if ((!pluginsReady || !scrollerReady) && tries <= 40) return;
       window.clearInterval(boot);
       start();
     }, 40);

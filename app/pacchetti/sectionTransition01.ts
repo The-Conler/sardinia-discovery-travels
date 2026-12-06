@@ -1,7 +1,24 @@
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+type HostGsap = {
+  registerPlugin: (...plugins: unknown[]) => void;
+  set: (target: unknown, vars: Record<string, unknown>) => void;
+  to: (target: unknown, vars: Record<string, unknown>) => unknown;
+  timeline: (vars?: Record<string, unknown>) => {
+    to: (target: unknown, vars: Record<string, unknown>, position?: number) => unknown;
+    fromTo: (target: unknown, from: Record<string, unknown>, to: Record<string, unknown>, position?: number) => unknown;
+  };
+};
+type HostScrollTrigger = { create: (vars: Record<string, unknown>) => unknown };
 
-gsap.registerPlugin(ScrollTrigger);
+/** The page scroller is the CDN GSAP (layout.tsx). Tweens must use that
+ *  same copy with its ScrollTrigger registered. Mixing in the bundled
+ *  plugin leaves scrollTrigger unrecognised, so the tween plays at once. */
+function pageGsap(): { g: HostGsap; ST: HostScrollTrigger } | null {
+  if (typeof window === "undefined") return null;
+  const hosted = window as unknown as { gsap?: HostGsap; ScrollTrigger?: HostScrollTrigger };
+  if (!hosted.gsap || !hosted.ScrollTrigger) return null;
+  hosted.gsap.registerPlugin(hosted.ScrollTrigger);
+  return { g: hosted.gsap, ST: hosted.ScrollTrigger };
+}
 
 export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, unknown> = document, maybeConfig: Record<string, unknown> = {}) {
   const DEFAULT_CONFIG = {
@@ -117,15 +134,9 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
 
   const scope = isScope(scopeOrConfig) ? scopeOrConfig : document;
   const config = getConfig(isScope(scopeOrConfig) ? maybeConfig : scopeOrConfig);
-  // ScrollSmoother (loaded on window) only updates its own ScrollTrigger.
-  // The bundled copy cannot see that scroll, so its scrub jumps to the end
-  // and the hero — thumbnails included — is already translated at rest.
-  const hosted = typeof window !== "undefined"
-    ? (window as unknown as { gsap?: typeof gsap; ScrollTrigger?: typeof ScrollTrigger })
-    : {};
-  const g = hosted.gsap ?? gsap;
-  const ST = hosted.ScrollTrigger ?? ScrollTrigger;
-  g.registerPlugin(ST);
+  const hosted = pageGsap();
+  if (!hosted) return;
+  const { g, ST } = hosted;
   const mobileStrategy = getMobileStrategy(config);
   const isMobile = isMobileViewport(config);
   const sections = scope.querySelectorAll<HTMLElement>("[data-st-01]");
