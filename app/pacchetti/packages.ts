@@ -258,7 +258,10 @@ export const PACKAGES: SamplePackage[] = [
     days: 8,
     nights: 7,
     priceFrom: null,
-    images: ["/pacchetti/carnevale-placeholder.png"],
+    // Mamuthones and an Issohadore, Mamoiada. Photo by alice.grussu,
+    // Wikimedia Commons, CC BY-SA 4.0. Resized copy stays under that licence.
+    // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.jpg
+    images: ["/pacchetti/carnevale-mamoiada.webp"],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
     ],

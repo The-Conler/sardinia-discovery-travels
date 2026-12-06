@@ -11,14 +11,19 @@ const FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
+  "pacchetto-carnevale": "center 42%",
 };
 
 function realPhoto(pkg: SamplePackage) {
   return pkg.images.find((src) => src && !/placeholder/i.test(src)) ?? null;
 }
 
-/** Packages whose only picture is a placeholder stay out of the slideshow. */
-export const HERO_SLIDES = PACKAGES.filter((pkg) => realPhoto(pkg));
+/** Packages whose only picture is a placeholder stay out of the slideshow. Carnival leads: it is the next departure. */
+const withPhoto = PACKAGES.filter((pkg) => realPhoto(pkg));
+export const HERO_SLIDES = [
+  ...withPhoto.filter((pkg) => pkg.slug === "pacchetto-carnevale"),
+  ...withPhoto.filter((pkg) => pkg.slug !== "pacchetto-carnevale"),
+];
 
 function pad(n: number) {
   return String(n).padStart(2, "0");

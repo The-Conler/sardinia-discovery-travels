@@ -336,6 +336,7 @@ const CARD_FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
+  "pacchetto-carnevale": "center 42%",
 };
 
 function ZoneIcon({ name }: { name: "waves" | "arch" | "mountains" | "cliff" | "nuraghe" }) {
