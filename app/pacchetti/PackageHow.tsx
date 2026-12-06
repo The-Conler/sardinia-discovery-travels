@@ -27,6 +27,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       n: "1",
       title: choose.title,
       line: choose.line,
+      peek: "compass",
       text: choose.text,
       checks: [
         { icon: "calendar", tone: "teal", label: `${t.duration}: ${duration}` },
@@ -47,6 +48,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       n: "2",
       title: request.title,
       line: request.line,
+      peek: "send",
       text: request.text,
       checks: [
         { icon: "file", tone: "teal", label: `${t.chosen}: ${chosen}` },
@@ -67,6 +69,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       n: "3",
       title: plan.title,
       line: plan.line,
+      peek: "check",
       text: plan.text,
       checks: plan.checks.map((label, i) => ({ icon: (["file", "tag", "check"] as BookingIcon[])[i], tone: tones[i], label })),
       mock: (

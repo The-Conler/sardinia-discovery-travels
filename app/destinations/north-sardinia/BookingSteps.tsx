@@ -15,7 +15,7 @@ import { Fragment, useState, type ReactNode } from "react";
 //  - that each part is booked with local partners (step 3).
 // All names in the small mock screens (Emma, Marco) are example names.
 
-export type BookingIcon = "calendar" | "users" | "plane" | "chat" | "clock" | "tag" | "check" | "card" | "file" | "car" | "phone" | "pin";
+export type BookingIcon = "calendar" | "users" | "plane" | "send" | "compass" | "chat" | "clock" | "tag" | "check" | "card" | "file" | "car" | "phone" | "pin";
 
 export function BookingIco({ kind }: { kind: BookingIcon }) {
   const p = { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -23,6 +23,8 @@ export function BookingIco({ kind }: { kind: BookingIcon }) {
     case "calendar": return <svg {...p}><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></svg>;
     case "users": return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /></svg>;
     case "plane": return <svg {...p}><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>;
+    case "send": return <svg {...p}><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></svg>;
+    case "compass": return <svg {...p}><circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" /></svg>;
     case "chat": return <svg {...p}><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></svg>;
     case "clock": return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>;
     case "tag": return <svg {...p}><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z" /><circle cx="7.5" cy="7.5" r=".5" /></svg>;
@@ -35,7 +37,7 @@ export function BookingIco({ kind }: { kind: BookingIcon }) {
   }
 }
 
-export type BookingStep = { n: string; title: string; line: string; text: string; checks: { icon: BookingIcon; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode };
+export type BookingStep = { n: string; title: string; line: string; text: string; checks: { icon: BookingIcon; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode; peek?: BookingIcon };
 
 const northSteps: BookingStep[] = [
   {
@@ -154,7 +156,10 @@ export function BookingSteps({
                 <span className="north-step-title">{s.title}</span>
               </button>
               <div className="north-step-body">
-              <p className="north-step-line" aria-hidden={on}>{s.line}</p>
+              <div className="north-step-peek" aria-hidden={on}>
+                {s.peek ? <span className="north-step-peek-ico"><BookingIco kind={s.peek} /></span> : null}
+                <p className="north-step-line">{s.line}</p>
+              </div>
               <div className="north-step-more" id={`north-step-${s.n}`} aria-hidden={!on}>
                 <div className="north-step-more-inner">
                   <p className="north-step-text">{s.text}</p>
