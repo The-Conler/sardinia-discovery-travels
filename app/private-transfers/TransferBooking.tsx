@@ -52,7 +52,7 @@ function estimateRoute(from: Place | null, to: Place | null) {
 const fmtTime = (m: number) => `${Math.floor(m / 60)} h ${m % 60} m`;
 const eur = (n: number) => `€${Math.round(n)}`;
 
-const STEPS = ["Enter Ride Details", "Choose a Vehicle", "Enter Contact Details"];
+const STEPS = ["Enter Ride Details", "Extras", "Enter Contact Details"];
 
 
 // Leaflet is only needed for this map, so it is loaded here (once) instead of
@@ -254,7 +254,7 @@ export function TransferBooking() {
 
           <div className="pt-actions">
             <button type="button" className="pt-btn button-02" disabled={!canStep1} onClick={() => setStep(1)}>
-              <span className="inner"><WaitingOrb active={!canStep1} /><span>Choose a vehicle</span></span>
+              <span className="inner"><WaitingOrb active={!canStep1} /><span>Continue</span></span>
               <span className="circle" aria-hidden="true"><span>→</span></span>
             </button>
           </div>
@@ -300,7 +300,7 @@ export function TransferBooking() {
             <label className="pt-field"><span>Flight number</span><input value={contact.flight} onChange={e => setContact({ ...contact, flight: e.target.value })} placeholder="e.g. AZ 1554" /></label>
             <label className="pt-field"><span>Special requests</span><textarea rows={3} value={contact.notes} onChange={e => setContact({ ...contact, notes: e.target.value })} /></label>
             <div className="pt-actions pt-actions-split">
-              <button type="button" className="pt-btn pt-btn-ghost" onClick={() => setStep(1)}>← Choose a vehicle</button>
+              <button type="button" className="pt-btn pt-btn-ghost" onClick={() => setStep(1)}>← Extras</button>
               <button type="button" className="pt-btn" disabled={!contact.first || !contact.last || !contact.email} onClick={() => setSubmitted(true)}>Request my quote →</button>
             </div>
           </div>
