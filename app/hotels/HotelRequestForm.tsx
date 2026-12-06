@@ -21,7 +21,7 @@ export type SearchSnapshot = {
 
 /* ---------- Choices ---------- */
 
-const LOOKING = ["Just the stay", "Stay plus experiences"] as const;
+const LOOKING = ["Just the stay"] as const;
 const REACH = ["Email", "WhatsApp"] as const;
 const LANGS = ["English", "Italian", "Other"] as const;
 const FLEX = ["Exact dates", "A few days either way"] as const;
@@ -35,15 +35,6 @@ const YES_NO = ["Yes", "No"] as const;
 const YES_NO_MAYBE = ["Yes", "No", "Not sure"] as const;
 const OCCASIONS = ["Honeymoon", "Anniversary", "Birthday", "Family trip", "Other"] as const;
 const AGES = ["Under 1", ...Array.from({ length: 12 }, (_, i) => String(i + 1))];
-const EXPERIENCES: { label: string; icon: string }[] = [
-  { label: "4x4 tours", icon: "car" },
-  { label: "Boat trips", icon: "ship" },
-  { label: "Hiking and trekking", icon: "mountain" },
-  { label: "Food and wine", icon: "wine" },
-  { label: "Cultural visits", icon: "landmark" },
-  { label: "Beaches and snorkelling", icon: "waves" },
-  { label: "Something else", icon: "dots" },
-];
 const MAX_LEGS = 3;
 // The site's main trip planning form (the guided contact wizard).
 const FULL_TRIP_FORM = "/contact";
@@ -80,8 +71,6 @@ type Fields = {
   earlyIn: boolean;
   lateOut: boolean;
   access: string;
-  experiences: string[];
-  expNote: string;
   arrival: Choice<typeof ARRIVALS>;
   arrDate: string;
   arrTime: string;
@@ -102,7 +91,7 @@ type Fields = {
 const EMPTY_LEG: Leg = { area: "", in: "", out: "" };
 
 const EMPTY: Fields = {
-  lookingFor: "",
+  lookingFor: "Just the stay",
   name: "",
   email: "",
   phone: "",
@@ -130,8 +119,6 @@ const EMPTY: Fields = {
   earlyIn: false,
   lateOut: false,
   access: "",
-  experiences: [],
-  expNote: "",
   arrival: "",
   arrDate: "",
   arrTime: "",
@@ -151,21 +138,17 @@ const EMPTY: Fields = {
 
 /* ---------- Steps ---------- */
 
-type StepId = "about" | "trip" | "stay" | "place" | "experiences" | "travel" | "extra" | "review";
+type StepId = "about" | "trip" | "stay" | "place" | "travel" | "extra" | "review";
+const STEPS: StepId[] = ["about", "trip", "stay", "place", "travel", "extra", "review"];
 const STEP_TITLES: Record<StepId, string> = {
   about: "About you",
   trip: "Your trip",
   stay: "Where you stay",
   place: "Your place",
-  experiences: "Experiences",
   travel: "Travel",
   extra: "Anything else",
   review: "Review",
 };
-const wantsExperiences = (d: Fields) => d.lookingFor === "Stay plus experiences";
-// The experiences step only exists when the guest asks for experiences.
-const stepsFor = (d: Fields): StepId[] =>
-  (["about", "trip", "stay", "place", "experiences", "travel", "extra", "review"] as StepId[]).filter((s) => s !== "experiences" || wantsExperiences(d));
 
 type Errors = Record<string, string>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -278,7 +261,6 @@ export function buildPayload(d: Fields) {
       lateCheckOut: d.lateOut,
       accessibility: d.access,
     }),
-    experiences: wantsExperiences(d) ? clean({ wanted: d.experiences, note: d.expNote }) : {},
     travel: clean({
       arrivingBy: d.arrival,
       arrival: moving ? clean({ date: d.arrDate, time: d.arrTime, [flight ? "airport" : "port"]: d.arrPlace, [flight ? "flightNumber" : "bookingNumber"]: d.arrRef, ferryCompany: ferry ? d.ferryCo : "" }) : {},
@@ -481,16 +463,6 @@ function summaryGroups(d: Fields): { id: StepId; title: string; tiles: ReactNode
       ],
     },
     {
-      id: "experiences",
-      title: "Experiences",
-      tiles: wantsExperiences(d)
-        ? [
-            d.experiences.length > 0 && <Tile key="xp" icon="compass" label="Experiences" wide><PillList items={d.experiences} /></Tile>,
-            d.expNote.trim() && <Tile key="xn" icon="note" label="What you have in mind" wide><span className="ht-sum-notes">{d.expNote.trim()}</span></Tile>,
-          ]
-        : [],
-    },
-    {
       id: "travel",
       title: "Travel",
       tiles: [
@@ -615,7 +587,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
   const viewRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
-  const steps = stepsFor(f);
+  const steps = STEPS;
   const LAST = steps.length - 1;
   const id = steps[Math.min(step, LAST)];
 
@@ -722,7 +694,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
   const toReview = () => {
     if (!checkStep()) return;
     setEditing(false);
-    goTo(stepsFor(live()).indexOf("review"));
+    goTo(STEPS.indexOf("review"));
   };
   const edit = (target: StepId) => {
     setEditing(true);
@@ -752,7 +724,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
     }
     const now = live();
     setF(now);
-    const all = stepsFor(now);
+    const all = STEPS;
     const bad = all.find((s) => Object.keys(stepErrors(s, now)).length);
     if (bad) {
       // Normally never needed: every step is checked before the review.
@@ -794,7 +766,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
       <>
         <fieldset className="ct-group ht-group">
           <legend className="ct-legend ht-legend">What are you looking for?</legend>
-          <Pills label="What are you looking for" options={LOOKING} value={f.lookingFor} onChange={(v) => set("lookingFor", v)} icons={{ "Just the stay": "bed", "Stay plus experiences": "compass" }} />
+          <Pills label="What are you looking for" options={LOOKING} value={f.lookingFor} onChange={(v) => set("lookingFor", v)} icons={{ "Just the stay": "bed" }} />
           <p className="ht-aside">
             Planning a whole trip with several stops and activities? <a href={FULL_TRIP_FORM}>Use our full trip form</a>
           </p>
@@ -973,17 +945,6 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
         </div>
         <Field label="Accessibility needs" optional>
           <input type="text" placeholder="For example step free access or a walk in shower" value={f.access} onChange={(e) => set("access", e.target.value)} />
-        </Field>
-      </fieldset>
-    ),
-    experiences: (
-      <fieldset className="ct-group ht-group">
-        <legend className="ct-legend ht-legend">Experiences</legend>
-        <Field label="What would you like to do?" optional as="div">
-          <MultiPills label="Experiences" className="ht-extras" options={EXPERIENCES} value={f.experiences} onChange={(v) => set("experiences", v)} />
-        </Field>
-        <Field label="Tell us what you have in mind" optional>
-          <input type="text" placeholder="For example a sunset boat trip or a cooking class" value={f.expNote} onChange={(e) => set("expNote", e.target.value)} />
         </Field>
       </fieldset>
     ),
