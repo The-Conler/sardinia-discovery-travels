@@ -28,8 +28,9 @@ body:has(.pk-page) main { position: relative; }
 /* Closed cards show the step itself: number above the title, the paragraph,
    icon rows, and (on the first card) the example package. Opening a card
    only widens it. */
-.pk-page .north-steps-row { height: auto; align-items: stretch; }
-.pk-page .north-step { height: auto; }
+.pk-page .north-steps-row { height: auto; align-items: flex-start; }
+.pk-page .north-step { height: auto; min-height: 0; align-self: flex-start; }
+.pk-page .north-step-body { flex: none; }
 .pk-page .north-step-hit {
   width: 100%;
   min-width: 0;
@@ -69,6 +70,21 @@ body:has(.pk-page) main { position: relative; }
 }
 .pk-page .north-step-checks li { min-width: 0; overflow-wrap: break-word; }
 .pk-page .north-step-mock { margin-top: 0; }
+/* A clear gap between the three cards. The connector necks sit in that gap;
+   their curve radius is half the gap so the joint stays even. North's own
+   steps keep the tighter joint. */
+@media (min-width: 1024px) {
+  .pk-page .north-step { padding: calc(16 * var(--pu)) calc(16 * var(--pu)); }
+  .pk-page .north-step-body { margin-top: calc(8 * var(--pu)); }
+  .pk-page .north-step-text { margin-bottom: calc(8 * var(--pu)); }
+  .pk-page .north-step-checks { margin: calc(8 * var(--pu)) 0; padding: calc(6 * var(--pu)) 0; }
+  .pk-page .north-step-bridge { align-self: stretch; width: calc(20 * var(--pu)); }
+  .pk-page .north-step-neck { --r: calc(10 * var(--pu)); }
+}
+@media (max-width: 1023.98px) {
+  .pk-page .north-step-bridge { align-self: stretch; height: 20px; }
+  .pk-page .north-step-neck { --r: 10px; }
+}
 .pk-page .north-step-mock:empty { display: none; }
 .pk-page .north-step-text,
 .pk-page .north-step-mock,
