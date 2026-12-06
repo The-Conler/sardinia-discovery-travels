@@ -405,7 +405,10 @@ body:has(.pk-detail) { background: #161412; }
   max-width: none;
   margin-left: calc(50% - 50vw / var(--site-zoom, 1));
   min-height: var(--pk-open-h);
-  overflow-x: clip;
+  /* Clip both axes. A closed card's info panel is wider than the card and
+     reaches the dots; overflow-x alone lets that edge paint onto them. */
+  overflow: clip;
+  scrollbar-width: none;
   touch-action: pan-y;
   user-select: none;
 }
@@ -583,15 +586,29 @@ body:has(.pk-detail) { background: #161412; }
 .pk-stories .pk-story-cta.button-02:hover .circle { scale: 1; }
 .pk-stories .pk-story-cta.button-02:hover .circle span { transform: translateX(0); }
 .pk-stories-foot {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
-  margin-top: calc(16 * var(--px, 1px));
+  /* The padding sits in the same gap as before and paints over any edge
+     that still reaches the top of the dots. */
+  margin-top: calc(14 * var(--px, 1px));
+  padding-top: calc(2 * var(--px, 1px));
+  background: #161412;
 }
-.pk-stories-dots { display: flex; align-items: center; gap: calc(0.5 * var(--su)); }
+.pk-stories-view::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.pk-stories-dots { display: flex; align-items: center; gap: calc(0.5 * var(--su)); border: 0; background: none; }
+.pk-stories-dots::before,
+.pk-stories-dots::after,
+.pk-story-dot::before,
+.pk-story-dot::after { content: none; }
 .pk-story-dot {
   --d: 0;
   width: calc(0.5 * var(--su) + 1 * var(--su) * var(--d));
   height: calc(0.5 * var(--su));
+  border: 0;
+  outline: none;
+  box-shadow: none;
   border-radius: 999px;
   background: #f8f4ee;
   opacity: calc(0.12 + 0.48 * var(--d));
@@ -648,7 +665,7 @@ body:has(.pk-detail) { background: #161412; }
   .pk-stories .pk-story-cta.button-02 { margin-top: 0.8rem; }
   .pk-examples .ht-stays-side { display: none; }
   .pk-stories-arrows { display: flex; }
-  .pk-stories-foot { justify-content: space-between; align-items: center; padding: 0 16px 8px; }
+  .pk-stories-foot { justify-content: space-between; align-items: center; margin-top: 16px; padding: 0 16px 8px; background: transparent; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pk-story-photo { transition: none; }
