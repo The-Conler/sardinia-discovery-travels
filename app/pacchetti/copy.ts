@@ -22,7 +22,6 @@ export const PK = {
     examples: "COLLEZIONE DI VIAGGI",
     zones: "Le zone della Sardegna",
     zonesLead: "Cinque parti dell’isola, ognuna con il suo ritmo.",
-    recoTitle: "Scopri i nostri migliori pacchetti",
     why: "Come funziona",
     whyItems: [
       { icon: "check", title: "Esempi", text: "I viaggi in questa pagina sono esempi." },
@@ -78,7 +77,6 @@ export const PK = {
     examples: "TRAVEL COLLECTION",
     zones: "Sardinia’s Areas",
     zonesLead: "Five parts of the island, each with its own pace.",
-    recoTitle: "Explore our top packages",
     why: "How it works",
     whyItems: [
       { icon: "check", title: "Examples", text: "The trips on this page are examples." },

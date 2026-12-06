@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { COMING_SOON, DURATIONS, PACKAGES, THEMES, ZONES, durationBand, formatEuro } from "./packages";
-import type { DurationId, SamplePackage, ThemeId, ZoneId } from "./packages";
+import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
+import type { DurationId, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HIcon } from "../hotels/icons";
 import { PackageHero } from "./PackageHero";
@@ -112,7 +112,7 @@ export function PackagesView() {
       <div className="pk-search-sentinel" ref={sentinel} aria-hidden="true" />
       {bar}
 
-      <div className="ht-page pk-examples">
+      <div className="ht-page pk-examples" id="pk-packages">
         <PackageExamples lang={lang} />
       </div>
 
@@ -129,38 +129,21 @@ export function PackagesView() {
             {ZONES.map((z) => {
               const card = ZONE_CARD[z.id];
               return (
-                <button key={z.id} type="button" className={`pk-area pk-area--${z.id}${zone === z.id ? " is-on" : ""}`} role="listitem" onClick={() => pickZone(z.id)}>
-                  <span className="pk-area-photo">
-                    <img src={card.src} alt="" style={{ objectPosition: card.focus }} />
-                  </span>
-                  <span className="pk-area-shade" aria-hidden="true" />
-                  <span className="pk-area-body">
+                <button key={z.id} type="button" className={`pk-ticket pk-area pk-area--${z.id}${zone === z.id ? " is-on" : ""}`} role="listitem" onClick={() => pickZone(z.id)}>
+                  <img src={card.src} alt="" style={{ objectPosition: card.focus }} />
+                  <span className="pk-ticket-shade" aria-hidden="true" />
+                  <span className="pk-ticket-lower">
                     <ZoneIcon name={card.icon} />
-                    <strong>{z[lang]}</strong>
-                    <span className="pk-area-line">
-                      <em>{ZONE_LINE[z.id]}</em>
-                      <span className="pk-area-go" aria-hidden="true">
-                        <HIcon name="arrowRight" size={16} />
-                      </span>
+                    <h3>{z[lang]}</h3>
+                    <span className="pk-ticket-when">{ZONE_LINE[z.id]}</span>
+                    <span className="pk-ticket-cta">
+                      {t.discover}
+                      <span className="pk-ticket-arrow" aria-hidden="true">→</span>
                     </span>
                   </span>
                 </button>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      <section className="pk-block ht-section ht-page pk-reco" id="pk-packages">
-        <div className="pk-reco-inner">
-          <div className="ht-head">
-            <div>
-              <p className="ht-kicker">{t.nav}</p>
-              <h2 className="ht-title">{t.recoTitle}</h2>
-            </div>
-          </div>
-          <div className="pk-reco-track" role="list">
-            {PACKAGES.map((p) => <PackageCard key={p.slug} pkg={p} lang={lang} />)}
           </div>
         </div>
       </section>
@@ -190,21 +173,6 @@ export function PackagesView() {
   );
 }
 
-const TICKET_NAME: Record<string, { it: string; en: string }> = {
-  "esempio-costa-smeralda": { it: "Costa Smeralda", en: "Costa Smeralda" },
-  "esempio-supramonte": { it: "Sentieri del Supramonte", en: "Supramonte trails" },
-  "esempio-tavola-gallura": { it: "Tavola in Gallura", en: "A Gallura table" },
-  "esempio-nuraghi": { it: "Nuraghi e paesi", en: "Nuraghi and villages" },
-};
-
-const CARD_FOCUS: Record<string, string> = {
-  "esempio-costa-smeralda": "center 46%",
-  "esempio-supramonte": "center 40%",
-  "esempio-tavola-gallura": "center 72%",
-  "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
-};
-
 function ZoneIcon({ name }: { name: "waves" | "arch" | "mountains" | "cliff" | "nuraghe" }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.4, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   return (
@@ -230,28 +198,6 @@ function ZoneIcon({ name }: { name: "waves" | "arch" | "mountains" | "cliff" | "
         </>
       )}
     </svg>
-  );
-}
-
-function PackageCard({ pkg, lang }: { pkg: SamplePackage; lang: "it" | "en" }) {
-  const t = PK[lang];
-  const copy = pkg[lang];
-  return (
-    <article className="pk-ticket" role="listitem">
-      <img src={pkg.images[0]} alt="" style={{ objectPosition: CARD_FOCUS[pkg.slug] ?? "center" }} />
-      <div className="pk-ticket-shade" aria-hidden="true" />
-      <div className="pk-ticket-lower">
-        <h3>{TICKET_NAME[pkg.slug]?.[lang] ?? copy.title}</h3>
-        <p className="pk-ticket-when"><HIcon name="calendar" size={14} />{t.nights(pkg.days, pkg.nights)}</p>
-        {pkg.priceFrom != null ? <p className="pk-ticket-from">{t.from}</p> : null}
-        <p className="pk-ticket-price">{pkg.priceFrom == null ? COMING_SOON : formatEuro(pkg.priceFrom)}</p>
-        <p className="pk-ticket-per">{t.per}</p>
-        <a className="pk-ticket-cta" href={`/pacchetti/${pkg.slug}`}>
-          {t.discover}
-          <span className="pk-ticket-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </article>
   );
 }
 
