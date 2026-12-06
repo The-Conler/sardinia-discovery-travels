@@ -26,14 +26,6 @@ const AIRPORTS: Place[] = [
   { label: "Arbatax / Tortolì (ferry port)", lat: 39.9333, lng: 9.7000 },
 ];
 
-type Vehicle = { id: string; name: string; image: string; pax: number; luggage: number; base: number; perKm: number };
-const VEHICLES: Vehicle[] = [
-  { id: "sedan", name: "Mercedes E-Class · Sedan", image: "/transfers/sedan.jpg", pax: 3, luggage: 3, base: 100, perKm: 1.3 },
-  { id: "vclass-long", name: "Mercedes V-Class Long", image: "/transfers/vclass-long.jpg", pax: 7, luggage: 6, base: 120, perKm: 1.7 },
-  { id: "vclass-xl", name: "Mercedes V-Class Extralong", image: "/transfers/vclass-xl.jpg", pax: 7, luggage: 7, base: 135, perKm: 1.8 },
-  { id: "minibus", name: "Mercedes Sprinter · Minibus", image: "/transfers/minibus.jpg", pax: 16, luggage: 16, base: 190, perKm: 2.4 },
-];
-
 type Extra = { id: string; label: string; price: number; image: string };
 const EXTRAS: Extra[] = [
   { id: "seat-infant", label: "Child seat (0–1 yr)", price: 12, image: "/transfers/extras/infant-seat.jpg" },
@@ -92,7 +84,6 @@ export function TransferBooking() {
   const [pickupType, setPickupType] = useState<"airport" | "hotel" | "other">("airport");
   const [returnDate, setReturnDate] = useState("");
   const [returnTime, setReturnTime] = useState("12:00");
-  const [vehicleId, setVehicleId] = useState<string | null>(null);
   const [extras, setExtras] = useState<Record<string, number>>({});
   const [contact, setContact] = useState({ first: "", last: "", email: "", phone: "", flight: "", notes: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -161,19 +152,6 @@ export function TransferBooking() {
 
   const passengers = adults + children;
   const extrasTotal = EXTRAS.reduce((s, e) => s + (extras[e.id] || 0) * e.price, 0);
-  const vehicle = VEHICLES.find(v => v.id === vehicleId) ?? null;
-  const priceFor = (v: Vehicle) => {
-    if (!route) return null;
-    const oneWay = Math.max(100, v.base + v.perKm * route.km);
-    return (tripType === "return" ? oneWay * 1.9 : oneWay) + extrasTotal;
-  };
-  // Cheapest-vehicle "from" estimate for step 1 (no extras yet).
-  const fromEstimate = route
-    ? Math.round(Math.min(...VEHICLES.map(v => {
-        const oneWay = Math.max(100, v.base + v.perKm * route.km);
-        return tripType === "return" ? oneWay * 1.9 : oneWay;
-      })))
-    : null;
   const pickupPlaceholder = pickupType === "airport" ? "Select airport or ferry port…" : pickupType === "hotel" ? "Search your hotel or resort…" : "Search any address in Sardinia…";
 
   const canStep1 = !!from && !!to && !(from.lat === to.lat && from.lng === to.lng) && !!date && (tripType === "oneway" || !!returnDate);
@@ -191,8 +169,7 @@ export function TransferBooking() {
         <div><dt>Distance</dt><dd>{route ? `${route.km} km${tripType === "return" ? " each way" : ""}` : "—"}</dd></div>
         <div><dt>Travel time</dt><dd>{route ? fmtTime(route.minutes) : "—"}</dd></div>
         <div><dt>Passengers</dt><dd>{passengers} {passengers === 1 ? "passenger" : "passengers"}</dd></div>
-        {vehicle && <div><dt>Vehicle</dt><dd>{vehicle.name}</dd></div>}
-        {vehicle && route && <div className="pt-summary-total"><dt>Estimated price</dt><dd>{eur(priceFor(vehicle)!)}</dd></div>}
+        {extrasTotal > 0 && <div className="pt-summary-total"><dt>Estimated price</dt><dd>{eur(extrasTotal)}</dd></div>}
       </dl>
       <p className="pt-summary-note">Test estimate. Final quote confirmed by email — minimum €100.</p>
     </aside>
@@ -272,7 +249,6 @@ export function TransferBooking() {
             <div className="pt-metrics">
               <div><span className="pt-metric-k">Total distance</span><strong>{route ? `${route.km} km` : "—"}</strong></div>
               <div><span className="pt-metric-k">Total time</span><strong>{route ? fmtTime(route.minutes) : "—"}</strong></div>
-              <div className="pt-metric-price"><span className="pt-metric-k">Estimated price</span><strong>{fromEstimate ? `from €${fromEstimate}` : "—"}</strong></div>
             </div>
           </div>
 
@@ -289,30 +265,6 @@ export function TransferBooking() {
         <div className="pt-grid pt-grid-summary">
           <Summary />
           <div className="pt-panel">
-            <h3 className="pt-panel-title">Choose a vehicle</h3>
-            <div className="pt-vehicles">
-              {VEHICLES.map(v => {
-                const fits = v.pax >= passengers;
-                return (
-                  <div key={v.id} className={`pt-vehicle${vehicleId === v.id ? " is-selected" : ""}${!fits ? " is-disabled" : ""}`}>
-                    <img src={v.image} alt={v.name} loading="lazy" />
-                    <div className="pt-vehicle-info">
-                      <h4>{v.name}</h4>
-                      <div className="pt-vehicle-caps">
-                        <span title="Passengers">👥 {v.pax}</span>
-                        <span title="Luggage">🧳 {v.luggage}</span>
-                      </div>
-                      {!fits && <p className="pt-vehicle-warn">Not enough seats for {passengers} passengers</p>}
-                    </div>
-                    <div className="pt-vehicle-buy">
-                      <span className="pt-vehicle-price">{route ? eur(priceFor(v)!) : "—"}</span>
-                      <button type="button" className="pt-btn pt-btn-sm" disabled={!fits} onClick={() => setVehicleId(v.id)}>{vehicleId === v.id ? "Selected" : "Select"}</button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
             <h3 className="pt-panel-title pt-extras-title">Extras &amp; travel details</h3>
             <div className="pt-extras">
               {EXTRAS.map(e => (
@@ -326,7 +278,7 @@ export function TransferBooking() {
 
             <div className="pt-actions pt-actions-split">
               <button type="button" className="pt-btn pt-btn-ghost" onClick={() => setStep(0)}>← Ride details</button>
-              <button type="button" className="pt-btn" disabled={!vehicleId} onClick={() => setStep(2)}>Enter contact details →</button>
+              <button type="button" className="pt-btn" onClick={() => setStep(2)}>Enter contact details →</button>
             </div>
           </div>
         </div>
