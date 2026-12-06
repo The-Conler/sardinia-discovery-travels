@@ -516,8 +516,9 @@ body:has(.pk-detail) { background: #161412; }
 .pk-stories {
   --px: calc(1px / var(--site-zoom, 1));
   --su: calc(1rem / var(--site-zoom, 1));
-  /* About 330px tall at 1440, ~18% larger than the shrunk frame, and never more than 55vh. */
-  --pk-open-h: min(calc(330 * var(--px)), calc(55vh / var(--site-zoom, 1)));
+  /* Tall enough for a two-line title, the description, three fact rows and the
+     Discover button, with the same inset under the button as above the title. */
+  --pk-open-h: min(calc(452 * var(--px)), calc(64vh / var(--site-zoom, 1)));
   --pk-open-w: min(calc(590 * var(--px)), calc((100vw - 24px) / var(--site-zoom, 1)), calc(var(--pk-open-h) * 590 / 330));
   --pk-card-w: calc(var(--pk-open-w) * 230 / 720);
   --pk-card-h: calc(var(--pk-open-h) * 380 / 420);
@@ -713,6 +714,7 @@ body:has(.pk-detail) { background: #161412; }
   align-items: center;
   align-self: flex-start;
   height: calc(40 * var(--px, 1px));
+  flex-shrink: 0;
   margin-top: auto;
   padding: 0;
   background: transparent;
@@ -825,7 +827,7 @@ body:has(.pk-detail) { background: #161412; }
     max-width: none;
     height: auto;
     flex: 1;
-    padding: 0.7rem 0.35rem 0.2rem;
+    padding: 0.7rem 0.35rem;
     pointer-events: auto;
     overflow: hidden;
   }
