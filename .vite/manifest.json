@@ -15,13 +15,13 @@
     "file": "_next/static/css/MosaicReveal.BsB7YxNW.css",
     "src": "_MosaicReveal.BsB7YxNW.css"
   },
-  "_TourCard-B-swqcdq.js": {
-    "file": "_next/static/chunks/TourCard-B-swqcdq.js",
+  "_TourCard-m7GQSJnb.js": {
+    "file": "_next/static/chunks/TourCard-m7GQSJnb.js",
     "name": "TourCard",
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-CbyxLVBD.js",
-      "_ui-DmPSQxPA.js",
+      "_icons-LSYtyaMf.js",
+      "_ui-CO9ZtTJL.js",
       "_framework-BgSIrAUN.js"
     ]
   },
@@ -32,15 +32,15 @@
       "_rolldown-runtime-C60lm6uB.js"
     ]
   },
-  "_icons-CbyxLVBD.js": {
-    "file": "_next/static/chunks/icons-CbyxLVBD.js",
+  "_icons-LSYtyaMf.js": {
+    "file": "_next/static/chunks/icons-LSYtyaMf.js",
     "name": "icons",
     "imports": [
       "_framework-BgSIrAUN.js"
     ]
   },
-  "_packages-9Ge7HWyl.js": {
-    "file": "_next/static/chunks/packages-9Ge7HWyl.js",
+  "_packages-CoOWElRf.js": {
+    "file": "_next/static/chunks/packages-CoOWElRf.js",
     "name": "packages"
   },
   "_rolldown-runtime-C60lm6uB.js": {
@@ -59,11 +59,11 @@
     "file": "_next/static/chunks/siteZoom-DBTy2P6x.js",
     "name": "siteZoom"
   },
-  "_ui-DmPSQxPA.js": {
-    "file": "_next/static/chunks/ui-DmPSQxPA.js",
+  "_ui-CO9ZtTJL.js": {
+    "file": "_next/static/chunks/ui-CO9ZtTJL.js",
     "name": "ui",
     "imports": [
-      "_icons-CbyxLVBD.js",
+      "_icons-LSYtyaMf.js",
       "_framework-BgSIrAUN.js"
     ]
   },
@@ -86,7 +86,7 @@
     ]
   },
   "app/HomeView.tsx": {
-    "file": "_next/static/chunks/HomeView-DOQSwq4H.js",
+    "file": "_next/static/chunks/HomeView-CyvYvQq0.js",
     "name": "HomeView",
     "src": "app/HomeView.tsx",
     "isDynamicEntry": true,
@@ -100,7 +100,7 @@
     ]
   },
   "app/SiteHeader.tsx": {
-    "file": "_next/static/chunks/SiteHeader-C3bZWTkK.js",
+    "file": "_next/static/chunks/SiteHeader-BBTH4Mlt.js",
     "name": "SiteHeader",
     "src": "app/SiteHeader.tsx",
     "isDynamicEntry": true,
@@ -121,7 +121,7 @@
     ]
   },
   "app/boat-tours/page.tsx": {
-    "file": "_next/static/chunks/page-BJeRg_PP.js",
+    "file": "_next/static/chunks/page-8b0_GAMD.js",
     "name": "page",
     "src": "app/boat-tours/page.tsx",
     "isDynamicEntry": true,
@@ -177,64 +177,69 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-D-_pmE4K.js",
+    "file": "_next/static/chunks/HotelsView-YZ4Fn6Fs.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-CbyxLVBD.js",
-      "_ui-DmPSQxPA.js",
+      "virtual:vinext-app-browser-entry",
+      "_icons-LSYtyaMf.js",
+      "_ui-CO9ZtTJL.js",
+      "_siteLang-BMzs4Hgp.js",
       "_framework-BgSIrAUN.js"
+    ],
+    "dynamicImports": [
+      "node_modules/number-flow/dist/index.mjs"
     ]
   },
   "app/off-road/OffRoadView.tsx": {
-    "file": "_next/static/chunks/OffRoadView-DHyWZ8Sp.js",
+    "file": "_next/static/chunks/OffRoadView-CbwF2wtD.js",
     "name": "OffRoadView",
     "src": "app/off-road/OffRoadView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-CbyxLVBD.js",
-      "_ui-DmPSQxPA.js",
-      "_TourCard-B-swqcdq.js",
+      "_icons-LSYtyaMf.js",
+      "_ui-CO9ZtTJL.js",
+      "_TourCard-m7GQSJnb.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/off-road/TourDetail.tsx": {
-    "file": "_next/static/chunks/TourDetail-CxxrxFmg.js",
+    "file": "_next/static/chunks/TourDetail-Ergo592M.js",
     "name": "TourDetail",
     "src": "app/off-road/TourDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-CbyxLVBD.js",
-      "_ui-DmPSQxPA.js",
-      "_TourCard-B-swqcdq.js",
+      "_icons-LSYtyaMf.js",
+      "_ui-CO9ZtTJL.js",
+      "_TourCard-m7GQSJnb.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackageDetail.tsx": {
-    "file": "_next/static/chunks/PackageDetail-DeBLdf09.js",
+    "file": "_next/static/chunks/PackageDetail-oO__ODkm.js",
     "name": "PackageDetail",
     "src": "app/pacchetti/PackageDetail.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_packages-9Ge7HWyl.js",
+      "_packages-CoOWElRf.js",
       "_siteLang-BMzs4Hgp.js",
       "_framework-BgSIrAUN.js"
     ]
   },
   "app/pacchetti/PackagesView.tsx": {
-    "file": "_next/static/chunks/PackagesView-BpIuFE-M.js",
+    "file": "_next/static/chunks/PackagesView-DEbmtY7f.js",
     "name": "PackagesView",
     "src": "app/pacchetti/PackagesView.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_rolldown-runtime-C60lm6uB.js",
-      "_icons-CbyxLVBD.js",
-      "_packages-9Ge7HWyl.js",
+      "_icons-LSYtyaMf.js",
+      "_packages-CoOWElRf.js",
       "_siteLang-BMzs4Hgp.js",
       "_framework-BgSIrAUN.js"
     ]
@@ -269,8 +274,14 @@
       "_framework-BgSIrAUN.js"
     ]
   },
+  "node_modules/number-flow/dist/index.mjs": {
+    "file": "_next/static/chunks/dist-VROS4CKz.js",
+    "name": "dist",
+    "src": "node_modules/number-flow/dist/index.mjs",
+    "isDynamicEntry": true
+  },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-CQKwUbfL.js",
+    "file": "_next/static/chunks/layout-segment-context-EU6_GAEw.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -281,7 +292,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-Bc6ilcFR.js",
+    "file": "_next/static/chunks/script-B6z6pQSj.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -292,7 +303,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-aXz7NpRe.js",
+    "file": "_next/static/chunks/index-Ouh80Png.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
