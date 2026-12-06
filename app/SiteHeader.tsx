@@ -457,6 +457,7 @@ export function SiteHeader() {
               {(
                 [
                   { label: "Experiences", href: "/#experiences" },
+                  { label: selectedLanguage.code === "it" ? "Trasferimento privato" : "Private transfer", href: "/private-transfers" },
                   { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
                   { label: "Home", href: "/" },
                   { label: "Explore", href: "/#explore" },

@@ -1341,8 +1341,8 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .experiences-panel {
   display: grid;
-  grid-template-columns: repeat(5, minmax(230px, 1fr));
-  width: min(calc(90 * var(--vw)), 1440px);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  width: min(calc((100vw - 48px) / var(--site-zoom, 1)), calc(1680px / var(--site-zoom, 1)));
   height: 500px;
   margin-top: 26px;
   background: rgba(9, 4, 3, 0.88);
