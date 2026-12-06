@@ -6,6 +6,13 @@ import { PACKAGES, THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
 
+const THEME_ICON = {
+  mare: "waves",
+  natura: "mountain",
+  enogastronomia: "wine",
+  cultura: "landmark",
+} as const;
+
 const FOCUS: Record<string, string> = {
   "esempio-costa-smeralda": "center 46%",
   "esempio-supramonte": "center 40%",
@@ -464,15 +471,21 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
             {packages.map((pkg) => {
               const copy = pkg[lang];
               const facts = rowsOf(pkg, lang);
+              const theme = THEMES.find((item) => item.id === pkg.theme);
               return (
                 <article key={pkg.slug} className="pk-story" aria-label={copy.title}>
                   <div className="pk-story-media">
                     <img className="pk-story-photo" src={pkg.images[0]} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} />
                     <div className="pk-story-shade" aria-hidden="true" />
+                    <p className="pk-story-chip">
+                      <HIcon name={THEME_ICON[pkg.theme]} size={13} />
+                      {theme?.[lang] ?? ""}
+                    </p>
+                    <span className="pk-story-ring" aria-hidden="true" />
                     <div className="pk-story-caption">
                       <p className="pk-story-clip pk-story-name"><span className="pk-story-text">{copy.title}</span></p>
                       <p className="pk-story-clip pk-story-when">
-                        <span className="pk-story-text"><HIcon name="calendar" size={14} />{t.nights(pkg.days, pkg.nights)}</span>
+                        <span className="pk-story-text"><HIcon name="calendar" size={16} />{t.nights(pkg.days, pkg.nights)}</span>
                       </p>
                     </div>
                   </div>
