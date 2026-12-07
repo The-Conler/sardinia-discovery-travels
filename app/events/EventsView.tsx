@@ -27,11 +27,9 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
     <aside className="nsp" aria-label={copy.name}>
       <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}>×</button>
       <div className="nsp-scroll">
-        {event.image ? (
-          <div className="nsp-carousel">
-            <img src={event.image} alt="" />
-          </div>
-        ) : null}
+        <div className={`nsp-carousel${event.image ? "" : " is-empty"}`}>
+          {event.image ? <img src={event.image} alt="" /> : null}
+        </div>
         <h3 className="nsp-title">{copy.name}</h3>
         <p className="nsp-cat">{copy.season}</p>
         <p className="nsp-summary">{copy.description}</p>
@@ -40,9 +38,9 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
           <div><dt>{t.month}</dt><dd>{copy.month}</dd></div>
           <div><dt>{t.season}</dt><dd>{copy.season}</dd></div>
         </dl>
-        <div className="nsp-foot">
-          <a className="nsp-reserve" href="/contact">{t.ask} <Arrow /></a>
-        </div>
+      </div>
+      <div className="nsp-foot">
+        <a className="nsp-reserve" href="/contact">{t.ask} <Arrow /></a>
       </div>
     </aside>
   );
