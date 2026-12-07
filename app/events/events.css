@@ -415,11 +415,16 @@
   text-wrap: pretty;
 }
 
+.ev-detail .nsp-carousel { aspect-ratio: 2 / 1; }
+
+.ev-detail .nsp-facts > div { padding: 8px 0; }
+
 .ev-detail .nsp-facts > div,
 .ev-sheet .nsp-facts > div {
-  padding: 10px 0;
   font-size: 15px;
 }
+
+.ev-sheet .nsp-facts > div { padding: 10px 0; }
 
 .ev-detail .nsp-foot,
 .ev-sheet .nsp-foot {
