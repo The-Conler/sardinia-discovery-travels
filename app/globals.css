@@ -851,7 +851,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 }
 
 .site-menu-copy {
-  margin-top: auto;
+  margin-top: 0;
   padding-top: 28px;
   padding-bottom: 8px;
   opacity: 0;

@@ -934,15 +934,6 @@ export function HomeView() {
                 ))}
               </nav>
 
-              <div className="site-menu-destinations">
-                <p className="site-menu-kicker">Destinations</p>
-                <nav className="site-menu-destination-links" aria-label="Destinations">
-                  {destinationItems.map((item) => (
-                    <a href={destinationHref(item.title)} key={item.title} onClick={closeSiteMenu}>{item.title}</a>
-                  ))}
-                </nav>
-              </div>
-
               <div className="site-menu-divider" aria-hidden="true" />
 
               <div className="site-menu-social">
