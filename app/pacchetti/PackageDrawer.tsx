@@ -94,8 +94,8 @@ export function PackageDrawer({
     stay ? { label: t.factStay, value: stay } : null,
     copy.excluded.length ? { label: t.excluded, value: copy.excluded.join("; ") } : null,
   ].filter((row): row is { label: string; value: string } => !!row);
-  const step = (dir: number) => setSlide((i) => (i + dir + n) % n);
-  const nav = (dir: number) => setLightbox((i) => (i === null ? i : (i + dir + n) % n));
+  const step = (dir: number) => { if (n > 0) setSlide((i) => (i + dir + n) % n); };
+  const nav = (dir: number) => { if (n > 0) setLightbox((i) => (i === null ? i : (i + dir + n) % n)); };
 
   useEffect(() => {
     const panel = root.current;
@@ -142,7 +142,8 @@ export function PackageDrawer({
         <button type="button" className="nsp-close" onClick={onClose} aria-label={t.close}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
         </button>
-        <div className="nsp-top">
+        <div className={`nsp-top${n === 0 ? " is-text" : ""}`}>
+          {n > 0 && (
           <div className="nsp-carousel">
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`${slide + 1} / ${n}`}>
               {images.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
@@ -153,6 +154,7 @@ export function PackageDrawer({
             </>}
             <span className="nsp-count" aria-live="polite">{slide + 1} / {n}</span>
           </div>
+          )}
           <div className="nsp-intro">
             <h2 id="pk-drawer-title" className="nsp-title">{copy.title}</h2>
             <p className="nsp-cat">{theme}</p>

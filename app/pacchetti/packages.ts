@@ -338,12 +338,7 @@ export const PACKAGES: SamplePackage[] = [
     days: 5,
     nights: 4,
     priceFrom: null,
-    images: [
-      "/off-road/hero-supramonte-track.webp",
-      "/about/perda-e-liana.webp",
-      "/off-road/area-supramonte.webp",
-      "/experiences/boat-locations/baunei.webp",
-    ],
+    images: [],
     dates: [],
     it: {
       title: "«Barbastra» in MTB",
@@ -410,10 +405,7 @@ export const PACKAGES: SamplePackage[] = [
     days: 7,
     nights: 6,
     priceFrom: null,
-    images: [
-      "/experiences/mosaic/tr-mariolu-cliffs.webp",
-      "/experiences/mosaic/br-mariolu-boats.webp",
-    ],
+    images: [],
     dates: [],
     it: {
       title: "Trekking in Sardegna",
@@ -514,12 +506,7 @@ export const PACKAGES: SamplePackage[] = [
     days: 7,
     nights: 6,
     priceFrom: null,
-    images: [
-      "/pacchetti/hike-and-history/monte-novo-san-giovanni.jpg",
-      "/pacchetti/hike-and-history/su-romanzesu.jpg",
-      "/pacchetti/hike-and-history/su-tempiesu.jpg",
-      "/pacchetti/hike-and-history/nuraghe-mannu.jpg",
-    ],
+    images: [],
     dates: [],
     it: {
       title: "Cammini e storia",

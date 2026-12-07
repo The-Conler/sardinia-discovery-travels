@@ -591,6 +591,11 @@ body:has(.pk-detail) { background: #161412; }
   overflow: hidden;
   background: #161412;
 }
+.pk-story-media.is-plain {
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(17, 182, 187, 0.22), transparent 58%),
+    #1c1a18;
+}
 .pk-story-photo {
   position: absolute;
   inset: 0;
@@ -1712,6 +1717,10 @@ body:has(.pk-detail) { background: #161412; }
 .pk-drawer .nsp-timeline p { -webkit-line-clamp: unset; display: block; overflow: visible; }
 .pk-nsp-page .nsp-timeline p,
 .pk-drawer .nsp-timeline p { white-space: pre-line; }
+@media (min-width: 1024px) {
+  .pk-nsp-page .nsp-top.is-text,
+  .pk-drawer .nsp-top.is-text { grid-template-columns: minmax(0, 1fr); }
+}
 .pk-spare-notes { margin: 0.7em 0 0; padding: 0 0 0 1.15em; color: rgba(248, 244, 238, 0.78); }
 .pk-spare-notes li { margin: 0.28em 0; }
 .pk-drawer .nsp-timeline li::before { display: none; }

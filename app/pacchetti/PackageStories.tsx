@@ -472,9 +472,9 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
               const theme = THEMES.find((item) => item.id === pkg.theme);
               return (
                 <article key={pkg.slug} className="pk-story" aria-label={copy.title}>
-                  <div className="pk-story-media">
-                    <img className="pk-story-photo" src={pkg.images[0]} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} />
-                    <div className="pk-story-shade" aria-hidden="true" />
+                  <div className={`pk-story-media${pkg.images[0] ? "" : " is-plain"}`}>
+                    {pkg.images[0] ? <img className="pk-story-photo" src={pkg.images[0]} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
+                    {pkg.images[0] ? <div className="pk-story-shade" aria-hidden="true" /> : null}
                     <p className="pk-story-chip">
                       <HIcon name={THEME_ICON[pkg.theme]} size={13} />
                       {theme?.[lang] ?? ""}

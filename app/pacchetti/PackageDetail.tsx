@@ -79,14 +79,15 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     n > 1 ? ["gallery", t.tabGallery] as [TabId, string] : null,
   ].filter((tab): tab is [TabId, string] => !!tab);
   const [tab, setTab] = useState<TabId>("itinerary");
-  const step = (dir: number) => setSlide((i) => (i + dir + n) % n);
-  const nav = (dir: number) => setLightbox((i) => (i === null ? i : (i + dir + n) % n));
+  const step = (dir: number) => { if (n > 0) setSlide((i) => (i + dir + n) % n); };
+  const nav = (dir: number) => { if (n > 0) setLightbox((i) => (i === null ? i : (i + dir + n) % n)); };
 
   return (
     <div className="pk-detail pk-nsp-page">
       <p className="pk-nsp-back"><a href="/pacchetti">{t.nav}</a></p>
       <aside className="nsp" aria-label={copy.title}>
-        <div className="nsp-top">
+        <div className={`nsp-top${n === 0 ? " is-text" : ""}`}>
+          {n > 0 && (
           <div className="nsp-carousel">
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`${slide + 1} / ${n}`}>
               {images.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
@@ -97,6 +98,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             </>}
             <span className="nsp-count" aria-live="polite">{slide + 1} / {n}</span>
           </div>
+          )}
           <div className="nsp-intro">
             <h1 className="nsp-title">{copy.title}</h1>
             <p className="nsp-cat">{theme}{pkg.example ? ` · ${t.example}` : ""}</p>
