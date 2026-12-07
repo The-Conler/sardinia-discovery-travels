@@ -22,17 +22,11 @@ export function SiteFooter() {
                 Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.
               </p>
               <div className="site-footer-socials" aria-label="Social links">
-                <a href="#">Instagram</a>
-                <a href="#">Facebook</a>
-                <a href="#">WhatsApp</a>
                 <a href="/#faq">FAQ</a>
               </div>
             </div>
 
             <div className="site-footer-links" aria-label="Footer pages">
-              <a href="#">Yacht Tours</a>
-              <a href="#">Blue Zone</a>
-              <a href="#">Cooking Classes</a>
               <a href="/off-road">4x4 Off Road</a>
               <a href="/private-transfers">Private Transfers</a>
               <a href="/hotels">Hotels</a>
@@ -46,11 +40,6 @@ export function SiteFooter() {
 
           <div className="site-footer-bottom">
             <p>© 2026 Sardinia Discovery Travels</p>
-            <div>
-              <a href="#">Privacy Policy</a>
-              <a href="#">Terms</a>
-              <a href="#">Cookies</a>
-            </div>
           </div>
 
           <img

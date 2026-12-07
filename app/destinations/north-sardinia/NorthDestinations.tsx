@@ -35,6 +35,9 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
     el.scrollBy({ left: dir * stepSize, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
+  const linked = items.filter((item) => item.href && item.href !== "#");
+  if (!linked.length) return null;
+
   return (
     <section className="north-dest" aria-labelledby="areas-title">
       <div className="north-dest-bg" aria-hidden="true">
@@ -48,7 +51,7 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
       <div className={`north-dest-stage${edge.start && edge.end ? " is-static" : ""}`}>
         <button type="button" className="north-dest-arrow prev" onClick={() => go(-1)} disabled={edge.start} aria-label="Previous places"><ChevronLeft /></button>
         <div className="north-dest-row" ref={rowRef}>
-          {items.map(item => (
+          {linked.map(item => (
             <a className="north-dest-card" href={item.href} key={item.name}>
               <img src={item.image} alt="" loading="lazy" decoding="async" />
               <span className="north-dest-shade" aria-hidden="true" />

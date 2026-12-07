@@ -675,7 +675,7 @@ export function HomeView() {
           onMouseLeave={scheduleClose}
         >
           <nav className="nav-pill" aria-label="Primary navigation">
-            <a className="brand-mark" href="#" aria-label="Sardinia Discovery Travels home">
+            <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
               <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
             </a>
 
@@ -926,7 +926,7 @@ export function HomeView() {
                     { label: "Experiences", href: "#experiences" },
                     { label: selectedLanguage.code === "it" ? "Trasferimento privato" : "Private transfer", href: "/private-transfers" },
                     { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
-                    { label: "Home", href: "#" },
+                    { label: "Home", href: "/" },
                     { label: "Explore", href: "#explore" },
                     { label: "About", href: "/about" },
                     { label: "Contact", href: "/contact" },
@@ -1129,37 +1129,6 @@ export function HomeView() {
                     transform confusion into clarity, offering you a seamless,
                     unforgettable journey where every detail is taken care of.
                   </p>
-                  <a href="#" className="arrow_link white">
-                    <span>
-                      scopri di più
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="50.987"
-                        height="14.208"
-                        viewBox="0 0 50.987 14.208"
-                      >
-                        <g transform="translate(-1143 -7586.331)">
-                          <g transform="translate(1164.072 7575.435)">
-                            <path
-                              d="M7.5,18H57.073"
-                              transform="translate(-28.573)"
-                              fill="none"
-                              stroke="#fff"
-                              strokeLinejoin="round"
-                              strokeWidth="2"
-                            />
-                            <path
-                              d="M18,7.5l6.4,6.4-6.4,6.4"
-                              transform="translate(4.103 4.103)"
-                              fill="none"
-                              stroke="#fff"
-                              strokeWidth="2"
-                            />
-                          </g>
-                        </g>
-                      </svg>
-                    </span>
-                  </a>
                 </div>
               </div>
             </div>

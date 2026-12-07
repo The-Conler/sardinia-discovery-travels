@@ -46,6 +46,7 @@ const PhotoCard = ({ r, img, alt }: { r: Review; img: string; alt: string }) => 
 );
 
 export function BoatReviews() {
+  if (!GOOGLE_REVIEWS_URL || GOOGLE_REVIEWS_URL === "#") return null;
   return (
     <section className="brev" aria-labelledby="brev-title">
       <div className="brev-head">

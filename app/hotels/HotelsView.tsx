@@ -404,11 +404,6 @@ export function HotelsView() {
                       </li>
                     ))}
                   </ul>
-                  <p className="ht-price">
-                    <span className="ht-price-from">from</span>
-                    <strong>€{s.from}</strong>
-                    <span className="ht-price-night">/night</span>
-                  </p>
                 </div>
               </article>
             ))}

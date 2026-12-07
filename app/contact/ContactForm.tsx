@@ -51,8 +51,6 @@ const COPY = {
     zoom: "Zoom",
     facetime: "FaceTime",
     details: "Contact details",
-    phonePh: "[phone to be added]",
-    emailPh: "[email to be added]",
     legal: "Legal information",
     prev: "Previous month",
     next: "Next month",
@@ -94,8 +92,6 @@ const COPY = {
     zoom: "Zoom",
     facetime: "FaceTime",
     details: "Recapiti",
-    phonePh: "[telefono da inserire]",
-    emailPh: "[email da inserire]",
     legal: "Informazioni legali",
     prev: "Mese precedente",
     next: "Mese successivo",
@@ -314,8 +310,6 @@ export function ContactForm() {
         <aside className="cf-side">
           <section className="cf-card">
             <h2>{t.details}</h2>
-            <p className="cf-line"><Icon name="phone" /><span>{t.phonePh}</span></p>
-            <p className="cf-line"><Icon name="mail" /><span>{t.emailPh}</span></p>
             <p className="cf-line"><Icon name="pin" /><span>Via Giovanni XXIII 2/a<br />07029 Tempio Pausania (SS)</span></p>
           </section>
           <section className="cf-card">
