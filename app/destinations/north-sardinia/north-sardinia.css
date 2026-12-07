@@ -514,8 +514,11 @@
   .north-discovery--hero .north-split-top .north-category .north-cat-icon{width:calc(1.1 * var(--vw));height:calc(1.1 * var(--vw))}
   /* Closed: the cards use the full width (4 across). Open: 2 across on the
      left, the detail panel on the right. */
-  .north-split-body{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(1.4 * var(--vw));align-items:start}
+  .north-split-body{display:grid;grid-template-columns:minmax(0,1fr);column-gap:calc(1.4 * var(--vw));row-gap:0;align-items:start}
   .north-split-body.is-open{grid-template-columns:minmax(0,44fr) minmax(0,51fr)}
+  .north-split-body.is-open .north-results-heading{grid-column:1;grid-row:1}
+  .north-split-body.is-open .north-split-left{grid-column:1;grid-row:2}
+  .north-split-body.is-open .nsp-pane{grid-column:2;grid-row:2}
   /* Open: the list grows with its cards up to the viewport, then scrolls.
      A short detail panel must not clip the rows beside it. */
   .north-split-body.is-open{align-items:start}
