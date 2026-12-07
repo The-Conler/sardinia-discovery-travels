@@ -2,7 +2,7 @@
 
 import { useMemo, type ReactNode } from "react";
 import { ExperienceBrowser } from "./north-sardinia/ExperienceBrowser";
-import { cardsForRegion, groupsFor } from "./experienceModel";
+import { cardsForRegion, groupsFor } from "./experienceCatalog";
 import { useSiteLang } from "../siteLang";
 
 export function RegionHighlights({ region, heading }: { region: string; heading: ReactNode }) {

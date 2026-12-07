@@ -224,7 +224,57 @@ function polish(value: string) {
   return value;
 }
 
+function normalizeClient(raw: string): string {
+  let s = raw;
+  s = s.replace(/\binlcuso\b/gi, "incluso");
+  s = s.replace(/\bcambaire\b/gi, "cambiare");
+  s = s.replace(/pomeriggioì/gi, "pomeriggio");
+  s = s.replace(/tuto l[’']anno/gi, "tutto l'anno");
+  s = s.replace(/ - SP - /g, " - ES - ");
+  s = s.replace(/\bSP\b/g, "ES");
+  s = s.replace(/supplier to be found:\s*[^.;/]+/gi, "");
+  s = s.replace(/Optional extra: guide \(shared version\)/gi, "Optional extra: guide");
+  s = s.replace(/Backhand:\s*it is possible to book the private experience\s*-\s*contact us/gi, "Private experience available on request — contact us");
+  s = s.replace(/BACKHAND:\s*POSSIBILE PRENOTARE L'ESPERIENZA PRIVATA\s*-\s*CONTATTACI/gi, "Possibile prenotare l'esperienza privata — contattaci");
+  s = s.replace(/\(sale price line\)/gi, "");
+  s = s.replace(/\(template field\)/gi, "");
+  s = s.replace(/The three tours are linked\s*-?\s*Dorgali/gi, "");
+  s = s.replace(/I tre tour sono collegati-?\s*Dorgali/gi, "");
+  s = s.replace(/Note:\s*push \(promote\) Is Fraccheras\.?/gi, "");
+  s = s.replace(/Nota:\s*pompare Is Fraccheras\.?/gi, "");
+  s = s.replace(/drop-down menu \([^)]*\)/gi, "");
+  s = s.replace(/\(amount omitted\)/gi, "");
+  s = s.replace(/\(yacht not on the[^)]*\)/gi, "");
+  s = s.replace(/\/?\s*non a listino Drive\s*\/?/gi, "");
+  s = s.replace(/\(stated right after the motorboat row\)/gi, "");
+  s = s.replace(/\(empty in[^)]*\)/gi, "");
+  s = s.replace(/,?\s*variable with possible surplus/gi, "");
+  s = s.replace(/The duration may vary with possible surplus\.?/gi, "");
+  s = s.replace(/La durata può variare con eventuale surplus\.?/gi, "");
+  s = s.replace(/\s*subject to verification\/booking/gi, "");
+  s = s.replace(/\(cost not covered\*+\)/gi, "(cost not covered)");
+  s = s.replace(/\(done\)\s*/gi, "");
+  s = s.replace(/\bThe usual ones\b/gi, "");
+  s = s.replace(/[-–]\s*leave the possibility open/gi, "");
+  s = s.replace(/;\s*filter \+12\b/gi, "");
+  s = s.replace(/\bfilter \+12\b/gi, "");
+  s = s.replace(/Can I change the times\?\s*Yes/gi, "Times can be changed");
+  s = s.replace(/Can I change the times\?/gi, "Times can be changed");
+  s = s.replace(/Rate calculated within 50 km[^.]*\.?/gi, "");
+  s = s.replace(/Tariffa calcolata entro 50\s*km[^.]*\.?/gi, "");
+  s = s.replace(/Alcuni fornitori, come:.*?offrono\s*/gi, "");
+  s = s.replace(/variabile con eventuale surplus\.?/gi, "");
+  s = s.replace(/variabile con surp\w+\.?/gi, "");
+  s = s.replace(/\s*previa verifica\/prenotazione\.?/gi, "");
+  s = s.replace(/Menu tendina\s*\/?\s*citytour caglairi\)?/gi, "");
+  s = s.replace(/ESPERIENZA NORD\s*-?\s*/g, "");
+  s = s.replace(/\*+/g, "");
+  s = s.replace(/\bDriver\b/g, "driver");
+  return s;
+}
+
 function scrubClient(raw: string, name = "", field = ""): string {
+  raw = normalizeClient(raw);
   if (/checkbox|specific request|within\s*\[x\]/i.test(raw)) {
     noteHidden(name, field, raw.trim());
     return "";
@@ -278,7 +328,7 @@ function cleanClauses(raw: string | null | undefined): string[] {
     if (!cleaned || INTERNAL_VALUE.test(cleaned) || /^[-–—./]+$/.test(cleaned)) continue;
     if (INTERNAL_VALUE.test(raw) && /^[-–]/.test(cleaned)) continue;
     const bare = cleaned.replace(/[()]/g, " ").replace(/\b(north|south|west|east|nord|sud|est|ovest|centre|centro|interlands|entroterra|islands|isole)\b/gi, "").replace(/[:\-–]/g, " ").trim();
-    if (!bare || /^(destinazioni|destinations|luoghi|places|location)$/i.test(bare)) continue;
+    if (!bare || /^(destinazioni|destinations|luoghi|places|location|north|south|nord|sud|esperienza)$/i.test(bare)) continue;
     if (!out.some((item) => item.toLowerCase() === cleaned.toLowerCase())) out.push(cleaned);
   }
   return out;
@@ -589,6 +639,12 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
         variants: shown,
       };
     });
+}
+
+export function publicCatalog() {
+  const out: Record<string, { en: ReturnType<typeof cardsForRegion>; it: ReturnType<typeof cardsForRegion> }> = {};
+  for (const region of PAGE_REGIONS) out[region] = { en: cardsForRegion(region, "en"), it: cardsForRegion(region, "it") };
+  return { regions: out };
 }
 
 export function groupsFor(cards: ExperienceCard[]) {

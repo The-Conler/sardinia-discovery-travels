@@ -7,7 +7,7 @@ const [, , out, extra] = process.argv;
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync("dist/client", out, { recursive: true });
 if (extra && fs.existsSync(extra)) fs.cpSync(extra, out, { recursive: true });
-for (const f of ["_headers", "vinext-client-entry-manifest.json"]) fs.rmSync(path.join(out, f), { force: true });
+for (const f of ["_headers", "vinext-client-entry-manifest.json", ".assetsignore", ".DS_Store", "menu/SOURCES.txt", "partner-form/SOURCES.txt", "off-road/CREDITS.md", "transfers/situations/credits.md", ".vite/manifest.json"]) fs.rmSync(path.join(out, f), { force: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 fs.writeFileSync(path.join(out, "destinations.html"),
   `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${BASE}/"><link rel="canonical" href="${BASE}/"><a href="${BASE}/">Home</a>`);
@@ -16,6 +16,10 @@ names.push("destinations", "partner");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const re = new RegExp(`(["'\`(]|url\\()/(${[...new Set(names)].map(esc).join("|")})(?=[/"'\`?#)\\s.,]|\\\\)`, "g");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+for (const f of walk(out)) {
+  const base = path.basename(f);
+  if (base === ".DS_Store" || base === "SOURCES.txt" || base === "CREDITS.md" || base === "credits.md" || base === ".assetsignore" || (base === "manifest.json" && f.includes(`${path.sep}.vite${path.sep}`))) fs.rmSync(f, { force: true });
+}
 let n = 0;
 for (const f of walk(out)) {
   const ext = path.extname(f);

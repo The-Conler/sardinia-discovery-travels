@@ -274,7 +274,7 @@ export const PACKAGES: SamplePackage[] = [
         "Prenotazione in camera doppia con colazione inclusa",
       ],
       days: [
-        { title: "3 febbraio", text: "Arrivo del gruppo all'aeroporto di Olbia e accoglienza da parte della guida. Trasferimento verso l'hotel Tramas di Olbia. In serata sarà prevista una cena di benvenuto, dove verrà illustrato con maggiori dettagli tutto l'itinerario dei giorni successivi." },
+        { title: "3 febbraio", text: "Arrivo del gruppo all'aeroporto di Olbia e accoglienza da parte della guida. Trasferimento verso l'hotel a Olbia. In serata sarà prevista una cena di benvenuto, dove verrà illustrato con maggiori dettagli tutto l'itinerario dei giorni successivi." },
         { title: "4 febbraio – Carnevale di Tempio", text: "Partenza da Olbia direzione Tempio e visita della città nella mattinata. A seguire pranzo tipico e poi sfilata dei carri allegorici del Giovedì Grasso. Terminata la sfilata, rientro ad Olbia." },
         { title: "5 febbraio", text: "Partenza direzione Oristano. Arrivo in hotel e sistemazione. Nel pomeriggio visita al sito archeologico di Tharros con visita guidata, a fine visita rientro ad Oristano." },
         { title: "6 febbraio", text: "Partenza verso Cabras, visita al sito archeologico di Mont'e Prama e museo dei Giganti. A seguire pranzo tipico in un ittiturismo. Primo pomeriggio, rientro a Oristano e tempo libero in città." },
@@ -306,7 +306,7 @@ export const PACKAGES: SamplePackage[] = [
         "Double room booking with breakfast included",
       ],
       days: [
-        { title: "3 February", text: "The group arrives at Olbia airport and is met by the guide. Transfer to the Hotel Tramas in Olbia. In the evening a welcome dinner is planned, where the itinerary of the following days will be explained in more detail." },
+        { title: "3 February", text: "The group arrives at Olbia airport and is met by the guide. Transfer to your hotel in Olbia. In the evening a welcome dinner is planned, where the itinerary of the following days will be explained in more detail." },
         { title: "4 February – Carnival of Tempio", text: "Departure from Olbia toward Tempio and a visit of the town in the morning. Then a typical lunch and the parade of floats of Giovedì Grasso. After the parade, return to Olbia." },
         { title: "5 February", text: "Departure toward Oristano. Arrival at the hotel and check-in. In the afternoon a visit to the archaeological site of Tharros with a guided visit; at the end of the visit, return to Oristano." },
         { title: "6 February", text: "Departure toward Cabras, visit to the archaeological site of Mont'e Prama and the Museo dei Giganti. Then a typical lunch at an ittiturismo. Early afternoon, return to Oristano and free time in town." },
