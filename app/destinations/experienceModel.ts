@@ -1,4 +1,5 @@
 import data from "../../data/experiences-data.json";
+import clientCopy from "../../data/experience-copy.json";
 import type { DetailBody, ExperienceCard, FactRow } from "./north-sardinia/ExperienceBrowser";
 import type { SiteLang } from "../siteLang";
 
@@ -132,7 +133,7 @@ const REGION_PATTERNS: Record<RegionId, RegExp> = {
   islands: /\b(islands|isole)\b/i,
 };
 
-const LABEL_PREFIX = /^(durata|dove|max|min|minimo|fascia oraria|partecipanti|persone|orario|orari|modalit[aà]|tipologia(?:\s+imbarcazione)?|porto di partenza|location|descrizione|foto|consigli utili|destinazioni|destinations|non include|cosa include)\s*:\s*/i;
+const LABEL_PREFIX = /^(breve descrizione|descrizione breve|short description|durata|dove|max|min|minimo|fascia oraria|fascia|stagionalit[aà]|partecipanti|persone|orario|orari|modalit[aà]|tipologia(?:\s+imbarcazione)?|porti di partenza(?:\s+per\s+imbarcazione)?|porto di partenza|porti|porto|location|descrizione|foto|consigli utili|destinazioni|destinations|non comprende|non include|cosa non include|cosa include|comprende|lingue disponibili|lingue)\s*:\s*/i;
 
 const INTERNAL_VALUE = /original text|testo originale|possibil[ei]\s+partner|possible\s+partners?/i;
 
@@ -255,11 +256,25 @@ function normalizeClient(raw: string): string {
   s = s.replace(/\(cost not covered\*+\)/gi, "(cost not covered)");
   s = s.replace(/\(done\)\s*/gi, "");
   s = s.replace(/\bThe usual ones\b/gi, "");
+  s = s.replace(/\ble solite\b/gi, "");
+  s = s.replace(/\b5\.\s*partecipanti\s*:\s*/gi, "");
+  s = s.replace(/\bpartecipanti\s+(?=\d)/gi, "");
+  s = s.replace(/\bporto(?:\/area|\s+[a-zàèéìòù]+)?\s*:\s*/gi, "");
+  s = s.replace(/possibilit di integrai`on su rcihciesta0/gi, "possibilità di fare di più");
+  s = s.replace(/6possibilita di fare di più/gi, "6, possibilità di fare di più");
+  s = s.replace(/6possibilita di fare di piu/gi, "6, possibilità di fare di più");
   s = s.replace(/[-–]\s*leave the possibility open/gi, "");
   s = s.replace(/;\s*filter \+12\b/gi, "");
   s = s.replace(/\bfilter \+12\b/gi, "");
+  s = s.replace(/\bfiltro \+12\b/gi, "");
   s = s.replace(/Can I change the times\?\s*Yes/gi, "Times can be changed");
   s = s.replace(/Can I change the times\?/gi, "Times can be changed");
+  s = s.replace(/Posso cambiare (?:gli )?orari\?\s*S[iì]/gi, "Gli orari si possono cambiare");
+  s = s.replace(/Posso cambiare (?:la )?durata\?\s*S[iì]/gi, "La durata si può cambiare");
+  s = s.replace(/The tour will be modified[^.]*\.?/gi, "");
+  s = s.replace(/Il tour subirà una modifica[^.]*\.?/gi, "");
+  s = s.replace(/a meno che non si paghi[^.]*\.?/gi, "");
+  s = s.replace(/piu prop\w+[^.]*\.?/gi, "");
   s = s.replace(/Rate calculated within 50 km[^.]*\.?/gi, "");
   s = s.replace(/Tariffa calcolata entro 50\s*km[^.]*\.?/gi, "");
   s = s.replace(/Alcuni fornitori, come:.*?offrono\s*/gi, "");
@@ -498,7 +513,16 @@ function otherRows(block: Block, lang: Lang, scope: Scope) {
   return rows;
 }
 
-function bodyFrom(block: Block, lang: Lang, scope: Scope): DetailBody {
+const copyByKey = clientCopy as Record<string, { en?: string; it?: string }>;
+
+function withClientCopy(lead: string | null, extra: string | null, lang: Lang, id: string, variantIndex?: number) {
+  const row = copyByKey[variantIndex == null ? id : `${id}#${variantIndex}`];
+  if (!row) return { lead, extra };
+  const sentence = (row[lang] ?? "").trim();
+  return { lead: sentence || null, extra: null };
+}
+
+function bodyFrom(block: Block, lang: Lang, scope: Scope, variantIndex?: number): DetailBody {
   const L = LABELS[lang];
   const facts = block.facts;
   const rows: FactRow[] = [];
@@ -528,10 +552,11 @@ function bodyFrom(block: Block, lang: Lang, scope: Scope): DetailBody {
   }
   const lead = valueFor(block.short_description, block.short_description_it, lang, scope, "short_description", false);
   const prose = valueFor(block.text, block.text_it, lang, scope, "text", false);
+  const spoken = withClientCopy(lead, prose && prose !== lead ? prose : null, lang, scope.entry.id, variantIndex);
   const mode = valueFor(block.mode, block.mode_it, lang, scope, "mode", false);
   return {
-    lead,
-    extra: prose && prose !== lead ? prose : null,
+    lead: spoken.lead,
+    extra: spoken.extra,
     modeLabel: mode ? L.mode : null,
     mode,
     facts: rows,
@@ -601,7 +626,7 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
       const multi = (item.regions ?? []).length > 1;
       const basis = item.regions_basis ?? [];
       const scopeFor = (covered: Set<string>): Scope => ({ region: page, multi, basis, entry: { id: item.id, name: item.name }, covered });
-      const shown = (item.variants ?? []).flatMap((variant) => {
+      const shown = (item.variants ?? []).flatMap((variant, index) => {
         const where = variantRegion(variant, item);
         if (!where) {
           noteUnattributable({
@@ -615,7 +640,7 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
         }
         if (where !== page) return [];
         const label = variantLabel(variant, lang);
-        const body = bodyFrom(variant, lang, scopeFor(new Set()));
+        const body = bodyFrom(variant, lang, scopeFor(new Set()), index);
         return label && hasBody(body) ? [{ label, body }] : [];
       });
       const covered = new Set<string>();

@@ -1,0 +1,141 @@
+{
+  "boat-corsica": {
+    "en": "A boat tour to Corsica, departing from Santa Teresa. Santa Teresa is the only departure port.",
+    "it": "Un tour in barca verso la Corsica, con partenza da Santa Teresa. Santa Teresa è l'unico porto di partenza."
+  },
+  "boat-la-maddalena": {
+    "en": "A boat tour around the La Maddalena archipelago. Departures are from Cannigione, Palau, Porto Rafael, Poltu Quatu or Santa Teresa, depending on the boat.",
+    "it": "Un tour in barca nell'arcipelago di La Maddalena. Le partenze sono da Cannigione, Palau, Porto Rafael, Poltu Quatu o Santa Teresa, a seconda dell'imbarcazione."
+  },
+  "boat-asinara": {
+    "en": "A boat tour to Asinara. The catamaran leaves from Stintino, and the sailing boat from Porto Torres.",
+    "it": "Un tour in barca verso l'Asinara. Il catamarano parte da Stintino e la barca a vela da Porto Torres."
+  },
+  "boat-tavolara": {
+    "en": "A boat tour to Tavolara. The sailing boat leaves from Golfo Aranci and San Teodoro, the catamaran from Olbia, and the motorboat from Golfo Aranci.",
+    "it": "Un tour in barca verso Tavolara. La barca a vela parte da Golfo Aranci e San Teodoro, il catamarano da Olbia e il motoscafo da Golfo Aranci."
+  },
+  "boat-alghero": {
+    "en": "A boat tour from Alghero towards Capo Caccia. Catamaran, sailing boat and RIB leave from Alghero port.",
+    "it": "Un tour in barca da Alghero verso Capo Caccia. Catamarano, barca a vela e gommone partono dal porto di Alghero."
+  },
+  "boat-baunei": {
+    "en": "A boat tour along the Baunei coast. Departures are from Santa Maria Navarrese, Arbatax, Cala Gonone or Orosei, depending on the boat.",
+    "it": "Un tour in barca lungo la costa di Baunei. Le partenze sono da Santa Maria Navarrese, Arbatax, Cala Gonone o Orosei, a seconda dell'imbarcazione."
+  },
+  "boat-cagliari": {
+    "en": "A boat tour from Cagliari. This is the only port with a half-day option.",
+    "it": "Un tour in barca da Cagliari. È l'unico porto con l'opzione di mezza giornata."
+  },
+  "fw-wine-tour": {
+    "en": "A winery tour, also offered as a private experience. You can take the tour, or the single winemaker experience: Sardinian everyday life, a workshop, flavours, and manual and mechanical crafts.",
+    "it": "Un tour in cantina, disponibile anche come esperienza privata. Puoi scegliere il tour oppure l'esperienza singola con il vignaiolo: quotidianità sarda, un workshop, sapori e arti artigianali, manuali e meccaniche."
+  },
+  "fw-shepherd-life": {
+    "en": "A shepherd life experience of a few hours, in the morning or the afternoon. In the north it is in Porto Rotondo, near Olbia, and lasts 2 to 6 hours. In the south it is in Arzana and lasts 4 to 6 hours.",
+    "it": "Un'esperienza di vita da pastore, di alcune ore, al mattino o al pomeriggio. A nord è a Porto Rotondo, vicino a Olbia, e dura da 2 a 6 ore. A sud è ad Arzana e dura da 4 a 6 ore."
+  },
+  "fw-cooking-class": {
+    "en": "A cooking class, private or shared. The private class is for 2 to 12 people.",
+    "it": "Una lezione di cucina, privata o condivisa. La versione privata è da 2 a 12 persone."
+  },
+  "fw-beekeeper": {
+    "en": "A day as a beekeeper, private or shared. The private visit lasts 3 or 6 hours, and the shared visit lasts 2 hours. A guide can be added, and the private experience is available on request.",
+    "it": "Una giornata da apicoltore, privata o condivisa. La visita privata dura 3 o 6 ore, quella condivisa 2 ore. Si può aggiungere una guida, e l'esperienza privata è disponibile su richiesta."
+  },
+  "fw-oil-tasting": {
+    "en": "A visit to an oil mill with a tasting, with a driver. It is a half-day, in the morning or the afternoon, for 2 to 6 people.",
+    "it": "Una visita a un oleificio con degustazione, con autista. È una mezza giornata, al mattino o al pomeriggio, per 2-6 persone."
+  },
+  "fw-cheese-tasting": {
+    "en": "A platter of 8 or 9 cheeses, depending on the season and availability, with homemade jams, vegetables and fruit from the garden, bread, a glass of wine and water. The tasting is in Porto Rotondo, near Olbia, or in Gergei.",
+    "it": "Un piatto con 8-9 formaggi locali, secondo stagione e disponibilità, con confetture artigianali, verdura e frutta dell'orto, pane, un calice di vino e acqua. La degustazione è a Porto Rotondo, vicino a Olbia, oppure a Gergei."
+  },
+  "fw-mirto-tasting": {
+    "en": "A tasting of myrtle liqueur (mirto), gin, or a complete tasting. It is offered shared or private, as a half-day, from May to October.",
+    "it": "Una degustazione di mirto, di gin oppure completa. È proposta in versione condivisa o privata, in mezza giornata, da maggio a ottobre."
+  },
+  "city-san-pantaleo": {
+    "en": "A tour of Porto Rotondo, Porto Cervo and San Pantaleo, ending with an aperitif of a platter and a drink. A driver and a guide are included. It is a half-day, from April to November.",
+    "it": "Un tour tra Porto Rotondo, Porto Cervo e San Pantaleo, con aperitivo finale di un piatto e una bevanda. Autista e guida sono inclusi. È una mezza giornata, da aprile a novembre."
+  },
+  "city-bosa": {
+    "en": "A visit to Bosa: the church, the old workshops, a wine shop with Bosa malvasia, and Malaspina Castle.",
+    "it": "Una visita a Bosa: la chiesa, le antiche botteghe, un wine shop con la malvasia di Bosa e il castello Malaspina."
+  },
+  "city-bosa#0": { "en": "", "it": "" },
+  "city-bosa#1": {
+    "en": "The full day also includes lunch by the river and a visit to Bosa Marina.",
+    "it": "La giornata intera include anche il pranzo lungo il fiume e la visita a Bosa Marina."
+  },
+  "city-castelsardo": {
+    "en": "A visit to the historic centre of Castelsardo, with workshops, a crafts shop and Doria castle.",
+    "it": "Una visita al centro storico di Castelsardo, tra botteghe, un negozio di artigianato e il castello dei Doria."
+  },
+  "city-castelsardo#0": { "en": "", "it": "" },
+  "city-castelsardo#1": {
+    "en": "The full day also includes a seafood lunch in town.",
+    "it": "La giornata intera include anche un pranzo di pesce in città."
+  },
+  "city-alghero": {
+    "en": "A tour of Alghero's historic centre: the old fortified town, period palaces, churches, squares, towers, defensive walls and workshops. The full day also includes lunch and Neptune's Grotto.",
+    "it": "Un tour del centro storico di Alghero: la città fortificata, i palazzi d'epoca, le chiese, le piazze, le torri, le mura e le botteghe. La giornata intera include anche il pranzo e la Grotta di Nettuno."
+  },
+  "city-cagliari": {
+    "en": "A tour of Castello, Marina and Sant'Eulalia in Cagliari. The full day also includes lunch and Molentargius.",
+    "it": "Un tour di Castello, Marina e Sant'Eulalia a Cagliari. La giornata intera include anche il pranzo e Molentargius."
+  },
+  "art-cork-route": {
+    "en": "A cultural and craft tour of cork working and the heritage of Gallura, with stops in Luras, Calangianus and Tempio. A guide, a driver and tickets are included. The lunch stop is not included in the price.",
+    "it": "Un tour culturale e artigianale sulla lavorazione del sughero e sul patrimonio della Gallura, con tappe a Luras, Calangianus e Tempio. Guida, autista e biglietti sono inclusi. La sosta pranzo non è inclusa nel prezzo."
+  },
+  "art-filigrana": {
+    "en": "Filigree in Dorgali, for 2 to 12 people. The time given is about an hour, or about 3 hours if done on its own. The transfer takes 4 to 6 hours.",
+    "it": "Filigrana a Dorgali, per 2-12 persone. Il tempo indicato è di circa un'ora, oppure di circa 3 ore se fatta da sola. Il trasferimento richiede da 4 a 6 ore."
+  },
+  "art-coltelli": {
+    "en": "Knives in Dorgali, for 2 to 12 people. The workshop can host at most 6 people. The time given is about an hour, or about 3 hours if done on its own, and the transfer takes 4 to 6 hours.",
+    "it": "Coltelli a Dorgali, per 2-12 persone. La bottega può ospitare al massimo 6 persone. Il tempo indicato è di circa un'ora, oppure di circa 3 ore se fatta da sola, e il trasferimento richiede da 4 a 6 ore."
+  },
+  "art-pellame": {
+    "en": "Leather in Dorgali, for 2 to 12 people. The time given is about an hour, or about 3 hours if done on its own. The transfer takes 4 to 6 hours.",
+    "it": "Pellame a Dorgali, per 2-12 persone. Il tempo indicato è di circa un'ora, oppure di circa 3 ore se fatto da solo. Il trasferimento richiede da 4 a 6 ore."
+  },
+  "art-coralli": {
+    "en": "Coral in Alghero, for 2 to 12 people. Transport is not included, and the transfer changes with the drop-off point.",
+    "it": "I coralli ad Alghero, per 2-12 persone. Il trasporto non è incluso e il trasferimento varia in base al punto di arrivo."
+  },
+  "hist-barumini": {
+    "en": "An archaeological visit to Barumini, with the nuraghe and a cheese tasting. A driver, a guide and tickets are included. It starts from about 5 hours and can vary with the journey.",
+    "it": "Una visita archeologica a Barumini, con il nuraghe e una degustazione di formaggi. Sono inclusi autista, guida e biglietti. Parte da circa 5 ore e può variare con il viaggio."
+  },
+  "hist-nora-pula": {
+    "en": "A visit to Nora and Pula, with a driver, a guide and tickets. The full day also includes lunch.",
+    "it": "Una visita a Nora e a Pula, con autista, guida e biglietti. La giornata intera include anche il pranzo."
+  },
+  "hist-porto-flavia": {
+    "en": "A visit to Porto Flavia mine, Pan di Zucchero, Masua and Nebida mine, with a driver and tickets.",
+    "it": "Una visita alla miniera di Porto Flavia, al Pan di Zucchero, a Masua e alla miniera di Nebida, con autista e biglietti."
+  },
+  "hist-prijona": {
+    "en": "A Nuragic tour in the north, to the La Prijona nuraghe and the Coddu Ecchju Giants' Tomb. A driver, a guide, tickets and a tasting are included.",
+    "it": "Un tour nuragico nel nord, al nuraghe La Prijona e alla tomba dei giganti di Coddu Ecchju. Sono inclusi autista, guida, biglietti e una degustazione."
+  },
+  "adv-cavallo": {
+    "en": "A horse-riding excursion in San Teodoro, with a driver. The transfer and the excursion are included. It can be shared or private, in the morning or the afternoon, and lasts about 4 hours.",
+    "it": "Un'escursione a cavallo a San Teodoro, con autista. Il trasferimento e l'escursione sono inclusi. Si può fare in versione condivisa o privata, al mattino o al pomeriggio, e dura circa 4 ore."
+  },
+  "adv-4x4": {
+    "en": "A 4x4 tour in which you sit and explore, with a tasting of typical products. Around Dorgali it is a jeep tour in the Supramonte, with lunch with the shepherd.",
+    "it": "Un tour in 4x4 in cui ti siedi ed esplori, con una degustazione di prodotti tipici. A Dorgali è un tour in jeep nel Supramonte, con pranzo dal pastore."
+  },
+  "adv-4x4#2": { "en": "", "it": "" },
+  "adv-trekking": {
+    "en": "Trekking of 4 or 8 hours, in the morning or the afternoon. It is private, from 2 people, with up to 4 in the morning and 4 in the afternoon.",
+    "it": "Trekking di 4 o 8 ore, al mattino o al pomeriggio. È privato, da 2 persone, con un massimo di 4 al mattino e 4 al pomeriggio."
+  },
+  "adv-kayak": {
+    "en": "A kayak outing, shared or private, in the morning or the afternoon. It lasts 2 to 4 hours.",
+    "it": "Un'uscita in kayak, condivisa o privata, al mattino o al pomeriggio. Dura da 2 a 4 ore."
+  }
+}
