@@ -84,7 +84,7 @@
     ]
   },
   "app/FloatingActions.tsx": {
-    "file": "_next/static/chunks/FloatingActions-uchAdieU.js",
+    "file": "_next/static/chunks/FloatingActions-DJ50isIc.js",
     "name": "FloatingActions",
     "src": "app/FloatingActions.tsx",
     "isDynamicEntry": true,
@@ -94,7 +94,7 @@
     ]
   },
   "app/HomeView.tsx": {
-    "file": "_next/static/chunks/HomeView-CpVTy6Ah.js",
+    "file": "_next/static/chunks/HomeView-CKf5qR8Z.js",
     "name": "HomeView",
     "src": "app/HomeView.tsx",
     "isDynamicEntry": true,
@@ -129,7 +129,7 @@
     ]
   },
   "app/boat-tours/page.tsx": {
-    "file": "_next/static/chunks/page-Cl6iVxTb.js",
+    "file": "_next/static/chunks/page-CQvHWibv.js",
     "name": "page",
     "src": "app/boat-tours/page.tsx",
     "isDynamicEntry": true,
@@ -154,7 +154,7 @@
     ]
   },
   "app/destinations/RegionHighlights.tsx": {
-    "file": "_next/static/chunks/RegionHighlights-BQvp4ClW.js",
+    "file": "_next/static/chunks/RegionHighlights-CQ3aE6V7.js",
     "name": "RegionHighlights",
     "src": "app/destinations/RegionHighlights.tsx",
     "isDynamicEntry": true,
@@ -176,7 +176,7 @@
     ]
   },
   "app/hotels/HotelsView.tsx": {
-    "file": "_next/static/chunks/HotelsView-B0wedng_.js",
+    "file": "_next/static/chunks/HotelsView-DIvBMerE.js",
     "name": "HotelsView",
     "src": "app/hotels/HotelsView.tsx",
     "isDynamicEntry": true,
@@ -281,7 +281,7 @@
     "isDynamicEntry": true
   },
   "node_modules/vinext/dist/shims/layout-segment-context.js": {
-    "file": "_next/static/chunks/layout-segment-context-XDQjMUSq.js",
+    "file": "_next/static/chunks/layout-segment-context-BAo1Xpmh.js",
     "name": "layout-segment-context",
     "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
     "isDynamicEntry": true,
@@ -292,7 +292,7 @@
     ]
   },
   "node_modules/vinext/dist/shims/script.js": {
-    "file": "_next/static/chunks/script-Ekxsg5C-.js",
+    "file": "_next/static/chunks/script-CWj71rDe.js",
     "name": "script",
     "src": "node_modules/vinext/dist/shims/script.js",
     "isDynamicEntry": true,
@@ -303,7 +303,7 @@
     ]
   },
   "virtual:vinext-app-browser-entry": {
-    "file": "_next/static/chunks/index-C5CCBwjB.js",
+    "file": "_next/static/chunks/index-CmmuLXEN.js",
     "name": "index",
     "src": "virtual:vinext-app-browser-entry",
     "isEntry": true,
