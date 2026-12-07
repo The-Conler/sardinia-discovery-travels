@@ -2,13 +2,14 @@
 
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { BookingIco } from "../destinations/north-sardinia/BookingSteps";
+import { BookingIco, BookingSteps } from "../destinations/north-sardinia/BookingSteps";
+import type { BookingStep } from "../destinations/north-sardinia/BookingSteps";
 import { useSiteLang } from "../siteLang";
 import { EVENTS, HERO_IMAGE, UI } from "./events";
 import type { IslandEvent, SeasonId } from "./events";
 
 const SEASONS: SeasonId[] = ["winter", "spring", "summer", "autumn"];
-const PREVIEW_ID = "sa-sartiglia";
+const PREVIEW_ID = "mamoiada";
 
 function Arrow() {
   return (
@@ -58,8 +59,8 @@ export function EventsView() {
     [season],
   );
   const open = EVENTS.find((event) => event.id === openId) ?? null;
-  const preview = EVENTS.find((event) => event.id === PREVIEW_ID) ?? EVENTS[0];
-  const previewCopy = preview[lang];
+  const preview = EVENTS.find((event) => event.id === PREVIEW_ID && event.image) ?? EVENTS.find((event) => event.image) ?? null;
+  const previewCopy = preview?.[lang];
 
   useEffect(() => {
     if (!open) return;
@@ -67,6 +68,25 @@ export function EventsView() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const steps: BookingStep[] = t.steps.map((step, index) => ({
+    n: step.n,
+    title: step.title,
+    line: step.line,
+    text: step.line,
+    checks: [],
+    mark: (["calendar", "doc", "pin"] as const)[index],
+    mock: index === 0 && preview?.image && previewCopy ? (
+      <div className="north-mock ev-step-preview">
+        <img src={preview.image} alt="" />
+        <div>
+          <strong>{previewCopy.name}</strong>
+          <span><BookingIco kind="pin" /> {previewCopy.place}</span>
+          <span><BookingIco kind="calendar" /> {previewCopy.month}</span>
+        </div>
+      </div>
+    ) : null,
+  }));
 
   const scrollToGrid = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
@@ -130,42 +150,18 @@ export function EventsView() {
         )}
       </section>
 
-      <section className="ev-journey" aria-labelledby="ev-how-title">
-        <p className="ev-kicker">{t.howEyebrow}</p>
-        <h2 id="ev-how-title"><span>{t.howTitleBefore} </span><span className="ev-accent">{t.howTitleAccent}</span></h2>
-        <p className="ev-journey-sub">{t.howDescription}</p>
-        <div className="ev-steps">
-          <article className="ev-step is-wide">
-            <p className="ev-step-n">{t.steps[0].n}</p>
-            <h3>{t.steps[0].title}</h3>
-            <p>{t.steps[0].line}</p>
-            <button type="button" className="ev-pick" onClick={() => setOpenId(preview.id)}>
-              {preview.image ? <img src={preview.image} alt="" /> : null}
-              <span>
-                <strong>{previewCopy.name}</strong>
-                <span><BookingIco kind="pin" /> {previewCopy.place}</span>
-                <span><BookingIco kind="calendar" /> {previewCopy.month}</span>
-              </span>
-              <span className="ev-card-go" aria-hidden="true"><Arrow /></span>
-            </button>
-          </article>
-          <article className="ev-step">
-            <p className="ev-step-n">{t.steps[1].n}</p>
-            <h3>{t.steps[1].title}</h3>
-            <p>{t.steps[1].line}</p>
-            <span className="ev-step-mark" aria-hidden="true"><BookingIco kind="calendar" /></span>
-          </article>
-          <article className="ev-step">
-            <p className="ev-step-n">{t.steps[2].n}</p>
-            <h3>{t.steps[2].title}</h3>
-            <p>{t.steps[2].line}</p>
-            <span className="ev-step-mark" aria-hidden="true"><BookingIco kind="pin" /></span>
-          </article>
-        </div>
+      <div className="ev-how">
+        <BookingSteps
+          steps={steps}
+          label={t.howEyebrow}
+          title={<><span>{t.howTitleBefore} </span><span className="north-steps-accent">{t.howTitleAccent}</span></>}
+          subtitle={t.howDescription}
+          titleId="ev-how-title"
+        />
         <div className="ev-plan">
           <a className="ev-pill" href="/contact">{t.plan} <Arrow /></a>
         </div>
-      </section>
+      </div>
 
       {open && typeof document !== "undefined" ? createPortal(
         <>
