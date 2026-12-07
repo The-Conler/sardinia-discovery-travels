@@ -101,7 +101,7 @@ export function EventsView() {
 
   return (
     <div className="ev-page">
-      <section className="pk-slidehero" aria-label={t.title}>
+      <section className="pk-slidehero ev-hero" aria-label={`${t.title[0]} ${t.title[1]}`}>
         <div className="pk-slidehero-media" aria-hidden="true">
           <div className="pk-slidehero-bg is-on">
             <div className="pk-slidehero-photo">
@@ -110,25 +110,19 @@ export function EventsView() {
           </div>
         </div>
         <div className="pk-slidehero-shade" aria-hidden="true" />
-        <div className="pk-slidehero-ui">
-          <div className="pk-slidehero-titlewrap">
-            <div className="pk-slidehero-titles">
-              <p className="north-eyebrow ev-hero-eyebrow">{t.eyebrow}</p>
-              <h1 className="pk-slidehero-title is-in">{t.title}</h1>
-            </div>
-            <p className="pk-slidehero-count" aria-hidden="true"><span>01</span><span className="pk-slidehero-count-muted"> — 10</span></p>
+        <div className="ev-hero-ui">
+          <div className="ev-hero-copy">
+            <p className="ev-hero-eyebrow">{t.eyebrow}</p>
+            <h1>
+              <span>{t.title[0]}</span>
+              <span>{t.title[1]}<span className="ev-hero-stop">.</span></span>
+            </h1>
+            <p className="ev-hero-desc">{t.description}</p>
+            <a className="ev-hero-cta" href="#ev-collection" onClick={(event) => { event.preventDefault(); document.getElementById("ev-collection")?.scrollIntoView({ behavior: "smooth" }); }}>
+              {t.cta} <span aria-hidden="true">↓</span>
+            </a>
           </div>
-          <div className="pk-slidehero-bottom">
-            <div className="pk-slidehero-copy">
-              <div className="pk-slidehero-explore">
-                <a href="#ev-collection" onClick={(event) => { event.preventDefault(); document.getElementById("ev-collection")?.scrollIntoView({ behavior: "smooth" }); }}>
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="m6 13 6 6 6-6" /></svg>
-                  <span>{t.cta}</span>
-                </a>
-              </div>
-              <p className="pk-slidehero-desc">{t.description}</p>
-            </div>
-          </div>
+          <p className="ev-hero-count" aria-hidden="true"><span>01</span><span className="ev-hero-rule" /><span>10</span></p>
         </div>
       </section>
 

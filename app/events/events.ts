@@ -246,7 +246,7 @@ export const UI: Record<SiteLang, {
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
-  title: string;
+  title: [string, string];
   description: string;
   cta: string;
   collectionEyebrow: string;
@@ -276,7 +276,7 @@ export const UI: Record<SiteLang, {
     metaTitle: "Top 10 Events in Sardinia | Sardinia Discovery Travels",
     metaDescription: "Ten events in Sardinia, from Carnival to summer festivals, with the month and the place.",
     eyebrow: "The island, beyond the landscape",
-    title: "10 events worth travelling for.",
+    title: ["10 events worth", "travelling for"],
     description: "Discover the traditions, celebrations and moments that bring Sardinia to life.",
     cta: "Explore events",
     collectionEyebrow: "The annual collection",
@@ -310,7 +310,7 @@ export const UI: Record<SiteLang, {
     metaTitle: "Top 10 eventi in Sardegna | Sardinia Discovery Travels",
     metaDescription: "Dieci eventi in Sardegna, dal Carnevale alle feste d'estate, con il mese e il luogo.",
     eyebrow: "L'isola, oltre il paesaggio",
-    title: "10 eventi per cui vale la pena viaggiare.",
+    title: ["10 eventi per cui vale", "la pena viaggiare"],
     description: "Scopri le tradizioni, le feste e i momenti che danno vita alla Sardegna.",
     cta: "Esplora gli eventi",
     collectionEyebrow: "La collezione dell'anno",
