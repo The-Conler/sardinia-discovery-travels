@@ -57,7 +57,7 @@ export function EventsView() {
   const [season, setSeason] = useState<SeasonId | "all">("all");
   const [month, setMonth] = useState<number | null>(null);
   const [openId, setOpenId] = useState<string | null>(null);
-  const [pickedId, setPickedId] = useState(EVENTS[0].id);
+  const [pickedId, setPickedId] = useState(() => EVENTS.find((event) => event.image)?.id ?? EVENTS[0].id);
 
   const list = useMemo(() => EVENTS.filter((event) => {
     if (season !== "all" && event.season !== season) return false;
@@ -67,6 +67,7 @@ export function EventsView() {
 
   const open = EVENTS.find((event) => event.id === openId) ?? null;
   const picked = EVENTS.find((event) => event.id === pickedId) ?? EVENTS[0];
+  const preview = picked.image ? picked : EVENTS.find((event) => event.image) ?? null;
 
   useEffect(() => {
     if (!open) return;
@@ -87,13 +88,13 @@ export function EventsView() {
     text: step.line,
     checks: [],
     mark: (["calendar", "doc", "pin"] as const)[index],
-    mock: index === 0 ? (
+    mock: index === 0 && preview?.image ? (
       <div className="ev-preview">
-        <Photo event={picked} label={t.photo} />
+        <img src={preview.image} alt="" />
         <div>
-          <strong>{picked[lang].name}</strong>
-          <span>{picked[lang].place}</span>
-          <span>{picked[lang].month}</span>
+          <strong>{preview[lang].name}</strong>
+          <span>{preview[lang].place}</span>
+          <span>{preview[lang].month}</span>
         </div>
       </div>
     ) : null,
