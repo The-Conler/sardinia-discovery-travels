@@ -36,6 +36,11 @@
 .bz-hero-media,
 .bz-hero-shade { position: absolute; inset: 0; }
 
+.bz-hero-media.is-empty {
+  background: #1e1c1a;
+  box-shadow: inset 0 0 0 1px rgba(248, 244, 238, 0.1);
+}
+
 .bz-hero-media img {
   width: 100%;
   height: 100%;
@@ -119,6 +124,14 @@
   margin: 0;
   overflow: hidden;
   border-radius: calc(22 * var(--pu));
+  aspect-ratio: 4 / 5;
+}
+
+.bz-intro figure.is-empty,
+.bz-village.is-empty,
+.bz-card.is-empty {
+  background: #1e1c1a;
+  border: 1px solid rgba(248, 244, 238, 0.12);
 }
 
 .bz-intro img,
@@ -131,7 +144,8 @@
   transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.bz-intro img { aspect-ratio: 4 / 5; }
+.bz-intro img,
+.bz-village img { aspect-ratio: 4 / 5; }
 .bz-intro:hover img,
 .bz-village:hover img,
 .bz-card:hover img { transform: scale(1.045); }
@@ -224,7 +238,7 @@
   letter-spacing: 0.04em;
 }
 
-.bz-village img { aspect-ratio: 4 / 5; object-position: center 40%; }
+.bz-village img { object-position: center 40%; }
 
 .bz-close {
   display: flex;
@@ -278,12 +292,14 @@
   .bz-experiences,
   .bz-close { padding: 48px 20px; }
   .bz-intro { grid-template-columns: 1fr; }
-  .bz-intro img { aspect-ratio: 4 / 3; }
+  .bz-intro figure,
+  .bz-village { aspect-ratio: 4 / 3; }
   .bz-life h2, .bz-experiences h2, .bz-intro h2, .bz-territory h2, .bz-close h2 { font-size: 34px; }
   .bz-habits, .bz-exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bz-card { min-height: 240px; }
   .bz-territory { grid-template-columns: 1fr 1fr; }
   .bz-territory > div { grid-column: 1 / -1; }
+  .bz-intro img,
   .bz-village img { aspect-ratio: 4 / 3; }
   .bz-pill { height: 44px; font-size: 15px; }
 }

@@ -8,6 +8,19 @@ const ISLAND = "M40.5 151.3L36.6 150.6L31.0 133.6L19.1 138.0L21.2 132.2L18.1 129
 /** Central-eastern mountain belt (Barbagia and Ogliastra), placed with the same projection as the island outline. */
 const ZONE = "M148.5 198.3L143.3 227.6L145.9 256.8L161.4 282.5L182.2 275.2L200.4 249.5L195.2 216.6L174.4 201.9Z";
 
+/** Drop a photo in later by setting a path. Null keeps the empty placeholder. */
+const PHOTOS: {
+  hero: string | null;
+  intro: string | null;
+  habits: [string | null, string | null, string | null, string | null];
+  village: string | null;
+} = {
+  hero: null,
+  intro: null,
+  habits: [null, null, null, null],
+  village: null,
+};
+
 const COPY = {
   en: {
     eyebrow: "The Blue Zone · Sardinia",
@@ -18,10 +31,10 @@ const COPY = {
     intro: "In the mountains of central-eastern Sardinia, researchers identified communities with exceptional longevity. The region's environment, everyday habits, traditions and strong social connections offer a fascinating insight into its culture of ageing.",
     lifeTitle: "A way of life.",
     habits: [
-      { title: "Traditional food", line: "Simple, local and seasonal ingredients.", image: "/about/tile-food-lovers.webp" },
-      { title: "Everyday movement", line: "An active life, naturally built into the day.", image: "/off-road/hero-supramonte-track.webp" },
-      { title: "Family and community", line: "Strong social bonds across generations.", image: "/about/gruppo-folk.webp" },
-      { title: "A slower rhythm", line: "Time for what really matters.", image: "/off-road/area-ogliastra.webp" },
+      { title: "Traditional food", line: "Simple, local and seasonal ingredients." },
+      { title: "Everyday movement", line: "An active life, naturally built into the day." },
+      { title: "Family and community", line: "Strong social bonds across generations." },
+      { title: "A slower rhythm", line: "Time for what really matters." },
     ],
     territoryTitle: "In the heart of Sardinia.",
     territory: "Discover the island's central-eastern interior, particularly the areas of Ogliastra and Barbagia, where mountain landscapes, traditional villages and generations of local culture come together.",
@@ -48,10 +61,10 @@ const COPY = {
     intro: "Tra le montagne della Sardegna centro-orientale, i ricercatori hanno individuato comunità con una longevità eccezionale. L'ambiente della regione, le abitudini di ogni giorno, le tradizioni e i forti legami sociali offrono uno sguardo affascinante sulla sua cultura dell'invecchiare.",
     lifeTitle: "Uno stile di vita.",
     habits: [
-      { title: "Cibo tradizionale", line: "Ingredienti semplici, locali e di stagione.", image: "/about/tile-food-lovers.webp" },
-      { title: "Movimento quotidiano", line: "Una vita attiva, naturalmente intessuta nella giornata.", image: "/off-road/hero-supramonte-track.webp" },
-      { title: "Famiglia e comunità", line: "Legami sociali forti tra le generazioni.", image: "/about/gruppo-folk.webp" },
-      { title: "Un ritmo più lento", line: "Tempo per ciò che conta davvero.", image: "/off-road/area-ogliastra.webp" },
+      { title: "Cibo tradizionale", line: "Ingredienti semplici, locali e di stagione." },
+      { title: "Movimento quotidiano", line: "Una vita attiva, naturalmente intessuta nella giornata." },
+      { title: "Famiglia e comunità", line: "Legami sociali forti tra le generazioni." },
+      { title: "Un ritmo più lento", line: "Tempo per ciò che conta davvero." },
     ],
     territoryTitle: "Nel cuore della Sardegna.",
     territory: "Scopri l'interno centro-orientale dell'isola, in particolare le aree dell'Ogliastra e della Barbagia, dove paesaggi di montagna, paesi tradizionali e generazioni di cultura locale si incontrano.",
@@ -113,8 +126,8 @@ export function BlueZoneView() {
   return (
     <div className="bz-page">
       <section className="bz-hero" aria-label={t.title}>
-        <div className="bz-hero-media" aria-hidden="true">
-          <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
+        <div className={`bz-hero-media${PHOTOS.hero ? "" : " is-empty"}`} aria-hidden="true">
+          {PHOTOS.hero ? <img src={PHOTOS.hero} alt="" /> : null}
         </div>
         <div className="bz-hero-shade" aria-hidden="true" />
         <div className="bz-hero-copy">
@@ -126,8 +139,8 @@ export function BlueZoneView() {
       </section>
 
       <section className="bz-intro bz-reveal" id="bz-intro">
-        <figure>
-          <img src="/about/tile-culture-traditions.webp" alt="" />
+        <figure className={PHOTOS.intro ? undefined : "is-empty"}>
+          {PHOTOS.intro ? <img src={PHOTOS.intro} alt="" /> : null}
         </figure>
         <div>
           <h2>{t.introTitle}</h2>
@@ -138,9 +151,9 @@ export function BlueZoneView() {
       <section className="bz-life bz-reveal" aria-labelledby="bz-life-title">
         <h2 id="bz-life-title">{t.lifeTitle}</h2>
         <div className="bz-habits">
-          {t.habits.map((item) => (
-            <article className="bz-card" key={item.title}>
-              <img src={item.image} alt="" />
+          {t.habits.map((item, index) => (
+            <article className={`bz-card${PHOTOS.habits[index] ? "" : " is-empty"}`} key={item.title}>
+              {PHOTOS.habits[index] ? <img src={PHOTOS.habits[index]} alt="" /> : null}
               <span className="bz-card-shade" aria-hidden="true" />
               <span className="bz-card-copy">
                 <strong>{item.title}</strong>
@@ -164,8 +177,8 @@ export function BlueZoneView() {
             <text x="168" y="268">{t.ogliastra}</text>
           </svg>
         </figure>
-        <figure className="bz-village">
-          <img src="/hotels/stay-stone-farmhouse.webp" alt="" />
+        <figure className={`bz-village${PHOTOS.village ? "" : " is-empty"}`}>
+          {PHOTOS.village ? <img src={PHOTOS.village} alt="" /> : null}
         </figure>
       </section>
 
