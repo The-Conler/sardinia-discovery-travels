@@ -768,6 +768,8 @@
 .north-mock-list li.is-muted{color:rgba(248,244,238,.6)}
 .north-mock-bubble{margin:0;background:#2f7f88;color:#fff;line-height:1.45}
 /* Soft blurred shapes at the bottom of each card; brighter on the open one. */
+.north-step-mark{position:relative;z-index:1;align-self:flex-start;margin-top:auto;pointer-events:none}
+.north-step.is-active .north-step-mark{display:none}
 .north-step-glow{position:absolute;left:-15%;right:-15%;bottom:-25%;height:65%;z-index:-1;pointer-events:none;background:radial-gradient(45% 55% at 28% 62%,rgba(17,182,187,.32),transparent 70%),radial-gradient(45% 60% at 74% 74%,rgba(47,127,136,.42),transparent 72%),radial-gradient(35% 40% at 52% 40%,rgba(232,205,160,.12),transparent 70%);opacity:.6;transform:translateY(14%);transition:opacity .9s var(--ease-luxury),transform .9s var(--ease-luxury)}
 .north-step.is-active .north-step-glow{opacity:.95;transform:none}
 @media (min-width:1024px){
@@ -789,6 +791,8 @@
   .north-step-checks li{gap:calc(.7 * var(--vw));font-size:calc(.92 * var(--vw))}
   .north-step-ico{width:calc(1.75 * var(--vw));height:calc(1.75 * var(--vw));border-radius:calc(.5 * var(--vw))}
   .north-step-ico svg{width:calc(.95 * var(--vw));height:calc(.95 * var(--vw))}
+  .north-step-mark .north-step-ico{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);border-radius:clamp(16px,1.4vw,20px)}
+  .north-step-mark .north-step-ico svg{width:clamp(28px,2.5vw,36px);height:clamp(28px,2.5vw,36px)}
   .north-step-mock{max-width:calc(30 * var(--vw))}
   .north-mock{border-radius:calc(1.2 * var(--vw));padding:calc(1.1 * var(--vw)) calc(1.2 * var(--vw))}
   .north-mock-head{gap:calc(.7 * var(--vw))}
@@ -824,6 +828,9 @@
   .north-step-checks li{gap:10px;font-size:14.5px}
   .north-step-ico{width:26px;height:26px;border-radius:8px}
   .north-step-ico svg{width:14px;height:14px}
+  .north-step-mark{margin-top:20px}
+  .north-step-mark .north-step-ico{width:64px;height:64px;border-radius:18px}
+  .north-step-mark .north-step-ico svg{width:32px;height:32px}
   .north-step-mock{margin-top:18px;padding-bottom:4px}
   .north-mock{border-radius:16px;padding:14px}
   .north-mock-head{gap:10px}

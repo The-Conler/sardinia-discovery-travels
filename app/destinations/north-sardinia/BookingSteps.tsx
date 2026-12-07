@@ -15,7 +15,7 @@ import { Fragment, useState, type ReactNode } from "react";
 //  - that each part is booked with local partners (step 3).
 // All names in the small mock screens (Emma, Marco) are example names.
 
-export type BookingIcon = "calendar" | "users" | "plane" | "chat" | "clock" | "tag" | "check" | "card" | "coins" | "file" | "car" | "phone" | "pin";
+export type BookingIcon = "calendar" | "users" | "plane" | "chat" | "clock" | "tag" | "check" | "card" | "coins" | "file" | "doc" | "car" | "phone" | "pin";
 
 export function BookingIco({ kind }: { kind: BookingIcon }) {
   const p = { viewBox: "0 0 24 24", width: 14, height: 14, fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -29,6 +29,8 @@ export function BookingIco({ kind }: { kind: BookingIcon }) {
     case "card": return <svg {...p}><rect width="20" height="14" x="2" y="5" rx="2" /><path d="M2 10h20" /></svg>;
     case "coins": return <svg {...p}><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></svg>;
     case "file": return <svg {...p}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="m9 15 2 2 4-4" /></svg>;
+    case "doc": return <svg {...p}><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M8 13h8" /><path d="M8 17h5" /></svg>;
+    case "check": return <svg {...p}><path d="M20 6 9 17l-5-5" /></svg>;
     case "car": return <svg {...p}><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /><circle cx="7" cy="17" r="2" /><path d="M9 17h6" /><circle cx="17" cy="17" r="2" /></svg>;
     case "phone": return <svg {...p}><rect width="14" height="20" x="5" y="2" rx="2" /><path d="M12 18h.01" /></svg>;
     case "pin": return <svg {...p}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
@@ -36,12 +38,13 @@ export function BookingIco({ kind }: { kind: BookingIcon }) {
   }
 }
 
-export type BookingStep = { n: string; title: string; line: string; text: string; checks: { icon: BookingIcon; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode };
+export type BookingStep = { n: string; title: string; line: string; text: string; checks: { icon: BookingIcon; tone: "teal" | "cyan" | "sand"; label: string }[]; mock: ReactNode; mark?: BookingIcon };
 
 const northSteps: BookingStep[] = [
   {
     n: "1",
     title: "Ask",
+    mark: "chat",
     line: "One request with everything we need.",
     text: "Send one request with your dates, who is travelling and how you arrive. The form covers all of it, so there is no back and forth.",
     checks: [
@@ -63,6 +66,7 @@ const northSteps: BookingStep[] = [
   {
     n: "2",
     title: "Plan",
+    mark: "doc",
     line: "A plan with prices, ready when you wake up.",
     text: "We reply with a plan and prices for your days. Many of our clients are in the US, so the reply is usually waiting for you in the morning.",
     checks: [
@@ -81,6 +85,7 @@ const northSteps: BookingStep[] = [
   {
     n: "3",
     title: "Book",
+    mark: "check",
     line: "Confirm the plan and pay a deposit.",
     text: "When the plan feels right, confirm it and pay a deposit to hold your dates. We then book each part with our local partners.",
     checks: [
@@ -102,6 +107,7 @@ const northSteps: BookingStep[] = [
   {
     n: "4",
     title: "Travel",
+    mark: "pin",
     line: "Pickup on arrival and a local contact.",
     text: "Your driver meets you when you land or come off the ferry, and you have a local contact to message for the whole trip.",
     checks: [
@@ -166,6 +172,7 @@ export function BookingSteps({
                 </div>
               </div>
               </div>
+              {s.mark ? <span className="north-step-mark" aria-hidden="true"><span className="north-step-ico is-teal"><BookingIco kind={s.mark} /></span></span> : null}
               <span className="north-step-glow" aria-hidden="true" />
             </li>
             {/* Bridges that join this card to the next one into one shape.
