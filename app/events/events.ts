@@ -249,18 +249,11 @@ export const UI: Record<SiteLang, {
   title: [string, string];
   description: string;
   cta: string;
-  collectionEyebrow: string;
   collectionTitle: string;
+  collectionSub: string;
   all: string;
   seasons: Record<SeasonId, string>;
-  count: (n: number) => string;
-  yearSpan: string;
-  calendarEyebrow: string;
-  calendarTitle: string;
-  months: string[];
-  clearMonth: string;
   empty: string;
-  photo: string;
   location: string;
   month: string;
   season: string;
@@ -279,18 +272,11 @@ export const UI: Record<SiteLang, {
     title: ["10 events worth", "travelling for"],
     description: "Discover the traditions, celebrations and moments that bring Sardinia to life.",
     cta: "Explore events",
-    collectionEyebrow: "The annual collection",
-    collectionTitle: "An island worth celebrating.",
+    collectionTitle: "Discover the events.",
+    collectionSub: "10 unmissable island experiences.",
     all: "All events",
     seasons: { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" },
-    count: (n) => `${n} selected event${n === 1 ? "" : "s"}`,
-    yearSpan: "January — December",
-    calendarEyebrow: "Find your moment",
-    calendarTitle: "Every season has a story.",
-    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-    clearMonth: "Show every month",
     empty: "No events match this selection.",
-    photo: "Photo coming soon",
     location: "Location",
     month: "Month",
     season: "Season",
@@ -313,18 +299,11 @@ export const UI: Record<SiteLang, {
     title: ["10 eventi per cui vale", "la pena viaggiare"],
     description: "Scopri le tradizioni, le feste e i momenti che danno vita alla Sardegna.",
     cta: "Esplora gli eventi",
-    collectionEyebrow: "La collezione dell'anno",
-    collectionTitle: "Un'isola da festeggiare.",
+    collectionTitle: "Scopri gli eventi.",
+    collectionSub: "10 esperienze imperdibili dell'isola.",
     all: "Tutti gli eventi",
     seasons: { winter: "Inverno", spring: "Primavera", summer: "Estate", autumn: "Autunno" },
-    count: (n) => `${n} ${n === 1 ? "evento selezionato" : "eventi selezionati"}`,
-    yearSpan: "Gennaio — Dicembre",
-    calendarEyebrow: "Trova il tuo momento",
-    calendarTitle: "Ogni stagione ha una storia.",
-    months: ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"],
-    clearMonth: "Mostra tutti i mesi",
     empty: "Nessun evento corrisponde a questa selezione.",
-    photo: "Foto in arrivo",
     location: "Luogo",
     month: "Mese",
     season: "Stagione",
