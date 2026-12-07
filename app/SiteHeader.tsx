@@ -467,15 +467,8 @@ export function SiteHeader() {
             <nav className="site-menu-links" aria-label="Expanded navigation">
               {(
                 [
-                  { label: "Experiences", href: "/#experiences" },
-                  { label: selectedLanguage.code === "it" ? "Trasferimento privato" : "Private transfer", href: "/private-transfers" },
-                  { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
                   { label: "Home", href: "/" },
-                  { label: "Explore", href: "/#explore" },
-                  { label: "About", href: "/about" },
                   { label: "Contact", href: "/contact" },
-                  { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                  { label: selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment", href: "/contact", pill: true },
                 ] as const
               ).map((item, index) => (
                 <a
