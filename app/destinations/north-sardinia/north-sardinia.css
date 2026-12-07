@@ -794,8 +794,8 @@
   .north-step-checks li{gap:calc(.7 * var(--vw));font-size:calc(.92 * var(--vw))}
   .north-step-ico{width:calc(1.75 * var(--vw));height:calc(1.75 * var(--vw));border-radius:calc(.5 * var(--vw))}
   .north-step-ico svg{width:calc(.95 * var(--vw));height:calc(.95 * var(--vw))}
-  .north-step-mark .north-step-ico{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);border-radius:clamp(16px,1.4vw,20px)}
-  .north-step-mark .north-step-ico svg{width:clamp(28px,2.5vw,36px);height:clamp(28px,2.5vw,36px)}
+  .north-step-mark .north-step-ico{width:calc(76px / var(--site-zoom, 1));height:calc(76px / var(--site-zoom, 1));border-radius:calc(22px / var(--site-zoom, 1))}
+  .north-step-mark .north-step-ico svg{width:calc(38px / var(--site-zoom, 1));height:calc(38px / var(--site-zoom, 1))}
   .north-step-mock{max-width:calc(30 * var(--vw))}
   .north-mock{border-radius:calc(1.2 * var(--vw));padding:calc(1.1 * var(--vw)) calc(1.2 * var(--vw))}
   .north-mock-head{gap:calc(.7 * var(--vw))}
