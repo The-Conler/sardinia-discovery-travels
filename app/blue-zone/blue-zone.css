@@ -102,8 +102,7 @@
 .bz-intro,
 .bz-life,
 .bz-territory,
-.bz-experiences,
-.bz-close {
+.bz-experiences {
   padding: calc(72 * var(--pu)) var(--bz-gutter);
 }
 
@@ -240,19 +239,6 @@
 
 .bz-village img { object-position: center 40%; }
 
-.bz-close {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: calc(22 * var(--pu));
-  padding-top: calc(24 * var(--pu));
-  padding-bottom: calc(88 * var(--pu));
-}
-
-.bz-close h2 { max-width: 12em; font-size: clamp(calc(32 * var(--pu)), calc(2.8 * var(--vw)), calc(56 * var(--pu))); }
-.bz-accent { color: #11b6bb; }
-
 .bz-page.is-ready .bz-reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -289,12 +275,11 @@
   .bz-intro,
   .bz-life,
   .bz-territory,
-  .bz-experiences,
-  .bz-close { padding: 48px 20px; }
+  .bz-experiences { padding: 48px 20px; }
   .bz-intro { grid-template-columns: 1fr; }
   .bz-intro figure,
   .bz-village { aspect-ratio: 4 / 3; }
-  .bz-life h2, .bz-experiences h2, .bz-intro h2, .bz-territory h2, .bz-close h2 { font-size: 34px; }
+  .bz-life h2, .bz-experiences h2, .bz-intro h2, .bz-territory h2 { font-size: 34px; }
   .bz-habits, .bz-exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bz-card { min-height: 240px; }
   .bz-territory { grid-template-columns: 1fr 1fr; }

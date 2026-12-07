@@ -1,0 +1,96 @@
+.close-cta {
+  --pu: calc(1px / var(--site-zoom, 1));
+  --close-gutter: 32px;
+  padding: 0 var(--close-gutter) calc(36 * var(--pu));
+}
+
+.close-cta-panel {
+  display: flex;
+  align-items: center;
+  gap: calc(40 * var(--pu));
+  max-width: calc(1180 * var(--pu));
+  margin: 0 auto;
+  padding: calc(40 * var(--pu)) calc(40 * var(--pu));
+  border-radius: calc(24 * var(--pu));
+  background: #242220;
+}
+
+.close-cta h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: #f8f4ee;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-align: left;
+  font-size: clamp(calc(32 * var(--pu)), calc(2.5 * var(--vw)), calc(52 * var(--pu)));
+}
+
+.close-cta h2 span { display: block; }
+
+.close-cta-accent { color: #11b6bb; }
+
+.close-cta-rule {
+  flex: none;
+  width: 1px;
+  height: calc(72 * var(--pu));
+  background: rgba(248, 244, 238, 0.22);
+}
+
+.close-cta-pill {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: calc(8 * var(--pu));
+  max-width: 100%;
+  height: calc(46 * var(--pu));
+  padding: 0 calc(18 * var(--pu));
+  border-radius: 999px;
+  background: #f8f4ee;
+  color: #1a1918;
+  font-size: calc(15 * var(--pu));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.close-cta-pill svg {
+  width: calc(16 * var(--pu));
+  height: calc(16 * var(--pu));
+  transition: transform 0.35s ease;
+}
+
+.close-cta-pill:hover { background: #fff; }
+.close-cta-pill:hover svg { transform: translateX(3px); }
+
+@media (min-width: 1024px) {
+  .close-cta {
+    --close-gutter: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom)));
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .close-cta { --close-gutter: 20px; padding-bottom: 28px; }
+  .close-cta-panel {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 22px;
+    border-radius: 20px;
+  }
+  .close-cta-rule { display: none; }
+  .close-cta h2 { font-size: clamp(30px, 8vw, 40px); }
+  .close-cta-pill { height: 44px; font-size: 15px; }
+}
+
+@media (max-width: 420px) {
+  .close-cta-pill {
+    height: auto;
+    min-height: 44px;
+    padding: 12px 16px;
+    white-space: normal;
+  }
+}
