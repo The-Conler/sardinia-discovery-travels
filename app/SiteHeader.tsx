@@ -13,7 +13,7 @@ import type { CSSProperties } from "react";
 const exploreItems = [
   { title: "About Sardinia", description: "", href: "/about", image: "/about/hero.webp" },
   { title: "The Blue Zone", description: "Culture, longevity, and authentic local living.", image: "/explore/blue-zone.png" },
-  { title: "Top Events", description: "", href: "/#top-events", image: "/about/gruppo-folk.webp" },
+  { title: "Top Events", description: "", href: "/events", image: "/about/gruppo-folk.webp" },
   { title: "Food & Wine", description: "Traditional flavors, shared tables, and local stories.", image: "/explore/food-expierences.png" },
 ];
 
