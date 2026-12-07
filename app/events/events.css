@@ -111,12 +111,23 @@
   letter-spacing: 0.12em;
 }
 
-.ev-hero-rule {
-  display: block;
-  width: calc(72 * var(--pu));
-  height: calc(1 * var(--pu));
-  background: rgba(248, 244, 238, 0.85);
+.ev-hero-count > span:last-child { color: rgba(248, 244, 238, 0.42); }
+
+.ev-hero-dashes {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--pu));
 }
+
+.ev-hero-dashes span {
+  display: block;
+  width: calc(26 * var(--pu));
+  height: calc(4 * var(--pu));
+  border-radius: 999px;
+  background: rgba(248, 244, 238, 0.28);
+}
+
+.ev-hero-dashes span.is-on { background: #11b6bb; }
 
 .ev-collection,
 .ev-journey {
@@ -404,8 +415,7 @@
   .ev-hero h1 > span { white-space: normal; }
   .ev-hero-desc { margin: 12px 0 16px; max-width: 28em; font-size: 16px; }
   .ev-pill { height: 44px; padding: 0 16px; font-size: 15px; }
-  .ev-hero-count { position: static; align-self: flex-end; font-size: 14px; }
-  .ev-hero-rule { width: 48px; height: 1px; }
+  .ev-hero-count { position: static; align-self: flex-end; max-width: 100%; font-size: 14px; }
   .ev-collection { padding: 36px 20px 12px; }
   .ev-head { align-items: flex-start; }
   .ev-head h2 { font-size: 32px; }
@@ -420,6 +430,9 @@
 }
 
 @media (max-width: 699.98px) {
+  .ev-hero-count { gap: 8px; font-size: 12px; letter-spacing: 0.08em; }
+  .ev-hero-dashes { gap: 4px; }
+  .ev-hero-dashes span { width: 14px; height: 3px; }
   .ev-head { flex-direction: column; }
   .ev-filters { justify-content: flex-start; }
   .ev-grid { grid-template-columns: 1fr; }

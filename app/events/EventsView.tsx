@@ -112,7 +112,13 @@ export function EventsView() {
               {t.cta} <Arrow />
             </a>
           </div>
-          <p className="ev-hero-count" aria-hidden="true"><span>01</span><span className="ev-hero-rule" /><span>10</span></p>
+          <p className="ev-hero-count" aria-hidden="true">
+            <span>01</span>
+            <span className="ev-hero-dashes">
+              {Array.from({ length: 10 }, (_, i) => <span key={i} className={i === 0 ? "is-on" : undefined} />)}
+            </span>
+            <span>10</span>
+          </p>
         </div>
       </section>
 
