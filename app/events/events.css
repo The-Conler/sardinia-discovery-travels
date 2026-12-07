@@ -330,11 +330,11 @@
 .ev-detail {
   position: fixed;
   z-index: 80;
-  top: 24px;
-  right: 24px;
+  top: 18px;
+  right: 18px;
+  bottom: 18px;
   left: auto;
-  width: min(580px, calc(100vw - 48px));
-  max-height: calc(100dvh - 48px);
+  width: min(580px, calc(100vw - 36px));
 }
 
 .ev-detail .nsp,
@@ -345,8 +345,8 @@
 }
 
 .ev-detail .nsp {
-  height: auto;
-  max-height: calc(100dvh - 48px);
+  height: 100%;
+  max-height: none;
   padding: 18px;
   overflow: hidden;
   border-radius: 22px;
@@ -432,6 +432,8 @@
   margin: 0;
   padding-top: 14px;
 }
+
+.ev-detail .nsp-foot { margin-top: auto; }
 
 .ev-detail .nsp-reserve,
 .ev-sheet .nsp-reserve {
