@@ -1658,7 +1658,7 @@ en:{
   o_coop_lavoro:'Worker cooperative', o_coop_sociale:'Social cooperative', o_coop_agricola:'Agricultural cooperative', o_coop_servizi:'Service cooperative', o_coop_altro:'Other',
   o_artigianato:'Crafts and traditions', o_enogastronomia:'Food and wine', o_cultura:'Culture and territory', o_natura:'Nature and adventure', o_mare:'Sea and sailing', o_guide:'Guides and escorts', o_trasporti:'Transport and mobility', o_sport:'Sport', o_benessere:'Wellness and mindfulness', o_altro:'Other',
   h_artigianato:'Workshops, demonstrations, studios', h_enogastronomia:'Tastings, producers', h_cooking_class:'Cooking courses and hands-on lessons', h_cultura:'Archaeological sites, museums, architecture, heritage', h_natura:'Trekking, outdoor', h_mare:'Boats, sailing, snorkelling', h_guide:'Tourist and nature guides', h_trasporti:'Transfers, NCC, group transport', h_sport:'CityBike, E-bike, Mountain bike', h_benessere:'Movement, mindfulness, retreats', h_altro:'Another activity, in your own words',
-  o_tessitura:'Weaving', o_ceramica:'Ceramics', o_coltelleria:'Knife making', o_legno:'Woodwork', o_sughero:'Cork', o_metalli:'Metalwork', o_maschere:'Traditional masks', o_campanacci:'Cowbells', o_pelletteria:'Leatherwork', o_gioielli:'Jewellery', o_tessile:'Textile art', o_altre_artigianali:'Other crafts',
+  o_tessitura:'Weaving', o_ceramica:'Ceramics', o_coltelleria:'Knife making', o_legno:'Woodwork', o_sughero:'Cork', o_metalwork:'Metalwork', o_maschere:'Traditional masks', o_campanacci:'Cowbells', o_pelletteria:'Leatherwork', o_gioielli:'Jewellery', o_tessile:'Textile art', o_altre_artigianali:'Other crafts',
   o_laboratorio_pratico:'Hands-on workshop', o_dimostrazione:'Demonstration', o_visita_bottega:'Workshop visit', o_esperienza_privata:'Private experience', o_percorso_piu:'Route with several activities',
   td_laboratorio_pratico:'An experience in which the visitor takes an active part in making a craft product.', td_dimostrazione:'An experience in which the visitor watches an artisan while a product is being made.', td_visita_bottega:'An experience in which the visitor discovers the craft products on display and can buy them.',
   o_vino:'Wine', o_formaggi:'Cheese', o_salumi_carni:'Cured meats and meats', o_olio:'Olive oil', o_panificazione:'Bread making', o_cereali_farine:'Grains and flours', o_pastificio:'Pasta maker', o_pasticceria:'Pastry', o_miele:'Honey', o_mirto:'Myrtle liqueur (mirto)', o_altri_alimentari:'Other food products',
@@ -1884,7 +1884,7 @@ it:{
   o_coop_lavoro:'Cooperativa di lavoro', o_coop_sociale:'Cooperativa sociale', o_coop_agricola:'Cooperativa agricola', o_coop_servizi:'Cooperativa di servizi', o_coop_altro:'Altro',
   o_artigianato:'Artigianato e tradizioni', o_enogastronomia:'Enogastronomia', o_cultura:'Cultura e territorio', o_natura:'Natura e avventura', o_mare:'Mare e nautica', o_guide:'Guide e accompagnatori', o_trasporti:'Trasporti e mobilità', o_sport:'Sport', o_benessere:'Benessere e Mindfulness', o_altro:'Altro',
   h_artigianato:'Laboratori, dimostrazioni, botteghe', h_enogastronomia:'Degustazioni, produttori', h_cooking_class:'Corsi di cucina e lezioni pratiche', h_cultura:'Siti archeologici, musei, architettura, patrimonio', h_natura:'Trekking, outdoor', h_mare:'Barche, vela, snorkeling', h_guide:'Guide turistiche e ambientali', h_trasporti:'Transfer, NCC, trasporto gruppi', h_sport:'CityBike, E-bike, Mountain bike', h_benessere:'Movimento, mindfulness, ritiri', h_altro:'Un’altra attività, con le tue parole',
-  o_tessitura:'Tessitura', o_ceramica:'Ceramica', o_coltelleria:'Coltelleria', o_legno:'Lavorazione del legno', o_sughero:'Sughero', o_metalli:'Lavorazione dei metalli', o_maschere:'Maschere tradizionali', o_campanacci:'Campanacci', o_pelletteria:'Pelletteria', o_gioielli:'Gioielli', o_tessile:'Arte tessile', o_altre_artigianali:'Altre attività artigianali',
+  o_tessitura:'Tessitura', o_ceramica:'Ceramica', o_coltelleria:'Coltelleria', o_legno:'Lavorazione del legno', o_sughero:'Sughero', o_metalwork:'Lavorazione dei metalli', o_maschere:'Maschere tradizionali', o_campanacci:'Campanacci', o_pelletteria:'Pelletteria', o_gioielli:'Gioielli', o_tessile:'Arte tessile', o_altre_artigianali:'Altre attività artigianali',
   o_laboratorio_pratico:'Laboratorio pratico', o_dimostrazione:'Dimostrazione', o_visita_bottega:'Visita in bottega', o_esperienza_privata:'Esperienza privata', o_percorso_piu:'Percorso con più attività',
   td_laboratorio_pratico:'Esperienza in cui il visitatore partecipa attivamente alla creazione di un prodotto artigianale.', td_dimostrazione:'Esperienza in cui il visitatore osserva un artigiano durante la lavorazione di un prodotto.', td_visita_bottega:'Esperienza in cui il visitatore scopre e può acquistare i prodotti artigianali esposti.',
   o_vino:'Vino', o_formaggi:'Formaggi', o_salumi_carni:'Salumi e carni', o_olio:'Olio', o_panificazione:'Panificazione', o_cereali_farine:'Cereali e farine', o_pastificio:'Pastificio', o_pasticceria:'Pasticceria', o_miele:'Miele', o_mirto:'Mirto', o_altri_alimentari:'Altri prodotti alimentari',
@@ -2047,7 +2047,7 @@ if(PREVIEW_DOVE){
 /* ---------- Helpers ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-function t(k, v){ let s = I18N[S.lang][k] ?? I18N.en[k] ?? k; if(v && typeof s==='string') for(const x in v) s = s.split('{'+x+'}').join(v[x]); return s; }
+function t(k, v){ let s = I18N[S.lang][k] ?? I18N.en[k] ?? k; if(v && typeof s==='string') for(const key in v) s = s.split('{'+key+'}').join(v[key]); return s; }
 const o = code => t('o_'+code);
 function get(p){ return p.split('.').reduce((a,k)=>a==null?a:a[k], S); }
 function set(p, val){ const ks=p.split('.'), last=ks.pop(); const tgt=ks.reduce((a,k)=>a[k], S); tgt[last]=val; }
@@ -2738,7 +2738,7 @@ function offroadReqOk(e){
   const key = offroadInline(e);
   return key ? offroadProfileOk(o.profiles[key]) : true;
 }
-function offroadDriveOk(e){
+function offroadVehicleOk(e){
   const o = e.offroad; return !!o && (o.driver === 'provider' || o.driver === 'client') && OR_EXP.includes(o.experience);
 }
 function offroadFields(i, key){
@@ -2772,7 +2772,7 @@ function offroadDetailScreen(i, n){
     ${hikeIndicator(step)}
     ${offroadFields(i, key)}`);
 }
-function offroadDriveScreen(i){
+function offroadVehicleScreen(i){
   return split(head(t('or_drv_title'), '', ecount(i)), `
     ${group(t('or_drv_title'), pills(P(i,'offroad.driver'), ['provider','client'], {lab:c=>t('or_drv_'+c)}))}
     ${group(t('or_exp'), pills(P(i,'offroad.experience'), OR_EXP, {lab:c=>t('or_exp_'+c.replace('ox_',''))}))}`);
@@ -4678,7 +4678,7 @@ function screens(){
       if(k==='reqs' && usesHikeFlow(e)) hikeSeq(e).forEach((_, n) => add(`e${i}_hk${n}`, 'prop', () => hikeDetailScreen(i, n), () => hikePageOk(S.exps[i], n)));
       if(k==='reqs' && isOffroad(e)){
         offroadSeq(e).forEach((_, n) => add(`e${i}_or${n}`, 'prop', () => offroadDetailScreen(i, n), () => offroadPageOk(S.exps[i], n)));
-        add(`e${i}_drive`, 'prop', () => offroadDriveScreen(i), () => offroadDriveOk(S.exps[i]));
+        add(`e${i}_drive`, 'prop', () => offroadVehicleScreen(i), () => offroadVehicleOk(S.exps[i]));
       }
       });
     });
