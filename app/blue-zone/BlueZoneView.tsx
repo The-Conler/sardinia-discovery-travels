@@ -29,15 +29,12 @@ const COPY = {
     title: "Where life is lived differently.",
     description: "Discover the people, places and everyday habits behind Sardinia's remarkable culture of longevity.",
     cta: "Explore the Blue Zone",
-    introTitle: "A remarkable place to grow old.",
-    intro: "In the mountains of central-eastern Sardinia, researchers identified communities with exceptional longevity. The region's environment, everyday habits, traditions and strong social connections offer a fascinating insight into its culture of ageing.",
+    culture: "The culture of longevity",
+    valueBefore: "The value of a ",
+    valueAccent: "long life.",
+    value: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, bonds and everyday habits.",
     lifeTitle: "A way of life.",
-    habits: [
-      { title: "Traditional food", line: "Simple, local and seasonal ingredients." },
-      { title: "Everyday movement", line: "An active life, naturally built into the day." },
-      { title: "Family and community", line: "Strong social bonds across generations." },
-      { title: "A slower rhythm", line: "Time for what really matters." },
-    ],
+    habits: ["Diet", "Movement", "Community", "Pace of life"],
     territoryTitle: "In the heart of Sardinia.",
     territory: "Discover the island's central-eastern interior, particularly the areas of Ogliastra and Barbagia, where mountain landscapes, traditional villages and generations of local culture come together.",
     barbagia: "Barbagia",
@@ -59,15 +56,12 @@ const COPY = {
     title: "Dove la vita si vive diversamente.",
     description: "Scopri le persone, i luoghi e le abitudini quotidiane dietro la straordinaria cultura della longevità in Sardegna.",
     cta: "Esplora la Blue Zone",
-    introTitle: "Un posto straordinario in cui invecchiare.",
-    intro: "Tra le montagne della Sardegna centro-orientale, i ricercatori hanno individuato comunità con una longevità eccezionale. L'ambiente della regione, le abitudini di ogni giorno, le tradizioni e i forti legami sociali offrono uno sguardo affascinante sulla sua cultura dell'invecchiare.",
+    culture: "La cultura della longevità",
+    valueBefore: "Il valore di una ",
+    valueAccent: "vita lunga.",
+    value: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami e abitudini quotidiane.",
     lifeTitle: "Uno stile di vita.",
-    habits: [
-      { title: "Cibo tradizionale", line: "Ingredienti semplici, locali e di stagione." },
-      { title: "Movimento quotidiano", line: "Una vita attiva, naturalmente intessuta nella giornata." },
-      { title: "Famiglia e comunità", line: "Legami sociali forti tra le generazioni." },
-      { title: "Un ritmo più lento", line: "Tempo per ciò che conta davvero." },
-    ],
+    habits: ["Alimentazione", "Movimento", "Comunità", "Ritmo di vita"],
     territoryTitle: "Nel cuore della Sardegna.",
     territory: "Scopri l'interno centro-orientale dell'isola, in particolare le aree dell'Ogliastra e della Barbagia, dove paesaggi di montagna, paesi tradizionali e generazioni di cultura locale si incontrano.",
     barbagia: "Barbagia",
@@ -140,28 +134,27 @@ export function BlueZoneView() {
         </div>
       </section>
 
-      <section className="bz-intro bz-reveal" id="bz-intro">
-        <figure className={PHOTOS.intro ? undefined : "is-empty"}>
-          {PHOTOS.intro ? <img src={PHOTOS.intro} alt="" /> : null}
-        </figure>
-        <div>
-          <h2>{t.introTitle}</h2>
-          <p>{t.intro}</p>
+      <section className="bz-story bz-reveal" id="bz-intro" aria-labelledby="bz-value-title">
+        <div className="bz-story-top">
+          <figure className={`bz-story-photo${PHOTOS.intro ? "" : " is-empty"}`}>
+            {PHOTOS.intro ? <img src={PHOTOS.intro} alt="" /> : null}
+          </figure>
+          <div>
+            <p className="bz-story-kicker">{t.culture}</p>
+            <h2 id="bz-value-title">{t.valueBefore}<span className="bz-accent">{t.valueAccent}</span></h2>
+            <p>{t.value}</p>
+          </div>
         </div>
-      </section>
-
-      <section className="bz-life bz-reveal" aria-labelledby="bz-life-title">
-        <h2 id="bz-life-title">{t.lifeTitle}</h2>
-        <div className="bz-habits">
-          {t.habits.map((item, index) => (
-            <article className={`bz-card${PHOTOS.habits[index] ? "" : " is-empty"}`} key={item.title}>
-              {PHOTOS.habits[index] ? <img src={PHOTOS.habits[index]} alt="" /> : null}
-              <span className="bz-card-shade" aria-hidden="true" />
-              <span className="bz-card-copy">
-                <strong>{item.title}</strong>
-                <span>{item.line}</span>
+        <hr className="bz-story-rule" />
+        <h3 id="bz-life-title">{t.lifeTitle}</h3>
+        <div className="bz-story-habits">
+          {t.habits.map((label, index) => (
+            <figure key={label}>
+              <span className={`bz-story-slot${PHOTOS.habits[index] ? "" : " is-empty"}`}>
+                {PHOTOS.habits[index] ? <img src={PHOTOS.habits[index]} alt="" /> : null}
               </span>
-            </article>
+              <figcaption>{label}</figcaption>
+            </figure>
           ))}
         </div>
       </section>
