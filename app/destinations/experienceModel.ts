@@ -221,8 +221,7 @@ function noteHidden(name: string, field: string, value: string) {
 }
 
 function polish(value: string) {
-  // The partner row in the source document writes "Sella & Mosca".
-  return value.replace(/Sella&Mosca/g, "Sella & Mosca");
+  return value;
 }
 
 function scrubClient(raw: string, name = "", field = ""): string {
@@ -476,7 +475,6 @@ function bodyFrom(block: Block, lang: Lang, scope: Scope): DetailBody {
     add("check", L.boats, valueFor(facts.boat_types, facts.boat_types_it, lang, scope, "boat_types", false));
     add("check", L.requirements, valueFor(facts.requirements, facts.requirements_it, lang, scope, "requirements", false));
     add("check", L.bring, valueFor(facts.what_to_bring, facts.what_to_bring_it, lang, scope, "what_to_bring", false));
-    add("users", L.operator, valueFor(facts.operator, facts.operator_it, lang, scope, "operator", true));
   }
   const lead = valueFor(block.short_description, block.short_description_it, lang, scope, "short_description", false);
   const prose = valueFor(block.text, block.text_it, lang, scope, "text", false);
@@ -533,7 +531,10 @@ function variantLabel(variant: Variant, lang: Lang) {
   if (cleaned) return cleaned;
   const place = text(variant.facts?.location, variant.facts?.location_it, lang);
   const location = place ? cleanClauses(place).join(" · ") : "";
-  return location || null;
+  if (location) return location;
+  // A label that was only a region word still identifies the option after the business name is gone.
+  if (raw && assignedRegion(raw)) return raw.split(":")[0].replace(/^(private|mode)\s*-\s*/i, "").trim();
+  return null;
 }
 
 const PAGE_REGIONS: RegionId[] = ["north", "south", "west", "east", "interlands", "islands"];

@@ -326,16 +326,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Da compilare",
-          "location": "Santa Teresa / Corsica",
-          "note": "Possible tour partner to be verified",
-          "note_it": "Possibile partner tour da verificare",
-          "row_it": "Nord | Da compilare | Santa Teresa / Corsica | Possibile partner tour da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "islands",
@@ -419,8 +410,8 @@
         "requirements_it": null,
         "what_to_bring": null,
         "what_to_bring_it": null,
-        "operator": "Sardinia Sailing Tours",
-        "operator_it": "Tour operator: Sardinia Sailing Tours",
+        "operator": null,
+        "operator_it": null,
         "participants_min": null,
         "participants_max": null
       },
@@ -441,16 +432,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Sardinia Sailing Tours",
-          "location": "Maddalena / Costa Smeralda",
-          "note": "Operating partner to be verified/completed",
-          "note_it": "Partner operativo da verificare/completare",
-          "row_it": "Nord | Sardinia Sailing Tours | Maddalena / Costa Smeralda | Partner operativo da verificare/completare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "islands",
@@ -557,16 +539,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Da compilare",
-          "location": "Stintino / Porto Torres",
-          "note": "Possible tour partner to be verified",
-          "note_it": "Possibile partner tour da verificare",
-          "row_it": "Nord | Da compilare | Stintino / Porto Torres | Possibile partner tour da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "islands",
@@ -655,8 +628,8 @@
         "requirements_it": null,
         "what_to_bring": null,
         "what_to_bring_it": null,
-        "operator": "Catamaran and sailing boat: Sardinia Sailing Tours; motorboat: Oltremare",
-        "operator_it": "Tour operator: Sardinia Sailing Tours / Tour operator:Oltremare",
+        "operator": null,
+        "operator_it": null,
         "participants_min": null,
         "participants_max": 12
       },
@@ -677,16 +650,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Sardinia Sailing Tours",
-          "location": "Olbia / Golfo Aranci / San Teodoro",
-          "note": "Operating partner to be verified/completed",
-          "note_it": "Partner operativo da verificare/completare",
-          "row_it": "Nord | Sardinia Sailing Tours | Olbia / Golfo Aranci / San Teodoro | Partner operativo da verificare/completare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "islands",
@@ -791,16 +755,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Da compilare",
-          "location": "Alghero porto / Capo Caccia",
-          "note": "Possible tour partner to be verified",
-          "note_it": "Possibile partner tour da verificare",
-          "row_it": "Nord | Da compilare | Alghero porto / Capo Caccia | Possibile partner tour da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "west"
@@ -902,16 +857,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Centro/Est",
-          "name": "Da compilare",
-          "location": "S. Maria Navarrese / Cala Gonone / Orosei",
-          "note": "Possible tour partner to be verified",
-          "note_it": "Possibile partner tour da verificare",
-          "row_it": "Centro/Est | Da compilare | S. Maria Navarrese / Cala Gonone / Orosei | Possibile partner tour da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "east"
@@ -1023,16 +969,7 @@
         "Note:"
       ],
       "other": [],
-      "partners": [
-        {
-          "area": "Sud",
-          "name": "Da compilare",
-          "location": "Cagliari",
-          "note": "Possible tour partner to be verified",
-          "note_it": "Possibile partner tour da verificare",
-          "row_it": "Sud | Da compilare | Cagliari | Possibile partner tour da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [],
       "regions": [
         "south"
@@ -1084,14 +1021,8 @@
         "Possibilità di visita di molteplici cantine: vicinanza (entro tot.km)",
         "Voglio visitare più cantine"
       ],
-      "internal_notes": [
-        "Supplier checklist: Wine Tour - Centre",
-        "Supplier checklist: Wine Tour - South"
-      ],
-      "internal_notes_it": [
-        "Wine Tour - Centro",
-        "Wine Tour - Sud"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "4h - 8h (11:00 - 19:00); Premium Experience single 4h",
         "duration_it": "Durata: (4h-8h) - (11:00-19:00) / Durata: 4h",
@@ -1103,8 +1034,8 @@
         "period_it": null,
         "participants": "Min 2, max 12",
         "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-        "location": "North: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca; Premium: Luras; Oristanese: Silvio Carta; South (all to be defined): Su Entu, Argiolas, Contini, Mesa",
-        "location_it": "Location: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca / Location: Luras / Silvio Carta / Su Entu, Argiolas, Contini, Mesa.",
+        "location": "Luras; Oristanese",
+        "location_it": "Luras / Oristanese",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -1147,103 +1078,9 @@
           "label": "Experiences are filtered by number of wines (prices omitted)",
           "value": "3 wines / 5 wines / 8 wines",
           "value_it": "Le esperienze si filtrano per: / 3 vini / 5 vini / 8 vini"
-        },
-        {
-          "label": "Original text from the sheet",
-          "value": "Location: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca. Oristanese: Silvio Carta. South: Su Entu, Argiolas, Contini, Mesa.",
-          "value_it": "Testo originale dalla scheda / Location: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca / Oristanese: Silvio Carta / Sud: Su Entu, Argiolas, Contini, Mesa."
         }
       ],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Capichera",
-          "location": "Nord Sardegna",
-          "note": "Partner winery",
-          "note_it": "Cantina partner",
-          "row_it": "Nord | Capichera | Nord Sardegna | Cantina partner"
-        },
-        {
-          "area": "Nord",
-          "name": "Surrau",
-          "location": "Nord Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Nord | Surrau | Nord Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Nord",
-          "name": "Siddura",
-          "location": "Nord Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Nord | Siddura | Nord Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Nord",
-          "name": "Filigheddu",
-          "location": "Nord Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Nord | Filigheddu | Nord Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Nord",
-          "name": "Mancini",
-          "location": "Nord Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Nord | Mancini | Nord Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Nord",
-          "name": "Sella & Mosca",
-          "location": "Nord Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Nord | Sella & Mosca | Nord Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Centro/Oristanese",
-          "name": "Silvio Carta",
-          "location": "Oristanese",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Centro/Oristanese | Silvio Carta | Oristanese | Cantina da verificare"
-        },
-        {
-          "area": "Sud",
-          "name": "Su Entu",
-          "location": "Sud Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Sud | Su Entu | Sud Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Sud",
-          "name": "Argiolas",
-          "location": "Sud Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Sud | Argiolas | Sud Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Sud",
-          "name": "Contini",
-          "location": "Sud Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Sud | Contini | Sud Sardegna | Cantina da verificare"
-        },
-        {
-          "area": "Sud",
-          "name": "Mesa",
-          "location": "Sud Sardegna",
-          "note": "Winery to be verified",
-          "note_it": "Cantina da verificare",
-          "row_it": "Sud | Mesa | Sud Sardegna | Cantina da verificare"
-        }
-      ],
+      "partners": [],
       "variants": [
         {
           "label": "North",
@@ -1275,8 +1112,8 @@
             "period_it": null,
             "participants": "Min 2, max 12",
             "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-            "location": "Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca",
-            "location_it": "Location: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca",
+            "location": "",
+            "location_it": "Location",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -1463,8 +1300,8 @@
             "period_it": null,
             "participants": "Min 2, max 12",
             "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-            "location": "Silvio Carta",
-            "location_it": "Location: / Silvio Carta",
+            "location": "Oristanese",
+            "location_it": "Location: / Oristanese",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -1529,8 +1366,8 @@
             "period_it": null,
             "participants": "Min 2, max 12",
             "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-            "location": "Su Entu, Argiolas, Contini, Mesa",
-            "location_it": "Location: / Su Entu, Argiolas, Contini, Mesa.",
+            "location": "",
+            "location_it": "Location: /.",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -1572,10 +1409,10 @@
         "south"
       ],
       "regions_basis": [
-        "North wineries: Capichera, Surrau, Siddura, Filigheddu, Mancini, Sella&Mosca",
-        "Premium: Luras",
-        "Oristanese: Silvio Carta",
-        "South: Su Entu, Argiolas, Contini, Mesa"
+        "North",
+        "Luras",
+        "Oristanese",
+        "South"
       ],
       "image": null,
       "gallery": [],
@@ -1613,12 +1450,8 @@
       "notes_it": [],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Supplier checklist: Shepherd Life - Centre"
-      ],
-      "internal_notes_it": [
-        "Shepard Life - Centro"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "North 2h - 6h; South 4h - 6h",
         "duration_it": "Durata: (2h-6h) / Durata: (4h-6h)",
@@ -1630,8 +1463,8 @@
         "period_it": null,
         "participants": "Min 2, max 12",
         "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-        "location": "North: Porto Rotondo (Olbia) - Caresi; South: Arzana",
-        "location_it": "Location: Porto Rotondo (Olbia) - Caresi / Location: Arzana",
+        "location": "North: Porto Rotondo (Olbia); South: Arzana",
+        "location_it": "Location: Porto Rotondo (Olbia) / Location: Arzana",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -1669,23 +1502,8 @@
         "Stato:",
         "Note:"
       ],
-      "other": [
-        {
-          "label": "Original text",
-          "value": "Possible partners: Mirto Sannai - (Olbia)",
-          "value_it": "Testo originale / Possibili partner: / Mirto Sannai - (Olbia)"
-        }
-      ],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Mirto Sannai",
-          "location": "Olbia",
-          "note": "Possible partner to be verified",
-          "note_it": "Possibile partner da verificare",
-          "row_it": "Nord | Mirto Sannai | Olbia | Possibile partner da verificare"
-        }
-      ],
+      "other": [],
+      "partners": [],
       "variants": [
         {
           "label": "North",
@@ -1717,8 +1535,8 @@
             "period_it": null,
             "participants": "Min 2, max 12",
             "participants_it": "Partecipanti: / Min. 2 pers. / Max. 12 pers.",
-            "location": "Porto Rotondo (Olbia) - Caresi",
-            "location_it": "Location: Porto Rotondo (Olbia) - Caresi",
+            "location": "Porto Rotondo (Olbia)",
+            "location_it": "Location: Porto Rotondo (Olbia)",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -1813,7 +1631,7 @@
         "east"
       ],
       "regions_basis": [
-        "North: Porto Rotondo (Olbia) - Caresi",
+        "North: Porto Rotondo (Olbia)",
         "South section: Arzana (Ogliastra = east)"
       ],
       "image": null,
@@ -1869,8 +1687,8 @@
         "period_it": null,
         "participants": "Min 2, max 12 (South private: max 6)",
         "participants_it": "Min 2 - Max 12 / Max: 6",
-        "location": "North: Stazzo Luogosanto (Luogosanto), Stazzu Priatu (Ivana); South: Mani in pasta (Sestu), Cagliari",
-        "location_it": "Dove: / Stazzo - LuogoSanto (Luogosanto) / Stazzu - Priatu (Ivana) / Mani in pasta (sestu) / Cagliari",
+        "location": "North: Luogosanto, Priatu; South: Sestu, Cagliari",
+        "location_it": "Dove: / Luogosanto / Priatu / Sestu / Cagliari",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -1908,42 +1726,11 @@
         "Stato:",
         "Note:"
       ],
-      "other": [
-        {
-          "label": "Original text",
-          "value": "Possible partners: Mirto Sannai - (Olbia); Ammentos - (Gadoni); Hotel Edera - (Belvì)",
-          "value_it": "Testo originale / Possibili partner: / Mirto Sannai - (Olbia) / Ammentos - (Gadoni) / Hotel Edera - (Belvì)"
-        }
-      ],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Mirto Sannai",
-          "location": "Olbia",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Nord | Mirto Sannai | Olbia | Possibile partner"
-        },
-        {
-          "area": "Centro",
-          "name": "Ammentos",
-          "location": "Gadoni",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Centro | Ammentos | Gadoni | Possibile partner"
-        },
-        {
-          "area": "Centro/Sud",
-          "name": "Hotel Edera",
-          "location": "Belvì",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Centro/Sud | Hotel Edera | Belvì | Possibile partner"
-        }
-      ],
+      "other": [],
+      "partners": [],
       "variants": [
         {
-          "label": "Private - North: Stazzo - Luogosanto",
+          "label": "Private - North: Luogosanto",
           "label_it": "Nord",
           "short_description": null,
           "short_description_it": null,
@@ -1972,8 +1759,8 @@
             "period_it": null,
             "participants": "Min 2, max 5",
             "participants_it": "Min: 2 / Max: 5",
-            "location": "Stazzo - Luogosanto (Luogosanto)",
-            "location_it": "Dove: / Stazzo - LuogoSanto (Luogosanto)",
+            "location": "Luogosanto",
+            "location_it": "Dove: / Luogosanto",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -2003,8 +1790,8 @@
           "partners": []
         },
         {
-          "label": "Private - North: Stazzu - Priatu (Ivana)",
-          "label_it": "Stazzu - Priatu (Ivana)",
+          "label": "Private - North: Priatu",
+          "label_it": "Priatu",
           "short_description": null,
           "short_description_it": null,
           "mode": null,
@@ -2032,8 +1819,8 @@
             "period_it": null,
             "participants": "Min 2, max 12",
             "participants_it": "Min: 2 / Max: 12",
-            "location": "Stazzu - Priatu (Ivana)",
-            "location_it": "Stazzu - Priatu (Ivana)",
+            "location": "Priatu",
+            "location_it": "Priatu",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -2063,7 +1850,7 @@
           "partners": []
         },
         {
-          "label": "Private - South: Mani in pasta (Sestu), Cagliari",
+          "label": "Private - South: Sestu, Cagliari",
           "label_it": "Sud",
           "short_description": null,
           "short_description_it": null,
@@ -2092,8 +1879,8 @@
             "period_it": null,
             "participants": "Min 2, max 6",
             "participants_it": "Partecipanti: / Min: 2 / Max: 6",
-            "location": "Mani in pasta (Sestu), Cagliari",
-            "location_it": "Dove: / Mani in pasta (sestu) / Cagliari",
+            "location": "Sestu, Cagliari",
+            "location_it": "Dove: / Sestu / Cagliari",
             "meeting_point": null,
             "meeting_point_it": null,
             "departure_port": null,
@@ -2189,9 +1976,9 @@
         "interlands"
       ],
       "regions_basis": [
-        "North: Stazzo Luogosanto, Stazzu Priatu (Ivana)",
-        "South: Mani in pasta (Sestu), Cagliari",
-        "Possible partners: Mirto Sannai (Olbia), Ammentos (Gadoni), Hotel Edera (Belvì)"
+        "North: Luogosanto, Priatu",
+        "South: Sestu, Cagliari",
+        "Olbia, Gadoni, Belvì"
       ],
       "image": null,
       "gallery": [],
@@ -2237,18 +2024,8 @@
         "Guida",
         "Voglio l’esperienza privata: contattaci."
       ],
-      "internal_notes": [
-        "Supplier to be found",
-        "Possible partners: Oliena, Tonara, Belvì",
-        "Supplier checklist: Beekeeper - Centre (Tonara - Oliena)",
-        "Supplier checklist: Beekeeper - South x2"
-      ],
-      "internal_notes_it": [
-        "Cercare fornitore",
-        "Possibili partner: / -Oliena / -Tonara / -Belvi",
-        "Beekeeper - Centro (tonara - oliena)",
-        "Beekeeper - Sud x2"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "Private 3h / 6h; shared 2h",
         "duration_it": "Durata: 3h/6h / Durata: 2h",
@@ -2260,8 +2037,8 @@
         "period_it": null,
         "participants": "Min 2, max 12",
         "participants_it": "Persone: min.2 / max.12 / Partecipanti: min 2 / max 12",
-        "location": "North (Francesca Liami); supplier to be found: Oliena, Tonara, Belvì",
-        "location_it": "ESPERIENZA NORD - FRANCESCA LIAMI / Possibili partner: / -Oliena / -Tonara / -Belvi",
+        "location": "North; supplier to be found: Oliena, Tonara, Belvì",
+        "location_it": "ESPERIENZA NORD - / / -Oliena / -Tonara / -Belvi",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -2278,8 +2055,8 @@
         "requirements_it": null,
         "what_to_bring": null,
         "what_to_bring_it": null,
-        "operator": "North experience - Francesca Liami",
-        "operator_it": "ESPERIENZA NORD - FRANCESCA LIAMI",
+        "operator": null,
+        "operator_it": null,
         "participants_min": 2,
         "participants_max": 12
       },
@@ -2417,8 +2194,8 @@
         "south"
       ],
       "regions_basis": [
-        "North experience - Francesca Liami",
-        "Possible partners: Oliena, Tonara, Belvì",
+        "North experience",
+        "Oliena, Tonara, Belvì",
         "Checklist: Beekeeper - Centre (Tonara - Oliena); Beekeeper - South x2"
       ],
       "image": null,
@@ -2484,8 +2261,8 @@
         "period_it": null,
         "participants": "2 - 6",
         "participants_it": "Partecipanti 2- 6",
-        "location": "Alghero - Escolca - Oil Museum",
-        "location_it": "Location: Alghero - Escolca - Museo dell’olio",
+        "location": "Alghero - Escolca",
+        "location_it": "Location: Alghero - Escolca",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -2527,23 +2304,8 @@
         "Stato:",
         "Note:"
       ],
-      "other": [
-        {
-          "label": "Original text",
-          "value": "Possible partners: Mirto Sannai - (Olbia)",
-          "value_it": "Testo originale / Possibili partner: / Mirto Sannai - (Olbia)"
-        }
-      ],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Mirto Sannai",
-          "location": "Olbia",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Nord | Mirto Sannai | Olbia | Possibile partner"
-        }
-      ],
+      "other": [],
+      "partners": [],
       "variants": [],
       "regions": [
         "west",
@@ -2553,7 +2315,7 @@
       "regions_basis": [
         "Alghero",
         "Escolca (not in the supplied geography; Sarcidano area, placed in interlands - to confirm)",
-        "Possible partner Mirto Sannai (Olbia)"
+        "Olbia"
       ],
       "image": null,
       "gallery": [],
@@ -2595,12 +2357,8 @@
       "options_it": [
         "BACKHAND: POSSIBILE PRENOTARE L'ESPERIENZA PRIVATA - CONTATTACI"
       ],
-      "internal_notes": [
-        "Supplier checklist: Cheese Tasting - (South)"
-      ],
-      "internal_notes_it": [
-        "Cheese Tasting - (SUD)"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "1h 30 (supplier) / 2h (shared)",
         "duration_it": "Durata: 1 h 30 / Durata: 2H",
@@ -2612,8 +2370,8 @@
         "period_it": null,
         "participants": "2 - 12 (shared: max 6)",
         "participants_it": "Partecipanti: 2-12 persone / Partecipanti: 2- 6 max",
-        "location": "Caresi - Olbia (north) Porto Rotondo; Sinnos Formaggi - Gergei (centre)",
-        "location_it": "Caresi - Olbia (nord) Porto Rotondo / Sinnos Formaggi - Gergei (centro)",
+        "location": "Porto Rotondo, Olbia; Gergei",
+        "location_it": "Porto Rotondo, Olbia / Gergei",
         "meeting_point": null,
         "meeting_point_it": null,
         "departure_port": null,
@@ -2651,31 +2409,8 @@
         "Stato:",
         "Note:"
       ],
-      "other": [
-        {
-          "label": "Original text",
-          "value": "Possible partners: Sinnos Formaggi - (Gergei); Azienda Agricola M.Sechi - (Seulo)",
-          "value_it": "Testo originale / Possibili partner: / Sinnos Formaggi - (Gergei) / Azienda Agricola M.Sechi - (Seulo)"
-        }
-      ],
-      "partners": [
-        {
-          "area": "Centro",
-          "name": "Sinnos Formaggi",
-          "location": "Gergei",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Centro | Sinnos Formaggi | Gergei | Possibile partner"
-        },
-        {
-          "area": "Centro",
-          "name": "Azienda Agricola M. Sechi",
-          "location": "Seulo",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Centro | Azienda Agricola M. Sechi | Seulo | Possibile partner"
-        }
-      ],
+      "other": [],
+      "partners": [],
       "variants": [
         {
           "label": "Supplier listing",
@@ -2751,10 +2486,10 @@
             "Cosa include: Degustazione.."
           ],
           "not_included": [
-            "Driver - Lunch - Guide ."
+            "Driver - Lunch - Guide."
           ],
           "not_included_it": [
-            "Cosa non include: autista - Pranzo - Guida ."
+            "Cosa non include: autista - Pranzo - Guida."
           ],
           "itinerary": [],
           "itinerary_it": [],
@@ -2818,9 +2553,9 @@
         "south"
       ],
       "regions_basis": [
-        "Caresi - Olbia (north) Porto Rotondo",
-        "Sinnos Formaggi - Gergei (centre)",
-        "Partner: Azienda Agricola M. Sechi - Seulo",
+        "Porto Rotondo, Olbia",
+        "Gergei",
+        "Seulo (centre)",
         "Checklist: Cheese Tasting - (South)"
       ],
       "image": null,
@@ -2912,8 +2647,8 @@
         "requirements_it": null,
         "what_to_bring": null,
         "what_to_bring_it": null,
-        "operator": "Sannai",
-        "operator_it": "Partner / Fornitore: Sannai",
+        "operator": null,
+        "operator_it": null,
         "participants_min": 2,
         "participants_max": 20
       },
@@ -2939,30 +2674,15 @@
         "Stato:",
         "Note:"
       ],
-      "other": [
-        {
-          "label": "Original text",
-          "value": "Possible partners: Mirto Sannai - (Olbia)",
-          "value_it": "Testo originale / Possibili partner: / Mirto Sannai - (Olbia)"
-        }
-      ],
-      "partners": [
-        {
-          "area": "Nord",
-          "name": "Mirto Sannai",
-          "location": "Olbia",
-          "note": "Possible partner",
-          "note_it": "Possibile partner",
-          "row_it": "Nord | Mirto Sannai | Olbia | Possibile partner"
-        }
-      ],
+      "other": [],
+      "partners": [],
       "variants": [],
       "regions": [
         "north"
       ],
       "regions_basis": [
         "Olbia (north)",
-        "Partner / supplier: Sannai (Olbia)"
+        "(Olbia)"
       ],
       "image": null,
       "gallery": [],
@@ -2989,7 +2709,7 @@
       "short_description": null,
       "short_description_it": null,
       "mode": "Driver + guide",
-      "mode_it": "Modalità : Autista + Guida",
+      "mode_it": "Modalità: Autista + Guida",
       "included": [
         "Final aperitif: platter + drink",
         "Transfer + guide"
@@ -3170,8 +2890,8 @@
         {
           "label": "Mode: HALF-DAY",
           "label_it": "Modalità: HALF-DAY",
-          "short_description": "Church, old workshops, wine shop with Bosa malvasia, visit to Malaspina Castle,",
-          "short_description_it": "Descrizione breve: Chiesa, antiche botteghe, wine shop con malvasia di bosa, visita al castello di malaspina,",
+          "short_description": "Church, old workshops, wine shop with Bosa malvasia, visit to Malaspina Castle",
+          "short_description_it": "Descrizione breve: Chiesa, antiche botteghe, wine shop con malvasia di bosa, visita al castello di malaspina",
           "mode": null,
           "mode_it": null,
           "included": [
@@ -3256,7 +2976,7 @@
             "Guide + TICKETS"
           ],
           "included_it": [
-            "Comprende: , guida + BIGLIETTI"
+            "Comprende, guida + BIGLIETTI"
           ],
           "not_included": [
             "LUNCH, transfer"
@@ -3351,7 +3071,7 @@
       "original_name": "Castelsardo",
       "group": "Culture – City tours",
       "group_slug": "culture-city-tours",
-      "text": "Historic centre, workshops, a crafts shop, Doria castle. Full day: + seafood lunch in town or at the Monte Istulargiu agriturismo.",
+      "text": "Historic centre, workshops, a crafts shop, Doria castle. Full day: + seafood lunch in town.",
       "text_it": null,
       "short_description": null,
       "short_description_it": null,
@@ -3499,8 +3219,8 @@
         {
           "label": "Mode: With guide, full day",
           "label_it": "Modalità: Con guida full day",
-          "short_description": "Historic centre, workshops, crafts shop, Doria castle, seafood lunch in town or at the Monte Istulargiu agriturismo",
-          "short_description_it": "Descrizione breve: centro storico, botteghe, negozio di artigianato, castello dei doria, pranzo di pesce in città o agriturismo monte istulargiu",
+          "short_description": "Historic centre, workshops, crafts shop, Doria castle, seafood lunch in town",
+          "short_description_it": "Descrizione breve: centro storico, botteghe, negozio di artigianato, castello dei doria, pranzo di pesce in città",
           "mode": null,
           "mode_it": null,
           "included": [
@@ -3580,7 +3300,7 @@
       ],
       "regions_basis": [
         "Castelsardo",
-        "Monte Istulargiu agriturismo"
+        ""
       ],
       "image": null,
       "gallery": [],
@@ -3673,7 +3393,7 @@
         "Nome esperienza:",
         "Descrizione breve:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Partecipanti:",
         "Note operative:",
         "Stagionalità:"
@@ -3895,14 +3615,8 @@
         "Parco molentargius: / Menu tendina /citytour caglairi) / Nell’eventualità in cui si voglia fare un ECOSAFARI TOUR MOLENTARGIUS surcharge",
         "Posso personalizzare l’orario"
       ],
-      "internal_notes": [
-        "Remains the same + possible integration",
-        "Sant'Eulalia + Molentargius +"
-      ],
-      "internal_notes_it": [
-        "Rimane uguale + possibile integrazione",
-        "Sant’Eulalia + Molentargius +"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "Half-day min 4 h; full day min 8 h",
         "duration_it": "Durata: min 4 h / Durata: min 8 h / Durata: 8h",
@@ -3950,7 +3664,7 @@
       "data_gaps_it": [
         "Nome esperienza:",
         "Descrizione breve:",
-        "Partner / Fornitore:",
+        "",
         "Partecipanti:",
         "Durata:",
         "Fascia oraria:"
@@ -4152,15 +3866,15 @@
       ],
       "itinerary": [
         "1. Luras - Millenary olive tree",
-        "2. Cork Museum - Calangianus",
-        "3. Scolopi Monastery - Tempio",
+        "2. Calangianus",
+        "3. Tempio",
         "4. Nuraghe Majori",
         "Includes: Tempio, Calangianus, Luras; tickets included; lunch stop with cost not included."
       ],
       "itinerary_it": [
         "1. Luras - Olivastro millenario",
-        "2. Museo del Sughero - Calangianus / 2. Museo sughero - Calangianus",
-        "3. Monastero degli Scolopi - Tempio / 3. Monastero degli scolopi - Tempio",
+        "2. Calangianus / 2. Calangianus",
+        "3. Tempio / 3. Tempio",
         "4. Nuraghe Majori",
         "Comprende: Tempio, Calangianus, Luras; biglietti inclusi; sosta pranzo con costo non compreso. / Comprende: Tempio, Calangianus, Luras"
       ],
@@ -4176,16 +3890,8 @@
       ],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Remains the same + possible integration",
-        "Check the missing ticket costs and the ticket-based pricing logic by number of people.",
-        "Ticket costs to be entered: Olive tree entrance (cost omitted); Cork Museum: to be entered; Nuraghe Majori: to be entered"
-      ],
-      "internal_notes_it": [
-        "Rimane uguale + possibile integrazione",
-        "Verificare costo biglietti mancanti e logica prezzo con ticket per numero persone.",
-        "Costo biglietti da inserire: / Museo del Sughero: da inserire / Nuraghe Majori: da inserire / Inserire costo biglietti / Museo sughero / Nuraghe Majori"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "Full day (7-8 hours), variable with possible surplus",
         "duration_it": "Durata: Full day (7-8 ore) - variabile con eventuale surplus. / Durata: Full Day (7-8 ore) variabile con surpslus",
@@ -4197,7 +3903,7 @@
         "period_it": "Stagionalità: Tutto l’anno / Stagionalità: tutto l’anno",
         "participants": "Min 2, max 6; larger groups possible subject to verification/booking",
         "participants_it": "Partecipanti: / Min: 2 / Max: 6 / Possibile farlo per gruppi più grandi previa verifica/prenotazione. / 5. Partecipanti: 2-6 / possibile farlo per gruppi",
-        "location": "1. Luras - Millenary olive tree; 2. Cork Museum - Calangianus; 3. Scolopi Monastery - Tempio; 4. Nuraghe Majori",
+        "location": "1. Luras - Millenary olive tree; 2. Calangianus; 3. Tempio; 4. Nuraghe Majori",
         "location_it": "Location:",
         "meeting_point": null,
         "meeting_point_it": null,
@@ -4215,8 +3921,8 @@
         "requirements_it": null,
         "what_to_bring": null,
         "what_to_bring_it": null,
-        "operator": "LIAMI",
-        "operator_it": "Partner / Fornitore: / LIAMI",
+        "operator": null,
+        "operator_it": null,
         "participants_min": 2,
         "participants_max": 6
       },
@@ -4284,14 +3990,8 @@
       ],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Backhand: on the site, selecting the experience brings up a pop-up",
-        "To find: a craft tour in the south"
-      ],
-      "internal_notes_it": [
-        "Backhand: nel sito, selezionando l’esperienza esce un pop-up",
-        "Cercare tour al sud riguardo l'artigianato -"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "1 hour (template field); individually 3 hours in total; 4 - 6 hours (transfer)",
         "duration_it": "Singolarmente: 3 ore tot / 4 - 6 ore / (transfer) / Durata: 1 ora",
@@ -4346,7 +4046,7 @@
         "Stagionalità:",
         "Lingue disponibili:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Partecipanti:",
         "Fascia oraria:",
         "Cosa include:",
@@ -4405,14 +4105,8 @@
       ],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Backhand: on the site, selecting the experience brings up a pop-up",
-        "To find: a craft tour in the south"
-      ],
-      "internal_notes_it": [
-        "Backhand: nel sito, selezionando l’esperienza esce un pop-up",
-        "Cercare tour al sud riguardo l'artigianato -"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "1 hour (template field); individually 3 hours in total; 4 - 6 hours (transfer)",
         "duration_it": "Singolarmente: 3 ore tot / 4 - 6 ore / (transfer) / Durata: 1 ora",
@@ -4468,7 +4162,7 @@
         "Stagionalità:",
         "Lingue disponibili:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Fascia oraria:",
         "Cosa include:",
         "Cosa non include:",
@@ -4524,14 +4218,8 @@
       ],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Backhand: on the site, selecting the experience brings up a pop-up",
-        "To find: a craft tour in the south"
-      ],
-      "internal_notes_it": [
-        "Backhand: nel sito, selezionando l’esperienza esce un pop-up",
-        "Cercare tour al sud riguardo l'artigianato -"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "1 hour (template field); individually 3 hours in total; 4 - 6 hours (transfer)",
         "duration_it": "Singolarmente: 3 ore tot / 4 - 6 ore / (transfer) / Durata: 1 ora",
@@ -4587,7 +4275,7 @@
         "Stagionalità:",
         "Lingue disponibili:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Fascia oraria:",
         "Cosa include:",
         "Cosa non include:",
@@ -4619,8 +4307,8 @@
     {
       "id": "art-campanacci",
       "slug": "art-campanacci",
-      "name": "Campanacci Floris",
-      "original_name": "Campanacci Floris",
+      "name": "Campanacci",
+      "original_name": "Campanacci",
       "group": "Culture – Artisan crafts",
       "group_slug": "culture-artisan-crafts",
       "text": null,
@@ -4639,16 +4327,8 @@
       "notes_it": [],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Remains the same + possible integration",
-        "Checklist: ask for the campanacci FORM",
-        "Checklist: centre"
-      ],
-      "internal_notes_it": [
-        "Rimane uguale + possibile integrazione",
-        "Chiedere FORM campanacci",
-        "centro"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": null,
         "duration_it": null,
@@ -4805,14 +4485,14 @@
     {
       "id": "hist-barumini",
       "slug": "hist-barumini",
-      "name": "Barumini + Sinnos",
-      "original_name": "Barumini + Sinnos",
+      "name": "Barumini",
+      "original_name": "Barumini",
       "group": "Culture – Historical sites",
       "group_slug": "culture-historical-sites",
-      "text": "Archaeological visit of Barumini + nuraghe and cheese tasting (Sinnos). Driver + guide + tickets + tasting.",
-      "text_it": "Tour Nuraghe + Sinnos",
-      "short_description": "Nuraghe Tour + Sinnos",
-      "short_description_it": "Tour Nuraghe + Sinnos",
+      "text": "Archaeological visit of Barumini + nuraghe and cheese tasting. Driver + guide + tickets + tasting.",
+      "text_it": "Tour Nuraghe",
+      "short_description": "Nuraghe Tour",
+      "short_description_it": "Tour Nuraghe",
       "mode": "Half-day: driver + guide + tickets + tasting",
       "mode_it": "Modalità: Half-day / autista + guida + biglietti + degustazione",
       "included": [
@@ -4898,7 +4578,7 @@
       "data_gaps_it": [
         "Nome esperienza:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Cosa include:",
         "Cosa non include:",
         "Note operative:"
@@ -4997,7 +4677,7 @@
       "data_gaps_it": [
         "Nome esperienza:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Cosa non include:",
         "Note operative:",
         "Cosa include:"
@@ -5262,7 +4942,7 @@
         "Nome esperienza:",
         "Lingue disponibili:",
         "Location:",
-        "Partner / Fornitore:",
+        "",
         "Durata:",
         "Cosa include:",
         "Cosa non include:",
@@ -5301,9 +4981,9 @@
       "group": "Culture – Historical sites",
       "group_slug": "culture-historical-sites",
       "text": "Nuragic tour in the north: La Prijona nuraghe and the Coddu Ecchju Giants' Tomb.",
-      "text_it": "Tour nuragico nord -",
+      "text_it": "Tour nuragico nord",
       "short_description": "North Nuragic tour",
-      "short_description_it": "Tour nuragico nord -",
+      "short_description_it": "Tour nuragico nord",
       "mode": "Half-day (1): driver + guide + tickets + tasting",
       "mode_it": "Modalità: Half-day (1) / autista + guida + biglietti + degustazione",
       "included": [
@@ -5336,16 +5016,8 @@
       ],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Backhand: on the site, selecting the 'Historical Site' tour La Prijona brings up a pop-up suggestion card to add the wine tour (CAPICHERA) to the tour - (the client will not know it is Capichera; it is an operational note only for us). Conversely, booking the wine tour (north) opens a pop-up suggesting the Prijona + Giants' Tombs tour.",
-        "Checklist (Trekking / Hiking block): La prijona",
-        "Checklist: (done) Define tour"
-      ],
-      "internal_notes_it": [
-        "Backhand: / Nel sito, slezionando il tour “Historical Site” la prijona - ece come pop-up una scheda di suggerimento per aggiungere al tour il wine tour (CAPICHERA) - (il clinete non sapra che e a capichera, e una nota operativa solo per noi) / Inversamente, prenotando il wine tour (nord) / si apre una finestra pop-up che suggerisce il tour Prijona + Tombe Giganti",
-        "La prijona",
-        "(done) Definire tour"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "4 hours",
         "duration_it": "Durata: 4 ore",
@@ -5391,7 +5063,7 @@
       ],
       "data_gaps_it": [
         "Comprende:",
-        "Partner / Fornitore:",
+        "",
         "Cosa include:",
         "Cosa non include:",
         "Note operative:"
@@ -5404,7 +5076,7 @@
       ],
       "regions_basis": [
         "NORD (North)",
-        "Capichera (Gallura) wine tasting"
+        "Gallura"
       ],
       "image": null,
       "gallery": [],
@@ -6442,28 +6114,8 @@
         "condivisa / privata",
         "(done) Posso cambaire durata"
       ],
-      "internal_notes": [
-        "SUPPLIER 1: Riding school - San Teodoro",
-        "SUPPLIER 2: Lacanas",
-        "SUPPLIER 3: Gennargentu ASD",
-        "SUPPLIER 4: Centro Equestre Taloro",
-        "To find partners for:",
-        "Partner centre",
-        "Partner south",
-        "Supplier checklist: Cavallo (Centre) - Taloro, Gennargentu",
-        "Supplier checklist: Cavallo - SOUTH!"
-      ],
-      "internal_notes_it": [
-        "FORNITORE 1: Maneggio - San Teodoro",
-        "FORNITORE 2: Lacanas",
-        "FORNITORE 3: Gennargentu ASD",
-        "FORNITORE 4: Centro Equestre Taloro",
-        "Trovare partner per:",
-        "Partner centro",
-        "Partner sud",
-        "Cavallo (Centro) - Taloro, Gennargentu",
-        "Cavallo - SUD!"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "Half day, 4 hours",
         "duration_it": "Durata: half day 4 ore",
@@ -6508,7 +6160,7 @@
       ],
       "data_gaps_it": [
         "Nome esperienza",
-        "Partner / Fornitore:",
+        "",
         "Cosa non include:",
         "Note operative:"
       ],
@@ -6545,10 +6197,10 @@
       "original_name": "4X4 - tour",
       "group": "Adventure",
       "group_slug": "adventure",
-      "text": "4x4 tour: 'a tour where you sit and explore'. Includes a tasting of typical products. Beranu Experience: jeep tour in the Supramonte and lunch with the shepherd.",
-      "text_it": "Creazione tour 4x4 : un tour dove ti siedi ed esplori",
+      "text": "4x4 tour: 'a tour where you sit and explore'. Includes a tasting of typical products. Dorgali: jeep tour in the Supramonte and lunch with the shepherd.",
+      "text_it": "Creazione tour 4x4: un tour dove ti siedi ed esplori",
       "short_description": "Creation of a 4x4 tour: a tour where you sit and explore",
-      "short_description_it": "Creazione tour 4x4 : un tour dove ti siedi ed esplori",
+      "short_description_it": "Creazione tour 4x4: un tour dove ti siedi ed esplori",
       "mode": null,
       "mode_it": null,
       "included": [
@@ -6563,12 +6215,12 @@
       "not_included_it": [],
       "itinerary": [
         "North: ASINARA, LIMBARA, MONTE NIEDDU, MONTALBO",
-        "Centre: LANAITHO, TEPILORA, -",
+        "Centre: LANAITHO, TEPILORA,",
         "South (empty in the doc)"
       ],
       "itinerary_it": [
         "Nord / -ASINARA / -LIMBARA / -MONTE NIEDDU / -MONTALBO",
-        "Centro / -LANAITHO / -TEPILORA / -",
+        "Centro / -LANAITHO / -TEPILORA /",
         "Sud"
       ],
       "notes": [],
@@ -6579,26 +6231,10 @@
       "options_it": [
         "Pick up/ drop off in hotel (extra)"
       ],
-      "internal_notes": [
-        "Site backhand notes: take into account the geographic variables of the tours (LIST OF AVAILABLE PLACES [South - centre - north]). Description: short descriptive caption; altitude level; mood.",
-        "Claudio will suggest the place",
-        "SUPPLIER 1: MAESTRALI EXPERIENCE (North) - Tempio",
-        "SUPPLIER 2: BERANU (Centre) - Dorgali",
-        "SUPPLIER 3: ABARRA (Centre\\North) - Posada",
-        "SUPPLIER 4: SARDINIA EXPLORING (Chicco Maniscalco) (Centre\\North) - San Teodoro",
-        "SUPPLIER 4: NADIR (South) - Cagliari"
-      ],
-      "internal_notes_it": [
-        "Note backhand sito: / Prendere in considerazione la variabili geografiche dei tour / (LISTA LUOGHI DISPONIBILI [SUd - centro - nord] / Descrizione: / - Piccolla didascalia descrittiva / -Livello altitudine / -mood",
-        "Sarà Claudio a suggerire il luogo",
-        "FORNITORE 1: MAESTRALI EXPERIENCE / (Nord) - Tempio",
-        "FORNITORE 2: BERANU / (Centro) - Dorgali",
-        "FORNITORE 3: ABARRA / (Centro/Nord) - Posada",
-        "FORNITORE 4: SARDINIA EXPLORING (Chicco Maniscalco) / (Centro/Nord) - San Teodoro",
-        "FORNITORE 4: NADIR / (Sud) - Cagliari"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
-        "duration": "From 4 to 8 hours (half day / full day); Beranu 5/6 hours",
+        "duration": "From 4 to 8 hours (half day / full day); Dorgali: 5/6 hours",
         "duration_it": "Durata: dalle 4 alle 8 ore / Half day / Full day / Durata: 5/6 ore",
         "times": "Morning / afternoon; departure time customisable",
         "times_it": "Fascia: Mattina / Pomeriggio / Orario partenza personalizzabile",
@@ -6759,8 +6395,8 @@
           "partners": []
         },
         {
-          "label": "Beranu Experience",
-          "label_it": "Beranu Experience”",
+          "label": "Dorgali",
+          "label_it": "Dorgali",
           "short_description": "Jeep tour in the Supramonte and lunch with the shepherd",
           "short_description_it": "Jeep tour al supramonte e pranzo con il pastore",
           "mode": null,
@@ -6828,9 +6464,9 @@
       "regions_basis": [
         "North: Asinara, Limbara, Monte Nieddu, Montalbo; Tempio",
         "Centre: Lanaitho, Tepilora; Posada",
-        "Beranu - Dorgali (east)",
+        "Dorgali (east)",
         "San Teodoro (north)",
-        "Nadir - Cagliari (south)"
+        "Cagliari (south)"
       ],
       "image": null,
       "gallery": [],
@@ -6882,36 +6518,8 @@
       "notes_it": [],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "Technical note: the partners' sheet reflects the options that emerged from the 'become a partner' form, showing the choice options based on the existing form. A 'Limbara - difficult experience' cannot come out if we do not have a partner who does it.",
-        "Site backhand notes: take into account the geographic variables of the tours (LIST OF AVAILABLE PLACES [South - centre - north]). Description: short descriptive caption; altitude level; difficulty / experience level required; equipment needed; duration.",
-        "SUPPLIER 1: BERANU",
-        "SUPPLIER 2: FRANCESCA (LIAMI)",
-        "SUPPLIER 3: SARDINIA SLOW EXPERIENCE",
-        "SUPPLIER 4: ABARRA",
-        "Find naming",
-        "Specify the three stages (preview)",
-        "To find: CALA GOLORITE (as written)",
-        "Supplier checklist: Trekking - Centre (Desulo, Fonni, Aritzo)",
-        "Checklist (Trekking / Hiking): (done) Enter prices",
-        "(done) Enter destinations",
-        "(done) ... (see La Prijona)"
-      ],
-      "internal_notes_it": [
-        "Nota tecnica: / La scheda dei partner rifeltte le opzioni emerse dal modulo diventa partenr facendo vedere le opzini di scelta in base al modulo presente. / Non puo uscire “esoerienza a limbra a- difficile” se non abbiamo un partenr che lo fa.",
-        "Note backhand sito: / Prendere in considerazione la variabili geografiche dei tour / (LISTA LUOGHI DISPONIBILI [SUd - centro - nord] / Descrizione: / - Piccolla didascalia descrittiva / -Livello altitudine / -Difficolta / livello di espereinza richeisto / -Attrezzatura necessaria ] / -Durata",
-        "FORNITORE 1: BERANU",
-        "FORNITORE 2: FRANCESCA (LIAMI)",
-        "FORNITORE 3: SARDINIA SLOW EXPERIENCE",
-        "FORNITORE 4: ABARRA",
-        "Trovare naming",
-        "Specificare le tre tappe (preview)",
-        "Da trovare: / CALA GOLORITE",
-        "Trekking - Centro (Desulo, Fonni, Aritzo)",
-        "Trekking / Hiking",
-        "(done) Inserire prezzi",
-        "(done) Inserire destinazioni"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "4h or 8h",
         "duration_it": "4h / 8h",
@@ -7007,20 +6615,8 @@
       "notes_it": [],
       "options": [],
       "options_it": [],
-      "internal_notes": [
-        "SUPPLIER 1: ABARRA",
-        "North, Centre, South",
-        "Claudio will select the suitable tour.",
-        "What must appear: difficulty level; required equipment; duration",
-        "Supplier checklist: Kayak supplier - South"
-      ],
-      "internal_notes_it": [
-        "FORNITORE 1: ABARRA",
-        "Nord, Centro, Sud",
-        "Sarà Claudio a selezionare il tour aDATTO.",
-        "Cosa deve comparire: / -Livello di difficoltà / -Attrezzatura richiesta / -Durata",
-        "Fornitore Kayak - Sud"
-      ],
+      "internal_notes": [],
+      "internal_notes_it": [],
       "facts": {
         "duration": "2 - 4 hours",
         "duration_it": "Durata: 2 - 4 ore",
@@ -7030,7 +6626,7 @@
         "days_it": null,
         "period": "All year",
         "period_it": "Stagionalità: Tutto l’anno",
-        "participants": "Min 2, max -",
+        "participants": "Min 2, max",
         "participants_it": "Partecipanti: / Min: 2 / Max: –",
         "location": "North: Golfo Aranci - dolphin watching; Centre: Bidderosa Oasis (Orosei), Tepilora Park (Posada)",
         "location_it": "Location: / (Nord) / Golfo Aranci - avvistamento delfini / (Centro) / Oasi di Bidderosa (Orosei) / Parco di Tepilora (Posada)",
