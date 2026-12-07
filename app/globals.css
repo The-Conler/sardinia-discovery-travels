@@ -1342,8 +1342,12 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .explore-image {
   position: relative;
+  display: block;
   min-height: 100%;
   overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
   background: transparent;
   border-radius: 18px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
@@ -5473,8 +5477,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   outline-offset: -3px !important;
 }
 
-/* Full-screen menu: nine links now, so cap the link size by the screen
-   height to keep everything inside the panel. Widths are unchanged. */
+/* Full-screen menu lists Home, the Explore pages, Contact and Partner,
+   so cap the link size by the screen height to keep them inside the panel. */
 .site-menu-links a { font-size: min(clamp(40px, calc(4.2 * var(--vw)), 54px), calc(5.4 * var(--vh))); }
 @media (max-width: 860px) {
   .site-menu-links a { font-size: min(clamp(34px, calc(9 * var(--vw)), 44px), calc(4.9 * var(--vh))); }

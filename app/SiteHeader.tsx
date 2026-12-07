@@ -11,10 +11,10 @@ import type { CSSProperties } from "react";
 // they navigate to the homepage sections from sub-pages.
 
 const exploreItems = [
-  { title: "About Sardinia", description: "", href: "/about-sardinia", image: "/about/hero.webp" },
-  { title: "The Blue Zone", description: "Culture, longevity, and authentic local living.", href: "/blue-zone", image: "/explore/blue-zone.png" },
-  { title: "Top Events", description: "", href: "/events", image: "/about/gruppo-folk.webp" },
-  { title: "Food & Wine", description: "Traditional flavors, shared tables, and local stories.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { title: "About Sardinia", titleIt: "Scopri la Sardegna", description: "", descriptionIt: "", href: "/about-sardinia", image: "/about/hero.webp" },
+  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.png" },
+  { title: "Top Events", titleIt: "Top Eventi", description: "", descriptionIt: "", href: "/events", image: "/about/gruppo-folk.webp" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
 ];
 
 const experienceItems = [
@@ -350,8 +350,11 @@ export function SiteHeader() {
           {renderedDropdown === "explore" && (
             <div className="dropdown-panel explore-panel">
               <div className="explore-list">
-                {exploreItems.map((item, index) => (
-                  item.href ? (
+                {exploreItems.map((item, index) => {
+                  const it = selectedLanguage.code === "it";
+                  const title = it && item.titleIt ? item.titleIt : item.title;
+                  const description = it && item.descriptionIt ? item.descriptionIt : item.description;
+                  return (
                     <a
                       className={`explore-option ${activeExplore === index ? "is-active" : ""}`}
                       key={item.title}
@@ -359,24 +362,17 @@ export function SiteHeader() {
                       onFocus={() => setActiveExplore(index)}
                       onMouseEnter={() => setActiveExplore(index)}
                     >
-                      <span>{item.title}</span>
-                      {item.description ? <small>{item.description}</small> : null}
+                      <span>{title}</span>
+                      {description ? <small>{description}</small> : null}
                     </a>
-                  ) : (
-                    <button
-                      className={`explore-option ${activeExplore === index ? "is-active" : ""}`}
-                      key={item.title}
-                      onFocus={() => setActiveExplore(index)}
-                      onMouseEnter={() => setActiveExplore(index)}
-                      type="button"
-                    >
-                      <span>{item.title}</span>
-                      <small>{item.description}</small>
-                    </button>
-                  )
-                ))}
+                  );
+                })}
               </div>
-              <div className="explore-image" aria-hidden="true">
+              <a
+                className="explore-image"
+                href={exploreItems[activeExplore].href}
+                aria-label={selectedLanguage.code === "it" && exploreItems[activeExplore].titleIt ? exploreItems[activeExplore].titleIt : exploreItems[activeExplore].title}
+              >
                 {exploreItems.map((item, index) => (
                   <div
                     className={`explore-image-layer ${activeExplore === index ? "is-visible" : ""}`}
@@ -384,7 +380,7 @@ export function SiteHeader() {
                     style={{ backgroundImage: `url(${item.image})` }}
                   />
                 ))}
-              </div>
+              </a>
             </div>
           )}
 
@@ -462,9 +458,13 @@ export function SiteHeader() {
               {(
                 [
                   { label: "Home", href: "/" },
-                  { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
+                  ...exploreItems.map((item) => ({
+                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                    href: item.href,
+                  })),
                   { label: "Contact", href: "/contact" },
-                ] as const
+                  { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
+                ]
               ).map((item, index) => (
                 <a
                   href={item.href}
