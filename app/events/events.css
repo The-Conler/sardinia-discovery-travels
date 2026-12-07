@@ -352,6 +352,35 @@
   object-fit: cover;
 }
 
+/* The drawer is portaled to body and zoomed with the site. Keep the longer
+   festival text readable, and let the panel scroll instead of clipping it. */
+.ev-detail .nsp,
+.ev-sheet .nsp {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ev-detail .nsp-scroll,
+.ev-sheet .north-sheet-body,
+.ev-sheet .nsp-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ev-detail .nsp-scroll { flex: 1 1 auto; }
+
+.ev-detail .nsp-summary,
+.ev-sheet .nsp-summary {
+  margin: 0 0 calc(16px / var(--site-zoom, 1));
+  color: rgba(248, 244, 238, 0.88);
+  font-size: calc(16px / var(--site-zoom, 1));
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 @media (min-width: 1024px) {
   .ev-page {
     --pk-gutter: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom)));
