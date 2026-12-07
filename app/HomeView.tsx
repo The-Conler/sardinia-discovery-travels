@@ -704,12 +704,6 @@ export function HomeView() {
             </div>
 
             <div className="nav-actions">
-              <a
-                className="partner-pill"
-                href={`/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}`}
-              >
-                <span className="menu-trigger-label"><span className="menu-trigger-roll"><span>Partner</span><span aria-hidden="true">Partner</span></span></span>
-              </a>
               <a className="partner-pill" href="/contact">
                 <span className="menu-trigger-label"><span className="menu-trigger-roll"><span>{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span aria-hidden="true">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span></span></span>
               </a>
@@ -924,6 +918,7 @@ export function HomeView() {
                 {(
                   [
                     { label: "Home", href: "/" },
+                    { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
                     { label: "Contact", href: "/contact" },
                   ] as const
                 ).map((item, index) => (
@@ -931,7 +926,6 @@ export function HomeView() {
                     href={item.href}
                     key={item.label}
                     data-drawer-item=""
-                    className={item.label === "Partner" || ("pill" in item && item.pill) ? "site-menu-link-partner" : undefined}
                     style={{ "--item-index": index } as CSSProperties}
                     onClick={closeSiteMenu}
                   >
