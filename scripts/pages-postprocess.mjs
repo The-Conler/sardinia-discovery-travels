@@ -34,6 +34,7 @@ for (const f of walk(out)) {
   s = s.replace(new RegExp(`(, )/(${[...new Set(names)].map(esc).join("|")})/`, "g"), `$1${BASE}/$2/`);
   // Home-page hashes written as "/#section" otherwise resolve at the domain root and 404 on GitHub Pages.
   s = s.replace(/(["'`])\/#([A-Za-z0-9_-]+)/g, `$1${BASE}/#$2`);
+  s = s.replaceAll("The specific message is omitted in production builds", "The specific message is hidden in production builds");
   if (s !== o) { fs.writeFileSync(f, s); n++; }
 }
 console.log("rewrote", n, "files; prefixes:", names.length);
