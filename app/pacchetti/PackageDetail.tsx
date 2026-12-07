@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { THEMES, ZONES, packagePrice } from "./packages";
+import { THEMES, ZONES, packagePrice, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 
@@ -71,7 +71,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     pkg.dates.length ? { icon: "calendar" as const, label: t.factDates, value: pkg.dates.map((d) => d[lang]).join(" · ") } : null,
     zone ? { icon: "pin" as const, label: t.zone, value: zone } : null,
     group ? { icon: "users" as const, label: t.factGroup, value: group } : null,
-    { icon: "euro" as const, label: t.factPrice, value: pkg.priceFrom == null ? `${price} · ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
+    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
   ].filter((row): row is { icon: "timer" | "calendar" | "pin" | "users" | "euro"; label: string; value: string } => !!row);
   const tabs: [TabId, string][] = [
     ["itinerary", t.tabItinerary],
@@ -101,6 +101,11 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             <h1 className="nsp-title">{copy.title}</h1>
             <p className="nsp-cat">{theme}{pkg.example ? ` · ${t.example}` : ""}</p>
             <p className="nsp-summary">{copy.intro}</p>
+            {spareNotes(copy.notes).length > 0 && (
+              <ul className="pk-spare-notes">
+                {spareNotes(copy.notes).map((note) => <li key={note}>{note}</li>)}
+              </ul>
+            )}
             <dl className="nsp-facts">
               {facts.map((row) => (
                 <div key={row.label}>

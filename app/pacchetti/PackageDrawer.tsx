@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { THEMES, packagePrice } from "./packages";
+import { THEMES, packagePrice, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 
 const lineProps = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -88,7 +88,7 @@ export function PackageDrawer({
     { icon: "timer" as const, label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     pkg.dates.length ? { icon: "calendar" as const, label: t.factDates, value: pkg.dates.map((d) => d[lang]).join(" · ") } : null,
     group ? { icon: "users" as const, label: t.factGroup, value: group } : null,
-    { icon: "euro" as const, label: t.factPrice, value: pkg.priceFrom == null ? `${price} · ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
+    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
   ].filter((row): row is { icon: "timer" | "calendar" | "users" | "euro"; label: string; value: string } => !!row);
   const know = [
     stay ? { label: t.factStay, value: stay } : null,
@@ -157,6 +157,11 @@ export function PackageDrawer({
             <h2 id="pk-drawer-title" className="nsp-title">{copy.title}</h2>
             <p className="nsp-cat">{theme}</p>
             <p className="nsp-summary">{copy.intro}</p>
+            {spareNotes(copy.notes).length > 0 && (
+              <ul className="pk-spare-notes">
+                {spareNotes(copy.notes).map((note) => <li key={note}>{note}</li>)}
+              </ul>
+            )}
             <dl className="nsp-facts">
               {facts.map((row) => (
                 <div key={row.label}>

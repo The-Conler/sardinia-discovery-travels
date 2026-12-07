@@ -330,10 +330,279 @@ export const PACKAGES: SamplePackage[] = [
       ],
     },
   },
+  {
+    example: false,
+    slug: "barbastra-mtb",
+    theme: "natura",
+    zone: null,
+    days: 5,
+    nights: 4,
+    priceFrom: null,
+    images: [
+      "/off-road/hero-supramonte-track.webp",
+      "/about/perda-e-liana.webp",
+      "/off-road/area-supramonte.webp",
+      "/experiences/boat-locations/baunei.webp",
+    ],
+    dates: [],
+    it: {
+      title: "«Barbastra» in MTB",
+      intro: "Cinque giorni in mountain bike da Orgosolo, sotto le pendici del Supramonte, fino a Villanova Strisaili, intorno a Perda Liana e alla foresta di Montarbu, poi verso Baunei e un anello fino alla spiaggia di Cala Sisine.",
+      days: [
+        {
+          title: "Anello di Orgosolo (Domus de janas Sirilò)",
+          text: "Distanza: 49 km. Dislivello: 1350 m.\nSi parte da Orgosolo per un giro ad anello che porta sotto le pendici del Supramonte, un imponente altopiano carsico che si estende per circa 35 km, un tempo conosciuto per essere dimora di banditi e predoni, oggi meta di escursionisti e mountain biker. Si pedala tra piste forestali, mulattiere e innumerevoli single track, molto spesso all’interno di dense foreste di lecci. Lungo il percorso si incontrano anche alcuni antichi monumenti.\nPernottamento in un agriturismo a Orgosolo.",
+        },
+        {
+          title: "Orgosolo – Villanova Strisaili",
+          text: "Distanza: 53 km. Dislivello: 1390 m.\nSi lascia Orgosolo in direzione sud. Dopo un breve tratto di asfalto, si rientra in foresta tra sterrate e mulattiere, fino alla stazione forestale di Montes. Una breve pausa per rifornirsi d’acqua, poi si prosegue verso sud, passando sotto lo spettacolare tacco calcareo di Monte Fumai. Segue un lungo tratto di saliscendi tra valli selvagge e montagne che superano i 1000 m di altitudine, principalmente su piste sterrate, con alcune discese molto veloci. Con un po’ di fortuna si possono avvistare branchi di mufloni.\nPernottamento in un hotel a Villanova Strisaili.",
+        },
+        {
+          title: "Anello Villanova Strisaili – Perda Liana",
+          text: "Distanza: 55 km. Dislivello: 1450 m.\nUn anello impegnativo e molto spettacolare, sia dal punto di vista ciclistico che paesaggistico. Lungo il percorso è possibile fare variazioni e adattamenti a seconda delle necessità del gruppo. Si passa sotto lo spettacolare monolito di Perda e Liana e si attraversa la verdissima foresta di Montarbu. Si percorrono 4 tra i single track più divertenti della Sardegna.\nPernottamento a Villanova Strisaili.",
+        },
+        {
+          title: "Villanova Strisaili – Baunei (via Monte Olinie, Sorberine)",
+          text: "Distanza: 56 km. Dislivello: 1100 m.\nSi lascia Villanova Strisaili alla volta della costa est. Dopo pochi chilometri di asfalto inizia la lunga salita sterrata che porta in cima a Monte Olinie (1370 m), da cui si gode una vista spettacolare su un ampio tratto di costa. Una breve pausa per le foto, poi il lunghissimo single track di Sorberine. Tra stretti tornanti e viste mozzafiato si arriva in fondovalle; stradine di campagna conducono poi alla cittadina di Baunei.\nPernottamento in un hotel o in una guest house a Baunei.",
+        },
+        {
+          title: "Anello Baunei – Cala Sisine",
+          text: "Distanza: 58 km. Dislivello: 1400 m.\nL’ultima giornata è un altro anello, tanto impegnativo quanto spettacolare.\nPartendo da Baunei si percorre su asfalto la strada statale SS 125 per una dozzina di chilometri, poi si imbocca la pista sterrata che attraversa l’ampio altopiano di Genna Salbene. Seguono circa 20 chilometri su e giù su pista forestale, a tratti pietrosa, in direzione della costa, con alcuni panorami mozzafiato. Giunti sul bordo dell’altopiano, un lungo e spettacolare single track, con tratti veloci e qualche passaggio impegnativo, porta direttamente sulla spiaggia di Cala Sisine. Dopo una pausa, restano gli ultimi 20 chilometri, principalmente in salita, per rientrare in hotel e una cena tipica.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+    en: {
+      title: "“Barbastra” in MTB",
+      intro: "Five days of mountain biking from Orgosolo, under the slopes of the Supramonte, to Villanova Strisaili, around Perda Liana and the forest of Montarbu, then on to Baunei and a loop to the beach of Cala Sisine.",
+      days: [
+        {
+          title: "Orgosolo loop (Domus de janas Sirilò)",
+          text: "Distance: 49 km. Elevation gain: 1350 m.\nWe start from Orgosolo for a loop that takes us under the slopes of the Supramonte, an imposing karst plateau that extends for about 35 km, once known as the home of bandits and kidnappers, today a destination for hikers and mountain bikers. We ride among forest tracks, mule tracks and countless single tracks, very often within dense holm oak forests. Along the route there is the chance to admire some ancient historical monuments.\nOvernight in an agriturismo in Orgosolo.",
+        },
+        {
+          title: "Orgosolo – Villanova Strisaili",
+          text: "Distance: 53 km. Elevation gain: 1390 m.\nWe leave Orgosolo heading south. After a short stretch of asphalt, we are back in the forest among dirt roads and mule tracks, until we reach the ranger station of Montes. A short break to refill our water bottles, then we continue south, passing under the spectacular limestone heel of Monte Fumai. A long stretch of ups and downs follows, between wild valleys and mountains that exceed 1000 m above sea level, mainly on gravel roads, with a few very fast descents. With a bit of luck, we might spot some mouflon.\nOvernight in a hotel in Villanova Strisaili.",
+        },
+        {
+          title: "Villanova Strisaili – Perda Liana loop",
+          text: "Distance: 55 km. Elevation gain: 1450 m.\nA challenging loop, and a spectacular one, both for the riding and for the landscape. Along the way there is the opportunity to make variations and adaptations as needed by the group. We pass under the spectacular monolith of Perda e Liana and cross the green forest of Montarbu. We ride 4 of the most enjoyable single tracks in Sardinia.\nOvernight in Villanova Strisaili.",
+        },
+        {
+          title: "Villanova Strisaili – Baunei (via Monte Olinie, Sorberine)",
+          text: "Distance: 56 km. Elevation gain: 1100 m.\nWe leave Villanova Strisaili heading to the east coast. After a few kilometres of asphalt, we start the long climb on a forest track that takes us to the top of Monte Olinie (1370 m), which offers spectacular views of a wide stretch of coast. A short break for photographs, then the long single track of Sorberine. Through narrow switchbacks and breathtaking views we reach the bottom of the valley, and country roads take us to our next destination, the town of Baunei.\nOvernight in a hotel or guest house in Baunei.",
+        },
+        {
+          title: "Baunei – Cala Sisine loop",
+          text: "Distance: 58 km. Elevation gain: 1400 m.\nOn the final day, another loop, as challenging as it is spectacular.\nStarting from Baunei, we follow the SS 125 on asphalt for about a dozen kilometres, then take the dirt track that runs along the wide plateau of Genna Salbene. About 20 kilometres follow, up and down on a forest track, rocky in places, toward the coast, with a few breathtaking views. At the edge of the plateau, a long and spectacular single track, with fast sections and some challenging passages, takes us directly to the beach of Cala Sisine. After a refreshing break, the last 20 kilometres, mostly uphill, return us to the hotel for a well-deserved traditional dinner.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+  },
+{
+    example: false,
+    slug: "sardinia-hiking",
+    theme: "natura",
+    zone: null,
+    days: 7,
+    nights: 6,
+    priceFrom: null,
+    images: [
+      "/experiences/mosaic/tr-mariolu-cliffs.webp",
+      "/experiences/mosaic/br-mariolu-boats.webp",
+    ],
+    dates: [],
+    it: {
+      title: "Trekking in Sardegna",
+      intro: "Un viaggio di una settimana pensato per mostrare il carattere naturalistico, storico, geologico e gastronomico della Sardegna. Si parte dalla costa ovest, nota per le spiagge e per dune tra le più alte d’Europa, e per la sua storia mineraria. Procedendo verso est si raggiunge il cuore dell’isola, per scoprire luoghi naturali e antichi siti storici. Si arriva sulla costa est, dove si cammina su antichi sentieri dei carbonai, lungo un tratto di costa di falesie calcaree e spiagge nascoste, noto per l’acqua trasparente e cristallina.",
+      notes: [
+        "Spiagge e dune della costa ovest",
+        "L’archeologia mineraria intorno a Piscinas e Montevecchio",
+        "Il sito punico-romano di Tharros",
+        "Monumenti nuragici (età del Bronzo)",
+        "La dolina di Tiscali",
+        "La costa rocciosa orientale",
+        "Cucina tipica e genuina",
+      ],
+      days: [
+        {
+          title: "Arrivo e trasferimento a Piscinas",
+          text: "L’incontro con le guide è all’aeroporto di Cagliari (consigliato). Dopo un trasferimento di 1,5 ore si raggiunge la prima sistemazione, un hotel accanto alla spiaggia di Piscinas, a poche decine di metri dal mare: un punto ideale per il mare e una base per le escursioni.",
+        },
+        {
+          title: "Trekking: anello Piscinas–Ingurtosu",
+          text: "Distanza: 10 km. Dislivello: 200 m.\nOpzione: kayak in mare.\nLa prima escursione porta alla scoperta di antiche strutture minerarie circondate da densa vegetazione mediterranea; poi si cammina tra dune che si internano per un miglio e superano i 170 piedi di altezza. Si rientra in tempo per un bagno nelle acque chiare. In alternativa, un’uscita in kayak per vedere questo tratto di costa dal mare.\nPernottamento in un hotel accanto alla spiaggia di Piscinas.",
+        },
+        {
+          title: "Tharros e, a scelta, anello della penisola del Sinis",
+          text: "Trasferimento a Tharros (2 ore di viaggio).\nVisita del sito archeologico.\nEscursione facoltativa: anello della penisola del Sinis. Distanza: 4,5 km. Dislivello: 180 m.\nSi lascia la spiaggia di Piscinas verso nord per visitare uno dei siti storici più importanti della Sardegna: un abitato fenicio-romano dell’VIII secolo a.C., conservato e restaurato con cura.\nPranzo di pesce accanto alla spiaggia e, se si desidera, una breve camminata sul promontorio vicino.\nPernottamento in un hotel a Cabras.",
+        },
+        {
+          title: "Verso Oliena, con sosta a Santa Cristina",
+          text: "Trasferimento verso Oliena passando dal sito nuragico di Santa Cristina (2 ore di viaggio).\nVisita del sito di Santa Cristina.\nUna breve passeggiata alla sorgente di Su Gologone, oppure un breve trasferimento (20 minuti) alla grotta di Ispinigoli.\nPicnic a Santa Cristina.\nSi lascia la costa ovest per l’interno, nell’area meno conosciuta e più genuina dell’isola chiamata Barbagia (dal latino, «terra dei barbari»). Lungo il percorso vale la pena fermarsi al sito archeologico di Santa Cristina, con diversi monumenti dell’età nuragica (1800–500 a.C.), testimonianza di una civiltà unica, piena di fascino e mistero. Una volta in struttura, c’è tempo per una breve passeggiata alla sorgente carsica di Su Gologone, oppure per visitare la grotta di Ispinigoli (20 minuti di viaggio).\nPernottamento nei pressi di Oliena, vicino alla sorgente di Su Gologone.",
+        },
+        {
+          title: "Trekking a Tiscali",
+          text: "Distanza: 7,5 km. Dislivello: 410 m.\nTiscali è una delle mete più amate dagli escursionisti in Sardegna. Dopo un breve trasferimento si raggiunge il rifugio di Sa Oche («la voce» in sardo), punto di partenza del sentiero. Camminando su un tracciato dei carbonai usato fino al XIX secolo, si arriva all’incredibile dolina di Tiscali, un cratere nato dal crollo di una grotta, all’interno del quale si trovano le rovine di un villaggio nuragico.\nPernottamento nei pressi di Oliena, vicino alla sorgente di Su Gologone.",
+        },
+        {
+          title: "Santa Maria Navarrese: kayak oppure trekking da Pedra Longa",
+          text: "Trasferimento a Santa Maria Navarrese (1,45 ore di viaggio).\nKayak verso l’Isolotto d’Ogliastra, oppure trekking Pedra Longa – Santa Maria Navarrese. Distanza: 5,5 km. Dislivello: 110 m.\nPranzo a Santa Maria Navarrese.\nSi cambia area e si entra in Ogliastra, nota per essere una delle 5 Blue Zone del mondo, i luoghi con un’alta percentuale di centenari.\nIn meno di due ore si è di nuovo al mare, nel paese di Santa Maria Navarrese, sulla costa est. Un buon punto per il kayak: si può andare a pagaiare fino all’Isola d’Ogliastra, a un miglio dalla costa. In alternativa, un trekking costiero dalla baia di Pedra Longa a Santa Maria Navarrese.\nMolte occasioni per assaggiare del buon pesce.\nPernottamento in un hotel a Santa Maria Navarrese.",
+        },
+        {
+          title: "Gita in barca, oppure trekking dall’altopiano del Golgo a Cala Mariolu",
+          text: "Gita in barca verso il litorale nord, oppure trekking: altopiano del Golgo – Cala Mariolu, con rientro a Santa Maria Navarrese in barca. Distanza: 6,5 km. Dislivello: 250 m.\nUltima giornata di attività: si può restare in una mini crociera che porta verso il litorale nord, oppure, dopo un breve trasferimento, camminare fino a Cala Mariolu, una delle spiagge più belle della costa est. Si raggiunge con un lungo sentiero, in gran parte in discesa, piuttosto impegnativo, con viste mozzafiato. Il rientro è in barca, per ammirare questo tratto di costa navigando sotto falesie calcaree alte fino a 1500 piedi.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+    en: {
+      title: "Sardinia Hiking",
+      intro: "This tour is designed to show you, in a week, the naturalistic, historical, geological and gastronomic character of Sardinia. We start from the west coast, known for its beaches and for dunes among the highest in Europe, and for its mining history. Moving east, we reach the heart of the island, to discover natural places and ancient historical sites. We arrive on the east coast, where we walk on old coal miners’ paths along a stretch of coast of limestone cliffs and hidden beaches, known for transparent, crystal-clear water.",
+      notes: [
+        "Beaches and sand dunes on the west coast",
+        "The mining archaeology around Piscinas and Montevecchio",
+        "The Punic-Roman site of Tharros",
+        "Nuragic monuments (Bronze Age)",
+        "The Tiscali sinkhole",
+        "The rocky east coast",
+        "Typical and genuine food",
+      ],
+      days: [
+        {
+          title: "Arrival and transfer to Piscinas",
+          text: "You meet your guides at Cagliari airport (suggested). After a 1.5-hour drive we reach the first accommodation, a hotel by Piscinas beach, a few dozen metres from the sea: a good place to enjoy the sea and a starting point for the excursions.",
+        },
+        {
+          title: "Hiking: Piscinas–Ingurtosu loop",
+          text: "Distance: 10 km. Total ascent: 200 m.\nOption: sea kayak.\nThe first excursion takes us to discover ancient mining structures surrounded by dense Mediterranean vegetation. We then walk among the dunes that stretch inland for a mile and reach over 170 feet in elevation. We will be back in time for a dip in the clear water. Alternatively, we can take a kayak tour to enjoy this stretch of coast from the water.\nOvernight at the hotel by Piscinas beach.",
+        },
+        {
+          title: "Tharros and, optionally, the Sinis Peninsula loop",
+          text: "Transfer to Tharros (2-hour drive).\nVisit of the archaeological site.\nOptional hike: Sinis Peninsula loop. Distance: 4.5 km. Total ascent: 180 m.\nWe leave the beach of Piscinas and head north to visit one of the most important historical sites in Sardinia: a Phoenician-Roman village dating back to the 8th century BC, carefully preserved and restored.\nA seafood lunch by the beach, and, if we wish, a short hike on the nearby promontory.\nOvernight in a hotel in Cabras.",
+        },
+        {
+          title: "Toward Oliena, via the Santa Cristina nuragic site",
+          text: "Transfer to Oliena via the Santa Cristina nuragic site (2-hour drive).\nVisit of the Santa Cristina site.\nA short walk to the Su Gologone spring, or a short drive (20 min) to the Ispinigoli cave.\nPicnic at Santa Cristina.\nWe leave the west coast for the inland, in the lesser-known and more genuine area of the island called Barbagia (from the Roman “land of the barbarians”). Along the way, a stop at the archaeological site of Santa Cristina, with several monuments from the Nuragic era (1800–500 BC), a unique civilisation full of charm and mystery. Once at the accommodation, there is time for a short walk to the karst spring of Su Gologone, or we can visit the cave of Ispinigoli (a 20-minute drive).\nOvernight near Oliena, by the Su Gologone spring.",
+        },
+        {
+          title: "Hike to Tiscali",
+          text: "Distance: 7.5 km. Total ascent: 410 m.\nTiscali is one of the most popular destinations among hikers in Sardinia. After a short transfer, we reach the refuge of Sa Oche (“the voice” in Sardinian), the starting point of the hike. Walking on a coal miners’ path used until the 19th century, we reach the sinkhole of Tiscali, a crater formed after the collapse of a cave, with the ruins of a Nuragic village inside.\nOvernight near Oliena, by the Su Gologone spring.",
+        },
+        {
+          title: "Santa Maria Navarrese: sea kayak or hike from Pedra Longa",
+          text: "Transfer to Santa Maria Navarrese (1.45-hour drive).\nSea kayak to Isolotto d’Ogliastra, or hike Pedra Longa – Santa Maria Navarrese. Distance: 5.5 km. Total ascent: 110 m.\nLunch in Santa Maria Navarrese.\nWe move to the Ogliastra area, known as one of the five Blue Zones in the world, places with a high percentage of centenarians.\nIn less than two hours we are back at the sea, in the village of Santa Maria Navarrese on the east coast. A good place for sea kayaking: we can paddle to Isola d’Ogliastra, one mile from the coast. Alternatively, a coastal hike from the bay of Pedra Longa to Santa Maria Navarrese.\nThere are many possibilities to taste seafood.\nOvernight in a hotel in Santa Maria Navarrese.",
+        },
+        {
+          title: "Boat ride, or hike from the Golgo Plateau to Cala Mariolu",
+          text: "Boat ride to the north shore, or hike: Golgo Plateau – Cala Mariolu, returning to Santa Maria Navarrese by boat. Distance: 6.5 km. Total ascent: 250 m.\nOur last day of activity: we can relax on a mini cruise to the north shore, or, after a short transfer, hike to Cala Mariolu, one of the finest beaches of the east coast. It is reached by a long path, mainly downhill, quite challenging, with breathtaking views. The return is by boat, so we can admire this stretch of coast, cruising under limestone cliffs up to 1500 ft high.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+  },
+{
+    example: false,
+    slug: "hike-and-history",
+    theme: "cultura",
+    zone: null,
+    days: 7,
+    nights: 6,
+    priceFrom: null,
+    images: [
+      "/pacchetti/hike-and-history/monte-novo-san-giovanni.jpg",
+      "/pacchetti/hike-and-history/su-romanzesu.jpg",
+      "/pacchetti/hike-and-history/su-tempiesu.jpg",
+      "/pacchetti/hike-and-history/nuraghe-mannu.jpg",
+    ],
+    dates: [],
+    it: {
+      title: "Cammini e storia",
+      intro: "Tra natura, storia e tradizioni, questo viaggio porta a scoprire la Sardegna più autentica e meno conosciuta. Si cammina su sentieri antichi, tra querce e vegetazione mediterranea, visitando alcuni dei siti storici più iconici e misteriosi dell’isola. C’è anche l’occasione di assaggiare la cucina tipica e genuina del territorio, arricchita da vini e liquori fatti secondo tradizioni antiche.",
+      days: [
+        {
+          title: "Arrivo a Olbia e trasferimento a Bitti",
+          text: "Arrivo a Olbia (aeroporto consigliato) e trasferimento a Bitti.\nPernottamento in un hotel a Bitti.",
+        },
+        {
+          title: "Trekking: Bitti – Su Romanzesu",
+          text: "Distanza: 12 km. Dislivello: 90 m.\nTrasferimento di rientro in hotel.\nSi parte a piedi direttamente dalla struttura. Camminando tra foreste di querce e campagne si raggiunge il sito nuragico di Su Romanzesu, una testimonianza ben conservata della civiltà nuragica, che risale all’età del Bronzo (1500 a.C.). Vale decisamente la pena fare una visita guidata del sito. Un pranzo al sacco viene organizzato sul posto, poi il bus riporta in hotel.\nPernottamento a Bitti.",
+        },
+        {
+          title: "Trekking: Bitti – Su Tempiesu",
+          text: "Distanza: 14 km. Dislivello: 245 m.\nTrasferimento a Lollove.\nDi nuovo si parte a piedi dalla struttura, verso un altro monumento spettacolare dell’età nuragica: la fonte sacra di Su Tempiesu. Il percorso è un po’ più impegnativo rispetto al giorno precedente. Una volta arrivati, pranzo al sacco e visita del monumento e del piccolo museo accanto. Il bus porta poi alla sistemazione successiva, nel paese di Lollove. Frazione di Nuoro, Lollove è un piccolo gruppo di case che, con soli 13 abitanti, dà davvero l’impressione che il tempo si sia fermato.\nPernottamento in un agriturismo a Lollove.",
+        },
+        {
+          title: "Trekking: Lollove – cascata Bau Sa Mela – Lollove",
+          text: "Distanza: 9,5 km. Dislivello: 580 m.\nPernottamento e corso di cucina a Lollove.\nLa giornata è dedicata interamente alla natura. Si cammina su un sentiero aspro, tra querce, olivi e imponenti rocce granitiche che rendono il paesaggio duro e selvaggio. La meta è la spettacolare e remota cascata del Rio Sa Mela. Dopo qualche foto e, se si vuole, un tuffo nelle acque fresche del piccolo fiume, si rientra sullo stesso sentiero all’agriturismo, dove aspetta un corso di cucina seguito da una cena tradizionale.",
+        },
+        {
+          title: "Trekking a Monte Novo San Giovanni e trasferimento a Orgosolo",
+          text: "Trasferimento a Funtana Bona.\nTrekking a Monte Novo San Giovanni. Distanza: 8,5 km. Dislivello: 370 m.\nTrasferimento a Orgosolo.\nSi lascia Lollove per Monte Novo San Giovanni (50 minuti di viaggio). L’escursione porta alle pendici meridionali del Supramonte, un imponente altopiano carsico, un tempo noto come dimora di banditi e predoni, oggi meta di escursionisti e mountain biker. La vista dalla cima è assolutamente mozzafiato. Un breve trasferimento di 20 minuti porta alla sistemazione successiva, nel paese di Orgosolo, noto per i murales e anche per il cibo e il vino.\nPernottamento in un agriturismo a Orgosolo.",
+        },
+        {
+          title: "Trasferimento a Cala Gonone e giornata di riposo",
+          text: "Trasferimento a Cala Gonone.\nGiornata di riposo, con una degustazione di vino nel pomeriggio.\nSi va verso la costa, nel paese di Cala Gonone, un villaggio turistico piacevole, per una giornata di meritato riposo: un tuffo nelle acque cristalline, un gelato e della buona cucina di mare. Nel pomeriggio è prevista una degustazione in una cantina locale, nota per la produzione di Cannonau.\nPernottamento in un hotel a Cala Gonone.",
+        },
+        {
+          title: "Kayak al mattino (oppure trekking a Cala Luna)",
+          text: "Distanza: 5,5 km. Dislivello: 220 m.\nDopo un breve trasferimento (5 minuti) si raggiunge la piccola spiaggia di Cala Fuili, da cui si partono in canoe verso la spiaggia di Cala Luna. Si naviga per circa 5 km in acque cristalline, pagaiando tra spiagge nascoste e falesie calcaree.\nIn alternativa, si può raggiungere Cala Luna con un sentiero semicostiero che si snoda tra viste mozzafiato e tratti di vegetazione.\nUna volta a Cala Luna, si può pranzare in spiaggia e rientrare a Cala Gonone in barca.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+    en: {
+      title: "Hike and History",
+      intro: "Between nature, history and traditions, this tour takes us to discover a more authentic and less known Sardinia. We walk along ancient paths among oaks and Mediterranean vegetation, visiting some of the island’s most iconic and mysterious historical sites. There is also the chance to taste typical, genuine local cuisine, enriched by wines and liqueurs made according to ancient traditions.",
+      days: [
+        {
+          title: "Arrival in Olbia and transfer to Bitti",
+          text: "Arrival in Olbia (suggested airport) and transfer to Bitti.\nOvernight in a hotel in Bitti.",
+        },
+        {
+          title: "Hike: Bitti – Su Romanzesu",
+          text: "Distance: 12 km. Elevation: 90 m.\nTransfer back to the hotel.\nToday we start hiking directly from the hotel. Walking through oak forests and rural areas, we reach the Nuragic site of Su Romanzesu, a well-preserved testimony to the Nuragic civilisation, dating back to the Bronze Age (1500 BC). A guided visit of the site is well worth it. A picnic lunch is organised on the spot, then the bus takes us back to the hotel.\nOvernight in Bitti.",
+        },
+        {
+          title: "Hike: Bitti – Su Tempiesu",
+          text: "Distance: 14 km. Elevation: 245 m.\nTransfer to Lollove.\nAgain we start from the hotel, walking to another spectacular Nuragic monument: the holy spring of Su Tempiesu. The hike is a little more demanding than the day before. At the destination we enjoy a picnic lunch and visit the monument and the small museum nearby. The bus then takes us to the next accommodation, in the village of Lollove. A hamlet of Nuoro, Lollove is a small group of houses; with only 13 inhabitants, it really gives the feeling that time has stopped.\nOvernight in an agriturismo in Lollove.",
+        },
+        {
+          title: "Hike: Lollove – Bau Sa Mela waterfall – Lollove",
+          text: "Distance: 9.5 km. Elevation: 580 m.\nOvernight and a cooking class in Lollove.\nToday’s route is entirely given to nature. We walk on a rugged path, among oaks, olive trees and imposing granite rocks that make the landscape harsh and wild. Our destination is the spectacular and remote Rio Sa Mela waterfall. After a few photographs, and perhaps a dip in the cool water of the small river, we return by the same path to the agriturismo, where a cooking class is followed by a traditional dinner.",
+        },
+        {
+          title: "Hike to Monte Novo San Giovanni and transfer to Orgosolo",
+          text: "Transfer to Funtana Bona.\nHike to Monte Novo San Giovanni. Distance: 8.5 km. Elevation: 370 m.\nTransfer to Orgosolo.\nWe leave Lollove for Monte Novo San Giovanni (50-minute drive). The hike takes us to the southern slopes of the Supramonte, an imposing karst plateau, once known as a home to bandits and kidnappers, today a destination for hikers and mountain bikers. The view from the top is absolutely breathtaking. A short transfer of 20 minutes takes us to the next accommodation in Orgosolo, a village known for its murals, and for its food and wine.\nOvernight in an agriturismo in Orgosolo.",
+        },
+        {
+          title: "Transfer to Cala Gonone and a rest day",
+          text: "Transfer to Cala Gonone.\nRest day, with a wine tasting in the afternoon.\nWe move to the coast, to Cala Gonone, a charming tourist village, for a well-deserved rest day: a dip in the crystal-clear water, ice cream, and seafood. In the afternoon there is a wine tasting at a local winery, known for Cannonau.\nOvernight in a hotel in Cala Gonone.",
+        },
+        {
+          title: "Kayak in the morning (or hiking to Cala Luna)",
+          text: "Distance: 5.5 km. Elevation: 220 m.\nAfter a short transfer (5 min) we reach the small beach of Cala Fuili, and launch the canoes for the beach of Cala Luna. We navigate for about 5 km in crystal-clear water, paddling between hidden beaches and limestone cliffs.\nAlternatively, we can reach Cala Luna on a semi-coastal path that winds between breathtaking views and stretches of vegetation.\nOnce at Cala Luna, we can have lunch by the beach, then take the boat back to Cala Gonone.",
+        },
+      ],
+      included: [],
+      excluded: [],
+    },
+  },
 ];
 
 export function packageBySlug(slug: string) {
   return PACKAGES.find((p) => p.slug === slug);
+}
+
+/** Notes that are not already shown as the group size or the room line. */
+export function spareNotes(notes: string[] | undefined) {
+  return (notes ?? []).filter((note) => !/grupp|person|people|persone|camera|room|colazione|breakfast/i.test(note));
 }
 
 /** Shown wherever a package has no published fare. */

@@ -1710,6 +1710,10 @@ body:has(.pk-detail) { background: #161412; }
 .pk-drawer .nsp-facts dd { font-weight: 600; }
 .pk-drawer .nsp-summary,
 .pk-drawer .nsp-timeline p { -webkit-line-clamp: unset; display: block; overflow: visible; }
+.pk-nsp-page .nsp-timeline p,
+.pk-drawer .nsp-timeline p { white-space: pre-line; }
+.pk-spare-notes { margin: 0.7em 0 0; padding: 0 0 0 1.15em; color: rgba(248, 244, 238, 0.78); }
+.pk-spare-notes li { margin: 0.28em 0; }
 .pk-drawer .nsp-timeline li::before { display: none; }
 .pk-drawer .nsp-timeline .dot { position: relative; }
 .pk-drawer .nsp-timeline .t { white-space: nowrap; }

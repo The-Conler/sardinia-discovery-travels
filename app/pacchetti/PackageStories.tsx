@@ -40,15 +40,13 @@ function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
   const theme = THEMES.find((th) => th.id === pkg.theme)?.[lang] ?? "";
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
   const price = pkg.priceFrom == null
-    ? `${packagePrice(pkg.priceFrom)} · ${t.per}`
-    : `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}`;
+    ? null
+    : { icon: "wallet", label: t.factPrice, value: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` };
   return [
     { icon: "calendar", label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },
-    group
-      ? { icon: "users", label: t.factGroup, value: group }
-      : { icon: "wallet", label: t.factPrice, value: price },
-  ];
+    group ? { icon: "users", label: t.factGroup, value: group } : price,
+  ].filter((row): row is { icon: string; label: string; value: string } => !!row);
 }
 
 export function PackageExamples({ lang }: { lang: "it" | "en" }) {
