@@ -69,6 +69,7 @@ export function EventsView() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  const it = lang === "it";
   const steps: BookingStep[] = t.steps.map((step, index) => ({
     n: step.n,
     title: step.title,
@@ -84,6 +85,32 @@ export function EventsView() {
           <span><BookingIco kind="pin" /> {previewCopy.place}</span>
           <span><BookingIco kind="calendar" /> {previewCopy.month}</span>
         </div>
+      </div>
+    ) : index === 1 && previewCopy ? (
+      <div className="north-mock">
+        <div className="north-mock-head">
+          <span className="north-mock-avatar is-brand">S</span>
+          <div>
+            <strong>{it ? "Il piano" : "Your plan"}</strong>
+            <span>{previewCopy.name}</span>
+          </div>
+        </div>
+        <ul className="north-mock-list">
+          <li><BookingIco kind="pin" /> {previewCopy.place}</li>
+          <li><BookingIco kind="calendar" /> {previewCopy.month}</li>
+          <li><BookingIco kind="clock" /> {it ? "Il giorno della festa, e un giorno intorno" : "The celebration day, and a day around it"}</li>
+        </ul>
+      </div>
+    ) : index === 2 && previewCopy ? (
+      <div className="north-mock">
+        <div className="north-mock-head">
+          <span className="north-mock-avatar is-brand">S</span>
+          <div>
+            <strong>{it ? "Il giorno" : "The day"}</strong>
+            <span>{previewCopy.place} · {previewCopy.month}</span>
+          </div>
+        </div>
+        <p className="north-mock-bubble">{it ? `Sei a ${previewCopy.place}, in mezzo alla festa.` : `You are in ${previewCopy.place}, in the middle of the celebration.`}</p>
       </div>
     ) : null,
   }));
