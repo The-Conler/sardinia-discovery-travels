@@ -536,7 +536,6 @@ export function ExperienceBrowser({ experiences, highlights, heading }: { experi
       <div className="north-results-heading">
         <h2>{isHighlights ? "Our highlights" : category}</h2>
         <p className="sr-only" role="status" aria-live="polite">{count} {count === 1 ? "experience" : "experiences"}</p>
-        <a className="north-view-all" href="/#experiences">View all experiences <span aria-hidden="true">→</span></a>
       </div>
       <div className="north-split-left">
         <div className="north-split-left-inner">
