@@ -1000,6 +1000,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 }
 .site-menu-links a[data-drawer-item] {
   padding-block: 0.08em 0.1em;
+  padding-left: 0.18em;
 }
 .site-menu-links { gap: 0; }
 .site-menu-social a[data-drawer-item] {

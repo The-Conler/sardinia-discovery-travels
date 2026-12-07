@@ -59,11 +59,14 @@ export function FloatingActions() {
 
     const apply = () => {
       if (!mq.matches) { setTucked(false); return; }
-      // A tap on the edge tab keeps the bar out until you scroll a little or type.
+      // On a phone the bar stays in the edge until someone pulls it out, so it
+      // does not sit on top of text or thumbnails. A tap keeps it open until
+      // the next scroll.
       if (manual.current && !fieldFocused && Math.abs(window.scrollY - manual.current.y) < 160) { setTucked(false); return; }
       manual.current = null;
-      setTucked(scrollTuck || formInView || fieldFocused);
+      setTucked(true);
     };
+    if (mq.matches) setTucked(true);
 
     const onScroll = () => {
       if (raf) return;

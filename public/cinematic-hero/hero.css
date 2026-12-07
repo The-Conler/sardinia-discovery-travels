@@ -29,7 +29,7 @@ button:hover { opacity: 1; }
 button:focus-visible { outline: 2px solid white; outline-offset: 5px; opacity: 1; }
 @media (max-width: 767px) {
   section { min-height: calc(100 * var(--dvh)); }
-  .content { min-height: calc(100 * var(--dvh)); padding: calc(calc(32 * var(--dvh)) + 132px) 1.5rem calc(max(3rem, env(safe-area-inset-bottom)) + var(--hero-covered-bottom, 0px)); }
+  .content { min-height: calc(100 * var(--dvh)); padding: calc(calc(32 * var(--dvh)) + 132px) max(1.5rem, 56px) 1.5rem calc(max(3rem, env(safe-area-inset-bottom)) + var(--hero-covered-bottom, 0px)); }
   h1 { font-size: clamp(3.5rem, calc(9 * var(--vw)), 8rem); letter-spacing: -.045em; }
   .divider { top: calc(32 * var(--dvh)); }
   /* The reveal mask forces display:block, which undoes a plain hide and lets
@@ -45,8 +45,8 @@ button:focus-visible { outline: 2px solid white; outline-offset: 5px; opacity: 1
     top: auto;
     right: auto;
   }
-  .thumbnails { top: calc(calc(32 * var(--dvh)) + 22px); right: 1.5rem; gap: 12px; }
-  button { width: min(120px, calc((calc(100 * var(--vw)) - 72px) / 3)); height: auto; aspect-ratio: 3 / 2; }
+  .thumbnails { top: calc(calc(32 * var(--dvh)) + 22px); left: 1.5rem; right: 56px; justify-content: flex-end; gap: 8px; }
+  button { flex: 0 1 96px; width: auto; max-width: 96px; height: auto; aspect-ratio: 3 / 2; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 

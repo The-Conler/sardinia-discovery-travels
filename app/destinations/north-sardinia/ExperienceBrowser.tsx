@@ -130,7 +130,7 @@ function FactList({ rows }: { rows: FactRow[] }) {
   return (
     <dl className="nsp-facts">
       {rows.map(row => (
-        <div data-anim key={row.label}><dt><Line name={row.icon} /> {row.label}</dt><dd>{row.value}</dd></div>
+        <div data-anim key={row.label} {...(row.value.length > 36 ? { "data-long": "true" } : {})}><dt><Line name={row.icon} /> {row.label}</dt><dd>{row.value}</dd></div>
       ))}
     </dl>
   );

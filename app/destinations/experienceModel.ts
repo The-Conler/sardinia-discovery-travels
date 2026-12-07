@@ -136,6 +136,9 @@ const LABEL_PREFIX = /^(durata|dove|max|min|minimo|fascia oraria|partecipanti|pe
 
 const INTERNAL_VALUE = /original text|testo originale|possibil[ei]\s+partner|possible\s+partners?/i;
 
+// Extractor notes and form-brief specs, not something to show a guest.
+const META_COPY = /checkbox|specific request|within\s*\[x\]|\bthe doc\b|\bas written\b|\bnot specified\b|\bnon specificat|\bprices omitted\b|\bunclear\b|\btext garbled\b|\bempty in the doc\b|\bprice list\b|\bprice table\b|\bto be defined\b|\bda definire\b|\bto be filled\b|\bda compilare\b|\bto be inserted\b|\bda inserire\b|\bto be developed\b|\bda sviluppare\b/i;
+
 const STOPWORDS = new Set(["north", "south", "west", "east", "nord", "sud", "est", "ovest", "centre", "centro", "interlands", "islands", "isole", "section", "checklist", "possible", "partners", "partner", "experience", "esperienza", "esperienze", "area", "with", "from", "dove", "durata", "min", "max", "modalita", "privata", "condivisa", "shared", "private", "half", "full", "guide", "guida", "mode", "stazzo", "stazzu"]);
 
 export type Unattributable = { id: string; name: string; field: string; value: string; reason: string };
@@ -204,10 +207,73 @@ function stripLabels(value: string): string {
   return next;
 }
 
+type HiddenCopy = { name: string; field: string; value: string };
+const hiddenCopy: HiddenCopy[] = [];
+const seenHidden = new Set<string>();
+let recordHidden = false;
+
+function noteHidden(name: string, field: string, value: string) {
+  if (!recordHidden) return;
+  const key = `${name}|${field}|${value}`;
+  if (seenHidden.has(key)) return;
+  seenHidden.add(key);
+  hiddenCopy.push({ name, field, value });
+}
+
+function polish(value: string) {
+  // The partner row in the source document writes "Sella & Mosca".
+  return value.replace(/Sella&Mosca/g, "Sella & Mosca");
+}
+
+function scrubClient(raw: string, name = "", field = ""): string {
+  if (/checkbox|specific request|within\s*\[x\]/i.test(raw)) {
+    noteHidden(name, field, raw.trim());
+    return "";
+  }
+  const dropped: string[] = [];
+  let textValue = raw.replace(/\(([^()]*)\)/g, (full, inner: string) => {
+    if (!META_COPY.test(inner)) return full;
+    const kept = inner
+      .replace(/\bas written\b[^)]*/gi, "")
+      .replace(/\b(?:the |drive )?price list\b[^)]*/gi, "")
+      .replace(/\bprice table\b[^)]*/gi, "")
+      .replace(/\bthe doc\b[^)]*/gi, "")
+      .replace(/[()]/g, "")
+      .trim()
+      .replace(/^[,;:\-\s]+|[,;:\-\s]+$/g, "");
+    dropped.push(full.trim());
+    return kept && !META_COPY.test(kept) ? `(${kept})` : "";
+  });
+  const kept: string[] = [];
+  for (const sentence of textValue.split(/(?<=\.)\s+/)) {
+    const bits = clausesOf(sentence);
+    const ok = bits.filter((bit) => {
+      const piece = bit.trim();
+      if (!piece) return false;
+      if (META_COPY.test(piece)) {
+        dropped.push(piece);
+        return false;
+      }
+      return true;
+    });
+    if (ok.length) kept.push(ok.join("; "));
+  }
+  for (const piece of dropped) noteHidden(name, field, piece);
+  if (!kept.length && dropped.length) noteHidden(name, field, raw.trim());
+  const result = polish(kept.join(" ").replace(/\s{2,}/g, " ").replace(/\s+([),.])/g, "$1").trim());
+  if (/\bas written\b|\bunclear\b|\bnon work\b|\bthe doc\b|\bnot specified\b/i.test(result)) {
+    noteHidden(name, field, raw.trim());
+    return "";
+  }
+  return result;
+}
+
 function cleanClauses(raw: string | null | undefined): string[] {
   if (!raw?.trim()) return [];
+  const visible = scrubClient(raw);
+  if (!visible) return [];
   const out: string[] = [];
-  for (const clause of clausesOf(raw)) {
+  for (const clause of clausesOf(visible)) {
     if (INTERNAL_VALUE.test(clause)) continue;
     const cleaned = stripLabels(clause);
     if (!cleaned || INTERNAL_VALUE.test(cleaned) || /^[-–—./]+$/.test(cleaned)) continue;
@@ -531,6 +597,36 @@ export function groupsFor(cards: ExperienceCard[]) {
     if (present.has(group.labelIt)) return [{ title: group.labelIt }];
     return [];
   });
+}
+
+export function collectHiddenCopy(): HiddenCopy[] {
+  hiddenCopy.length = 0;
+  seenHidden.clear();
+  recordHidden = true;
+  const fields = ["notes", "notes_it", "options", "options_it", "included", "included_it", "not_included", "not_included_it", "itinerary", "itinerary_it", "text", "text_it", "short_description", "short_description_it", "mode", "mode_it"] as const;
+  const visit = (block: Block & { label?: string | null }, name: string) => {
+    for (const field of fields) {
+      const value = block[field];
+      if (typeof value === "string") scrubClient(value, name, field);
+      else if (Array.isArray(value)) for (const item of value) if (item.trim()) scrubClient(item, name, field);
+    }
+    for (const row of block.other ?? []) {
+      scrubClient(row.label, name, "other");
+      if (row.value) scrubClient(row.value, name, row.label);
+      if (row.value_it) scrubClient(row.value_it, name, row.label);
+    }
+    const facts = block.facts;
+    if (!facts) return;
+    for (const [key, value] of Object.entries(facts)) {
+      if (typeof value === "string" && value.trim()) scrubClient(value, name, `facts.${key}`);
+    }
+  };
+  for (const entry of entries) {
+    visit(entry, entry.name);
+    for (const variant of entry.variants ?? []) visit(variant, entry.name);
+  }
+  recordHidden = false;
+  return hiddenCopy;
 }
 
 export function collectAttributionGaps(): Unattributable[] {
