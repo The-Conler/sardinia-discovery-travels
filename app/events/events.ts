@@ -263,7 +263,6 @@ export const UI: Record<SiteLang, {
   howTitleAccent: string;
   howDescription: string;
   steps: { n: string; title: string; line: string }[];
-  plan: string;
 }> = {
   en: {
     metaTitle: "Top 10 Events in Sardinia | Sardinia Discovery Travels",
@@ -290,7 +289,6 @@ export const UI: Record<SiteLang, {
       { n: "02", title: "Plan", line: "We organise your stay and itinerary around your chosen event." },
       { n: "03", title: "Experience", line: "Discover Sardinia from within." },
     ],
-    plan: "Plan your experience",
   },
   it: {
     metaTitle: "Top 10 eventi in Sardegna | Sardinia Discovery Travels",
@@ -317,6 +315,5 @@ export const UI: Record<SiteLang, {
       { n: "02", title: "Pianifica", line: "Organizziamo il soggiorno e l'itinerario intorno all'evento che hai scelto." },
       { n: "03", title: "Vivi", line: "Scopri la Sardegna da dentro." },
     ],
-    plan: "Pianifica la tua esperienza",
   },
 };

@@ -164,9 +164,6 @@ export function EventsView() {
           subtitle={t.howDescription}
           titleId="ev-how-title"
         />
-        <div className="ev-plan">
-          <a className="ev-pill" href="/contact">{t.plan} <Arrow /></a>
-        </div>
       </div>
 
       {open && typeof document !== "undefined" ? createPortal(

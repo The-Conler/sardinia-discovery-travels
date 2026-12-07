@@ -319,12 +319,6 @@
 
 .ev-step-preview svg { width: calc(14 * var(--pu)); height: calc(14 * var(--pu)); color: #11b6bb; }
 
-.ev-plan {
-  display: flex;
-  justify-content: center;
-  padding: calc(22 * var(--pu)) 0 calc(12 * var(--pu));
-}
-
 .ev-detail-back {
   position: fixed;
   inset: 0;
