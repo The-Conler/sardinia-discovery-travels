@@ -329,12 +329,12 @@ export function PlanView() {
         <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
       </a>
       <nav className="py-index" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
-        {flow.map((id, i) => (
-          <span key={id}>
-            {i > 0 ? <span className="py-index-sep" aria-hidden="true">—</span> : null}
-            <span className={i === index && !sent ? "is-on" : ""}>{String(i + 1).padStart(2, "0")}</span>
-          </span>
-        ))}
+        <span className="py-index-label">{t.step(Math.min(index + 1, flow.length), flow.length)}</span>
+        <span className="py-index-track">
+          {flow.map((id, i) => (
+            <span key={id} className={!sent && i <= index ? "is-on" : ""} />
+          ))}
+        </span>
       </nav>
     </header>
   );
