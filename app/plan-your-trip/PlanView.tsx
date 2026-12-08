@@ -277,6 +277,19 @@ export function PlanView() {
   };
 
   useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    if (!desktop) return;
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { paused?: (v: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
+    smoother?.paused?.(true);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      smoother?.paused?.(false);
+      document.body.style.overflow = prev;
+    };
+  }, []);
+
+  useEffect(() => {
     const toTop = () => {
       const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
       if (smoother) smoother.scrollTo(0, false);
@@ -310,9 +323,26 @@ export function PlanView() {
     if (previous) go(previous);
   };
 
+  const indexBar = (
+    <header className="py-top">
+      <a className="py-logo" href="/">
+        <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
+      </a>
+      <nav className="py-index" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
+        {flow.map((id, i) => (
+          <span key={id}>
+            {i > 0 ? <span className="py-index-sep" aria-hidden="true">—</span> : null}
+            <span className={i === index && !sent ? "is-on" : ""}>{String(i + 1).padStart(2, "0")}</span>
+          </span>
+        ))}
+      </nav>
+    </header>
+  );
+
   if (sent) {
     return (
       <div className="ct-page py-page">
+        {indexBar}
         <div className="ct-wizard">
           <div className="ct-thanks">
             <h1 className="ct-title">{t.thanks}</h1>
@@ -382,7 +412,7 @@ export function PlanView() {
           <span className="inner">{t.back}</span>
           <span className="circle" aria-hidden="true"><span>←</span></span>
         </button>
-        <button type="button" className={`button-02 ct-btn${last ? "" : " button-02--teal"}`} onClick={() => { void forward(); }} disabled={sending}>
+        <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
           <span className="inner">{sending ? t.sending : last ? t.send : t.next}</span>
           <span className="circle" aria-hidden="true"><span>→</span></span>
         </button>
@@ -392,6 +422,7 @@ export function PlanView() {
 
   return (
     <div className="ct-page py-page">
+      {indexBar}
       <div className="ct-wizard">
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
           <p className="ct-count">{t.step(index + 1, flow.length)}</p>
