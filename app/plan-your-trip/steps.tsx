@@ -503,30 +503,46 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
   );
 }
 
+function FoodIcon({ id }: { id: string }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (id === "search") return <svg {...p}><circle cx="11" cy="11" r="6" /><path d="m20 20-3.5-3.5" /></svg>;
+  if (id === "diet_vegan") return <svg {...p}><path d="M12 21c4-4 6-8 6-12a6 6 0 0 0-12 0c0 4 2 8 6 12Z" /><path d="M12 21V9" /></svg>;
+  if (id === "diet_gf") return <svg {...p}><path d="M12 3v18M8 7c2 1 4 1 8 0M7 12c2 1 5 1 10 0M8 17c2 1 4 1 8 0" /><path d="m5 5 14 14" /></svg>;
+  if (id === "diet_lf") return <svg {...p}><path d="M9 3h4l1 6a4 4 0 0 1-8 0L9 3Z" /><path d="M8 14v6M16 14v6" /></svg>;
+  if (id === "cu_sarda") return <svg {...p}><path d="M4 10h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2Z" /><path d="M8 10V7h8v3" /></svg>;
+  if (id === "cu_mare") return <svg {...p}><path d="M4 14c2-3 4-3 6 0s4 3 6 0 4-3 4 0" /><path d="M7 14c1-2 2.5-4 5-4 2 0 3 1 4 2" /></svg>;
+  if (id === "cu_terra") return <svg {...p}><path d="M6 15c2-4 4-6 6-6s4 2 6 6" /><path d="M5 15h14v3H5z" /></svg>;
+  if (id === "cu_pizzeria") return <svg {...p}><path d="M12 4 4 19h16L12 4Z" /><circle cx="12" cy="13" r="1" /><circle cx="10" cy="16" r=".8" /></svg>;
+  if (id === "cu_gourmet") return <svg {...p}><path d="M8 4v8a3 3 0 0 0 3 3h2a3 3 0 0 0 3-3V4M8 8h8M12 15v5" /></svg>;
+  if (id === "cu_veg") return <svg {...p}><path d="M6 18c4-1 6-4 7-8 2 1 4 1 5-1-3 0-6 1-8 4-1 2-2 4-4 5Z" /></svg>;
+  return <svg {...p}><path d="M6 4c2 4 2 8 0 12M10 4c2 4 2 8 0 12M14 4v12" /></svg>;
+}
+
 export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
   const empty = it ? "Non specificate" : "Not specified";
   return (
     <Split
-      main={<>
+      main={<div className="py-food">
         <Head title={it ? "Preferenze alimentari" : "Food preferences"} sub={it ? "Raccontaci i tuoi gusti e le tue eventuali esigenze alimentari." : "Tell us your tastes and any dietary needs."} />
         <GroupLabel>{it ? "Esigenze alimentari" : "Dietary needs"}</GroupLabel>
-        <div className="py-cards cols-4">
-          {DIETS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
+        <div className="py-cards py-food-diets cols-4">
+          {DIETS.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
         </div>
         <GroupLabel>{it ? "Allergie" : "Allergies"}</GroupLabel>
         <label className="py-allergy">
+          <span className="py-search" aria-hidden="true"><FoodIcon id="search" /></span>
           <input value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "List any food allergies"} onChange={(e) => patch({ allergies: e.target.value })} />
         </label>
         <GroupLabel>{it ? "Cucina preferita" : "Preferred cuisine"}</GroupLabel>
-        <div className="py-cards cols-3">
-          {CUISINE.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
+        <div className="py-cards py-food-cuisine cols-3">
+          {CUISINE.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
         </div>
-      </>}
-      side={<Summary kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title={it ? "Le tue preferenze a tavola." : "Your preferences at the table."} rows={[
-        { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
-        { label: it ? "Allergie" : "Allergies", value: plan.allergies.trim() || empty },
-        { label: it ? "Cucina preferita" : "Preferred cuisine", value: joinLabels(plan.cuisine, CUISINE, lang, empty) },
+      </div>}
+      side={<Summary className="is-fit is-icons" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title={it ? "Le tue preferenze a tavola." : "Your preferences at the table."} rows={[
+        { icon: <FoodIcon id="diet_veg" />, label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
+        { icon: <FoodIcon id="diet_gf" />, label: it ? "Allergie" : "Allergies", value: plan.allergies.trim() || empty },
+        { icon: <FoodIcon id="cu_gourmet" />, label: it ? "Cucina preferita" : "Preferred cuisine", value: joinLabels(plan.cuisine, CUISINE, lang, empty) },
       ]} />}
     />
   );

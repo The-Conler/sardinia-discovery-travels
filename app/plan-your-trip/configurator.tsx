@@ -16,7 +16,7 @@ export function Split({ main, side }: { main: ReactNode; side: ReactNode }) {
 export function Summary({ kicker, title, rows, note, hero, className }: {
   kicker: string;
   title: string;
-  rows: { label: string; value: string }[];
+  rows: { label: string; value: string; icon?: ReactNode }[];
   note?: string;
   hero?: string;
   className?: string;
@@ -29,6 +29,7 @@ export function Summary({ kicker, title, rows, note, hero, className }: {
       <ul>
         {rows.map((row) => (
           <li key={row.label}>
+            {row.icon ? <span className="py-sum-ico" aria-hidden="true">{row.icon}</span> : null}
             <span>{row.label}</span>
             <strong>{row.value}</strong>
           </li>
