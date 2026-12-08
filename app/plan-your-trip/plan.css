@@ -1125,6 +1125,72 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 .ct-bar.py-bar .ct-progress { height: calc(4 * var(--pu)); background: rgba(255, 255, 255, .1); }
 .ct-bar.py-bar .ct-progress span { background: var(--ct-teal); border-radius: 0 calc(4 * var(--pu)) calc(4 * var(--pu)) 0; }
 .ct-bar.py-bar .ct-bar-inner { padding: calc(16 * var(--pu)) var(--ct-gutter) calc(16 * var(--pu) + env(safe-area-inset-bottom)); }
+/* Match the partner form's rendered type at the same viewport. --pu cancels the
+   site zoom, and the title uses the partner clamp (40px / 3.6vw / 60px). */
+@media (min-width: 1024px) {
+  .py-page {
+    --t-title: clamp(calc(40 * var(--pu, 1px)), calc(3.6 * var(--vw)), calc(60 * var(--pu, 1px)));
+    --t-sub: calc(19 * var(--pu, 1px));
+    --t-q: calc(19 * var(--pu, 1px));
+    --t-card: calc(19 * var(--pu, 1px));
+    --t-hint: calc(15 * var(--pu, 1px));
+  }
+  .py-page .py-card-text,
+  .py-page .py-kind-text,
+  .py-page .py-sum li span { font-size: var(--t-hint); }
+  .py-page .py-sum li strong,
+  .py-page .py-sum-title,
+  .py-page .py-card-title,
+  .py-page .py-kind-title,
+  .py-page .py-who .py-card-title,
+  .py-page .py-stay .py-card-title,
+  .py-page .py-food .py-card-title,
+  .py-page .py-budget .py-card-title,
+  .py-page .py-chip,
+  .py-page .py-month { font-size: var(--t-q); }
+  .py-page .ct-stage.is-kind .ct-count { margin-bottom: calc(4 * var(--pu, 1px)); text-transform: uppercase; letter-spacing: .16em; font-weight: 600; }
+  .py-page .py-main > .py-budget { padding-bottom: 0; }
+  .py-page .py-budget .py-group { margin: calc(8 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
+  .py-page .py-budget .py-chip { height: calc(40 * var(--pu, 1px)); min-height: calc(40 * var(--pu, 1px)); padding: 0 calc(14 * var(--pu, 1px)); }
+  .py-page .py-budget .py-check { margin-top: calc(8 * var(--pu, 1px)); margin-bottom: 0; }
+  .py-page .ct-stage.is-kind {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(calc(280 * var(--pu, 1px)), 4fr);
+    column-gap: calc(64 * var(--pu, 1px));
+    align-content: start;
+    justify-content: stretch;
+    width: min(100%, calc(1560 * var(--pu, 1px)));
+    max-width: min(100%, calc(1560 * var(--pu, 1px)));
+    height: 100%;
+    margin-inline: auto;
+    text-align: left;
+  }
+  .py-page .ct-stage.is-kind .ct-count,
+  .py-page .ct-stage.is-kind .ct-split-body { grid-column: 1; width: 100%; max-width: none; margin-inline: 0; align-items: flex-start; justify-content: flex-start; text-align: left; }
+  .py-page .ct-stage.is-kind .ct-title,
+  .py-page .ct-stage.is-kind .ct-sub { text-align: left; margin-left: 0; margin-right: 0; }
+  .py-page .py-kind-row,
+  .py-page .py-kind-note { justify-content: flex-start; }
+  .py-page .ct-stage:has(.py-when) { grid-template-rows: auto auto auto; align-content: start; }
+  .py-page .ct-stage:has(.py-when) .py-main { height: auto; flex: none; }
+  .py-page .ct-stage:has(.py-when) .py-side { display: contents; }
+  .py-page .ct-stage:has(.py-when) .py-cal {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    width: 100%;
+    margin: calc(16 * var(--pu, 1px)) 0 0;
+  }
+  .py-page .ct-stage:has(.py-when) .py-sum {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: auto;
+    margin: 0;
+    border-left: 1px solid rgba(248, 244, 238, .16);
+    padding-left: calc(22 * var(--pu, 1px));
+  }
+}
 @media (max-width: 1023px) {
   .py-page .py-card,
   .py-page .py-kind-card,
