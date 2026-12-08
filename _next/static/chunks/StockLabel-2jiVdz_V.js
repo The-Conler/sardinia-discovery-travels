@@ -1,0 +1,1 @@
+import{i as e}from"./framework-BgSIrAUN.js";import{n as t}from"./siteLang-BMzs4Hgp.js";var n=e();function r(){return(0,n.jsx)(`span`,{className:`stock-label`,children:t()===`it`?`Foto stock, da sostituire`:`Stock photo, to be replaced`})}export{r as t};

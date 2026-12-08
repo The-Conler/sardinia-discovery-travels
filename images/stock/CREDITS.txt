@@ -1,0 +1,277 @@
+Free-license photos downloaded into the repo. Each one is a temporary stand-in.
+
+events/cavalcata.jpg
+  File:Sassari-Cavalcata-Sarda-2006.jpg
+  CC BY-SA 3.0
+  Bjørn Christian Tørrissen
+  https://commons.wikimedia.org/wiki/File:Sassari-Cavalcata-Sarda-2006.jpg
+
+events/redentore.jpg
+  File:Nuoro - Il Monte Ortobene.jpg
+  CC BY-SA 3.0
+  Max.oppo
+  https://commons.wikimedia.org/wiki/File:Nuoro_-_Il_Monte_Ortobene.jpg
+
+events/sa-sartiglia.jpg
+  File:Sartiglia cavallo con coccarde.jpg
+  CC BY 2.0
+  ezioman
+  https://commons.wikimedia.org/wiki/File:Sartiglia_cavallo_con_coccarde.jpg
+
+events/san-simplicio.jpg
+  File:Olbia - Basilica di San Simplicio (01).JPG
+  CC BY-SA 3.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Olbia_-_Basilica_di_San_Simplicio_(01).JPG
+
+events/sant-efisio.jpg
+  File:Costume tradizionale di Suni.jpg
+  CC BY 2.0
+  cristianocani
+  https://commons.wikimedia.org/wiki/File:Costume_tradizionale_di_Suni.jpg
+
+events/tempio.jpg
+  File:Carnevale di Tempio Pausania 4.jpg
+  CC BY 2.0
+  Stefano Bussolon
+  https://commons.wikimedia.org/wiki/File:Carnevale_di_Tempio_Pausania_4.jpg
+
+events/time-in-jazz.jpg
+  File:Berchidda - Panorama (02).JPG
+  CC BY-SA 4.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Berchidda_-_Panorama_(02).JPG
+
+experiences/alghero.jpg
+  File:Alghero Walls.jpg
+  Public domain
+  No machine-readable author provided. Arheo assumed (based on copyright claims).
+  https://commons.wikimedia.org/wiki/File:Alghero_Walls.jpg
+
+experiences/ardia.jpg
+  File:Santuario S.Costantino Sedilo 6 luglio 2006.jpg
+  Public domain
+  Annuale
+  https://commons.wikimedia.org/wiki/File:Santuario_S.Costantino_Sedilo_6_luglio_2006.jpg
+
+experiences/barbagia.jpg
+  File:Murals in Orgosolo 07.jpg
+  CC BY-SA 4.0
+  Daniel Ventura
+  https://commons.wikimedia.org/wiki/File:Murals_in_Orgosolo_07.jpg
+
+experiences/barumini.jpg
+  File:Nuraghe Su Nuraxi - Barumini - Sardinia - Italy - 30.jpg
+  CC BY-SA 3.0
+  Norbert Nagel
+  https://commons.wikimedia.org/wiki/File:Nuraghe_Su_Nuraxi_-_Barumini_-_Sardinia_-_Italy_-_30.jpg
+
+experiences/beekeeper.jpg
+  File:Alveare.JPG
+  CC BY-SA 2.5
+  Stefano Bertuzzi
+  https://commons.wikimedia.org/wiki/File:Alveare.JPG
+
+experiences/boat-alghero.jpg
+  File:Alghero - Capo Caccia (10).JPG
+  CC BY-SA 3.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Alghero_-_Capo_Caccia_(10).JPG
+
+experiences/boat-cagliari.jpg
+  File:Cagliari - Sella del Diavolo - Capo Sant'Elia.jpg
+  CC BY 2.0
+  cristianocani
+  https://commons.wikimedia.org/wiki/File:Cagliari_-_Sella_del_Diavolo_-_Capo_Sant%27Elia.jpg
+
+experiences/boat-corsica.jpg
+  File:Bonifacio falaise en surplomb.jpg
+  CC BY-SA 2.0
+  roberto_ferrari / Roby Ferrari / Roberto Ferrari
+  https://commons.wikimedia.org/wiki/File:Bonifacio_falaise_en_surplomb.jpg
+
+experiences/boat-tavolara.jpg
+  File:Isola di Tavolara - panoramio.jpg
+  CC BY 3.0
+  ANTONIO DAZZETTI
+  https://commons.wikimedia.org/wiki/File:Isola_di_Tavolara_-_panoramio.jpg
+
+experiences/bosa.jpg
+  File:PAESAGGIO DI BOSA (OR) - SARDEGNA.JPG
+  CC BY-SA 3.0
+  Miticoandrei96
+  https://commons.wikimedia.org/wiki/File:PAESAGGIO_DI_BOSA_(OR)_-_SARDEGNA.JPG
+
+experiences/cagliari.jpg
+  File:Cagliari bastione di Saint Remy 1900.jpg
+  Public domain
+  Unknown author Unknown author
+  https://commons.wikimedia.org/wiki/File:Cagliari_bastione_di_Saint_Remy_1900.jpg
+
+experiences/campanacci.jpg
+  File:Mamuthones-FotoBallore.jpg
+  CC BY-SA 3.0
+  R.Ballore
+  https://commons.wikimedia.org/wiki/File:Mamuthones-FotoBallore.jpg
+
+experiences/candelieri.jpg
+  File:Sassari - La Discesa dei candelieri (La Faradda).JPG
+  CC BY-SA 3.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Sassari_-_La_Discesa_dei_candelieri_(La_Faradda).JPG
+
+experiences/carnival-horse.jpg
+  File:Oristano Sa Sartiglia.jpg
+  CC BY-SA 2.0
+  Andrea Piu from Cagliari, Sardegna
+  https://commons.wikimedia.org/wiki/File:Oristano_Sa_Sartiglia.jpg
+
+experiences/castelsardo.jpg
+  File:Castelsardo, panorama (01).jpg
+  CC BY-SA 4.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Castelsardo,_panorama_(01).jpg
+
+experiences/cheese.jpg
+  File:Pecorino Sardo Cheese.jpg
+  Public domain
+  The original uploader was Frankie816 at English Wikipedia.
+  https://commons.wikimedia.org/wiki/File:Pecorino_Sardo_Cheese.jpg
+
+experiences/cooking.jpg
+  File:Culurgione.jpg
+  CC BY-SA 2.0
+  andria
+  https://commons.wikimedia.org/wiki/File:Culurgione.jpg
+
+experiences/coral.jpg
+  File:Corallo vivo.jpg
+  CC BY 2.5
+  Marco Busdraghi
+  https://commons.wikimedia.org/wiki/File:Corallo_vivo.jpg
+
+experiences/cork.jpg
+  File:Sughero TempioPausania.jpg
+  CC BY-SA 3.0
+  Alessandro Vecchi
+  https://commons.wikimedia.org/wiki/File:Sughero_TempioPausania.jpg
+
+experiences/filigree.jpg
+  File:Ciondolo sardo filigrana su coccu - amuleto scaccia malocchio piccola (1).jpg
+  CC BY-SA 4.0
+  Gioiasarda
+  https://commons.wikimedia.org/wiki/File:Ciondolo_sardo_filigrana_su_coccu_-_amuleto_scaccia_malocchio_piccola_(1).jpg
+
+experiences/four-by-four.jpg
+  File:Fuoristrada del Corpo forestale e di vigilanza ambientale della Sardegna.jpg
+  CC BY-SA 3.0
+  Gianf84
+  https://commons.wikimedia.org/wiki/File:Fuoristrada_del_Corpo_forestale_e_di_vigilanza_ambientale_della_Sardegna.jpg
+
+experiences/giants-tomb.jpg
+  File:Sassari, tomba dei giganti di Sos Laccheddos (03).jpg
+  CC BY-SA 4.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Sassari,_tomba_dei_giganti_di_Sos_Laccheddos_(03).jpg
+
+experiences/horse.jpg
+  File:Giara horses.jpg
+  CC BY-SA 4.0
+  Filippo Aroffo
+  https://commons.wikimedia.org/wiki/File:Giara_horses.jpg
+
+experiences/kayak.jpg
+  File:Kayaking (2683474447).jpg
+  CC BY 2.0
+  Tony Webster from Portland, Oregon, United States
+  https://commons.wikimedia.org/wiki/File:Kayaking_(2683474447).jpg
+
+experiences/knives.jpg
+  File:" 12 - ITALY - Arburese - coltello sardo per scuoiare bovini - skinning knife from Sardinia (Italy) 2.JPG
+  CC BY-SA 3.0 it
+  Pava
+  https://commons.wikimedia.org/wiki/File:%22_12_-_ITALY_-_Arburese_-_coltello_sardo_per_scuoiare_bovini_-_skinning_knife_from_Sardinia_(Italy)_2.JPG
+
+experiences/leather.jpg
+  File:Leather working scouts 02.JPG
+  CC BY-SA 3.0
+  Superchilum
+  https://commons.wikimedia.org/wiki/File:Leather_working_scouts_02.JPG
+
+experiences/mirto.jpg
+  File:Myrtus communis.jpg
+  Public domain
+
+  https://commons.wikimedia.org/wiki/File:Myrtus_communis.jpg
+
+experiences/nora.jpg
+  File:Archaeological site Nora - Pula - Sardinia - Italy - 15.jpg
+  CC BY-SA 3.0
+  Norbert Nagel
+  https://commons.wikimedia.org/wiki/File:Archaeological_site_Nora_-_Pula_-_Sardinia_-_Italy_-_15.jpg
+
+experiences/oil.jpg
+  File:Sa Medada farmhouse and olive grove path, Jerzu, Sardinia.jpg
+  CC BY-SA 4.0
+  Fondazione Terra Humana ETS
+  https://commons.wikimedia.org/wiki/File:Sa_Medada_farmhouse_and_olive_grove_path,_Jerzu,_Sardinia.jpg
+
+experiences/porto-flavia.jpg
+  File:44 Sonnenuntergang-Masua-Minen-Pan-di-Zucchero-Porto-Flavia-Iglesias-Sardinien-Italien.jpg
+  CC BY-SA 4.0
+  DeeJay05
+  https://commons.wikimedia.org/wiki/File:44_Sonnenuntergang-Masua-Minen-Pan-di-Zucchero-Porto-Flavia-Iglesias-Sardinien-Italien.jpg
+
+experiences/san-pantaleo.jpg
+  File:San Pantaleo Massiv.jpg
+  CC0
+  Ökologix
+  https://commons.wikimedia.org/wiki/File:San_Pantaleo_Massiv.jpg
+
+experiences/shepherd.jpg
+  File:Pecore a Su Gologone.jpg
+  CC BY-SA 4.0
+  Elena Marangoni
+  https://commons.wikimedia.org/wiki/File:Pecore_a_Su_Gologone.jpg
+
+experiences/trekking.jpg
+  File:Gola di Gorropu 01.jpg
+  CC BY 4.0
+  Unukorno
+  https://commons.wikimedia.org/wiki/File:Gola_di_Gorropu_01.jpg
+
+experiences/wine.jpg
+  File:Il MIO vigneto (sx Pineta Banari- centro Monte Santu. dx Monte Pelau) - panoramio.jpg
+  CC BY-SA 3.0
+  fadda domenico ange…
+  https://commons.wikimedia.org/wiki/File:Il_MIO_vigneto_(sx_Pineta_Banari-_centro_Monte_Santu._dx_Monte_Pelau)_-_panoramio.jpg
+
+packages/barbastra-mtb.jpg
+  File:Mountain bike track, Glentress Forest - geograph.org.uk - 2869756.jpg
+  CC BY-SA 2.0
+  Richard Webb
+  https://commons.wikimedia.org/wiki/File:Mountain_bike_track,_Glentress_Forest_-_geograph.org.uk_-_2869756.jpg
+
+packages/hike-and-history.jpg
+  File:Romanzesu-1.jpg
+  CC BY-SA 3.0
+  Superbass
+  https://commons.wikimedia.org/wiki/File:Romanzesu-1.jpg
+
+packages/sardinia-hiking.jpg
+  File:Cala Goloritze o.jpg
+  CC BY 2.0
+  delaere
+  https://commons.wikimedia.org/wiki/File:Cala_Goloritze_o.jpg
+
+plan/benessere.jpg
+  File:Sardara - Terme romane (01).jpg
+  CC BY-SA 4.0
+  Gianni Careddu
+  https://commons.wikimedia.org/wiki/File:Sardara_-_Terme_romane_(01).jpg
+
+plan/guide.jpg
+  File:Gola di Gorropu 03.jpg
+  CC BY 4.0
+  Unukorno
+  https://commons.wikimedia.org/wiki/File:Gola_di_Gorropu_03.jpg
