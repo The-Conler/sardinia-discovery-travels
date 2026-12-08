@@ -199,23 +199,34 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
   );
 }
 
+function ArriveIcon({ name }: { name: "plane" | "ferry" | "pin" | "bus" | "return" | "car" | "none" }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (name === "ferry") return <svg {...p}><path d="M4 15.5 6 10h12l2 5.5" /><path d="M4 18h16M7 10V7h6l3 3" /><path d="M8 18c.6 1 1.4 1 2 0s1.4-1 2 0 1.4 1 2 0 1.4-1 2 0" /></svg>;
+  if (name === "pin") return <svg {...p}><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="12" cy="11" r="1.8" /></svg>;
+  if (name === "bus") return <svg {...p}><rect x="4" y="5" width="16" height="11" rx="2" /><path d="M4 12h16M8 16v2M16 16v2" /><circle cx="8" cy="14" r=".8" /><circle cx="16" cy="14" r=".8" /></svg>;
+  if (name === "return") return <svg {...p}><path d="M7 7h9a4 4 0 0 1 0 8H8" /><path d="M10 12 7 15l3 3M17 17H8a4 4 0 0 1 0-8h8" /><path d="m14 6 3 3-3 3" /></svg>;
+  if (name === "car") return <svg {...p}><path d="M5 16V11l2-5h10l2 5v5" /><path d="M4 16h16M7 16v2M17 16v2" /><circle cx="8" cy="13.5" r=".8" /><circle cx="16" cy="13.5" r=".8" /></svg>;
+  if (name === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
+  return <svg {...p}><path d="M3 14 12 4l9 10" /><path d="M8 13.5h8M10 13.5 12 18l2-4.5" /></svg>;
+}
+
 /** Full holiday and weekend only. Remove this component and the "arrival" id to drop the step. */
 export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
   const it = lang === "it";
   return (
     <Split
-      main={<>
+      main={<div className="py-arrive">
         <Head title={it ? "Arrivo" : "Arrival"} sub={it ? "Dove arrivi, e se ti serve un transfer." : "Where you land, and whether you need a transfer."} />
         <GroupLabel>{it ? "Punto di arrivo" : "Arrival point"}</GroupLabel>
-        <div className="py-cards cols-3">
-          {ARRIVALS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.arrivalPoint === item.id} onClick={() => patch({ arrivalPoint: item.id })} />)}
+        <div className="py-cards py-arrive-points cols-3">
+          {ARRIVALS.map((item) => <ChoiceCard key={item.id} icon={<ArriveIcon name={item.id === "sv_ports" ? "ferry" : item.id === "here" ? "pin" : "plane"} />} title={label(item, lang)} selected={plan.arrivalPoint === item.id} onClick={() => patch({ arrivalPoint: item.id })} />)}
         </div>
         <GroupLabel>Transfer</GroupLabel>
-        <div className="py-cards cols-2">
-          {TRANSFERS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.transfer === item.id} onClick={() => patch({ transfer: item.id })} />)}
+        <div className="py-cards py-arrive-go cols-2">
+          {TRANSFERS.map((item) => <ChoiceCard key={item.id} icon={<ArriveIcon name={item.id === "trasferimento_singolo" ? "bus" : item.id === "andata_ritorno" ? "return" : item.id === "noleggio_conducente" ? "car" : "none"} />} title={label(item, lang)} selected={plan.transfer === item.id} onClick={() => patch({ transfer: item.id })} />)}
         </div>
-      </>}
-      side={<Summary kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo arrivo." : "Your arrival."} rows={[
+      </div>}
+      side={<Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo arrivo." : "Your arrival."} rows={[
         { label: it ? "Punto di arrivo" : "Arrival point", value: plan.arrivalPoint ? label(ARRIVALS.find((item) => item.id === plan.arrivalPoint)!, lang) : blank },
         { label: "Transfer", value: plan.transfer ? label(TRANSFERS.find((item) => item.id === plan.transfer)!, lang) : blank },
       ]} />}

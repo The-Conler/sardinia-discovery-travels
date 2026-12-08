@@ -13,15 +13,16 @@ export function Split({ main, side }: { main: ReactNode; side: ReactNode }) {
   );
 }
 
-export function Summary({ kicker, title, rows, note, hero }: {
+export function Summary({ kicker, title, rows, note, hero, className }: {
   kicker: string;
   title: string;
   rows: { label: string; value: string }[];
   note?: string;
   hero?: string;
+  className?: string;
 }) {
   return (
-    <div className="py-sum">
+    <div className={`py-sum${className ? ` ${className}` : ""}`}>
       <p className="py-sum-kicker">{kicker}</p>
       <h2 className="py-sum-title">{title}</h2>
       {hero ? <p className="py-sum-hero">{hero}</p> : null}
