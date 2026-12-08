@@ -1,0 +1,19 @@
+Placeholders for the Blue Zone page. Swap the files; keep these names.
+
+hero.jpg
+  Supramonte visto da Orgosolo, Dino Michelini
+  https://commons.wikimedia.org/wiki/File:Supramonte_visto_da_Orgosolo.jpg
+  CC BY 3.0
+
+longevity.jpg
+  Unsplash, free to use under the Unsplash License
+  https://unsplash.com/photos/1566616213894-2d4e1baee5d8
+
+territory.jpg
+  Orgosolo, Province of Nuoro, Sardinia, trolvag
+  https://commons.wikimedia.org/wiki/File:Orgosolo,_Province_of_Nuoro,_Sardinia,_Italy_-_panoramio.jpg
+  CC BY-SA 3.0
+
+close.jpg
+  Unsplash, free to use under the Unsplash License
+  https://unsplash.com/photos/1509440159596-0249088772ff
