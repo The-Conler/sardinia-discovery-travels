@@ -234,15 +234,23 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
   );
 }
 
+function StayIcon({ id }: { id: string }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
+  if (id === "hs_pool") return <svg {...p}><path d="M4 16c1.5-1.2 2.5-1.2 4 0s2.5 1.2 4 0 2.5-1.2 4 0 2.5 1.2 4 0" /></svg>;
+  if (id === "hs_pets") return <svg {...p}><circle cx="6.5" cy="9" r="1.4" /><circle cx="10" cy="6.5" r="1.4" /><circle cx="14" cy="6.5" r="1.4" /><circle cx="17.5" cy="9" r="1.4" /><path d="M8.2 14c.6-1.5 2-2.4 3.8-2.4s3.2.9 3.8 2.4c.4 1.2.2 2.8-1.3 3.8-1 .6-1.6.8-2.5.8s-1.5-.2-2.5-.8c-1.5-1-1.7-2.6-1.3-3.8Z" /></svg>;
+  return <svg {...p}><path d="M4 11 12 4l8 7" /><path d="M7 10.5V19h10v-8.5" /></svg>;
+}
+
 /** Full holiday and weekend only. Remove this component and the "stay" id to drop the step. */
 export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
   return (
     <Split
-      main={<>
+      main={<div className="py-stay">
         <Head title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
-        <div className="py-cards cols-3">
-          {STAYS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => patch({ stay: item.id })} />)}
+        <div className="py-cards py-stay-types cols-3">
+          {STAYS.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => patch({ stay: item.id })} />)}
         </div>
         {plan.stay && plan.stay !== "none" && <>
           <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
@@ -250,12 +258,12 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
             <Counter label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
           </div>
           <GroupLabel>{it ? "Preferenze" : "Wishes"}</GroupLabel>
-          <div className="py-cards cols-3">
-            {WISHES.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
+          <div className="py-cards py-stay-wishes cols-3">
+            {WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
           </div>
         </>}
-      </>}
-      side={<Summary kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+      </div>}
+      side={<Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
         { label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
         { label: it ? "Camere" : "Rooms", value: plan.rooms || blank },
         { label: it ? "Preferenze" : "Wishes", value: joinLabels(plan.wishes, WISHES, lang, blank) },
@@ -566,13 +574,13 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
   ];
   return (
     <Split
-      main={<>
+      main={<div className="py-budget">
         <Head title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
         <div className="py-pair">
           <div>
             <GroupLabel>Budget</GroupLabel>
             <div className="py-cards cols-2">
-              {bases.map((item) => <ChoiceCard key={item.id} title={item.title} selected={plan.budgetScope === item.id} onClick={() => patch({ budgetScope: item.id })} />)}
+              {bases.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={item.title} selected={plan.budgetScope === item.id} onClick={() => patch({ budgetScope: item.id })} />)}
             </div>
           </div>
           <div>
@@ -584,35 +592,36 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
             </div>
           </div>
         </div>
-        <div className="py-pair">
+        <div className="py-budget-split">
           <div>
             <GroupLabel>{it ? "Cosa comprende" : "What it includes"}</GroupLabel>
             <div className="py-chips">
               {INCLUDES.map((item) => {
                 const on = plan.includes.includes(item.id);
-                return <Chip key={item.id} multi selected={on} onClick={() => toggle("includes", item.id)}>{label(item, lang)}</Chip>;
+                return <Chip key={item.id} multi selected={on} onClick={() => toggle("includes", item.id)}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>;
               })}
             </div>
           </div>
+          <span className="py-vdiv" aria-hidden="true" />
           <div>
             <GroupLabel>{it ? "Occasione" : "Occasion"}</GroupLabel>
             <div className="py-chips">
-              {OCCASIONS.map((item) => <Chip key={item.id} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })}>{label(item, lang)}</Chip>)}
+              {OCCASIONS.map((item) => <Chip key={item.id} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>)}
             </div>
           </div>
         </div>
         <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
-        <textarea className="py-notes" rows={4} value={plan.notes} placeholder={it ? "Raccontaci eventuali esigenze, interessi o richieste particolari…" : "Tell us about any needs, interests or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
+        <textarea className="py-notes" rows={2} value={plan.notes} placeholder={it ? "Raccontaci eventuali esigenze, interessi o richieste particolari…" : "Tell us about any needs, interests or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
         <GroupLabel>{it ? "I tuoi contatti" : "Your contact details"}</GroupLabel>
         <div className="py-fields">
-          <label>{it ? "Nome" : "Name"}<input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></label>
-          <label>Email<input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></label>
-          <label>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}<input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></label>
-          <label>{it ? "Paese" : "Country"}<input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></label>
+          <label className="py-field"><span>{it ? "Nome" : "Name"}</span><span className="py-field-box"><BudgetIcon id="name" /><input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></span></label>
+          <label className="py-field"><span>Email</span><span className="py-field-box"><BudgetIcon id="email" /><input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></span></label>
+          <label className="py-field"><span>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}</span><span className="py-field-box"><BudgetIcon id="phone" /><input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></span></label>
+          <label className="py-field"><span>{it ? "Paese" : "Country"}</span><span className="py-field-box"><BudgetIcon id="country" /><input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></span></label>
         </div>
         <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
         <div className="py-chips">
-          {CHANNELS.map((item) => <Chip key={item.id} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })}>{label(item, lang)}</Chip>)}
+          {CHANNELS.map((item) => <Chip key={item.id} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>)}
         </div>
         <label className="py-check">
           <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
@@ -620,19 +629,38 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
             ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
             : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
         </label>
-      </>}
+      </div>}
       side={<Summary
+        className="is-fit is-icons"
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "La tua richiesta" : "Your request"}
         rows={[
-          { label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
-          { label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
-          { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
-          { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
+          { icon: <BudgetIcon id="person" />, label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
+          { icon: <BudgetIcon id="stay" />, label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
+          { icon: <BudgetIcon id="none" />, label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
+          { icon: <BudgetIcon id="email" />, label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
         ]}
         note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."}
       />}
     />
   );
+}
+
+function BudgetIcon({ id }: { id: string }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (id === "per_experience") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="m14.5 9.5-5 5M9.5 9.5h5v5" /></svg>;
+  if (id === "stay") return <svg {...p}><path d="M4 11 12 4l8 7" /><path d="M7 10.5V19h10v-8.5" /></svg>;
+  if (id === "experiences") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="m14.8 9.2-1.3 4.3-4.3 1.3 1.3-4.3z" /></svg>;
+  if (id === "transport") return <svg {...p}><rect x="4" y="6" width="16" height="10" rx="2" /><path d="M4 11h16" /></svg>;
+  if (id === "honeymoon") return <svg {...p}><path d="M12 19s-6-3.6-6-8a3.4 3.4 0 0 1 6-2 3.4 3.4 0 0 1 6 2c0 4.4-6 8-6 8Z" /></svg>;
+  if (id === "birthday") return <svg {...p}><rect x="4" y="10" width="16" height="9" rx="1.5" /><path d="M4 14h16M12 10V6M12 6c.8-1.2 2-1.2 2 0" /></svg>;
+  if (id === "anniversary") return <svg {...p}><path d="M8 14 12 4l4 10M7 18h10" /></svg>;
+  if (id === "business") return <svg {...p}><rect x="3" y="8" width="18" height="11" rx="2" /><path d="M9 8V6h6v2" /></svg>;
+  if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
+  if (id === "email") return <svg {...p}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="m4 7 8 6 8-6" /></svg>;
+  if (id === "phone" || id === "whatsapp") return <svg {...p}><path d="M8 4h3l1 4-2 1a12 12 0 0 0 5 5l1-2 4 1v3a2 2 0 0 1-2 2A14 14 0 0 1 6 6a2 2 0 0 1 2-2Z" /></svg>;
+  if (id === "name") return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 17.8V19" /></svg>;
+  if (id === "country") return <svg {...p}><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="12" cy="11" r="1.6" /></svg>;
+  return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 17.8V19" /></svg>;
 }
 
