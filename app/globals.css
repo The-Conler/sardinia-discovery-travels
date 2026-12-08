@@ -5200,6 +5200,33 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   color: rgba(244, 239, 230, 0.45);
 }
 
+.trip-when { position: relative; }
+.trip-when-btn {
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #f6f1e8;
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+.trip-when-btn.is-empty { color: rgba(244, 239, 230, 0.45); }
+.trip-when-pop {
+  --pu: 1px;
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: min(340px, calc(100vw - 32px));
+}
+.trip-when-pop .py-cal { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+
+@media (max-width: 860px) {
+  .trip-when-pop { width: min(340px, calc(100vw - 32px)); }
+}
+
 .hero-section .trip-plan .trip-search-button {
   padding: 0 18px;
   white-space: nowrap;

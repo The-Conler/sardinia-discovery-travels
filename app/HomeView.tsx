@@ -11,6 +11,8 @@ import { CinematicHero } from "./CinematicHero";
 import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { readSiteLang, writeSiteLang } from "./siteLang";
+import { Calendar, formatDay } from "./plan-your-trip/configurator";
+import "./plan-your-trip/plan.css";
 
 declare global {
   interface Window {
@@ -147,6 +149,11 @@ export function HomeView() {
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [tripKind, setTripKind] = useState("");
+  const [whenOpen, setWhenOpen] = useState(false);
+  const [whenStart, setWhenStart] = useState("");
+  const [whenEnd, setWhenEnd] = useState("");
+  const whenRef = useRef<HTMLDivElement | null>(null);
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuOrigin, setMenuOrigin] = useState<CSSProperties>({});
   const closeTimer = useRef<number | null>(null);
@@ -155,6 +162,22 @@ export function HomeView() {
   const serviceRailRef = useRef<HTMLDivElement | null>(null);
   const serviceRailReturnTimer = useRef<number | null>(null);
   const isServiceRailHeld = useRef(false);
+
+  useEffect(() => {
+    if (!whenOpen) return;
+    const close = (event: MouseEvent) => {
+      if (!whenRef.current?.contains(event.target as Node)) setWhenOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setWhenOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [whenOpen]);
 
   useEffect(() => {
     const code = readSiteLang();
@@ -897,16 +920,29 @@ export function HomeView() {
             <div className="trip-plan-kind" role="radiogroup" aria-label={selectedLanguage.code === "it" ? "Cosa stai organizzando?" : "What are you planning?"}>
               {PLAN_KINDS.map((item) => (
                 <label className="trip-plan-choice" key={item.id}>
-                  <input type="radio" name="kind" value={item.id} />
+                  <input type="radio" name="kind" value={item.id} checked={tripKind === item.id} onChange={() => {
+                    setTripKind(item.id);
+                    if (item.id === "experience") setWhenEnd("");
+                  }} />
                   <span>{selectedLanguage.code === "it" ? item.it : item.en}</span>
                 </label>
               ))}
             </div>
             <div className="trip-plan-row">
-              <label className="trip-field">
-                <span className="trip-field-label">{selectedLanguage.code === "it" ? "Quando" : "When"}</span>
-                <input name="when" autoComplete="off" placeholder={selectedLanguage.code === "it" ? "Mese, date o flessibile" : "Month, dates or flexible"} />
-              </label>
+              <WhenField
+                lang={selectedLanguage.code === "it" ? "it" : "en"}
+                range={tripKind !== "experience"}
+                open={whenOpen}
+                setOpen={setWhenOpen}
+                start={whenStart}
+                end={whenEnd}
+                boxRef={whenRef}
+                onChange={(start, end) => {
+                  setWhenStart(start);
+                  setWhenEnd(tripKind === "experience" ? "" : end);
+                  if (tripKind === "experience" ? start : end) setWhenOpen(false);
+                }}
+              />
               <label className="trip-field">
                 <span className="trip-field-label">{selectedLanguage.code === "it" ? "Persone" : "People"}</span>
                 <input name="people" type="number" min={1} inputMode="numeric" placeholder={selectedLanguage.code === "it" ? "Numero" : "Number"} />
@@ -1057,6 +1093,37 @@ function NavButton({
       <span>{label}</span>
       <span className="chevron" aria-hidden="true" />
     </button>
+  );
+}
+
+function WhenField({ lang, range, open, setOpen, start, end, onChange, boxRef }: {
+  lang: "en" | "it";
+  range: boolean;
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  start: string;
+  end: string;
+  onChange: (start: string, end: string) => void;
+  boxRef: { current: HTMLDivElement | null };
+}) {
+  const it = lang === "it";
+  const text = start
+    ? end && range ? `${formatDay(start, lang)} – ${formatDay(end, lang)}` : formatDay(start, lang)
+    : "";
+  const value = start && range && end ? `${start}/${end}` : start;
+  return (
+    <div className="trip-field trip-when" ref={boxRef}>
+      <span className="trip-field-label">{it ? "Quando" : "When"}</span>
+      <button type="button" className={`trip-when-btn${text ? "" : " is-empty"}`} aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(!open)}>
+        {text || (it ? "Mese, date o flessibile" : "Month, dates or flexible")}
+      </button>
+      <input type="hidden" name="when" value={value} />
+      {open ? (
+        <div className="trip-when-pop" role="dialog" aria-label={it ? "Scegli le date" : "Choose the dates"}>
+          <Calendar lang={lang} mode={range ? "range" : "single"} start={start} end={range ? end : ""} onChange={onChange} />
+        </div>
+      ) : null}
+    </div>
   );
 }
 
