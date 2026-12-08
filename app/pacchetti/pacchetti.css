@@ -1643,6 +1643,7 @@ body:has(.pk-detail) { background: #161412; }
   text-decoration: none;
   white-space: nowrap;
 }
+.pk-slidehero-btn span { margin-left: .4em; }
 .pk-slidehero-btn.is-fill { border: 1px solid #f8f4ee; background: #f8f4ee; color: #1f1d1c; }
 .pk-slidehero-btn.is-line { border: 1px solid rgba(255, 255, 255, 0.72); background: transparent; color: #fff; }
 .pk-slidehero-btn.is-line:hover,
