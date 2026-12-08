@@ -5,6 +5,7 @@ import { PK } from "./copy";
 import { THEMES, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
+import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -59,6 +60,9 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
   const [open, setOpen] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
+  const hikes = copy.days.map((day) => parseDayHike(day.text));
+  const activeHike = open != null ? hikes[open] ?? null : null;
+  const anyHike = hikes.some(Boolean);
 
   useEffect(() => {
     try { setSaved(window.localStorage.getItem(`sdt-pkg-${pkg.slug}`) === "1"); } catch { /* ignore */ }
@@ -117,11 +121,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       </div>
 
       {tab === "itinerary" && (
-        <div className="pkd-split">
+        <div className={`pkd-split${anyHike ? "" : " is-full"}`}>
           <ol className="pkd-days">
             {copy.days.map((day, index) => {
               const parts = splitDay(day.title);
               const on = open === index;
+              const hike = hikes[index];
+              const chunks = on && hike ? splitAtDistanceLine(day.text) : null;
               return (
                 <li key={`${day.title}-${index}`} className={on ? "is-open" : ""}>
                   <div className="pkd-daymark">
@@ -129,26 +135,28 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                     {parts.date ? <small>{parts.date}</small> : null}
                   </div>
                   <span className="pkd-dot" aria-hidden="true" />
-                  <div className="pkd-daybody">
+                  <div className="pkd-daycopy">
                     {parts.heading ? <strong>{parts.heading}</strong> : null}
-                    <p className={on ? "is-open" : ""}>{day.text}</p>
+                    {chunks ? <p className="is-open">{chunks.lead}</p> : <p className={on ? "is-open" : ""}>{day.text}</p>}
                   </div>
                   <button type="button" className="pkd-dayopen" aria-expanded={on} aria-label={parts.heading || parts.date || t.day(index + 1)} onClick={() => setOpen(on ? null : index)}>
                     <Icon name="chevron" />
                   </button>
+                  {chunks && hike ? (
+                    <div className="pkd-elev pkd-elev--in">
+                      <HikeViz profile={hike} lang={lang} uid={`day-${index}`} />
+                    </div>
+                  ) : null}
+                  {chunks?.rest ? <p className="pkd-dayrest is-open">{chunks.rest}</p> : null}
                 </li>
               );
             })}
           </ol>
-          <aside className="pkd-card">
-            <div className={`pkd-card-photo${image ? "" : " is-empty"}`}>
-              {image ? <img src={image} alt="" /> : null}
-            </div>
-            <div className="pkd-card-copy">
-              <p>{copy.intro}</p>
-              <a href={requestHref} aria-label={t.request}><Icon name="arrow" /></a>
-            </div>
-          </aside>
+          {anyHike ? (
+            <aside className="pkd-elev-side" aria-label={lang === "it" ? "Profilo altimetrico" : "Elevation profile"}>
+              {activeHike ? <HikeViz profile={activeHike} lang={lang} uid="side" /> : null}
+            </aside>
+          ) : null}
         </div>
       )}
 
