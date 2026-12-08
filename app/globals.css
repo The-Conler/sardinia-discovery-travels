@@ -2604,7 +2604,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .site-footer-left p {
   max-width: 520px;
   margin: 0 0 26px;
-  color: #888888;
+  color: rgba(248, 244, 238, 0.78);
   font-size: clamp(0.72rem, 0.662rem + calc(0.252 * var(--vw)), 0.922rem);
   line-height: 1.5;
 }

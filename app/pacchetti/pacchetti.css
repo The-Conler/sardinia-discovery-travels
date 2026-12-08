@@ -1204,10 +1204,18 @@ body:has(.pk-detail) { background: #161412; }
 .pk-page .button-02:hover .inner,
 .pk-detail .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
 /* The request pill's label is centred. Shrinking the inner clips the first and last letters. Keep the full label and leave room for the arrow circle. */
-.pk-detail .pkd-actions .button-02 { overflow: visible; }
+.pk-detail .pkd-actions .button-02 { overflow: visible; color: #1f1d1c; }
+.pk-detail .pkd-actions .button-02 .inner,
+.pk-detail .pkd-actions .button-02 .circle { color: #1f1d1c; background-color: #f8f4ee; }
+.pk-detail .pkd-actions .button-02 .circle { z-index: 2; }
+.pk-detail .pkd-actions .button-02 .inner {
+  width: auto;
+  padding-left: calc(22 * var(--pu));
+  padding-right: calc(22 * var(--pu));
+}
 .pk-detail .pkd-actions .button-02:hover .inner {
-  width: max-content;
-  padding-right: calc(60 * var(--pu));
+  width: auto;
+  padding-right: calc(62 * var(--pu));
 }
 .pk-deal .arrow_link,
 .pk-actions .arrow_link {
@@ -1852,9 +1860,13 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-hero, .pkd-split { grid-template-columns: 1fr; }
   .pkd-intro h1 { font-size: calc(34 * var(--pu)); }
   .pkd-elev-side { display: none; }
-  .pkd-days > li { --daycol: 8.8em; grid-template-columns: var(--daycol) calc(14 * var(--pu)) minmax(0, 1fr) calc(36 * var(--pu)); gap: calc(8 * var(--pu)); }
-  .pkd-days > li::before { left: calc(var(--daycol) + 6 * var(--pu)); }
+  .pkd-days > li { --daycol: 8.8em; grid-template-columns: var(--daycol) calc(14 * var(--pu)) minmax(0, 1fr) calc(36 * var(--pu)); gap: calc(8 * var(--pu)); padding-left: 10px; }
+  .pkd-days > li::before { left: calc(var(--daycol) + 16px); }
   .pkd-daymark span { letter-spacing: 0.04em; }
+  .pkd-tabbar { gap: 0; }
+  .pkd-tablist { flex: 1 1 auto; gap: 6px; padding-inline: 0; overflow: visible; }
+  .pkd-tab { flex: 1 1 0; min-width: 0; height: 36px; padding: 0 8px; font-size: 12px; text-align: center; }
+  .pkd-tabrule { display: none; }
   .pkd-days > li .pkd-dayanswer { grid-column: 1 / -1; grid-row: 2; }
   .pkd-dayanswer .pkd-dayrest { margin-left: calc(var(--daycol) + 14 * var(--pu) + 16 * var(--pu)); margin-right: calc(8 * var(--pu)); }
   .pkd-days > li .pkd-elev--in { position: relative; z-index: 1; margin: calc(8 * var(--pu)) 0 calc(12 * var(--pu)); background: #161412; }

@@ -274,10 +274,19 @@ export function PlanView() {
     setError("");
     setDir(flow.indexOf(next) < index ? -1 : 1);
     setStep(next);
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (smoother) smoother.scrollTo(0, true);
-    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const toTop = () => {
+      const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
+      if (smoother) smoother.scrollTo(0, false);
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+    };
+    toTop();
+    const frame = requestAnimationFrame(toTop);
+    return () => cancelAnimationFrame(frame);
+  }, [step]);
 
   const forward = async () => {
     const message = problem();

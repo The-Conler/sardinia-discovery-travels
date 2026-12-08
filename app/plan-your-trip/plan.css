@@ -291,7 +291,10 @@
   white-space: nowrap;
 }
 /* Clear the fixed header and the fixed action bar, including the phone safe area. */
-.py-page .ct-wizard { padding-bottom: calc(200px + env(safe-area-inset-bottom)); }
+.py-page .ct-wizard {
+  padding-top: 420px;
+  padding-bottom: calc(200px + env(safe-area-inset-bottom));
+}
 .py-page .ct-count,
 .py-page .ct-title,
 .py-page .py-sum,
@@ -313,7 +316,13 @@ html:has(.py-page) {
   scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 @media (max-width: 1023px) {
-  .py-page .ct-wizard { padding-top: 176px; }
+  .py-page .ct-wizard { padding-top: 200px; }
+}
+/* The top header is transparent. On this page give it the same dark backdrop as the scrolled pill, so text that passes under it while scrolling stays readable. */
+body:has(.py-page) .travel-header.is-top .nav-pill {
+  background: rgba(9, 4, 3, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
 }
 /* The menu backdrop is too light to hide the wizard bar. Darken it on this page, and hide the bar while the menu is open. */
 body:has(.ct-bar.py-bar) .site-menu-overlay.is-open .site-menu-backdrop { background: rgba(8, 5, 4, 0.92); }
