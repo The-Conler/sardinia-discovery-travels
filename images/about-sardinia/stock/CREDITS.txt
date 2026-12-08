@@ -1,0 +1,56 @@
+Placeholders for /about-sardinia/. Swap a file; keep the name.
+
+hero.jpg
+  Baunei-Guglia di Cala Goloritzé.jpg
+  CC BY 2.5
+  fotografia di Rosanna C.
+
+discover.jpg
+  Orgosolo, Province of Nuoro, Sardinia, Italy - panoramio.jpg
+  CC BY-SA 3.0
+  trolvag
+
+pace-car.jpg
+  Sar03Barbagia1.jpg
+  CC BY-SA 3.0
+  Ziegler175
+
+pace-transfer.jpg
+  Castelsardo.jpg
+  CC BY-SA 3.0
+  David Piras
+
+pace-public.jpg
+  Alghero - panoramio.jpg
+  CC BY-SA 3.0
+  Carlo Pelagalli
+
+pace-wheels.jpg
+  Supramonte di Orgosolo.JPG
+  CC BY-SA 3.0
+  Max.oppo
+
+island-maddalena.jpg
+  Cala Francese.jpg
+  CC BY-SA 4.0
+  TomStoneMaster
+
+island-asinara.jpg
+  2024-10-06 Asinara 01.jpg
+  CC BY 4.0
+  Alexkom000
+
+island-tavolara.jpg
+  07026 Olbia, Province of Olbia-Tempio, Italy - panoramio (1).jpg
+  CC BY 3.0
+  goldpicasa
+
+island-carloforte.jpg
+  Carloforte.jpg
+  Public domain
+  User:Yoruno
+
+island-sant-antioco.jpg
+  La Maddalena - Isola di Budelli (01).JPG
+  CC BY-SA 3.0
+  Gianni Careddu
