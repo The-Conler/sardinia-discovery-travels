@@ -22,6 +22,31 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
+type FactIcon = "calendar" | "moon" | "people";
+
+function groupNote(notes: string[] | undefined) {
+  return notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
+}
+
+/** Dates, duration and group, and only when that package already has the value. */
+function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
+  const copy = pkg[lang];
+  const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
+  const group = groupNote(copy.notes);
+  const rows: { icon: FactIcon; text: string }[] = [];
+  if (dates.length) rows.push({ icon: "calendar", text: dates.join(" · ") });
+  if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: PK[lang].nights(pkg.days, pkg.nights) });
+  if (group) rows.push({ icon: "people", text: group });
+  return rows;
+}
+
+function FactIcon({ name }: { name: FactIcon }) {
+  const svg = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
+  if (name === "moon") return <svg {...svg}><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z" /></svg>;
+  return <svg {...svg}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+}
+
 type Split = { chars: Element[]; words: Element[]; lines: Element[]; revert: () => void };
 type Gsap = {
   timeline: (opts?: object) => {
@@ -56,27 +81,7 @@ export function PackageHero({
   const [reveal, setReveal] = useState(false);
   const [prog, setProg] = useState({ key: 0, delay: "0s" });
   const [motionOk, setMotionOk] = useState(true);
-  const cursorRef = useRef<HTMLDivElement>(null);
-  const aim = useRef({ x: 0, y: 0, on: false });
-  const spot = useRef({ x: 0, y: 0 });
-  const [cursorOn, setCursorOn] = useState(false);
   openRef.current = false;
-
-  useEffect(() => {
-    let frame = 0;
-    const loop = () => {
-      const el = cursorRef.current;
-      if (el) {
-        spot.current.x += (aim.current.x - spot.current.x) * 0.22;
-        spot.current.y += (aim.current.y - spot.current.y) * 0.22;
-        el.style.left = `${spot.current.x}px`;
-        el.style.top = `${spot.current.y}px`;
-      }
-      frame = requestAnimationFrame(loop);
-    };
-    frame = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(frame);
-  }, []);
   const reduced = useRef(false);
   const slideToken = gen.current;
 
@@ -194,31 +199,6 @@ export function PackageHero({
     go((index + 1) % slides.length, false);
   };
 
-  const hideCursor = () => {
-    aim.current.on = false;
-    setCursorOn(false);
-  };
-  const onMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
-    const fine = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
-    const target = event.target as HTMLElement;
-    if (!fine || openRef.current || target.closest("a, button, .pk-slidehero-switcher, .pk-slidehero-meter, .pk-slidehero-explore")) {
-      hideCursor();
-      return;
-    }
-    const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / zoom;
-    const y = (event.clientY - rect.top) / zoom;
-    if (!aim.current.on) {
-      spot.current.x = x;
-      spot.current.y = y;
-    }
-    aim.current.x = x;
-    aim.current.y = y;
-    aim.current.on = true;
-    setCursorOn(true);
-  };
-
   const onHeroClick = (event: ReactMouseEvent<HTMLElement>) => {
     const target = event.target as HTMLElement;
     if (target.closest("a, button")) return;
@@ -228,13 +208,11 @@ export function PackageHero({
   return (
     <section
       ref={root}
-      className={`pk-slidehero${cursorOn ? " is-cursor" : ""}`}
+      className="pk-slidehero"
       aria-roledescription="carousel"
       aria-label={t.nav}
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
-      onMouseMove={onMouseMove}
-      onMouseLeave={hideCursor}
       onClick={onHeroClick}
     >
       <div className="pk-slidehero-media" aria-hidden="true">
@@ -256,47 +234,45 @@ export function PackageHero({
       </div>
       <div className="pk-slidehero-shade" aria-hidden="true" />
       <div className="pk-slidehero-ui">
-        <div className="pk-slidehero-titlewrap">
+        <div className="pk-slidehero-meter">
+          <p className="pk-slidehero-count" aria-hidden="true">
+            <span>{pad(index + 1)}</span>
+            <span className="pk-slidehero-count-muted"> — {total}</span>
+          </p>
+          <div className="pk-slidehero-segs" aria-hidden="true">
+            {slides.map((pkg, i) => (
+              <span key={pkg.slug} className={i === index ? "is-on" : ""}>
+                {i === index ? (
+                  motionOk ? (
+                    <i key={prog.key} style={{ animationDelay: prog.delay }} onAnimationEnd={advance} />
+                  ) : <i className="is-full" />
+                ) : null}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="pk-slidehero-copy">
+          <p className="pk-slidehero-kicker">{t.heroEyebrow}</p>
           <div className="pk-slidehero-titles">
             {previous ? (
               <p className="pk-slidehero-title is-out" aria-hidden="true">{copyOf(previous).title}</p>
             ) : null}
             <h1 className="pk-slidehero-title is-in" key={`${current.slug}-${lang}`}>{copyOf(current).title}</h1>
           </div>
-          <div className="pk-slidehero-meter">
-            <p className="pk-slidehero-count" aria-hidden="true">
-              <span>{pad(index + 1)}</span>
-              <span className="pk-slidehero-count-muted"> — {total}</span>
-            </p>
-            <div className="pk-slidehero-segs" aria-hidden="true">
-              {slides.map((pkg, i) => (
-                <span key={pkg.slug} className={i === index ? "is-on" : ""}>
-                  {i === index ? (
-                    motionOk ? (
-                      <i key={prog.key} style={{ animationDelay: prog.delay }} onAnimationEnd={advance} />
-                    ) : <i className="is-full" />
-                  ) : null}
-                </span>
+          <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
+          {heroFacts(current, lang).length > 0 ? (
+            <ul className="pk-slidehero-meta">
+              {heroFacts(current, lang).map((fact) => (
+                <li key={fact.icon}><FactIcon name={fact.icon} /><span>{fact.text}</span></li>
               ))}
-            </div>
+            </ul>
+          ) : null}
+          <div className="pk-slidehero-actions">
+            <a className="pk-slidehero-btn is-fill" href="#pk-packages" onClick={onExplore}>{t.viewAll} <span aria-hidden="true">→</span></a>
+            <a className="pk-slidehero-btn is-line" href={packageHref}>{t.viewTrip}</a>
           </div>
         </div>
-        <div className="pk-slidehero-bottom">
-          <div className="pk-slidehero-copy">
-            <div className="pk-slidehero-explore">
-              <a href="#pk-packages" onClick={onExplore}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 7h16M4 12h16M4 17h12" />
-                </svg>
-                <span>{t.heroCta}</span>
-              </a>
-              <a className="pk-slidehero-go" href={packageHref} aria-label={`${t.peek} ${copyOf(current).title}`}>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </a>
-            </div>
-            <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
-          </div>
-          <div className="pk-slidehero-switcher">
+        <div className="pk-slidehero-switcher">
             <div className="pk-slidehero-thumbs" role="tablist" aria-label={t.nav}>
               {slides.map((pkg, i) => (
                 <button
@@ -315,10 +291,8 @@ export function PackageHero({
               ))}
             </div>
             <div className="pk-slidehero-thumbline" aria-hidden="true" />
-          </div>
         </div>
       </div>
-      <div ref={cursorRef} className={`pk-slidehero-cursor${cursorOn ? " is-on" : ""}`} aria-hidden="true">{t.peek}</div>
     </section>
   );
 }
