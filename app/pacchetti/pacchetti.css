@@ -1880,7 +1880,12 @@ body:has(.pk-detail) { background: #161412; }
 @media (min-width: 1024px) {
   .pkd-open { height: calc(100 * var(--svh)); max-height: calc(100 * var(--svh)); min-height: 0; overflow: hidden; margin-left: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); margin-right: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); }
   .pkd-open-media .stock-label,
-  .pkd-open-media .stock-label.is-right { top: calc(108 * var(--pu)); left: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom))); right: auto; max-width: min(calc(280 * var(--pu)), 34%); }
+  .pkd-open-media .stock-label.is-right {
+    top: calc(46 * var(--pu));
+    left: auto;
+    right: calc(300 * var(--pu));
+    max-width: min(calc(280 * var(--pu)), 30%);
+  }
   .pkd-open-frame { height: 100%; max-height: 100%; min-height: 0; overflow: hidden; grid-template-columns: minmax(0, 1fr) minmax(calc(300 * var(--pu)), 38%); grid-template-rows: calc(28 * var(--pu)) minmax(0, 1fr) auto; padding-left: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom))); padding-right: clamp(32px, calc(5.5 * var(--vw)), 110px); }
   .pkd-open-copy { grid-column: 1; grid-row: 2; align-self: start; min-height: 0; max-height: 100%; overflow: hidden; }
   .pkd-glance { grid-column: 1; grid-row: 3; }

@@ -824,7 +824,7 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   }
   .py-page {
     --py-s: min(
-      calc((100 * var(--svh) - 120 * var(--pu, 1px)) / 500px),
+      calc((100 * var(--svh) - 150 * var(--pu, 1px)) / 594px),
       calc((100 * var(--vw) - 48 * var(--pu, 1px)) / 1127px)
     );
     height: 100%;
@@ -850,30 +850,28 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .ct-stage.is-kind .ct-split-body,
   .py-page .py-kind-row,
   .py-page .py-main,
-  .py-page .py-main > .py-when,
-  .py-page .py-main > .py-who,
-  .py-page .py-main > .py-arrive,
-  .py-page .py-main > .py-stay,
-  .py-page .py-main > .py-do,
-  .py-page .py-main > .py-food,
-  .py-page .py-main > .py-budget,
-  .py-page .py-main > .py-how,
+  .py-page .py-when,
   .py-page .py-when > .py-cards,
   .py-page .py-how,
   .py-page .py-how-grid,
   .py-page .py-how-panel,
   .py-page .py-how .py-cards,
+  .py-page .py-do,
   .py-page .py-do .py-photos,
+  .py-page .py-food,
   .py-page .py-food .py-cards,
+  .py-page .py-arrive,
   .py-page .py-arrive .py-cards,
+  .py-page .py-stay,
   .py-page .py-stay .py-cards,
+  .py-page .py-budget,
+  .py-page .py-who,
   .py-page .py-who .py-needs {
     flex: 0 0 auto;
     height: auto;
     min-height: 0;
     padding-bottom: 0;
     align-items: stretch;
-    justify-content: flex-start;
   }
   .py-page .py-kind-card,
   .py-page .py-card,
@@ -911,13 +909,20 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-when { margin-top: calc(8px * var(--py-s)); }
   .py-page .py-when .py-card.has-icon,
   .py-page .py-how .py-card.has-icon { min-height: calc(96px * var(--py-s)); }
-  .py-page .py-do .py-photos { display: flex; flex-wrap: wrap; align-content: flex-start; gap: calc(8 * var(--pu, 1px)); }
+  .py-page .py-do .py-photos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: flex-start;
+    gap: calc(8 * var(--pu, 1px));
+  }
   .py-page .py-do .py-photo,
   .py-page .py-do .py-photo:nth-child(-n + 5),
   .py-page .py-do .py-photo:nth-child(n + 6) {
-    flex: 0 0 calc((100% - calc(32 * var(--pu, 1px))) / 5);
-    width: calc((100% - calc(32 * var(--pu, 1px))) / 5);
-    max-width: calc((100% - calc(32 * var(--pu, 1px))) / 5);
+    box-sizing: border-box;
+    flex: 0 0 calc((100% - calc(48 * var(--pu, 1px))) / 6);
+    width: calc((100% - calc(48 * var(--pu, 1px))) / 6);
+    max-width: calc((100% - calc(48 * var(--pu, 1px))) / 6);
     aspect-ratio: 190 / 156;
     height: auto;
     grid-column: auto;
@@ -925,18 +930,11 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-photo-title { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(6px * var(--py-s)); }
   .py-page .py-photo-ico { width: calc(20px * var(--py-s)); height: calc(20px * var(--py-s)); }
   .py-page .ct-stage:not(.is-kind) { width: 100%; max-width: 100%; }
-  .py-page .ct-stage:not(.is-kind) .py-side { grid-row: 2 / span 6; align-self: start; height: auto; }
-  .py-page .ct-title { margin: 0; }
-  .py-page .ct-stage.is-kind .ct-title { margin-top: 0; }
-  .py-page .py-sum, .py-page .py-sum-note, .py-page .py-sum-note span { min-width: 0; }
-  .py-page .py-sum-note span { flex: 1; white-space: normal; overflow-wrap: break-word; }
+  .py-page .ct-stage:has(.py-do) { grid-template-columns: minmax(0, 1fr) calc(176 * var(--pu, 1px)); }
   .py-page .ct-stage.is-kind .ct-split-body {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    align-items: stretch;
+    width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
+    max-width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
   }
-  .py-page .py-kind-fit { width: min(100%, calc(860 * var(--pu, 1px))); }
   .py-page .py-do .py-photos,
   .py-page .py-main,
   .py-page .py-photo { min-width: 0; max-width: 100%; }
@@ -960,10 +958,48 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page button { scroll-margin: 0; }
   .py-page .py-how-panel h2 { margin: 0 0 calc(4px * var(--py-s)); font-size: calc(22px * var(--py-s)); font-weight: 500; }
   .py-page .py-how-panel > p { margin: 0 0 calc(12px * var(--py-s)); font-size: calc(14px * var(--py-s)); }
+  .py-page .py-main > .py-when,
+  .py-page .py-main > .py-who,
+  .py-page .py-main > .py-arrive,
+  .py-page .py-main > .py-stay,
+  .py-page .py-main > .py-do,
+  .py-page .py-main > .py-food,
+  .py-page .py-main > .py-budget,
+  .py-page .py-main > .py-how {
+    flex: 0 0 auto;
+    height: auto;
+    justify-content: flex-start;
+  }
 }
 
-@media (min-width: 1024px) and (min-height: 821px) {
-  .py-page .ct-stage.is-kind .ct-title { margin-top: calc(-2 * var(--pu, 1px)); }
+/* One scale for every step on a wide screen: the 1440 layout, enlarged together. */
+@media (min-width: 1500px) {
+  .py-page {
+    --py-s: min(
+      calc((750 * var(--pu, 1px)) / 594px),
+      calc((1392 * var(--pu, 1px)) / 1127px)
+    );
+    --py-u: min(
+      calc((100 * var(--vw)) / (1440 * var(--pu, 1px))),
+      calc((100 * var(--svh) - 150 * var(--pu, 1px)) / (720 * var(--pu, 1px)))
+    );
+  }
+  .py-page .ct-stage.is-kind .ct-split-body {
+    width: min(100%, calc(920 * var(--pu, 1px)));
+    max-width: min(100%, calc(920 * var(--pu, 1px)));
+  }
+  .py-page .ct-stage:not(.is-kind) {
+    grid-template-columns: minmax(0, 1fr) minmax(calc(320 * var(--pu, 1px)), 26%);
+  }
+  .py-page .ct-stage:has(.py-do) {
+    grid-template-columns: minmax(0, 1fr) calc(176 * var(--pu, 1px));
+  }
+  .py-page .ct-wizard {
+    width: calc(1440 * var(--pu, 1px));
+    max-width: none;
+    margin-inline: auto;
+    zoom: var(--py-u);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

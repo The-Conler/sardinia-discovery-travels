@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
 import { CATEGORIES } from "./options";
@@ -289,61 +289,6 @@ export function PlanView() {
     };
   }, []);
 
-  useLayoutEffect(() => {
-    if (!barReady || !window.matchMedia("(min-width: 1024px)").matches) return;
-    const stage = document.querySelector(".py-page .ct-stage");
-    const bar = document.querySelector(".ct-bar.py-bar");
-    if (!stage || !bar) return;
-    const kind = stage.querySelector(".py-kind-fit");
-    if (kind) {
-      kind.style.zoom = "1";
-      kind.style.width = "";
-      const box = kind.getBoundingClientRect();
-      const roomW = stage.getBoundingClientRect().right - 12 - box.left;
-      const roomH = bar.getBoundingClientRect().top - 40 - box.top;
-      const scale = Math.max(1, Math.min(roomW / Math.max(box.width, 1), roomH / Math.max(box.height, 1)));
-      kind.style.zoom = String(Number.isFinite(scale) ? scale : 1);
-      return () => { kind.style.zoom = ""; };
-    }
-    const nodes = [...stage.querySelectorAll(".py-side, .py-how-grid, .py-when, .py-who > :not(.ct-title):not(.ct-sub), .py-arrive > :not(.ct-title):not(.ct-sub), .py-stay > :not(.ct-title):not(.ct-sub), .py-do > :not(.ct-title):not(.ct-sub), .py-food > :not(.ct-title):not(.ct-sub), .py-budget > :not(.ct-title):not(.ct-sub)")];
-    const clearStyles = () => nodes.forEach((node) => { node.style.zoom = ""; node.style.width = ""; });
-    const fit = () => {
-      if (!nodes.length) return;
-      clearStyles();
-      const rects = nodes.map((node) => node.getBoundingClientRect()).filter((rect) => rect.height > 0);
-      if (!rects.length) return;
-      const top = Math.min(...rects.map((rect) => rect.top));
-      const bottom = Math.max(...rects.map((rect) => rect.bottom));
-      const natural = bottom - top;
-      const barTop = bar.getBoundingClientRect().top;
-      const gap = barTop - bottom;
-      let scale = 1;
-      if (natural > 0 && gap < 16) scale = Math.max(0.5, (barTop - 24 - top) / natural);
-      else if (natural > 0 && gap > 80) scale = Math.min(1.45, (barTop - 48 - top) / natural);
-      const apply = (value) => nodes.forEach((node) => {
-        node.style.zoom = "1";
-        node.style.width = "";
-        if (value < 1) node.style.width = `${node.offsetWidth}px`;
-        if (value > 1) node.style.width = `calc(100% / ${value})`;
-        node.style.zoom = String(value);
-      });
-      apply(scale);
-      const contentBox = () => {
-        const rects = [...stage.querySelectorAll(".py-card, .py-photo, .py-chip, .py-cal, .py-sum, .py-kind-card, .py-kind-note, .py-how-row, .py-fields, .py-check, .py-notes, .py-count, .py-slider")].map((node) => node.getBoundingClientRect());
-        return { bottom: Math.max(...rects.map((rect) => rect.bottom)), right: Math.max(...rects.map((rect) => rect.right)) };
-      };
-      let guard = 0;
-      const limitRight = stage.getBoundingClientRect().right - 8;
-      while ((contentBox().bottom > bar.getBoundingClientRect().top - 16 || contentBox().right > limitRight) && scale > 0.5 && guard < 14) {
-        scale = Math.max(0.5, scale * 0.88);
-        apply(scale);
-        guard += 1;
-      }
-    };
-    fit();
-    return clearStyles;
-  }, [step, barReady, plan]);
-
   useEffect(() => {
     const toTop = () => {
       const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
@@ -423,23 +368,21 @@ export function PlanView() {
         {plan.packageSlug && packageBySlug(plan.packageSlug) ? (
           <p className="ct-sub">{packageBySlug(plan.packageSlug)![lang].title}</p>
         ) : null}
-        <div className="py-kind-fit">
-          <div className="py-kind-row" role="radiogroup" aria-label={t.kindTitle}>
-            {kinds.map((item) => {
-              const on = plan.kind === item.id;
-              return (
-                <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
-                  <LineIcon name={item.icon} />
-                  <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>
-                  <span className="py-kind-title">{item.title}</span>
-                  <span className="py-kind-text">{item.text}</span>
-                  <span className="py-kind-tag"><LineIcon name={item.tagIcon} />{item.tag}</span>
-                </button>
-              );
-            })}
-          </div>
-          <p className="py-kind-note"><LineIcon name="info" /><span>{t.kindNote}</span></p>
+        <div className="py-kind-row" role="radiogroup" aria-label={t.kindTitle}>
+          {kinds.map((item) => {
+            const on = plan.kind === item.id;
+            return (
+              <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
+                <LineIcon name={item.icon} />
+                <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>
+                <span className="py-kind-title">{item.title}</span>
+                <span className="py-kind-text">{item.text}</span>
+                <span className="py-kind-tag"><LineIcon name={item.tagIcon} />{item.tag}</span>
+              </button>
+            );
+          })}
         </div>
+        <p className="py-kind-note"><LineIcon name="info" /><span>{t.kindNote}</span></p>
       </>
     );
   } else if (step === "dates") {
