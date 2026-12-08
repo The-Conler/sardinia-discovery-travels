@@ -274,8 +274,8 @@
   .py-main .ct-sub { max-width: none; }
   .py-cards.cols-2, .py-cards.cols-3, .py-cards.cols-4, .py-cards.cols-5, .py-photos { grid-template-columns: 1fr 1fr; }
   .py-how .py-cards { grid-template-columns: 1fr; }
-  .py-how-nav { flex-direction: row; overflow-x: auto; gap: 8px; }
-  .py-how-row { flex: none; width: auto; border: 1px solid rgba(248,244,238,.16); border-radius: 999px; }
+  .py-how-nav { flex-direction: column; overflow: visible; gap: 6px; }
+  .py-how-row { width: 100%; border: 1px solid transparent; border-radius: 12px; }
 }
 
 /* Same type, colour and motion as the Blue Zone and package pages. */
@@ -609,10 +609,19 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-photo-title { left: calc(8 * var(--pu, 1px)); right: calc(26 * var(--pu, 1px)); bottom: calc(6 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); line-height: 1.2; }
 
   .py-how-nav { align-self: stretch; }
-  .py-how-row { padding: calc(7 * var(--pu, 1px)) calc(8 * var(--pu, 1px)); font-size: calc(13 * var(--pu, 1px)); }
+  .py-how-row { padding: calc(10 * var(--pu, 1px)) calc(12 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); border: 1px solid transparent; border-radius: calc(12 * var(--pu, 1px)); }
+  .py-how-row.is-on { border-color: #2ec4c9; background: transparent; }
+  .py-how-check { color: #2ec4c9; font-weight: 700; }
   .py-how-panel { padding: 0; background: transparent; border-radius: 0; }
-  .py-how-panel h2 { font-size: calc(18 * var(--pu, 1px)); }
-  .py-how-panel > p { margin: calc(2 * var(--pu, 1px)) 0 calc(8 * var(--pu, 1px)); font-size: calc(13 * var(--pu, 1px)); }
+  .py-how-panel h2 { font-size: calc(26 * var(--pu, 1px)); }
+  .py-how-panel > p { margin: calc(4 * var(--pu, 1px)) 0 calc(14 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-how) { grid-template-columns: minmax(0, 1fr); }
+  .py-page .ct-stage:not(.is-kind) .py-how { display: flex; flex-direction: column; grid-column: 1 / -1; }
+  .py-page .ct-stage:not(.is-kind) .py-how-grid { display: grid; grid-template-columns: minmax(calc(220 * var(--pu, 1px)), calc(280 * var(--pu, 1px))) minmax(0, 1fr); column-gap: calc(28 * var(--pu, 1px)); align-items: start; margin-top: calc(8 * var(--pu, 1px)); }
+  .py-page .ct-stage:not(.is-kind) .py-how-nav { grid-column: auto; grid-row: auto; border-left: 0; border-right: 1px solid rgba(248, 244, 238, .16); padding: 0 calc(16 * var(--pu, 1px)) 0 0; }
+  .py-page .ct-stage:not(.is-kind) .py-how-panel { grid-column: auto; }
+  .py-how .py-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .py-how .py-card.has-icon { min-height: calc(100 * var(--pu, 1px)); }
 
   .py-page .ct-thanks {
     min-height: 0;
@@ -649,6 +658,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-arrive .py-card { min-height: calc(42 * var(--pu, 1px)); padding: calc(6 * var(--pu, 1px)) calc(10 * var(--pu, 1px)); }
   .py-arrive .py-group { margin: calc(8 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
   .py-do .py-photo { min-height: calc(78 * var(--pu, 1px)); }
+  .py-how .py-card.has-icon { min-height: calc(84 * var(--pu, 1px)); }
+  .py-how-panel h2 { font-size: calc(22 * var(--pu, 1px)); }
   .py-do .py-group { margin: calc(6 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
 }
 

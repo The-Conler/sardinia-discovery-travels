@@ -381,6 +381,24 @@ const HOW = [
   { id: "pace", icon: "waves" },
 ] as const;
 
+function HowOptIcon({ id }: { id: string }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (id === "privata") return <svg {...p}><circle cx="12" cy="8" r="2.4" /><path d="M6.5 19v-1.2A4 4 0 0 1 10.5 14h3A4 4 0 0 1 17.5 17.8V19" /></svg>;
+  if (id === "condivisa") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.5 19c.6-2.4 2.2-3.8 4.5-3.8s3.9 1.4 4.5 3.8" /></svg>;
+  if (id === "entrambe") return <svg {...p}><circle cx="8" cy="9" r="2" /><circle cx="16" cy="9" r="2" /><path d="M4 19c.4-2.2 1.8-3.5 4-3.5M20 19c-.4-2.2-1.8-3.5-4-3.5" /></svg>;
+  if (id === "band_morning") return <svg {...p}><circle cx="12" cy="12" r="3.2" /><path d="M12 4v2M12 18v2M4 12H6M18 12h2M6.4 6.4l1.4 1.4M16.2 16.2l1.4 1.4M17.6 6.4l-1.4 1.4M7.8 16.2 6.4 17.6" /></svg>;
+  if (id === "band_afternoon") return <svg {...p}><circle cx="14" cy="10" r="3" /><path d="M4 18h16" /></svg>;
+  if (id === "band_evening") return <svg {...p}><path d="M15 5.2A6.5 6.5 0 1 0 18.8 16 5.2 5.2 0 0 1 15 5.2Z" /></svg>;
+  if (id === "band_full") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="M12 8v4l2.5 1.5" /></svg>;
+  if (id === "diff_easy") return <svg {...p}><circle cx="12" cy="6" r="1.8" /><path d="M9 20c.3-2.4 1.2-4 3-4s2.7 1.6 3 4M8 12h8" /></svg>;
+  if (id === "diff_medium") return <svg {...p}><path d="m4 18 6-9 3 4 7-9" /></svg>;
+  if (id === "diff_hard") return <svg {...p}><path d="m3 19 5-7 3 3 4-6 6 10H3Z" /></svg>;
+  if (id === "relaxed") return <svg {...p}><path d="M4 15c2-2 3-2 5 0s3 2 5 0 3-2 5 0" /></svg>;
+  if (id === "balanced") return <svg {...p}><path d="M4 12h16M8 8l4 4 4-4M8 16l4-4 4 4" /></svg>;
+  if (id === "full") return <svg {...p}><path d="M5 16 12 5l7 11M8 16h8" /></svg>;
+  return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.2 2.4 2.2 13.6 0 16M12 4c-2.2 2.4-2.2 13.6 0 16" /></svg>;
+}
+
 function HowIcon({ name }: { name: typeof HOW[number]["icon"] }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   if (name === "people") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></svg>;
@@ -467,7 +485,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
             <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => setActive(index)}>
               <HowIcon name={HOW[index].icon} />
               <span>{item.label}</span>
-              {item.done ? <span className="py-how-check">✓</span> : <span className="py-how-chev">›</span>}
+              {item.done ? <span className="py-how-check">✓</span> : null}
             </button>
           ))}
         </div>
@@ -476,9 +494,15 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           <p>{q.hint}</p>
           <div className={`py-cards ${q.options.length > 3 ? "cols-3" : "cols-3"}`}>
             {q.options.map((option) => (
-              <ChoiceCard key={option.id} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
+              <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
                 q.pick(option.id);
-                if (!q.multi) setActive((current) => Math.min(questions.length - 1, current + 1));
+                if (q.multi) return;
+                setActive((current) => {
+                  const after = questions.findIndex((item, index) => index > current && !item.done);
+                  if (after >= 0) return after;
+                  const earlier = questions.findIndex((item, index) => index < current && !item.done);
+                  return earlier >= 0 ? earlier : Math.min(questions.length - 1, current + 1);
+                });
               }} />
             ))}
           </div>
