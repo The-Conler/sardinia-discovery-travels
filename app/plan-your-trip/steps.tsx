@@ -480,10 +480,10 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
           </div>
           <div>
             <GroupLabel>{it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"}</GroupLabel>
-            <div className="py-slider">
-              <strong>{money(String(amount), lang)}</strong>
-              <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} onChange={(e) => patch({ budget: e.target.value })} />
-              <span><em>{it ? "€ 250" : "€ 250"}</em><em>{it ? "€ 5.000+" : "€ 5,000+"}</em></span>
+            <div className="py-slider" style={{ ["--pct" as string]: `${Math.min(100, Math.max(0, ((amount - 250) / 4750) * 100))}%` }}>
+              <span className="py-bubble">{money(String(amount), lang)}</span>
+              <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} aria-valuetext={money(String(amount), lang)} onChange={(e) => patch({ budget: e.target.value })} />
+              <span className="py-slider-ends"><em>€ 250</em><em>{it ? "€ 5.000+" : "€ 5,000+"}</em></span>
             </div>
           </div>
         </div>

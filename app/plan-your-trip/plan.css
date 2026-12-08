@@ -162,7 +162,8 @@
 .py-cards.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .py-cards.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .py-cards.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.py-card { position: relative; min-height: calc(92 * var(--pu)); padding: calc(16 * var(--pu)) calc(40 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)); border-radius: calc(16 * var(--pu)); border: 1px solid rgba(248,244,238,.16); background: #2a2725; color: #f8f4ee; text-align: left; cursor: pointer; font: inherit; }
+.py-card { position: relative; min-height: calc(92 * var(--pu)); padding: calc(16 * var(--pu)) calc(40 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)); border-radius: calc(16 * var(--pu)); border: 1px solid rgba(248,244,238,.16); background: #2a2725; color: #f8f4ee; text-align: left; cursor: pointer; font: inherit; transition: border-color .45s var(--ease-luxury), background .45s var(--ease-luxury), transform .35s var(--ease-luxury); }
+.py-card:active, .py-photo:active, .py-kind-card:active, .py-chip:active { transform: scale(0.98); }
 .py-card.is-compact { min-height: calc(72 * var(--pu)); }
 .py-card-title { display: block; font-size: calc(16 * var(--pu)); font-weight: 600; letter-spacing: -.02em; }
 .py-card-text { display: block; margin-top: calc(6 * var(--pu)); color: rgba(248,244,238,.72); font-size: calc(13 * var(--pu)); line-height: 1.35; }
@@ -206,9 +207,48 @@
 .py-fields { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--pu)); }
 .py-fields label, .py-allergy { display: flex; flex-direction: column; gap: calc(6 * var(--pu)); font-size: calc(13 * var(--pu)); color: rgba(248,244,238,.8); }
 .py-pair { display: grid; grid-template-columns: 1fr 1fr; gap: calc(18 * var(--pu)); margin-top: calc(8 * var(--pu)); }
-.py-slider strong { display: block; text-align: right; font-size: calc(28 * var(--pu)); font-weight: 500; }
-.py-slider input { width: 100%; accent-color: #2fbfc6; }
-.py-slider span { display: flex; justify-content: space-between; color: rgba(248,244,238,.55); font-size: calc(12 * var(--pu)); }
+.py-slider { position: relative; padding-top: calc(46 * var(--pu)); }
+.py-bubble {
+  position: absolute;
+  top: 0;
+  left: var(--pct);
+  transform: translateX(-50%);
+  padding: calc(4 * var(--pu)) calc(10 * var(--pu));
+  border-radius: 999px;
+  background: #f8f4ee;
+  color: #1f1d1c;
+  font-size: calc(14 * var(--pu));
+  font-weight: 600;
+  white-space: nowrap;
+  transition: left .12s linear;
+}
+.py-slider input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: calc(4 * var(--pu));
+  margin: calc(14 * var(--pu)) 0 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #11b6bb var(--pct), rgba(248,244,238,.16) var(--pct));
+  cursor: pointer;
+}
+.py-slider input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(22 * var(--pu));
+  height: calc(22 * var(--pu));
+  border-radius: 50%;
+  border: calc(3 * var(--pu)) solid #11b6bb;
+  background: #f8f4ee;
+  box-shadow: 0 calc(4 * var(--pu)) calc(14 * var(--pu)) rgba(0,0,0,.28);
+}
+.py-slider input::-moz-range-thumb {
+  width: calc(22 * var(--pu));
+  height: calc(22 * var(--pu));
+  border-radius: 50%;
+  border: calc(3 * var(--pu)) solid #11b6bb;
+  background: #f8f4ee;
+}
+.py-slider-ends { display: flex; justify-content: space-between; margin-top: calc(8 * var(--pu)); color: rgba(248,244,238,.55); font-size: calc(12 * var(--pu)); }
 
 .py-photos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(12 * var(--pu)); }
 .py-photo { position: relative; min-height: calc(180 * var(--pu)); padding: 0; border: 1px solid rgba(248,244,238,.12); border-radius: calc(16 * var(--pu)); overflow: hidden; background: #2a2725; color: #f8f4ee; cursor: pointer; }
@@ -237,4 +277,56 @@
   .py-how .py-cards { grid-template-columns: 1fr; }
   .py-how-nav { flex-direction: row; overflow-x: auto; gap: 8px; }
   .py-how-row { flex: none; width: auto; border: 1px solid rgba(248,244,238,.16); border-radius: 999px; }
+}
+
+/* Same type, colour and motion as the Blue Zone and package pages. */
+.py-page { background: #1f1d1c; color: #f8f4ee; }
+.py-page .ct-count {
+  color: #11b6bb;
+  font-size: calc(12 * var(--pu, 12px));
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.py-page .ct-title { font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; }
+.py-page .ct-sub { color: rgba(248, 244, 238, 0.76); }
+.py-sum-kicker { color: #11b6bb; }
+.py-bar {
+  background: rgba(31, 29, 28, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.py-photo, .py-chip, .py-month, .py-kind-card, .py-how-row {
+  transition: border-color .45s var(--ease-luxury), background .45s var(--ease-luxury), transform .35s var(--ease-luxury), box-shadow .45s var(--ease-luxury);
+}
+.py-page .ct-stage.py-enter { animation: py-slide .55s var(--ease-luxury) both; }
+.py-page .ct-stage.py-enter.is-back { animation-name: py-slide-back; }
+@keyframes py-slide { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes py-slide-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+.py-enter .py-card,
+.py-enter .py-photo,
+.py-enter .py-kind-card,
+.py-enter .py-how-row,
+.py-enter .py-sum {
+  animation: py-rise .6s var(--ease-luxury) both;
+}
+.py-enter .py-card:nth-child(2),
+.py-enter .py-photo:nth-child(2),
+.py-enter .py-kind-card:nth-child(2) { animation-delay: .05s; }
+.py-enter .py-card:nth-child(3),
+.py-enter .py-photo:nth-child(3),
+.py-enter .py-kind-card:nth-child(3) { animation-delay: .1s; }
+.py-enter .py-card:nth-child(4),
+.py-enter .py-photo:nth-child(4) { animation-delay: .14s; }
+.py-enter .py-photo:nth-child(5) { animation-delay: .18s; }
+@keyframes py-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .py-page .ct-stage.py-enter,
+  .py-enter .py-card,
+  .py-enter .py-photo,
+  .py-enter .py-kind-card,
+  .py-enter .py-how-row,
+  .py-enter .py-sum,
+  .py-bubble { animation: none; transition: none; }
+  .py-card:active, .py-photo:active, .py-kind-card:active, .py-chip:active { transform: none; }
 }

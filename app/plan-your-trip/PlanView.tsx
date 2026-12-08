@@ -184,6 +184,7 @@ export function PlanView() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [barReady, setBarReady] = useState(false);
+  const [dir, setDir] = useState<1 | -1>(1);
 
   useEffect(() => { setBarReady(true); }, []);
 
@@ -271,6 +272,7 @@ export function PlanView() {
 
   const go = (next: StepId) => {
     setError("");
+    setDir(flow.indexOf(next) < index ? -1 : 1);
     setStep(next);
     const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
     if (smoother) smoother.scrollTo(0, true);
@@ -306,7 +308,7 @@ export function PlanView() {
           <div className="ct-thanks">
             <h1 className="ct-title">{t.thanks}</h1>
             <p className="ct-sub">{t.thanksSub}</p>
-            <a className="button-02 button-02--teal ct-btn" href="/"><span className="inner">{t.home}</span></a>
+            <a className="button-02 button-02--teal ct-btn" href="/"><span className="inner">{t.home}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
           </div>
         </div>
       </div>
@@ -367,9 +369,12 @@ export function PlanView() {
     <div className="ct-bar py-bar">
       <div className="ct-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / flow.length) * 100}%` }} /></div>
       <div className="ct-bar-inner">
-        <button type="button" className="ct-back" onClick={back} disabled={index === 0}>{t.back}</button>
+        <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
+          <span className="inner">{t.back}</span>
+          <span className="circle" aria-hidden="true"><span>←</span></span>
+        </button>
         <button type="button" className={`button-02 ct-btn${last ? "" : " button-02--teal"}`} onClick={() => { void forward(); }} disabled={sending}>
-          <span className="inner">{sending ? t.sending : last ? `${t.send} →` : t.next}</span>
+          <span className="inner">{sending ? t.sending : last ? t.send : t.next}</span>
           <span className="circle" aria-hidden="true"><span>→</span></span>
         </button>
       </div>
@@ -377,9 +382,9 @@ export function PlanView() {
   );
 
   return (
-    <div className="ct-page">
+    <div className="ct-page py-page">
       <div className="ct-wizard">
-        <div className={`ct-stage${step === "kind" ? " is-kind" : ""}`}>
+        <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
           {step === "kind" ? (
             <svg className="py-wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
               <path fill="rgba(18, 62, 70, .28)" d="M0 120C180 60 320 180 520 140C760 90 860 200 1100 150C1260 116 1360 80 1440 100V280H0Z" />
