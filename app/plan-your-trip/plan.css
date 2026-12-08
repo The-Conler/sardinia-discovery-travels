@@ -909,24 +909,28 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-when { margin-top: calc(8px * var(--py-s)); }
   .py-page .py-when .py-card.has-icon,
   .py-page .py-how .py-card.has-icon { min-height: calc(96px * var(--py-s)); }
+  .py-page .py-do { gap: 0; }
+  .py-page .py-do > .py-photos { margin-top: calc(8px * var(--py-s)); }
   .py-page .py-do .py-photos {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-content: flex-start;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    justify-content: start;
     gap: calc(8 * var(--pu, 1px));
+    width: 100%;
   }
   .py-page .py-do .py-photo,
   .py-page .py-do .py-photo:nth-child(-n + 5),
   .py-page .py-do .py-photo:nth-child(n + 6) {
-    box-sizing: border-box;
-    flex: 0 0 calc((100% - calc(48 * var(--pu, 1px))) / 6);
-    width: calc((100% - calc(48 * var(--pu, 1px))) / 6);
-    max-width: calc((100% - calc(48 * var(--pu, 1px))) / 6);
+    grid-column: auto;
+    width: auto;
+    max-width: none;
     aspect-ratio: 190 / 156;
     height: auto;
-    grid-column: auto;
+    border-radius: calc(12 * var(--pu, 1px));
+    border: 1px solid rgba(248, 244, 238, .16);
   }
+  .py-page .py-do .py-photo .stock-label { top: calc(8 * var(--pu, 1px)); left: calc(8 * var(--pu, 1px)); right: auto; }
+  .py-page .py-do .py-photo .py-mark { top: calc(8 * var(--pu, 1px)); right: calc(8 * var(--pu, 1px)); }
   .py-page .py-photo-title { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(6px * var(--py-s)); }
   .py-page .py-photo-ico { width: calc(20px * var(--py-s)); height: calc(20px * var(--py-s)); }
   .py-page .ct-stage:not(.is-kind) { width: 100%; max-width: 100%; }
