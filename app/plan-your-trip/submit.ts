@@ -1,6 +1,7 @@
 import { emptyData } from "../contact/contactData";
 import { submitContactRequest } from "../contact/submit";
 import { EVENTS } from "../events/events";
+import { packageLabel } from "../pacchetti/packages";
 import { CATEGORIES, textOf, type Lng } from "./options";
 
 export type PlanState = {
@@ -41,6 +42,7 @@ export type PlanState = {
   includes: string[];
   occasion: string;
   notes: string;
+  packageSlug: string;
   name: string;
   email: string;
   phone: string;
@@ -59,6 +61,7 @@ export function planSummary(p: PlanState): string {
     if (v.trim()) lines.push(`${k}: ${v.trim()}`);
   };
   row("Planning", en(p.kind));
+  row("Package", packageLabel(p.packageSlug));
   row("Arrival date", p.arrival);
   row("Departure date", p.departure);
   row("Preferred date", p.preferred);

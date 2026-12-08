@@ -8,6 +8,7 @@ import {
   ACCESS, AREAS, ARRIVALS, BANDS, BUDGET_BASIS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX, GROUPS,
   INCLUDES, KINDS, LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label,
 } from "./options";
+import { packageBySlug } from "../pacchetti/packages";
 import { submitPlan, type PlanState } from "./submit";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -127,6 +128,7 @@ const empty = (): PlanState => ({
   categories: [], specs: [], events: [], blueZone: false, areas: [], places: "",
   mode: "", bands: [], level: "", langs: [], pace: "",
   budgetScope: "", budget: "", includes: [], occasion: "", notes: "",
+  packageSlug: "",
   name: "", email: "", phone: "", country: "", channel: "", language: "", privacy: false,
 });
 
@@ -157,9 +159,11 @@ export function PlanView() {
     const when = (q.get("when") || "").trim();
     const people = Number(q.get("people"));
     const budget = (q.get("budget") || "").trim();
+    const packageSlug = (q.get("package") || "").trim();
     const known = kind === "holiday" || kind === "break" || kind === "experience";
     setPlan((current) => ({
       ...current,
+      packageSlug: packageBySlug(packageSlug) ? packageSlug : current.packageSlug,
       kind: known ? kind : current.kind,
       ...(when ? (DATE.test(when) ? (kind === "experience" ? { preferred: when } : { arrival: when }) : { month: when }) : {}),
       adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : current.adults,
@@ -283,6 +287,9 @@ export function PlanView() {
       <>
         <h1 className="ct-title">{t.kindTitle}</h1>
         <p className="ct-sub">{t.kindSub}</p>
+        {plan.packageSlug && packageBySlug(plan.packageSlug) ? (
+          <p className="ct-sub">{packageBySlug(plan.packageSlug)![lang].title}</p>
+        ) : null}
         <div className="ct-grid py-kinds" data-n="3">
           {KINDS.map((item) => (
             <button key={item.id} type="button" role="radio" aria-checked={plan.kind === item.id} className={`ct-card${plan.kind === item.id ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
