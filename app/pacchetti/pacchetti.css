@@ -626,6 +626,7 @@ body:has(.pk-detail) { background: #161412; }
     radial-gradient(120% 90% at 0% 100%, rgba(17, 182, 187, 0.22), transparent 58%),
     #1c1a18;
 }
+.pk-story-media.is-neutral { background: #2a2827; }
 .pk-story-photo {
   position: absolute;
   inset: 0;

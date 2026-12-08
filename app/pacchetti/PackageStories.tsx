@@ -23,6 +23,29 @@ const FOCUS: Record<string, string> = {
   "pacchetto-carnevale": "center 42%",
 };
 
+/** These four sample cards only. Photos and the visible copy become placeholders. */
+const PLACEHOLDER_SLUGS = new Set([
+  "esempio-costa-smeralda",
+  "esempio-supramonte",
+  "esempio-tavola-gallura",
+  "esempio-nuraghi",
+]);
+
+const LOREM = "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur";
+
+function lorem(length: number, startWord = 0) {
+  const words = LOREM.split(" ");
+  const seq = [...words.slice(startWord), ...words, ...words];
+  let text = "";
+  for (const word of seq) {
+    const next = text ? `${text} ${word}` : word;
+    if (next.length > length && text) break;
+    text = next;
+    if (text.length >= length - 4) break;
+  }
+  return text;
+}
+
 type Gsap = {
   to: (target: object, vars: object) => { kill: () => void };
   set: (target: object, vars: object) => void;
@@ -470,13 +493,24 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
           <div className="pk-stories-track">
             {packages.map((pkg) => {
               const copy = pkg[lang];
-              const facts = rowsOf(pkg, lang);
+              const plain = PLACEHOLDER_SLUGS.has(pkg.slug);
+              const seed = Math.max(0, [...PLACEHOLDER_SLUGS].indexOf(pkg.slug)) * 3 + (lang === "it" ? 2 : 0);
+              const title = plain ? lorem(copy.title.length, seed) : copy.title;
+              const intro = plain ? lorem(copy.intro.length, seed + 5) : copy.intro;
+              const durationText = plain ? lorem(t.nights(pkg.days, pkg.nights).length, seed + 3) : t.nights(pkg.days, pkg.nights);
+              const facts = rowsOf(pkg, lang).map((row) => {
+                if (!plain) return row;
+                const value = row.label === t.duration
+                  ? durationText
+                  : lorem(row.value.length, seed + row.label.length);
+                return { ...row, value };
+              });
               const theme = THEMES.find((item) => item.id === pkg.theme);
-              const standIn = pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
-              const photo = pkg.images[0] || standIn;
+              const standIn = plain || pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
+              const photo = plain ? "" : pkg.images[0] || standIn;
               return (
-                <article key={pkg.slug} className="pk-story" aria-label={copy.title}>
-                  <div className={`pk-story-media${photo ? "" : " is-plain"}`}>
+                <article key={pkg.slug} className="pk-story" aria-label={title}>
+                  <div className={`pk-story-media${plain ? " is-neutral" : photo ? "" : " is-plain"}`}>
                     {photo ? <img className="pk-story-photo" src={photo} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
                     {photo ? <div className="pk-story-shade" aria-hidden="true" /> : null}
                     {standIn ? <StockLabel /> : null}
@@ -485,16 +519,16 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                       {theme?.[lang] ?? ""}
                     </p>
                     <div className="pk-story-caption">
-                      <p className="pk-story-clip pk-story-name"><span className="pk-story-text">{copy.title}</span></p>
+                      <p className="pk-story-clip pk-story-name"><span className="pk-story-text">{title}</span></p>
                       <p className="pk-story-clip pk-story-when">
-                        <span className="pk-story-text"><HIcon name="calendar" size={16} />{t.nights(pkg.days, pkg.nights)}</span>
+                        <span className="pk-story-text"><HIcon name="calendar" size={16} />{durationText}</span>
                       </p>
                     </div>
                   </div>
                   <div className="pk-story-info">
                     <div className="pk-story-head">
-                      <h3 className="pk-story-clip pk-story-open-title"><span className="pk-story-text">{copy.title}</span></h3>
-                      <p className="pk-story-desc">{copy.intro}</p>
+                      <h3 className="pk-story-clip pk-story-open-title"><span className="pk-story-text">{title}</span></h3>
+                      <p className="pk-story-desc">{intro}</p>
                     </div>
                     <dl className="pk-story-rows">
                       {facts.map((row) => (
