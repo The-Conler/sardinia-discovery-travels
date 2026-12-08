@@ -524,9 +524,9 @@ function TourThanks({ data: d, onReset }: { data: Fields; onReset: () => void })
       <h4 className="ht-thanks-kicker">What you sent us</h4>
       <Summary data={d} />
       <div className="or-ty-actions">
-        <a className="or-ty-home" href="/off-road">
-          Back to the tours
-          <HIcon name="arrowRight" size={16} />
+        <a className="button-02" href="/off-road">
+          <span className="inner">Back to the tours</span>
+          <span className="circle" aria-hidden="true"><span>→</span></span>
         </a>
         <button type="button" className="ct-back" onClick={onReset}>
           Send another request

@@ -3886,6 +3886,31 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   transform: translateX(0);
 }
 
+.btn-round {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid rgba(246, 241, 234, 0.55);
+  border-radius: 50%;
+  background: transparent;
+  color: #f6f1ea;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1)), color 0.2s var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1)), border-color 0.2s var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1)), transform 0.2s var(--ease-out-quart, cubic-bezier(0.165, 0.84, 0.44, 1));
+}
+.btn-round:hover,
+.btn-round.is-on {
+  background: #f8f4ee;
+  color: #1b1a18;
+  border-color: #f8f4ee;
+}
+.btn-round:active { transform: scale(0.96); }
+.btn-round:focus-visible { outline: 2px solid #2f7f88; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-round { transition: none; }
+}
+
 /* Floating glass action pill (WhatsApp / Instagram / Contact) — vertically
    centered on the right edge, single liquid-glass capsule. */
 .floating-actions {

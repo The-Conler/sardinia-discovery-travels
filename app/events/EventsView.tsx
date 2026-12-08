@@ -45,7 +45,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
         </dl>
       </div>
       <div className="nsp-foot">
-        <a className="nsp-reserve" href="/contact">{t.ask} <Arrow /></a>
+        <a className="button-02" href="/contact"><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
       </div>
     </aside>
   );
@@ -138,8 +138,9 @@ export function EventsView() {
               <span>{t.title[1]}<span className="ev-hero-stop">.</span></span>
             </h1>
             <p className="ev-hero-desc">{t.description}</p>
-            <a className="ev-pill" href="#ev-collection" onClick={scrollToGrid}>
-              {t.cta} <Arrow />
+            <a className="button-02 ev-pill" href="#ev-collection" onClick={scrollToGrid}>
+              <span className="inner">{t.cta}</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
             </a>
           </div>
           <p className="ev-hero-count" aria-hidden="true">

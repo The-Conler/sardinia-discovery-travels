@@ -144,9 +144,9 @@ export function BlueZoneView() {
           <p className="bz-kicker">{t.eyebrow}</p>
           <h1>{t.title}</h1>
           <p className="bz-lead">{t.description}</p>
-          <a className="bz-scroll" href="#bz-longevity" onClick={scrollNext}>
-            <span className="bz-circle" aria-hidden="true"><Icon name="arrow" /></span>
-            <span>{t.cta}</span>
+          <a className="button-02 bz-scroll" href="#bz-longevity" onClick={scrollNext}>
+            <span className="inner">{t.cta}</span>
+            <span className="circle" aria-hidden="true"><span>→</span></span>
           </a>
         </div>
       </section>

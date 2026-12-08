@@ -121,8 +121,11 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             ))}
           </ul>
           <div className="pkd-actions">
-            <a className="pkd-request" href={requestHref}>{t.request} <Icon name="arrow" /></a>
-            <button type="button" className={`pkd-save${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={lang === "it" ? "Salva questo viaggio" : "Save this trip"} onClick={toggleSave}>
+            <a className="button-02" href={requestHref}>
+              <span className="inner">{t.request}</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
+            </a>
+            <button type="button" className={`btn-round${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={lang === "it" ? "Salva questo viaggio" : "Save this trip"} onClick={toggleSave}>
               <Icon name="bookmark" />
             </button>
           </div>

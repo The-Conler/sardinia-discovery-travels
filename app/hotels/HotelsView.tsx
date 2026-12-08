@@ -285,9 +285,9 @@ export function HotelsView() {
                   </button>
                 ))}
               </div>
-              <button type="submit" className="ht-search-btn">
-                <HIcon name="search" size={18} />
-                Search
+              <button type="submit" className="button-02 ht-search-btn">
+                <span className="inner"><HIcon name="search" size={18} /> Search</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
               </button>
             </div>
           </form>

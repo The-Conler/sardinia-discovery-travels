@@ -264,8 +264,8 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         </div>
       )}
       <div data-anim className="nsp-foot">
-        <a className="nsp-reserve" href="/contact">{ask} <Line name="arrow" /></a>
-        <a className="nsp-avail" href="/contact"><Line name="calendar" /> {availability}</a>
+        <a className="button-02" href="/contact"><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
       </div>
       </div>
       {lightbox !== null && slides.length > 0 && typeof document !== "undefined" && <Lightbox images={slides} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}

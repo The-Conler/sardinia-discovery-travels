@@ -237,24 +237,20 @@
   transition: background 0.2s var(--ht-ease), border-color 0.2s var(--ht-ease), color 0.2s var(--ht-ease);
 }
 .ht-fpill.is-on { border-color: var(--ht-cream); background: var(--ht-cream); color: #141210; }
-.ht-search-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: calc(10 * var(--hu));
+.ht-search-btn.button-02 {
   height: calc(52 * var(--hu));
-  padding: 0 calc(30 * var(--hu));
-  border: 0;
-  border-radius: 999px;
-  background: var(--ht-cream);
+  padding: 0;
+  background: transparent;
   color: #141210;
-  font: inherit;
-  font-size: calc(16 * var(--hu));
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s var(--ht-ease), transform 0.2s var(--ht-ease);
+  gap: 0;
 }
-.ht-search-btn:active { transform: scale(0.98); }
+.ht-search-btn.button-02 .inner,
+.ht-search-btn.button-02 .circle { height: calc(52 * var(--hu)); background: var(--ht-cream); color: #141210; }
+.ht-search-btn.button-02 .inner { gap: calc(8 * var(--hu)); padding-inline: calc(28 * var(--hu)); }
+.ht-search-btn.button-02 .circle { width: calc(52 * var(--hu)); }
+.ht-search-btn.button-02:hover .inner { width: calc(100% - calc(56 * var(--hu))); }
+.ht-search-btn.button-02:hover { background: transparent; transform: none; }
+.ht-search-btn.button-02:active { transform: scale(0.98); }
 .ht-fpill:focus-visible,
 .ht-search-btn:focus-visible,
 .ht-area:focus-visible,
@@ -676,7 +672,7 @@
 @media (hover: hover) {
   .ht-sf-box:hover { background: rgba(255, 255, 255, 0.1); }
   .ht-fpill:not(.is-on):hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.32); }
-  .ht-search-btn:hover { background: #fff; }
+  .ht-search-btn.button-02:hover { background: transparent; }
   .ht-area:hover .ht-area-img { transform: scale(1.05); }
   .ht-area:not(.is-on):hover .ht-area-arrow { border-color: var(--ht-cream); background: var(--ht-cream); color: #141210; }
   .ht-arrow:not(:disabled):hover { background: var(--ht-cream); color: #141210; }

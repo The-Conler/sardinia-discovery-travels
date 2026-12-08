@@ -108,18 +108,12 @@
   font-size: clamp(calc(42 * var(--pu)), calc(3.8 * var(--vw)), calc(72 * var(--pu)));
 }
 
-.bz-scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(14 * var(--pu));
-  margin-top: calc(28 * var(--pu));
-  color: #f8f4ee;
-  font-size: calc(16 * var(--pu));
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.bz-scroll:hover .bz-circle { background: #f8f4ee; color: #1a1918; border-color: #f8f4ee; }
+.bz-scroll { margin-top: calc(28 * var(--pu)); height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
+.bz-scroll .inner,
+.bz-scroll .circle { height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
+.bz-scroll .inner { padding-inline: calc(22 * var(--pu)); }
+.bz-scroll .circle { width: calc(48 * var(--pu)); }
+.bz-scroll:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
 
 .bz-long,
 .bz-life,

@@ -176,9 +176,9 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
             ))}
           </ul>
           <div className="ort-actions" data-rv>
-            <a className="or-ty-home" href="#ask" onClick={(e) => { e.preventDefault(); toAsk(); }}>
-              Ask about this tour
-              <HIcon name="arrowRight" size={16} />
+            <a className="button-02" href="#ask" onClick={(e) => { e.preventDefault(); toAsk(); }}>
+              <span className="inner">Ask about this tour</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
             </a>
             {t.book && (
               <a className="ort-ghost" href={t.book} target="_blank" rel="noopener noreferrer" aria-label={`Check availability for ${t.name} (opens in a new tab)`}>
