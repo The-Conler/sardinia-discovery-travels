@@ -104,8 +104,8 @@ export const BANDS = [
 
 export const LEVELS = [
   { id: "diff_easy", en: "Easy", it: "Facile" },
-  { id: "diff_medium", en: "Moderate", it: "Media" },
-  { id: "diff_hard", en: "Challenging", it: "Impegnativa" },
+  { id: "diff_medium", en: "Moderate", it: "Moderato" },
+  { id: "diff_hard", en: "Challenging", it: "Impegnativo" },
 ] as const;
 
 export const LANGS = [
@@ -120,7 +120,7 @@ export const LANGS = [
 export const PACE = [
   { id: "relaxed", en: "Relaxed", it: "Rilassato" },
   { id: "balanced", en: "Balanced", it: "Equilibrato" },
-  { id: "full", en: "Full", it: "Pieno" },
+  { id: "full", en: "Intense", it: "Intenso" },
 ] as const;
 
 export const AREAS = [

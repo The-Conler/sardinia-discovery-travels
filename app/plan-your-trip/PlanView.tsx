@@ -6,7 +6,7 @@ import { useSiteLang } from "../siteLang";
 import { EVENTS } from "../events/events";
 import {
   ACCESS, AREAS, ARRIVALS, BANDS, BUDGET_BASIS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX, GROUPS,
-  INCLUDES, KINDS, LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label,
+  INCLUDES, LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label,
 } from "./options";
 import { packageBySlug } from "../pacchetti/packages";
 import { submitPlan, type PlanState } from "./submit";
@@ -19,7 +19,17 @@ const COPY = {
     step: (n: number, total: number) => `Step ${n} of ${total}`,
     back: "Back", next: "Next", send: "Send request", sending: "Sending",
     kindTitle: "What are you planning?",
-    kindSub: "The questions that follow depend on this choice.",
+    kindSub: "Choose the kind of trip you have in mind.",
+    kindNote: "We'll tailor the next questions to your choice.",
+    kindHoliday: "Full holiday",
+    kindHolidayText: "A trip of several days to experience the whole of Sardinia.",
+    kindBreak: "Weekend / 2–3 days",
+    kindBreakText: "A short escape to discover the best of the island.",
+    kindOne: "A single experience",
+    kindOneText: "A tailored activity or experience, within a day.",
+    tagDays: "Several days",
+    tagBreak: "2–3 days",
+    tagDay: "Same day",
     datesTitle: "Dates",
     datesSub: "Exact dates, or a month if you are not sure yet.",
     singleDates: "Preferred date",
@@ -43,9 +53,15 @@ const COPY = {
     events: "Top Events", blue: "Blue Zone", areas: "Areas of Sardinia",
     places: "Places you already have in mind",
     seeEvents: "See Top Events", seeBlue: "See the Blue Zone", seeAbout: "See About Sardinia",
-    howTitle: "How",
+    howTitle: "How would you like to travel?",
+    howSub: "Tell us how you would like to experience Sardinia.",
     mode: "Private or shared", time: "Time of day", level: "Physical level",
     guides: "Guide languages", pace: "Pace",
+    modeSub: "Choose the way of travelling you prefer.",
+    timeSub: "When you prefer to be out.",
+    levelSub: "How much effort you want.",
+    guideSub: "Languages your guide can use.",
+    paceSub: "The rhythm of the days.",
     budgetTitle: "Budget and contact",
     basis: "Budget is", amount: "Amount (EUR)",
     includes: "What it includes", occasion: "Occasion", notes: "Anything else",
@@ -68,7 +84,17 @@ const COPY = {
     step: (n: number, total: number) => `Passo ${n} di ${total}`,
     back: "Indietro", next: "Avanti", send: "Invia richiesta", sending: "Invio",
     kindTitle: "Cosa stai organizzando?",
-    kindSub: "Le domande successive dipendono da questa scelta.",
+    kindSub: "Scegli la tipologia di viaggio che hai in mente.",
+    kindNote: "Personalizzeremo le prossime domande in base alla tua scelta.",
+    kindHoliday: "Vacanza completa",
+    kindHolidayText: "Un viaggio di più giorni per vivere la Sardegna a tutto tondo.",
+    kindBreak: "Weekend / 2–3 giorni",
+    kindBreakText: "Una breve fuga per scoprire il meglio dell'isola.",
+    kindOne: "Una singola esperienza",
+    kindOneText: "Un'attività o un'esperienza su misura, in giornata.",
+    tagDays: "Più giorni",
+    tagBreak: "2–3 giorni",
+    tagDay: "In giornata",
     datesTitle: "Date",
     datesSub: "Date precise, oppure un mese se non sei ancora sicuro.",
     singleDates: "Data preferita",
@@ -92,9 +118,15 @@ const COPY = {
     events: "Top Eventi", blue: "La Blue Zone", areas: "Zone della Sardegna",
     places: "Luoghi che hai già in mente",
     seeEvents: "Vedi i Top Eventi", seeBlue: "Vedi la Blue Zone", seeAbout: "Vedi Scopri la Sardegna",
-    howTitle: "Come",
+    howTitle: "Come preferisci viaggiare?",
+    howSub: "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna.",
     mode: "Privata o condivisa", time: "Fascia oraria", level: "Livello fisico",
     guides: "Lingue della guida", pace: "Ritmo",
+    modeSub: "Scegli la modalità di viaggio che preferisci.",
+    timeSub: "Quando preferisci uscire.",
+    levelSub: "Quanto sforzo vuoi.",
+    guideSub: "Lingue in cui la guida può accompagnarti.",
+    paceSub: "Il ritmo delle giornate.",
     budgetTitle: "Budget e contatto",
     basis: "Il budget è", amount: "Importo (EUR)",
     includes: "Cosa comprende", occasion: "Occasione", notes: "Altro",
@@ -283,6 +315,11 @@ export function PlanView() {
 
   let body = null;
   if (step === "kind") {
+    const kinds = [
+      { id: "holiday" as const, icon: "suitcase" as const, title: t.kindHoliday, text: t.kindHolidayText, tag: t.tagDays, tagIcon: "calendar" as const },
+      { id: "break" as const, icon: "calendar" as const, title: t.kindBreak, text: t.kindBreakText, tag: t.tagBreak, tagIcon: "moon" as const },
+      { id: "experience" as const, icon: "compass" as const, title: t.kindOne, text: t.kindOneText, tag: t.tagDay, tagIcon: "bolt" as const },
+    ];
     body = (
       <>
         <h1 className="ct-title">{t.kindTitle}</h1>
@@ -290,13 +327,21 @@ export function PlanView() {
         {plan.packageSlug && packageBySlug(plan.packageSlug) ? (
           <p className="ct-sub">{packageBySlug(plan.packageSlug)![lang].title}</p>
         ) : null}
-        <div className="ct-grid py-kinds" data-n="3">
-          {KINDS.map((item) => (
-            <button key={item.id} type="button" role="radio" aria-checked={plan.kind === item.id} className={`ct-card${plan.kind === item.id ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
-              <span className="ct-card-label">{label(item, lang)}</span>
-            </button>
-          ))}
+        <div className="py-kind-row" role="radiogroup" aria-label={t.kindTitle}>
+          {kinds.map((item) => {
+            const on = plan.kind === item.id;
+            return (
+              <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
+                <LineIcon name={item.icon} />
+                <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>
+                <span className="py-kind-title">{item.title}</span>
+                <span className="py-kind-text">{item.text}</span>
+                <span className="py-kind-tag"><LineIcon name={item.tagIcon} />{item.tag}</span>
+              </button>
+            );
+          })}
         </div>
+        <p className="py-kind-note"><LineIcon name="info" /><span>{t.kindNote}</span></p>
       </>
     );
   } else if (step === "dates") {
@@ -456,7 +501,14 @@ export function PlanView() {
   return (
     <div className="ct-page">
       <div className="ct-wizard">
-        <div className="ct-stage">
+        <div className={`ct-stage${step === "kind" ? " is-kind" : ""}`}>
+          {step === "kind" ? (
+            <svg className="py-wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
+              <path fill="rgba(18, 62, 70, .28)" d="M0 120C180 60 320 180 520 140C760 90 860 200 1100 150C1260 116 1360 80 1440 100V280H0Z" />
+              <path fill="rgba(24, 86, 94, .16)" d="M0 170C220 110 400 230 680 180C940 134 1120 210 1440 160V280H0Z" />
+              <path fill="rgba(47, 127, 136, .08)" d="M0 200C260 160 480 250 780 210C1040 176 1240 230 1440 190V280H0Z" />
+            </svg>
+          ) : null}
           <p className="ct-count">{t.step(index + 1, flow.length)}</p>
           <div className="ct-split-body">
             {body}
@@ -467,6 +519,17 @@ export function PlanView() {
       {barReady ? createPortal(bar, document.body) : null}
     </div>
   );
+}
+
+function LineIcon({ name }: { name: "suitcase" | "calendar" | "compass" | "moon" | "bolt" | "check" | "info" }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "suitcase") return <svg {...common}><rect x="4" y="7" width="16" height="12" rx="2" /><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M4 12h16" /></svg>;
+  if (name === "calendar") return <svg {...common}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M8 3.5V7M16 3.5V7M3.5 10h17" /></svg>;
+  if (name === "compass") return <svg {...common}><circle cx="12" cy="12" r="8.5" /><path d="m14.8 9.2-1.3 4.3-4.3 1.3 1.3-4.3z" /></svg>;
+  if (name === "moon") return <svg {...common}><path d="M15.5 4.8A7.2 7.2 0 1 0 19 15.2 5.6 5.6 0 0 1 15.5 4.8Z" /></svg>;
+  if (name === "bolt") return <svg {...common}><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8Z" /></svg>;
+  if (name === "check") return <svg {...common}><path d="m5 12.2 4.2 4.2L19 7.5" /></svg>;
+  return <svg {...common}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></svg>;
 }
 
 function Field({ label: name, children }: { label: string; children: ReactNode }) {
