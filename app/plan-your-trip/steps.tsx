@@ -264,6 +264,21 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
   );
 }
 
+function DoIcon({ name }: { name: string }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (name === "enogastronomia") return <svg {...p}><path d="M8 3v8a3 3 0 0 0 3 3v7M8 3h3M16 3c1.8 2 2.5 4 2.5 6.5S17.5 14 16 14v7" /></svg>;
+  if (name === "cultura") return <svg {...p}><path d="M4 10h16M6 10V7l6-3 6 3v3M6 10v8M10 10v8M14 10v8M18 10v8M4 18h16" /></svg>;
+  if (name === "natura") return <svg {...p}><path d="m4 18 5-8 3 4 2-3 6 7H4Z" /></svg>;
+  if (name === "mare") return <svg {...p}><path d="M4 16c1.5-1.2 2.5-1.2 4 0s2.5 1.2 4 0 2.5-1.2 4 0 2.5 1.2 4 0" /><path d="M12 14V5l5 3" /></svg>;
+  if (name === "benessere") return <svg {...p}><circle cx="12" cy="6" r="2" /><path d="M8 20c.4-3 1.6-5 4-5s3.6 2 4 5M8 12h8" /></svg>;
+  if (name === "blue") return <svg {...p}><path d="M12 20s6-3.4 6-8a6 6 0 0 0-12 0c0 4.6 6 8 6 8Z" /></svg>;
+  if (name === "guide") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></svg>;
+  if (name === "trasporti") return <svg {...p}><path d="M5 16V11l2-5h10l2 5v5M4 16h16" /><circle cx="8" cy="16" r="1.2" /><circle cx="16" cy="16" r="1.2" /></svg>;
+  if (name === "sport") return <svg {...p}><circle cx="6.5" cy="15" r="2.2" /><circle cx="17.5" cy="15" r="2.2" /><path d="M8.5 15h7l1.2-4H14l-1-2h-2" /></svg>;
+  if (name === "events") return <svg {...p}><rect x="4" y="5" width="16" height="14" rx="2" /><path d="M8 3.5V7M16 3.5V7M4 10h16" /></svg>;
+  return <svg {...p}><path d="M8 8h8l-1 12H9L8 8Z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>;
+}
+
 const DO_CARDS = [
   { id: "artigianato", image: "/about/gruppo-folk.webp" },
   { id: "enogastronomia", image: "/destinations/north/ns-wine.webp" },
@@ -316,14 +331,14 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
   ];
   return (
     <Split
-      main={<>
+      main={<div className="py-do">
       <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scegli una categoria per vedere le opzioni." : "Pick a category to see its options."} />
       <div className="py-photos">
         {DO_CARDS.map((card) => {
           const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
           if (!source) return null;
           const standIn = card.image ? "" : planStock(card.id) ?? "";
-          return <PhotoCard key={card.id} title={label(source, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
+          return <PhotoCard key={card.id} icon={<DoIcon name={card.id} />} title={label(source, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
         })}
       </div>
       {chips.length > 0 && <>
@@ -342,8 +357,9 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
           return <Chip key={item.id} multi selected={on} onClick={() => toggle("areas", item.id)}>{label(item, lang)}</Chip>;
         })}
       </div>
-      </>}
+      </div>}
       side={<Summary
+        className="is-fit"
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "Quello che vuoi fare." : "What you want to do."}
         rows={[

@@ -250,8 +250,11 @@
 .py-photo img, .py-photo-empty, .py-photo-shade { position: absolute; inset: 0; }
 .py-photo img { width: 100%; height: 100%; object-fit: cover; }
 .py-photo-shade { background: linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.72)); }
-.py-photo-title { position: absolute; left: calc(12 * var(--pu)); right: calc(36 * var(--pu)); bottom: calc(12 * var(--pu)); font-weight: 600; text-align: left; }
-.py-photo .stock-label { top: calc(8 * var(--pu)); left: calc(8 * var(--pu)); max-width: calc(100% - calc(16 * var(--pu))); font-size: calc(11 * var(--pu)); z-index: 2; }
+.py-photo-title { position: absolute; left: calc(10 * var(--pu)); right: calc(8 * var(--pu)); bottom: calc(8 * var(--pu)); display: flex; align-items: flex-end; gap: calc(6 * var(--pu)); font-weight: 600; text-align: left; line-height: 1.15; }
+.py-photo-ico { display: flex; flex: none; width: calc(16 * var(--pu)); height: calc(16 * var(--pu)); }
+.py-photo-ico svg { width: 100%; height: 100%; }
+.py-photo .stock-label { top: calc(6 * var(--pu)); left: calc(6 * var(--pu)); max-width: 58%; font-size: calc(8 * var(--pu)); line-height: 1.15; z-index: 2; padding: calc(2 * var(--pu)) calc(4 * var(--pu)); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.py-photo-title { z-index: 3; }
 .py-photo.is-on { box-shadow: inset 0 0 0 2px #2fbfc6; }
 
 .py-how-grid { display: grid; grid-template-columns: minmax(180px, 25%) minmax(0, 1fr); gap: calc(20 * var(--pu)); margin-top: calc(18 * var(--pu)); }
@@ -596,6 +599,13 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 
   .py-photos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(8 * var(--pu, 1px)); }
   .py-photo { min-height: calc(84 * var(--pu, 1px)); border-radius: calc(12 * var(--pu, 1px)); }
+  .py-do .py-photos { grid-template-columns: repeat(30, minmax(0, 1fr)); gap: calc(8 * var(--pu, 1px)); }
+  .py-do .py-photo:nth-child(-n + 5) { grid-column: span 6; }
+  .py-do .py-photo:nth-child(n + 6) { grid-column: span 5; }
+  .py-do .py-photo { min-height: calc(112 * var(--pu, 1px)); border-radius: calc(14 * var(--pu, 1px)); }
+  .py-do .py-photo.is-on { box-shadow: inset 0 0 0 2px #2ec4c9; }
+  .py-do .py-chips { gap: calc(6 * var(--pu, 1px)); }
+  .py-do .py-group { margin: calc(10 * var(--pu, 1px)) 0 calc(6 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); }
   .py-photo-title { left: calc(8 * var(--pu, 1px)); right: calc(26 * var(--pu, 1px)); bottom: calc(6 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); line-height: 1.2; }
 
   .py-how-nav { align-self: stretch; }
@@ -638,6 +648,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-sum-hero { font-size: calc(40 * var(--pu, 1px)); }
   .py-arrive .py-card { min-height: calc(42 * var(--pu, 1px)); padding: calc(6 * var(--pu, 1px)) calc(10 * var(--pu, 1px)); }
   .py-arrive .py-group { margin: calc(8 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
+  .py-do .py-photo { min-height: calc(78 * var(--pu, 1px)); }
+  .py-do .py-group { margin: calc(6 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

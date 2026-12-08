@@ -99,19 +99,20 @@ export function Chip({ selected, multi = false, onClick, children }: {
   );
 }
 
-export function PhotoCard({ title, image, stock, selected, onClick }: {
+export function PhotoCard({ title, image, stock, selected, onClick, icon }: {
   title: string;
   image?: string;
   stock?: boolean;
   selected: boolean;
   onClick: () => void;
+  icon?: ReactNode;
 }) {
   return (
     <button type="button" role="checkbox" aria-checked={selected} className={`py-photo${selected ? " is-on" : ""}`} onClick={onClick}>
       {image ? <img src={image} alt="" /> : <span className="py-photo-empty" />}
       {stock && image ? <StockLabel /> : null}
       <span className="py-photo-shade" aria-hidden="true" />
-      <span className="py-photo-title">{title}</span>
+      <span className="py-photo-title">{icon ? <span className="py-photo-ico" aria-hidden="true">{icon}</span> : null}{title}</span>
       <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
     </button>
   );
