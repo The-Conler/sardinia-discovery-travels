@@ -31,20 +31,25 @@ const PLACEHOLDER_SLUGS = new Set([
   "esempio-nuraghi",
 ]);
 
-const LOREM = "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur";
-
-function lorem(length: number, startWord = 0) {
-  const words = LOREM.split(" ");
-  const seq = [...words.slice(startWord), ...words, ...words];
-  let text = "";
-  for (const word of seq) {
-    const next = text ? `${text} ${word}` : word;
-    if (next.length > length && text) break;
-    text = next;
-    if (text.length >= length - 4) break;
-  }
-  return text;
-}
+/** Placeholder cards only. Same sentences in both languages, each one a full line. */
+const PLACEHOLDER_COPY = [
+  {
+    title: "Lorem ipsum dolor",
+    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+  },
+  {
+    title: "Lorem ipsum sit amet",
+    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.",
+  },
+  {
+    title: "Lorem ipsum consectetur",
+    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim.",
+  },
+  {
+    title: "Lorem ipsum adipiscing",
+    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad.",
+  },
+];
 
 type Gsap = {
   to: (target: object, vars: object) => { kill: () => void };
@@ -494,17 +499,11 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
             {packages.map((pkg) => {
               const copy = pkg[lang];
               const plain = PLACEHOLDER_SLUGS.has(pkg.slug);
-              const seed = Math.max(0, [...PLACEHOLDER_SLUGS].indexOf(pkg.slug)) * 3 + (lang === "it" ? 2 : 0);
-              const title = plain ? lorem(copy.title.length, seed) : copy.title;
-              const intro = plain ? lorem(copy.intro.length, seed + 5) : copy.intro;
-              const durationText = plain ? lorem(t.nights(pkg.days, pkg.nights).length, seed + 3) : t.nights(pkg.days, pkg.nights);
-              const facts = rowsOf(pkg, lang).map((row) => {
-                if (!plain) return row;
-                const value = row.label === t.duration
-                  ? durationText
-                  : lorem(row.value.length, seed + row.label.length);
-                return { ...row, value };
-              });
+              const slot = PLACEHOLDER_COPY[Math.max(0, [...PLACEHOLDER_SLUGS].indexOf(pkg.slug))] ?? PLACEHOLDER_COPY[0];
+              const title = plain ? slot.title : copy.title;
+              const intro = plain ? slot.intro : copy.intro;
+              const durationText = plain ? "Lorem ipsum" : t.nights(pkg.days, pkg.nights);
+              const facts = rowsOf(pkg, lang).map((row) => (plain ? { ...row, value: "Lorem ipsum" } : row));
               const theme = THEMES.find((item) => item.id === pkg.theme);
               const standIn = plain || pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
               const photo = plain ? "" : pkg.images[0] || standIn;

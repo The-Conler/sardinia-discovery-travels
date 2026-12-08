@@ -1872,6 +1872,7 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-others { overflow: hidden; }
 }
 @media (max-width: 1023px) {
+  .pkd-open-media .stock-label { top: 136px; right: auto; left: 16px; max-width: 58%; padding: 3px 8px; font-size: 11px; }
   .pkd-open { min-height: 0; height: auto; }
   .pkd-open-frame { display: flex; flex-direction: column; min-height: 0; height: auto; gap: 18px; padding: 156px 20px 28px; }
   .pkd-crumb { position: static; order: 0; }

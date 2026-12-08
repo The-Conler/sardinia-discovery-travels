@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
-import { SiteFooter } from "../SiteFooter";
 import { PlanView } from "./PlanView";
 import "../contact/contact.css";
 import "./plan.css";
@@ -21,7 +20,6 @@ export default function PlanYourTripPage() {
           <main>
             <PlanView />
           </main>
-          <SiteFooter />
         </div>
       </div>
     </>

@@ -303,6 +303,13 @@
 }
 body:has(.py-page) .travel-header,
 body:has(.py-page) .site-footer { display: none; }
+/* The wizard is the whole screen. The contact bar's 96px pad, and any footer, must not lengthen the page. */
+html:has(.py-page),
+body:has(.py-page) { height: 100%; overflow: hidden; }
+body:has(.py-page) #smooth-wrapper,
+body:has(.py-page) #smooth-content,
+body:has(.py-page) #smooth-content > main { height: 100%; min-height: 0; overflow: hidden; }
+body:has(.py-page) #smooth-content { padding-bottom: 0; }
 .py-top {
   --pu: calc(1px / var(--site-zoom, 1));
   position: fixed;
@@ -378,13 +385,47 @@ html:has(.py-page) {
   scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 @media (max-width: 1023px) {
-  .py-page .ct-wizard { min-height: 100svh; padding: 80px 16px 108px; justify-content: flex-start; }
+  /* Scroll only the band between the fixed header and the fixed bar. */
+  .py-page .ct-wizard {
+    position: fixed;
+    top: 64px;
+    right: 0;
+    bottom: 96px;
+    left: 0;
+    min-height: 0;
+    height: auto;
+    margin: 0;
+    padding: 12px 16px 16px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    justify-content: flex-start;
+    -webkit-overflow-scrolling: touch;
+  }
+  .py-page .ct-count,
+  .py-page .ct-title,
+  .py-page .py-sum,
+  .py-page .py-card,
+  .py-page .py-chip,
+  .py-page .py-photo,
+  .py-page .py-count,
+  .py-page .py-cal,
+  .py-page .py-cal-grid button,
+  .py-page .py-month,
+  .py-page .py-fields input,
+  .py-page .py-notes,
+  .py-page .py-kind-card {
+    scroll-margin-top: 12px;
+    scroll-margin-bottom: 16px;
+  }
   .py-top { height: 64px; padding: 0 16px; }
   .py-logo img { height: 44px; }
   .py-index { font-size: 13px; gap: 8px; }
   .ct-bar.py-bar .button-02 .inner { min-width: 108px; height: 44px; font-size: 15px; }
   .py-page .ct-title { font-size: clamp(32px, 8vw, 40px); }
-  .py-kind-card { min-height: 148px; }
+  .py-kind-card { min-height: 0; }
+  .py-how-q { margin: 0 0 10px; }
+  .py-how-q h2 { margin: 0; font-size: 22px; font-weight: 500; }
+  .py-how-q p { margin: 4px 0 0; color: rgba(248, 244, 238, .7); font-size: 15px; }
 }
 /* The top header is transparent. On this page give it the same dark backdrop as the scrolled pill, so text that passes under it while scrolling stays readable. */
 body:has(.py-page) .travel-header.is-top .nav-pill {
@@ -646,8 +687,10 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-how-row.is-on { border-color: #2ec4c9; background: transparent; }
   .py-how-check { color: #2ec4c9; font-weight: 700; }
   .py-how-panel { padding: 0; background: transparent; border-radius: 0; }
-  .py-how-panel h2 { font-size: calc(26 * var(--pu, 1px)); }
-  .py-how-panel > p { margin: calc(4 * var(--pu, 1px)) 0 calc(14 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); }
+  .py-how-q h2 { margin: 0; font-size: calc(26 * var(--pu, 1px)); font-weight: 500; }
+  .py-how-q p { margin: calc(4 * var(--pu, 1px)) 0 calc(10 * var(--pu, 1px)); color: rgba(248, 244, 238, .7); font-size: calc(15 * var(--pu, 1px)); }
+  .py-page .ct-stage:not(.is-kind) .py-how-nav,
+  .py-page .ct-stage:not(.is-kind) .py-how-panel { align-self: start; margin-top: 0; }
   .py-page .ct-stage:not(.is-kind):has(.py-how) { grid-template-columns: minmax(0, 1fr); }
   .py-page .ct-stage:not(.is-kind) .py-how { display: flex; flex-direction: column; grid-column: 1 / -1; }
   .py-page .ct-stage:not(.is-kind) .py-how-grid { display: grid; grid-template-columns: minmax(calc(220 * var(--pu, 1px)), calc(280 * var(--pu, 1px))) minmax(0, 1fr); column-gap: calc(28 * var(--pu, 1px)); align-items: start; margin-top: calc(8 * var(--pu, 1px)); }
@@ -698,7 +741,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-budget .py-group { margin: calc(3 * var(--pu, 1px)) 0 calc(2 * var(--pu, 1px)); }
   .py-field-box input, .py-budget .py-fields input { height: calc(28 * var(--pu, 1px)); }
   .py-how .py-card.has-icon { min-height: calc(84 * var(--pu, 1px)); }
-  .py-how-panel h2 { font-size: calc(22 * var(--pu, 1px)); }
+  .py-how-q h2 { font-size: calc(22 * var(--pu, 1px)); }
+  .py-when .py-cal-grid button { height: calc(22 * var(--pu, 1px)); }
   .py-do .py-group { margin: calc(6 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
 }
 

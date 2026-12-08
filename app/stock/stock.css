@@ -37,6 +37,15 @@
 .site-menu-photo-note .stock-label { position: static; display: inline-block; max-width: 16em; padding: 3px 8px; font-size: 11px; line-height: 1.2; }
 @media (max-width: 1023px) {
   .hero-section > .stock-label { top: 88px; right: 16px; max-width: 42%; font-size: 11px; padding: 3px 8px; }
+  /* Package heroes: keep the pill on the photo, under the header, clear of the Menu button. */
+  .pkd-open-media .stock-label {
+    top: 136px;
+    right: auto;
+    left: 16px;
+    max-width: 58%;
+    padding: 3px 8px;
+    font-size: 11px;
+  }
 }
 
 @media (min-width: 1024px) {
