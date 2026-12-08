@@ -489,10 +489,6 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
   return (
     <div className="py-how">
       <Head title={it ? "Come preferisci viaggiare?" : "How would you like to travel?"} sub={it ? "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna." : "Tell us how you would like to experience Sardinia."} />
-      <div className="py-how-q">
-        <h2>{q.title}</h2>
-        <p>{q.hint}</p>
-      </div>
       <div className="py-how-grid">
         <div className="py-how-nav" role="tablist">
           {questions.map((item, index) => (
@@ -504,6 +500,8 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           ))}
         </div>
         <div className="py-how-panel" role="tabpanel">
+          <h2>{q.title}</h2>
+          <p>{q.hint}</p>
           <div className={`py-cards ${q.options.length > 3 ? "cols-3" : "cols-3"}`}>
             {q.options.map((option) => (
               <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => q.pick(option.id)} />
