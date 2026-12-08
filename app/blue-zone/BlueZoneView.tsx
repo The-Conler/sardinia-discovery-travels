@@ -1,122 +1,133 @@
 "use client";
 
-import { useEffect, type MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
-import { CloseCta } from "../CloseCta";
-import "../close-cta.css";
-
-/** Island outline from the Openpolis geojson-italy regional boundaries (ISTAT limits, Sardegna). */
-const ISLAND = "M40.5 151.3L36.6 150.6L31.0 133.6L19.1 138.0L21.2 132.2L18.1 129.0L14.1 139.6L12.2 135.0L11.4 128.0L16.9 125.2L19.3 117.6L10.0 108.3L21.1 83.0L15.6 71.0L18.9 64.1L23.4 68.4L23.7 76.9L31.9 86.4L57.1 92.0L69.5 87.9L83.5 74.7L95.3 73.3L107.2 54.0L113.3 51.2L124.0 36.5L143.1 29.7L144.2 17.2L141.2 13.9L153.0 11.9L158.8 17.2L158.4 23.8L159.9 19.0L160.1 23.7L164.1 21.9L165.6 25.2L169.6 21.1L170.5 25.6L177.4 26.7L175.1 30.4L180.0 34.4L179.7 40.0L183.1 32.9L190.2 30.4L192.6 38.2L196.1 37.9L188.1 57.5L195.3 52.2L194.6 58.4L199.6 55.1L208.7 60.1L201.8 58.5L198.4 61.6L197.1 72.3L187.7 75.0L195.3 73.6L198.9 77.5L206.1 73.8L202.7 79.4L216.9 87.8L211.5 89.3L209.6 98.5L215.6 104.8L215.4 112.4L219.9 118.1L220.1 132.2L230.0 145.5L221.7 170.6L211.0 180.5L203.5 196.0L207.7 216.1L218.0 228.0L211.7 245.1L211.7 251.7L215.4 255.1L211.0 260.4L212.9 269.0L206.5 306.0L206.3 340.9L200.1 360.8L204.8 370.5L198.0 376.8L195.6 388.9L197.6 393.1L190.1 403.7L190.5 407.9L187.7 401.3L179.3 402.9L164.2 387.9L150.1 383.7L143.4 392.0L136.9 386.2L127.6 393.5L123.6 402.7L124.7 409.4L129.5 409.7L125.8 410.4L128.4 415.0L126.0 425.1L103.7 448.0L86.2 436.9L78.9 441.3L75.8 450.0L76.6 444.6L71.6 444.8L73.1 434.7L68.9 433.4L66.2 425.8L67.3 419.4L61.6 414.4L53.5 415.2L50.1 431.1L45.2 432.4L38.2 407.4L48.0 405.3L53.3 414.8L56.1 409.8L53.3 403.5L49.8 404.2L49.4 396.6L46.5 393.8L46.1 397.9L40.6 385.7L49.4 372.2L41.2 356.8L46.3 346.9L42.3 341.7L53.8 315.6L50.3 286.5L52.4 284.6L58.0 294.5L63.5 279.7L63.6 267.8L66.6 267.1L56.6 258.7L49.2 268.2L48.8 262.9L44.5 259.8L43.8 245.9L46.5 239.1L41.7 235.7L51.6 232.9L56.7 226.4L51.9 209.8L55.5 192.0L52.3 183.9L42.4 180.1L44.8 167.3L40.5 151.3ZM34.1 37.0L37.9 42.7L36.7 48.0L29.2 47.2L23.2 54.7L26.2 61.2L20.0 61.4L21.3 51.6L34.1 37.0ZM183.6 14.2L183.5 28.2L179.0 24.8L183.6 14.2ZM32.9 390.9L32.5 406.4L24.9 405.4L22.1 395.8L32.9 390.9ZM177.1 10.0L179.5 19.6L172.2 20.6L171.5 16.3L177.1 10.0Z";
-/** Central-eastern mountain belt (Barbagia and Ogliastra), placed with the same projection as the island outline. */
-const ZONE = "M148.5 198.3L143.3 227.6L145.9 256.8L161.4 282.5L182.2 275.2L200.4 249.5L195.2 216.6L174.4 201.9Z";
 
 /** Drop a photo in later by setting a path. Null keeps the empty placeholder. */
-const PHOTOS: {
-  hero: string | null;
-  intro: string | null;
-  habits: [string | null, string | null, string | null, string | null];
-  village: string | null;
-} = {
-  hero: null,
-  intro: null,
-  habits: [null, null, null, null],
-  village: null,
+const PHOTOS = {
+  hero: null as string | null,
+  longevity: null as string | null,
+  territory: null as string | null,
 };
 
 const COPY = {
   en: {
-    eyebrow: "The Blue Zone · Sardinia",
+    eyebrow: "The Blue Zone",
     title: "Where life is lived differently.",
-    description: "Discover the people, places and everyday habits behind Sardinia's remarkable culture of longevity.",
-    cta: "Explore the Blue Zone",
+    description: "In the heart of Sardinia, one of the world's Blue Zones reveals the secrets of a longer, healthier life.",
+    cta: "Discover the Blue Zone",
     culture: "The culture of longevity",
-    valueBefore: "The value of a ",
-    valueAccent: "long life.",
-    value: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, bonds and everyday habits.",
+    valueLine: "The value of a",
+    valueAccent: "longer life.",
+    value: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, strong social bonds and everyday habits.",
     lifeTitle: "A way of life.",
-    habits: ["Diet", "Movement", "Community", "Pace of life"],
-    territoryTitle: "In the heart of Sardinia.",
-    territory: "Discover the island's central-eastern interior, particularly the areas of Ogliastra and Barbagia, where mountain landscapes, traditional villages and generations of local culture come together.",
-    barbagia: "Barbagia",
-    ogliastra: "Ogliastra",
-    mapLabel: "Sardinia, with the Barbagia and Ogliastra mountain area marked",
-    experienceTitle: "Experience the Blue Zone.",
-    experiences: [
-      { title: "Cooking Class", line: "A cooking class, private or shared.", image: "/about/tile-food-lovers.webp", href: "/destinations/interlands#north-experiences" },
-      { title: "Shepherd Life", line: "A few hours with a shepherd, morning or afternoon.", image: "/off-road/area-supramonte.webp", href: "/destinations/east-sardinia#north-experiences" },
-      { title: "Wine Tour", line: "A winery tour, also offered as a private experience.", image: "/destinations/north/ns-wine.webp", href: "/destinations/north-sardinia#north-experiences" },
-      { title: "Trekking / Hiking", line: "Trekking of 4 or 8 hours.", image: "/about/perda-e-liana.webp", href: "/destinations/interlands#north-experiences" },
+    life: "Simple, authentic habits that contribute to a longer and healthier life.",
+    habits: [
+      { id: "food", icon: "fork" as const, label: "Food", text: "" },
+      { id: "move", icon: "walk" as const, label: "Movement", text: "" },
+      { id: "people", icon: "people" as const, label: "Community", text: "" },
+      { id: "pace", icon: "leaf" as const, label: "A slower pace", text: "" },
     ],
-    closeBefore: "Discover a ",
-    closeAccent: "different way to live.",
-    plan: "Plan your Blue Zone journey",
+    territory: "The territory",
+    zone: "The Sardinian Blue Zone.",
+    zoneText: "A unique area between Nuoro, Ogliastra and Barbagia, where nature, isolation and age-old traditions have created exceptional conditions for longevity.",
+    about: "About Sardinia",
+    closeLine: "Discover a different",
+    closeAccent: "way to live.",
+    close: "Immersive experiences to discover the people, traditions and lifestyle of longevity.",
+    plan: "Plan your trip",
   },
   it: {
-    eyebrow: "La Blue Zone · Sardegna",
+    eyebrow: "La Blue Zone",
     title: "Dove la vita si vive diversamente.",
-    description: "Scopri le persone, i luoghi e le abitudini quotidiane dietro la straordinaria cultura della longevità in Sardegna.",
-    cta: "Esplora la Blue Zone",
+    description: "Nel cuore della Sardegna, una delle Blue Zone del mondo rivela i segreti di una vita più lunga e più sana.",
+    cta: "Scopri la Blue Zone",
     culture: "La cultura della longevità",
-    valueBefore: "Il valore di una ",
-    valueAccent: "vita lunga.",
-    value: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami e abitudini quotidiane.",
+    valueLine: "Il valore di una",
+    valueAccent: "vita più lunga.",
+    value: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami sociali forti e abitudini quotidiane.",
     lifeTitle: "Uno stile di vita.",
-    habits: ["Alimentazione", "Movimento", "Comunità", "Ritmo di vita"],
-    territoryTitle: "Nel cuore della Sardegna.",
-    territory: "Scopri l'interno centro-orientale dell'isola, in particolare le aree dell'Ogliastra e della Barbagia, dove paesaggi di montagna, paesi tradizionali e generazioni di cultura locale si incontrano.",
-    barbagia: "Barbagia",
-    ogliastra: "Ogliastra",
-    mapLabel: "La Sardegna, con segnata l'area montana di Barbagia e Ogliastra",
-    experienceTitle: "Vivi la Blue Zone.",
-    experiences: [
-      { title: "Lezione di cucina", line: "Una lezione di cucina, privata o condivisa.", image: "/about/tile-food-lovers.webp", href: "/destinations/interlands#north-experiences" },
-      { title: "Vita da pastore", line: "Alcune ore con un pastore, al mattino o al pomeriggio.", image: "/off-road/area-supramonte.webp", href: "/destinations/east-sardinia#north-experiences" },
-      { title: "Tour in cantina", line: "Un tour in cantina, disponibile anche come esperienza privata.", image: "/destinations/north/ns-wine.webp", href: "/destinations/north-sardinia#north-experiences" },
-      { title: "Trekking", line: "Trekking di 4 o 8 ore.", image: "/about/perda-e-liana.webp", href: "/destinations/interlands#north-experiences" },
+    life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
+    habits: [
+      { id: "food", icon: "fork" as const, label: "Cibo", text: "" },
+      { id: "move", icon: "walk" as const, label: "Movimento", text: "" },
+      { id: "people", icon: "people" as const, label: "Comunità", text: "" },
+      { id: "pace", icon: "leaf" as const, label: "Un ritmo più lento", text: "" },
     ],
-    closeBefore: "Scopri un ",
-    closeAccent: "modo diverso di vivere.",
-    plan: "Pianifica il tuo viaggio nella Blue Zone",
+    territory: "Il territorio",
+    zone: "La Blue Zone sarda.",
+    zoneText: "Un'area unica tra Nuoro, l'Ogliastra e la Barbagia, dove la natura, l'isolamento e tradizioni secolari hanno creato condizioni eccezionali per la longevità.",
+    about: "Scopri la Sardegna",
+    closeLine: "Scopri un modo diverso",
+    closeAccent: "di vivere.",
+    close: "Esperienze immersive per scoprire le persone, le tradizioni e lo stile di vita della longevità.",
+    plan: "Pianifica il viaggio",
   },
 } as const;
 
-function Arrow() {
+function Icon({ name }: { name: "fork" | "walk" | "people" | "leaf" | "arrow" }) {
+  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (name === "fork") {
+    return (
+      <svg {...common}>
+        <path d="M8 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3" />
+        <path d="M10 12v9M16 3c1.2 2.2 1.6 4.2 1.2 6.2-.4 2-1.6 3.2-3.2 3.6" />
+      </svg>
+    );
+  }
+  if (name === "walk") {
+    return (
+      <svg {...common}>
+        <circle cx="14" cy="5" r="1.4" />
+        <path d="M8 21l2.2-6.2L13 17l2 4M11 10.5 9.2 14M13.2 9.2 16 12l2.2 1.2" />
+      </svg>
+    );
+  }
+  if (name === "people") {
+    return (
+      <svg {...common}>
+        <circle cx="9" cy="8" r="2" />
+        <circle cx="16" cy="9" r="1.6" />
+        <path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M14 15.2c1.2-.6 2.4-.7 3.6-.2 1.4.6 2.2 1.8 2.6 4" />
+      </svg>
+    );
+  }
+  if (name === "leaf") {
+    return (
+      <svg {...common}>
+        <path d="M5 19C8 8 14 5 20 4c0 8-3 14-11 15-1.2.1-2.4 0-4 0 0-1.2.2-2.4 0-4Z" />
+        <path d="M9 15c2-2 4-3.5 7-5" />
+      </svg>
+    );
+  }
   return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+    <svg {...common}>
+      <path d="M5 12h14" />
+      <path d="m13 6 6 6-6 6" />
     </svg>
+  );
+}
+
+function CircleLink({ href, label, large, onClick }: { href: string; label: string; large?: boolean; onClick?: (event: MouseEvent<HTMLAnchorElement>) => void }) {
+  return (
+    <a className={`bz-circle${large ? " is-lg" : ""}`} href={href} aria-label={label} onClick={onClick}>
+      <Icon name="arrow" />
+    </a>
   );
 }
 
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
-
-  useEffect(() => {
-    const root = document.querySelector(".bz-page");
-    if (!root) return;
-    const nodes = [...root.querySelectorAll<HTMLElement>(".bz-reveal")];
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      nodes.forEach((node) => node.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-in");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.16 });
-    nodes.forEach((node) => io.observe(node));
-    root.classList.add("is-ready");
-    return () => io.disconnect();
-  }, []);
+  const [open, setOpen] = useState<string | null>(null);
 
   const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
+    const target = document.getElementById("bz-longevity");
+    if (!target) return;
     event.preventDefault();
-    document.getElementById("bz-intro")?.scrollIntoView({ behavior: "smooth" });
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (el: Element, smooth: boolean, pos: string) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (smoother) smoother.scrollTo(target, true, "top 24px");
+    else target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
@@ -127,81 +138,87 @@ export function BlueZoneView() {
         </div>
         <div className="bz-hero-shade" aria-hidden="true" />
         <div className="bz-hero-copy">
-          <p className="bz-eyebrow">{t.eyebrow}</p>
+          <p className="bz-kicker">{t.eyebrow}</p>
           <h1>{t.title}</h1>
           <p className="bz-lead">{t.description}</p>
-          <a className="bz-pill" href="#bz-intro" onClick={scrollNext}>{t.cta} <Arrow /></a>
+          <a className="bz-scroll" href="#bz-longevity" onClick={scrollNext}>
+            <span className="bz-circle" aria-hidden="true"><Icon name="arrow" /></span>
+            <span>{t.cta}</span>
+          </a>
         </div>
       </section>
 
-      <section className="bz-story bz-reveal" id="bz-intro" aria-labelledby="bz-value-title">
-        <div className="bz-story-top">
-          <figure className={`bz-story-photo${PHOTOS.intro ? "" : " is-empty"}`}>
-            {PHOTOS.intro ? <img src={PHOTOS.intro} alt="" /> : null}
-          </figure>
-          <div>
-            <p className="bz-story-kicker">{t.culture}</p>
-            <h2 id="bz-value-title">{t.valueBefore}<span className="bz-accent">{t.valueAccent}</span></h2>
-            <p>{t.value}</p>
-          </div>
-        </div>
-        <hr className="bz-story-rule" />
-        <h3 id="bz-life-title">{t.lifeTitle}</h3>
-        <div className="bz-story-habits">
-          {t.habits.map((label, index) => (
-            <figure key={label}>
-              <span className={`bz-story-slot${PHOTOS.habits[index] ? "" : " is-empty"}`}>
-                {PHOTOS.habits[index] ? <img src={PHOTOS.habits[index]} alt="" /> : null}
-              </span>
-              <figcaption>{label}</figcaption>
-            </figure>
-          ))}
+      <section className="bz-long" id="bz-longevity" aria-labelledby="bz-value-title">
+        <figure className={`bz-long-photo${PHOTOS.longevity ? "" : " is-empty"}`}>
+          {PHOTOS.longevity ? <img src={PHOTOS.longevity} alt="" /> : null}
+        </figure>
+        <div className="bz-long-copy">
+          <p className="bz-kicker">{t.culture}</p>
+          <h2 id="bz-value-title">
+            {t.valueLine}
+            <br />
+            <span className="bz-accent">{t.valueAccent}</span>
+          </h2>
+          <p>{t.value}</p>
         </div>
       </section>
 
-      <section className="bz-territory bz-reveal" aria-labelledby="bz-territory-title">
+      <section className="bz-life" aria-labelledby="bz-life-title">
         <div>
-          <h2 id="bz-territory-title">{t.territoryTitle}</h2>
-          <p>{t.territory}</p>
+          <h2 id="bz-life-title">{t.lifeTitle}</h2>
+          <p>{t.life}</p>
         </div>
-        <figure className="bz-map">
-          <svg viewBox="0 0 240 460" role="img" aria-label={t.mapLabel}>
-            <path d={ISLAND} fill="#8d8882" />
-            <path d={ZONE} fill="#11b6bb" />
-            <text x="118" y="214">{t.barbagia}</text>
-            <text x="168" y="268">{t.ogliastra}</text>
-          </svg>
-        </figure>
-        <figure className={`bz-village${PHOTOS.village ? "" : " is-empty"}`}>
-          {PHOTOS.village ? <img src={PHOTOS.village} alt="" /> : null}
-        </figure>
-      </section>
-
-      <section className="bz-experiences bz-reveal" aria-labelledby="bz-exp-title">
-        <h2 id="bz-exp-title">{t.experienceTitle}</h2>
-        <div className="bz-exp-grid">
-          {t.experiences.map((item) => (
-            <a className="bz-card" key={item.href + item.title} href={item.href}>
-              <img src={item.image} alt="" />
-              <span className="bz-card-shade" aria-hidden="true" />
-              <span className="bz-card-copy">
-                <strong>{item.title}</strong>
-                <span>{item.line}</span>
-              </span>
-              <span className="bz-go" aria-hidden="true"><Arrow /></span>
-            </a>
-          ))}
+        <div className="bz-acc">
+          {t.habits.map((habit) => {
+            const canOpen = habit.text.trim().length > 0;
+            const on = open === habit.id;
+            const inner = (
+              <>
+                <Icon name={habit.icon} />
+                <span>{habit.label}</span>
+                <span className="bz-plus" aria-hidden="true">{on ? "–" : "+"}</span>
+              </>
+            );
+            return (
+              <div className="bz-acc-row" key={habit.id}>
+                {canOpen ? (
+                  <button type="button" className="bz-acc-btn" aria-expanded={on} onClick={() => setOpen(on ? null : habit.id)}>
+                    {inner}
+                  </button>
+                ) : (
+                  <div className="bz-acc-btn">{inner}</div>
+                )}
+                {canOpen && on ? <p className="bz-acc-text">{habit.text}</p> : null}
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      <CloseCta
-        className="bz-reveal"
-        id="bz-close-title"
-        line1={t.closeBefore.trim()}
-        line2={t.closeAccent}
-        cta={t.plan}
-        href="/contact"
-      />
+      <section className="bz-territory" aria-labelledby="bz-zone-title">
+        <div className={`bz-territory-media${PHOTOS.territory ? "" : " is-empty"}`} aria-hidden="true">
+          {PHOTOS.territory ? <img src={PHOTOS.territory} alt="" /> : null}
+        </div>
+        <div className="bz-territory-shade" aria-hidden="true" />
+        <div className="bz-territory-copy">
+          <p className="bz-kicker">{t.territory}</p>
+          <h2 id="bz-zone-title">{t.zone}</h2>
+          <p>{t.zoneText}</p>
+        </div>
+        <CircleLink href="/about-sardinia" label={t.about} />
+      </section>
+
+      <section className="bz-close" aria-labelledby="bz-close-title">
+        <div>
+          <h2 id="bz-close-title">
+            {t.closeLine}
+            <br />
+            <span className="bz-accent">{t.closeAccent}</span>
+          </h2>
+          <p>{t.close}</p>
+        </div>
+        <CircleLink href="/plan-your-trip" label={t.plan} large />
+      </section>
     </div>
   );
 }
