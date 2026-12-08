@@ -75,23 +75,27 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
     <Split
       main={<>
         <Head title={it ? "Quando vuoi vivere la tua esperienza?" : "When would you like to have your experience?"} sub={it ? "Scegli una data, un periodo indicativo o lasciati ispirare." : "Choose a date, an approximate period or get inspired."} />
-        <div className="py-cards cols-3">
-          {cards.map((card) => <ChoiceCard key={card.id} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
-        </div>
-        <div className="py-dyn" key={plan.flex || "none"}>
+        <div className={`py-when${plan.flex === "fixed" || plan.flex === "flex" ? " has-cal" : ""}`}>
+          <div className="py-when-main">
+            <div className="py-cards cols-3">
+              {cards.map((card) => <ChoiceCard key={card.id} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
+            </div>
+            <div className="py-dyn" key={plan.flex || "none"}>
+              {plan.flex === "flex" && <>
+                <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
+                <div className="py-cards cols-3">
+                  {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
+                </div>
+              </>}
+              {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
+            </div>
+          </div>
           {plan.flex === "fixed" && (single ? (
             <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />
           ) : (
             <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
           ))}
-          {plan.flex === "flex" && <>
-            <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
-            <div className="py-cards cols-3">
-              {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
-            </div>
-            <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />
-          </>}
-          {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
+          {plan.flex === "flex" && <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
         </div>
       </>}
       side={<Summary
