@@ -395,9 +395,10 @@ button {
 
 .nav-links {
   display: flex;
+  flex-wrap: nowrap;
   justify-self: center;
   align-items: center;
-  gap: clamp(22px, calc(3 * var(--vw)), 62px);
+  gap: clamp(8px, calc(0.7 * var(--vw)), 40px);
   min-width: 0;
   color: var(--muted);
 }
@@ -413,7 +414,7 @@ button {
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: clamp(17px, calc(1.15 * var(--vw)), 22px);
+  font-size: clamp(12px, calc(0.62 * var(--vw)), 20px);
   font-weight: 700;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
   transition:
@@ -430,13 +431,13 @@ button {
 }
 
 .travel-header.is-scrolled .nav-link {
-  font-size: clamp(14px, calc(1 * var(--vw)), 19px);
+  font-size: clamp(12px, calc(0.55 * var(--vw)), 18px);
   color: rgba(248, 244, 238, 0.74);
   text-shadow: none;
 }
 
 .travel-header.is-scrolled .nav-links {
-  gap: clamp(18px, calc(2.4 * var(--vw)), 58px);
+  gap: clamp(8px, calc(0.6 * var(--vw)), 36px);
 }
 
 .nav-link:hover,
@@ -3301,7 +3302,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .travel-header,
   .travel-header.is-scrolled {
     top: max(14px, env(safe-area-inset-top));
@@ -5387,7 +5388,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
 }
 
 /* Header sits closer to the top of the page when not scrolled (desktop only). */
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
   .travel-header {
     transition:
       width 720ms var(--ease-luxury),
@@ -5486,12 +5487,39 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .travel-header.is-scrolled .partner-pill:hover { background: rgba(255, 255, 255, 0.14); }
   .partner-pill:hover .menu-trigger-roll { transform: translate3d(0, -1em, 0); }
 }
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .partner-pill {
     height: 58px;
     padding: 0 18px;
     font-size: 20px;
   }
+}
+.partner-pill .pill-short { display: none; }
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .partner-pill .pill-full { display: none; }
+  .partner-pill .pill-short { display: inline; }
+  .nav-links { gap: 8px; }
+  .nav-link, .travel-header.is-scrolled .nav-link { font-size: 13px; }
+  .partner-pill, .language-button, .menu-trigger,
+  .travel-header.is-scrolled .partner-pill,
+  .travel-header.is-scrolled .language-button,
+  .travel-header.is-scrolled .menu-trigger {
+    height: 44px;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .language-button { min-width: 68px; }
+  .menu-trigger { min-width: 92px; }
+  .brand-mark, .travel-header.is-scrolled .brand-mark {
+    width: 72px;
+    height: 72px;
+  }
+  .brand-mark img, .travel-header.is-scrolled .brand-mark img { max-height: 72px; }
+  .nav-pill, .travel-header.is-scrolled .nav-pill { column-gap: 10px; padding-inline: 14px; }
+  .travel-header.is-top .nav-pill { height: 84px; padding-inline: 16px; }
+  .nav-actions, .travel-header.is-scrolled .nav-actions { gap: 8px; }
 }
 /* Phones: the Partner pill does not fit beside EN and Menu, so it moves into the menu. */
 .site-menu-links a.site-menu-link-partner { display: none; }
@@ -5500,28 +5528,12 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .site-menu-links a.site-menu-link-partner { display: block; }
 }
 
-/* Narrow desktop windows: the centred links and the Partner, appointment, EN
-   and Menu pills cannot share one row. Below 1024px there is no site zoom.
-   From 1024px to 1359px the 0.5 site zoom keeps the pills large in layout
-   pixels, so they still cover the links. The links live in the menu until
-   the side column is wide enough (1360px). */
-@media (min-width: 861px) and (max-width: 1359px) {
-  .nav-links {
-    display: none;
-  }
-
-  .nav-actions {
-    grid-column: 3;
-  }
-
-  .travel-header.is-top::after {
-    bottom: 0;
-  }
-}
+/* Below 1024px the inline links move into Menu +. From 1024px up they stay
+   on the bar and shrink with the viewport (see the 1024–1399px block). */
 
 /* Phones and tablets: the scrolled header keeps the small header sizes. The
    desktop scrolled sizes (104px logo, 66px pills) made Menu run off the screen. */
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .travel-header.is-scrolled .brand-mark {
     width: 42px;
     height: 42px;

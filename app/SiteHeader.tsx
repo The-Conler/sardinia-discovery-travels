@@ -18,11 +18,11 @@ const exploreItems = [
 ];
 
 const experienceItems = [
-  { title: "off road", description: "Rugged routes through wild Sardinian landscapes.", image: "/experiences/off-road.png" },
-  { title: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", image: "/experiences/escursioni.png" },
-  { title: "hotel", description: "Character stays, quiet comfort, and island charm.", image: "/experiences/hotel.png" },
-  { title: "Cooking class", description: "Hands-on local flavors, recipes, and table rituals.", image: "/experiences/cooking-class.png" },
-  { title: "boat tour", description: "Clear-water routes, hidden coves, and sea caves.", image: "/experiences/boat-tour.webp" },
+  { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
+  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", image: "/experiences/escursioni.png" },
+  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", image: "/experiences/hotel.png" },
+  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", image: "/experiences/cooking-class.png" },
+  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", image: "/experiences/boat-tour.webp" },
   {
     title: "Private transfer",
     titleIt: "Trasferimento privato",
@@ -46,12 +46,12 @@ function destinationHref(title: string) {
 }
 
 const destinationItems = [
-  { title: "North Sardinia", description: "Granite coastlines, refined towns, and luminous bays.", image: "/destinations/north-sardinia.png" },
-  { title: "South Sardinia", description: "Soft beaches, ancient routes, and sun-warmed villages.", image: "/destinations/south-sardinia.png" },
-  { title: "West Sardinia", description: "Wild cliffs, surf horizons, and untouched shores.", image: "/destinations/west-sardinia.png" },
-  { title: "East Sardinia", description: "Blue coves, mountain trails, and dramatic sea roads.", image: "/destinations/east-sardinia.png" },
-  { title: "Interlands", description: "Mountain villages, vineyards, and slow inland rituals.", image: "/destinations/interlands.png" },
-  { title: "Islands", description: "Boat days, quiet archipelagos, and crystalline water.", image: "/destinations/islands.png" },
+  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.png" },
+  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.png" },
+  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.png" },
+  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.png" },
+  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.png" },
+  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.png" },
 ];
 
 const languages = [
@@ -264,14 +264,14 @@ export function SiteHeader() {
           </a>
 
           <div className="nav-links">
-            <NavButton label="Experiences" active={activeDropdown === "experiences"} onOpen={() => openDropdown("experiences")} />
+            <NavButton label={selectedLanguage.code === "it" ? "Esperienze" : "Experiences"} active={activeDropdown === "experiences"} onOpen={() => openDropdown("experiences")} />
             <a className="nav-link nav-link-static" href="/pacchetti" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
               {selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}
             </a>
-            <NavButton label="Explore" active={activeDropdown === "explore"} onOpen={() => openDropdown("explore")} />
-            <NavButton label="Destinations" active={activeDropdown === "destinations"} onOpen={() => openDropdown("destinations")} />
+            <NavButton label={selectedLanguage.code === "it" ? "Esplora" : "Explore"} active={activeDropdown === "explore"} onOpen={() => openDropdown("explore")} />
+            <NavButton label={selectedLanguage.code === "it" ? "Destinazioni" : "Destinations"} active={activeDropdown === "destinations"} onOpen={() => openDropdown("destinations")} />
             <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
-              About
+              {selectedLanguage.code === "it" ? "Chi siamo" : "About"}
             </a>
             <a className="nav-link nav-link-static" href="/plan-your-trip" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
               {selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
@@ -280,7 +280,7 @@ export function SiteHeader() {
 
           <div className="nav-actions">
             <a className="partner-pill" href="/contact">
-              <span className="menu-trigger-label"><span className="menu-trigger-roll"><span>{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span aria-hidden="true">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span></span></span>
+              <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Prenota" : "Book"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Prenota" : "Book"}</span></span></span></span>
             </a>
             <div
               ref={languageMenu.ref}
@@ -408,7 +408,9 @@ export function SiteHeader() {
           {renderedDropdown === "destinations" && (
             <div className="dropdown-panel destinations-panel">
               <div className="destination-list">
-                {destinationItems.map((item, index) => (
+                {destinationItems.map((item, index) => {
+                  const it = selectedLanguage.code === "it";
+                  return (
                   <a
                     className={`destination-option ${activeDestination === index ? "is-active" : ""}`}
                     href={item.title === "North Sardinia" ? "/destinations/north-sardinia" : item.title === "South Sardinia" ? "/destinations/south-sardinia" : item.title === "West Sardinia" ? "/destinations/west-sardinia" : item.title === "East Sardinia" ? "/destinations/east-sardinia" : item.title === "Interlands" ? "/destinations/interlands" : "/destinations/islands"}
@@ -416,10 +418,11 @@ export function SiteHeader() {
                     onFocus={() => setActiveDestination(index)}
                     onMouseEnter={() => setActiveDestination(index)}
                   >
-                    <span>{item.title}</span>
-                    <small>{item.description}</small>
+                    <span>{it && item.titleIt ? item.titleIt : item.title}</span>
+                    <small>{it && item.descriptionIt ? item.descriptionIt : item.description}</small>
                   </a>
-                ))}
+                  );
+                })}
               </div>
 
               <div className="destination-image" aria-hidden="true">
@@ -456,7 +459,7 @@ export function SiteHeader() {
           </button>
 
           <div className="site-menu-content">
-            <p className="site-menu-kicker"><span className="item-reveal">Navigation</span></p>
+            <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
             <nav className="site-menu-links" aria-label="Expanded navigation">
               {(
                 [
