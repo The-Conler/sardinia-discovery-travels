@@ -1156,22 +1156,24 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-budget .py-chip { height: calc(40 * var(--pu, 1px)); min-height: calc(40 * var(--pu, 1px)); padding: 0 calc(14 * var(--pu, 1px)); }
   .py-page .py-budget .py-check { margin-top: calc(8 * var(--pu, 1px)); margin-bottom: 0; }
   .py-page .ct-stage.is-kind {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(calc(280 * var(--pu, 1px)), 4fr);
-    column-gap: calc(64 * var(--pu, 1px));
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    align-items: stretch;
     align-content: start;
-    justify-content: stretch;
-    width: min(100%, calc(1560 * var(--pu, 1px)));
-    max-width: min(100%, calc(1560 * var(--pu, 1px)));
+    justify-content: flex-start;
+    width: calc(100% - 2 * (32 - 36) * var(--pu, 2px));
+    max-width: none;
     height: 100%;
-    margin-inline: auto;
+    margin-inline: calc((32 - 36) * var(--pu, 2px));
     text-align: left;
   }
   .py-page .ct-stage.is-kind .ct-count,
-  .py-page .ct-stage.is-kind .ct-split-body { grid-column: 1; width: 100%; max-width: none; margin-inline: 0; align-items: flex-start; justify-content: flex-start; text-align: left; }
+  .py-page .ct-stage.is-kind .ct-split-body { width: 100%; max-width: none; margin-inline: 0; align-items: stretch; justify-content: flex-start; text-align: left; }
   .py-page .ct-stage.is-kind .ct-title,
   .py-page .ct-stage.is-kind .ct-sub { text-align: left; margin-left: 0; margin-right: 0; }
-  .py-page .py-kind-row,
+  .py-page .py-kind-row { width: 100%; max-width: none; margin-inline: 0; justify-content: stretch; }
+  .py-page .py-kind-card { flex: 1 1 0; max-width: none; }
   .py-page .py-kind-note { justify-content: flex-start; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) { grid-template-rows: auto auto auto; align-content: start; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-main { height: auto; flex: none; }
