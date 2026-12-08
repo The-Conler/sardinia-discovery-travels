@@ -3,7 +3,7 @@ import type { SiteLang } from "../siteLang";
 /**
  * Editable facts for /about-sardinia/.
  * `operators` lists public carriers only (not travel partners). Clear an array to hide that line.
- * Photo fields stay null until a real picture is dropped in.
+ * Photo files live in public/images/about-sardinia/stock/. Swap a file and keep the name.
  */
 export type Lang = SiteLang;
 
@@ -15,10 +15,21 @@ export const PHOTOS: {
   pace: [string | null, string | null, string | null, string | null];
   islands: [string | null, string | null, string | null, string | null, string | null];
 } = {
-  hero: null,
-  discover: null,
-  pace: [null, null, null, null],
-  islands: [null, null, null, null, null],
+  hero: "/images/about-sardinia/stock/hero.jpg",
+  discover: "/images/about-sardinia/stock/discover.jpg",
+  pace: [
+    "/images/about-sardinia/stock/pace-car.jpg",
+    "/images/about-sardinia/stock/pace-transfer.jpg",
+    "/images/about-sardinia/stock/pace-public.jpg",
+    "/images/about-sardinia/stock/pace-wheels.jpg",
+  ],
+  islands: [
+    "/images/about-sardinia/stock/island-maddalena.jpg",
+    "/images/about-sardinia/stock/island-asinara.jpg",
+    "/images/about-sardinia/stock/island-tavolara.jpg",
+    "/images/about-sardinia/stock/island-carloforte.jpg",
+    "/images/about-sardinia/stock/island-sant-antioco.jpg",
+  ],
 };
 
 /** Same Openpolis / ISTAT outline used on the Blue Zone map. */

@@ -66,6 +66,11 @@ function TipIcon({ name }: { name: string }) {
   return <svg {...common}><circle cx="12" cy="12" r="8" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>;
 }
 
+function StockLabel() {
+  const lang = useSiteLang();
+  return <span className="as-stock">{lang === "it" ? "Foto stock, da sostituire" : "Stock photo, to be replaced"}</span>;
+}
+
 function Slot({ src, className }: { src: string | null; className?: string }) {
   return (
     <div className={`as-slot${src ? "" : " is-empty"}${className ? ` ${className}` : ""}`}>
@@ -189,6 +194,7 @@ export function AboutSardiniaView() {
       <section className="as-hero" aria-labelledby="as-title">
         <Slot src={PHOTOS.hero} className="as-hero-media" />
         <div className="as-hero-shade" aria-hidden="true" />
+        <StockLabel />
         <div className="as-hero-copy">
           <p className="as-eyebrow">{t.eyebrow}</p>
           <h1 id="as-title"><span>{t.titleA}</span><span>{t.titleB}</span></h1>
@@ -202,7 +208,10 @@ export function AboutSardiniaView() {
       </section>
 
       <section className="as-discover as-reveal">
-        <Slot src={PHOTOS.discover} className="as-discover-photo" />
+        <div className="as-discover-photo">
+          <Slot src={PHOTOS.discover} />
+          <StockLabel />
+        </div>
         <div>
           <h2>{t.discoverTitle}</h2>
           <p>{t.discover}</p>
@@ -230,6 +239,7 @@ export function AboutSardiniaView() {
             <button type="button" key={item.id} className={`as-card${pace === item.id ? " is-on" : ""}`} aria-expanded={pace === item.id} onClick={() => setPace(pace === item.id ? null : item.id)}>
               <Slot src={PHOTOS.pace[index]} />
               <span className="as-card-shade" aria-hidden="true" />
+              <StockLabel />
               <span className="as-card-copy">
                 <strong>{item.title[lang]}</strong>
                 <span>{item.line[lang]}</span>
@@ -267,6 +277,7 @@ export function AboutSardiniaView() {
             <button type="button" key={item.id} className={`as-island${island === item.id ? " is-on" : ""}`} aria-expanded={island === item.id} onClick={() => setIsland(island === item.id ? null : item.id)}>
               <Slot src={PHOTOS.islands[index]} />
               <span className="as-card-shade" aria-hidden="true" />
+              <StockLabel />
               <span className="as-card-copy">
                 <strong>{item.name}</strong>
                 <span>{item.access[lang]}</span>
