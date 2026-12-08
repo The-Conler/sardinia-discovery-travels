@@ -312,7 +312,7 @@ export function PlanView() {
 
   if (sent) {
     return (
-      <div className="ct-page">
+      <div className="ct-page py-page">
         <div className="ct-wizard">
           <div className="ct-thanks">
             <h1 className="ct-title">{t.thanks}</h1>
