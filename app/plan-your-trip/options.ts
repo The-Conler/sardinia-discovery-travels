@@ -15,9 +15,15 @@ export const KINDS = [
 export type KindId = (typeof KINDS)[number]["id"];
 
 export const FLEX = [
-  { id: "fixed", en: "Fixed", it: "Date fisse" },
-  { id: "flex", en: "Flexible by a few days", it: "Flessibile di qualche giorno" },
+  { id: "fixed", en: "Fixed dates", it: "Date fisse" },
+  { id: "flex", en: "Flexible dates", it: "Date flessibili" },
   { id: "idea", en: "Just an idea", it: "Solo un'idea" },
+] as const;
+
+export const FLEX_SPAN = [
+  { id: "d12", en: "± 1–2 days", it: "± 1–2 giorni" },
+  { id: "d35", en: "± 3–5 days", it: "± 3–5 giorni" },
+  { id: "w1", en: "± 1 week", it: "± 1 settimana" },
 ] as const;
 
 export const GROUPS = [
@@ -293,7 +299,7 @@ export const CATEGORIES: { id: string; en: string; it: string; items: Chip[] }[]
 ];
 
 const ALL = [
-  ...KINDS, ...FLEX, ...GROUPS, ...ACCESS, ...ARRIVALS, ...TRANSFERS, ...STAYS, ...WISHES,
+  ...KINDS, ...FLEX, ...FLEX_SPAN, ...GROUPS, ...ACCESS, ...ARRIVALS, ...TRANSFERS, ...STAYS, ...WISHES,
   ...DIETS, ...CUISINE, ...MODES, ...BANDS, ...LEVELS, ...LANGS, ...PACE, ...AREAS,
   ...OCCASIONS, ...INCLUDES, ...BUDGET_BASIS, ...CHANNELS, ...CATEGORIES, ...CATEGORIES.flatMap((c) => c.items),
 ];

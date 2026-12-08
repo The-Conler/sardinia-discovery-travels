@@ -1,0 +1,541 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { EVENTS } from "../events/events";
+import {
+  ACCESS, AREAS, ARRIVALS, BANDS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX_SPAN, GROUPS, INCLUDES,
+  LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label, type Lng,
+} from "./options";
+import type { PlanState } from "./submit";
+import { Calendar, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
+
+type Patch = (partial: Partial<PlanState>) => void;
+type Toggle = (key: "access" | "wishes" | "diets" | "cuisine" | "bands" | "langs" | "areas" | "includes" | "events" | "specs", id: string) => void;
+
+const blank = "—";
+
+function money(amount: string, lang: Lng) {
+  const n = Number(amount);
+  if (!Number.isFinite(n)) return blank;
+  if (n >= 5000) return lang === "it" ? "€ 5.000+" : "€ 5,000+";
+  const body = String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
+  return `€ ${body}`;
+}
+
+function joinLabels(ids: string[], items: readonly { id: string; en: string; it: string }[], lang: Lng, empty: string) {
+  const names = ids.map((id) => items.find((item) => item.id === id)).filter(Boolean).map((item) => label(item!, lang));
+  return names.length ? names.join(", ") : empty;
+}
+
+function Head({ title, sub }: { title: string; sub: string }) {
+  return (<><h1 className="ct-title">{title}</h1><p className="ct-sub">{sub}</p></>);
+}
+
+export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
+  const it = lang === "it";
+  const single = plan.kind === "experience";
+  const kicker = it ? "RIEPILOGO" : "SUMMARY";
+  const none = it ? "—" : "—";
+  const choose = (id: string) => {
+    const next: Partial<PlanState> = { flex: id };
+    if (id === "fixed") {
+      next.flexWindow = "";
+      if (single) { next.arrival = ""; next.departure = ""; next.nights = ""; }
+      else next.preferred = "";
+    } else if (id === "flex") {
+      next.arrival = "";
+      next.departure = "";
+      next.nights = "";
+      if (!plan.preferred && plan.arrival) next.preferred = plan.arrival;
+    } else {
+      next.preferred = "";
+      next.arrival = "";
+      next.departure = "";
+      next.nights = "";
+      next.flexWindow = "";
+    }
+    patch(next);
+  };
+  const nights = nightsBetween(plan.arrival, plan.departure);
+  const duration = nights
+    ? (it ? `${nights} notti · ${Number(nights) + 1} giorni` : `${nights} nights · ${Number(nights) + 1} days`)
+    : "";
+  const preferred = plan.preferred
+    ? formatDay(plan.preferred, lang)
+    : plan.arrival && plan.departure
+      ? `${formatDay(plan.arrival, lang)} – ${formatDay(plan.departure, lang)}`
+      : formatDay(plan.arrival, lang);
+  const cards = [
+    { id: "fixed", title: it ? "Date fisse" : "Fixed dates", text: it ? "Ho già una data precisa." : "I already have a precise date." },
+    { id: "flex", title: it ? "Date flessibili" : "Flexible dates", text: it ? "Posso anticipare o posticipare." : "I can move it earlier or later." },
+    { id: "idea", title: it ? "Solo un'idea" : "Just an idea", text: it ? "Sto ancora valutando il periodo." : "I'm still considering the period." },
+  ];
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Quando vuoi vivere la tua esperienza?" : "When would you like to have your experience?"} sub={it ? "Scegli una data, un periodo indicativo o lasciati ispirare." : "Choose a date, an approximate period or get inspired."} />
+        <div className="py-cards cols-3">
+          {cards.map((card) => <ChoiceCard key={card.id} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
+        </div>
+        <div className="py-dyn" key={plan.flex || "none"}>
+          {plan.flex === "fixed" && (single ? (
+            <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />
+          ) : (
+            <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+          ))}
+          {plan.flex === "flex" && <>
+            <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
+            <div className="py-cards cols-3">
+              {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
+            </div>
+            <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />
+          </>}
+          {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
+        </div>
+      </>}
+      side={<Summary
+        kicker={kicker}
+        title={it ? "Il periodo del tuo viaggio." : "Your travel period."}
+        rows={[
+          { label: it ? "Data preferita" : "Preferred date", value: preferred || none },
+          { label: it ? "Periodo indicativo" : "Approximate period", value: formatMonths(plan.month, lang) || none },
+          { label: it ? "Flessibilità" : "Flexibility", value: [cards.find((card) => card.id === plan.flex)?.title, plan.flexWindow ? label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang) : ""].filter(Boolean).join(", ") || none },
+          ...(duration ? [{ label: it ? "Durata" : "Duration", value: duration }] : []),
+        ]}
+        note={it ? "Utilizzeremo queste informazioni per proporti un'esperienza adatta al periodo che preferisci." : "We'll use this to suggest an experience that suits your preferred period."}
+      />}
+    />
+  );
+}
+
+function groupOk(id: string, adults: number, children: number, older: number) {
+  const total = adults + children + older;
+  if (id === "solo") return total === 1;
+  if (id === "couple") return adults === 2 && children === 0 && older === 0;
+  return total >= 2;
+}
+
+function suggestGroup(plan: PlanState) {
+  const { adults, children, older, group } = plan;
+  const total = adults + children + older;
+  if (group && groupOk(group, adults, children, older) && !(children > 0 && (group === "solo" || group === "couple"))) return group;
+  if (total === 1) return "solo";
+  if (adults === 2 && children === 0 && older === 0) return "couple";
+  if (children > 0 && total >= 2) return "family";
+  return groupOk(group, adults, children, older) ? group : "";
+}
+
+export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+  const it = lang === "it";
+  useEffect(() => {
+    const next = suggestGroup(plan);
+    if (next !== plan.group) patch({ group: next });
+  }, [plan.adults, plan.children, plan.older]);
+  const total = plan.adults + plan.children + plan.older;
+  const setChildren = (n: number) => patch({ children: n, childAges: Array.from({ length: n }, (_, i) => plan.childAges[i] ?? "") });
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Chi viaggia con te?" : "Who's travelling with you?"} sub={it ? "Aiutaci a conoscere meglio il tuo gruppo di viaggio." : "Help us get to know your travel group."} />
+        <GroupLabel>{it ? "Numero e tipologia di viaggiatori" : "Number and type of travellers"}</GroupLabel>
+        <div className="py-count">
+          <Counter label={it ? "Adulti" : "Adults"} hint={it ? "Dai 18 anni" : "From 18 years"} value={plan.adults} min={1} max={40} onChange={(adults) => patch({ adults })} />
+          <Counter label={it ? "Bambini" : "Children"} hint={it ? "Da 0 a 17 anni" : "From 0 to 17 years"} value={plan.children} min={0} max={12} onChange={setChildren} />
+          {plan.children > 0 && (
+            <div className="py-ages">
+              {plan.childAges.slice(0, plan.children).map((age, i) => (
+                <label key={i}>{it ? `Età bambino ${i + 1}` : `Child ${i + 1} age`}
+                  <input inputMode="numeric" value={age} onChange={(e) => {
+                    const childAges = plan.childAges.slice();
+                    childAges[i] = e.target.value.replace(/[^\d]/g, "");
+                    patch({ childAges });
+                  }} />
+                </label>
+              ))}
+            </div>
+          )}
+          <Counter label={it ? "Ospiti anziani" : "Older guests"} hint={it ? "Oltre i 65 anni" : "Over 65 years"} value={plan.older} min={0} max={20} onChange={(older) => patch({ older })} />
+        </div>
+        <GroupLabel>{it ? "Tipologia di gruppo" : "Group type"}</GroupLabel>
+        <div className="py-cards cols-5">
+          {GROUPS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.group === item.id} disabled={!groupOk(item.id, plan.adults, plan.children, plan.older)} onClick={() => patch({ group: item.id })} />)}
+        </div>
+        <GroupLabel>{it ? "Esigenze di viaggio" : "Travel needs"}</GroupLabel>
+        <div className="py-cards cols-2">
+          {ACCESS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.access.includes(item.id)} multi onClick={() => toggle("access", item.id)} />)}
+        </div>
+      </>}
+      side={<Summary
+        kicker={it ? "RIEPILOGO" : "SUMMARY"}
+        title={it ? "Il tuo gruppo di viaggio." : "Your travel group."}
+        hero={String(total)}
+        rows={[
+          { label: it ? "Adulti" : "Adults", value: String(plan.adults) },
+          { label: it ? "Bambini" : "Children", value: String(plan.children) },
+          { label: it ? "Ospiti anziani" : "Older guests", value: String(plan.older) },
+          { label: it ? "Tipologia" : "Group type", value: plan.group ? label(GROUPS.find((item) => item.id === plan.group)!, lang) : blank },
+          { label: it ? "Esigenze" : "Travel needs", value: joinLabels(plan.access, ACCESS, lang, blank) },
+        ]}
+        note={it ? "Queste informazioni ci aiutano a proporti esperienze adatte a tutti i viaggiatori." : "This helps us suggest experiences that suit every traveller."}
+      />}
+    />
+  );
+}
+
+/** Full holiday and weekend only. Remove this component and the "arrival" id to drop the step. */
+export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
+  const it = lang === "it";
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Arrivo" : "Arrival"} sub={it ? "Dove arrivi, e se ti serve un transfer." : "Where you land, and whether you need a transfer."} />
+        <GroupLabel>{it ? "Punto di arrivo" : "Arrival point"}</GroupLabel>
+        <div className="py-cards cols-3">
+          {ARRIVALS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.arrivalPoint === item.id} onClick={() => patch({ arrivalPoint: item.id })} />)}
+        </div>
+        <GroupLabel>Transfer</GroupLabel>
+        <div className="py-cards cols-2">
+          {TRANSFERS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.transfer === item.id} onClick={() => patch({ transfer: item.id })} />)}
+        </div>
+      </>}
+      side={<Summary kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo arrivo." : "Your arrival."} rows={[
+        { label: it ? "Punto di arrivo" : "Arrival point", value: plan.arrivalPoint ? label(ARRIVALS.find((item) => item.id === plan.arrivalPoint)!, lang) : blank },
+        { label: "Transfer", value: plan.transfer ? label(TRANSFERS.find((item) => item.id === plan.transfer)!, lang) : blank },
+      ]} />}
+    />
+  );
+}
+
+/** Full holiday and weekend only. Remove this component and the "stay" id to drop the step. */
+export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+  const it = lang === "it";
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
+        <div className="py-cards cols-3">
+          {STAYS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => patch({ stay: item.id })} />)}
+        </div>
+        {plan.stay && plan.stay !== "none" && <>
+          <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
+          <div className="py-count">
+            <Counter label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
+          </div>
+          <GroupLabel>{it ? "Preferenze" : "Wishes"}</GroupLabel>
+          <div className="py-cards cols-3">
+            {WISHES.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
+          </div>
+        </>}
+      </>}
+      side={<Summary kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+        { label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
+        { label: it ? "Camere" : "Rooms", value: plan.rooms || blank },
+        { label: it ? "Preferenze" : "Wishes", value: joinLabels(plan.wishes, WISHES, lang, blank) },
+      ]} />}
+    />
+  );
+}
+
+const DO_CARDS = [
+  { id: "artigianato", image: "/about/gruppo-folk.webp" },
+  { id: "enogastronomia", image: "/destinations/north/ns-wine.webp" },
+  { id: "cultura", image: "/about/tile-culture-traditions.webp" },
+  { id: "natura", image: "/off-road/area-supramonte.webp" },
+  { id: "mare", image: "/experiences/boat-maddalena-1.webp" },
+  { id: "benessere", image: "" },
+  { id: "blue", image: "/explore/blue-zone.png" },
+  { id: "guide", image: "" },
+  { id: "trasporti", image: "/destinations/north/ns-transfer.webp" },
+  { id: "sport", image: "/destinations/north/ns-quad.webp" },
+  { id: "events", image: "/pacchetti/carnevale-mamoiada.webp" },
+];
+
+export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
+  lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle; toggleCategory: (id: string) => void;
+}) {
+  const it = lang === "it";
+  const [focus, setFocus] = useState("");
+  const [eventsOpen, setEventsOpen] = useState(plan.events.length > 0);
+  const cat = CATEGORIES.find((item) => item.id === focus);
+  const chips = cat ? cat.items.slice(0, 8) : focus === "events" && (eventsOpen || plan.events.length > 0)
+    ? EVENTS.slice(0, 8).map((event) => ({ id: event.id, en: event.en.name, it: event.it.name }))
+    : [];
+  const onCard = (id: string) => {
+    if (id === "blue") { setFocus(id); patch({ blueZone: !plan.blueZone }); return; }
+    if (id === "events") {
+      const on = eventsOpen || plan.events.length > 0;
+      setEventsOpen(!on);
+      if (on) patch({ events: [] });
+      setFocus(on ? "" : id);
+      return;
+    }
+    const turningOff = plan.categories.includes(id);
+    toggleCategory(id);
+    if (turningOff) {
+      const rest = plan.categories.filter((item) => item !== id);
+      setFocus(rest[rest.length - 1] || "");
+    } else setFocus(id);
+  };
+  const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
+  return (
+    <>
+      <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scegli una categoria per vedere le opzioni." : "Pick a category to see its options."} />
+      <div className="py-photos">
+        {DO_CARDS.map((card) => {
+          const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
+          if (!source) return null;
+          return <PhotoCard key={card.id} title={label(source, lang)} image={card.image} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
+        })}
+      </div>
+      {chips.length > 0 && <>
+        <GroupLabel>{it ? "Oppure esplora per interesse" : "Or explore by interest"}</GroupLabel>
+        <div className="py-chips">
+          {chips.map((item) => {
+            const on = focus === "events" ? plan.events.includes(item.id) : plan.specs.includes(item.id);
+            return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle(focus === "events" ? "events" : "specs", item.id)}>{label(item, lang)}</button>;
+          })}
+        </div>
+      </>}
+      <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
+      <div className="py-chips">
+        {AREAS.filter((item) => item.id !== "none").map((item) => {
+          const on = plan.areas.includes(item.id);
+          return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle("areas", item.id)}>{label(item, lang)}</button>;
+        })}
+      </div>
+    </>
+  );
+}
+
+const HOW = [
+  { id: "mode", icon: "people" },
+  { id: "time", icon: "calendar" },
+  { id: "level", icon: "bars" },
+  { id: "langs", icon: "globe" },
+  { id: "pace", icon: "waves" },
+] as const;
+
+function HowIcon({ name }: { name: typeof HOW[number]["icon"] }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (name === "people") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></svg>;
+  if (name === "calendar") return <svg {...p}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5V7M16 3.5V7M4 10h16" /></svg>;
+  if (name === "bars") return <svg {...p}><path d="M5 19V11M10 19V7M15 19V13M20 19V5" /></svg>;
+  if (name === "globe") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16" /></svg>;
+  return <svg {...p}><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" /></svg>;
+}
+
+export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+  const it = lang === "it";
+  const [active, setActive] = useState(0);
+  const line = (en: string, italian: string) => (it ? italian : en);
+  const questions = [
+    {
+      id: "mode", label: it ? "Privata o condivisa" : "Private or shared", title: it ? "Privata o condivisa" : "Private or shared",
+      hint: it ? "Scegli la modalità di viaggio che preferisci." : "Choose the way of travelling you prefer.",
+      done: !!plan.mode, multi: false,
+      options: MODES.map((item) => ({
+        id: item.id, title: label(item, lang),
+        text: item.id === "privata" ? line("An experience just for you and your group.", "Un'esperienza esclusiva, solo per te e il tuo gruppo.")
+          : item.id === "condivisa" ? line("Share the experience with other travellers, in small groups.", "Condividi l'esperienza con altri viaggiatori, in piccoli gruppi.")
+          : line("Consider both private and shared options.", "Valuta sia opzioni private che condivise."),
+      })),
+      selected: plan.mode ? [plan.mode] : [],
+      pick: (id: string) => patch({ mode: id }),
+    },
+    {
+      id: "time", label: it ? "Fascia oraria" : "Time of day", title: it ? "Fascia oraria" : "Time of day",
+      hint: it ? "Quando preferisci uscire." : "When you prefer to be out.",
+      done: plan.bands.length > 0, multi: true,
+      options: BANDS.map((item) => ({
+        id: item.id, title: label(item, lang),
+        text: item.id === "band_morning" ? line("The first part of the day.", "La prima parte della giornata.")
+          : item.id === "band_afternoon" ? line("After midday.", "Dopo mezzogiorno.")
+          : item.id === "band_evening" ? line("The later part of the day.", "Verso sera.")
+          : line("From morning to evening.", "Dalla mattina alla sera."),
+      })),
+      selected: plan.bands,
+      pick: (id: string) => toggle("bands", id),
+    },
+    {
+      id: "level", label: it ? "Livello fisico" : "Physical level", title: it ? "Livello fisico" : "Physical level",
+      hint: it ? "Quanto sforzo vuoi." : "How much effort you want.",
+      done: !!plan.level, multi: false,
+      options: LEVELS.map((item) => ({
+        id: item.id, title: label(item, lang),
+        text: item.id === "diff_easy" ? line("Little physical effort.", "Poco sforzo fisico.")
+          : item.id === "diff_medium" ? line("Some physical effort.", "Un certo sforzo fisico.")
+          : line("A demanding effort.", "Uno sforzo impegnativo."),
+      })),
+      selected: plan.level ? [plan.level] : [],
+      pick: (id: string) => patch({ level: id }),
+    },
+    {
+      id: "langs", label: it ? "Lingue della guida" : "Guide languages", title: it ? "Lingue della guida" : "Guide languages",
+      hint: it ? "Lingue in cui la guida può accompagnarti." : "Languages your guide can use.",
+      done: plan.langs.length > 0, multi: true,
+      options: LANGS.map((item) => ({ id: item.id, title: label(item, lang) })),
+      selected: plan.langs,
+      pick: (id: string) => toggle("langs", id),
+    },
+    {
+      id: "pace", label: it ? "Ritmo" : "Pace", title: it ? "Ritmo" : "Pace",
+      hint: it ? "Il ritmo delle giornate." : "The rhythm of the days.",
+      done: !!plan.pace, multi: false,
+      options: PACE.map((item) => ({
+        id: item.id, title: label(item, lang),
+        text: item.id === "relaxed" ? line("A quiet rhythm.", "Un ritmo tranquillo.")
+          : item.id === "balanced" ? line("A middle rhythm.", "Un ritmo medio.")
+          : line("A full rhythm.", "Un ritmo intenso."),
+      })),
+      selected: plan.pace ? [plan.pace] : [],
+      pick: (id: string) => patch({ pace: id }),
+    },
+  ];
+  const q = questions[active];
+  return (
+    <div className="py-how">
+      <Head title={it ? "Come preferisci viaggiare?" : "How would you like to travel?"} sub={it ? "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna." : "Tell us how you would like to experience Sardinia."} />
+      <div className="py-how-grid">
+        <div className="py-how-nav" role="tablist">
+          {questions.map((item, index) => (
+            <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => setActive(index)}>
+              <HowIcon name={HOW[index].icon} />
+              <span>{item.label}</span>
+              {item.done ? <span className="py-how-check">✓</span> : <span className="py-how-chev">›</span>}
+            </button>
+          ))}
+        </div>
+        <div className="py-how-panel" role="tabpanel">
+          <h2>{q.title}</h2>
+          <p>{q.hint}</p>
+          <div className={`py-cards ${q.options.length > 3 ? "cols-3" : "cols-3"}`}>
+            {q.options.map((option) => (
+              <ChoiceCard key={option.id} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
+                q.pick(option.id);
+                if (!q.multi) setActive((current) => Math.min(questions.length - 1, current + 1));
+              }} />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+  const it = lang === "it";
+  const empty = it ? "Non specificate" : "Not specified";
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Preferenze alimentari" : "Food preferences"} sub={it ? "Raccontaci i tuoi gusti e le tue eventuali esigenze alimentari." : "Tell us your tastes and any dietary needs."} />
+        <GroupLabel>{it ? "Esigenze alimentari" : "Dietary needs"}</GroupLabel>
+        <div className="py-cards cols-4">
+          {DIETS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
+        </div>
+        <GroupLabel>{it ? "Allergie" : "Allergies"}</GroupLabel>
+        <label className="py-allergy">
+          <input value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "List any food allergies"} onChange={(e) => patch({ allergies: e.target.value })} />
+        </label>
+        <GroupLabel>{it ? "Cucina preferita" : "Preferred cuisine"}</GroupLabel>
+        <div className="py-cards cols-3">
+          {CUISINE.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
+        </div>
+      </>}
+      side={<Summary kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title={it ? "Le tue preferenze a tavola." : "Your preferences at the table."} rows={[
+        { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
+        { label: it ? "Allergie" : "Allergies", value: plan.allergies.trim() || empty },
+        { label: it ? "Cucina preferita" : "Preferred cuisine", value: joinLabels(plan.cuisine, CUISINE, lang, empty) },
+      ]} />}
+    />
+  );
+}
+
+export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+  const it = lang === "it";
+  useEffect(() => {
+    const scope = plan.budgetScope === "person" || plan.budgetScope === "per_experience"
+      ? plan.budgetScope
+      : plan.kind === "experience" ? "per_experience" : "person";
+    const digits = Number(String(plan.budget).replace(/[^\d]/g, ""));
+    const snapped = digits >= 250 && digits <= 5000 ? String(Math.round(digits / 50) * 50) : "1500";
+    if (scope !== plan.budgetScope || snapped !== plan.budget) patch({ budgetScope: scope, budget: snapped });
+  }, []);
+  const amount = Number(plan.budget) || 1500;
+  const basis = plan.budgetScope === "per_experience" ? (it ? "a esperienza" : "per experience") : (it ? "a persona" : "per person");
+  const bases = [
+    { id: "person", title: it ? "A persona" : "Per person" },
+    { id: "per_experience", title: it ? "A esperienza" : "Per experience" },
+  ];
+  return (
+    <Split
+      main={<>
+        <Head title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
+        <div className="py-pair">
+          <div>
+            <GroupLabel>Budget</GroupLabel>
+            <div className="py-cards cols-2">
+              {bases.map((item) => <ChoiceCard key={item.id} title={item.title} selected={plan.budgetScope === item.id} onClick={() => patch({ budgetScope: item.id })} />)}
+            </div>
+          </div>
+          <div>
+            <GroupLabel>{it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"}</GroupLabel>
+            <div className="py-slider">
+              <strong>{money(String(amount), lang)}</strong>
+              <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} onChange={(e) => patch({ budget: e.target.value })} />
+              <span><em>{it ? "€ 250" : "€ 250"}</em><em>{it ? "€ 5.000+" : "€ 5,000+"}</em></span>
+            </div>
+          </div>
+        </div>
+        <div className="py-pair">
+          <div>
+            <GroupLabel>{it ? "Cosa comprende" : "What it includes"}</GroupLabel>
+            <div className="py-chips">
+              {INCLUDES.map((item) => {
+                const on = plan.includes.includes(item.id);
+                return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle("includes", item.id)}>{label(item, lang)}</button>;
+              })}
+            </div>
+          </div>
+          <div>
+            <GroupLabel>{it ? "Occasione" : "Occasion"}</GroupLabel>
+            <div className="py-chips">
+              {OCCASIONS.map((item) => <button key={item.id} type="button" role="radio" aria-checked={plan.occasion === item.id} className={`py-chip${plan.occasion === item.id ? " is-on" : ""}`} onClick={() => patch({ occasion: item.id })}>{label(item, lang)}</button>)}
+            </div>
+          </div>
+        </div>
+        <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
+        <textarea className="py-notes" rows={4} value={plan.notes} placeholder={it ? "Raccontaci eventuali esigenze, interessi o richieste particolari…" : "Tell us about any needs, interests or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
+        <GroupLabel>{it ? "I tuoi contatti" : "Your contact details"}</GroupLabel>
+        <div className="py-fields">
+          <label>{it ? "Nome" : "Name"}<input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></label>
+          <label>Email<input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></label>
+          <label>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}<input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></label>
+          <label>{it ? "Paese" : "Country"}<input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></label>
+        </div>
+        <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
+        <div className="py-chips">
+          {CHANNELS.map((item) => <button key={item.id} type="button" role="radio" aria-checked={plan.channel === item.id} className={`py-chip${plan.channel === item.id ? " is-on" : ""}`} onClick={() => patch({ channel: item.id })}>{label(item, lang)}</button>)}
+        </div>
+        <label className="py-check">
+          <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
+          <span>{it
+            ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
+            : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
+        </label>
+      </>}
+      side={<Summary
+        kicker={it ? "RIEPILOGO" : "SUMMARY"}
+        title={it ? "La tua richiesta" : "Your request"}
+        rows={[
+          { label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
+          { label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
+          { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
+          { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
+        ]}
+        note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."}
+      />}
+    />
+  );
+}
+

@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
-import { EVENTS } from "../events/events";
-import {
-  ACCESS, AREAS, ARRIVALS, BANDS, BUDGET_BASIS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX, GROUPS,
-  INCLUDES, LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label,
-} from "./options";
+import { CATEGORIES } from "./options";
 import { packageBySlug } from "../pacchetti/packages";
 import { submitPlan, type PlanState } from "./submit";
+import { ArrivalStep, BudgetStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep } from "./steps";
+import { nightsBetween } from "./configurator";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -149,11 +147,13 @@ const COPY = {
 
 type StepId = "kind" | "dates" | "travellers" | "arrival" | "stay" | "food" | "do" | "how" | "budget";
 
-const FULL: StepId[] = ["kind", "dates", "travellers", "arrival", "stay", "food", "do", "how", "budget"];
+/** Arrival and Stay belong only to a full holiday or a weekend. Drop either id here to remove that step. */
+const EXTRA: StepId[] = ["arrival", "stay"];
+const FULL: StepId[] = ["kind", "dates", "travellers", ...EXTRA, "do", "how", "food", "budget"];
 const SINGLE: StepId[] = ["kind", "dates", "travellers", "do", "how", "food", "budget"];
 
 const empty = (): PlanState => ({
-  kind: "", arrival: "", departure: "", preferred: "", month: "", flex: "", nights: "",
+  kind: "", arrival: "", departure: "", preferred: "", month: "", flex: "", flexWindow: "", nights: "",
   adults: 2, children: 0, childAges: [], older: 0, group: "", access: [],
   arrivalPoint: "", transfer: "", stay: "", rooms: "", wishes: [],
   diets: [], allergies: "", cuisine: [],
@@ -169,8 +169,10 @@ function stepsFor(kind: string): StepId[] {
 }
 
 function hasTiming(p: PlanState) {
-  if (p.kind === "experience") return Boolean(p.preferred || p.month.trim() || p.flex === "idea");
-  return Boolean((p.arrival && p.departure) || p.month.trim());
+  if (p.flex === "fixed") return p.kind === "experience" ? Boolean(p.preferred) : Boolean(p.arrival && p.departure);
+  if (p.flex === "flex") return Boolean((p.preferred || p.month.trim()) && p.flexWindow);
+  if (p.flex === "idea") return Boolean(p.month.trim());
+  return false;
 }
 
 export function PlanView() {
@@ -189,15 +191,28 @@ export function PlanView() {
     const q = new URLSearchParams(window.location.search);
     const kind = q.get("kind") || "";
     const when = (q.get("when") || "").trim();
+    const [whenStart, whenEnd = ""] = when.split("/");
     const people = Number(q.get("people"));
     const budget = (q.get("budget") || "").trim();
     const packageSlug = (q.get("package") || "").trim();
     const known = kind === "holiday" || kind === "break" || kind === "experience";
+    const dated = DATE.test(whenStart);
+    const dates = dated
+      ? kind === "experience"
+        ? { preferred: whenStart, flex: "fixed" }
+        : {
+            arrival: whenStart,
+            ...(DATE.test(whenEnd) ? { departure: whenEnd, nights: nightsBetween(whenStart, whenEnd) } : {}),
+            flex: "fixed",
+          }
+      : when
+        ? { month: when }
+        : {};
     setPlan((current) => ({
       ...current,
       packageSlug: packageBySlug(packageSlug) ? packageSlug : current.packageSlug,
       kind: known ? kind : current.kind,
-      ...(when ? (DATE.test(when) ? (kind === "experience" ? { preferred: when } : { arrival: when }) : { month: when }) : {}),
+      ...dates,
       adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : current.adults,
       budget: budget || current.budget,
     }));
@@ -209,7 +224,10 @@ export function PlanView() {
 
   const flow = stepsFor(plan.kind);
   const index = Math.max(0, flow.indexOf(step));
-  const single = plan.kind === "experience";
+
+  useEffect(() => {
+    if (!flow.includes(step)) setStep("travellers");
+  }, [plan.kind, step, flow]);
 
   const patch = (partial: Partial<PlanState>) => setPlan((current) => ({ ...current, ...partial }));
 
@@ -236,7 +254,7 @@ export function PlanView() {
   const problem = (): string => {
     if (step === "kind" && !plan.kind) return t.needKind;
     if (step === "dates") {
-      if (plan.arrival && plan.departure && plan.departure < plan.arrival) return t.needDateOrder;
+      if (plan.flex === "fixed" && plan.kind !== "experience" && plan.arrival && plan.departure && plan.departure < plan.arrival) return t.needDateOrder;
       if (!hasTiming(plan)) return t.needDates;
     }
     if (step === "travellers") {
@@ -254,7 +272,9 @@ export function PlanView() {
   const go = (next: StepId) => {
     setError("");
     setStep(next);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (y: number, smooth?: boolean) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (smoother) smoother.scrollTo(0, true);
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const forward = async () => {
@@ -293,26 +313,6 @@ export function PlanView() {
     );
   }
 
-  const pills = (legend: string, items: readonly { id: string; en: string; it: string }[], selected: string[], onPick: (id: string) => void, multi = true) => (
-    <fieldset className="ct-group">
-      <legend className="ct-legend">{legend}</legend>
-      <div className="ct-pills" role={multi ? "group" : "radiogroup"} aria-label={legend}>
-        {items.map((item) => {
-          const on = selected.includes(item.id);
-          return (
-            <button key={item.id} type="button" role={multi ? "checkbox" : "radio"} aria-checked={on} className={`ct-pill${on ? " is-on" : ""}`} onClick={() => onPick(item.id)}>
-              {label(item, lang)}
-            </button>
-          );
-        })}
-      </div>
-    </fieldset>
-  );
-
-  const one = (legend: string, items: readonly { id: string; en: string; it: string }[], value: string, key: keyof PlanState) => (
-    pills(legend, items, value ? [value] : [], (id) => patch({ [key]: value === id ? "" : id } as Partial<PlanState>), false)
-  );
-
   let body = null;
   if (step === "kind") {
     const kinds = [
@@ -345,143 +345,21 @@ export function PlanView() {
       </>
     );
   } else if (step === "dates") {
-    body = (
-      <>
-        <h1 className="ct-title">{single ? t.singleDates : t.datesTitle}</h1>
-        <p className="ct-sub">{single ? t.singleDatesSub : t.datesSub}</p>
-        {single ? (
-          <Field label={t.preferred}><input type="date" value={plan.preferred} onChange={(e) => patch({ preferred: e.target.value })} /></Field>
-        ) : (
-          <div className="ct-row">
-            <Field label={t.arrival}><input type="date" value={plan.arrival} onChange={(e) => patch({ arrival: e.target.value })} /></Field>
-            <Field label={t.departure}><input type="date" value={plan.departure} min={plan.arrival || undefined} onChange={(e) => patch({ departure: e.target.value })} /></Field>
-          </div>
-        )}
-        <Field label={t.month}><input value={plan.month} placeholder={t.monthPh} onChange={(e) => patch({ month: e.target.value })} /></Field>
-        {one(t.flex, FLEX, plan.flex, "flex")}
-        {!single && <Field label={t.nights}><input inputMode="numeric" value={plan.nights} onChange={(e) => patch({ nights: e.target.value.replace(/[^\d]/g, "") })} /></Field>}
-      </>
-    );
+    body = <DatesStep lang={lang} plan={plan} patch={patch} />;
   } else if (step === "travellers") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.travellersTitle}</h1>
-        <div className="ct-steppers">
-          <Stepper label={t.adults} value={plan.adults} min={1} max={40} onChange={(n) => patch({ adults: n })} />
-          <Stepper label={t.children} value={plan.children} min={0} max={12} onChange={(n) => patch({ children: n, childAges: Array.from({ length: n }, (_, i) => plan.childAges[i] ?? "") })} />
-          <Stepper label={t.older} value={plan.older} min={0} max={20} onChange={(n) => patch({ older: n })} />
-        </div>
-        {plan.children > 0 && (
-          <div className="ct-ages">
-            {plan.childAges.slice(0, plan.children).map((age, i) => (
-              <Field key={i} label={t.childAge(i + 1)}>
-                <input inputMode="numeric" value={age} onChange={(e) => {
-                  const childAges = plan.childAges.slice();
-                  childAges[i] = e.target.value.replace(/[^\d]/g, "");
-                  patch({ childAges });
-                }} />
-              </Field>
-            ))}
-          </div>
-        )}
-        {one(t.group, GROUPS, plan.group, "group")}
-        {pills(t.access, ACCESS, plan.access, (id) => toggle("access", id))}
-      </>
-    );
+    body = <TravellersStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "arrival") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.arrivalTitle}</h1>
-        <p className="ct-sub">{t.arrivalSub}</p>
-        {one(t.point, ARRIVALS, plan.arrivalPoint, "arrivalPoint")}
-        {one(t.transfer, TRANSFERS, plan.transfer, "transfer")}
-      </>
-    );
+    body = <ArrivalStep lang={lang} plan={plan} patch={patch} />;
   } else if (step === "stay") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.stayTitle}</h1>
-        {one(t.stayTitle, STAYS, plan.stay, "stay")}
-        {plan.stay && plan.stay !== "none" && (
-          <>
-            <Field label={t.rooms}><input inputMode="numeric" value={plan.rooms} onChange={(e) => patch({ rooms: e.target.value.replace(/[^\d]/g, "") })} /></Field>
-            {pills(t.wishes, WISHES, plan.wishes, (id) => toggle("wishes", id))}
-          </>
-        )}
-      </>
-    );
-  } else if (step === "food") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.foodTitle}</h1>
-        {single && <p className="ct-sub">{t.foodOptional}</p>}
-        {pills(t.diets, DIETS, plan.diets, (id) => toggle("diets", id))}
-        <Field label={t.allergies}><input value={plan.allergies} placeholder={t.allergiesPh} onChange={(e) => patch({ allergies: e.target.value })} /></Field>
-        {pills(t.cuisine, CUISINE, plan.cuisine, (id) => toggle("cuisine", id))}
-      </>
-    );
+    body = <StayStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "do") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.doTitle}</h1>
-        <p className="ct-sub">{t.doSub}</p>
-        <div className="ct-pills">
-          {CATEGORIES.map((cat) => {
-            const on = plan.categories.includes(cat.id);
-            return <button key={cat.id} type="button" role="checkbox" aria-checked={on} className={`ct-pill${on ? " is-on" : ""}`} onClick={() => toggleCategory(cat.id)}>{label(cat, lang)}</button>;
-          })}
-          <button type="button" role="checkbox" aria-checked={plan.blueZone} className={`ct-pill${plan.blueZone ? " is-on" : ""}`} onClick={() => patch({ blueZone: !plan.blueZone })}>{t.blue}</button>
-        </div>
-        <p className="py-links">
-          <a href="/events">{t.seeEvents}</a>
-          <a href="/blue-zone">{t.seeBlue}</a>
-          <a href="/about-sardinia">{t.seeAbout}</a>
-        </p>
-        {CATEGORIES.filter((cat) => plan.categories.includes(cat.id)).map((cat) => (
-          <div key={cat.id}>{pills(label(cat, lang), cat.items, plan.specs, (id) => toggle("specs", id))}</div>
-        ))}
-        {pills(t.events, EVENTS.map((event) => ({ id: event.id, en: event.en.name, it: event.it.name })), plan.events, (id) => toggle("events", id))}
-        {pills(t.areas, AREAS, plan.areas, (id) => toggle("areas", id))}
-        <Field label={t.places}><textarea rows={3} value={plan.places} onChange={(e) => patch({ places: e.target.value })} /></Field>
-      </>
-    );
+    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} />;
   } else if (step === "how") {
-    body = (
-      <>
-        <h1 className="ct-title">{t.howTitle}</h1>
-        {one(t.mode, MODES, plan.mode, "mode")}
-        {pills(t.time, BANDS, plan.bands, (id) => toggle("bands", id))}
-        {one(t.level, LEVELS, plan.level, "level")}
-        {pills(t.guides, LANGS, plan.langs, (id) => toggle("langs", id))}
-        {one(t.pace, PACE, plan.pace, "pace")}
-      </>
-    );
+    body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
+  } else if (step === "food") {
+    body = <FoodStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else {
-    const basis = single ? BUDGET_BASIS.filter((item) => item.id !== "total") : BUDGET_BASIS.filter((item) => item.id !== "per_experience");
-    body = (
-      <>
-        <h1 className="ct-title">{t.budgetTitle}</h1>
-        {one(t.basis, basis, plan.budgetScope, "budgetScope")}
-        <Field label={t.amount}><input inputMode="decimal" value={plan.budget} onChange={(e) => patch({ budget: e.target.value })} /></Field>
-        {pills(t.includes, INCLUDES, plan.includes, (id) => toggle("includes", id))}
-        {one(t.occasion, OCCASIONS, plan.occasion, "occasion")}
-        <Field label={t.notes}><textarea rows={4} value={plan.notes} onChange={(e) => patch({ notes: e.target.value })} /></Field>
-        <div className="ct-row">
-          <Field label={t.name}><input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></Field>
-          <Field label={t.email}><input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></Field>
-        </div>
-        <div className="ct-row">
-          <Field label={t.phone}><input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></Field>
-          <Field label={t.country}><input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></Field>
-        </div>
-        {one(t.channel, CHANNELS, plan.channel, "channel")}
-        {one(t.language, LANGS, plan.language, "language")}
-        <label className="py-check">
-          <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
-          <span>{t.privacy}</span>
-        </label>
-      </>
-    );
+    body = <BudgetStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   }
 
   const last = flow[flow.length - 1] === step;
@@ -490,8 +368,8 @@ export function PlanView() {
       <div className="ct-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / flow.length) * 100}%` }} /></div>
       <div className="ct-bar-inner">
         <button type="button" className="ct-back" onClick={back} disabled={index === 0}>{t.back}</button>
-        <button type="button" className="button-02 button-02--teal ct-btn" onClick={() => { void forward(); }} disabled={sending}>
-          <span className="inner">{sending ? t.sending : last ? t.send : t.next}</span>
+        <button type="button" className={`button-02 ct-btn${last ? "" : " button-02--teal"}`} onClick={() => { void forward(); }} disabled={sending}>
+          <span className="inner">{sending ? t.sending : last ? `${t.send} →` : t.next}</span>
           <span className="circle" aria-hidden="true"><span>→</span></span>
         </button>
       </div>
@@ -532,24 +410,3 @@ function LineIcon({ name }: { name: "suitcase" | "calendar" | "compass" | "moon"
   return <svg {...common}><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></svg>;
 }
 
-function Field({ label: name, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="ct-field">
-      <span className="ct-field-label">{name}</span>
-      {children}
-    </label>
-  );
-}
-
-function Stepper({ label: name, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
-  return (
-    <div className="ct-stepper">
-      <span className="ct-stepper-label">{name}</span>
-      <span className="ct-stepper-ctrl">
-        <button type="button" className="ct-step-btn" aria-label={`${name} -`} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
-        <span className="ct-step-val">{value}</span>
-        <button type="button" className="ct-step-btn" aria-label={`${name} +`} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
-      </span>
-    </div>
-  );
-}

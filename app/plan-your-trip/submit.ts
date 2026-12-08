@@ -11,6 +11,7 @@ export type PlanState = {
   preferred: string;
   month: string;
   flex: string;
+  flexWindow: string;
   nights: string;
   adults: number;
   children: number;
@@ -53,6 +54,15 @@ export type PlanState = {
 };
 
 const en = (id: string) => textOf(id, "en");
+
+function readableMonths(value: string) {
+  const parts = value.split(",").map((part) => part.trim()).filter(Boolean);
+  if (!parts.length || parts.some((part) => !/^\d{4}-\d{2}$/.test(part))) return value;
+  return parts.map((part) => {
+    const [year, month] = part.split("-").map(Number);
+    return new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(new Date(year, month - 1, 1));
+  }).join(", ");
+}
 const join = (ids: string[]) => ids.map(en).filter(Boolean).join(", ");
 
 export function planSummary(p: PlanState): string {
@@ -65,8 +75,8 @@ export function planSummary(p: PlanState): string {
   row("Arrival date", p.arrival);
   row("Departure date", p.departure);
   row("Preferred date", p.preferred);
-  row("Month or rough timing", p.month);
-  row("Flexibility", en(p.flex));
+  row("Month or rough timing", readableMonths(p.month));
+  row("Flexibility", [en(p.flex), p.flexWindow ? en(p.flexWindow) : ""].filter(Boolean).join(", "));
   row("Nights", p.nights);
   row("Adults", String(p.adults));
   row("Children", p.children ? `${p.children} (ages ${p.childAges.filter(Boolean).join(", ")})` : "0");
