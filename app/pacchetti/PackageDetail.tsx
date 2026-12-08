@@ -8,6 +8,7 @@ import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 import { StockLabel } from "../stock/StockLabel";
 import { packageStock } from "../stock/slots";
+import { LifeRow } from "../LifeRow";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -32,6 +33,18 @@ function splitDay(title: string) {
 
 function groupNote(notes: string[] | undefined) {
   return notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
+}
+
+function splitItem(text: string) {
+  const parts = text.split(/\s+[–—]\s+/);
+  if (parts.length > 1) return { title: parts[0], line: parts.slice(1).join(" – ") };
+  return { title: text, line: "" };
+}
+
+function RowIcon({ kind }: { kind: "check" | "info" }) {
+  const common = { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (kind === "info") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><path d="M12 8h.01" /></svg>;
+  return <svg {...common}><path d="M20 6 9 17l-5-5" /></svg>;
 }
 
 export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
@@ -193,14 +206,28 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       )}
 
       {tab === "included" && (
-        <ul className="pkd-list">
-          {copy.included.map((item) => <li key={item}>{item}</li>)}
+        <ul className="pkd-rows is-two">
+          {copy.included.map((item) => {
+            const row = splitItem(item);
+            return (
+              <li key={item} className="life-row">
+                <LifeRow icon={<RowIcon kind="check" />} title={row.title} line={row.line} />
+              </li>
+            );
+          })}
         </ul>
       )}
 
       {tab === "info" && (
-        <ul className="pkd-list">
-          {info.map((item) => <li key={item}>{item}</li>)}
+        <ul className="pkd-rows">
+          {info.map((item) => {
+            const row = splitItem(item);
+            return (
+              <li key={item} className="life-row">
+                <LifeRow icon={<RowIcon kind="info" />} title={row.title} line={row.line} />
+              </li>
+            );
+          })}
         </ul>
       )}
     </div>

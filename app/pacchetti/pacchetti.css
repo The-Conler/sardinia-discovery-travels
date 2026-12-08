@@ -2,6 +2,7 @@
 @import "../destinations/north-sardinia/north-sardinia.css";
 @import "../private-transfers/private-transfers.css";
 @import "../hotels/hotels.css";
+@import "../life-row.css";
 /* Packages. Desktop zoom is 0.5, so --pu is one visual pixel and --vh
    is one visual viewport-height percent. Sections span the page. */
 .pk-page,
@@ -1833,8 +1834,11 @@ body:has(.pk-detail) { background: #161412; }
 .pkd .hk-metrics li { min-width: 0; }
 .pkd .hk-metrics b { display: block; color: #f5f5f7; font-size: calc(22 * var(--pu)); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
 .pkd .hk-metrics span { display: block; margin-top: calc(5 * var(--pu)); color: rgba(255, 255, 255, 0.42); font-size: calc(11 * var(--pu)); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-.pkd-list { margin: calc(28 * var(--pu)) 0 0; padding: 0; list-style: none; max-width: 46em; }
-.pkd-list li { padding: calc(14 * var(--pu)) 0; border-bottom: 1px solid rgba(246, 241, 234, 0.12); color: rgba(246, 241, 234, 0.84); font-size: calc(16 * var(--pu)); line-height: 1.45; }
+.pkd-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(12 * var(--pu)); margin: calc(28 * var(--pu)) 0 0; padding: 0; list-style: none; }
+.pkd-rows.is-two { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) {
+  .pkd-rows.is-two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
 @media (min-width: 1024px) {
   .pkd-elev--in { display: none; }
 }

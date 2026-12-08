@@ -1,3 +1,5 @@
+@import "../life-row.css";
+
 .bz-page {
   --pu: calc(1px / var(--site-zoom, 1));
   --bz-gutter: 32px;
@@ -150,19 +152,6 @@
 .bz-life-intro p { max-width: 22em; }
 
 .bz-life-tiles { display: flex; flex-wrap: wrap; gap: calc(10 * var(--pu)); margin-top: calc(28 * var(--pu)); }
-.bz-life-tile {
-  display: grid;
-  place-items: center;
-  width: calc(52 * var(--pu));
-  height: calc(52 * var(--pu));
-  border-radius: calc(14 * var(--pu));
-  background: #2a2725;
-  border: 1px solid rgba(248, 244, 238, 0.12);
-  color: var(--bz-teal);
-  flex: none;
-}
-.bz-life-tile svg { width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); }
-
 .bz-life-cards { display: flex; flex-direction: column; gap: calc(12 * var(--pu)); }
 .bz-life-card {
   display: flex;
@@ -178,23 +167,17 @@
   text-align: left;
 }
 .bz-life-card .acc-q {
-  display: flex;
-  align-items: center;
-  gap: calc(16 * var(--pu));
   width: 100%;
   margin: 0;
   padding: calc(16 * var(--pu)) calc(18 * var(--pu));
   border: 0;
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
-.bz-life-sep { width: 1px; align-self: stretch; background: rgba(248, 244, 238, 0.14); flex: none; }
-.bz-life-copy { display: flex; flex-direction: column; gap: calc(4 * var(--pu)); min-width: 0; flex: 1; }
-.bz-life-copy strong { font-size: calc(18 * var(--pu)); font-weight: 600; letter-spacing: -0.02em; }
-.bz-life-copy span { color: rgba(248, 244, 238, 0.58); font-size: calc(14 * var(--pu)); line-height: 1.35; }
 .bz-plus {
   color: rgba(248, 244, 238, 0.8);
   font-size: calc(22 * var(--pu));

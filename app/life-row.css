@@ -1,0 +1,44 @@
+/* Shared row card: Blue Zone “A way of life” and the package included / information lists. */
+.life-row-tile,
+.bz-life-tile {
+  display: grid;
+  place-items: center;
+  width: calc(52 * var(--pu));
+  height: calc(52 * var(--pu));
+  border-radius: calc(14 * var(--pu));
+  background: #2a2725;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  color: var(--bz-teal, #11b6bb);
+  flex: none;
+}
+.life-row-tile svg,
+.bz-life-tile svg { width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); }
+
+.life-row {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--pu));
+  width: 100%;
+  margin: 0;
+  padding: calc(16 * var(--pu)) calc(18 * var(--pu));
+  border-radius: calc(18 * var(--pu));
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  background: #2a2725;
+  color: #f8f4ee;
+  text-align: left;
+}
+
+.bz-life-card .acc-q {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--pu));
+}
+
+.life-row-sep,
+.bz-life-sep { width: 1px; align-self: stretch; background: rgba(248, 244, 238, 0.14); flex: none; }
+.life-row-copy,
+.bz-life-copy { display: flex; flex-direction: column; gap: calc(4 * var(--pu)); min-width: 0; flex: 1; }
+.life-row-copy strong,
+.bz-life-copy strong { font-size: calc(18 * var(--pu)); font-weight: 600; letter-spacing: -0.02em; color: #f8f4ee; }
+.life-row-copy span,
+.bz-life-copy span { color: rgba(248, 244, 238, 0.58); font-size: calc(14 * var(--pu)); line-height: 1.35; }

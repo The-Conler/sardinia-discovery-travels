@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
+import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
@@ -183,13 +184,12 @@ export function BlueZoneView() {
             return (
               <div key={habit.id} className={`bz-life-card acc${on ? " is-open" : ""}`}>
                 <button type="button" className="acc-q" aria-expanded={on} onClick={() => setOpen((curr) => curr.includes(habit.id) ? curr.filter((id) => id !== habit.id) : [...curr, habit.id])}>
-                  <span className="bz-life-tile"><Icon name={habit.icon} /></span>
-                  <span className="bz-life-sep" aria-hidden="true" />
-                  <span className="bz-life-copy">
-                    <strong>{habit.label}</strong>
-                    <span>{habit.line}</span>
-                  </span>
-                  <span className="bz-plus acc-icon is-plus" aria-hidden="true">+</span>
+                  <LifeRow
+                    icon={<Icon name={habit.icon} />}
+                    title={habit.label}
+                    line={habit.line}
+                    end={<span className="bz-plus acc-icon is-plus" aria-hidden="true">+</span>}
+                  />
                 </button>
                 <div className="acc-a">
                   <div className="acc-in">
