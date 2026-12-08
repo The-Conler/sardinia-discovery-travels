@@ -273,6 +273,9 @@ export function SiteHeader() {
             <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
               About
             </a>
+            <a className="nav-link nav-link-static" href="/plan-your-trip" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
+              {selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
+            </a>
           </div>
 
           <div className="nav-actions">
@@ -458,6 +461,7 @@ export function SiteHeader() {
               {(
                 [
                   { label: "Home", href: "/" },
+                  { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
                   ...exploreItems.map((item) => ({
                     label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
                     href: item.href,

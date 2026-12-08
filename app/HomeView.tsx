@@ -11,7 +11,6 @@ import { CinematicHero } from "./CinematicHero";
 import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { readSiteLang, writeSiteLang } from "./siteLang";
-import { WINE_CARD_COPY, WINE_MULTI_COPY } from "./contact/contactData";
 
 declare global {
   interface Window {
@@ -168,7 +167,6 @@ const serviceCards = [
 ];
 
 type DropdownKey = "explore" | "experiences" | "destinations";
-type TripFieldKey = "where" | "type" | "when" | "travel";
 
 const languages = [
   { code: "en", label: "English", shortLabel: "EN", flag: "🇬🇧" },
@@ -176,49 +174,11 @@ const languages = [
   { code: "nl", label: "Dutch", shortLabel: "NL", flag: "🇳🇱" },
 ];
 
-const tripFinderTabs = ["Experiences", "Tours", "Stays"];
-
-const tripFinderFields = [
-  { key: "type", label: "Activity / Goal" },
-  { key: "where", label: "Location" },
-  { key: "when", label: "Dates" },
-  { key: "travel", label: "Budget" },
+const PLAN_KINDS = [
+  { id: "holiday", en: "Full holiday", it: "Vacanza completa" },
+  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni" },
+  { id: "experience", en: "Single experience", it: "Una singola esperienza" },
 ] as const;
-
-const tripTypeOptions: Record<string, { value: string }[]> = {
-  Experiences: [
-    { value: "Boat tour" },
-    { value: "Cooking class" },
-    { value: "wine" },
-    { value: "Off road" },
-    { value: "Escursioni" },
-    { value: "Blue zone" },
-  ],
-  Tours: ["Tailor made tour", "Private transfer", "Food experience", "Island route"].map((value) => ({ value })),
-  Stays: ["Boutique hotel", "Sea-view retreat", "Countryside stay", "Luxury villa"].map((value) => ({ value })),
-};
-
-function tripTypeLabel(value: string, code: string) {
-  if (value === "wine") return WINE_CARD_COPY[code === "it" ? "it" : "en"].label;
-  return value;
-}
-function wineHint(code: string) {
-  return WINE_CARD_COPY[code === "it" ? "it" : "en"].hint;
-}
-
-const tripFieldOptions: Record<Exclude<TripFieldKey, "type">, string[]> = {
-  where: [
-    "North Sardinia",
-    "South Sardinia",
-    "West Sardinia",
-    "East Sardinia",
-    "Interlands",
-    "Islands",
-  ],
-  when: ["Flexible dates", "This month", "Next month", "Summer 2027", "Custom dates"],
-  // Placeholder budget bands, to be confirmed by the team.
-  travel: ["€0 to €900", "€900 to €2,000", "€2,000 to €5,000", "€5,000+", "Not sure yet"],
-};
 
 export function HomeView() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -233,15 +193,6 @@ export function HomeView() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuOrigin, setMenuOrigin] = useState<CSSProperties>({});
-  const [activeTripTab, setActiveTripTab] = useState(tripFinderTabs[0]);
-  const [multiWinery, setMultiWinery] = useState(false);
-  const [openTripField, setOpenTripField] = useState<TripFieldKey | null>(null);
-  const [tripSelections, setTripSelections] = useState<Record<TripFieldKey, string>>({
-    where: "Sardinia area",
-    type: tripTypeOptions[tripFinderTabs[0]][0].value,
-    when: "Flexible dates",
-    travel: "€0 to €900",
-  });
   const closeTimer = useRef<number | null>(null);
   const switchTimer = useRef<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -265,7 +216,6 @@ export function HomeView() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 120);
       setActiveDropdown(null);
-      setOpenTripField(null);
     };
 
     handleScroll();
@@ -352,7 +302,6 @@ export function HomeView() {
     captureMenuOrigin();
     setActiveDropdown(null);
     setIsLanguageOpen(false);
-    setOpenTripField(null);
     window.requestAnimationFrame(() => setIsMenuOpen(true));
   };
 
@@ -626,7 +575,6 @@ export function HomeView() {
     }
     setIsLanguageOpen(false);
     setIsDropdownSwitching(false);
-    setOpenTripField(null);
     closeSiteMenu();
     setRenderedDropdown(menu);
     setActiveDropdown(menu);
@@ -700,6 +648,9 @@ export function HomeView() {
               />
               <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
                 About
+              </a>
+              <a className="nav-link nav-link-static" href="/plan-your-trip" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
+                {selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
               </a>
             </div>
 
@@ -914,6 +865,7 @@ export function HomeView() {
                 {(
                   [
                     { label: "Home", href: "/" },
+                    { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
                     ...exploreItems.map((item) => ({
                       label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
                       href: item.href,
@@ -971,105 +923,48 @@ export function HomeView() {
             <span className="hero-title-line">Experience Sardinia,</span>{" "}
             <em className="hero-title-serif">designed around you</em>
           </h1>
-          <div className="trip-finder" aria-label="Plan your Sardinia trip">
-            <div className="trip-tabs" role="tablist" aria-label="Trip category">
-              {tripFinderTabs.map((tab) => (
-                <button
-                  aria-selected={activeTripTab === tab}
-                  className={`trip-tab ${activeTripTab === tab ? "is-active" : ""}`}
-                  key={tab}
-                  onClick={() => {
-                    setActiveTripTab(tab);
-                    setOpenTripField(null);
-                    setTripSelections((current) => ({
-                      ...current,
-                      type: tripTypeOptions[tab][0].value,
-                    }));
-                  }}
-                  role="tab"
-                  type="button"
-                >
-                  {tab}
-                </button>
+          <form
+            className="trip-finder trip-plan"
+            aria-label={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
+            action="/plan-your-trip"
+            method="get"
+            onSubmit={(event) => {
+              event.preventDefault();
+              const data = new FormData(event.currentTarget);
+              const params = new URLSearchParams();
+              for (const key of ["kind", "when", "people", "budget"] as const) {
+                const value = String(data.get(key) || "").trim();
+                if (value) params.set(key, value);
+              }
+              window.location.href = `/plan-your-trip${params.size ? `?${params}` : ""}`;
+            }}
+          >
+            <div className="trip-plan-kind" role="radiogroup" aria-label={selectedLanguage.code === "it" ? "Cosa stai organizzando?" : "What are you planning?"}>
+              {PLAN_KINDS.map((item) => (
+                <label className="trip-plan-choice" key={item.id}>
+                  <input type="radio" name="kind" value={item.id} />
+                  <span>{selectedLanguage.code === "it" ? item.it : item.en}</span>
+                </label>
               ))}
             </div>
-
-            <div className="trip-search-row">
-              {tripFinderFields.map((field) => (
-                <div
-                  className={`trip-field-wrap ${
-                    openTripField === field.key ? "is-open" : ""
-                  }`}
-                  key={field.key}
-                >
-                  <button
-                    aria-expanded={openTripField === field.key}
-                    className="trip-field"
-                    onClick={() =>
-                      setOpenTripField((current) =>
-                        current === field.key ? null : field.key,
-                      )
-                    }
-                    type="button"
-                  >
-                    <span className="trip-field-copy">
-                      <span className="trip-field-label">{field.label}</span>
-                      <span className="trip-field-value">
-                        {field.key === "type" ? tripTypeLabel(tripSelections.type, selectedLanguage.code) : tripSelections[field.key]}
-                      </span>
-                    </span>
-                    <span className="trip-field-chevron" aria-hidden="true" />
-                  </button>
-
-                  <div className="trip-field-menu">
-                    {(field.key === "type"
-                      ? tripTypeOptions[activeTripTab].map((item) => ({
-                          value: item.value,
-                          label: tripTypeLabel(item.value, selectedLanguage.code),
-                          hint: item.value === "wine" ? wineHint(selectedLanguage.code) : "",
-                        }))
-                      : tripFieldOptions[field.key].map((option) => ({ value: option, label: option, hint: "" }))
-                    ).map((option) => (
-                      <button
-                        className={`trip-field-option ${
-                          tripSelections[field.key] === option.value ? "is-selected" : ""
-                        }`}
-                        key={option.value}
-                        onClick={() => {
-                          setTripSelections((current) => ({
-                            ...current,
-                            [field.key]: option.value,
-                          }));
-                          setOpenTripField(null);
-                        }}
-                        type="button"
-                      >
-                        <span>{option.label}</span>
-                        {option.hint ? <small>{option.hint}</small> : null}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              <button className="trip-search-button" type="button">
-                <span>Explore</span>
-                <span className="trip-search-chevron" aria-hidden="true" />
+            <div className="trip-plan-row">
+              <label className="trip-field">
+                <span className="trip-field-label">{selectedLanguage.code === "it" ? "Quando" : "When"}</span>
+                <input name="when" autoComplete="off" placeholder={selectedLanguage.code === "it" ? "Mese, date o flessibile" : "Month, dates or flexible"} />
+              </label>
+              <label className="trip-field">
+                <span className="trip-field-label">{selectedLanguage.code === "it" ? "Persone" : "People"}</span>
+                <input name="people" type="number" min={1} inputMode="numeric" placeholder={selectedLanguage.code === "it" ? "Numero" : "Number"} />
+              </label>
+              <label className="trip-field">
+                <span className="trip-field-label">{selectedLanguage.code === "it" ? "Budget (EUR)" : "Budget (EUR)"}</span>
+                <input name="budget" inputMode="decimal" autoComplete="off" placeholder={selectedLanguage.code === "it" ? "Importo" : "Amount"} />
+              </label>
+              <button className="trip-search-button" type="submit">
+                <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
               </button>
             </div>
-            {tripSelections.type === "wine" && (
-              <div className="trip-wine">
-                <p>{wineHint(selectedLanguage.code)}</p>
-                <label>
-                  <input type="checkbox" checked={multiWinery} onChange={(event) => setMultiWinery(event.target.checked)} />
-                  <span>
-                    <strong>{WINE_MULTI_COPY[selectedLanguage.code === "nl" ? "nl" : selectedLanguage.code === "it" ? "it" : "en"].label}</strong>
-                    <small>{WINE_MULTI_COPY[selectedLanguage.code === "nl" ? "nl" : selectedLanguage.code === "it" ? "it" : "en"].hint}</small>
-                  </span>
-                </label>
-              </div>
-            )}
-          </div>
+          </form>
         </div>
           </section>
 

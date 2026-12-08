@@ -319,7 +319,7 @@ export function AboutSardiniaView() {
         </div>
       </section>
 
-      <a className="as-cta as-reveal" href="/contact">
+      <a className="as-cta as-reveal" href="/plan-your-trip">
         <span>
           <span className="as-cta-title">{t.ctaA}</span>
           <span className="as-cta-accent">{t.ctaB}</span>

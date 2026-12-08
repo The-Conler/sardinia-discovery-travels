@@ -5114,6 +5114,96 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   transform: rotate(45deg);
 }
 
+.hero-section .trip-plan {
+  width: min(1040px, calc(calc(100 * var(--vw)) - 48px));
+}
+
+.trip-plan-kind {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 8px;
+}
+
+.trip-plan-choice {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.trip-plan-choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.trip-plan-choice span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(244, 239, 230, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.trip-plan-choice input:checked + span {
+  color: #1b1a18;
+  background: #f4efe6;
+}
+
+.trip-plan-choice input:focus-visible + span {
+  outline: 2px solid #3fd2d6;
+  outline-offset: 2px;
+}
+
+.trip-plan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 0.9fr) auto;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.trip-plan .trip-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  cursor: text;
+  text-align: left;
+}
+
+.trip-plan .trip-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #f6f1e8;
+  color-scheme: dark;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.trip-plan .trip-field input::placeholder {
+  color: rgba(244, 239, 230, 0.45);
+}
+
+.hero-section .trip-plan .trip-search-button {
+  padding: 0 18px;
+  white-space: nowrap;
+}
+
 @media (max-width: 860px) {
   .hero-section .hero-content {
     justify-content: flex-start;
@@ -5153,9 +5243,18 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     font-size: 13px;
   }
 
-  .hero-section .trip-search-row {
+  .hero-section .trip-search-row,
+  .hero-section .trip-plan-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .hero-section .trip-plan-kind {
+    flex-direction: column;
+  }
+
+  .hero-section .trip-plan {
+    width: 100%;
   }
 
   .hero-section .trip-field {

@@ -1,0 +1,136 @@
+import { emptyData } from "../contact/contactData";
+import { submitContactRequest } from "../contact/submit";
+import { EVENTS } from "../events/events";
+import { CATEGORIES, textOf, type Lng } from "./options";
+
+export type PlanState = {
+  kind: string;
+  arrival: string;
+  departure: string;
+  preferred: string;
+  month: string;
+  flex: string;
+  nights: string;
+  adults: number;
+  children: number;
+  childAges: string[];
+  older: number;
+  group: string;
+  access: string[];
+  arrivalPoint: string;
+  transfer: string;
+  stay: string;
+  rooms: string;
+  wishes: string[];
+  diets: string[];
+  allergies: string;
+  cuisine: string[];
+  categories: string[];
+  specs: string[];
+  events: string[];
+  blueZone: boolean;
+  areas: string[];
+  places: string;
+  mode: string;
+  bands: string[];
+  level: string;
+  langs: string[];
+  pace: string;
+  budgetScope: string;
+  budget: string;
+  includes: string[];
+  occasion: string;
+  notes: string;
+  name: string;
+  email: string;
+  phone: string;
+  country: string;
+  channel: string;
+  language: string;
+  privacy: boolean;
+};
+
+const en = (id: string) => textOf(id, "en");
+const join = (ids: string[]) => ids.map(en).filter(Boolean).join(", ");
+
+export function planSummary(p: PlanState): string {
+  const lines: string[] = [];
+  const row = (k: string, v: string) => {
+    if (v.trim()) lines.push(`${k}: ${v.trim()}`);
+  };
+  row("Planning", en(p.kind));
+  row("Arrival date", p.arrival);
+  row("Departure date", p.departure);
+  row("Preferred date", p.preferred);
+  row("Month or rough timing", p.month);
+  row("Flexibility", en(p.flex));
+  row("Nights", p.nights);
+  row("Adults", String(p.adults));
+  row("Children", p.children ? `${p.children} (ages ${p.childAges.filter(Boolean).join(", ")})` : "0");
+  row("Older guests", p.older ? String(p.older) : "");
+  row("Group", en(p.group));
+  row("Accessibility", join(p.access));
+  row("Arrival point", en(p.arrivalPoint));
+  row("Transfer", en(p.transfer));
+  row("Stay", en(p.stay));
+  row("Rooms", p.rooms);
+  row("Stay wishes", join(p.wishes));
+  row("Dietary needs", join(p.diets));
+  row("Allergies", p.allergies);
+  row("Cuisine", join(p.cuisine));
+  for (const cat of CATEGORIES) {
+    if (!p.categories.includes(cat.id)) continue;
+    const picked = cat.items.filter((item) => p.specs.includes(item.id)).map((item) => item.en);
+    row(cat.en, picked.length ? picked.join(", ") : "Selected");
+  }
+  row("Events", p.events.map((id) => EVENTS.find((event) => event.id === id)?.en.name || id).join(", "));
+  row("Blue Zone", p.blueZone ? "Yes" : "");
+  row("Areas", join(p.areas));
+  row("Places in mind", p.places);
+  row("Private or shared", en(p.mode));
+  row("Time of day", join(p.bands));
+  row("Physical level", en(p.level));
+  row("Guide languages", join(p.langs));
+  row("Pace", en(p.pace));
+  row("Budget basis", en(p.budgetScope) || p.budgetScope);
+  row("Budget EUR", p.budget);
+  row("Budget includes", join(p.includes));
+  row("Occasion", en(p.occasion));
+  row("Notes", p.notes);
+  row("Country", p.country);
+  row("Preferred contact", en(p.channel));
+  row("Language", en(p.language));
+  row("Privacy consent", p.privacy ? "Yes" : "No");
+  return lines.join("\n");
+}
+
+/** Same delivery as the contact wizard: build the summary and hand it to submitContactRequest. */
+export async function submitPlan(p: PlanState, uiLang: Lng) {
+  const [firstName, ...rest] = p.name.trim().split(/\s+/);
+  const summary = planSummary(p);
+  const replyVia = p.channel === "whatsapp" ? "whatsapp" : "email";
+  return submitContactRequest({
+    ...emptyData,
+    mode: "guided",
+    firstName: firstName || "",
+    lastName: rest.join(" "),
+    email: p.email.trim(),
+    phone: p.phone.trim(),
+    country: p.country.trim(),
+    replyVia,
+    adults: p.adults,
+    children: p.children,
+    childAges: p.childAges,
+    tripArrival: p.arrival || p.preferred,
+    tripDeparture: p.departure,
+    datesFlexible: p.flex === "flex" || p.flex === "idea",
+    datesNote: [p.month, p.flex ? en(p.flex) : ""].filter(Boolean).join(" · "),
+    budget: p.budget.trim(),
+    message: `Plan your trip (${uiLang})\n\n${summary}`,
+    interests: p.categories,
+    stayType: p.stay,
+    stayAmenities: p.wishes,
+    needs: p.diets,
+    celebration: p.occasion === "none" ? "" : p.occasion,
+  });
+}
