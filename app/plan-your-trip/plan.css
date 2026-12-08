@@ -193,7 +193,8 @@
 .py-count { border-radius: calc(18 * var(--pu)); background: #2a2725; overflow: hidden; }
 .py-count-row { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--pu)); padding: calc(14 * var(--pu)) calc(16 * var(--pu)); border-top: 1px solid rgba(248,244,238,.1); }
 .py-count-row:first-child { border-top: 0; }
-.py-count-copy { display: flex; flex-direction: column; gap: 2px; color: var(--foreground, #f8f4ee); }
+.py-count-copy { display: flex; flex-direction: column; gap: 2px; color: #fff; }
+.py-count-copy > span { color: #fff; font-weight: 600; font-size: calc(16 * var(--pu)); }
 .py-count-copy small { color: #b9b1a7; font-size: calc(12 * var(--pu)); }
 .py-count-ctrl { display: inline-flex; align-items: center; gap: calc(10 * var(--pu)); }
 .py-count-ctrl span { min-width: calc(24 * var(--pu)); text-align: center; }
@@ -298,16 +299,25 @@
 .py-page .py-chip,
 .py-page .py-photo,
 .py-page .py-count,
+.py-page .py-cal,
+.py-page .py-cal-grid button,
+.py-page .py-month,
 .py-page .py-fields input,
 .py-page .py-notes,
 .py-page .py-kind-card {
-  scroll-margin-top: 168px;
+  scroll-margin-top: 280px;
   scroll-margin-bottom: calc(140px + env(safe-area-inset-bottom));
 }
 html:has(.py-page) {
-  scroll-padding-top: 168px;
+  scroll-padding-top: 280px;
   scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
+@media (max-width: 1023px) {
+  .py-page .ct-wizard { padding-top: 176px; }
+}
+/* The menu backdrop is too light to hide the wizard bar. Darken it on this page, and hide the bar while the menu is open. */
+body:has(.ct-bar.py-bar) .site-menu-overlay.is-open .site-menu-backdrop { background: rgba(8, 5, 4, 0.92); }
+body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 .ct-bar.py-bar .button-02.ct-btn:disabled .inner {
   background-color: rgba(255, 255, 255, 0.14);
   color: #e7e1d8;

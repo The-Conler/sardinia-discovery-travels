@@ -28,7 +28,8 @@
   text-align: left;
 }
 
-.bz-life-card .acc-q {
+.bz-life-card .acc-q,
+.bz-life-card .bz-life-static {
   display: flex;
   align-items: center;
   gap: calc(16 * var(--pu));

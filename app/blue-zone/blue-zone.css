@@ -166,7 +166,8 @@
   font: inherit;
   text-align: left;
 }
-.bz-life-card .acc-q {
+.bz-life-card .acc-q,
+.bz-life-card .bz-life-static {
   width: 100%;
   margin: 0;
   padding: calc(16 * var(--pu)) calc(18 * var(--pu));
@@ -176,8 +177,8 @@
   color: inherit;
   font: inherit;
   text-align: left;
-  cursor: pointer;
 }
+.bz-life-card .acc-q { cursor: pointer; }
 .bz-plus {
   color: rgba(248, 244, 238, 0.8);
   font-size: calc(22 * var(--pu));

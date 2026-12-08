@@ -181,7 +181,7 @@ export function HikeViz({ profile, lang, uid }: { profile: DayHike; lang: SiteLa
         </g>
         <g fill="rgba(255,255,255,.38)" fontSize="9" fontFamily="-apple-system, BlinkMacSystemFont, SF Pro Text, Inter, system-ui, sans-serif">
           {g.axis.map((txt, i) => (
-            <text key={i} x="0" y={[34, 72, 111][i]}>{txt}</text>
+            <text key={i} x="8" y={[34, 72, 111][i]}>{txt}</text>
           ))}
         </g>
         <path className="hk-area" d={g.area} style={pathStyle(g.area)} fill={`url(#${gradId})`} />

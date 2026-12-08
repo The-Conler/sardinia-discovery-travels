@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
@@ -122,7 +122,6 @@ function CircleLink({ href, label, large, onClick }: { href: string; label: stri
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
-  const [open, setOpen] = useState<string[]>([]);
 
   const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById("bz-longevity");
@@ -179,26 +178,13 @@ export function BlueZoneView() {
           </div>
         </div>
         <div className="bz-life-cards">
-          {t.habits.map((habit) => {
-            const on = open.includes(habit.id);
-            return (
-              <div key={habit.id} className={`bz-life-card acc${on ? " is-open" : ""}`}>
-                <button type="button" className="acc-q" aria-expanded={on} onClick={() => setOpen((curr) => curr.includes(habit.id) ? curr.filter((id) => id !== habit.id) : [...curr, habit.id])}>
-                  <LifeRow
-                    icon={<Icon name={habit.icon} />}
-                    title={habit.label}
-                    line={habit.line}
-                    end={<span className="bz-plus acc-icon is-plus" aria-hidden="true">+</span>}
-                  />
-                </button>
-                <div className="acc-a">
-                  <div className="acc-in">
-                    {habit.text ? <p className="bz-acc-text acc-body">{habit.text}</p> : <span className="acc-body" />}
-                  </div>
-                </div>
+          {t.habits.map((habit) => (
+            <div key={habit.id} className="bz-life-card">
+              <div className="bz-life-static">
+                <LifeRow icon={<Icon name={habit.icon} />} title={habit.label} line={habit.line} />
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </section>
 

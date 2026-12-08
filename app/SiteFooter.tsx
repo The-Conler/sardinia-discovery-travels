@@ -24,7 +24,9 @@ export function SiteFooter() {
                 <a href="/contact">{it ? "Contatti" : "Contact"}</a>
               </nav>
               <p>
-                Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.
+                {it
+                  ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
+                  : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm."}
               </p>
               <div className="site-footer-socials" aria-label="Social links">
                 <a href="/#faq">FAQ</a>
@@ -33,8 +35,8 @@ export function SiteFooter() {
 
             <div className="site-footer-links" aria-label="Footer pages">
               <a href="/off-road">4x4 Off Road</a>
-              <a href="/private-transfers">Private Transfers</a>
-              <a href="/hotels">Hotels</a>
+              <a href="/private-transfers">{it ? "Trasferimenti privati" : "Private Transfers"}</a>
+              <a href="/hotels">{it ? "Hotel" : "Hotels"}</a>
             </div>
           </div>
 

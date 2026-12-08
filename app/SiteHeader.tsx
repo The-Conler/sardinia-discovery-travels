@@ -495,7 +495,7 @@ export function SiteHeader() {
             <div className="site-menu-copy">
               <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
               <p className="site-menu-sub">
-                Authentic experiences, local people and untouched places.
+                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
               </p>
             </div>
           </div>

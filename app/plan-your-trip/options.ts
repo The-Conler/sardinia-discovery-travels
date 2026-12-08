@@ -190,7 +190,7 @@ export const CATEGORIES: { id: string; en: string; it: string; items: Chip[] }[]
     id: "enogastronomia", en: "Food and wine", it: "Enogastronomia",
     items: [
       { id: "degustazione", en: "Tasting", it: "Degustazione" },
-      { id: "cooking_class", en: "Cooking class", it: "Cooking class" },
+      { id: "cooking_class", en: "Cooking class", it: "Corso di cucina" },
       { id: "visita_produttore", en: "Producer visit", it: "Visita al produttore" },
       { id: "pranzo_cena", en: "Experiential lunch or dinner", it: "Pranzo o cena esperienziale" },
       { id: "esperienza_culinaria", en: "Culinary experience", it: "Esperienza culinaria" },
