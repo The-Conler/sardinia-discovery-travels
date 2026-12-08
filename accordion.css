@@ -1,0 +1,124 @@
+/* Shared open/close motion. Add .acc on the item, .acc-q on the header,
+   .acc-a > .acc-in > .acc-body for the panel, and .acc-icon.is-plus or
+   .is-chev on the mark. .is-open (or a checked .acc-toggle) opens it. */
+:root, :host {
+  --acc-dur: 700ms;
+  --acc-ease: linear(0, 0.163 5%, 0.387 10%, 0.564 15%, 0.692 20%, 0.783 25%, 0.847 30%, 0.892 35%, 0.924 40%, 0.946 45%, 0.962 50%, 0.973 55%, 0.981 60%, 0.987 65%, 0.991 70%, 0.993 75%, 0.995 80%, 0.997 85%, 0.998 90%, 0.999 95%, 1);
+}
+
+.acc { overflow: hidden; }
+
+.acc-q {
+  transition: padding-bottom var(--acc-dur) var(--acc-ease);
+}
+
+.acc.is-open > .acc-q,
+.acc.is-open > .acc-pad,
+.acc:has(.acc-toggle:checked) > .acc-q {
+  padding-bottom: calc(8 * var(--pu, 1px));
+}
+
+.acc-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--acc-dur) var(--acc-ease);
+}
+
+.acc.is-open > .acc-a,
+.acc:has(.acc-toggle:checked) > .acc-a {
+  grid-template-rows: 1fr;
+}
+
+.acc-in {
+  min-height: 0;
+  overflow: visible;
+}
+
+.acc-body {
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity var(--acc-dur) var(--acc-ease), filter var(--acc-dur) var(--acc-ease);
+}
+
+.acc.is-open .acc-body,
+.acc:has(.acc-toggle:checked) .acc-body {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.acc-icon {
+  display: inline-grid;
+  transform-origin: center;
+  transition: transform var(--acc-dur) var(--acc-ease);
+}
+
+.acc.is-open .acc-icon.is-plus,
+.acc:has(.acc-toggle:checked) .acc-icon.is-plus {
+  transform: rotate(-45deg);
+}
+
+.acc.is-open .acc-icon.is-chev,
+.acc:has(.acc-toggle:checked) .acc-icon.is-chev {
+  transform: rotate(90deg);
+}
+
+.acc.is-open .acc-icon.is-chev-180 {
+  transform: rotate(180deg);
+}
+
+.acc-q:focus-visible {
+  outline: 2px solid #e4d6b7;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .acc:not(.is-open) > .acc-q:hover .acc-icon.is-plus {
+    transform: rotate(18deg);
+  }
+  .acc.is-open > .acc-q:hover .acc-icon.is-plus {
+    transform: rotate(-58deg);
+  }
+  .acc:not(.is-open) > .acc-q:hover .acc-icon.is-chev,
+  .acc:not(.is-open) .acc-hit:hover .acc-icon.is-chev {
+    transform: rotate(16deg);
+  }
+  .acc.is-open > .acc-q:hover .acc-icon.is-chev,
+  .acc.is-open .acc-hit:hover .acc-icon.is-chev {
+    transform: rotate(104deg);
+  }
+  .acc:not(.is-open) .acc-hit:hover .acc-icon.is-chev-180 {
+    transform: rotate(16deg);
+  }
+  .acc.is-open .acc-hit:hover .acc-icon.is-chev-180 {
+    transform: rotate(196deg);
+  }
+}
+
+.acc-preview {
+  overflow: hidden;
+  transition: max-height var(--acc-dur) var(--acc-ease), opacity var(--acc-dur) var(--acc-ease), margin var(--acc-dur) var(--acc-ease), filter var(--acc-dur) var(--acc-ease);
+}
+
+.acc.is-open .acc-preview {
+  max-height: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  opacity: 0;
+  filter: blur(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acc-a,
+  .acc-body,
+  .acc-icon,
+  .acc-q,
+  .acc-pad,
+  .acc-preview {
+    transition: none;
+  }
+  .acc-body,
+  .acc.is-open .acc-body,
+  .acc.is-open .acc-preview {
+    filter: none;
+  }
+}
