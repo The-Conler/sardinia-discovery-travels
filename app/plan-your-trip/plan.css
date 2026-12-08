@@ -1,6 +1,3 @@
-.py-kinds .ct-card { min-height: 120px; justify-content: center; }
-.py-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; }
-.py-links a { color: #f8f4ee; font-size: 15px; text-underline-offset: 3px; }
 .py-check {
   display: flex;
   align-items: flex-start;
@@ -14,7 +11,6 @@
   line-height: 1.45;
 }
 .py-check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: #2f7f88; }
-.ct-split-body { display: flex; flex-direction: column; gap: 28px; }
-@media (max-width: 640px) {
-  .py-kinds .ct-card { min-height: 88px; }
-}
+
+/* The Menu overlay is z-index 35. This bar must stay under it. */
+.py-bar { z-index: 30; }

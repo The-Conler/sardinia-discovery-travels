@@ -605,14 +605,11 @@ export function HomeView() {
               <a className="nav-link nav-link-static" href="/about" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
                 {selectedLanguage.code === "it" ? "Chi siamo" : "About"}
               </a>
-              <a className="nav-link nav-link-static" href="/plan-your-trip" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
-                {selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
-              </a>
             </div>
 
             <div className="nav-actions">
-              <a className="partner-pill" href="/contact">
-                <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Prenota" : "Book"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Prenota" : "Book"}</span></span></span></span>
+              <a className="partner-pill" href="/plan-your-trip">
+                <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span></span></span>
               </a>
               <div
                 ref={languageMenu.ref}
@@ -824,12 +821,11 @@ export function HomeView() {
                 {(
                   [
                     { label: "Home", href: "/" },
-                    { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
                     ...exploreItems.map((item) => ({
                       label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
                       href: item.href,
                     })),
-                    { label: "Contact", href: "/contact" },
+                    { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
                     { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
                   ]
                 ).map((item, index) => (
@@ -866,7 +862,7 @@ export function HomeView() {
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
               <span className="site-menu-cta-inner">
-                <span className="site-menu-cta-mask"><span className="site-menu-cta-label">Book an appointment</span></span>
+                <span className="site-menu-cta-mask"><span className="site-menu-cta-label">{selectedLanguage.code === "it" ? "Prenota un appuntamento" : "Book an appointment"}</span></span>
               </span>
               <span className="site-menu-cta-circle" aria-hidden="true">
                 <svg viewBox="0 0 24 24" focusable="false"><path d="m6 9 6 6 6-6" /></svg>

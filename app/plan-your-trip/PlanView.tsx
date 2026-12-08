@@ -441,7 +441,7 @@ export function PlanView() {
 
   const last = flow[flow.length - 1] === step;
   const bar = (
-    <div className="ct-bar">
+    <div className="ct-bar py-bar">
       <div className="ct-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / flow.length) * 100}%` }} /></div>
       <div className="ct-bar-inner">
         <button type="button" className="ct-back" onClick={back} disabled={index === 0}>{t.back}</button>
