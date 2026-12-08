@@ -930,7 +930,6 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-photo-title { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(6px * var(--py-s)); }
   .py-page .py-photo-ico { width: calc(20px * var(--py-s)); height: calc(20px * var(--py-s)); }
   .py-page .ct-stage:not(.is-kind) { width: 100%; max-width: 100%; }
-  .py-page .ct-stage:has(.py-do) { grid-template-columns: minmax(0, 1fr) calc(176 * var(--pu, 1px)); }
   .py-page .ct-stage.is-kind .ct-split-body {
     width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
     max-width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
@@ -971,6 +970,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
     justify-content: flex-start;
   }
 }
+@media (min-width: 1024px) and (min-height: 821px) and (max-width: 1499px) {
+  .py-page .ct-stage.is-kind .ct-title { margin-top: calc(-2 * var(--pu, 1px)); }
+}
 
 /* One scale for every step on a wide screen: the 1440 layout, enlarged together. */
 @media (min-width: 1500px) {
@@ -991,9 +993,7 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .ct-stage:not(.is-kind) {
     grid-template-columns: minmax(0, 1fr) minmax(calc(320 * var(--pu, 1px)), 26%);
   }
-  .py-page .ct-stage:has(.py-do) {
-    grid-template-columns: minmax(0, 1fr) calc(176 * var(--pu, 1px));
-  }
+  .py-page .ct-stage.is-kind .ct-title { margin-top: calc(-2 * var(--pu, 1px) / var(--py-u, 1)); }
   .py-page .ct-wizard {
     width: calc(1440 * var(--pu, 1px));
     max-width: none;
