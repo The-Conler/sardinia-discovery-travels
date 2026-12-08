@@ -75,30 +75,25 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
     <Split
       main={<>
         <Head title={it ? "Quando vuoi vivere la tua esperienza?" : "When would you like to have your experience?"} sub={it ? "Scegli una data, un periodo indicativo o lasciati ispirare." : "Choose a date, an approximate period or get inspired."} />
-        <div className={`py-when${plan.flex === "fixed" || plan.flex === "flex" ? " has-cal" : ""}`}>
-          <div className="py-when-main">
-            <div className="py-cards cols-3">
-              {cards.map((card) => <ChoiceCard key={card.id} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
-            </div>
-            <div className="py-dyn" key={plan.flex || "none"}>
-              {plan.flex === "flex" && <>
-                <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
-                <div className="py-cards cols-3">
-                  {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
-                </div>
-              </>}
-              {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
-            </div>
+        <div className="py-when">
+          <div className="py-cards cols-3">
+            {cards.map((card) => <ChoiceCard key={card.id} icon={<DateIcon name={card.id === "idea" ? "compass" : "calendar"} />} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
           </div>
-          {plan.flex === "fixed" && (single ? (
-            <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />
-          ) : (
-            <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-          ))}
-          {plan.flex === "flex" && <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+          {plan.flex === "flex" && <div className="py-dyn">
+            <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
+            <div className="py-cards cols-3">
+              {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
+            </div>
+          </div>}
         </div>
       </>}
-      side={<Summary
+      side={<>
+        {plan.flex === "idea"
+          ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
+          : plan.flex === "fixed" && !single
+            ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+            : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+        <Summary
         kicker={kicker}
         title={it ? "Il periodo del tuo viaggio." : "Your travel period."}
         rows={[
@@ -108,9 +103,26 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           ...(duration ? [{ label: it ? "Durata" : "Duration", value: duration }] : []),
         ]}
         note={it ? "Utilizzeremo queste informazioni per proporti un'esperienza adatta al periodo che preferisci." : "We'll use this to suggest an experience that suits your preferred period."}
-      />}
+        />
+      </>}
     />
   );
+}
+
+function DateIcon({ name }: { name: "calendar" | "compass" }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (name === "compass") return <svg {...p}><circle cx="12" cy="12" r="8.5" /><path d="m14.8 9.2-1.3 4.3-4.3 1.3 1.3-4.3z" /></svg>;
+  return <svg {...p}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M8 3.5V7M16 3.5V7M3.5 10h17" /></svg>;
+}
+
+function WhoIcon({ name }: { name: "adult" | "child" | "older" | "access" | "family" | "pet" }) {
+  const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
+  if (name === "child") return <svg {...p}><circle cx="12" cy="8" r="2.2" /><path d="M7.5 19.5v-1.2A3.3 3.3 0 0 1 10.8 15h2.4a3.3 3.3 0 0 1 3.3 3.3v1.2" /></svg>;
+  if (name === "older") return <svg {...p}><circle cx="12" cy="8" r="2.4" /><path d="M6.5 19.5v-1A4.5 4.5 0 0 1 11 14h2a4.5 4.5 0 0 1 4.5 4.5v1M8 19.5h8" /></svg>;
+  if (name === "access") return <svg {...p}><circle cx="12" cy="5.5" r="1.7" /><circle cx="12" cy="14" r="5.2" /><path d="M12 8.8v2.2M9.2 16.2 7 19.2M14.8 16.2 17 19.2" /></svg>;
+  if (name === "family") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.8 19v-1A3.4 3.4 0 0 1 8.2 14.6h1.6A3.4 3.4 0 0 1 13.2 18v1M14 14.2h1.2A3.2 3.2 0 0 1 18.4 17.4V19" /></svg>;
+  if (name === "pet") return <svg {...p}><circle cx="6.5" cy="9" r="1.5" /><circle cx="10" cy="6.5" r="1.5" /><circle cx="14" cy="6.5" r="1.5" /><circle cx="17.5" cy="9" r="1.5" /><path d="M8.2 14.2c.6-1.6 2-2.6 3.8-2.6s3.2 1 3.8 2.6c.5 1.3.2 3.2-1.4 4.2-1 .6-1.6.8-2.4.8s-1.4-.2-2.4-.8c-1.6-1-1.9-2.9-1.4-4.2Z" /></svg>;
+  return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19.5v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 18.3v1.2" /></svg>;
 }
 
 function groupOk(id: string, adults: number, children: number, older: number) {
@@ -140,12 +152,12 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
   const setChildren = (n: number) => patch({ children: n, childAges: Array.from({ length: n }, (_, i) => plan.childAges[i] ?? "") });
   return (
     <Split
-      main={<>
+      main={<div className="py-who">
         <Head title={it ? "Chi viaggia con te?" : "Who's travelling with you?"} sub={it ? "Aiutaci a conoscere meglio il tuo gruppo di viaggio." : "Help us get to know your travel group."} />
         <GroupLabel>{it ? "Numero e tipologia di viaggiatori" : "Number and type of travellers"}</GroupLabel>
         <div className="py-count">
-          <Counter label={it ? "Adulti" : "Adults"} hint={it ? "Dai 18 anni" : "From 18 years"} value={plan.adults} min={1} max={40} onChange={(adults) => patch({ adults })} />
-          <Counter label={it ? "Bambini" : "Children"} hint={it ? "Da 0 a 17 anni" : "From 0 to 17 years"} value={plan.children} min={0} max={12} onChange={setChildren} />
+          <Counter icon={<WhoIcon name="adult" />} label={it ? "Adulti" : "Adults"} hint={it ? "Dai 18 anni" : "From 18 years"} value={plan.adults} min={1} max={40} onChange={(adults) => patch({ adults })} />
+          <Counter icon={<WhoIcon name="child" />} label={it ? "Bambini" : "Children"} hint={it ? "Da 0 a 17 anni" : "From 0 to 17 years"} value={plan.children} min={0} max={12} onChange={setChildren} />
           {plan.children > 0 && (
             <div className="py-ages">
               {plan.childAges.slice(0, plan.children).map((age, i) => (
@@ -159,17 +171,17 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
               ))}
             </div>
           )}
-          <Counter label={it ? "Ospiti anziani" : "Older guests"} hint={it ? "Oltre i 65 anni" : "Over 65 years"} value={plan.older} min={0} max={20} onChange={(older) => patch({ older })} />
+          <Counter icon={<WhoIcon name="older" />} label={it ? "Ospiti anziani" : "Older guests"} hint={it ? "Oltre i 65 anni" : "Over 65 years"} value={plan.older} min={0} max={20} onChange={(older) => patch({ older })} />
         </div>
         <GroupLabel>{it ? "Tipologia di gruppo" : "Group type"}</GroupLabel>
-        <div className="py-cards cols-5">
+        <div className="py-cards py-pills cols-5">
           {GROUPS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.group === item.id} disabled={!groupOk(item.id, plan.adults, plan.children, plan.older)} onClick={() => patch({ group: item.id })} />)}
         </div>
         <GroupLabel>{it ? "Esigenze di viaggio" : "Travel needs"}</GroupLabel>
-        <div className="py-cards cols-2">
-          {ACCESS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.access.includes(item.id)} multi onClick={() => toggle("access", item.id)} />)}
+        <div className="py-cards py-needs cols-2">
+          {ACCESS.map((item) => <ChoiceCard key={item.id} icon={<WhoIcon name={item.id === "acc_mobility" ? "access" : item.id === "acc_families" ? "family" : item.id === "acc_seniors" ? "older" : "pet"} />} title={label(item, lang)} selected={plan.access.includes(item.id)} multi onClick={() => toggle("access", item.id)} />)}
         </div>
-      </>}
+      </div>}
       side={<Summary
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "Il tuo gruppo di viaggio." : "Your travel group."}

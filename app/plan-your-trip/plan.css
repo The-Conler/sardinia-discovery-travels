@@ -139,9 +139,9 @@
 .py-sum-title { margin: 0; font-size: calc(26 * var(--pu)); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
 .py-sum-hero { margin: calc(12 * var(--pu)) 0 0; font-size: calc(48 * var(--pu)); font-weight: 500; letter-spacing: -.04em; line-height: 1; }
 .py-sum ul { list-style: none; margin: calc(16 * var(--pu)) 0 0; padding: 0; display: flex; flex-direction: column; gap: calc(12 * var(--pu)); }
-.py-sum li { display: flex; flex-direction: column; gap: 2px; }
+.py-sum li { display: flex; flex-direction: row; justify-content: space-between; align-items: baseline; gap: calc(12 * var(--pu)); }
 .py-sum li span { color: rgba(248,244,238,.55); font-size: calc(12 * var(--pu)); }
-.py-sum li strong { font-weight: 500; font-size: calc(15 * var(--pu)); }
+.py-sum li strong { margin-left: auto; text-align: right; font-weight: 500; font-size: calc(14 * var(--pu)); }
 .py-sum-note { display: flex; gap: calc(10 * var(--pu)); margin: calc(16 * var(--pu)) 0 0; padding: calc(12 * var(--pu)); border-radius: calc(14 * var(--pu)); background: rgba(17,182,187,.12); color: rgba(248,244,238,.86); font-size: calc(14 * var(--pu)); line-height: 1.4; }
 .py-sum-note i { display: grid; place-items: center; flex: none; width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); border-radius: 50%; border: 1px solid #11b6bb; color: #11b6bb; font-style: normal; font-size: calc(11 * var(--pu)); }
 
@@ -154,6 +154,9 @@
 .py-card { position: relative; min-height: calc(92 * var(--pu)); padding: calc(16 * var(--pu)) calc(40 * var(--pu)) calc(16 * var(--pu)) calc(16 * var(--pu)); border-radius: calc(16 * var(--pu)); border: 1px solid rgba(248,244,238,.16); background: #2a2725; color: #f8f4ee; text-align: left; cursor: pointer; font: inherit; transition: border-color .45s var(--ease-luxury), background .45s var(--ease-luxury), transform .35s var(--ease-luxury); }
 .py-card:active, .py-photo:active, .py-kind-card:active, .py-chip:active { transform: scale(0.98); }
 .py-card.is-compact { min-height: calc(72 * var(--pu)); }
+.py-card-icon { display: flex; width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); margin-bottom: calc(12 * var(--pu)); color: #e8f4f4; }
+.py-card-icon svg { width: 100%; height: 100%; }
+.py-card.has-icon { min-height: calc(124 * var(--pu)); padding-top: calc(16 * var(--pu)); }
 .py-card-title { display: block; font-size: calc(16 * var(--pu)); font-weight: 600; letter-spacing: -.02em; }
 .py-card-text { display: block; margin-top: calc(6 * var(--pu)); color: rgba(248,244,238,.72); font-size: calc(13 * var(--pu)); line-height: 1.35; }
 .py-card .py-mark, .py-photo .py-mark { position: absolute; top: calc(12 * var(--pu)); right: calc(12 * var(--pu)); width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); border-radius: 50%; border: 1.5px solid rgba(248,244,238,.45); }
@@ -180,9 +183,11 @@
 .py-chips { display: flex; flex-wrap: wrap; gap: calc(8 * var(--pu)); }
 
 .py-count { border-radius: calc(18 * var(--pu)); background: #2a2725; overflow: hidden; }
+.py-count-icon { display: flex; flex: none; width: calc(22 * var(--pu)); height: calc(22 * var(--pu)); color: #e8f4f4; }
+.py-count-icon svg { width: 100%; height: 100%; }
 .py-count-row { display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--pu)); padding: calc(14 * var(--pu)) calc(16 * var(--pu)); border-top: 1px solid rgba(248,244,238,.1); }
 .py-count-row:first-child { border-top: 0; }
-.py-count-copy { display: flex; flex-direction: column; gap: 2px; color: #fff; }
+.py-count-copy { display: flex; flex-direction: column; gap: 2px; margin-right: auto; color: #fff; }
 .py-count-copy > span { color: #fff; font-weight: 600; font-size: calc(16 * var(--pu)); }
 .py-count-copy small { color: #b9b1a7; font-size: calc(12 * var(--pu)); }
 .py-count-ctrl { display: inline-flex; align-items: center; gap: calc(10 * var(--pu)); }
@@ -282,9 +287,11 @@
 /* Clear the fixed header and the fixed action bar, including the phone safe area. */
 .py-page .ct-wizard {
   box-sizing: border-box;
-  min-height: 100svh;
-  padding-top: calc(88 * var(--pu, 1px));
-  padding-bottom: calc(88 * var(--pu, 1px));
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  min-height: calc(100 * var(--svh, 100svh));
+  padding: calc(76 * var(--pu, 1px)) calc(28 * var(--pu, 1px)) calc(92 * var(--pu, 1px));
 }
 body:has(.py-page) .travel-header,
 body:has(.py-page) .site-footer { display: none; }
@@ -299,42 +306,46 @@ body:has(.py-page) .site-footer { display: none; }
   align-items: center;
   justify-content: space-between;
   gap: calc(16 * var(--pu));
-  height: calc(56 * var(--pu));
-  padding: 0 calc(28 * var(--pu));
+  height: calc(80 * var(--pu));
+  padding: 0 calc(32 * var(--pu));
   background: #1f1d1c;
 }
 .py-logo { display: flex; align-items: center; height: 100%; }
-.py-logo img { height: calc(40 * var(--pu)); width: auto; }
+.py-logo img { height: calc(68 * var(--pu)); width: auto; }
 .py-index {
   display: flex;
   align-items: center;
-  gap: calc(8 * var(--pu, 1px));
+  gap: calc(16 * var(--pu, 1px));
   margin: 0;
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  color: rgba(248, 244, 238, .42);
-  font-size: calc(13 * var(--pu, 1px));
+  color: rgba(248, 244, 238, .55);
+  font-size: calc(16 * var(--pu, 1px));
   font-weight: 600;
-  letter-spacing: .04em;
+  letter-spacing: .06em;
 }
 .py-index::-webkit-scrollbar { display: none; }
-.py-index-sep { color: rgba(248, 244, 238, .28); font-weight: 400; }
+.py-index > span { display: inline-flex; align-items: center; gap: calc(14 * var(--pu, 1px)); }
+.py-index-sep { color: rgba(248, 244, 238, .38); font-weight: 400; }
 .py-index .is-on { color: #11b6bb; box-shadow: inset 0 calc(-2 * var(--pu, 1px)) 0 #11b6bb; }
 .ct-bar.py-bar { --pu: calc(1px / var(--site-zoom, 1)); background: #1f1d1c; border-top: 0; }
 .ct-bar.py-bar .ct-progress { height: calc(2 * var(--pu, 1px)); background: rgba(248, 244, 238, .12); }
 .ct-bar.py-bar .ct-progress span { background: #11b6bb; border-radius: 0; }
-.ct-bar.py-bar .ct-bar-inner { padding: calc(8 * var(--pu, 1px)) calc(28 * var(--pu, 1px)) calc(8 * var(--pu, 1px) + env(safe-area-inset-bottom)); }
+.ct-bar.py-bar .ct-bar-inner { padding: calc(14 * var(--pu, 1px)) calc(32 * var(--pu, 1px)) calc(16 * var(--pu, 1px) + env(safe-area-inset-bottom)); }
 .ct-bar.py-bar .button-02 { height: auto; background: transparent; overflow: visible; }
 .ct-bar.py-bar .button-02 .circle { display: none; }
 .ct-bar.py-bar .button-02 .inner,
 .ct-bar.py-bar .button-02:hover .inner,
 .ct-bar.py-bar .button-02:disabled:hover .inner {
   width: auto;
-  height: calc(36 * var(--pu, 1px));
+  min-width: calc(124 * var(--pu, 1px));
+  height: calc(46 * var(--pu, 1px));
   border-radius: 999px;
   padding: 0 calc(22 * var(--pu, 1px));
+  font-size: calc(16 * var(--pu, 1px));
 }
+.ct-bar.py-bar .py-arr { display: inline-block; margin: 0 .4em; }
 .ct-bar.py-bar .button-02:not(.button-02--teal) .inner { background: #2c2927; color: #f8f4ee; }
 .ct-bar.py-bar .button-02--teal .inner,
 .ct-bar.py-bar .button-02--teal .circle { background: #149aa3; color: #fff; }
@@ -359,10 +370,13 @@ html:has(.py-page) {
   scroll-padding-bottom: calc(120px + env(safe-area-inset-bottom));
 }
 @media (max-width: 1023px) {
-  .py-page .ct-wizard { padding-top: 88px; padding-bottom: 96px; }
+  .py-page .ct-wizard { min-height: 100svh; padding: 80px 16px 108px; justify-content: flex-start; }
   .py-top { height: 64px; padding: 0 16px; }
-  .py-logo img { height: 32px; }
-  .py-index { font-size: 12px; gap: 6px; }
+  .py-logo img { height: 44px; }
+  .py-index { font-size: 13px; gap: 8px; }
+  .ct-bar.py-bar .button-02 .inner { min-width: 108px; height: 44px; font-size: 15px; }
+  .py-page .ct-title { font-size: clamp(32px, 8vw, 40px); }
+  .py-kind-card { min-height: 148px; }
 }
 /* The top header is transparent. On this page give it the same dark backdrop as the scrolled pill, so text that passes under it while scrolling stays readable. */
 body:has(.py-page) .travel-header.is-top .nav-pill {
@@ -412,20 +426,65 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 
 /* Desktop: one centered board. Titles, hints and option rows share its width. The summary is a compact column on the right. */
 @media (min-width: 1024px) {
-  .py-page .ct-wizard { padding-top: calc(68 * var(--pu, 1px)); }
-  .py-page .ct-count { margin-bottom: calc(4 * var(--pu, 1px)); font-size: calc(13 * var(--pu, 1px)); text-align: center; }
-  .py-page .ct-title { font-size: calc(34 * var(--pu, 1px)); font-weight: 500; text-align: center; line-height: 1.05; }
+  .py-page .ct-wizard { padding: calc(84 * var(--pu, 1px)) calc(36 * var(--pu, 1px)) calc(96 * var(--pu, 1px)); }
+  .py-page .ct-stage.is-kind { flex: 1 1 auto; display: flex; flex-direction: column; }
+  .py-page .ct-stage.is-kind .ct-split-body { flex: 1 1 auto; justify-content: space-evenly; }
+  .py-page .ct-stage:not(.is-kind) { flex: 1 1 auto; }
+  .py-page .ct-count { margin-bottom: calc(10 * var(--pu, 1px)); font-size: calc(14 * var(--pu, 1px)); text-align: center; }
+  .py-page .ct-title { font-size: clamp(calc(44 * var(--pu, 1px)), calc(4.2 * var(--vw, 2vw)), calc(62 * var(--pu, 1px))); font-weight: 500; text-align: center; line-height: 1.02; }
   .py-page .ct-sub,
   .py-page .py-main .ct-sub,
-  .py-page .py-how .ct-sub { max-width: 46ch; margin-top: calc(8 * var(--pu, 1px)); margin-inline: auto; font-size: calc(15 * var(--pu, 1px)); line-height: 1.35; text-align: center; }
+  .py-page .py-how .ct-sub { max-width: 48ch; margin-top: calc(12 * var(--pu, 1px)); margin-inline: auto; font-size: calc(17 * var(--pu, 1px)); line-height: 1.4; text-align: center; }
+  /* Steps with a summary fill the width: question on the left, calendar or summary on the right. */
+  .py-page .ct-stage:not(.is-kind) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(calc(340 * var(--pu, 1px)), 0.9fr);
+    column-gap: calc(36 * var(--pu, 1px));
+    align-items: stretch;
+    width: min(100%, calc(1480 * var(--pu, 1px)));
+    max-width: min(100%, calc(1480 * var(--pu, 1px)));
+    margin-inline: auto;
+  }
+  .py-page .ct-stage:not(.is-kind) .ct-count,
+  .py-page .ct-stage:not(.is-kind) .py-main,
+  .py-page .ct-stage:not(.is-kind) .ct-error,
+  .py-page .ct-stage:not(.is-kind) .py-how > .ct-title,
+  .py-page .ct-stage:not(.is-kind) .py-how > .ct-sub,
+  .py-page .ct-stage:not(.is-kind) .py-how-panel { grid-column: 1; min-width: 0; }
   .py-page .ct-stage:not(.is-kind) .ct-split-body,
-  .py-page .py-how,
+  .py-page .ct-stage:not(.is-kind) .py-split,
+  .py-page .ct-stage:not(.is-kind) .py-how,
+  .py-page .ct-stage:not(.is-kind) .py-how-grid { display: contents; }
+  .py-page .ct-stage:not(.is-kind) .ct-count {
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-weight: 600;
+  }
+  .py-page .ct-stage:not(.is-kind) .ct-title,
+  .py-page .ct-stage:not(.is-kind) .ct-sub {
+    text-align: left;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .py-page .ct-stage:not(.is-kind) .ct-title { max-width: 12em; }
+  .py-page .ct-stage:not(.is-kind) .py-side,
+  .py-page .ct-stage:not(.is-kind) .py-how-nav {
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    align-self: stretch;
+    min-width: 0;
+    margin: 0;
+    border-left: 1px solid rgba(248, 244, 238, .16);
+    padding-left: calc(22 * var(--pu, 1px));
+  }
+  .py-page .ct-stage:not(.is-kind) .py-side { display: flex; flex-direction: column; gap: calc(16 * var(--pu, 1px)); top: auto; }
+  .py-page .ct-stage:not(.is-kind) .py-side .py-sum { flex: 1 1 auto; }
   .py-page .ct-thanks {
-    max-width: min(100%, calc(980 * var(--pu, 1px)));
+    max-width: min(100%, calc(640 * var(--pu, 1px)));
     margin-inline: auto;
     gap: calc(8 * var(--pu, 1px));
   }
-  .py-split { grid-template-columns: minmax(0, 1fr) calc(216 * var(--pu, 1px)); gap: calc(16 * var(--pu, 1px)); align-items: start; }
   .py-main > .ct-title,
   .py-how > .ct-title,
   .py-main > .ct-sub,
@@ -443,9 +502,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-cal { width: 100%; max-width: none; }
   .py-side { top: calc(96 * var(--pu, 1px)); margin: 0; align-self: start; }
   .py-sum { margin: 0; }
-  .py-sum { padding: calc(12 * var(--pu, 1px)); border-radius: calc(14 * var(--pu, 1px)); }
-  .py-sum-kicker { margin-bottom: calc(4 * var(--pu, 1px)); }
-  .py-sum-title { font-size: calc(18 * var(--pu, 1px)); }
+  .py-sum { padding: calc(18 * var(--pu, 1px)); border-radius: calc(18 * var(--pu, 1px)); }
+  .py-sum-kicker { margin-bottom: calc(8 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); }
+  .py-sum-title { font-size: calc(26 * var(--pu, 1px)); }
   .py-sum-hero { margin-top: calc(6 * var(--pu, 1px)); font-size: calc(32 * var(--pu, 1px)); }
   .py-sum ul { margin-top: calc(8 * var(--pu, 1px)); gap: calc(6 * var(--pu, 1px)); }
   .py-sum-note { margin-top: calc(8 * var(--pu, 1px)); padding: calc(8 * var(--pu, 1px)); }
@@ -457,42 +516,63 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .ct-stage.is-kind .ct-sub { margin-inline: auto; max-width: 46ch; }
   .ct-stage.is-kind .ct-split-body {
     align-items: center;
-    gap: calc(14 * var(--py, 1px));
-    width: min(100%, calc(860 * var(--py, 1px)));
-    max-width: min(100%, calc(860 * var(--py, 1px)));
+    gap: calc(22 * var(--py, 1px));
+    width: min(100%, calc(920 * var(--py, 1px)));
+    max-width: min(100%, calc(920 * var(--py, 1px)));
     margin-inline: auto;
   }
-  .py-kind-row { width: 100%; justify-content: center; gap: calc(14 * var(--py, 1px)); margin-top: calc(8 * var(--py, 1px)); }
+  .py-kind-row { width: 100%; justify-content: center; gap: calc(18 * var(--py, 1px)); margin-top: calc(18 * var(--py, 1px)); }
   .py-kind-note { justify-content: center; font-style: italic; }
-  .py-kind-card { min-height: calc(168 * var(--py, 1px)); padding: calc(16 * var(--py, 1px)); gap: calc(8 * var(--py, 1px)); border-radius: calc(16 * var(--py, 1px)); }
+  .py-kind-card { min-height: clamp(calc(200 * var(--py, 1px)), calc(28 * var(--svh, 1svh)), calc(280 * var(--py, 1px))); padding: calc(24 * var(--py, 1px)); gap: calc(12 * var(--py, 1px)); border-radius: calc(18 * var(--py, 1px)); }
   .py-kind-card.is-on { border-color: #2ec4c9; background: rgba(20, 90, 96, .45); box-shadow: none; }
-  .py-kind-title { margin-top: calc(4 * var(--py, 1px)); font-size: calc(18 * var(--py, 1px)); }
-  .py-kind-text { font-size: calc(13 * var(--py, 1px)); }
-  .py-kind-note { margin-top: 0; font-size: calc(13 * var(--py, 1px)); }
+  .py-kind-title { margin-top: calc(8 * var(--py, 1px)); font-size: calc(22 * var(--py, 1px)); }
+  .py-kind-text { font-size: calc(15 * var(--py, 1px)); }
+  .py-kind-note { margin-top: calc(8 * var(--py, 1px)); font-size: calc(15 * var(--py, 1px)); }
 
   .py-group { margin: calc(6 * var(--pu, 1px)) 0 calc(3 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); }
   .py-cards { gap: calc(8 * var(--pu, 1px)); }
   .py-card { min-height: calc(52 * var(--pu, 1px)); padding: calc(8 * var(--pu, 1px)) calc(28 * var(--pu, 1px)) calc(8 * var(--pu, 1px)) calc(10 * var(--pu, 1px)); border-radius: calc(12 * var(--pu, 1px)); }
-  .py-card.is-compact { min-height: calc(40 * var(--pu, 1px)); }
-  .py-card-title { font-size: calc(13 * var(--pu, 1px)); }
-  .py-card-text { margin-top: calc(2 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); line-height: 1.3; }
+  .py-card.has-icon { min-height: calc(148 * var(--pu, 1px)); padding: calc(18 * var(--pu, 1px)) calc(16 * var(--pu, 1px)) calc(16 * var(--pu, 1px)); }
+  .py-card.has-icon .py-card-icon { width: calc(18 * var(--pu, 1px)); height: calc(18 * var(--pu, 1px)); margin-bottom: calc(8 * var(--pu, 1px)); }
+  .py-card.is-compact { min-height: calc(44 * var(--pu, 1px)); }
+  .py-card-title { font-size: calc(16 * var(--pu, 1px)); }
+  .py-card-text { margin-top: calc(4 * var(--pu, 1px)); font-size: calc(14 * var(--pu, 1px)); line-height: 1.35; }
   .py-card .py-mark, .py-photo .py-mark { top: calc(8 * var(--pu, 1px)); right: calc(8 * var(--pu, 1px)); width: calc(16 * var(--pu, 1px)); height: calc(16 * var(--pu, 1px)); }
   .py-dyn { margin-top: calc(8 * var(--pu, 1px)); }
 
   .py-when, .py-when.has-cal { display: flex; flex-direction: column; align-items: stretch; gap: calc(8 * var(--pu, 1px)); }
   .py-when-main, .py-when .py-cal { width: 100%; min-width: 0; max-width: none; }
 
-  .py-cal { padding: calc(8 * var(--pu, 1px)); border-radius: calc(12 * var(--pu, 1px)); }
-  .py-cal-bar { margin-bottom: calc(4 * var(--pu, 1px)); }
-  .py-cal-bar strong { font-size: calc(13 * var(--pu, 1px)); }
-  .py-cal-bar button { width: calc(26 * var(--pu, 1px)); height: calc(26 * var(--pu, 1px)); }
-  .py-cal-week, .py-cal-grid { gap: calc(1 * var(--pu, 1px)); }
-  .py-cal-week span { font-size: calc(10 * var(--pu, 1px)); }
-  .py-cal-grid button { height: calc(22 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); }
+  .py-cal { padding: calc(12 * var(--pu, 1px)); border-radius: calc(16 * var(--pu, 1px)); }
+  .py-cal-bar { margin-bottom: calc(6 * var(--pu, 1px)); }
+  .py-cal-bar strong { font-size: calc(14 * var(--pu, 1px)); }
+  .py-cal-bar button { width: calc(28 * var(--pu, 1px)); height: calc(28 * var(--pu, 1px)); }
+  .py-cal-week, .py-cal-grid { gap: calc(2 * var(--pu, 1px)); }
+  .py-cal-week span { font-size: calc(11 * var(--pu, 1px)); }
+  .py-cal-grid button { height: calc(32 * var(--pu, 1px)); font-size: calc(14 * var(--pu, 1px)); }
 
   .py-count-row { padding: calc(8 * var(--pu, 1px)) calc(10 * var(--pu, 1px)); }
   .py-count-copy > span { font-size: calc(13 * var(--pu, 1px)); }
   .py-count-ctrl button { width: calc(26 * var(--pu, 1px)); height: calc(26 * var(--pu, 1px)); }
+  .py-who .py-count { border: 1px solid rgba(248, 244, 238, .16); background: transparent; border-radius: calc(16 * var(--pu, 1px)); }
+  .py-who .py-count-row { padding: calc(12 * var(--pu, 1px)) calc(16 * var(--pu, 1px)); }
+  .py-who .py-count-copy > span { font-size: calc(16 * var(--pu, 1px)); }
+  .py-who .py-count-copy small { font-size: calc(13 * var(--pu, 1px)); }
+  .py-who .py-count-ctrl { gap: calc(12 * var(--pu, 1px)); }
+  .py-who .py-count-ctrl button { width: calc(32 * var(--pu, 1px)); height: calc(32 * var(--pu, 1px)); border-radius: 50%; border: 1px solid rgba(248, 244, 238, .4); background: transparent; color: #f8f4ee; }
+  .py-who .py-count-ctrl span { min-width: calc(18 * var(--pu, 1px)); font-weight: 600; }
+  .py-who .py-group { margin: calc(14 * var(--pu, 1px)) 0 calc(8 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); }
+  .py-who .py-pills { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: calc(8 * var(--pu, 1px)); }
+  .py-who .py-pills .py-card { min-height: calc(46 * var(--pu, 1px)); border-radius: 999px; padding: calc(8 * var(--pu, 1px)) calc(34 * var(--pu, 1px)) calc(8 * var(--pu, 1px)) calc(12 * var(--pu, 1px)); display: flex; align-items: center; }
+  .py-who .py-pills .py-card-title { font-size: calc(14 * var(--pu, 1px)); white-space: nowrap; }
+  .py-who .py-pills .py-mark { top: 50%; right: calc(10 * var(--pu, 1px)); transform: translateY(-50%); }
+  .py-who .py-pills .py-card.is-on { background: transparent; border-color: #2ec4c9; }
+  .py-who .py-needs { gap: calc(10 * var(--pu, 1px)); }
+  .py-who .py-needs .py-card { display: flex; flex-direction: row; align-items: center; gap: calc(10 * var(--pu, 1px)); min-height: calc(58 * var(--pu, 1px)); padding: calc(10 * var(--pu, 1px)) calc(12 * var(--pu, 1px)); }
+  .py-who .py-needs .py-card-icon { position: static; width: calc(20 * var(--pu, 1px)); height: calc(20 * var(--pu, 1px)); margin: 0; flex: none; }
+  .py-who .py-needs .py-card-title { order: 2; margin: 0; font-size: calc(14 * var(--pu, 1px)); }
+  .py-who .py-needs .py-mark { order: 3; position: static; margin-left: auto; flex: none; }
+  .py-sum-hero { font-size: calc(48 * var(--pu, 1px)); }
   .py-month, .py-chip { padding: calc(5 * var(--pu, 1px)) calc(10 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); }
   .py-chips, .py-months { gap: calc(6 * var(--pu, 1px)); }
   .py-ages { padding-bottom: calc(8 * var(--pu, 1px)); }
@@ -509,10 +589,7 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-photo { min-height: calc(84 * var(--pu, 1px)); border-radius: calc(12 * var(--pu, 1px)); }
   .py-photo-title { left: calc(8 * var(--pu, 1px)); right: calc(26 * var(--pu, 1px)); bottom: calc(6 * var(--pu, 1px)); font-size: calc(12 * var(--pu, 1px)); line-height: 1.2; }
 
-  .py-page .py-how { display: grid; grid-template-columns: minmax(0, 1fr) calc(216 * var(--pu, 1px)); column-gap: calc(16 * var(--pu, 1px)); row-gap: calc(4 * var(--pu, 1px)); align-items: start; }
-  .py-how-grid { display: contents; }
-  .py-how > .ct-title, .py-how > .ct-sub, .py-how-panel { grid-column: 1; min-width: 0; }
-  .py-how-nav { grid-column: 2; grid-row: 1 / span 4; }
+  .py-how-nav { align-self: stretch; }
   .py-how-row { padding: calc(7 * var(--pu, 1px)) calc(8 * var(--pu, 1px)); font-size: calc(13 * var(--pu, 1px)); }
   .py-how-panel { padding: 0; background: transparent; border-radius: 0; }
   .py-how-panel h2 { font-size: calc(18 * var(--pu, 1px)); }
@@ -529,6 +606,27 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   }
   .py-page .ct-thanks .ct-title { margin: 0; }
   .py-page .ct-thanks .ct-sub { margin: calc(6 * var(--pu, 1px)) 0 calc(14 * var(--pu, 1px)); max-width: none; }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .py-page .ct-title { font-size: calc(40 * var(--pu, 1px)); }
+  .py-page .ct-count { margin-bottom: calc(4 * var(--pu, 1px)); }
+  .py-page .ct-sub { margin-top: calc(6 * var(--pu, 1px)); font-size: calc(15 * var(--pu, 1px)); }
+  .py-group { margin: calc(4 * var(--pu, 1px)) 0 calc(2 * var(--pu, 1px)); }
+  .py-card { min-height: calc(44 * var(--pu, 1px)); }
+  .py-card.has-icon { min-height: calc(112 * var(--pu, 1px)); }
+  .py-notes { min-height: calc(28 * var(--pu, 1px)); }
+  .py-fields input, .py-ages input, .py-allergy input { height: calc(30 * var(--pu, 1px)); }
+  .py-check { padding: calc(4 * var(--pu, 1px)) calc(8 * var(--pu, 1px)); }
+  .py-slider { padding-top: calc(12 * var(--pu, 1px)); }
+  .py-sum { padding: calc(12 * var(--pu, 1px)); }
+  .py-sum-title { font-size: calc(20 * var(--pu, 1px)); }
+  .py-cal-grid button { height: calc(24 * var(--pu, 1px)); }
+  .py-kind-card { min-height: calc(180 * var(--py, 1px)); }
+  .py-who .py-count-row { padding: calc(8 * var(--pu, 1px)) calc(12 * var(--pu, 1px)); }
+  .py-who .py-group { margin: calc(8 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
+  .py-who .py-needs .py-card { min-height: calc(48 * var(--pu, 1px)); }
+  .py-who .py-pills .py-card { min-height: calc(40 * var(--pu, 1px)); }
+  .py-sum-hero { font-size: calc(40 * var(--pu, 1px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

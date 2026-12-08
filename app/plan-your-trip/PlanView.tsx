@@ -409,11 +409,11 @@ export function PlanView() {
       <div className="ct-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / flow.length) * 100}%` }} /></div>
       <div className="ct-bar-inner">
         <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
-          <span className="inner">{t.back}</span>
+          <span className="inner"><span className="py-arr" aria-hidden="true">←</span>{t.back}</span>
           <span className="circle" aria-hidden="true"><span>←</span></span>
         </button>
         <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
-          <span className="inner">{sending ? t.sending : last ? t.send : t.next}</span>
+          <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true">→</span></span>
           <span className="circle" aria-hidden="true"><span>→</span></span>
         </button>
       </div>

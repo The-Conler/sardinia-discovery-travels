@@ -42,13 +42,14 @@ export function GroupLabel({ children }: { children: ReactNode }) {
   return <p className="py-group">{children}</p>;
 }
 
-export function ChoiceCard({ title, text, selected, disabled, onClick, multi = false }: {
+export function ChoiceCard({ title, text, selected, disabled, onClick, multi = false, icon }: {
   title: string;
   text?: string;
   selected: boolean;
   disabled?: boolean;
   onClick: () => void;
   multi?: boolean;
+  icon?: ReactNode;
 }) {
   return (
     <button
@@ -56,9 +57,10 @@ export function ChoiceCard({ title, text, selected, disabled, onClick, multi = f
       role={multi ? "checkbox" : "radio"}
       aria-checked={selected}
       disabled={disabled}
-      className={`py-card${selected ? " is-on" : ""}${text ? "" : " is-compact"}`}
+      className={`py-card${selected ? " is-on" : ""}${text ? "" : " is-compact"}${icon ? " has-icon" : ""}`}
       onClick={onClick}
     >
+      {icon ? <span className="py-card-icon" aria-hidden="true">{icon}</span> : null}
       <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
       <span className="py-card-title">{title}</span>
       {text ? <span className="py-card-text">{text}</span> : null}
@@ -114,16 +116,18 @@ export function PhotoCard({ title, image, stock, selected, onClick }: {
   );
 }
 
-export function Counter({ label, hint, value, min, max, onChange }: {
+export function Counter({ label, hint, value, min, max, onChange, icon }: {
   label: string;
   hint?: string;
   value: number;
   min: number;
   max: number;
   onChange: (n: number) => void;
+  icon?: ReactNode;
 }) {
   return (
     <div className="py-count-row">
+      {icon ? <span className="py-count-icon" aria-hidden="true">{icon}</span> : null}
       <span className="py-count-copy">
         <span>{label}</span>
         {hint ? <small>{hint}</small> : null}
