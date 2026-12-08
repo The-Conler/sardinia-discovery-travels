@@ -29,7 +29,7 @@
 .boatfleet-photo {
   container-type: inline-size;
 }
-@container (max-width: 520px) {
+@container (max-width: 860px) {
   .stock-label .stock-full { display: none; }
   .stock-label .stock-short { display: inline; }
   .stock-label { overflow: visible; text-overflow: unset; white-space: nowrap; }
