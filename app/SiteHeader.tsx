@@ -11,6 +11,12 @@ import { StockMark } from "./stock/StockLabel";
 // homepage, self-contained so any page can render it. Links point to /#… so
 // they navigate to the homepage sections from sub-pages.
 
+function followMenuLink(event: { preventDefault: () => void; metaKey: boolean; ctrlKey: boolean; shiftKey: boolean; altKey: boolean; button: number }, href: string) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  window.location.assign(href);
+}
+
 const exploreItems = [
   { title: "About Sardinia", titleIt: "Scopri la Sardegna", description: "", descriptionIt: "", href: "/about-sardinia", image: "/about/hero.webp" },
   { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.png" },
@@ -362,6 +368,7 @@ export function SiteHeader() {
                       href={item.href}
                       onFocus={() => setActiveExplore(index)}
                       onMouseEnter={() => setActiveExplore(index)}
+                      onClick={(event) => followMenuLink(event, item.href)}
                     >
                       <span>{title}</span>
                       {description ? <small>{description}</small> : null}
@@ -373,6 +380,7 @@ export function SiteHeader() {
                 className="explore-image"
                 href={exploreItems[activeExplore].href}
                 aria-label={selectedLanguage.code === "it" && exploreItems[activeExplore].titleIt ? exploreItems[activeExplore].titleIt : exploreItems[activeExplore].title}
+                onClick={(event) => followMenuLink(event, exploreItems[activeExplore].href)}
               >
                 {exploreItems.map((item, index) => (
                   <div
@@ -481,7 +489,7 @@ export function SiteHeader() {
                   key={item.label}
                   data-drawer-item=""
                     style={{ "--item-index": index } as CSSProperties}
-                  onClick={closeSiteMenu}
+                  onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
                 >
                     <span className="item-reveal"><span className="item-label">{item.label}</span></span>
                 </a>

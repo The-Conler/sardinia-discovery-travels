@@ -264,7 +264,7 @@ button {
   position: fixed;
   top: 14px;
   left: 50%;
-  z-index: 20;
+  z-index: 40;
   width: calc(100 * var(--vw));
   transform: translate(-50%, 50%);
   transition:
@@ -1242,6 +1242,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 }
 
 .dropdown-layer.is-open {
+  z-index: 5;
   pointer-events: auto;
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
@@ -1296,8 +1297,10 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 }
 
 .explore-list {
+  position: relative;
+  z-index: 2;
   padding: 12px;
-  background: linear-gradient(90deg, rgba(7, 3, 2, 0.96), rgba(22, 19, 18, 0.8));
+  background: #14110f;
   border-radius: 14px 0 0 14px;
 }
 
@@ -1343,13 +1346,14 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .explore-image {
   position: relative;
+  z-index: 2;
   display: block;
   min-height: 100%;
   overflow: hidden;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
-  background: transparent;
+  background: #120e0c;
   border-radius: 18px;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
@@ -1590,7 +1594,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 0;
   display: flex;
   min-height: calc(100 * var(--vh));
   flex-direction: column;
@@ -5722,4 +5726,4 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 .travel-header > .dropdown-layer { z-index: 2; }
 .travel-header:has(.dropdown-layer.is-open)::after { opacity: 0; }
 .explore-list,
-.destination-list { background: linear-gradient(90deg, rgba(7, 3, 2, 0.97), rgba(22, 19, 18, 0.95)); }
+.destination-list { background: #14110f; }
