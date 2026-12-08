@@ -7,7 +7,7 @@ import {
   LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label, type Lng,
 } from "./options";
 import type { PlanState } from "./submit";
-import { Calendar, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
+import { Calendar, Chip, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
 import { planStock } from "../stock/slots";
 
 type Patch = (partial: Partial<PlanState>) => void;
@@ -278,8 +278,18 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
     } else setFocus(id);
   };
   const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
+  const interestNames = DO_CARDS.map((card) => {
+    if (!selected(card.id)) return "";
+    const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
+    return source ? label(source, lang) : "";
+  }).filter(Boolean);
+  const detailNames = [
+    ...plan.specs.map((id) => CATEGORIES.flatMap((cat) => cat.items).find((item) => item.id === id)).filter(Boolean).map((item) => label(item!, lang)),
+    ...plan.events.map((id) => EVENTS.find((event) => event.id === id)).filter(Boolean).map((event) => label({ en: event!.en.name, it: event!.it.name }, lang)),
+  ];
   return (
-    <>
+    <Split
+      main={<>
       <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scegli una categoria per vedere le opzioni." : "Pick a category to see its options."} />
       <div className="py-photos">
         {DO_CARDS.map((card) => {
@@ -294,7 +304,7 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
         <div className="py-chips">
           {chips.map((item) => {
             const on = focus === "events" ? plan.events.includes(item.id) : plan.specs.includes(item.id);
-            return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle(focus === "events" ? "events" : "specs", item.id)}>{label(item, lang)}</button>;
+            return <Chip key={item.id} multi selected={on} onClick={() => toggle(focus === "events" ? "events" : "specs", item.id)}>{label(item, lang)}</Chip>;
           })}
         </div>
       </>}
@@ -302,10 +312,21 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
       <div className="py-chips">
         {AREAS.filter((item) => item.id !== "none").map((item) => {
           const on = plan.areas.includes(item.id);
-          return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle("areas", item.id)}>{label(item, lang)}</button>;
+          return <Chip key={item.id} multi selected={on} onClick={() => toggle("areas", item.id)}>{label(item, lang)}</Chip>;
         })}
       </div>
-    </>
+      </>}
+      side={<Summary
+        kicker={it ? "RIEPILOGO" : "SUMMARY"}
+        title={it ? "Quello che vuoi fare." : "What you want to do."}
+        rows={[
+          { label: it ? "Interessi" : "Interests", value: interestNames.join(", ") || blank },
+          { label: it ? "Dettagli" : "Details", value: detailNames.join(", ") || blank },
+          { label: it ? "Zone" : "Areas", value: joinLabels(plan.areas, AREAS, lang, blank) },
+        ]}
+        note={it ? "Useremo queste scelte per proporti esperienze in linea." : "We'll use these choices to suggest experiences that fit."}
+      />}
+    />
   );
 }
 
@@ -495,14 +516,14 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
             <div className="py-chips">
               {INCLUDES.map((item) => {
                 const on = plan.includes.includes(item.id);
-                return <button key={item.id} type="button" role="checkbox" aria-checked={on} className={`py-chip${on ? " is-on" : ""}`} onClick={() => toggle("includes", item.id)}>{label(item, lang)}</button>;
+                return <Chip key={item.id} multi selected={on} onClick={() => toggle("includes", item.id)}>{label(item, lang)}</Chip>;
               })}
             </div>
           </div>
           <div>
             <GroupLabel>{it ? "Occasione" : "Occasion"}</GroupLabel>
             <div className="py-chips">
-              {OCCASIONS.map((item) => <button key={item.id} type="button" role="radio" aria-checked={plan.occasion === item.id} className={`py-chip${plan.occasion === item.id ? " is-on" : ""}`} onClick={() => patch({ occasion: item.id })}>{label(item, lang)}</button>)}
+              {OCCASIONS.map((item) => <Chip key={item.id} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })}>{label(item, lang)}</Chip>)}
             </div>
           </div>
         </div>
@@ -517,7 +538,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
         </div>
         <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
         <div className="py-chips">
-          {CHANNELS.map((item) => <button key={item.id} type="button" role="radio" aria-checked={plan.channel === item.id} className={`py-chip${plan.channel === item.id ? " is-on" : ""}`} onClick={() => patch({ channel: item.id })}>{label(item, lang)}</button>)}
+          {CHANNELS.map((item) => <Chip key={item.id} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })}>{label(item, lang)}</Chip>)}
         </div>
         <label className="py-check">
           <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />

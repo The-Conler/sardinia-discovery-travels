@@ -5241,10 +5241,21 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .trip-when-pop {
   --pu: 1px;
   position: absolute;
-  z-index: 6;
+  z-index: 8;
   left: 0;
-  bottom: calc(100% + 10px);
+  /* Sit above the trip-type row, which is the strip directly over the When field. */
+  bottom: calc(100% + 72px);
   width: min(340px, calc(100vw - 32px));
+}
+.hero-section:has(.trip-when-pop) {
+  overflow: visible;
+  z-index: 4;
+}
+@media (max-width: 860px) {
+  .trip-when-pop {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
 }
 .trip-when-pop .py-cal { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
 

@@ -14,7 +14,7 @@ fs.writeFileSync(path.join(out, "destinations.html"),
 const names = [...new Set(fs.readdirSync(out).map((n) => n.replace(/\.(html|rsc)$/, "")).filter((n) => !n.startsWith(".")))];
 names.push("destinations", "partner");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const re = new RegExp(`(["'\`(]|url\\()/(${[...new Set(names)].map(esc).join("|")})(?=[/"'\`?#)\\s.,]|\\\\)`, "g");
+const re = new RegExp(`(["'\`(]|url\\()/(${[...new Set(names)].map(esc).join("|")})(?=[/"'\`?#)\\s.,$]|\\\\)`, "g");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 for (const f of walk(out)) {
   const base = path.basename(f);

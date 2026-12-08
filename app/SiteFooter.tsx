@@ -1,4 +1,9 @@
+"use client";
+
+import { useSiteLang } from "./siteLang";
+
 export function SiteFooter() {
+  const it = useSiteLang() === "it";
   return (
         <footer id="main-footer" className="site-footer" aria-label="Footer">
           <div className="site-footer-main">
@@ -11,12 +16,12 @@ export function SiteFooter() {
                 decoding="async"
               />
               <nav className="site-footer-nav" aria-label="Footer navigation">
-                <a href="/">Explore</a>
-                <a href="/#experiences">Experiences</a>
-                <a href="/destinations/north-sardinia">North Sardinia</a>
-                <a href="/pacchetti">Packages</a>
-                <a href="/about">About</a>
-                <a href="/contact">Contact</a>
+                <a href="/">{it ? "Esplora" : "Explore"}</a>
+                <a href="/#experiences">{it ? "Esperienze" : "Experiences"}</a>
+                <a href="/destinations/north-sardinia">{it ? "Nord della Sardegna" : "North Sardinia"}</a>
+                <a href="/pacchetti">{it ? "Pacchetti" : "Packages"}</a>
+                <a href="/about">{it ? "Chi siamo" : "About"}</a>
+                <a href="/contact">{it ? "Contatti" : "Contact"}</a>
               </nav>
               <p>
                 Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.

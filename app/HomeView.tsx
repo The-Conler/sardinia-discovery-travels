@@ -876,7 +876,7 @@ export function HomeView() {
               </div>
 
               <div className="site-menu-copy">
-                <p className="site-menu-tagline">Discover Sardinia, beyond the ordinary.</p>
+                <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
                 <p className="site-menu-sub">
                   Authentic experiences, local people and untouched places.
                 </p>
@@ -896,10 +896,10 @@ export function HomeView() {
         , document.body)}
 
         <div className="hero-content">
-          <p className="hero-eyebrow">Sardinia, designed for you</p>
+          <p className="hero-eyebrow">{selectedLanguage.code === "it" ? "La Sardegna, pensata per te" : "Sardinia, designed for you"}</p>
           <h1>
-            <span className="hero-title-line">Experience Sardinia,</span>{" "}
-            <em className="hero-title-serif">designed around you</em>
+            <span className="hero-title-line">{selectedLanguage.code === "it" ? "Vivi la Sardegna," : "Experience Sardinia,"}</span>{" "}
+            <em className="hero-title-serif">{selectedLanguage.code === "it" ? "pensata intorno a te" : "designed around you"}</em>
           </h1>
           <form
             className="trip-finder trip-plan"
@@ -914,7 +914,8 @@ export function HomeView() {
                 const value = String(data.get(key) || "").trim();
                 if (value) params.set(key, value);
               }
-              window.location.href = `/plan-your-trip${params.size ? `?${params}` : ""}`;
+              const planHref = "/plan-your-trip";
+              window.location.href = params.size ? planHref + "?" + params.toString() : planHref;
             }}
           >
             <div className="trip-plan-kind" role="radiogroup" aria-label={selectedLanguage.code === "it" ? "Cosa stai organizzando?" : "What are you planning?"}>
@@ -1111,6 +1112,14 @@ function WhenField({ lang, range, open, setOpen, start, end, onChange, boxRef }:
     ? end && range ? `${formatDay(start, lang)} – ${formatDay(end, lang)}` : formatDay(start, lang)
     : "";
   const value = start && range && end ? `${start}/${end}` : start;
+  useEffect(() => {
+    if (!open) return;
+    const pop = boxRef.current?.querySelector(".trip-when-pop");
+    if (!pop) return;
+    const rect = pop.getBoundingClientRect();
+    const overflow = rect.bottom - (window.innerHeight - 12);
+    if (overflow > 0) window.scrollBy({ top: overflow, behavior: "smooth" });
+  }, [open, boxRef]);
   return (
     <div className="trip-field trip-when" ref={boxRef}>
       <span className="trip-field-label">{it ? "Quando" : "When"}</span>

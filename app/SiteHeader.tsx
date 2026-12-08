@@ -493,7 +493,7 @@ export function SiteHeader() {
             </div>
 
             <div className="site-menu-copy">
-              <p className="site-menu-tagline">Discover Sardinia, beyond the ordinary.</p>
+              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
               <p className="site-menu-sub">
                 Authentic experiences, local people and untouched places.
               </p>

@@ -66,6 +66,36 @@ export function ChoiceCard({ title, text, selected, disabled, onClick, multi = f
   );
 }
 
+/** Touch scrolls move the page under the finger, so the synthetic click lands on the parent. Select on pointerup for touch, and ignore the follow-up click. */
+let chipTouchAt = 0;
+
+export function Chip({ selected, multi = false, onClick, children }: {
+  selected: boolean;
+  multi?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      role={multi ? "checkbox" : "radio"}
+      aria-checked={selected}
+      className={`py-chip${selected ? " is-on" : ""}`}
+      onPointerUp={(event) => {
+        if (event.pointerType === "mouse") return;
+        chipTouchAt = performance.now();
+        onClick();
+      }}
+      onClick={() => {
+        if (performance.now() - chipTouchAt < 700) return;
+        onClick();
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function PhotoCard({ title, image, stock, selected, onClick }: {
   title: string;
   image?: string;
