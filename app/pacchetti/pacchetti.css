@@ -1873,12 +1873,15 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-elev--in { display: none; }
 }
 @media (min-width: 1024px) {
-  .pkd-open { height: auto; min-height: calc(100 * var(--svh)); margin-left: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); margin-right: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); }
-  .pkd-open-frame { height: auto; min-height: calc(100 * var(--svh)); padding-left: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom))); padding-right: clamp(32px, calc(5.5 * var(--vw)), 110px); }
+  .pkd-open { height: calc(100 * var(--svh)); max-height: calc(100 * var(--svh)); min-height: 0; overflow: hidden; margin-left: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); margin-right: calc(clamp(32px, calc(5.5 * var(--vw)), 110px) * -1); }
+  .pkd-open-frame { height: 100%; max-height: 100%; min-height: 0; overflow: hidden; grid-template-columns: minmax(0, 1fr) calc(248 * var(--pu)); grid-template-rows: calc(28 * var(--pu)) minmax(0, 1fr) auto; padding-left: min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom))); padding-right: clamp(32px, calc(5.5 * var(--vw)), 110px); }
+  .pkd-open-copy { grid-column: 1; grid-row: 2; align-self: start; min-height: 0; max-height: 100%; overflow: hidden; }
+  .pkd-glance { grid-column: 1; grid-row: 3; }
+  .pkd-lead { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pkd-others { grid-column: 2; grid-row: 2 / 4; min-height: 0; height: auto; overflow: hidden; }
+  .pkd-other-list { flex: 1; min-height: 0; height: 100%; grid-template-rows: repeat(4, minmax(0, 1fr)); overflow: hidden; }
+  .pkd-other { width: auto; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 1 / 1; justify-self: center; }
   .pkd-crumb { top: calc(34 * var(--pu)); left: calc(150 * var(--pu)); max-width: min(calc(420 * var(--pu)), calc(100% - calc(560 * var(--pu)))); }
-  .pkd-others { overflow: visible; padding-bottom: calc(18 * var(--pu)); }
-  .pkd-other-list { grid-template-rows: none; grid-auto-rows: auto; height: auto; overflow: visible; align-content: start; gap: calc(10 * var(--pu)); }
-  .pkd-other { width: 100%; height: auto; aspect-ratio: 1 / 1; max-width: none; justify-self: stretch; }
   .pkd-other .stock-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - calc(16 * var(--pu))); font-size: calc(9 * var(--pu)); }
   .pkd-other-name { right: calc(40 * var(--pu)); }
 }
