@@ -601,6 +601,7 @@ export function HomeView() {
           }`}
         >
           <section className="hero-section">
+        <StockMark src="/opening-picture.png" corner="right" />
         <div className="hero-vignette" />
 
         <header
@@ -747,7 +748,9 @@ export function HomeView() {
                       }`}
                       key={item.image}
                       style={{ backgroundImage: `url(${item.image})` }}
-                    />
+                    >
+                      <StockMark src={item.image} corner="right" />
+                    </div>
                   ))}
                 </a>
               </div>
@@ -769,7 +772,9 @@ export function HomeView() {
                     <span
                       className="experience-card-image"
                       style={{ backgroundImage: `url(${item.image})` }}
-                    />
+                    >
+                      <StockMark src={item.image} />
+                    </span>
                     <span className="experience-card-title">{title}</span>
                     <small>{description}</small>
                   </a>
@@ -808,7 +813,9 @@ export function HomeView() {
                       }`}
                       key={item.image}
                       style={{ backgroundImage: `url(${item.image})` }}
-                    />
+                    >
+                      <StockMark src={item.image} corner="right" />
+                    </div>
                   ))}
                 </div>
               </div>
@@ -884,12 +891,13 @@ export function HomeView() {
                 </a>
               </div>
 
-              <div className="site-menu-copy">
-                <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
-                <p className="site-menu-sub">
-                  {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
-                </p>
-              </div>
+            <div className="site-menu-copy">
+              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
+              <p className="site-menu-sub">
+                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
+              </p>
+            </div>
+            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
             </div>
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>

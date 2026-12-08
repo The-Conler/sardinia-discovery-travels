@@ -24,6 +24,20 @@
 .pk-slidehero-thumbs button { position: relative; }
 .pk-slidehero-thumbs .stock-label { top: 2px; left: 2px; max-width: calc(100% - 4px); padding: 1px 4px; font-size: 8px; }
 .home_about_wrapper .image { position: relative; }
+.hero-section > .stock-label { top: 132px; right: 28px; z-index: 4; }
+.hero-section > .travel-header .explore-image-layer .stock-label,
+.hero-section > .travel-header .destination-image-layer .stock-label,
+.hero-section > .travel-header .experience-card-image .stock-label {
+  max-width: 46%;
+  padding: 4px 8px;
+  font-size: 22px;
+  line-height: 1.15;
+}
+.site-menu-photo-note { position: relative; align-self: flex-start; min-height: 22px; margin: 2px 0 0; }
+.site-menu-photo-note .stock-label { position: static; display: inline-block; max-width: 16em; padding: 3px 8px; font-size: 11px; line-height: 1.2; }
+@media (max-width: 1023px) {
+  .hero-section > .stock-label { top: 88px; right: 16px; max-width: 42%; font-size: 11px; padding: 3px 8px; }
+}
 
 @media (min-width: 1024px) {
   .stock-label {

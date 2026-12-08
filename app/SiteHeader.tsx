@@ -513,6 +513,7 @@ export function SiteHeader() {
                 {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
               </p>
             </div>
+            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
           </div>
 
           <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
