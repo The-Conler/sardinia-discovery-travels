@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./stock/stock.css";
+import "../public/accordion.css";
 import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "./seo";

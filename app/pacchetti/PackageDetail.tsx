@@ -62,11 +62,28 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   if (people) params.set("people", people[1]);
   const requestHref = `/plan-your-trip?${params.toString()}`;
   const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
-  const [open, setOpen] = useState<number | null>(null);
+  const [openDays, setOpenDays] = useState<number[]>([]);
+  const [profileDay, setProfileDay] = useState<number | null>(null);
   const [saved, setSaved] = useState(false);
   const hikes = copy.days.map((day) => parseDayHike(day.text));
-  const activeHike = open != null ? hikes[open] ?? null : null;
+  const activeHike = profileDay != null && openDays.includes(profileDay) ? hikes[profileDay] ?? null : null;
   const anyHike = hikes.some(Boolean);
+
+  const toggleDay = (index: number) => {
+    setOpenDays((curr) => {
+      const closing = curr.includes(index);
+      const next = closing ? curr.filter((item) => item !== index) : [...curr, index];
+      setProfileDay((current) => {
+        if (!closing) return index;
+        if (current !== index) return current;
+        for (let i = next.length - 1; i >= 0; i -= 1) {
+          if (hikes[next[i]]) return next[i];
+        }
+        return next.length ? next[next.length - 1] : null;
+      });
+      return next;
+    });
+  };
 
   useEffect(() => {
     try { setSaved(window.localStorage.getItem(`sdt-pkg-${pkg.slug}`) === "1"); } catch { /* ignore */ }
@@ -130,11 +147,11 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <ol className="pkd-days">
             {copy.days.map((day, index) => {
               const parts = splitDay(day.title);
-              const on = open === index;
+              const on = openDays.includes(index);
               const hike = hikes[index];
-              const chunks = on && hike ? splitAtDistanceLine(day.text) : null;
+              const chunks = hike ? splitAtDistanceLine(day.text) : null;
               return (
-                <li key={`${day.title}-${index}`} className={on ? "is-open" : ""}>
+                <li key={`${day.title}-${index}`} className={`acc${on ? " is-open" : ""}`}>
                   <div className="pkd-daymark">
                     <span>{t.day(index + 1)}</span>
                     {parts.date ? <small>{parts.date}</small> : null}
@@ -142,17 +159,24 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   <span className="pkd-dot" aria-hidden="true" />
                   <div className="pkd-daycopy">
                     {parts.heading ? <strong>{parts.heading}</strong> : null}
-                    {chunks ? <p className="is-open">{chunks.lead}</p> : <p className={on ? "is-open" : ""}>{day.text}</p>}
+                    <p className="pkd-daypreview acc-preview">{chunks ? chunks.lead : day.text}</p>
                   </div>
-                  <button type="button" className="pkd-dayopen" aria-expanded={on} aria-label={parts.heading || parts.date || t.day(index + 1)} onClick={() => setOpen(on ? null : index)}>
-                    <Icon name="chevron" />
+                  <button type="button" className="pkd-dayopen acc-hit" aria-expanded={on} aria-label={parts.heading || parts.date || t.day(index + 1)} onClick={() => toggleDay(index)}>
+                    <span className="acc-icon is-chev"><Icon name="chevron" /></span>
                   </button>
-                  {chunks && hike ? (
-                    <div className="pkd-elev pkd-elev--in">
-                      <HikeViz profile={hike} lang={lang} uid={`day-${index}`} />
+                  <div className="acc-a pkd-dayanswer">
+                    <div className="acc-in">
+                      <div className="acc-body">
+                        {chunks ? <p className="pkd-dayrest">{chunks.lead}</p> : null}
+                        {hike ? (
+                          <div className="pkd-elev pkd-elev--in">
+                            <HikeViz profile={hike} lang={lang} uid={`day-${index}`} />
+                          </div>
+                        ) : null}
+                        {(chunks ? chunks.rest : day.text) ? <p className="pkd-dayrest">{chunks ? chunks.rest : day.text}</p> : null}
+                      </div>
                     </div>
-                  ) : null}
-                  {chunks?.rest ? <p className="pkd-dayrest is-open">{chunks.rest}</p> : null}
+                  </div>
                 </li>
               );
             })}

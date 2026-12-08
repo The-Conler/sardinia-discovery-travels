@@ -18,7 +18,7 @@ class FaqSection extends HTMLElement {
     if (this.shadowRoot) return;
     const root = this.attachShadow({ mode: 'open' });
     const prefix = `faq-${++faqInstance}`;
-    root.innerHTML = `<link rel="stylesheet" href="${new URL('./faq.css', import.meta.url)}">
+    root.innerHTML = `<link rel="stylesheet" href="${new URL('../accordion.css', import.meta.url)}"><link rel="stylesheet" href="${new URL('./faq.css', import.meta.url)}">
       <section aria-label="Frequently asked questions and how it works">
         <!-- Centered two-column container, separate from the footer. -->
         <div class="container">
@@ -46,10 +46,9 @@ class FaqSection extends HTMLElement {
     items.forEach(({ question, answer }, index) => {
       // Item, full-width header button, and decorative plus icon.
       const item = document.createElement('div');
-      item.className = 'item';
-      item.innerHTML = `<button id="${prefix}-button-${index}" type="button" aria-expanded="false" aria-controls="${prefix}-answer-${index}"><span class="question"></span><span class="icon" aria-hidden="true"></span></button>
-        <!-- The inner wrapper allows grid rows to collapse to zero. -->
-        <div class="answer" id="${prefix}-answer-${index}" role="region" aria-labelledby="${prefix}-button-${index}" aria-hidden="true" inert><div class="answer-inner"><p></p></div></div>`;
+      item.className = 'item acc';
+      item.innerHTML = `<button class="acc-q" id="${prefix}-button-${index}" type="button" aria-expanded="false" aria-controls="${prefix}-answer-${index}"><span class="question"></span><span class="icon acc-icon is-plus" aria-hidden="true"></span></button>
+        <div class="answer acc-a" id="${prefix}-answer-${index}" role="region" aria-labelledby="${prefix}-button-${index}" aria-hidden="true" inert><div class="answer-inner acc-in"><p class="acc-body"></p></div></div>`;
       item.querySelector('.question').textContent = question;
       item.querySelector('p').textContent = answer;
       const button = item.querySelector('button');

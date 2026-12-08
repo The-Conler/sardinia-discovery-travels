@@ -93,8 +93,8 @@ function Map({ places, active }: { places: Place[]; active: string | null }) {
 
 function Rows({ places, open, setOpen, hover, setHover }: {
   places: Place[];
-  open: string | null;
-  setOpen: (id: string | null) => void;
+  open: string[];
+  setOpen: (id: string) => void;
   hover: string | null;
   setHover: (id: string | null) => void;
 }) {
@@ -103,17 +103,18 @@ function Rows({ places, open, setOpen, hover, setHover }: {
   return (
     <div className="as-rows">
       {places.map((place) => {
-        const on = open === place.id;
+        const on = open.includes(place.id);
         return (
-          <article key={place.id} className={`as-row${on ? " is-open" : ""}`}>
+          <article key={place.id} className={`as-row acc${on ? " is-open" : ""}`}>
             <button
               type="button"
+              className="acc-q"
               aria-expanded={on}
               onMouseEnter={() => setHover(place.id)}
               onMouseLeave={() => setHover(null)}
               onFocus={() => setHover(place.id)}
               onBlur={() => setHover(null)}
-              onClick={() => setOpen(on ? null : place.id)}
+              onClick={() => setOpen(place.id)}
             >
               <span className="as-row-ico">{place.code ? <Plane /> : <Ship />}</span>
               <span className="as-row-copy">
@@ -121,11 +122,11 @@ function Rows({ places, open, setOpen, hover, setHover }: {
                 <span>{place.area[lang]}</span>
               </span>
               {place.code ? <span className="as-code">{place.code}</span> : <span className="as-code" />}
-              <span className="as-go" aria-hidden="true"><Arrow /></span>
+              <span className="as-go acc-icon is-chev" aria-hidden="true"><Arrow /></span>
             </button>
-            <div className={`as-fold${on ? " is-open" : ""}`}>
-              <div>
-                <div className="as-fold-inner">
+            <div className="as-fold acc-a">
+              <div className="acc-in">
+                <div className="as-fold-inner acc-body">
                   <p>{place.body[lang]}</p>
                   {place.operators.length > 0 ? (
                     <p className="as-ops"><span>{t.operators}</span> {place.operators.join(", ")}</p>
@@ -151,11 +152,11 @@ export function AboutSardiniaView() {
   const lang = useSiteLang();
   const t = COPY[lang];
   const [mode, setMode] = useState<"plane" | "ferry">("plane");
-  const [openPlace, setOpenPlace] = useState<string | null>(AIRPORTS[0].id);
+  const [openPlaces, setOpenPlaces] = useState<string[]>([]);
   const [hover, setHover] = useState<string | null>(null);
   const [pace, setPace] = useState<string | null>(null);
   const [island, setIsland] = useState<string | null>(null);
-  const [tips, setTips] = useState<string | null>(null);
+  const [tips, setTips] = useState<string[]>([]);
   const places = mode === "plane" ? AIRPORTS : PORTS;
 
   useEffect(() => {
@@ -182,8 +183,10 @@ export function AboutSardiniaView() {
   const pickMode = (next: "plane" | "ferry") => {
     setMode(next);
     setHover(null);
-    setOpenPlace((next === "plane" ? AIRPORTS : PORTS)[0].id);
+    setOpenPlaces([]);
   };
+  const togglePlace = (id: string) => setOpenPlaces((curr) => curr.includes(id) ? curr.filter((item) => item !== id) : [...curr, id]);
+  const toggleTip = (id: string) => setTips((curr) => curr.includes(id) ? curr.filter((item) => item !== id) : [...curr, id]);
 
   return (
     <div className="as-page">
@@ -223,8 +226,8 @@ export function AboutSardiniaView() {
           <button type="button" role="tab" aria-selected={mode === "ferry"} onClick={() => pickMode("ferry")}>{t.ferry}</button>
         </div>
         <div className="as-here-grid">
-          <Map places={places} active={hover ?? openPlace} />
-          <Rows places={places} open={openPlace} setOpen={setOpenPlace} hover={hover} setHover={setHover} />
+          <Map places={places} active={hover ?? openPlaces[openPlaces.length - 1] ?? null} />
+          <Rows places={places} open={openPlaces} setOpen={togglePlace} hover={hover} setHover={setHover} />
         </div>
       </section>
 
@@ -244,9 +247,10 @@ export function AboutSardiniaView() {
             </button>
           ))}
         </div>
-        <div className={`as-fold${pace ? " is-open" : ""}`}>
-          <div>
-            <div className="as-panel">
+        <div className={`acc${pace ? " is-open" : ""}`}>
+          <div className="as-fold acc-a">
+            <div className="acc-in">
+            <div className="as-panel acc-body">
               {PACE.filter((item) => item.id === pace).map((item) => (
                 <div key={item.id}>
                   <h3>{item.title[lang]}</h3>
@@ -260,6 +264,7 @@ export function AboutSardiniaView() {
                   ) : null}
                 </div>
               ))}
+            </div>
             </div>
           </div>
         </div>
@@ -282,9 +287,10 @@ export function AboutSardiniaView() {
             </button>
           ))}
         </div>
-        <div className={`as-fold${island ? " is-open" : ""}`}>
-          <div>
-            <div className="as-panel">
+        <div className={`acc${island ? " is-open" : ""}`}>
+          <div className="as-fold acc-a">
+            <div className="acc-in">
+            <div className="as-panel acc-body">
               {ISLANDS.filter((item) => item.id === island).map((item) => (
                 <div key={item.id}>
                   <h3>{item.name}</h3>
@@ -301,6 +307,7 @@ export function AboutSardiniaView() {
                 </div>
               ))}
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -309,16 +316,16 @@ export function AboutSardiniaView() {
         <h2 id="as-know-title">{t.knowTitle}</h2>
         <div className="as-tips">
           {TIPS.map((tip) => {
-            const on = tips === tip.id;
+            const on = tips.includes(tip.id);
             return (
-              <div key={tip.id} className={`as-tip${on ? " is-open" : ""}`}>
-                <button type="button" aria-expanded={on} onClick={() => setTips(on ? null : tip.id)}>
+              <div key={tip.id} className={`as-tip acc${on ? " is-open" : ""}`}>
+                <button type="button" className="acc-q" aria-expanded={on} onClick={() => toggleTip(tip.id)}>
                   <TipIcon name={tip.icon} />
                   <span>{tip.title[lang]}</span>
-                  <i aria-hidden="true">{on ? "–" : "+"}</i>
+                  <i className="acc-icon is-plus" aria-hidden="true">+</i>
                 </button>
-                <div className={`as-fold${on ? " is-open" : ""}`}>
-                  <div><p>{tip.body[lang]}</p></div>
+                <div className="as-fold acc-a">
+                  <div className="acc-in"><p className="acc-body">{tip.body[lang]}</p></div>
                 </div>
               </div>
             );

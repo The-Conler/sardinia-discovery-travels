@@ -56,18 +56,18 @@ function Ico({ name }: { name: string }) {
 }
 
 /** A row tile that opens to show its detail text. */
-function Row({ id, icon, title, text, open, setOpen, accent }: { id: string; icon: string; title: string; text?: string; open: string | null; setOpen: (v: string | null) => void; accent?: boolean }) {
-  const on = open === id;
+function Row({ id, icon, title, text, open, toggle, accent }: { id: string; icon: string; title: string; text?: string; open: string[]; toggle: (id: string) => void; accent?: boolean }) {
+  const on = open.includes(id);
   const pid = `ort-row-${id.replace(/\W+/g, "-")}`;
   return (
-    <li className={`ort-row${on ? " is-open" : ""}`}>
-      <button type="button" className="ort-row-btn" aria-expanded={on} aria-controls={pid} onClick={() => setOpen(on ? null : id)}>
+    <li className={`ort-row acc${on ? " is-open" : ""}`}>
+      <button type="button" className="ort-row-btn acc-q" aria-expanded={on} aria-controls={pid} onClick={() => toggle(id)}>
         <span className={`ort-row-icon${accent ? " is-accent" : ""}`}><Ico name={icon} /></span>
         <span className="ort-row-title">{title}</span>
-        <span className="ort-row-chev"><Ico name="chevronRight" /></span>
+        <span className="ort-row-chev acc-icon is-chev"><Ico name="chevronRight" /></span>
       </button>
-      <div className="ort-row-more" id={pid} role="region" aria-label={title}>
-        <div><p>{text ?? PENDING}</p></div>
+      <div className="ort-row-more acc-a" id={pid} role="region" aria-label={title}>
+        <div className="acc-in"><p className="acc-body">{text ?? PENDING}</p></div>
       </div>
     </li>
   );
@@ -97,7 +97,8 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
   const route = d.stops.length ? d.stops.map((x) => ({ icon: "pin", label: x.title })) : ROUTE_PLACEHOLDER;
   const included = d.included.length ? d.included : [{ icon: "check", title: "What the price includes", text: PENDING }];
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string[]>([]);
+  const toggleRow = (id: string) => setOpen((curr) => curr.includes(id) ? curr.filter((item) => item !== id) : [...curr, id]);
 
   useEffect(() => {
     const now = new Date();
@@ -243,7 +244,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
               {/* TODO: what the price includes for this tour (not sent yet, except the full day tour). */}
               <ul className="ort-rows">
                 {included.map((x) => (
-                  <Row key={x.title} id={`inc-${x.title}`} icon={x.icon} title={x.title} text={x.text} open={open} setOpen={setOpen} accent />
+                  <Row key={x.title} id={`inc-${x.title}`} icon={x.icon} title={x.title} text={x.text} open={open} toggle={toggleRow} accent />
                 ))}
               </ul>
             </div>
@@ -251,9 +252,9 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
               <h3 className="ort-col-title">Good to know</h3>
               {/* TODO: age and licence rules, what to bring and the meeting point for this tour. */}
               <ul className="ort-rows">
-                <Row id="rules" icon="user" title="Ages and driving licence" text={d.rules ?? PENDING} open={open} setOpen={setOpen} />
-                <Row id="bring" icon="bag" title="What to bring" text={d.bring ?? PENDING} open={open} setOpen={setOpen} />
-                <Row id="meet" icon="pin" title="Meeting point" text={d.meeting ?? PENDING} open={open} setOpen={setOpen} />
+                <Row id="rules" icon="user" title="Ages and driving licence" text={d.rules ?? PENDING} open={open} toggle={toggleRow} />
+                <Row id="bring" icon="bag" title="What to bring" text={d.bring ?? PENDING} open={open} toggle={toggleRow} />
+                <Row id="meet" icon="pin" title="Meeting point" text={d.meeting ?? PENDING} open={open} toggle={toggleRow} />
               </ul>
             </div>
           </div>

@@ -329,11 +329,7 @@
 .ort-row-icon { width: calc(40 * var(--iu)); height: calc(40 * var(--iu)); border-radius: calc(11 * var(--iu)); }
 .ort-row-icon.is-accent { border-radius: 50%; background: rgba(47, 127, 136, 0.28); }
 .ort-row-title { flex: 1; min-width: 0; font-size: calc(16 * var(--iu)); }
-.ort-row-chev { display: grid; color: rgba(248, 244, 238, 0.6); transition: transform 0.4s var(--ht-ease); }
-.ort-row.is-open .ort-row-chev { transform: rotate(90deg); }
-.ort-row-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s var(--ht-ease); }
-.ort-row.is-open .ort-row-more { grid-template-rows: 1fr; }
-.ort-row-more > div { overflow: hidden; }
+.ort-row-chev { display: grid; color: rgba(248, 244, 238, 0.6); }
 .ort-row-more p { margin: 0; padding: 0 calc(16 * var(--iu)) calc(14 * var(--iu)) calc(62 * var(--iu)); font-size: calc(14.5 * var(--iu)); line-height: 1.5; color: rgba(248, 244, 238, 0.72); }
 
 @media (max-width: 1023.98px) {

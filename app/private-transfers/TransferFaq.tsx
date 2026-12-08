@@ -54,12 +54,12 @@ export function TransferFaq() {
             const i = c * midpoint + index;
             const isOpen = open.has(i);
             return (
-              <li key={i} className={isOpen ? "is-open" : ""}>
-                <button type="button" aria-expanded={isOpen} onClick={() => toggle(i)}>
+              <li key={i} className={`acc${isOpen ? " is-open" : ""}`}>
+                <button type="button" className="acc-q" aria-expanded={isOpen} onClick={() => toggle(i)}>
                   <span>{f.q}</span>
-                  <em aria-hidden="true">+</em>
+                  <em className="acc-icon is-plus" aria-hidden="true">+</em>
                 </button>
-                <div className="pt-faq-a" aria-hidden={!isOpen}><div className="pt-faq-a-inner"><p>{f.a}</p></div></div>
+                <div className="acc-a pt-faq-a" aria-hidden={!isOpen}><div className="acc-in"><p className="acc-body">{f.a}</p></div></div>
               </li>
             );
           })}

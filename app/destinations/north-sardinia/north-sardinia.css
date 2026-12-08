@@ -825,9 +825,12 @@
   .north-step-n{width:30px;height:30px;font-size:13px}
   .north-step-title{font-size:26px}
   /* Phone: the tapped card opens downwards (rows animate from 0fr to 1fr). */
-  .north-step-body{margin-top:10px;grid-template-rows:1fr 0fr;transition:grid-template-rows .7s var(--ease-luxury)}
+  .north-step-body{margin-top:10px;grid-template-rows:1fr 0fr;transition:grid-template-rows var(--acc-dur) var(--acc-ease)}
   .north-step.is-active .north-step-body{grid-template-rows:0fr 1fr}
-  .north-step-line,.north-step-more{min-height:0;overflow:hidden}
+  .north-step{overflow:hidden}
+  .north-step-line,.north-step-more{min-height:0;overflow:visible}
+  .north-step-more{opacity:0;filter:blur(5px);transition:opacity var(--acc-dur) var(--acc-ease),filter var(--acc-dur) var(--acc-ease)}
+  .north-step.is-active .north-step-more{opacity:1;filter:blur(0)}
   .north-step-line{font-size:15px}
   .north-step-text{font-size:15.5px;margin-bottom:16px}
   .north-step-checks{gap:10px}

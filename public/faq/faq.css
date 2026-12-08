@@ -17,24 +17,13 @@ section { background: var(--faq-background, #252428); color: var(--faq-text, #ff
 .accordion-column { grid-area: accordion; min-width: 0; }
 .list { display: grid; gap: 16px; }
 .item { background: var(--faq-item, #1a1a1a); border-radius: var(--faq-radius, 12px); }
-/* Full-width question button. */
 button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; border: 0; border-radius: inherit; background: transparent; color: inherit; padding: 1.65rem 1.8rem; font: inherit; font-size: clamp(1.2rem, calc(1.5 * var(--vw)), 1.35rem); font-weight: 500; line-height: 1.4; text-align: left; cursor: pointer; }
 button:hover { background: rgba(255,255,255,.035); }
 button:focus-visible { outline: 2px solid #e4d6b7; outline-offset: 3px; }
-/* Thin-line plus rotates into a cross in the open state. */
-.icon { position: relative; flex: 0 0 18px; width: 18px; height: 18px; transition: transform var(--faq-timing, .35s) cubic-bezier(.4,.3,0,1); }
+.icon { position: relative; flex: 0 0 18px; width: 18px; height: 18px; }
 .icon::before, .icon::after { content: ''; position: absolute; background: currentColor; top: 8px; left: 1px; width: 16px; height: 1px; }
 .icon::after { transform: rotate(90deg); }
-/* Answer region: intrinsic-height grid animation works for any paragraph length. */
-.answer { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows var(--faq-timing, .35s) cubic-bezier(.4,.3,0,1), opacity var(--faq-timing, .35s) cubic-bezier(.4,.3,0,1); }
-.answer-inner { min-height: 0; overflow: hidden; }
 .answer p { margin: 0; padding: 0 1.8rem 1.65rem; color: var(--faq-muted, #9a9a9a); font-size: 1rem; line-height: 1.65; }
-/* Each item's open state is independent. */
-.is-open .answer { grid-template-rows: 1fr; opacity: 1; }
-.is-open .icon { transform: rotate(45deg); }
-@media (prefers-reduced-motion: reduce) {
-  .answer, .icon { transition: none; }
-}
 
 /* Stack without a viewport-height gap on smaller screens. */
 @media (max-width: 899px) {

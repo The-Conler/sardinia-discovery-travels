@@ -236,10 +236,7 @@
 .as-card:hover .as-go,
 .as-island:hover .as-go { transform: translateX(3px); }
 
-.as-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
-.as-fold.is-open { grid-template-rows: 1fr; }
-.as-fold > div { overflow: hidden; }
-.as-fold-inner, .as-panel, .as-tip .as-fold p { padding: 0 calc(16 * var(--pu)) calc(16 * var(--pu)); }
+.as-fold-inner, .as-panel, .as-tip .acc-body { padding: 0 calc(16 * var(--pu)) calc(16 * var(--pu)); }
 .as-fold-inner p + p, .as-panel p + p { margin-top: calc(8 * var(--pu)); }
 .as-ops span { color: rgba(248, 244, 238, 0.5); margin-right: 0.4em; }
 .as-links { display: flex; flex-wrap: wrap; gap: calc(8 * var(--pu)) calc(14 * var(--pu)); }

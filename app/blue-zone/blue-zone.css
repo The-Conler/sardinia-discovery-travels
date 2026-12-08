@@ -172,11 +172,10 @@
 .bz-life-cards { display: flex; flex-direction: column; gap: calc(12 * var(--pu)); }
 .bz-life-card {
   display: flex;
-  align-items: center;
-  gap: calc(16 * var(--pu));
+  flex-direction: column;
   width: 100%;
   margin: 0;
-  padding: calc(16 * var(--pu)) calc(18 * var(--pu));
+  padding: 0;
   border-radius: calc(18 * var(--pu));
   border: 1px solid rgba(248, 244, 238, 0.12);
   background: #2a2725;
@@ -184,7 +183,20 @@
   font: inherit;
   text-align: left;
 }
-button.bz-life-card { cursor: pointer; flex-wrap: wrap; }
+.bz-life-card .acc-q {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--pu));
+  width: 100%;
+  margin: 0;
+  padding: calc(16 * var(--pu)) calc(18 * var(--pu));
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .bz-life-sep { width: 1px; align-self: stretch; background: rgba(248, 244, 238, 0.14); flex: none; }
 .bz-life-copy { display: flex; flex-direction: column; gap: calc(4 * var(--pu)); min-width: 0; flex: 1; }
 .bz-life-copy strong { font-size: calc(18 * var(--pu)); font-weight: 600; letter-spacing: -0.02em; }

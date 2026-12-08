@@ -121,7 +121,7 @@ function CircleLink({ href, label, large, onClick }: { href: string; label: stri
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
-  const [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string[]>([]);
 
   const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
     const target = document.getElementById("bz-longevity");
@@ -179,26 +179,24 @@ export function BlueZoneView() {
         </div>
         <div className="bz-life-cards">
           {t.habits.map((habit) => {
-            const canOpen = habit.text.trim().length > 0;
-            const on = open === habit.id;
-            const body = (
-              <>
-                <span className="bz-life-tile"><Icon name={habit.icon} /></span>
-                <span className="bz-life-sep" aria-hidden="true" />
-                <span className="bz-life-copy">
-                  <strong>{habit.label}</strong>
-                  <span>{habit.line}</span>
-                </span>
-                <span className="bz-plus" aria-hidden="true">{on ? "−" : "+"}</span>
-              </>
-            );
-            return canOpen ? (
-              <button key={habit.id} type="button" className="bz-life-card" aria-expanded={on} onClick={() => setOpen(on ? null : habit.id)}>
-                {body}
-                {on ? <span className="bz-acc-text">{habit.text}</span> : null}
-              </button>
-            ) : (
-              <div key={habit.id} className="bz-life-card">{body}</div>
+            const on = open.includes(habit.id);
+            return (
+              <div key={habit.id} className={`bz-life-card acc${on ? " is-open" : ""}`}>
+                <button type="button" className="acc-q" aria-expanded={on} onClick={() => setOpen((curr) => curr.includes(habit.id) ? curr.filter((id) => id !== habit.id) : [...curr, habit.id])}>
+                  <span className="bz-life-tile"><Icon name={habit.icon} /></span>
+                  <span className="bz-life-sep" aria-hidden="true" />
+                  <span className="bz-life-copy">
+                    <strong>{habit.label}</strong>
+                    <span>{habit.line}</span>
+                  </span>
+                  <span className="bz-plus acc-icon is-plus" aria-hidden="true">+</span>
+                </button>
+                <div className="acc-a">
+                  <div className="acc-in">
+                    {habit.text ? <p className="bz-acc-text acc-body">{habit.text}</p> : <span className="acc-body" />}
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
