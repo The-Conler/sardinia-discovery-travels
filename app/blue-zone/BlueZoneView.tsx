@@ -23,10 +23,10 @@ const COPY = {
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
-      { id: "food", icon: "fork" as const, label: "Food", text: "" },
-      { id: "move", icon: "walk" as const, label: "Movement", text: "" },
-      { id: "people", icon: "people" as const, label: "Community", text: "" },
-      { id: "pace", icon: "leaf" as const, label: "A slower pace", text: "" },
+      { id: "food", icon: "fork" as const, label: "Food", line: "Local, seasonal and genuine food.", text: "" },
+      { id: "move", icon: "walk" as const, label: "Movement", line: "Daily activity in harmony with nature.", text: "" },
+      { id: "people", icon: "people" as const, label: "Community", line: "Strong bonds, shared traditions.", text: "" },
+      { id: "pace", icon: "leaf" as const, label: "A slower pace", line: "More time for what really matters.", text: "" },
     ],
     territory: "The territory",
     zone: "The Sardinian Blue Zone.",
@@ -49,10 +49,10 @@ const COPY = {
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
-      { id: "food", icon: "fork" as const, label: "Cibo", text: "" },
-      { id: "move", icon: "walk" as const, label: "Movimento", text: "" },
-      { id: "people", icon: "people" as const, label: "Comunità", text: "" },
-      { id: "pace", icon: "leaf" as const, label: "Un ritmo più lento", text: "" },
+      { id: "food", icon: "fork" as const, label: "Cibo", line: "Cibo locale, di stagione e genuino.", text: "" },
+      { id: "move", icon: "walk" as const, label: "Movimento", line: "Attività quotidiana in armonia con la natura.", text: "" },
+      { id: "people", icon: "people" as const, label: "Comunità", line: "Legami forti, tradizioni condivise.", text: "" },
+      { id: "pace", icon: "leaf" as const, label: "Un ritmo più lento", line: "Più tempo per ciò che conta davvero.", text: "" },
     ],
     territory: "Il territorio",
     zone: "La Blue Zone sarda.",
@@ -164,32 +164,37 @@ export function BlueZoneView() {
       </section>
 
       <section className="bz-life" aria-labelledby="bz-life-title">
-        <div>
+        <div className="bz-life-intro">
           <h2 id="bz-life-title">{t.lifeTitle}</h2>
           <p>{t.life}</p>
+          <div className="bz-life-tiles">
+            {t.habits.map((habit) => (
+              <span className="bz-life-tile" key={habit.id}><Icon name={habit.icon} /></span>
+            ))}
+          </div>
         </div>
-        <div className="bz-acc">
+        <div className="bz-life-cards">
           {t.habits.map((habit) => {
             const canOpen = habit.text.trim().length > 0;
             const on = open === habit.id;
-            const inner = (
+            const body = (
               <>
-                <Icon name={habit.icon} />
-                <span>{habit.label}</span>
-                <span className="bz-plus" aria-hidden="true">{on ? "–" : "+"}</span>
+                <span className="bz-life-tile"><Icon name={habit.icon} /></span>
+                <span className="bz-life-sep" aria-hidden="true" />
+                <span className="bz-life-copy">
+                  <strong>{habit.label}</strong>
+                  <span>{habit.line}</span>
+                </span>
+                <span className="bz-plus" aria-hidden="true">{on ? "−" : "+"}</span>
               </>
             );
-            return (
-              <div className="bz-acc-row" key={habit.id}>
-                {canOpen ? (
-                  <button type="button" className="bz-acc-btn" aria-expanded={on} onClick={() => setOpen(on ? null : habit.id)}>
-                    {inner}
-                  </button>
-                ) : (
-                  <div className="bz-acc-btn">{inner}</div>
-                )}
-                {canOpen && on ? <p className="bz-acc-text">{habit.text}</p> : null}
-              </div>
+            return canOpen ? (
+              <button key={habit.id} type="button" className="bz-life-card" aria-expanded={on} onClick={() => setOpen(on ? null : habit.id)}>
+                {body}
+                {on ? <span className="bz-acc-text">{habit.text}</span> : null}
+              </button>
+            ) : (
+              <div key={habit.id} className="bz-life-card">{body}</div>
             );
           })}
         </div>
