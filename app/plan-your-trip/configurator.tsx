@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import type { Lng } from "./options";
+import { StockLabel } from "../stock/StockLabel";
 
 export function Split({ main, side }: { main: ReactNode; side: ReactNode }) {
   return (
@@ -65,15 +66,17 @@ export function ChoiceCard({ title, text, selected, disabled, onClick, multi = f
   );
 }
 
-export function PhotoCard({ title, image, selected, onClick }: {
+export function PhotoCard({ title, image, stock, selected, onClick }: {
   title: string;
   image?: string;
+  stock?: boolean;
   selected: boolean;
   onClick: () => void;
 }) {
   return (
     <button type="button" role="checkbox" aria-checked={selected} className={`py-photo${selected ? " is-on" : ""}`} onClick={onClick}>
       {image ? <img src={image} alt="" /> : <span className="py-photo-empty" />}
+      {stock && image ? <StockLabel /> : null}
       <span className="py-photo-shade" aria-hidden="true" />
       <span className="py-photo-title">{title}</span>
       <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>

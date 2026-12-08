@@ -3,6 +3,8 @@ import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ReactNo
 import { createPortal } from "react-dom";
 import { siteZoom } from "../../siteZoom";
 import { useSiteLang } from "../../siteLang";
+import { StockLabel } from "../../stock/StockLabel";
+import { experienceStock } from "../../stock/slots";
 
 type Experience = { title: string };
 export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
@@ -105,9 +107,12 @@ function Line({ name, className }: { name: LineName; className?: string }) {
 
 function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: ExperienceCard; active: boolean; saved: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void }) {
   const lang = useSiteLang();
+  const standIn = h.image ? null : experienceStock(h.title);
+  const src = h.image || standIn;
   return (
-    <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}`}>
-      {h.image ? <img src={h.image} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
+    <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
+      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
+      {standIn ? <StockLabel /> : null}
       <div className="north-split-shade" />
       {/* The whole card selects it; the heart sits above this button. */}
       <button type="button" className="north-split-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
@@ -160,11 +165,13 @@ function BodyCopy({ body }: { body: DetailBody }) {
 function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: boolean; onClose?: () => void; ghost?: string | null }) {
   const gallery = h.gallery;
   const n = gallery.length;
+  const standIn = !n && !h.image ? experienceStock(h.title) : null;
+  const slides = n ? gallery : h.image ? [h.image] : standIn ? [standIn] : [];
   const [slide, setSlide] = useState(0);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [variant, setVariant] = useState(0);
   const step = (dir: number) => { if (n) setSlide(i => (i + dir + n) % n); };
-  const nav = (dir: number) => setLightbox(i => (i === null || !n ? i : (i + dir + n) % n));
+  const nav = (dir: number) => setLightbox(i => (i === null || !slides.length ? i : (i + dir + slides.length) % slides.length));
   const tabs: [Tab, string][] = [
     h.body.included.length ? ["included", h.labels.included] as [Tab, string] : null,
     h.body.notIncluded.length ? ["excluded", h.labels.excluded] as [Tab, string] : null,
@@ -189,14 +196,15 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
       <div className="nsp-scroll">
       <div className="nsp-top">
         <div className="nsp-carousel">
-          {n ? (
-            <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`Open photo ${slide + 1} of ${n}`}>
-              {gallery.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+          {slides.length ? (
+            <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`Open photo ${slide + 1} of ${slides.length}`}>
+              {slides.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
               {ghost && <img src={ghost} alt="" className="nsp-ghost" />}
             </button>
           ) : (
             <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>
           )}
+          {standIn ? <StockLabel /> : null}
           {n > 1 && <>
             <button type="button" className="nsp-arrow prev" onClick={() => step(-1)} aria-label="Previous photo"><Line name="left" /></button>
             <button type="button" className="nsp-arrow next" onClick={() => step(1)} aria-label="Next photo"><Line name="right" /></button>
@@ -260,7 +268,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         <a className="nsp-avail" href="/contact"><Line name="calendar" /> {availability}</a>
       </div>
       </div>
-      {lightbox !== null && n > 0 && typeof document !== "undefined" && <Lightbox images={gallery} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
+      {lightbox !== null && slides.length > 0 && typeof document !== "undefined" && <Lightbox images={slides} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
     </aside>
   );
 }

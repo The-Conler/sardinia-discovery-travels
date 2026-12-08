@@ -1,0 +1,79 @@
+/** Stand-in photos for slots that had none. A real `image` on the record always wins. */
+
+const EXPERIENCE: Record<string, string> = {
+  "Corsica (Bonifacio) by boat": "boat-corsica.jpg",
+  "Tavolara by boat": "boat-tavolara.jpg",
+  "Wine Tour": "wine.jpg",
+  "Shepherd Life": "shepherd.jpg",
+  "Cooking Class": "cooking.jpg",
+  "A Day as a Beekeeper": "beekeeper.jpg",
+  "Oil Tasting": "oil.jpg",
+  "Cheese Tasting": "cheese.jpg",
+  "Mirto Tasting": "mirto.jpg",
+  "San Pantaleo & Costa Smeralda": "san-pantaleo.jpg",
+  "Castelsardo": "castelsardo.jpg",
+  "The Cork Route": "cork.jpg",
+  "La Prijona + Coddu Ecchju Giants' Tomb": "giants-tomb.jpg",
+  "Sartiglia / Tempio Carnival": "carnival-horse.jpg",
+  "Candelieri in Sassari": "candelieri.jpg",
+  "Horse Riding": "horse.jpg",
+  "4x4 Tour": "four-by-four.jpg",
+  "Trekking / Hiking": "trekking.jpg",
+  "Kayak": "kayak.jpg",
+  "Cagliari by boat": "boat-cagliari.jpg",
+  "Cagliari City Tour": "cagliari.jpg",
+  "Barumini": "barumini.jpg",
+  "Nora + Pula": "nora.jpg",
+  "Porto Flavia": "porto-flavia.jpg",
+  "Alghero (Capo Caccia) by boat": "boat-alghero.jpg",
+  "Bosa": "bosa.jpg",
+  "Alghero City Tour": "alghero.jpg",
+  "The Corals – Alghero": "coral.jpg",
+  "Filigree – Dorgali": "filigree.jpg",
+  "Knives – Dorgali": "knives.jpg",
+  "Leather – Dorgali": "leather.jpg",
+  "Campanacci": "campanacci.jpg",
+  "Autunno in Barbagia": "barbagia.jpg",
+  "Ardia di Sedilo": "ardia.jpg",
+};
+
+const EVENT: Record<string, string> = {
+  "sa-sartiglia": "sa-sartiglia.jpg",
+  "sant-efisio": "sant-efisio.jpg",
+  cavalcata: "cavalcata.jpg",
+  tempio: "tempio.jpg",
+  "time-in-jazz": "time-in-jazz.jpg",
+  redentore: "redentore.jpg",
+  "san-simplicio": "san-simplicio.jpg",
+};
+
+const PACKAGE: Record<string, string> = {
+  "barbastra-mtb": "barbastra-mtb.jpg",
+  "sardinia-hiking": "sardinia-hiking.jpg",
+  "hike-and-history": "hike-and-history.jpg",
+};
+
+const PLAN: Record<string, string> = {
+  benessere: "benessere.jpg",
+  guide: "guide.jpg",
+};
+
+export function experienceStock(title: string): string | null {
+  const file = EXPERIENCE[title];
+  return file ? `/images/stock/experiences/${file}` : null;
+}
+
+export function eventStock(id: string): string | null {
+  const file = EVENT[id];
+  return file ? `/images/stock/events/${file}` : null;
+}
+
+export function packageStock(slug: string): string | null {
+  const file = PACKAGE[slug];
+  return file ? `/images/stock/packages/${file}` : null;
+}
+
+export function planStock(id: string): string | null {
+  const file = PLAN[id];
+  return file ? `/images/stock/plan/${file}` : null;
+}

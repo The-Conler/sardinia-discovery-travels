@@ -6,6 +6,8 @@ import { THEMES, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
+import { StockLabel } from "../stock/StockLabel";
+import { packageStock } from "../stock/slots";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -38,6 +40,8 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const copy = pkg[lang];
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const image = pkg.images[0] ?? "";
+  const standIn = image ? "" : packageStock(pkg.slug) ?? "";
+  const hero = image || standIn;
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = groupNote(copy.notes);
   const facts = [
@@ -86,8 +90,9 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       </p>
 
       <div className="pkd-hero">
-        <div className={`pkd-photo${image ? "" : " is-empty"}`}>
-          {image ? <img src={image} alt="" /> : null}
+        <div className={`pkd-photo${hero ? "" : " is-empty"}`}>
+          {hero ? <img src={hero} alt="" /> : null}
+          {standIn ? <StockLabel /> : null}
         </div>
         <div className="pkd-intro">
           {theme ? <p className="pkd-kicker">{theme}</p> : null}

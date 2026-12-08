@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
+import { StockLabel } from "../stock/StockLabel";
 import {
   AIRPORTS,
   COPY,
@@ -64,11 +65,6 @@ function TipIcon({ name }: { name: string }) {
   if (name === "wifi") return <svg {...common}><path d="M5 10.5a9 9 0 0 1 14 0" /><path d="M7.5 13.2a5.5 5.5 0 0 1 9 0" /><path d="M10.2 15.8a2.2 2.2 0 0 1 3.6 0" /><path d="M12 18.5h.01" /></svg>;
   if (name === "waves") return <svg {...common}><path d="M3 14c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2" /><path d="M3 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2" /></svg>;
   return <svg {...common}><circle cx="12" cy="12" r="8" /><path d="M12 11v5" /><path d="M12 8h.01" /></svg>;
-}
-
-function StockLabel() {
-  const lang = useSiteLang();
-  return <span className="as-stock">{lang === "it" ? "Foto stock, da sostituire" : "Stock photo, to be replaced"}</span>;
 }
 
 function Slot({ src, className }: { src: string | null; className?: string }) {

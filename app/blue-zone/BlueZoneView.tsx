@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
+import { StockLabel } from "../stock/StockLabel";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
@@ -17,7 +18,6 @@ const COPY = {
     title: "Where life is lived differently.",
     description: "In the heart of Sardinia, one of the world's Blue Zones reveals the secrets of a longer, healthier life.",
     cta: "Discover the Blue Zone",
-    stock: "Stock photo, to be replaced",
     culture: "The culture of longevity",
     valueLine: "The value of a",
     valueAccent: "longer life.",
@@ -44,7 +44,6 @@ const COPY = {
     title: "Dove la vita si vive diversamente.",
     description: "Nel cuore della Sardegna, una delle Blue Zone del mondo rivela i segreti di una vita più lunga e più sana.",
     cta: "Scopri la Blue Zone",
-    stock: "Foto stock, da sostituire",
     culture: "La cultura della longevità",
     valueLine: "Il valore di una",
     valueAccent: "vita più lunga.",
@@ -140,7 +139,7 @@ export function BlueZoneView() {
           <img src={PHOTOS.hero} alt="" />
         </div>
         <div className="bz-hero-shade" aria-hidden="true" />
-        <span className="bz-stock">{t.stock}</span>
+        <StockLabel />
         <div className="bz-hero-copy">
           <p className="bz-kicker">{t.eyebrow}</p>
           <h1>{t.title}</h1>
@@ -155,7 +154,7 @@ export function BlueZoneView() {
       <section className="bz-long" id="bz-longevity" aria-labelledby="bz-value-title">
         <figure className="bz-long-photo">
           <img src={PHOTOS.longevity} alt="" />
-          <span className="bz-stock">{t.stock}</span>
+          <StockLabel />
         </figure>
         <div className="bz-long-copy">
           <p className="bz-kicker">{t.culture}</p>
@@ -210,7 +209,7 @@ export function BlueZoneView() {
           <img src={PHOTOS.territory} alt="" />
         </div>
         <div className="bz-territory-shade" aria-hidden="true" />
-        <span className="bz-stock">{t.stock}</span>
+        <StockLabel />
         <div className="bz-territory-copy">
           <p className="bz-kicker">{t.territory}</p>
           <h2 id="bz-zone-title">{t.zone}</h2>
@@ -223,7 +222,7 @@ export function BlueZoneView() {
         <div className="bz-close-media" aria-hidden="true">
           <img src={PHOTOS.close} alt="" />
         </div>
-        <span className="bz-stock">{t.stock}</span>
+        <StockLabel />
         <div className="bz-close-copy">
           <h2 id="bz-close-title">
             {t.closeLine}

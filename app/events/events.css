@@ -215,6 +215,9 @@
   min-height: calc(320 * var(--pu));
 }
 
+.ev-card .stock-label { top: calc(12 * var(--pu)); left: calc(12 * var(--pu)); }
+.ev-detail .nsp-carousel .stock-label,
+.ev-sheet .nsp-carousel .stock-label { top: calc(12 * var(--pu)); left: calc(12 * var(--pu)); }
 .ev-card img {
   position: absolute;
   inset: 0;

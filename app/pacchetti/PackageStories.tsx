@@ -5,6 +5,8 @@ import { PK } from "./copy";
 import { PACKAGES, THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
+import { StockLabel } from "../stock/StockLabel";
+import { packageStock } from "../stock/slots";
 
 const THEME_ICON = {
   mare: "waves",
@@ -470,11 +472,14 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
               const copy = pkg[lang];
               const facts = rowsOf(pkg, lang);
               const theme = THEMES.find((item) => item.id === pkg.theme);
+              const standIn = pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
+              const photo = pkg.images[0] || standIn;
               return (
                 <article key={pkg.slug} className="pk-story" aria-label={copy.title}>
-                  <div className={`pk-story-media${pkg.images[0] ? "" : " is-plain"}`}>
-                    {pkg.images[0] ? <img className="pk-story-photo" src={pkg.images[0]} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
-                    {pkg.images[0] ? <div className="pk-story-shade" aria-hidden="true" /> : null}
+                  <div className={`pk-story-media${photo ? "" : " is-plain"}`}>
+                    {photo ? <img className="pk-story-photo" src={photo} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
+                    {photo ? <div className="pk-story-shade" aria-hidden="true" /> : null}
+                    {standIn ? <StockLabel /> : null}
                     <p className="pk-story-chip">
                       <HIcon name={THEME_ICON[pkg.theme]} size={13} />
                       {theme?.[lang] ?? ""}

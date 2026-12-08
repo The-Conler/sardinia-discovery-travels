@@ -8,6 +8,7 @@ import {
 } from "./options";
 import type { PlanState } from "./submit";
 import { Calendar, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
+import { planStock } from "../stock/slots";
 
 type Patch = (partial: Partial<PlanState>) => void;
 type Toggle = (key: "access" | "wishes" | "diets" | "cuisine" | "bands" | "langs" | "areas" | "includes" | "events" | "specs", id: string) => void;
@@ -284,7 +285,8 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
         {DO_CARDS.map((card) => {
           const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
           if (!source) return null;
-          return <PhotoCard key={card.id} title={label(source, lang)} image={card.image} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
+          const standIn = card.image ? "" : planStock(card.id) ?? "";
+          return <PhotoCard key={card.id} title={label(source, lang)} image={card.image || standIn} stock={!!standIn} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
         })}
       </div>
       {chips.length > 0 && <>

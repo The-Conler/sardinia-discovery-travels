@@ -5,6 +5,8 @@ import { createPortal } from "react-dom";
 import { BookingIco, BookingSteps } from "../destinations/north-sardinia/BookingSteps";
 import type { BookingStep } from "../destinations/north-sardinia/BookingSteps";
 import { useSiteLang } from "../siteLang";
+import { StockLabel } from "../stock/StockLabel";
+import { eventStock } from "../stock/slots";
 import { EVENTS, HERO_IMAGE, UI } from "./events";
 import type { IslandEvent, SeasonId } from "./events";
 
@@ -23,12 +25,15 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
   const lang = useSiteLang();
   const t = UI[lang];
   const copy = event[lang];
+  const standIn = event.image ? null : eventStock(event.id);
+  const src = event.image || standIn;
   return (
     <aside className="nsp" aria-label={copy.name}>
       <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}>×</button>
       <div className="nsp-scroll">
-        <div className={`nsp-carousel${event.image ? "" : " is-empty"}`}>
-          {event.image ? <img src={event.image} alt="" /> : null}
+        <div className={`nsp-carousel${src ? "" : " is-empty"}`}>
+          {src ? <img src={src} alt="" /> : null}
+          {standIn ? <StockLabel /> : null}
         </div>
         <h3 className="nsp-title">{copy.name}</h3>
         <p className="nsp-cat">{copy.season}</p>
@@ -166,7 +171,8 @@ export function EventsView() {
               const copy = event[lang];
               return (
                 <button type="button" className="ev-card" key={event.id} onClick={() => setOpenId(event.id)} aria-label={copy.name}>
-                  {event.image ? <img src={event.image} alt="" /> : null}
+                  {event.image || eventStock(event.id) ? <img src={event.image || eventStock(event.id) || ""} alt="" /> : null}
+                  {!event.image && eventStock(event.id) ? <StockLabel /> : null}
                   <span className="ev-card-shade" aria-hidden="true" />
                   <span className="ev-card-copy">
                     <span className="ev-card-num">{event.n}</span>
