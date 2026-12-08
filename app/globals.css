@@ -4770,6 +4770,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleets-track.is-dragging { transition: none; }
 .boatfleet-pair { display: flex; gap: var(--bf-gap); flex: none; }
 .boatfleet-photo, .boatfleet-text { flex: none; width: var(--bf-w); height: var(--bf-h); border-radius: 18px; overflow: hidden; }
+.boatfleet-photo { position: relative; }
 .boatfleet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .boatfleet-text { background: #2b2724; padding: clamp(28px, calc(3 * var(--vw)), 48px); display: flex; flex-direction: column; justify-content: space-between; }
 .boatfleet-text p.boatfleet-kicker { margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: rgba(248,244,238,.6); }

@@ -88,6 +88,7 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/quad-red-sands.webp",
   "/off-road/quad-villa-ginestra.webp",
   "/about/claudio-alias.jpg",
+  "/pacchetti/carnevale-mamoiada.webp",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {

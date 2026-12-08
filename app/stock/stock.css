@@ -22,7 +22,10 @@
 .explore-image-layer:not(.is-visible) .stock-label,
 .destination-image-layer:not(.is-visible) .stock-label { visibility: hidden; }
 .pk-slidehero-thumbs button { position: relative; }
-.pk-slidehero-thumbs .stock-label { top: 2px; left: 2px; max-width: calc(100% - 4px); padding: 1px 4px; font-size: 8px; }
+.pk-slidehero-thumbs .stock-label { top: 2px; left: 2px; z-index: 2; max-width: calc(100% - 4px); padding: 1px 4px; font-size: 8px; }
+@media (min-width: 1024px) {
+  .pk-slidehero-thumbs .stock-label { font-size: calc(9 * var(--pu, 1px)); padding: calc(2 * var(--pu, 1px)) calc(4 * var(--pu, 1px)); }
+}
 .home_about_wrapper .image { position: relative; }
 .hero-section > .stock-label { top: 132px; right: 28px; z-index: 4; }
 .hero-section > .travel-header .explore-image-layer .stock-label,

@@ -784,6 +784,7 @@
 }
 .ab-founder-row { display: grid; gap: 16px; }
 .ab-founder-side {
+  position: relative;
   display: block;
   margin: 0;
   aspect-ratio: 4 / 3;

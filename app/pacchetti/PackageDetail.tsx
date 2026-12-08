@@ -74,8 +74,9 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     { icon: "clock" as const, text: t.nights(pkg.days, pkg.nights) },
     group ? { icon: "people" as const, text: group } : null,
   ].filter((row): row is { icon: "calendar" | "clock" | "people"; text: string } => !!row);
+  const highlights = spareNotes(copy.notes);
   const info = [
-    ...spareNotes(copy.notes),
+    ...highlights,
     ...(copy.notes?.filter((note) => /camera|room|colazione|breakfast/i.test(note)) ?? []),
     ...copy.excluded,
   ];
@@ -225,6 +226,15 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </div>
         </div>
       </section>
+
+      {highlights.length > 0 && (
+        <section className="pkd-highlights" aria-label={lang === "it" ? "In evidenza" : "Highlights"}>
+          <h2>{lang === "it" ? "In evidenza" : "Highlights"}</h2>
+          <ul>
+            {highlights.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      )}
 
       <div className="pkd-tabbar" id="pkd-itinerary">
         <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
