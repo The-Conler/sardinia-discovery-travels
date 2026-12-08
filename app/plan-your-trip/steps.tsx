@@ -494,16 +494,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           <p>{q.hint}</p>
           <div className={`py-cards ${q.options.length > 3 ? "cols-3" : "cols-3"}`}>
             {q.options.map((option) => (
-              <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
-                q.pick(option.id);
-                if (q.multi) return;
-                setActive((current) => {
-                  const after = questions.findIndex((item, index) => index > current && !item.done);
-                  if (after >= 0) return after;
-                  const earlier = questions.findIndex((item, index) => index < current && !item.done);
-                  return earlier >= 0 ? earlier : Math.min(questions.length - 1, current + 1);
-                });
-              }} />
+              <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => q.pick(option.id)} />
             ))}
           </div>
         </div>
