@@ -583,6 +583,15 @@ export const PACKAGES: SamplePackage[] = [
   },
 ];
 
+/** Crop shared by the home hero and the package opening, so the photo does not jump. */
+export const HERO_FOCUS: Record<string, string> = {
+  "esempio-costa-smeralda": "center 46%",
+  "esempio-supramonte": "center 40%",
+  "esempio-tavola-gallura": "center 72%",
+  "esempio-nuraghi": "center 30%",
+  "pacchetto-carnevale": "center 42%",
+};
+
 export function packageBySlug(slug: string) {
   return PACKAGES.find((p) => p.slug === slug);
 }

@@ -3,17 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
-import { PackageDrawer } from "./PackageDrawer";
-import { PACKAGES } from "./packages";
+import { HERO_FOCUS, PACKAGES } from "./packages";
 import type { SamplePackage } from "./packages";
-
-const FOCUS: Record<string, string> = {
-  "esempio-costa-smeralda": "center 46%",
-  "esempio-supramonte": "center 40%",
-  "esempio-tavola-gallura": "center 72%",
-  "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
-};
 
 function realPhoto(pkg: SamplePackage) {
   return pkg.images.find((src) => src && !/placeholder/i.test(src)) ?? null;
@@ -56,7 +47,6 @@ export function PackageHero({
   const t = PK[lang];
   const slides = HERO_SLIDES;
   const root = useRef<HTMLElement>(null);
-  const opener = useRef<HTMLElement | null>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const openRef = useRef(false);
   const gen = useRef(0);
@@ -65,12 +55,11 @@ export function PackageHero({
   const [reveal, setReveal] = useState(false);
   const [prog, setProg] = useState({ key: 0, delay: "0s" });
   const [motionOk, setMotionOk] = useState(true);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const cursorRef = useRef<HTMLDivElement>(null);
   const aim = useRef({ x: 0, y: 0, on: false });
   const spot = useRef({ x: 0, y: 0 });
   const [cursorOn, setCursorOn] = useState(false);
-  openRef.current = drawerOpen;
+  openRef.current = false;
 
   useEffect(() => {
     let frame = 0;
@@ -179,19 +168,6 @@ export function PackageHero({
     const point = event.changedTouches[0];
     touch.current = { x: point.clientX, y: point.clientY };
   };
-  const openDrawer = (from: HTMLElement) => {
-    opener.current = from;
-    aim.current.on = false;
-    setCursorOn(false);
-    setDrawerOpen(true);
-  };
-  const closeDrawer = () => {
-    setDrawerOpen(false);
-    const back = opener.current;
-    opener.current = null;
-    window.requestAnimationFrame(() => back?.focus());
-  };
-
   const onTouchEnd = (event: TouchEvent<HTMLElement>) => {
     const start = touch.current;
     touch.current = null;
@@ -206,6 +182,7 @@ export function PackageHero({
   };
 
   const current = slides[index];
+  const packageHref = `/pacchetti/${current.slug}`;
   const previous = leaving == null ? null : slides[leaving];
   const total = pad(slides.length);
   const copyOf = (pkg: SamplePackage) => pkg[lang];
@@ -244,17 +221,13 @@ export function PackageHero({
   const onHeroClick = (event: ReactMouseEvent<HTMLElement>) => {
     const target = event.target as HTMLElement;
     if (target.closest("a, button")) return;
-    if (openRef.current) {
-      closeDrawer();
-      return;
-    }
-    openDrawer(event.currentTarget);
+    window.location.assign(packageHref);
   };
 
   return (
     <section
       ref={root}
-      className={`pk-slidehero${drawerOpen ? " is-open" : ""}${cursorOn ? " is-cursor" : ""}`}
+      className={`pk-slidehero${cursorOn ? " is-cursor" : ""}`}
       aria-roledescription="carousel"
       aria-label={t.nav}
       onTouchStart={onTouchStart}
@@ -273,7 +246,7 @@ export function PackageHero({
           return (
             <div key={pkg.slug} className={`pk-slidehero-bg${on ? " is-on" : ""}${on && reveal ? " is-reveal" : ""}${leave ? " is-leaving" : ""}`}>
               <div className="pk-slidehero-photo">
-                <img src={src} alt="" style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} />
+                <img src={src} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
               </div>
             </div>
           );
@@ -315,15 +288,9 @@ export function PackageHero({
                 </svg>
                 <span>{t.heroCta}</span>
               </a>
-              <button
-                type="button"
-                className="pk-slidehero-go"
-                aria-expanded={drawerOpen}
-                aria-label={`${t.peek} ${copyOf(current).title}`}
-                onClick={(event) => { event.stopPropagation(); openDrawer(event.currentTarget); }}
-              >
+              <a className="pk-slidehero-go" href={packageHref} aria-label={`${t.peek} ${copyOf(current).title}`}>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </button>
+              </a>
             </div>
             <p className="pk-slidehero-desc" key={`desc-${current.slug}-${lang}`}>{copyOf(current).intro}</p>
           </div>
@@ -340,7 +307,7 @@ export function PackageHero({
                   onClick={() => go(i, true)}
                 >
                   <span className="pk-slidehero-num">{pad(i + 1)}.</span>
-                  <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} />
+                  <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
                 </button>
               ))}
             </div>
@@ -349,7 +316,6 @@ export function PackageHero({
         </div>
       </div>
       <div ref={cursorRef} className={`pk-slidehero-cursor${cursorOn ? " is-on" : ""}`} aria-hidden="true">{t.peek}</div>
-      {drawerOpen ? <PackageDrawer pkg={current} lang={lang} onClose={closeDrawer} /> : null}
     </section>
   );
 }

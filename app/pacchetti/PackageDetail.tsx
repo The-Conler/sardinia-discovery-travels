@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PK } from "./copy";
-import { PACKAGES, spareNotes } from "./packages";
+import { HERO_FOCUS, PACKAGES, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
@@ -140,7 +140,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
-            <img key={src} src={src} alt="" className={index === slide % slides.length ? "is-on" : ""} />
+            <img key={src} src={src} alt="" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
           {standIn ? <StockLabel /> : null}
