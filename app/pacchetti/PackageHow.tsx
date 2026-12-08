@@ -58,8 +58,8 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       text: request.text,
       checks: [
         { icon: "file", tone: "teal", label: `${t.chosen}: ${chosen}` },
-        { icon: "users", tone: "teal", label: `First name: Emma (${t.example})` },
-        { icon: "calendar", tone: "sand", label: `Rough dates: ${dates}` },
+        { icon: "users", tone: "teal", label: lang === "it" ? `Nome: Emma (${t.example})` : `First name: Emma (${t.example})` },
+        { icon: "calendar", tone: "sand", label: lang === "it" ? `Date indicative: ${dates}` : `Rough dates: ${dates}` },
       ],
       mock: null,
     },
@@ -71,7 +71,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       checks: plan.checks.map((label, i) => ({ icon: (["file", "tag", "check"] as BookingIcon[])[i], tone: tones[i], label })),
       mock: (
         <div className="north-mock">
-          <div className="north-mock-head"><span className="north-mock-avatar is-brand">S</span><div><strong>Sardinia Discovery Travels</strong><span>to Emma</span></div></div>
+          <div className="north-mock-head"><span className="north-mock-avatar is-brand">S</span><div><strong>Sardinia Discovery Travels</strong><span>{lang === "it" ? "a Emma" : "to Emma"}</span></div></div>
           <p className="north-mock-text">{plan.reply}</p>
         </div>
       ),

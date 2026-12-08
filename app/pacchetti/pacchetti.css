@@ -28,8 +28,9 @@ body:has(.pk-page) main { position: relative; }
 /* Closed cards show the step itself: number above the title, the paragraph,
    icon rows, and (on the first card) the example package. Opening a card
    only widens it. */
-.pk-page .north-steps-row { height: auto; align-items: flex-start; }
-.pk-page .north-step { height: auto; min-height: 0; align-self: flex-start; }
+.pk-page .north-steps-row { height: auto; align-items: stretch; }
+.pk-page .north-step { height: auto; min-height: 0; align-self: stretch; width: 100%; }
+.pk-page .north-step.is-active { flex-grow: 1; }
 .pk-page .north-step-body { flex: none; }
 .pk-page .north-step-hit {
   width: 100%;
@@ -74,6 +75,34 @@ body:has(.pk-page) main { position: relative; }
    their curve radius is half the gap so the joint stays even. North's own
    steps keep the tighter joint. */
 @media (min-width: 1024px) {
+  .pk-page .north-steps-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    height: auto;
+  }
+  .pk-page .north-step {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 1 / span 4;
+    flex: none;
+    min-width: 0;
+  }
+  .pk-page .north-step-bridge { grid-row: 1 / span 4; height: auto; align-self: stretch; }
+  .pk-page .north-step-hit { align-items: flex-start; }
+  .pk-page .north-step-body,
+  .pk-page .north-step-more,
+  .pk-page .north-step-more-inner {
+    display: grid;
+    grid-template-rows: subgrid;
+    min-width: 0;
+    min-height: 0;
+  }
+  .pk-page .north-step-body { grid-row: 2 / span 3; }
+  .pk-page .north-step-more,
+  .pk-page .north-step-more-inner { grid-row: 1 / span 3; width: auto; max-width: 100%; }
+  .pk-page .north-step-text,
+  .pk-page .north-step-mock { max-width: none; }
   .pk-page .north-step { padding: calc(16 * var(--pu)) calc(16 * var(--pu)); }
   .pk-page .north-step-body { margin-top: calc(8 * var(--pu)); }
   .pk-page .north-step-text { margin-bottom: calc(8 * var(--pu)); }
@@ -85,7 +114,7 @@ body:has(.pk-page) main { position: relative; }
   .pk-page .north-step-bridge { align-self: stretch; height: 20px; }
   .pk-page .north-step-neck { --r: 10px; }
 }
-.pk-page .north-step-mock:empty { display: none; }
+.pk-page .north-step-mock:empty { display: block; }
 .pk-page .north-step-text,
 .pk-page .north-step-mock,
 .pk-page .north-mock { max-width: 100%; }
