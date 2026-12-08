@@ -68,6 +68,10 @@ export const PK = {
     factStay: "Sistemazione",
     day: (n: number) => `Giorno ${n}`,
     chosen: "Pacchetto scelto",
+    glance: "Itinerario in breve",
+    viewItinerary: "Vedi l'itinerario completo",
+    others: "Altri pacchetti",
+    nextPhoto: "Foto successiva",
   },
   en: {
     nav: "Packages",
@@ -136,6 +140,10 @@ export const PK = {
     factStay: "Accommodation",
     day: (n: number) => `Day ${n}`,
     chosen: "Chosen package",
+    glance: "Itinerary at a glance",
+    viewItinerary: "View full itinerary",
+    others: "Other packages",
+    nextPhoto: "Next photo",
   },
 } as const;
 
