@@ -394,13 +394,6 @@ export function PlanView() {
     <div className="ct-page py-page">
       <div className="ct-wizard">
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
-          {step === "kind" ? (
-            <svg className="py-wave" viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">
-              <path fill="rgba(18, 62, 70, .28)" d="M0 120C180 60 320 180 520 140C760 90 860 200 1100 150C1260 116 1360 80 1440 100V280H0Z" />
-              <path fill="rgba(24, 86, 94, .16)" d="M0 170C220 110 400 230 680 180C940 134 1120 210 1440 160V280H0Z" />
-              <path fill="rgba(47, 127, 136, .08)" d="M0 200C260 160 480 250 780 210C1040 176 1240 230 1440 190V280H0Z" />
-            </svg>
-          ) : null}
           <p className="ct-count">{t.step(index + 1, flow.length)}</p>
           <div className="ct-split-body">
             {body}

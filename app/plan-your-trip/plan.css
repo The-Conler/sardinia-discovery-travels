@@ -107,20 +107,9 @@
   line-height: 1.4;
 }
 .py-kind-note svg { width: calc(16 * var(--py)); height: calc(16 * var(--py)); flex: none; }
-.py-wave {
-  position: absolute;
-  left: calc(-1 * var(--ct-gutter));
-  right: calc(-1 * var(--ct-gutter));
-  bottom: calc(-120 * var(--py));
-  width: auto;
-  height: calc(280 * var(--py));
-  pointer-events: none;
-  z-index: 0;
-}
 @media (max-width: 1023px) {
   .py-kind-row { flex-direction: column; align-items: stretch; width: 100%; gap: 12px; }
   .py-kind-card { flex: none; max-width: none; width: 100%; min-height: 0; padding: 16px; }
-  .py-wave { height: calc(120 * var(--py)); bottom: calc(-100 * var(--py)); }
 }
 
 .py-check {
