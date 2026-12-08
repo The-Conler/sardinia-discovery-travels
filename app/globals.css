@@ -2653,7 +2653,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   justify-content: space-between;
   gap: 24px;
   padding: 22px clamp(24px, calc(6 * var(--vw)), 110px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 0;
   background: #0a0a0a;
 }
 
@@ -3307,6 +3307,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 }
 
 @media (max-width: 1023px) {
+  .travel-header::after,
+  .travel-header.is-top::after { display: none; }
   .travel-header,
   .travel-header.is-scrolled {
     top: max(14px, env(safe-area-inset-top));

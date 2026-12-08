@@ -23,6 +23,21 @@ function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people
   return <svg {...svg}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
 }
 
+const DAY_PHOTOS = [
+  "/images/stock/experiences/alghero.jpg",
+  "/images/stock/experiences/bosa.jpg",
+  "/images/stock/experiences/castelsardo.jpg",
+  "/images/stock/experiences/cagliari.jpg",
+  "/images/stock/experiences/barumini.jpg",
+  "/images/stock/experiences/porto-flavia.jpg",
+  "/images/stock/packages/sardinia-hiking.jpg",
+  "/images/stock/experiences/trekking.jpg",
+  "/images/stock/experiences/nora.jpg",
+  "/images/stock/experiences/boat-tavolara.jpg",
+  "/images/stock/experiences/san-pantaleo.jpg",
+  "/images/stock/packages/hike-and-history.jpg",
+];
+
 function splitDay(title: string) {
   const parts = title.split(/\s+[–—-]\s+/);
   const first = parts[0]?.trim() ?? "";
@@ -208,7 +223,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             <div className="pkd-glance-days" role="list">
               {copy.days.map((day, index) => {
                 const parts = splitDay(day.title);
-                const thumb = slides.length ? slides[index % slides.length] : "";
+                const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
                 return (
                   <button key={`${day.title}-${index}`} type="button" role="listitem" className={`pkd-glance-day${glance === index ? " is-on" : ""}`} aria-pressed={glance === index} onClick={() => setGlance(index)}>
                     <span className="pkd-glance-kicker">{t.day(index + 1)}</span>

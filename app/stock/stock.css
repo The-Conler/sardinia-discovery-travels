@@ -18,6 +18,22 @@
 }
 
 .stock-label.is-right { left: auto; right: 12px; }
+.stock-label .stock-short { display: none; }
+.py-photo,
+.pkd-other,
+.pkd-glance-shot,
+.pk-slidehero-thumbs button,
+.ev-card,
+.north-split-card,
+.pk-story-media,
+.boatfleet-photo {
+  container-type: inline-size;
+}
+@container (max-width: 520px) {
+  .stock-label .stock-full { display: none; }
+  .stock-label .stock-short { display: inline; }
+  .stock-label { overflow: visible; text-overflow: unset; white-space: nowrap; }
+}
 .site-footer-photo { position: relative; }
 .explore-image-layer:not(.is-visible) .stock-label,
 .destination-image-layer:not(.is-visible) .stock-label { visibility: hidden; }

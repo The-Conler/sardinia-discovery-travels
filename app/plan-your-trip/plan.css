@@ -909,7 +909,14 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-when { margin-top: calc(8px * var(--py-s)); }
   .py-page .py-when .py-card.has-icon,
   .py-page .py-how .py-card.has-icon { min-height: calc(96px * var(--py-s)); }
-  .py-page .py-do .py-photo { aspect-ratio: 1.55 / 1; }
+  .py-page .py-do .py-photo { aspect-ratio: 1.22 / 1; }
+  .py-page .py-photo-title { flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: calc(6px * var(--py-s)); }
+  .py-page .py-photo-ico { width: calc(20px * var(--py-s)); height: calc(20px * var(--py-s)); }
+  .py-page .ct-stage:not(.is-kind) { width: 100%; max-width: 100%; }
+  .py-page .ct-stage.is-kind .ct-split-body {
+    width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
+    max-width: min(100%, max(calc(920 * var(--pu, 1px)), calc(64 * var(--vw))));
+  }
   .py-page .py-do .py-photos,
   .py-page .py-main,
   .py-page .py-photo { min-width: 0; max-width: 100%; }
