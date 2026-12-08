@@ -56,3 +56,7 @@ section { background: #1f1d1c; }
 :host([data-intro='pending']) h1, :host([data-intro='pending']) .tagline { visibility: hidden; }
 .line-mask { display: block; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
 .line { display: block; }
+.stock-label { position: absolute; z-index: 4; top: 16px; left: 16px; max-width: calc(100% - 32px); padding: 5px 10px; border-radius: 999px; background: rgba(18, 16, 15, .78); color: #f8f4ee; font-family: var(--hero-font-sans), sans-serif; font-size: 12px; font-weight: 500; line-height: 1.3; pointer-events: none; }
+.stock-label.is-right { left: auto; right: 16px; }
+.thumbnails button { position: relative; }
+.thumbnails .stock-label { top: 4px; left: 4px; right: auto; max-width: calc(100% - 8px); padding: 2px 5px; font-size: 8px; }

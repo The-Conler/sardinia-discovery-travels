@@ -26,6 +26,18 @@ const slides = [
   }
 ];
 
+function stockPill(corner) {
+  const query = new URLSearchParams(location.search).get("lang");
+  let lang = query;
+  if (lang !== "it" && lang !== "en") {
+    try { lang = localStorage.getItem("sdt-site-lang"); } catch { lang = "en"; }
+  }
+  const pill = document.createElement("span");
+  pill.className = `stock-label${corner === "right" ? " is-right" : ""}`;
+  pill.textContent = lang === "it" ? "Foto stock, da sostituire" : "Stock photo, to be replaced";
+  return pill;
+}
+
 class CinematicHero extends HTMLElement {
   connectedCallback() {
     if (this.shadowRoot) return;
@@ -55,6 +67,7 @@ class CinematicHero extends HTMLElement {
       const media = document.createElement('div');
       media.className = 'media';
       media.style.backgroundImage = `url("${slide.image}")`;
+      media.append(stockPill("right"));
       panel.append(media);
       panel.style.zIndex = index === 0 ? '1' : '0';
       panel.style.clipPath = index === 0 ? 'inset(0 0 0 0%)' : 'inset(0 0 0 100%)';
@@ -68,7 +81,7 @@ class CinematicHero extends HTMLElement {
       img.src = slide.thumb;
       img.alt = slide.alt;
       img.width = 120; img.height = 80;
-      button.append(img);
+      button.append(img, stockPill("left"));
       button.addEventListener('click', () => this.select(index));
       strip.append(button);
     });
