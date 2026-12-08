@@ -79,6 +79,7 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           <div className="py-cards cols-3">
             {cards.map((card) => <ChoiceCard key={card.id} icon={<DateIcon name={card.id === "idea" ? "compass" : "calendar"} />} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
           </div>
+          {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
           {plan.flex === "flex" && <div className="py-dyn">
             <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
             <div className="py-cards py-flex cols-3">
@@ -88,11 +89,9 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
         </div>
       </>}
       side={<>
-        {plan.flex === "idea"
-          ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
-          : plan.flex === "fixed" && !single
-            ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-            : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+        {plan.flex !== "idea" && (plan.flex === "fixed" && !single
+          ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+          : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />)}
         <Summary
         className="is-fit"
         kicker={kicker}
