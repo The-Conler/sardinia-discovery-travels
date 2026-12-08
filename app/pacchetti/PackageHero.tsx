@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
+import { StockMark } from "../stock/StockLabel";
 import { HERO_FOCUS, PACKAGES } from "./packages";
 import type { SamplePackage } from "./packages";
 
@@ -247,6 +248,7 @@ export function PackageHero({
             <div key={pkg.slug} className={`pk-slidehero-bg${on ? " is-on" : ""}${on && reveal ? " is-reveal" : ""}${leave ? " is-leaving" : ""}`}>
               <div className="pk-slidehero-photo">
                 <img src={src} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                {on ? <StockMark src={src} corner="right" /> : null}
               </div>
             </div>
           );
@@ -308,6 +310,7 @@ export function PackageHero({
                 >
                   <span className="pk-slidehero-num">{pad(i + 1)}.</span>
                   <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                  <StockMark src={realPhoto(pkg)} />
                 </button>
               ))}
             </div>

@@ -7,7 +7,7 @@ import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 import { StockLabel } from "../stock/StockLabel";
-import { packageStock } from "../stock/slots";
+import { isStockPhoto, packageStock } from "../stock/slots";
 import { LifeRow } from "../LifeRow";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -143,7 +143,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
             <img key={src} src={src} alt="" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
-          {standIn ? <StockLabel /> : null}
+          {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="pkd-open-frame">
           <p className="pkd-crumb">
@@ -188,7 +188,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                 return (
                   <a key={other.slug} className="pkd-other" href={`/pacchetti/${other.slug}`}>
                     {src ? <img src={src} alt="" /> : null}
-                    {otherStock ? <StockLabel /> : null}
+                    {isStockPhoto(src) ? <StockLabel /> : null}
                     <span className="pkd-other-shade" aria-hidden="true" />
                     <span className="pkd-other-name">{other[lang].title}</span>
                     <span className="pkd-other-go" aria-hidden="true"><Icon name="arrow" /></span>
@@ -208,7 +208,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               {copy.days.map((day, index) => {
                 const parts = splitDay(day.title);
                 const thumb = slides.length ? slides[index % slides.length] : "";
-                const thumbIsStock = !photos.length && !!standIn;
                 return (
                   <button key={`${day.title}-${index}`} type="button" role="listitem" className={`pkd-glance-day${glance === index ? " is-on" : ""}`} aria-pressed={glance === index} onClick={() => setGlance(index)}>
                     <span className="pkd-glance-kicker">{t.day(index + 1)}</span>
@@ -216,7 +215,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                     {thumb ? (
                       <span className="pkd-glance-shot">
                         <img src={thumb} alt="" />
-                        {thumbIsStock ? <StockLabel /> : null}
+                        {isStockPhoto(thumb) ? <StockLabel /> : null}
                       </span>
                     ) : null}
                   </button>

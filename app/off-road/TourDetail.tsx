@@ -10,6 +10,7 @@ import { HIcon } from "../hotels/icons";
 import { scrollToEl } from "../hotels/ui";
 import { detailsFor, galleryFor, otherTours } from "./offRoadData";
 import type { GalleryItem, Tour } from "./offRoadData";
+import { StockMark } from "../stock/StockLabel";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 
@@ -154,6 +155,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
       <section className="ort-hero" aria-labelledby="ort-title">
         <div className="ort-hero-media" aria-hidden="true">
           <img className="ort-hero-img" src={t.img} alt="" decoding="async" fetchPriority="high" style={t.pos ? { objectPosition: t.pos } : undefined} />
+          <StockMark src={t.img} corner="right" />
           <div className="ort-hero-shade" />
         </div>
         <div className="ort-hero-inner">
@@ -274,6 +276,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
             {gallery.map((g, i) => (
               <button key={g.src} type="button" className="ort-shot" data-rv-item onClick={() => setShown(i)} aria-label={`Open photo ${i + 1} of ${gallery.length}: ${g.alt}`}>
                 <img src={g.src} alt="" loading="lazy" decoding="async" style={g.pos ? { objectPosition: g.pos } : undefined} />
+                <StockMark src={g.src} />
               </button>
             ))}
             {d.video && (
@@ -366,6 +369,7 @@ function Lightbox({ items, index, onIndex, onClose }: { items: GalleryItem[]; in
       </button>
       <figure className="ort-lb-fig">
         <img ref={imgRef} key={items[index].src} src={items[index].src} alt={items[index].alt} draggable={false} />
+        <StockMark src={items[index].src} corner="right" />
         <figcaption>
           {items[index].credit ? `Stock photo by ${items[index].credit!.author} on Pexels` : items[index].alt}
           <span>{index + 1} of {n}</span>

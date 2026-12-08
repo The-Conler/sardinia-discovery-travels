@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
+import { StockMark } from "../stock/StockLabel";
 import { THEMES, packagePrice, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 
@@ -54,6 +55,7 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
       <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
       <button type="button" className="north-lightbox-nav prev" onClick={(event) => { event.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
       <img className="north-lightbox-img" src={images[index]} alt="" onClick={(event) => event.stopPropagation()} />
+      <StockMark src={images[index]} corner="right" />
       <button type="button" className="north-lightbox-nav next" onClick={(event) => { event.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
     </div>,
@@ -147,6 +149,7 @@ export function PackageDrawer({
           <div className="nsp-carousel">
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`${slide + 1} / ${n}`}>
               {images.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+              <StockMark src={images[slide]} />
             </button>
             {n > 1 && <>
               <button type="button" className="nsp-arrow prev" onClick={() => step(-1)} aria-label="Previous photo"><Line name="left" /></button>

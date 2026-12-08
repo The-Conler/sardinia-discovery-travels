@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
 import { createPortal } from "react-dom";
+import { StockMark } from "./stock/StockLabel";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { MosaicReveal } from "./MosaicReveal";
@@ -973,6 +974,7 @@ export function HomeView() {
                   decoding="async"
                   fetchPriority="low"
                 />
+                <StockMark src="images/la-pelosa.png" />
               </div>
               <div className="info">
                 <div className="title">
@@ -1037,6 +1039,7 @@ export function HomeView() {
                 card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" ? (
                   <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : "/boat-tours"} key={card.title}>
                     <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
                       <p>{card.eyebrow}</p>
@@ -1047,6 +1050,7 @@ export function HomeView() {
                 ) : (
                   <article className="service-story-card" key={card.title}>
                     <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
                       <p>{card.eyebrow}</p>

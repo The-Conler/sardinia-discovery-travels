@@ -1,6 +1,7 @@
 // Reviews reused verbatim from the homepage block (public/google-reviews/reviews.js).
 // The homepage has no real Google reviews URL yet (GOOGLE_REVIEWS_URL = '#'); update both places together.
 import { LiquidArrowButton } from "./LiquidArrowButton";
+import { StockMark } from "../stock/StockLabel";
 
 const GOOGLE_REVIEWS_URL = "#";
 
@@ -40,6 +41,7 @@ const TextCard = ({ r }: { r: Review }) => (
 const PhotoCard = ({ r, img, alt }: { r: Review; img: string; alt: string }) => (
   <a className="brev-card brev-photo" href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">
     <img src={img} alt={alt} loading="lazy" />
+    <StockMark src={img} />
     <Who r={r} />
     <p>&ldquo;{r.quote}&rdquo;</p>
   </a>

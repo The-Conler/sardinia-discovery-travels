@@ -8,6 +8,7 @@ import { HIcon } from "../hotels/icons";
 import { Stepper, scrollToEl } from "../hotels/ui";
 import { AREAS, INCLUDED, PHOTO_CREDITS, TOUR_GROUPS, TOUR_KINDS, TOURS } from "./offRoadData";
 import type { Area, TourGroup, TourKind } from "./offRoadData";
+import { StockMark } from "../stock/StockLabel";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import type { SearchSnapshot } from "./OffRoadRequestForm";
@@ -175,6 +176,7 @@ export function OffRoadView() {
       <section className="ht-hero" aria-labelledby="ht-hero-title">
         <div className="ht-hero-media" aria-hidden="true">
           <img src="/off-road/hero-supramonte-track.webp" alt="" decoding="async" fetchPriority="high" />
+          <StockMark src="/off-road/hero-supramonte-track.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
         <div className="ht-hero-inner">
@@ -288,6 +290,7 @@ export function OffRoadView() {
                   onClick={() => pickArea(a.id)}
                 >
                   <img className="ht-area-img" src={a.img} alt="" loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
+                  <StockMark src={a.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">
                     <span className="ht-area-text">

@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { siteZoom } from "../../siteZoom";
 import { useSiteLang } from "../../siteLang";
 import { StockLabel } from "../../stock/StockLabel";
+import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
 
 type Experience = { title: string };
@@ -77,6 +78,7 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
       <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
       <button type="button" className="north-lightbox-nav prev" onClick={e => { e.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
       <img className="north-lightbox-img" src={images[index]} alt="" onClick={e => e.stopPropagation()} />
+      {isStockPhoto(images[index]) ? <StockLabel corner="right" /> : null}
       <button type="button" className="north-lightbox-nav next" onClick={e => { e.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
     </div>,
@@ -112,7 +114,7 @@ function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: Experience
   return (
     <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
-      {standIn ? <StockLabel /> : null}
+      {isStockPhoto(src) ? <StockLabel /> : null}
       <div className="north-split-shade" />
       {/* The whole card selects it; the heart sits above this button. */}
       <button type="button" className="north-split-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
@@ -199,12 +201,12 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
           {slides.length ? (
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`Open photo ${slide + 1} of ${slides.length}`}>
               {slides.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+              {isStockPhoto(slides[slide]) ? <StockLabel /> : null}
               {ghost && <img src={ghost} alt="" className="nsp-ghost" />}
             </button>
           ) : (
             <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>
           )}
-          {standIn ? <StockLabel /> : null}
           {n > 1 && <>
             <button type="button" className="nsp-arrow prev" onClick={() => step(-1)} aria-label="Previous photo"><Line name="left" /></button>
             <button type="button" className="nsp-arrow next" onClick={() => step(1)} aria-label="Next photo"><Line name="right" /></button>
@@ -237,7 +239,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {active === "notes" && <BulletList items={h.body.notes} />}
               {active === "gallery" && n > 0 && (
                 <div className="nsp-gallery">
-                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" /></button>)}
+                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
                 </div>
               )}
             </div>

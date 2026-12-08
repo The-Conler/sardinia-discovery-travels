@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { siteZoom } from "../../siteZoom";
+import { StockMark } from "../../stock/StockLabel";
 
 type Area = { name: string; label: string; text: string; image: string };
 
@@ -73,7 +74,7 @@ export function AreaGallery({ areas }: { areas: Area[] }) {
         <div className="north-gallery-track" ref={trackRef}>
           {areas.map((area, i) => (
             <figure className="north-polaroid" key={area.name} style={{ ["--rot" as string]: `${rotations[i % rotations.length]}deg` } as React.CSSProperties}>
-              <div className="north-polaroid-img"><img src={area.image} alt={area.name} loading="lazy" decoding="async" /></div>
+              <div className="north-polaroid-img"><img src={area.image} alt={area.name} loading="lazy" decoding="async" /><StockMark src={area.image} /></div>
               <figcaption><strong>{area.name}</strong></figcaption>
             </figure>
           ))}

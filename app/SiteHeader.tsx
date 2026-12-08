@@ -5,6 +5,7 @@ import { useLanguageMenu } from "./useLanguageMenu";
 import { readSiteLang, writeSiteLang } from "./siteLang";
 import { createPortal } from "react-dom";
 import type { CSSProperties } from "react";
+import { StockMark } from "./stock/StockLabel";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -378,7 +379,9 @@ export function SiteHeader() {
                     className={`explore-image-layer ${activeExplore === index ? "is-visible" : ""}`}
                     key={item.image}
                     style={{ backgroundImage: `url(${item.image})` }}
-                  />
+                  >
+                    <StockMark src={item.image} corner="right" />
+                  </div>
                 ))}
               </a>
             </div>
@@ -393,7 +396,9 @@ export function SiteHeader() {
                 const href = "href" in item && item.href ? item.href : item.title === "hotel" ? "/hotels" : item.title === "off road" ? "/off-road" : "/#experiences";
                 return (
                 <a className="experience-card" href={href} key={item.title}>
-                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }} />
+                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                    <StockMark src={item.image} />
+                  </span>
                   <span className="experience-card-title">{title}</span>
                   <small>{description}</small>
                 </a>
@@ -428,7 +433,9 @@ export function SiteHeader() {
                     className={`destination-image-layer ${activeDestination === index ? "is-visible" : ""}`}
                     key={item.image}
                     style={{ backgroundImage: `url(${item.image})` }}
-                  />
+                  >
+                    <StockMark src={item.image} corner="right" />
+                  </div>
                 ))}
               </div>
             </div>

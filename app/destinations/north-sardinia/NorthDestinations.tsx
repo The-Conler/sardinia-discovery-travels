@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { StockMark } from "../../stock/StockLabel";
 
 export type Destination = { name: string; line: string; image: string; href: string };
 
@@ -42,6 +43,7 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
     <section className="north-dest" aria-labelledby="areas-title">
       <div className="north-dest-bg" aria-hidden="true">
         <img src="/destinations/north/nd-bg.webp" alt="" loading="lazy" decoding="async" />
+        <StockMark src="/destinations/north/nd-bg.webp" corner="right" />
       </div>
       <div className="north-dest-head">
         <p className="north-dest-label">Coast, islands and inland</p>
@@ -54,6 +56,7 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
           {linked.map(item => (
             <a className="north-dest-card" href={item.href} key={item.name}>
               <img src={item.image} alt="" loading="lazy" decoding="async" />
+              <StockMark src={item.image} />
               <span className="north-dest-shade" aria-hidden="true" />
               <span className="north-dest-copy">
                 <strong>{item.name}</strong>

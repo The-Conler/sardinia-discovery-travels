@@ -77,3 +77,34 @@ export function planStock(id: string): string | null {
   const file = PLAN[id];
   return file ? `/images/stock/plan/${file}` : null;
 }
+
+/**
+ * Photos the client supplied with the quad tours (October 2026).
+ * Logos are not photographs. Every other picture is a downloaded stand-in
+ * or has no record that it was supplied, so it carries the stock label.
+ */
+const CLIENT_PHOTOS = new Set([
+  "/off-road/quad-the-mines.webp",
+  "/off-road/quad-red-sands.webp",
+  "/off-road/quad-villa-ginestra.webp",
+  "/about/claudio-alias.jpg",
+]);
+
+export function isStockPhoto(src: string | null | undefined): boolean {
+  if (!src) return false;
+  let path = src.trim();
+  if (/^https?:/i.test(path)) {
+    try {
+      const url = new URL(path);
+      if (/unsplash\.com|pexels\.com/i.test(url.hostname)) return true;
+      path = url.pathname;
+    } catch {
+      return true;
+    }
+  }
+  path = path.split("?")[0].split("#")[0];
+  if (path.startsWith("/sardinia-discovery-travels/")) path = path.slice("/sardinia-discovery-travels".length);
+  const file = path.split("/").pop() ?? "";
+  if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
+  return !CLIENT_PHOTOS.has(path);
+}

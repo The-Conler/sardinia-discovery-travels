@@ -6,7 +6,7 @@ import { PACKAGES, THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
 import { StockLabel } from "../stock/StockLabel";
-import { packageStock } from "../stock/slots";
+import { isStockPhoto, packageStock } from "../stock/slots";
 
 const THEME_ICON = {
   mare: "waves",
@@ -513,7 +513,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                   <div className={`pk-story-media${plain ? " is-neutral" : photo ? "" : " is-plain"}`}>
                     {photo ? <img className="pk-story-photo" src={photo} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
                     {photo ? <div className="pk-story-shade" aria-hidden="true" /> : null}
-                    {standIn ? <StockLabel /> : null}
+                    {isStockPhoto(photo || standIn) ? <StockLabel /> : null}
                     <p className="pk-story-chip">
                       <HIcon name={THEME_ICON[pkg.theme]} size={13} />
                       {theme?.[lang] ?? ""}

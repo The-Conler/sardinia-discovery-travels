@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useSiteLang } from "../siteLang";
+import { StockMark } from "../stock/StockLabel";
 
 /**
  * Placeholder bookable window. No office hours are defined in the repo.
@@ -178,6 +179,7 @@ export function ContactForm() {
     <div className="cf">
       <header className="cf-hero">
         <img src="/contact/sunset-hero-1200.webp" alt="" />
+        <StockMark src="/contact/sunset-hero-1200.webp" corner="right" />
         <div className="cf-hero-copy">
           <p className="cf-kicker">{t.kicker}</p>
           <h1>{t.title}</h1>

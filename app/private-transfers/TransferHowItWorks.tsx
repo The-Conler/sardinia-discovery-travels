@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StockMark } from "../stock/StockLabel";
 
 const journeys = [
   { label: "Airport → Hotel", steps: [
@@ -68,6 +69,7 @@ export function TransferHowItWorks() {
               {[...new Set(journeyImages.map(images => images[i]))].map(src => (
                 <img key={src} className={src === journeyImages[category][i] ? "is-current" : ""} src={src} alt="" loading="eager" decoding="async" />
               ))}
+              <StockMark src={journeyImages[category][i]} />
             </span>
             <span className="pt-hiw-num" aria-hidden="true">0{i + 1}</span>
             <span className="pt-hiw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{i === 0 && <rect x="3" y="4" width="18" height="18" rx="2" />}{i === 1 && <circle cx="12" cy="12" r="9" />}{i === 2 && <><circle cx="7" cy="17" r="2" /><circle cx="17" cy="17" r="2" /></>}{i === 3 && <path d="m12 3 9 4v5c0 5-9 9-9 9s-9-4-9-9V7Z" />}<path d={paths[i]} /></svg></span>

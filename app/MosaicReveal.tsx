@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { mosaicRevealScroll } from "./mosaicRevealScroll";
+import { StockMark } from "./stock/StockLabel";
 import "./mosaic-reveal.css";
 
 export type MosaicImg = { src: string; w: number; h: number; alt: string };
@@ -25,6 +26,7 @@ const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, botto
 const Tile = ({ img, eager }: { img: Img; eager?: boolean }) => (
   <div className="tile">
     <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+    <StockMark src={img.src} />
   </div>
 );
 
@@ -82,6 +84,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
             <Tile img={middleLeft} />
             <div className="tile featured" data-featured>
               <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} decoding="async" />
+              <StockMark src={featured.src} />
             </div>
             <Tile img={middleRight} />
           </div>

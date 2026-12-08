@@ -1,6 +1,7 @@
 "use client";
 
 import { FloatingActions } from "../FloatingActions";
+import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { BoatLocations } from "./BoatLocations";
@@ -51,6 +52,7 @@ export default function BoatToursPage() {
                   src="/experiences/boat-hero.jpg"
                   alt="Aerial view of a motor yacht crossing clear turquoise water"
                 />
+                <StockMark src="/experiences/boat-hero.jpg" corner="right" />
                 <div className="boat-hero-shade" />
                 <h1 id="boat-hero-title" className="boat-hero-coast">Discover the Sardinian Coast Line</h1>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useSiteLang } from "./siteLang";
+import { StockMark } from "./stock/StockLabel";
 
 export function SiteFooter() {
   const it = useSiteLang() === "it";
@@ -49,6 +50,7 @@ export function SiteFooter() {
             <p>© 2026 Sardinia Discovery Travels</p>
           </div>
 
+          <div className="site-footer-photo">
           <img
             className="site-footer-image"
             src="https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85"
@@ -56,6 +58,8 @@ export function SiteFooter() {
             loading="lazy"
             decoding="async"
           />
+          <StockMark src="https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85" corner="right" />
+          </div>
         </footer>
   );
 }

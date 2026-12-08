@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { WaitingOrb } from "./WaitingOrb";
+import { StockMark } from "../stock/StockLabel";
 
 // ---- Types & data (test values — easy to edit) ------------------------------
 type Place = { label: string; lat: number; lng: number };
@@ -278,6 +279,7 @@ export function TransferBooking() {
               {EXTRAS.map(e => (
                 <div key={e.id} className="pt-extra">
                   <img className="pt-extra-img" src={e.image} alt="" loading="lazy" />
+                  <StockMark src={e.image} />
                   <span className="pt-extra-label">{e.label}<small>+{eur(e.price)}</small></span>
                   <Stepper value={extras[e.id] || 0} min={0} onChange={n => setExtras(p => ({ ...p, [e.id]: n }))} />
                 </div>

@@ -6,7 +6,7 @@ import { BookingIco, BookingSteps } from "../destinations/north-sardinia/Booking
 import type { BookingStep } from "../destinations/north-sardinia/BookingSteps";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
-import { eventStock } from "../stock/slots";
+import { eventStock, isStockPhoto } from "../stock/slots";
 import { EVENTS, HERO_IMAGE, UI } from "./events";
 import type { IslandEvent, SeasonId } from "./events";
 
@@ -33,7 +33,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
       <div className="nsp-scroll">
         <div className={`nsp-carousel${src ? "" : " is-empty"}`}>
           {src ? <img src={src} alt="" /> : null}
-          {standIn ? <StockLabel /> : null}
+          {isStockPhoto(src) ? <StockLabel /> : null}
         </div>
         <h3 className="nsp-title">{copy.name}</h3>
         <p className="nsp-cat">{copy.season}</p>
@@ -83,6 +83,7 @@ export function EventsView() {
     mock: index === 0 && preview?.image && previewCopy ? (
       <div className="north-mock ev-step-preview">
         <img src={preview.image} alt="" />
+        {isStockPhoto(preview.image) ? <StockLabel /> : null}
         <div>
           <strong>{previewCopy.name}</strong>
           <span><BookingIco kind="pin" /> {previewCopy.place}</span>
@@ -128,6 +129,7 @@ export function EventsView() {
       <section className="ev-hero" aria-label={`${t.title[0]} ${t.title[1]}`}>
         <div className="ev-hero-media" aria-hidden="true">
           <img src={HERO_IMAGE} alt="" />
+          {isStockPhoto(HERO_IMAGE) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="ev-hero-shade" aria-hidden="true" />
         <div className="ev-hero-ui">
@@ -173,7 +175,7 @@ export function EventsView() {
               return (
                 <button type="button" className="ev-card" key={event.id} onClick={() => setOpenId(event.id)} aria-label={copy.name}>
                   {event.image || eventStock(event.id) ? <img src={event.image || eventStock(event.id) || ""} alt="" /> : null}
-                  {!event.image && eventStock(event.id) ? <StockLabel /> : null}
+                  {isStockPhoto(event.image || eventStock(event.id)) ? <StockLabel /> : null}
                   <span className="ev-card-shade" aria-hidden="true" />
                   <span className="ev-card-copy">
                     <span className="ev-card-num">{event.n}</span>

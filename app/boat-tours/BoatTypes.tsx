@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { siteZoom } from "../siteZoom";
+import { StockMark } from "../stock/StockLabel";
 
 // Line icons: paths from Lucide (https://lucide.dev), ISC licence
 const c = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
@@ -102,6 +103,7 @@ export function BoatTypes() {
               <div className="boatfleet-pair" key={b.name} ref={i === 0 ? firstPair : undefined} aria-hidden={i !== index}>
                 <div className="boatfleet-photo">
                   <img src={b.img} alt={b.alt} draggable={false} loading="lazy" />
+                  <StockMark src={b.img} />
                 </div>
                 <article className="boatfleet-text">
                   <p className="boatfleet-kicker">{b.name}</p>

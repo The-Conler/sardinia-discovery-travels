@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent, ReactNode } from "react";
+import { StockMark } from "../stock/StockLabel";
 
 function ArrowIcon() {
   return (
@@ -177,6 +178,7 @@ export function AboutView() {
             decoding="async"
             fetchPriority="high"
           />
+          <StockMark src="/about/hero.webp" corner="right" />
           <div className="ab-hero-shade" />
         </div>
         <div className="ab-hero-copy">
@@ -250,6 +252,7 @@ export function AboutView() {
           </div>
           <figure className="ab-founder-side" aria-hidden="true">
             <img src="/experiences/mosaic/tl-goloritze-cove.webp" alt="" loading="lazy" decoding="async" />
+            <StockMark src="/experiences/mosaic/tl-goloritze-cove.webp" />
           </figure>
         </div>
         <div className="ab-inner ab-who-more">
@@ -276,7 +279,7 @@ export function AboutView() {
           <div className="ab-grid ab-grid--trips">
             {travelers.map((item) => (
               <a className="ab-trip" href={item.href} key={item.title}>
-                <span className="ab-trip-media" aria-hidden="true"><img className="ab-trip-img" src={item.img} alt="" loading="lazy" decoding="async" style={"pos" in item && item.pos ? { objectPosition: item.pos } : undefined} /></span>
+                <span className="ab-trip-media" aria-hidden="true"><img className="ab-trip-img" src={item.img} alt="" loading="lazy" decoding="async" style={"pos" in item && item.pos ? { objectPosition: item.pos } : undefined} /><StockMark src={item.img} /></span>
                 <span className="ab-trip-icon">{item.icon}</span>
                 <span className="ab-trip-copy">
                   <h3>{item.title}</h3>
@@ -314,6 +317,7 @@ export function AboutView() {
           <div className="ab-cta">
             <div className="ab-cta-media" aria-hidden="true">
               <img src="/menu/cliffs-dusk.webp" alt="" loading="lazy" decoding="async" />
+              <StockMark src="/menu/cliffs-dusk.webp" corner="right" />
             </div>
             <p className="ab-kicker">Plan with Claudio</p>
             <h2 id="ab-cta-title" className="ab-title">

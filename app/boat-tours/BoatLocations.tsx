@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { StockMark } from "../stock/StockLabel";
 import type { KeyboardEvent, PointerEvent } from "react";
 
 const P = "/experiences/boat-locations/";
@@ -64,6 +65,7 @@ export function BoatLocations() {
             draggable={false}
           />
         ))}
+        {slides[index] ? <StockMark src={slides[index].img} corner="right" /> : null}
         <div className="boat-loc-shade" aria-hidden="true" />
 
         <p className="boat-loc-count" aria-live="polite">

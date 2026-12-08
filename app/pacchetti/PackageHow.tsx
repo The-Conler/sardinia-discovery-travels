@@ -5,6 +5,7 @@ import type { BookingIcon, BookingStep } from "../destinations/north-sardinia/Bo
 import type { SiteLang } from "../siteLang";
 import { PK } from "./copy";
 import { THEMES, packageBySlug, packagePrice } from "./packages";
+import { StockMark } from "../stock/StockLabel";
 
 /** An example trip that has a published from-price, shown on the cards as "from … per person". */
 const SAMPLE = "esempio-supramonte";
@@ -37,6 +38,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       mock: (
         <a className="pk-step-pack" href={`/pacchetti/${pkg.slug}`}>
           <img src={pkg.images[0]} alt="" />
+          <StockMark src={pkg.images[0]} />
           <span className="pk-step-pack-copy">
             <strong>{copy.title}</strong>
             <span className="pk-step-pack-sub">{theme}</span>

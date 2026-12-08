@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent } from "react";
 import { HIcon } from "../hotels/icons";
+import { StockMark } from "../stock/StockLabel";
 import { barValue, cardFacts, tourHref } from "./offRoadData";
 import type { Tour } from "./offRoadData";
 
@@ -70,6 +71,7 @@ export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour
   return (
     <article ref={ref} className="ht-card or-card" role={role} aria-label={t.name} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
       <img className="ht-card-img" src={t.img} alt="" loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
+      <StockMark src={t.img} />
       <div className="ht-card-shade" aria-hidden="true" />
       <div className="or-card-top">
         {t.book ? (

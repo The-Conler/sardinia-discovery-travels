@@ -4,6 +4,7 @@ import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
 import { BookingSteps } from "./north-sardinia/BookingSteps";
 import { RegionHighlights } from "./RegionHighlights";
+import { StockMark } from "../stock/StockLabel";
 import "./north-sardinia/north-sardinia.css";
 
 export function RegionPage({
@@ -30,6 +31,7 @@ export function RegionPage({
           <section className="north-discovery north-discovery--hero" aria-labelledby={titleId}>
             <div className="north-hero-bg" aria-hidden="true">
               <img src={image} alt="" fetchPriority="high" decoding="async" />
+              <StockMark src={image} corner="right" />
             </div>
             <div className="north-discovery-content">
               <RegionHighlights

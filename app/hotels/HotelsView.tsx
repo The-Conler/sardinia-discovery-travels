@@ -6,6 +6,7 @@ import { HIcon } from "./icons";
 import { Stepper, scrollToEl } from "./ui";
 import { AREAS, AMENITY_LABEL, STAY_TYPES, STAYS } from "./hotelsData";
 import type { Area, StayType } from "./hotelsData";
+import { StockMark } from "../stock/StockLabel";
 import { HotelRequestForm } from "./HotelRequestForm";
 import type { SearchSnapshot } from "./HotelRequestForm";
 
@@ -191,6 +192,7 @@ export function HotelsView() {
       <section className="ht-hero" aria-labelledby="ht-hero-title">
         <div className="ht-hero-media" aria-hidden="true">
           <img src="/hotels/hero-beach-terrace.webp" alt="" decoding="async" fetchPriority="high" />
+          <StockMark src="/hotels/hero-beach-terrace.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
         <div className="ht-hero-inner">
@@ -316,6 +318,7 @@ export function HotelsView() {
                   onClick={() => pickArea(a.id)}
                 >
                   <img className="ht-area-img" src={a.img} alt="" loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
+                  <StockMark src={a.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">
                     <span className="ht-area-text">
@@ -377,6 +380,7 @@ export function HotelsView() {
             {visible.map((s) => (
               <article className="ht-card" role="listitem" key={s.id} aria-label={s.name}>
                 <img className="ht-card-img" src={s.img} alt="" loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
+                <StockMark src={s.img} />
                 <div className="ht-card-shade" aria-hidden="true" />
                 <div className="ht-card-top">
                   <button

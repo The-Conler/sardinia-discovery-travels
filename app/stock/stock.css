@@ -17,6 +17,14 @@
   pointer-events: none;
 }
 
+.stock-label.is-right { left: auto; right: 12px; }
+.site-footer-photo { position: relative; }
+.explore-image-layer:not(.is-visible) .stock-label,
+.destination-image-layer:not(.is-visible) .stock-label { visibility: hidden; }
+.pk-slidehero-thumbs button { position: relative; }
+.pk-slidehero-thumbs .stock-label { top: 2px; left: 2px; max-width: calc(100% - 4px); padding: 1px 4px; font-size: 8px; }
+.home_about_wrapper .image { position: relative; }
+
 @media (min-width: 1024px) {
   .stock-label {
     top: calc(12 * var(--pu, 1px));
@@ -25,4 +33,5 @@
     padding: calc(5 * var(--pu, 1px)) calc(10 * var(--pu, 1px));
     font-size: calc(12 * var(--pu, 1px));
   }
+  .stock-label.is-right { left: auto; right: calc(12 * var(--pu, 1px)); }
 }

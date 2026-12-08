@@ -1,3 +1,5 @@
+import { StockMark } from "../../stock/StockLabel";
+
 type Panel = { tag: string; mode: "air" | "sea"; title: string; text: string; image: string };
 
 function ModeIcon({ mode }: { mode: "air" | "sea" }) {
@@ -26,6 +28,7 @@ export function ArrivalPanels({ items }: { items: Panel[] }) {
       {items.map((it) => (
         <article className="north-panel" key={it.title} aria-label={it.title}>
           <img src={it.image} alt="" loading="lazy" decoding="async" />
+          <StockMark src={it.image} />
           <div className="north-panel-overlay" />
           <div className="north-panel-copy">
             <span className="north-panel-tag"><ModeIcon mode={it.mode} /> {it.tag}</span>
