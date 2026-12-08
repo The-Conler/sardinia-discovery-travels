@@ -591,7 +591,12 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-dyn { margin-top: calc(8 * var(--pu, 1px)); }
 
   .py-when, .py-when.has-cal { display: flex; flex-direction: column; align-items: stretch; gap: calc(8 * var(--pu, 1px)); }
-  .py-when-main, .py-when .py-cal { width: 100%; min-width: 0; max-width: none; }
+  .py-when .py-flex .py-card { display: flex; align-items: center; min-height: calc(52 * var(--pu, 1px)); padding: calc(10 * var(--pu, 1px)) calc(36 * var(--pu, 1px)) calc(10 * var(--pu, 1px)) calc(14 * var(--pu, 1px)); }
+  .py-when .py-flex .py-mark { top: 50%; transform: translateY(-50%); }
+  .py-side .py-cal, .py-side .py-months { flex: 0 0 auto; width: 100%; }
+  .py-side .py-cal { padding: calc(10 * var(--pu, 1px)) calc(12 * var(--pu, 1px)); }
+  .py-side .py-cal-grid button { height: calc(26 * var(--pu, 1px)); font-size: calc(13 * var(--pu, 1px)); }
+  .py-budget .py-budget-split .py-chips { flex-wrap: wrap; }
 
   .py-cal { padding: calc(12 * var(--pu, 1px)); border-radius: calc(16 * var(--pu, 1px)); }
   .py-cal-bar { margin-bottom: calc(6 * var(--pu, 1px)); }
@@ -742,7 +747,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-field-box input, .py-budget .py-fields input { height: calc(28 * var(--pu, 1px)); }
   .py-how .py-card.has-icon { min-height: calc(84 * var(--pu, 1px)); }
   .py-how-q h2 { font-size: calc(22 * var(--pu, 1px)); }
-  .py-when .py-cal-grid button { height: calc(22 * var(--pu, 1px)); }
+  .py-side .py-cal-grid button { height: calc(20 * var(--pu, 1px)); }
+  .py-when .py-card.has-icon { min-height: calc(96 * var(--pu, 1px)); }
+  .py-when .py-flex .py-card { min-height: calc(40 * var(--pu, 1px)); }
   .py-do .py-group { margin: calc(6 * var(--pu, 1px)) 0 calc(4 * var(--pu, 1px)); }
 }
 

@@ -81,18 +81,18 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           </div>
           {plan.flex === "flex" && <div className="py-dyn">
             <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
-            <div className="py-cards cols-3">
+            <div className="py-cards py-flex cols-3">
               {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
             </div>
           </div>}
-          {plan.flex === "idea"
-            ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
-            : plan.flex === "fixed" && !single
-              ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-              : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
         </div>
       </>}
       side={<>
+        {plan.flex === "idea"
+          ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
+          : plan.flex === "fixed" && !single
+            ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+            : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
         <Summary
         className="is-fit"
         kicker={kicker}
@@ -638,10 +638,10 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "La tua richiesta" : "Your request"}
         rows={[
-          { icon: <BudgetIcon id="person" />, label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
-          { icon: <BudgetIcon id="stay" />, label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
-          { icon: <BudgetIcon id="none" />, label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
-          { icon: <BudgetIcon id="email" />, label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
+          { icon: <BudgetIcon id="coins" />, label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
+          { icon: <BudgetIcon id="gift" />, label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
+          { icon: <BudgetIcon id="cal" />, label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
+          { icon: <BudgetIcon id="chat" />, label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
         ]}
         note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."}
       />}
@@ -664,6 +664,10 @@ function BudgetIcon({ id }: { id: string }) {
   if (id === "phone" || id === "whatsapp") return <svg {...p}><path d="M8 4h3l1 4-2 1a12 12 0 0 0 5 5l1-2 4 1v3a2 2 0 0 1-2 2A14 14 0 0 1 6 6a2 2 0 0 1 2-2Z" /></svg>;
   if (id === "name") return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 17.8V19" /></svg>;
   if (id === "country") return <svg {...p}><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="12" cy="11" r="1.6" /></svg>;
+  if (id === "coins") return <svg {...p}><ellipse cx="12" cy="7" rx="7" ry="2.4" /><path d="M5 7v4c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V7" /><path d="M5 11v4c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4v-4" /></svg>;
+  if (id === "gift") return <svg {...p}><rect x="4" y="10" width="16" height="9" rx="1.5" /><path d="M4 14h16M12 10v9M12 10c-2-3-5-3-5 0h5c2-3 5-3 5 0h-5" /></svg>;
+  if (id === "cal") return <svg {...p}><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M8 3.5V7M16 3.5V7M3.5 10h17" /></svg>;
+  if (id === "chat") return <svg {...p}><path d="M6 17.5 4 20v-4.2A7.5 7.5 0 1 1 12 19.5H6Z" /></svg>;
   return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 17.8V19" /></svg>;
 }
 
