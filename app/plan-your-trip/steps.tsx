@@ -240,6 +240,7 @@ function StayIcon({ id }: { id: string }) {
   if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
   if (id === "hs_pool") return <svg {...p}><path d="M4 16c1.5-1.2 2.5-1.2 4 0s2.5 1.2 4 0 2.5-1.2 4 0 2.5 1.2 4 0" /></svg>;
   if (id === "hs_pets") return <svg {...p}><circle cx="6.5" cy="9" r="1.4" /><circle cx="10" cy="6.5" r="1.4" /><circle cx="14" cy="6.5" r="1.4" /><circle cx="17.5" cy="9" r="1.4" /><path d="M8.2 14c.6-1.5 2-2.4 3.8-2.4s3.2.9 3.8 2.4c.4 1.2.2 2.8-1.3 3.8-1 .6-1.6.8-2.5.8s-1.5-.2-2.5-.8c-1.5-1-1.7-2.6-1.3-3.8Z" /></svg>;
+  if (id === "rooms") return <svg {...p}><rect x="4" y="8" width="16" height="11" rx="1.5" /><path d="M4 13h16M8 8V6h8v2" /></svg>;
   return <svg {...p}><path d="M4 11 12 4l8 7" /><path d="M7 10.5V19h10v-8.5" /></svg>;
 }
 
@@ -264,10 +265,10 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
           </div>
         </>}
       </div>}
-      side={<Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
-        { label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
-        { label: it ? "Camere" : "Rooms", value: plan.rooms || blank },
-        { label: it ? "Preferenze" : "Wishes", value: joinLabels(plan.wishes, WISHES, lang, blank) },
+      side={<Summary className="is-fit is-icons" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+        { icon: <StayIcon id="hotel" />, label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
+        { icon: <StayIcon id="rooms" />, label: it ? "Camere" : "Rooms", value: plan.rooms || blank },
+        { icon: <StayIcon id="hs_pets" />, label: it ? "Preferenze" : "Wishes", value: joinLabels(plan.wishes, WISHES, lang, blank) },
       ]} />}
     />
   );
@@ -368,13 +369,13 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
       </div>
       </div>}
       side={<Summary
-        className="is-fit"
+        className="is-fit is-icons"
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "Quello che vuoi fare." : "What you want to do."}
         rows={[
-          { label: it ? "Interessi" : "Interests", value: interestNames.join(", ") || blank },
-          { label: it ? "Dettagli" : "Details", value: detailNames.join(", ") || blank },
-          { label: it ? "Zone" : "Areas", value: joinLabels(plan.areas, AREAS, lang, blank) },
+          { icon: <DoIcon name="cultura" />, label: it ? "Interessi" : "Interests", value: interestNames.join(", ") || blank },
+          { icon: <DoIcon name="sport" />, label: it ? "Dettagli" : "Details", value: detailNames.join(", ") || blank },
+          { icon: <DoIcon name="mare" />, label: it ? "Zone" : "Areas", value: joinLabels(plan.areas, AREAS, lang, blank) },
         ]}
         note={it ? "Useremo queste scelte per proporti esperienze in linea." : "We'll use these choices to suggest experiences that fit."}
       />}
