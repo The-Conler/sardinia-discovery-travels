@@ -15,8 +15,25 @@ const GROUP_ORDER = [
   { en: "Adventure", it: "Avventura" },
 ];
 
+function slug(title: string) {
+  return title.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || "experience";
+}
+
+/** Stable id from the English title at the same index, so a language change keeps the basket item. */
 export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
-  return regions[region]?.[lang] ?? [];
+  const list = regions[region]?.[lang] ?? [];
+  const en = regions[region]?.en ?? list;
+  const used = new Set<string>();
+  return list.map((card, i) => {
+    let id = `${region}--${slug(en[i]?.title || card.title)}`;
+    if (used.has(id)) id = `${id}-${i + 1}`;
+    used.add(id);
+    return { ...card, id };
+  });
+}
+
+export function regionIds() {
+  return Object.keys(regions);
 }
 
 export function groupsFor(cards: ExperienceCard[]) {

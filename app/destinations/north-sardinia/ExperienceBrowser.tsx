@@ -6,6 +6,8 @@ import { useSiteLang } from "../../siteLang";
 import { StockLabel } from "../../stock/StockLabel";
 import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
+import { toggleBasket, useBasket } from "../../basket/store";
+import { basketCopy } from "../../basket/copy";
 
 type Experience = { title: string };
 export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
@@ -23,6 +25,7 @@ export type DetailBody = {
   other: { label: string; value: string }[];
 };
 export type ExperienceCard = {
+  id?: string;
   title: string;
   category: string;
   image: string | null;
@@ -59,6 +62,24 @@ function HeartIcon() {
   return (
     <svg className="north-heart-icon" viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  );
+}
+
+function BagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
+function BagCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
     </svg>
   );
 }
@@ -107,8 +128,9 @@ function Line({ name, className }: { name: LineName; className?: string }) {
   }
 }
 
-function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: ExperienceCard; active: boolean; saved: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void }) {
+function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggleBasket }: { h: ExperienceCard; active: boolean; saved: boolean; inBasket: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void; onToggleBasket: () => void }) {
   const lang = useSiteLang();
+  const tip = basketCopy(lang);
   const standIn = h.image ? null : experienceStock(h.title);
   const src = h.image || standIn;
   return (
@@ -116,12 +138,17 @@ function SplitCard({ h, active, saved, onSelect, onToggleSave }: { h: Experience
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
       {isStockPhoto(src) ? <StockLabel /> : null}
       <div className="north-split-shade" />
-      {/* The whole card selects it; the heart sits above this button. */}
+      {/* The whole card selects it; the heart and bag sit above this button. */}
       <button type="button" className="north-split-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
       <span className="north-hot-tag"><CatIcon name={h.category} /> {h.category}</span>
-      <button type="button" className={`north-hot-heart${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={() => onToggleSave(h.title)}>
-        <HeartIcon />
-      </button>
+      <div className="north-card-tools">
+        <button type="button" className={`north-hot-heart${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={(e) => { e.stopPropagation(); onToggleSave(h.title); }}>
+          <HeartIcon />
+        </button>
+        <button type="button" className={`north-hot-bag${inBasket ? " is-in" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} data-tip={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
+          {inBasket ? <BagCheck /> : <BagIcon />}
+        </button>
+      </div>
       <div className="north-split-copy">
         <h3>{h.title}</h3>
       </div>
@@ -358,6 +385,8 @@ export function ExperienceBrowser({ experiences, highlights, heading }: { experi
   const [category, setCategory] = useState("Highlights");
   const isHighlights = category === "Highlights";
   // "Highlights" shows every card in data order; a category pill shows that group.
+  const basket = useBasket();
+  const inBasket = new Set(basket.map((line) => line.id));
   const listFor = (cat: string) => (cat === "Highlights" ? highlights : highlights.filter(h => h.category === cat));
   const visible = listFor(category);
   const count = visible.length;
@@ -550,7 +579,7 @@ export function ExperienceBrowser({ experiences, highlights, heading }: { experi
       <div className="north-split-left">
         <div className="north-split-left-inner">
           <div className="north-split-list" ref={listRef} key={category}>
-            {visible.map(h => <SplitCard key={h.title} h={h} active={(paneOpen || sheetOpen) && selected?.title === h.title} saved={saved.includes(h.title)} onSelect={selectCard} onToggleSave={toggleSave} />)}
+            {visible.map(h => <SplitCard key={h.title} h={h} active={(paneOpen || sheetOpen) && selected?.title === h.title} saved={saved.includes(h.title)} inBasket={!!h.id && inBasket.has(h.id)} onSelect={selectCard} onToggleSave={toggleSave} onToggleBasket={() => { if (h.id) toggleBasket(h.id); }} />)}
           </div>
         </div>
       </div>

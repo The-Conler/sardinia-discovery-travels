@@ -192,8 +192,8 @@ export function rentalCarRequest(d: ContactData) {
   };
 }
 
-export async function submitContactRequest(data: ContactData): Promise<{ ok: true; summary: string }> {
-  const summary = buildSummaryText(data);
+export async function submitContactRequest(data: ContactData, summaryOverride?: string): Promise<{ ok: true; summary: string }> {
+  const summary = summaryOverride || buildSummaryText(data);
   const rental = rentalCarRequest(data);
   console.log("[contact] Request summary (email delivery not connected yet):\n\n" + summary);
   if (rental) console.log("[contact] payload.rentalCarRequest", rental);
