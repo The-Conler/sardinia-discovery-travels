@@ -1194,27 +1194,118 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-kind-row { width: 100%; max-width: none; margin-inline: 0; justify-content: stretch; }
   .py-page .py-kind-card { flex: 1 1 0; max-width: none; }
   .py-page .py-kind-note { justify-content: flex-start; }
-  .py-page .ct-stage:not(.is-kind):has(.py-when) { grid-template-rows: auto auto auto; align-content: start; }
+  /* Step 2 only: 60 / 35 columns, calendar stays a compact left-aligned block. */
+  .py-page .ct-stage:not(.is-kind):has(.py-when) {
+    grid-template-columns: minmax(0, 60fr) minmax(0, 35fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 5%;
+    align-content: start;
+  }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-main { height: auto; flex: none; }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-count { margin-bottom: calc(12px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-sub {
+    margin-top: calc(12px / var(--site-zoom));
+    margin-bottom: calc(18px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when { margin-top: 0; gap: calc(20px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: calc(16px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards > .py-card.has-icon {
+    height: 100%;
+    min-height: calc(112px / var(--site-zoom));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards > .py-card .py-card-icon {
+    width: calc(22px / var(--site-zoom));
+    height: calc(22px / var(--site-zoom));
+    margin-bottom: calc(12px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards > .py-card .py-mark {
+    top: calc(16px / var(--site-zoom));
+    right: calc(16px / var(--site-zoom));
+    width: calc(22px / var(--site-zoom));
+    height: calc(22px / var(--site-zoom));
+  }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-split-body,
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-split,
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side { display: contents; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
     grid-column: 1;
     grid-row: 3;
+    justify-self: start;
     align-self: start;
+    box-sizing: border-box;
+    width: calc(440px / var(--site-zoom));
+    max-width: 100%;
+    margin: calc(8px / var(--site-zoom)) 0 0;
+    padding: calc(10px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar strong { text-align: center; }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-week,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: calc(4px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-grid button,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-grid > span {
+    aspect-ratio: 1;
     width: 100%;
-    max-width: none;
-    margin: 16px 0 0;
+    height: auto;
+    min-height: 0;
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-sum {
     grid-column: 2;
     grid-row: 1 / span 3;
     align-self: start;
+    justify-self: stretch;
     width: auto;
     margin: 0;
-    border-left: 1px solid rgba(248, 244, 238, .16);
-    padding-left: 22px;
+    border-left: 0;
+    padding: calc(22px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-sum li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: calc(16px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-sum li strong { margin-left: auto; text-align: right; }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-count { margin-bottom: calc(4px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-sub { margin-top: calc(6px / var(--site-zoom)); margin-bottom: calc(8px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards > .py-card.has-icon {
+    min-height: 0;
+    padding: calc(10px / var(--site-zoom)) calc(12px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-card-icon { margin-bottom: calc(6px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
+    width: calc(420px / var(--site-zoom));
+    margin-top: calc(8px / var(--site-zoom));
+    padding: calc(6px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar { margin-bottom: calc(2px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar button {
+    width: calc(22px / var(--site-zoom));
+    height: calc(22px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-week,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-grid {
+    width: 74%;
+    margin-inline: auto;
+    gap: calc(2px / var(--site-zoom));
   }
 }
 @media (max-width: 1023px) {
