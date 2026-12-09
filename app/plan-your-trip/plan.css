@@ -1743,3 +1743,64 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 @media (max-width: 1023px) {
   .py-page .ct-stage:not(.is-kind) .py-how-grid { grid-template-columns: 1fr; }
 }
+.py-page:has(.py-food) .ct-wizard { overflow-x: hidden; overflow-y: auto; }
+.py-page .ct-stage:has(.py-food) { grid-template-columns: minmax(0, 1fr); }
+.py-page .ct-stage:has(.py-food) .py-side { display: none; }
+.py-page .py-food { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; flex: 0 0 auto; width: 100%; padding-bottom: 0; gap: calc(20px / var(--site-zoom, 1)); }
+.py-page .py-food-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(24px / var(--site-zoom, 1)); align-items: start; }
+.py-page .py-food-col { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.py-page .py-food .py-group { margin: calc(20px / var(--site-zoom, 1)) 0 calc(6px / var(--site-zoom, 1)); }
+.py-page .py-food-col > .py-group:first-child { margin-top: 0; }
+.py-page .py-food-hint { margin: 0 0 calc(12px / var(--site-zoom, 1)); color: rgba(248, 244, 238, .62); font-size: calc(14px / var(--site-zoom, 1)); }
+.py-page .py-food-diets { display: grid; grid-template-columns: 1fr 1fr; gap: calc(16px / var(--site-zoom, 1)); width: 100%; height: auto; flex: none; }
+.py-page .py-food-diets .py-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  height: auto;
+  min-height: calc(108px / var(--site-zoom, 1));
+  max-height: none;
+  margin: 0;
+  padding: calc(16px / var(--site-zoom, 1)) calc(40px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1));
+  border-radius: calc(14px / var(--site-zoom, 1));
+}
+.py-page .py-food-diets .py-card-icon { position: static; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); margin: 0 0 auto; order: 0; }
+.py-page .py-food-diets .py-card-title { margin: calc(12px / var(--site-zoom, 1)) 0 0; white-space: normal; line-height: 1.25; font-size: calc(16px / var(--site-zoom, 1)); order: 0; }
+.py-page .py-food-diets .py-mark { position: absolute; top: calc(14px / var(--site-zoom, 1)); right: calc(14px / var(--site-zoom, 1)); margin: 0; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); }
+.py-page .py-food-allergy {
+  width: 100%;
+  min-height: calc(120px / var(--site-zoom, 1));
+  height: calc(120px / var(--site-zoom, 1));
+  margin: 0;
+  padding: calc(14px / var(--site-zoom, 1));
+  resize: vertical;
+  border-radius: calc(14px / var(--site-zoom, 1));
+}
+.py-page .py-food-cuisine { display: flex; flex-direction: column; gap: calc(10px / var(--site-zoom, 1)); width: 100%; height: auto; flex: none; }
+.py-page .py-food-cuisine .py-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(12px / var(--site-zoom, 1));
+  width: 100%;
+  height: auto;
+  min-height: calc(52px / var(--site-zoom, 1));
+  max-height: none;
+  margin: 0;
+  padding: calc(10px / var(--site-zoom, 1)) calc(14px / var(--site-zoom, 1));
+  border-radius: calc(14px / var(--site-zoom, 1));
+}
+.py-page .py-food-cuisine .py-card-icon { position: static; width: calc(20px / var(--site-zoom, 1)); height: calc(20px / var(--site-zoom, 1)); margin: 0; flex: none; order: 0; }
+.py-page .py-food-cuisine .py-card-title { margin: 0; white-space: normal; font-size: calc(16px / var(--site-zoom, 1)); order: 0; }
+.py-page .py-food-cuisine .py-mark { position: static; margin-left: auto; flex: none; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); order: 0; }
+.py-page .py-sum.is-band { min-height: 0; height: auto; width: 100%; margin: 0; flex: none; }
+.py-page .py-sum.is-band .py-sum-title { display: none; }
+.py-page .py-sum.is-band ul { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(16px / var(--site-zoom, 1)); margin: calc(12px / var(--site-zoom, 1)) 0 0; }
+.py-page .py-sum.is-band li { display: flex; flex-direction: column; align-items: flex-start; gap: calc(4px / var(--site-zoom, 1)); min-width: 0; }
+.py-page .py-sum.is-band li span { color: rgba(248, 244, 238, .55); font-size: calc(13px / var(--site-zoom, 1)); }
+.py-page .py-sum.is-band li strong { margin: 0; text-align: left; white-space: normal; overflow: visible; max-width: none; font-size: calc(16px / var(--site-zoom, 1)); font-weight: 500; }
+@media (max-width: 1023px) {
+  .py-page .py-food-cols, .py-page .py-sum.is-band ul { grid-template-columns: 1fr; }
+}

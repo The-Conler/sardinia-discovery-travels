@@ -585,25 +585,32 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
     <Split
       main={<div className="py-food">
         <Head title={it ? "Preferenze alimentari" : "Food preferences"} sub={it ? "Raccontaci i tuoi gusti e le tue eventuali esigenze alimentari." : "Tell us your tastes and any dietary needs."} />
-        <GroupLabel>{it ? "Esigenze alimentari" : "Dietary needs"}</GroupLabel>
-        <div className="py-cards py-food-diets cols-4">
-          {DIETS.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
+        <div className="py-food-cols">
+          <div className="py-food-col">
+            <GroupLabel>{it ? "Esigenze alimentari" : "Dietary requirements"}</GroupLabel>
+            <p className="py-food-hint">{it ? "Indica eventuali esigenze alimentari." : "Select any dietary needs."}</p>
+            <div className="py-cards py-food-diets">
+              {DIETS.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
+            </div>
+            <GroupLabel>{it ? "Allergie alimentari" : "Food allergies"}</GroupLabel>
+            <textarea className="py-notes py-food-allergy" rows={4} value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "Please specify any food allergies..."} onChange={(e) => patch({ allergies: e.target.value })} />
+            <p className="py-food-hint">{it ? "Lascia vuoto se non hai nulla da indicare." : "Leave blank if you have nothing to specify."}</p>
+          </div>
+          <div className="py-food-col">
+            <GroupLabel>{it ? "Cucina preferita" : "Preferred cuisine"}</GroupLabel>
+            <p className="py-food-hint">{it ? "Cosa ti piacerebbe vivere?" : "What would you like to experience?"}</p>
+            <div className="py-cards py-food-cuisine">
+              {CUISINE.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
+            </div>
+          </div>
         </div>
-        <GroupLabel>{it ? "Allergie" : "Allergies"}</GroupLabel>
-        <label className="py-allergy">
-          <span className="py-search" aria-hidden="true"><FoodIcon id="search" /></span>
-          <input value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "List any food allergies"} onChange={(e) => patch({ allergies: e.target.value })} />
-        </label>
-        <GroupLabel>{it ? "Cucina preferita" : "Preferred cuisine"}</GroupLabel>
-        <div className="py-cards py-food-cuisine cols-3">
-          {CUISINE.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
-        </div>
+        <Summary className="is-band" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title="" rows={[
+          { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
+          { label: it ? "Allergie" : "Allergies", value: plan.allergies.trim() || empty },
+          { label: it ? "Cucina preferita" : "Preferred cuisine", value: joinLabels(plan.cuisine, CUISINE, lang, empty) },
+        ]} />
       </div>}
-      side={<Summary className="is-fit is-icons" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title={it ? "Le tue preferenze a tavola." : "Your preferences at the table."} rows={[
-        { icon: <FoodIcon id="diet_veg" />, label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
-        { icon: <FoodIcon id="diet_gf" />, label: it ? "Allergie" : "Allergies", value: plan.allergies.trim() || empty },
-        { icon: <FoodIcon id="cu_gourmet" />, label: it ? "Cucina preferita" : "Preferred cuisine", value: joinLabels(plan.cuisine, CUISINE, lang, empty) },
-      ]} />}
+      side={null}
     />
   );
 }
