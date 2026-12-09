@@ -704,7 +704,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
                 {OCCASIONS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })} />)}
               </div>
               <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
-              <textarea className="py-notes" rows={3} value={plan.notes} placeholder={it ? "Aggiungi altri dettagli, preferenze o richieste particolari…" : "Add any other details, preferences or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
+              <textarea className="py-notes" rows={2} value={plan.notes} placeholder={it ? "Aggiungi altri dettagli, preferenze o richieste particolari…" : "Add any other details, preferences or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
             </div>
           </div>
           <div className="py-budget-col">

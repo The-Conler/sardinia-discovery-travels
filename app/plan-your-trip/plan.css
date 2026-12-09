@@ -2690,9 +2690,10 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-when-cal .py-cal-week { width: 100% !important; margin: 0 !important; }
   .py-page .py-when-cal .py-cal-grid button,
   .py-page .py-when-cal .py-cal-grid > span {
-    aspect-ratio: 1;
-    height: auto !important;
-    font-size: calc(15px / var(--site-zoom, 1));
+    aspect-ratio: auto !important;
+    height: calc(40px / var(--site-zoom, 1)) !important;
+    min-height: 0;
+    font-size: calc(14px / var(--site-zoom, 1));
   }
   .py-page .py-date-panel {
     background: #2a2725;
@@ -2849,11 +2850,12 @@ body:has(.py-page) .travel-header.is-scrolled {
     min-height: calc(168px / var(--site-zoom, 1)) !important;
     height: auto !important;
     max-height: none !important;
-    padding: calc(16px / var(--site-zoom, 1)) !important;
-    gap: calc(10px / var(--site-zoom, 1));
+    padding: calc(16px / var(--site-zoom, 1)) calc(44px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1)) !important;
+    gap: calc(8px / var(--site-zoom, 1));
   }
-  .py-page .py-arrive-go .py-card-title { margin: 0; white-space: normal; font-size: calc(18px / var(--site-zoom, 1)); }
-  .py-page .py-arrive-go .py-card-text { margin: 0; color: rgba(248, 244, 238, .68); font-size: calc(14px / var(--site-zoom, 1)); line-height: 1.35; }
+  .py-page .py-arrive-go .py-card-icon { order: 1; align-self: flex-start; margin: 0 0 calc(4px / var(--site-zoom, 1)) !important; }
+  .py-page .py-arrive-go .py-card-title { order: 2; margin: 0; white-space: normal; font-size: calc(18px / var(--site-zoom, 1)); }
+  .py-page .py-arrive-go .py-card-text { order: 3; margin: 0; color: rgba(248, 244, 238, .68); font-size: calc(14px / var(--site-zoom, 1)); line-height: 1.35; }
 
   .py-page .py-stay-cols,
   .py-page .py-stay-cols:not(:has(.py-count)) {
@@ -2888,14 +2890,18 @@ body:has(.py-page) .travel-header.is-scrolled {
     display: flex !important;
     flex-direction: column !important;
     align-items: flex-start !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     width: auto !important;
-    min-height: calc(92px / var(--site-zoom, 1)) !important;
+    min-height: 0 !important;
     height: auto !important;
+    gap: calc(6px / var(--site-zoom, 1));
     border-radius: calc(14px / var(--site-zoom, 1)) !important;
-    padding: calc(12px / var(--site-zoom, 1)) !important;
+    padding: calc(8px / var(--site-zoom, 1)) calc(34px / var(--site-zoom, 1)) calc(8px / var(--site-zoom, 1)) calc(8px / var(--site-zoom, 1)) !important;
     background: #2a2725 !important;
   }
+  .py-page .py-stay-prefs .py-card .py-card-icon { width: calc(24px / var(--site-zoom, 1)) !important; height: calc(24px / var(--site-zoom, 1)) !important; margin: 0 !important; }
+  .py-page .py-stay .py-count-row { padding-top: calc(8px / var(--site-zoom, 1)); padding-bottom: calc(8px / var(--site-zoom, 1)); }
+  .py-page .py-stay-prefs { gap: calc(8px / var(--site-zoom, 1)) !important; }
   .py-page .py-stay .py-count { border: 1px solid rgba(248, 244, 238, .14); background: #2a2725; border-radius: calc(16px / var(--site-zoom, 1)); }
 
   .py-page .py-photo .stock-label { display: none !important; }
@@ -3090,8 +3096,10 @@ body:has(.py-page) .travel-header.is-scrolled {
   }
   .py-page .py-budget-figure input { font-size: calc(36px / var(--site-zoom, 1)) !important; }
   .py-page .py-budget .py-notes {
-    height: calc(44px / var(--site-zoom, 1)) !important;
-    min-height: calc(44px / var(--site-zoom, 1)) !important;
+    height: calc(68px / var(--site-zoom, 1)) !important;
+    min-height: calc(68px / var(--site-zoom, 1)) !important;
+    padding: calc(10px / var(--site-zoom, 1)) calc(12px / var(--site-zoom, 1));
+    line-height: 1.35;
     overflow: hidden;
     resize: none;
   }
