@@ -128,14 +128,47 @@ function Line({ name, className }: { name: LineName; className?: string }) {
   }
 }
 
+/** A short complete sentence from the card's own copy. Clauses drop off until it fits two lines. */
+function cardSentence(raw: string): string {
+  const clean = raw.replace(/\s+/g, " ").trim();
+  if (!clean) return "";
+  const end = clean.search(/[.!?](\s|$)/);
+  let sentence = (end >= 0 ? clean.slice(0, end + 1) : clean).trim();
+  const limit = 84;
+  if (sentence.length <= limit) return sentence;
+  const body = sentence.replace(/[.!?]$/, "");
+  const parts = body.split(/,\s+/);
+  let built = parts[0];
+  for (let i = 1; i < parts.length; i++) {
+    const next = `${built}, ${parts[i]}`;
+    if (next.length + 1 > limit) break;
+    built = next;
+  }
+  return /[.!?]$/.test(built) ? built : `${built}.`;
+}
+
+function shortChip(value: string, max = 22): string {
+  let text = value.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  text = text.split(" · ")[0]?.trim() ?? "";
+  if (text.includes(":")) text = text.split(":").slice(1).join(":").trim();
+  text = text.replace(/^\d+\.\s*/, "");
+  const dash = text.match(/^(.*?)\s+-\s+(.*)$/);
+  if (dash && !/\d/.test(dash[1])) text = dash[1].trim();
+  if (text.length > max) text = text.split(",")[0].trim();
+  if (!text || text.length > max) return "";
+  return text;
+}
+
 function cardOverlay(h: ExperienceCard) {
   const facts = h.body?.facts ?? [];
-  const pick = (test: (label: string, value: string) => boolean) => facts.find((fact) => test(fact.label, fact.value))?.value.trim() || "";
-  const duration = pick((label) => /durat/i.test(label));
-  const group = pick((label) => /participant|grupp|group size|people|persone/i.test(label));
+  const byLabel = (test: RegExp) => facts.find((fact) => test.test(fact.label))?.value.trim() || "";
+  const durationFull = shortChip(byLabel(/durat/i), 28);
+  const durationLead = durationFull.split(",")[0]?.trim() ?? "";
+  const duration = durationLead.length <= 16 ? durationLead : "";
+  const group = shortChip(byLabel(/participant|grupp|group size|persone/i), 16);
   const pin = facts.find((fact) => fact.icon === "pin")?.value.trim() || "";
-  const location = pin.length > 0 && pin.length <= 40 ? pin : "";
-  const description = (h.body?.lead || "").replace(/\s+/g, " ").trim();
+  const location = shortChip(pin, 22);
+  const description = cardSentence(h.body?.lead || "");
   const meta = [
     duration ? { icon: "clock" as const, text: duration } : null,
     group ? { icon: "users" as const, text: group } : null,
@@ -168,18 +201,14 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
       </div>
       <div className="north-split-copy">
         <h3>{h.title}</h3>
-        {(overlay.description || overlay.meta.length > 0) && (
-          <div className="north-split-more">
-            {overlay.description ? <p className="north-split-desc">{overlay.description}</p> : null}
-            {overlay.meta.length > 0 && (
-              <ul className="north-split-meta">
-                {overlay.meta.map((item) => <li key={item.icon}><Line name={item.icon} />{item.text}</li>)}
-              </ul>
-            )}
-          </div>
-        )}
+        {overlay.description ? <p className="north-split-desc">{overlay.description}</p> : <p className="north-split-desc" aria-hidden="true" />}
+        <div className="north-split-foot">
+          <ul className="north-split-meta">
+            {overlay.meta.map((item) => <li key={item.icon}><Line name={item.icon} />{item.text}</li>)}
+          </ul>
+          <span className="north-split-go" aria-hidden="true"><Line name="arrow" /></span>
+        </div>
       </div>
-      <span className="north-split-go" aria-hidden="true"><Line name="arrow" /></span>
     </article>
   );
 }
