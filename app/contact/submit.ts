@@ -102,7 +102,7 @@ export function buildReviewSections(d: ContactData): ReviewSection[] {
   out.push({ step: "extras", title: "Good to know", rows: rows([
     ["Special notes", needs.join(", ")],
     ["Details", d.needs.length ? d.needsDetail : ""],
-    ["Budget per person", (() => { const l = labelOf(BUDGETS, d.budget); return l && l !== d.budget ? l : d.budget; })()],
+    [d.message.startsWith("Plan your trip") ? "Total budget for the whole trip (EUR)" : "Budget per person", (() => { const l = labelOf(BUDGETS, d.budget); return l && l !== d.budget ? l : d.budget; })()],
     ["Message", d.message],
   ]) });
 

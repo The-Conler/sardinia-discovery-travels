@@ -441,7 +441,7 @@ export function PlanView() {
         <div className="py-kind-row" role="radiogroup" aria-label={t.kindTitle}>
           {kinds.map((item) => {
             const on = plan.kind === item.id;
-            const photo = item.id === "holiday" ? "/experiences/boat-maddalena-1.webp" : item.id === "break" ? "/about/tile-culture-traditions.webp" : "/destinations/north/ns-quad.webp";
+            const photo = item.id === "holiday" ? "/destinations/north/ns-pelosa.webp" : item.id === "break" ? "/locations/castelsardo.jpg" : "/images/stock/experiences/kayak.jpg";
             return (
               <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
                 <img src={photo} alt="" />

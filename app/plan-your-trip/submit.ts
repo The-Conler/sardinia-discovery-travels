@@ -105,8 +105,7 @@ export function planSummary(p: PlanState): string {
   row("Physical level", en(p.level));
   row("Guide languages", join(p.langs));
   row("Pace", en(p.pace));
-  row("Budget basis", en(p.budgetScope) || p.budgetScope);
-  row("Budget EUR", p.budget);
+  row("Total budget for the whole trip (EUR)", p.budget);
   row("Budget includes", join(p.includes));
   row("Occasion", en(p.occasion));
   row("Notes", p.notes);
