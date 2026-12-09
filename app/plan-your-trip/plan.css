@@ -1792,9 +1792,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   padding: calc(10px / var(--site-zoom, 1)) calc(14px / var(--site-zoom, 1));
   border-radius: calc(14px / var(--site-zoom, 1));
 }
-.py-page .py-food-cuisine .py-card-icon { position: static; width: calc(20px / var(--site-zoom, 1)); height: calc(20px / var(--site-zoom, 1)); margin: 0; flex: none; order: 0; }
-.py-page .py-food-cuisine .py-card-title { margin: 0; white-space: normal; font-size: calc(16px / var(--site-zoom, 1)); order: 0; }
-.py-page .py-food-cuisine .py-mark { position: static; margin-left: auto; flex: none; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); order: 0; }
+.py-page .py-food-cuisine .py-card-icon { position: static; width: calc(20px / var(--site-zoom, 1)); height: calc(20px / var(--site-zoom, 1)); margin: 0; flex: none; order: 1; }
+.py-page .py-food-cuisine .py-card-title { margin: 0; white-space: normal; font-size: calc(16px / var(--site-zoom, 1)); order: 2; }
+.py-page .py-food-cuisine .py-mark { position: static; margin-left: auto; flex: none; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); order: 3; }
 .py-page .py-sum.is-band { min-height: 0; height: auto; width: 100%; margin: 0; flex: none; }
 .py-page .py-sum.is-band .py-sum-title { display: none; }
 .py-page .py-sum.is-band ul { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(16px / var(--site-zoom, 1)); margin: calc(12px / var(--site-zoom, 1)) 0 0; }

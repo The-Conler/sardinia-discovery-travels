@@ -1925,7 +1925,8 @@ body:has(.pk-detail) { background: #161412; }
 .pkd-highlights ul { margin: 0; padding: 0; list-style: none; display: grid; gap: calc(8 * var(--pu)); }
 .pkd-highlights li { position: relative; padding-left: calc(16 * var(--pu)); color: rgba(246, 241, 234, .86); font-size: calc(16 * var(--pu)); line-height: 1.4; }
 .pkd-highlights li::before { content: ""; position: absolute; left: 0; top: .55em; width: calc(6 * var(--pu)); height: calc(6 * var(--pu)); border-radius: 50%; background: #11b6bb; }
-.pkd-tabbar { display: flex; align-items: center; gap: calc(16 * var(--pu)); margin-top: calc(48 * var(--pu)); }
+.pkd-tabbar { display: flex; align-items: center; gap: calc(16 * var(--pu)); margin-top: calc(48 * var(--pu)); padding: 8px 0; background: #161412; }
+.pkd-tabbar.is-stuck { --pu: calc(1px / var(--site-zoom, 1)); position: fixed; z-index: 30; margin: 0; box-sizing: border-box; }
 .pkd-tablist { display: flex; gap: calc(8 * var(--pu)); min-width: 0; overflow-x: auto; scrollbar-width: none; padding-inline: calc(4 * var(--pu)) calc(16 * var(--pu)); scroll-padding-inline: calc(16 * var(--pu)); }
 .pkd-tablist::-webkit-scrollbar { display: none; }
 .pkd-tab { flex: none; height: calc(40 * var(--pu)); padding: 0 calc(18 * var(--pu)); border: 1px solid rgba(246, 241, 234, 0.28); border-radius: 999px; background: transparent; color: #f6f1ea; font: inherit; font-size: calc(14 * var(--pu)); cursor: pointer; white-space: nowrap; }

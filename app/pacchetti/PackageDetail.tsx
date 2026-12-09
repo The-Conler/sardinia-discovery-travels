@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { PK } from "./copy";
 import { HERO_FOCUS, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
@@ -134,6 +135,36 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     setGlance(0);
   }, [pkg.slug]);
 
+  const tabSlot = useRef<HTMLDivElement>(null);
+  const [tabFixed, setTabFixed] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const slot = tabSlot.current;
+      if (!slot) return;
+      const header = document.querySelector(".travel-header")?.getBoundingClientRect().bottom ?? 96;
+      const spot = slot.getBoundingClientRect();
+      const zoom = Number(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+      const scale = 1 / zoom;
+      const next = spot.top < header + 8 ? { top: Math.round((header + 8) * scale), left: Math.round(spot.left * scale), width: Math.round(spot.width * scale), height: Math.round(slot.offsetHeight || spot.height) } : null;
+      setTabFixed((prev) => {
+        if (!prev && !next) return prev;
+        if (prev && next && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
+        return next;
+      });
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pkg.slug]);
+
   useEffect(() => {
     if (slides.length < 2) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -231,18 +262,37 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </section>
       )}
 
-      <div className="pkd-tabbar" id="pkd-itinerary">
-        <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
-          {([
-            ["itinerary", t.tabItinerary],
-            ["included", t.tabIncluded],
-            ["info", t.tabInfo],
-          ] as const).map(([id, label]) => (
-            <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
-          ))}
-        </div>
-        <span className="pkd-tabrule" aria-hidden="true" />
+      <div ref={tabSlot} className="pkd-tabslot" style={tabFixed ? { height: tabFixed.height } : undefined}>
+        {tabFixed ? null : (
+          <div className="pkd-tabbar" id="pkd-itinerary">
+            <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
+              {([
+                ["itinerary", t.tabItinerary],
+                ["included", t.tabIncluded],
+                ["info", t.tabInfo],
+              ] as const).map(([id, label]) => (
+                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+              ))}
+            </div>
+            <span className="pkd-tabrule" aria-hidden="true" />
+          </div>
+        )}
       </div>
+      {tabFixed && createPortal(
+        <div className="pkd-tabbar is-stuck" id="pkd-itinerary" style={{ top: tabFixed.top, left: tabFixed.left, width: tabFixed.width }}>
+          <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
+            {([
+              ["itinerary", t.tabItinerary],
+              ["included", t.tabIncluded],
+              ["info", t.tabInfo],
+            ] as const).map(([id, label]) => (
+              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+            ))}
+          </div>
+          <span className="pkd-tabrule" aria-hidden="true" />
+        </div>,
+        document.body,
+      )}
 
       {tab === "itinerary" && (
         <div className={`pkd-split${anyHike ? "" : " is-full"}`}>
