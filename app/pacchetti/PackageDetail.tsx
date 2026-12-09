@@ -147,7 +147,10 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       const spot = slot.getBoundingClientRect();
       const zoom = Number(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
       const scale = 1 / zoom;
-      const next = spot.top < header + 8 ? { top: Math.round((header + 8) * scale), left: Math.round(spot.left * scale), width: Math.round(spot.width * scale), height: Math.round(slot.offsetHeight || spot.height) } : null;
+      const gap = 16;
+      const top = Math.round((header + gap) * scale);
+      document.documentElement.style.setProperty("--pkd-tab-top", `${top}px`);
+      const next = spot.top < header + gap ? { top, left: Math.round(spot.left * scale), width: Math.round(spot.width * scale), height: Math.round(slot.offsetHeight || spot.height) } : null;
       setTabFixed((prev) => {
         if (!prev && !next) return prev;
         if (prev && next && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
@@ -158,9 +161,20 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const gsap = () => (window as unknown as { gsap?: { ticker: { add: (fn: () => void) => void; remove: (fn: () => void) => void } } }).gsap?.ticker;
+    let ticker = gsap();
+    ticker?.add(onScroll);
+    const wait = window.setInterval(() => {
+      if (ticker) { window.clearInterval(wait); return; }
+      ticker = gsap();
+      ticker?.add(onScroll);
+    }, 200);
     return () => {
+      document.documentElement.style.removeProperty("--pkd-tab-top");
+      window.clearInterval(wait);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      ticker?.remove(onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pkg.slug]);
