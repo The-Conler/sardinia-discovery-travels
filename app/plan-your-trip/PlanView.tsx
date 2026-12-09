@@ -441,8 +441,11 @@ export function PlanView() {
         <div className="py-kind-row" role="radiogroup" aria-label={t.kindTitle}>
           {kinds.map((item) => {
             const on = plan.kind === item.id;
+            const photo = item.id === "holiday" ? "/experiences/boat-maddalena-1.webp" : item.id === "break" ? "/about/tile-culture-traditions.webp" : "/destinations/north/ns-quad.webp";
             return (
               <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
+                <img src={photo} alt="" />
+                <span className="py-kind-shade" aria-hidden="true" />
                 <LineIcon name={item.icon} />
                 <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>
                 <span className="py-kind-title">{item.title}</span>
@@ -476,17 +479,19 @@ export function PlanView() {
   const last = flow[flow.length - 1] === step;
   const bar = (
     <div className="ct-bar py-bar">
-      <nav className="py-index-track" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
-        {flow.map((id, i) => (
-          <span key={id} className={!sent && i <= index ? "is-on" : ""} />
-        ))}
-      </nav>
       <div className="ct-bar-inner">
         <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
           <span className="inner"><span className="py-arr" aria-hidden="true">←</span>{t.back}</span>
           <span className="circle" aria-hidden="true"><span>←</span></span>
         </button>
-        <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
+        <div className="py-bar-mid">
+          <nav className="py-index-track" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
+            {flow.map((id, i) => (
+              <span key={id} className={!sent && i <= index ? "is-on" : ""} />
+            ))}
+          </nav>
+          <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
+        </div>
         <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
           <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true">→</span></span>
           <span className="circle" aria-hidden="true"><span>→</span></span>

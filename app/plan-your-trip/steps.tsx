@@ -94,6 +94,7 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
               {plan.flex !== "idea" && (plan.flex === "fixed" && !single
                 ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
                 : plan.flex !== "idea" ? <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} /> : null)}
+              {duration ? <p className="py-when-duration">{it ? "Durata" : "Duration"}: {duration}</p> : null}
               <Summary
                 className="is-fit"
                 kicker={kicker}
@@ -364,22 +365,17 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
     if (id === "blue") patch({ blueZone: true });
     else if (id === "events") setEventsOpen(true);
     else toggleCategory(id);
+    if (doOptions(id).length) setOpen(id);
   };
   const countFor = (id: string) => {
     if (id === "events") return plan.events.length;
     const ids = new Set(doOptions(id).map((item) => item.id));
     return plan.specs.filter((item) => ids.has(item)).length;
   };
-  const picked = DO_CARDS.filter((card) => selected(card.id));
-  const interestNames = picked.map((card) => doName(card.id, lang));
-  const detailNames = [
-    ...plan.specs.map((id) => CATEGORIES.flatMap((cat) => cat.items).find((item) => item.id === id)).filter(Boolean).map((item) => label(item!, lang)),
-    ...plan.events.map((id) => EVENTS.find((event) => event.id === id)).filter(Boolean).map((event) => label({ en: event!.en.name, it: event!.it.name }, lang)),
-  ];
   const openOptions = open ? doOptions(open) : [];
   const openCount = open ? countFor(open) : 0;
   const optionOn = (id: string) => open === "events" ? plan.events.includes(id) : plan.specs.includes(id);
-  const overlay = open ? (
+  const overlay = open && openOptions.length > 12 ? (
     <div className="py-do-overlay" role="dialog" aria-modal="true" aria-label={doName(open, lang)}>
       <div className="py-do-sheet">
         <div className="py-do-sheet-head">
@@ -413,29 +409,19 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
             return <PhotoCard key={card.id} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
           })}
         </div>
-        <div className="py-do-below">
-          <div>
-            <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
-            <div className="py-do-areas">
-              {AREAS.filter((item) => item.id !== "none").map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />)}
+        {open && openOptions.length > 0 && openOptions.length <= 12 && (
+          <div className="py-do-personal">
+            <GroupLabel>{doName(open, lang)}</GroupLabel>
+            <p className="py-food-hint">{it ? "Scegli le esperienze che ti interessano." : "Choose the experiences that interest you."}</p>
+            <div className="py-do-inline">
+              {openOptions.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(open === "events" ? "events" : "specs", item.id)} />)}
             </div>
           </div>
-          <div className="py-do-picked">
-            <GroupLabel>{it ? "I tuoi interessi." : "Your interests."}</GroupLabel>
-            {picked.length > 0 && (
-              <ul className="py-do-picked-list">
-                {picked.map((card) => (
-                  <li key={card.id}>
-                    <strong>{doName(card.id, lang)}</strong>
-                    <span>{countFor(card.id)}</span>
-                    <button type="button" onClick={() => setOpen(card.id)}>{it ? "Personalizza" : "Personalise"}</button>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <p className="py-do-line"><span>{it ? "Categorie" : "Categories"}</span><strong>{interestNames.join(", ") || blank}</strong></p>
-            <p className="py-do-line"><span>{it ? "Esperienze" : "Experiences"}</span><strong>{detailNames.join(", ") || blank}</strong></p>
-            <p className="py-do-line"><span>{it ? "Zone" : "Areas"}</span><strong>{joinLabels(plan.areas, AREAS, lang, blank)}</strong></p>
+        )}
+        <div>
+          <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
+          <div className="py-do-areas">
+            {AREAS.filter((item) => item.id !== "none").map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />)}
           </div>
         </div>
         {overlay && typeof document !== "undefined" ? createPortal(overlay, document.body) : null}
@@ -569,8 +555,10 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
         </div>
         <div className="py-how-panel" role="tabpanel">
           <p>{q.hint}</p>
-          <div className={`py-cards py-how-opts${q.options.some((option) => "text" in option && option.text) ? " is-rich" : " is-plain"}`}>
-            {q.options.map((option) => (
+          <div className={`py-cards py-how-opts${q.id === "mode" ? " is-photo" : q.options.some((option) => "text" in option && option.text) ? " is-rich" : " is-plain"}`}>
+            {q.options.map((option) => q.id === "mode" ? (
+              <PhotoCard key={option.id} title={option.title} text={"text" in option ? option.text : undefined} image={option.id === "privata" ? "/off-road/area-supramonte.webp" : option.id === "condivisa" ? "/experiences/boat-maddalena-1.webp" : "/destinations/north/ns-wine.webp"} stock={false} selected={q.selected.includes(option.id)} onClick={() => { q.pick(option.id); setActive(Math.min(active + 1, questions.length - 1)); }} />
+            ) : (
               <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
                 q.pick(option.id);
                 if (!q.multi) setActive(Math.min(active + 1, questions.length - 1));
@@ -612,9 +600,6 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
             <div className="py-cards py-food-diets">
               {DIETS.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.diets.includes(item.id)} multi onClick={() => toggle("diets", item.id)} />)}
             </div>
-            <GroupLabel>{it ? "Allergie alimentari" : "Food allergies"}</GroupLabel>
-            <textarea className="py-notes py-food-allergy" rows={4} value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "Please specify any food allergies..."} onChange={(e) => patch({ allergies: e.target.value })} />
-            <p className="py-food-hint">{it ? "Lascia vuoto se non hai nulla da indicare." : "Leave blank if you have nothing to specify."}</p>
           </div>
           <div className="py-food-col">
             <GroupLabel>{it ? "Cucina preferita" : "Preferred cuisine"}</GroupLabel>
@@ -623,6 +608,11 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
               {CUISINE.map((item) => <ChoiceCard key={item.id} icon={<FoodIcon id={item.id} />} title={label(item, lang)} selected={plan.cuisine.includes(item.id)} multi onClick={() => toggle("cuisine", item.id)} />)}
             </div>
           </div>
+        </div>
+        <div className="py-food-allergy-block">
+          <GroupLabel>{it ? "Allergie alimentari" : "Food allergies"}</GroupLabel>
+          <textarea className="py-notes py-food-allergy" rows={2} value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "Please specify any food allergies..."} onChange={(e) => patch({ allergies: e.target.value })} />
+          <p className="py-food-hint">{it ? "Lascia vuoto se non hai nulla da indicare." : "Leave blank if you have nothing to specify."}</p>
         </div>
         <Summary className="is-band" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title="" rows={[
           { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },
@@ -670,7 +660,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               </div>
               <label className="py-budget-figure">
                 <span>{it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"}</span>
-                <input inputMode="numeric" value={draft ?? String(amount)} aria-label={it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"} onFocus={() => setDraft(String(amount))} onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ""))} onBlur={() => commitAmount(draft ?? String(amount))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
+                <input inputMode="numeric" value={draft ?? new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(amount)} aria-label={it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"} onFocus={() => setDraft(String(amount))} onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ""))} onBlur={() => commitAmount(draft ?? String(amount))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
               </label>
               <div className="py-slider" style={{ ["--pct" as string]: `${Math.min(100, Math.max(0, ((amount - 250) / 4750) * 100))}%` }}>
                 <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} aria-valuetext={money(String(amount), lang)} onChange={(e) => { setDraft(null); patch({ budget: e.target.value }); }} />

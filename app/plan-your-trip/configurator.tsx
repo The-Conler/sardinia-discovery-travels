@@ -103,8 +103,9 @@ export function Chip({ selected, multi = false, onClick, children }: {
   );
 }
 
-export function PhotoCard({ title, image, stock, selected, active = false, onClick, icon }: {
+export function PhotoCard({ title, text, image, stock, selected, active = false, onClick, icon }: {
   title: string;
+  text?: string;
   image?: string;
   stock?: boolean;
   selected: boolean;
@@ -117,7 +118,7 @@ export function PhotoCard({ title, image, stock, selected, active = false, onCli
       {image ? <img src={image} alt="" /> : <span className="py-photo-empty" />}
       {stock && image ? <StockLabel /> : null}
       <span className="py-photo-shade" aria-hidden="true" />
-      <span className="py-photo-title">{icon ? <span className="py-photo-ico" aria-hidden="true">{icon}</span> : null}{title}</span>
+      <span className="py-photo-title">{icon ? <span className="py-photo-ico" aria-hidden="true">{icon}</span> : null}{title}{text ? <small>{text}</small> : null}</span>
       <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
     </button>
   );
