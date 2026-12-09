@@ -1300,20 +1300,16 @@ body:has(.pk-detail) { background: #161412; }
 #pk-packages { scroll-margin-top: calc(128 * var(--pu)); }
 
 @media (min-width: 861px) {
-  body:has(.pk-page) .travel-header.is-scrolled,
-  body:has(.pk-detail) .travel-header.is-scrolled { top: 0; width: calc(100 * var(--vw)); transform: translate(-50%, 0); }
-  body:has(.pk-page) .travel-header.is-scrolled .nav-pill,
-  body:has(.pk-detail) .travel-header.is-scrolled .nav-pill {
+  body:has(.pk-page) .travel-header.is-scrolled { top: 0; width: calc(100 * var(--vw)); transform: translate(-50%, 0); }
+  body:has(.pk-page) .travel-header.is-scrolled .nav-pill {
     height: 112px; padding: 0 clamp(32px, calc(5.5 * var(--vw)), 110px);
     border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0;
     background: rgba(22, 20, 19, 0.92); backdrop-filter: blur(18px);
   }
 }
 @media (max-width: 860px) {
-  body:has(.pk-page) .travel-header.is-scrolled,
-  body:has(.pk-detail) .travel-header.is-scrolled { top: 0; width: 100%; transform: translate(-50%, 0); }
-  body:has(.pk-page) .travel-header.is-scrolled .nav-pill,
-  body:has(.pk-detail) .travel-header.is-scrolled .nav-pill {
+  body:has(.pk-page) .travel-header.is-scrolled { top: 0; width: 100%; transform: translate(-50%, 0); }
+  body:has(.pk-page) .travel-header.is-scrolled .nav-pill {
     border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0;
     background: rgba(22, 20, 19, 0.92); backdrop-filter: blur(18px);
   }
@@ -1997,7 +1993,12 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-others { grid-column: 2; grid-row: 2 / 4; min-height: 0; height: auto; overflow: hidden; }
   .pkd-other-list { flex: 1; min-height: 0; height: 100%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: calc(8 * var(--pu)); overflow: hidden; align-content: stretch; }
   .pkd-other { width: auto; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 1 / 1; justify-self: center; align-self: center; }
-  .pkd-crumb { top: calc(34 * var(--pu)); left: calc(150 * var(--pu)); max-width: min(calc(420 * var(--pu)), calc(100% - calc(560 * var(--pu)))); }
+  .pkd-crumb {
+    top: calc(82 * var(--pu));
+    left: calc(min(calc(80 * var(--vw) / 14.4), calc(96px / var(--site-zoom))) + calc(200px / var(--site-zoom)));
+    max-width: min(calc(420 * var(--pu)), 46%);
+    z-index: 2;
+  }
   .pkd-other .stock-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - calc(16 * var(--pu))); font-size: calc(9 * var(--pu)); }
   .pkd-other-name { right: calc(40 * var(--pu)); }
 }
