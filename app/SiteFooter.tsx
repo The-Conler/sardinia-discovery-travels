@@ -113,7 +113,14 @@ export function SiteFooter() {
         track(ScrollTrigger.create({
           trigger: scene,
           start: "top top",
-          end: () => `+=${panel.offsetHeight}`,
+          end: () => {
+            const height = panel.offsetHeight;
+            if (window.matchMedia("(max-width: 767px)").matches) {
+              const room = Math.max(window.innerHeight - 12, 0);
+              return `+=${Math.min(height, room)}`;
+            }
+            return `+=${height}`;
+          },
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
