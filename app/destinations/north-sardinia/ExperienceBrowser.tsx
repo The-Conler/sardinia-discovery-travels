@@ -128,11 +128,28 @@ function Line({ name, className }: { name: LineName; className?: string }) {
   }
 }
 
+function cardOverlay(h: ExperienceCard) {
+  const facts = h.body?.facts ?? [];
+  const pick = (test: (label: string, value: string) => boolean) => facts.find((fact) => test(fact.label, fact.value))?.value.trim() || "";
+  const duration = pick((label) => /durat/i.test(label));
+  const group = pick((label) => /participant|grupp|group size|people|persone/i.test(label));
+  const pin = facts.find((fact) => fact.icon === "pin")?.value.trim() || "";
+  const location = pin.length > 0 && pin.length <= 40 ? pin : "";
+  const description = (h.body?.lead || "").replace(/\s+/g, " ").trim();
+  const meta = [
+    duration ? { icon: "clock" as const, text: duration } : null,
+    group ? { icon: "users" as const, text: group } : null,
+    location ? { icon: "pin" as const, text: location } : null,
+  ].filter((item): item is { icon: "clock" | "users" | "pin"; text: string } => !!item);
+  return { description, meta };
+}
+
 function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggleBasket }: { h: ExperienceCard; active: boolean; saved: boolean; inBasket: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void; onToggleBasket: () => void }) {
   const lang = useSiteLang();
   const tip = basketCopy(lang);
   const standIn = h.image ? null : experienceStock(h.title);
   const src = h.image || standIn;
+  const overlay = cardOverlay(h);
   return (
     <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
       {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
@@ -151,6 +168,16 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
       </div>
       <div className="north-split-copy">
         <h3>{h.title}</h3>
+        {(overlay.description || overlay.meta.length > 0) && (
+          <div className="north-split-more">
+            {overlay.description ? <p className="north-split-desc">{overlay.description}</p> : null}
+            {overlay.meta.length > 0 && (
+              <ul className="north-split-meta">
+                {overlay.meta.map((item) => <li key={item.icon}><Line name={item.icon} />{item.text}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
       <span className="north-split-go" aria-hidden="true"><Line name="arrow" /></span>
     </article>
