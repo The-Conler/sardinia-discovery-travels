@@ -45,9 +45,10 @@ export function GroupLabel({ children }: { children: ReactNode }) {
   return <p className="py-group">{children}</p>;
 }
 
-export function ChoiceCard({ title, text, selected, disabled, onClick, multi = false, icon }: {
+export function ChoiceCard({ title, text, code, selected, disabled, onClick, multi = false, icon }: {
   title: string;
   text?: string;
+  code?: string;
   selected: boolean;
   disabled?: boolean;
   onClick: () => void;
@@ -66,6 +67,7 @@ export function ChoiceCard({ title, text, selected, disabled, onClick, multi = f
       {icon ? <span className="py-card-icon" aria-hidden="true">{icon}</span> : null}
       <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
       <span className="py-card-title">{title}</span>
+      {code ? <span className="py-card-code">{code}</span> : null}
       {text ? <span className="py-card-text">{text}</span> : null}
     </button>
   );

@@ -1508,3 +1508,51 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   padding-top: calc(12px / var(--site-zoom, 1));
   border-top: 1px solid rgba(248, 244, 238, .12);
 }
+.py-page .ct-stage:has(.py-arrive) { grid-template-columns: minmax(0, 1fr); }
+.py-page .ct-stage:has(.py-arrive) .py-side { display: none; }
+.py-page .py-arrive {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  width: 100%;
+  padding-bottom: 0;
+  gap: calc(16px / var(--site-zoom, 1));
+}
+.py-page .py-arrive-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(16px / var(--site-zoom, 1));
+  align-items: start;
+}
+.py-page .py-arrive-col { min-width: 0; display: flex; flex-direction: column; align-items: stretch; }
+.py-page .py-arrive .py-group { margin: 0 0 calc(12px / var(--site-zoom, 1)); }
+.py-page .py-arrive-points,
+.py-page .py-arrive-go { display: grid; flex: none; height: auto; width: 100%; gap: calc(12px / var(--site-zoom, 1)); }
+.py-page .py-arrive-points { grid-template-columns: 1fr; }
+.py-page .py-arrive-go { grid-template-columns: 1fr 1fr; }
+.py-page .py-arrive .py-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(10px / var(--site-zoom, 1));
+  height: auto;
+  min-height: calc(56px / var(--site-zoom, 1));
+  max-height: none;
+  margin: 0;
+  padding: calc(12px / var(--site-zoom, 1)) calc(14px / var(--site-zoom, 1));
+  border-radius: calc(14px / var(--site-zoom, 1));
+}
+.py-page .py-arrive .py-card-icon { order: 1; position: static; width: calc(20px / var(--site-zoom, 1)); height: calc(20px / var(--site-zoom, 1)); margin: 0; flex: none; }
+.py-page .py-arrive .py-card-title { order: 2; margin: 0; white-space: nowrap; }
+.py-page .py-arrive .py-card-code { order: 3; margin-left: auto; color: rgba(248, 244, 238, .45); font-size: calc(13px / var(--site-zoom, 1)); font-weight: 600; letter-spacing: .06em; }
+.py-page .py-arrive .py-mark { order: 4; position: static; margin-left: calc(14px / var(--site-zoom, 1)); flex: none; width: calc(22px / var(--site-zoom, 1)); height: calc(22px / var(--site-zoom, 1)); }
+.py-page .py-arrive-points .py-card:not(:has(.py-card-code)) .py-mark { margin-left: auto; }
+.py-page .py-arrive-go .py-card { flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: calc(96px / var(--site-zoom, 1)); }
+.py-page .py-arrive-go .py-card-title { margin-top: calc(8px / var(--site-zoom, 1)); white-space: normal; }
+.py-page .py-arrive-go .py-mark { position: absolute; top: calc(14px / var(--site-zoom, 1)); right: calc(14px / var(--site-zoom, 1)); margin: 0; }
+.py-page .py-arrive .py-sum { min-height: 0; height: auto; width: 100%; margin: calc(14px / var(--site-zoom, 1)) 0 0; flex: none; }
+@media (max-width: 1023px) {
+  .py-page .py-arrive-cols { grid-template-columns: 1fr; }
+}
