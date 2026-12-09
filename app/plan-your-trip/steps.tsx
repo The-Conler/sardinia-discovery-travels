@@ -158,19 +158,27 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
         <div className="py-count">
           <Counter icon={<WhoIcon name="adult" />} label={it ? "Adulti" : "Adults"} hint={it ? "Dai 18 anni" : "From 18 years"} value={plan.adults} min={1} max={40} onChange={(adults) => patch({ adults })} />
           <Counter icon={<WhoIcon name="child" />} label={it ? "Bambini" : "Children"} hint={it ? "Da 0 a 17 anni" : "From 0 to 17 years"} value={plan.children} min={0} max={12} onChange={setChildren} />
-          {plan.children > 0 && (
-            <div className="py-ages">
-              {plan.childAges.slice(0, plan.children).map((age, i) => (
-                <label key={i}>{it ? `Età bambino ${i + 1}` : `Child ${i + 1} age`}
-                  <input inputMode="numeric" value={age} onChange={(e) => {
-                    const childAges = plan.childAges.slice();
-                    childAges[i] = e.target.value.replace(/[^\d]/g, "");
-                    patch({ childAges });
-                  }} />
-                </label>
-              ))}
+          <div className={`py-ages${plan.children > 0 ? " is-open" : ""}`}>
+            <div>
+              {plan.children > 0 && <>
+                <p className="py-ages-label">{it ? "Età dei bambini" : "Children's ages"}</p>
+                <div className="py-ages-grid">
+                  {plan.childAges.slice(0, plan.children).map((age, i) => (
+                    <label key={i}>{it ? `Bambino ${i + 1}` : `Child ${i + 1}`}
+                      <select value={age} onChange={(e) => {
+                        const childAges = plan.childAges.slice();
+                        childAges[i] = e.target.value;
+                        patch({ childAges });
+                      }}>
+                        <option value="">{it ? "Seleziona l'età" : "Select age"}</option>
+                        {Array.from({ length: 18 }, (_, n) => <option key={n} value={String(n)}>{n}</option>)}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+              </>}
             </div>
-          )}
+          </div>
           <Counter icon={<WhoIcon name="older" />} label={it ? "Ospiti anziani" : "Older guests"} hint={it ? "Oltre i 65 anni" : "Over 65 years"} value={plan.older} min={0} max={20} onChange={(older) => patch({ older })} />
         </div>
         <GroupLabel>{it ? "Tipologia di gruppo" : "Group type"}</GroupLabel>
@@ -183,15 +191,17 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
         </div>
       </div>}
       side={<Summary
+        className="is-who"
         kicker={it ? "RIEPILOGO" : "SUMMARY"}
         title={it ? "Il tuo gruppo di viaggio." : "Your travel group."}
         hero={String(total)}
+        heroLabel={it ? "Viaggiatori" : "Travellers"}
         rows={[
           { label: it ? "Adulti" : "Adults", value: String(plan.adults) },
           { label: it ? "Bambini" : "Children", value: String(plan.children) },
           { label: it ? "Ospiti anziani" : "Older guests", value: String(plan.older) },
-          { label: it ? "Tipologia" : "Group type", value: plan.group ? label(GROUPS.find((item) => item.id === plan.group)!, lang) : blank },
-          { label: it ? "Esigenze" : "Travel needs", value: joinLabels(plan.access, ACCESS, lang, blank) },
+          { label: it ? "Tipologia" : "Group type", value: plan.group ? label(GROUPS.find((item) => item.id === plan.group)!, lang) : (it ? "Non specificata" : "Not specified") },
+          { label: it ? "Esigenze" : "Travel needs", value: joinLabels(plan.access, ACCESS, lang, it ? "Non specificate" : "Not specified") },
         ]}
         note={it ? "Queste informazioni ci aiutano a proporti esperienze adatte a tutti i viaggiatori." : "This helps us suggest experiences that suit every traveller."}
       />}
