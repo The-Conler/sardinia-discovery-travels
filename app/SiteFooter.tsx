@@ -104,6 +104,8 @@ export function SiteFooter() {
       const smoothed = Boolean(root.closest("#smooth-wrapper"));
       if (smoothed) root.classList.add("is-smoothed");
 
+      const phone = window.matchMedia("(max-width: 767px)");
+      const pinTravel = () => panel.offsetHeight;
       const place = () => {
         panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
       };
@@ -113,14 +115,7 @@ export function SiteFooter() {
         track(ScrollTrigger.create({
           trigger: scene,
           start: "top top",
-          end: () => {
-            const height = panel.offsetHeight;
-            if (window.matchMedia("(max-width: 767px)").matches) {
-              const room = Math.max(window.innerHeight - 12, 0);
-              return `+=${Math.min(height, room)}`;
-            }
-            return `+=${height}`;
-          },
+          end: () => `+=${pinTravel()}`,
           pin: true,
           pinSpacing: true,
           anticipatePin: 1,
@@ -146,7 +141,9 @@ export function SiteFooter() {
         y: 0,
         scale: 1,
         ease: "none",
-        scrollTrigger: { trigger: panel, start: "top bottom", end: "top 30%", scrub: 1.1 },
+        scrollTrigger: phone.matches
+          ? { trigger: scene, start: "top top", end: () => `+=${pinTravel()}`, scrub: true, invalidateOnRefresh: true }
+          : { trigger: panel, start: "top bottom", end: "top 30%", scrub: 1.1 },
       }));
 
       track(gsap.fromTo(callout, { autoAlpha: 1 }, {
@@ -247,6 +244,7 @@ export function SiteFooter() {
             <a className="top" href="#top" data-footer-top>{it ? "Torna su" : "Back to top"}</a>
           </div>
         </footer>
+        <div className="py-foot-gap" aria-hidden="true" />
       </div>
     </section>
   );

@@ -218,6 +218,7 @@
   [data-footer-2] .legal .fine { grid-column: 1 / -1; }
   [data-footer-2] .top { grid-column: 2; grid-row: 1; align-self: end; }
   [data-footer-2] .slide-window { white-space: normal; }
+  [data-footer-2] .py-foot-gap { height: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-footer-2] .film,
