@@ -1208,6 +1208,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
     margin-bottom: calc(18px / var(--site-zoom));
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when { margin-top: 0; gap: calc(20px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when:has(> .py-months) { gap: calc(8px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-months { margin-top: 0; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1236,9 +1238,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-split-body,
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-split,
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side { display: contents; }
-  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
-    grid-column: 1;
-    grid-row: 3;
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-months {
     justify-self: start;
     align-self: start;
     box-sizing: border-box;
@@ -1246,6 +1247,10 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
     max-width: 100%;
     margin: calc(8px / var(--site-zoom)) 0 0;
     padding: calc(10px / var(--site-zoom));
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
+    grid-column: 1;
+    grid-row: 3;
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar {
     display: grid;
@@ -1291,7 +1296,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
     padding: calc(10px / var(--site-zoom)) calc(12px / var(--site-zoom));
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-card-icon { margin-bottom: calc(6px / var(--site-zoom)); }
-  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-months {
     width: calc(420px / var(--site-zoom));
     margin-top: calc(8px / var(--site-zoom));
     padding: calc(6px / var(--site-zoom));
@@ -1320,3 +1326,15 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-chip.is-on,
   .py-page .py-month.is-on { border-color: #2f7f88; background: rgba(47, 127, 136, .18); }
 }
+.py-cal.py-months { display: block; }
+.py-month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(8px / var(--site-zoom, 1)); }
+.py-months .py-month {
+  width: 100%;
+  height: calc(44px / var(--site-zoom, 1));
+  min-height: 0;
+  justify-content: center;
+  border-radius: calc(12px / var(--site-zoom, 1));
+  padding: 0;
+  font-size: calc(15px / var(--site-zoom, 1));
+}
+.py-months .py-month:disabled { color: #b9b1a7; opacity: .4; cursor: default; background: transparent; }

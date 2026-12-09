@@ -245,26 +245,36 @@ export function Calendar({ lang, mode, start, end, onChange }: {
 
 export function MonthPicker({ lang, value, onChange }: { lang: Lng; value: string; onChange: (value: string) => void }) {
   const now = new Date();
+  const min = now.getFullYear() * 12 + now.getMonth();
+  const max = min + 17;
   const selected = new Set(value.split(",").map((part) => part.trim()).filter((part) => /^\d{4}-\d{2}$/.test(part)));
-  const months = Array.from({ length: 18 }, (_, index) => {
-    const date = new Date(now.getFullYear(), now.getMonth() + index, 1);
-    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
-    const name = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { month: "short", year: "numeric" }).format(date);
-    return { key, name };
-  });
+  const [year, setYear] = useState(now.getFullYear());
+  const names = lang === "it"
+    ? ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"]
+    : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const toggle = (key: string) => {
+    const next = new Set(selected);
+    if (next.has(key)) next.delete(key);
+    else next.add(key);
+    onChange([...next].sort().join(", "));
+  };
   return (
-    <div className="py-months">
-      {months.map((month) => {
-        const on = selected.has(month.key);
-        return (
-          <button key={month.key} type="button" role="checkbox" aria-checked={on} className={`py-month${on ? " is-on" : ""}`} onClick={() => {
-            const next = new Set(selected);
-            if (next.has(month.key)) next.delete(month.key);
-            else next.add(month.key);
-            onChange([...next].sort().join(", "));
-          }}>{month.name}</button>
-        );
-      })}
+    <div className="py-cal py-months">
+      <div className="py-cal-bar">
+        <button type="button" aria-label={lang === "it" ? "Anno precedente" : "Previous year"} disabled={year <= Math.floor(min / 12)} onClick={() => setYear((y) => y - 1)}>‹</button>
+        <strong>{year}</strong>
+        <button type="button" aria-label={lang === "it" ? "Anno successivo" : "Next year"} disabled={year >= Math.floor(max / 12)} onClick={() => setYear((y) => y + 1)}>›</button>
+      </div>
+      <div className="py-month-grid">
+        {names.map((name, index) => {
+          const key = `${year}-${String(index + 1).padStart(2, "0")}`;
+          const at = year * 12 + index;
+          const on = selected.has(key);
+          return (
+            <button key={key} type="button" role="checkbox" aria-checked={on} disabled={at < min || at > max} className={`py-month${on ? " is-on" : ""}`} onClick={() => toggle(key)}>{name}</button>
+          );
+        })}
+      </div>
     </div>
   );
 }
