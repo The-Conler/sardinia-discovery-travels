@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { createPortal } from "react-dom";
 import { Calendar, MonthPicker } from "../plan-your-trip/configurator";
 import { useSiteLang } from "../siteLang";
 import { experienceStock } from "../stock/slots";
@@ -36,6 +37,8 @@ export function BasketCheckout() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState<RequestLine[] | null>(null);
   const [picker, setPicker] = useState<{ id: string; kind: "date" | "period" } | null>(null);
+  const [dock, setDock] = useState(false);
+  useEffect(() => setDock(true), []);
 
   const clearError = (...keys: string[]) => setErrors((current) => {
     const next = { ...current };
@@ -117,6 +120,7 @@ export function BasketCheckout() {
   const head = (
     <header className="xb-head">
       <a className="xb-logo" href="/"><img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" /></a>
+      <a className="xb-back" href={EXPERIENCES_HREF}>{t.browse}</a>
     </header>
   );
 
@@ -159,7 +163,7 @@ export function BasketCheckout() {
             <a className="xb-primary" href={EXPERIENCES_HREF}>{t.explore}</a>
           </div>
         ) : (
-          <form className="xb-form" onSubmit={onSubmit} noValidate>
+          <form id="xb-form" className="xb-form" onSubmit={onSubmit} noValidate>
             <div className="xb-grid">
               <section className="xb-col xb-exps" aria-label={t.experiences}>
                 <div className="xb-exp-list">
@@ -222,12 +226,6 @@ export function BasketCheckout() {
                   );
                 })}
                 </div>
-                <div className="xb-side">
-                  <h2>{t.summary}</h2>
-                  <p className="xb-side-count"><span>{t.experiences}</span><strong>{lines.length}</strong></p>
-                  {form.channel && <p className="xb-side-count"><span>{t.method}</span><strong>{form.channel === "email" ? t.channelEmail : form.channel === "phone" ? t.channelPhone : t.channelWhatsapp}</strong></p>}
-                  <p className="xb-request"><strong>{t.request}</strong> {t.requestSub}</p>
-                </div>
               </section>
               <section className="xb-col xb-contact">
                 <h2 className="xb-h">{t.contact}</h2>
@@ -252,14 +250,17 @@ export function BasketCheckout() {
                 {errors.privacy && <small className="xb-err">{errors.privacy}</small>}
               </section>
             </div>
-            <div className="xb-bar">
-              <p className="xb-remind">{t.request}</p>
-              {errors.form && <p role="alert">{errors.form}</p>}
-              <div className="xb-bar-actions">
-                <a className="xb-text" href={EXPERIENCES_HREF}>{t.browse}</a>
-                <button type="submit" className="xb-primary" disabled={sending}>{sending ? t.sending : `${t.send} →`}</button>
-              </div>
-            </div>
+            {dock ? createPortal(
+              <div className="xb-bar">
+                <p className="xb-remind">{t.request}</p>
+                {errors.form && <p role="alert">{errors.form}</p>}
+                <div className="xb-bar-actions">
+                  <a className="xb-text" href={EXPERIENCES_HREF}>{t.browse}</a>
+                  <button type="submit" form="xb-form" className="xb-primary" disabled={sending}>{sending ? t.sending : `${t.send} →`}</button>
+                </div>
+              </div>,
+              document.body,
+            ) : null}
           </form>
         )}
       </div>
