@@ -214,36 +214,57 @@ export function PlanView() {
       const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
       const top = headerBottom();
       const barTop = document.querySelector(".ct-bar")?.getBoundingClientRect().top ?? window.innerHeight - 96;
+      const gapTop = zoom >= 1 ? 16 : 20;
+      const gapBottom = zoom >= 1 ? 8 : 0;
+      wiz.style.position = "fixed";
+      wiz.style.left = "0px";
+      wiz.style.right = "0px";
+      wiz.style.margin = "0";
+      wiz.style.bottom = "auto";
+      wiz.style.boxSizing = "border-box";
       if (zoom >= 1) {
+        wiz.style.top = `${Math.ceil(top)}px`;
         wiz.style.height = "";
         wiz.style.maxHeight = "";
-        wiz.style.top = `${Math.ceil(top)}px`;
+        wiz.style.width = "";
         wiz.style.bottom = `${Math.ceil(window.innerHeight - barTop)}px`;
+        wiz.style.paddingTop = "0px";
+        wiz.style.paddingBottom = `${gapBottom}px`;
+        wiz.style.setProperty("--py-gap", `${gapTop}px`);
+        const slack = wiz.scrollHeight - wiz.clientHeight;
+        if (slack > 0 && slack <= 8) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop - slack)}px`);
+        wiz.style.overflowY = "auto";
         return;
       }
-      if (wiz.dataset.fitted !== "1") {
-        wiz.style.height = "100dvh";
-        wiz.style.maxHeight = "100dvh";
-        let box = wiz.getBoundingClientRect().height;
-        const want = window.innerHeight;
-        if (box > 0 && Math.abs(box - want) > 1) {
-          const cssH = parseFloat(getComputedStyle(wiz).height);
-          const next = `${(cssH * want) / box}px`;
-          wiz.style.height = next;
-          wiz.style.maxHeight = next;
-          box = wiz.getBoundingClientRect().height;
-        }
-        wiz.dataset.fitted = "1";
+      if (!wiz.dataset.scale) {
+        wiz.style.top = "0px";
+        wiz.style.height = "100px";
+        wiz.style.maxHeight = "100px";
+        const probe = wiz.getBoundingClientRect().height;
+        const cssH = parseFloat(getComputedStyle(wiz).height) || 100;
+        wiz.dataset.scale = String(probe > 0 ? cssH / probe : 1 / zoom);
       }
-      const box = wiz.getBoundingClientRect().height;
-      const scale = box > 0 ? wiz.clientHeight / box : 1;
-      wiz.style.paddingTop = `${Math.ceil((top + 16) * scale)}px`;
-      wiz.style.paddingBottom = `${Math.ceil((window.innerHeight - barTop + 12) * scale)}px`;
+      const scale = parseFloat(wiz.dataset.scale) || 1 / zoom;
+      const height = Math.max(0, barTop - top);
+      wiz.style.top = `${top * scale}px`;
+      wiz.style.height = `${height * scale}px`;
+      wiz.style.maxHeight = `${height * scale}px`;
+      wiz.style.paddingTop = "0px";
+      wiz.style.paddingBottom = `${gapBottom * scale}px`;
+      wiz.style.setProperty("--py-gap", `${gapTop * scale}px`);
+      const width = wiz.getBoundingClientRect().width;
+      if (Math.abs(width - window.innerWidth) > 2) wiz.style.width = `${window.innerWidth * scale}px`;
+      const slack = wiz.scrollHeight - wiz.clientHeight;
+      if (slack > 0 && slack <= 8) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop * scale - slack)}px`);
+      wiz.style.overflowY = "auto";
     };
     fit();
-    const again = window.requestAnimationFrame(fit);
+    const again = window.requestAnimationFrame(() => {
+      delete wiz.dataset.scale;
+      fit();
+    });
     const onResize = () => {
-      delete wiz.dataset.fitted;
+      delete wiz.dataset.scale;
       fit();
     };
     window.addEventListener("resize", onResize);
@@ -251,7 +272,7 @@ export function PlanView() {
       window.cancelAnimationFrame(again);
       window.removeEventListener("resize", onResize);
     };
-  }, [barReady]);
+  }, [barReady, step]);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);

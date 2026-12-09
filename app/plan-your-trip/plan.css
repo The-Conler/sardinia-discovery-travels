@@ -304,10 +304,8 @@
 body:has(.py-page) .site-footer { display: none; }
 .py-page .ct-wizard::before,
 .py-page .ct-wizard::after {
-  content: "";
-  flex: 1 1 0;
-  min-height: 0;
-  pointer-events: none;
+  content: none;
+  display: none;
 }
 html:has(.py-page),
 body:has(.py-page) { height: 100%; overflow: hidden; }
@@ -2376,4 +2374,61 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-do-sheet h2 { font-size: 26px; }
   .py-do-sheet .py-do-opts { grid-template-columns: 1fr 1fr; }
   .py-do-x, .py-do-done { height: 40px; font-size: 15px; }
+}
+
+/* The wizard is the band between the site header and the bottom bar. */
+.py-page .ct-wizard {
+  position: fixed;
+  z-index: 1;
+  display: block;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body:has(.py-page) .travel-header,
+body:has(.py-page) .travel-header.is-top,
+body:has(.py-page) .travel-header.is-scrolled {
+  top: 0;
+  transform: translate(-50%, 0);
+}
+@media (min-width: 1024px) {
+  body:has(.py-page) .travel-header .brand-mark {
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    overflow: hidden;
+  }
+  body:has(.py-page) .travel-header .brand-mark img {
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+}
+/* WebKit gives an aspect-ratio box no height when every child is absolute. */
+.py-page .py-do .py-photo,
+.py-page .py-do .py-photo:nth-child(-n + 5),
+.py-page .py-do .py-photo:nth-child(n + 6) {
+  display: block;
+  position: relative;
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  padding-top: 75%;
+  overflow: hidden;
+}
+.py-page .py-budget .py-notes {
+  height: calc(72px / var(--site-zoom, 1));
+  min-height: calc(72px / var(--site-zoom, 1));
+  overflow: hidden;
+  resize: none;
+}
+.py-page .ct-wizard .ct-stage,
+.py-page .ct-wizard .ct-stage.is-kind,
+.py-page .ct-wizard .ct-stage:not(.is-kind) {
+  margin-top: var(--py-gap, 0px);
+  margin-bottom: 0;
 }
