@@ -626,81 +626,76 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
     if (scope !== plan.budgetScope || snapped !== plan.budget) patch({ budgetScope: scope, budget: snapped });
   }, []);
   const amount = Number(plan.budget) || 1500;
+  const [draft, setDraft] = useState<string | null>(null);
   const basis = plan.budgetScope === "per_experience" ? (it ? "a esperienza" : "per experience") : (it ? "a persona" : "per person");
   const bases = [
     { id: "person", title: it ? "A persona" : "Per person" },
     { id: "per_experience", title: it ? "A esperienza" : "Per experience" },
   ];
+  const commitAmount = (raw: string) => {
+    const digits = Number(String(raw).replace(/[^\d]/g, ""));
+    const clamped = Number.isFinite(digits) ? Math.min(5000, Math.max(250, digits || 250)) : amount;
+    patch({ budget: String(Math.round(clamped / 50) * 50) });
+    setDraft(null);
+  };
   return (
     <Split
       main={<div className="py-budget">
         <Head title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
-        <div className="py-pair">
-          <div>
-            <GroupLabel>Budget</GroupLabel>
-            <div className="py-cards cols-2">
-              {bases.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={item.title} selected={plan.budgetScope === item.id} onClick={() => patch({ budgetScope: item.id })} />)}
+        <div className="py-budget-cols">
+          <div className="py-budget-col">
+            <div className="py-budget-box">
+              <div className="py-seg" role="radiogroup" aria-label="Budget">
+                {bases.map((item) => <button key={item.id} type="button" role="radio" aria-checked={plan.budgetScope === item.id} className={plan.budgetScope === item.id ? "is-on" : ""} onClick={() => patch({ budgetScope: item.id })}>{item.title}</button>)}
+              </div>
+              <label className="py-budget-figure">
+                <span>{it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"}</span>
+                <input inputMode="numeric" value={draft ?? String(amount)} aria-label={it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"} onFocus={() => setDraft(String(amount))} onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ""))} onBlur={() => commitAmount(draft ?? String(amount))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
+              </label>
+              <div className="py-slider" style={{ ["--pct" as string]: `${Math.min(100, Math.max(0, ((amount - 250) / 4750) * 100))}%` }}>
+                <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} aria-valuetext={money(String(amount), lang)} onChange={(e) => { setDraft(null); patch({ budget: e.target.value }); }} />
+                <span className="py-slider-ends"><em>€ 250</em><em>{it ? "€ 5.000+" : "€ 5,000+"}</em></span>
+              </div>
             </div>
-          </div>
-          <div>
-            <GroupLabel>{it ? "Importo indicativo (EUR)" : "Indicative amount (EUR)"}</GroupLabel>
-            <div className="py-slider" style={{ ["--pct" as string]: `${Math.min(100, Math.max(0, ((amount - 250) / 4750) * 100))}%` }}>
-              <span className="py-bubble">{money(String(amount), lang)}</span>
-              <input type="range" min={250} max={5000} step={50} value={Math.min(5000, Math.max(250, amount))} aria-valuetext={money(String(amount), lang)} onChange={(e) => patch({ budget: e.target.value })} />
-              <span className="py-slider-ends"><em>€ 250</em><em>{it ? "€ 5.000+" : "€ 5,000+"}</em></span>
-            </div>
-          </div>
-        </div>
-        <div className="py-budget-split">
-          <div>
             <GroupLabel>{it ? "Cosa comprende" : "What it includes"}</GroupLabel>
-            <div className="py-chips">
-              {INCLUDES.map((item) => {
-                const on = plan.includes.includes(item.id);
-                return <Chip key={item.id} multi selected={on} onClick={() => toggle("includes", item.id)}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>;
-              })}
+            <div className="py-cards py-budget-includes">
+              {INCLUDES.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={label(item, lang)} selected={plan.includes.includes(item.id)} multi onClick={() => toggle("includes", item.id)} />)}
             </div>
-          </div>
-          <span className="py-vdiv" aria-hidden="true" />
-          <div>
             <GroupLabel>{it ? "Occasione" : "Occasion"}</GroupLabel>
-            <div className="py-chips">
-              {OCCASIONS.map((item) => <Chip key={item.id} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>)}
+            <div className="py-cards py-budget-occasions">
+              {OCCASIONS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })} />)}
             </div>
+            <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
+            <textarea className="py-notes" rows={4} value={plan.notes} placeholder={it ? "Raccontaci eventuali esigenze, interessi o richieste particolari…" : "Tell us about any needs, interests or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
+          </div>
+          <div className="py-budget-col">
+            <GroupLabel>{it ? "I tuoi contatti" : "Your contact details"}</GroupLabel>
+            <div className="py-fields">
+              <label className="py-field"><span>{it ? "Nome" : "Name"}</span><span className="py-field-box"><BudgetIcon id="name" /><input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></span></label>
+              <label className="py-field"><span>Email</span><span className="py-field-box"><BudgetIcon id="email" /><input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></span></label>
+              <label className="py-field"><span>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}</span><span className="py-field-box"><BudgetIcon id="phone" /><input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></span></label>
+              <label className="py-field"><span>{it ? "Paese" : "Country"}</span><span className="py-field-box"><BudgetIcon id="country" /><input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></span></label>
+            </div>
+            <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
+            <div className="py-cards py-budget-channels">
+              {CHANNELS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })} />)}
+            </div>
+            <label className="py-check">
+              <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
+              <span>{it
+                ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
+                : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
+            </label>
           </div>
         </div>
-        <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
-        <textarea className="py-notes" rows={2} value={plan.notes} placeholder={it ? "Raccontaci eventuali esigenze, interessi o richieste particolari…" : "Tell us about any needs, interests or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
-        <GroupLabel>{it ? "I tuoi contatti" : "Your contact details"}</GroupLabel>
-        <div className="py-fields">
-          <label className="py-field"><span>{it ? "Nome" : "Name"}</span><span className="py-field-box"><BudgetIcon id="name" /><input autoComplete="name" value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></span></label>
-          <label className="py-field"><span>Email</span><span className="py-field-box"><BudgetIcon id="email" /><input type="email" autoComplete="email" value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></span></label>
-          <label className="py-field"><span>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}</span><span className="py-field-box"><BudgetIcon id="phone" /><input type="tel" autoComplete="tel" value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></span></label>
-          <label className="py-field"><span>{it ? "Paese" : "Country"}</span><span className="py-field-box"><BudgetIcon id="country" /><input autoComplete="country-name" value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></span></label>
-        </div>
-        <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
-        <div className="py-chips">
-          {CHANNELS.map((item) => <Chip key={item.id} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })}><BudgetIcon id={item.id} />{label(item, lang)}</Chip>)}
-        </div>
-        <label className="py-check">
-          <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
-          <span>{it
-            ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
-            : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
-        </label>
+        <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
+          { label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
+          { label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
+          { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
+          { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
+        ]} note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."} />
       </div>}
-      side={<Summary
-        className="is-fit is-icons"
-        kicker={it ? "RIEPILOGO" : "SUMMARY"}
-        title={it ? "La tua richiesta" : "Your request"}
-        rows={[
-          { icon: <BudgetIcon id="coins" />, label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
-          { icon: <BudgetIcon id="gift" />, label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
-          { icon: <BudgetIcon id="cal" />, label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
-          { icon: <BudgetIcon id="chat" />, label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
-        ]}
-        note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."}
-      />}
+      side={null}
     />
   );
 }
