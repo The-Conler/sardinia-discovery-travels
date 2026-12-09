@@ -162,12 +162,14 @@ export function BasketCheckout() {
           <form className="xb-form" onSubmit={onSubmit} noValidate>
             <div className="xb-grid">
               <section className="xb-col xb-exps" aria-label={t.experiences}>
+                <div className="xb-exp-list">
                 {lines.map((line) => {
                   const item = experienceById(line.id, lang);
                   const src = item ? (item.image || experienceStock(item.title)) : "";
                   const fields = extraFieldsFor(line.id);
                   return (
                     <article key={line.id} className="xb-exp">
+                      <div className="xb-exp-main">
                       {src ? <img src={src} alt="" /> : <span className="xb-exp-ph" />}
                       <div>
                         <div className="xb-exp-top">
@@ -179,6 +181,8 @@ export function BasketCheckout() {
                             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
                           </button>
                         </div>
+                      </div>
+                      </div>
                         {item && (
                           <div className="xb-exp-controls">
                             <button type="button" className="xb-chip" onClick={() => setPicker(picker?.id === line.id && picker.kind === "date" ? null : { id: line.id, kind: "date" })}>{line.date ? showDate(line.date, lang) : t.date}</button>
@@ -214,10 +218,16 @@ export function BasketCheckout() {
                           </label>
                         ))}
                         {errors[line.id] && <small className="xb-err">{errors[line.id]}</small>}
-                      </div>
                     </article>
                   );
                 })}
+                </div>
+                <div className="xb-side">
+                  <h2>{t.summary}</h2>
+                  <p className="xb-side-count"><span>{t.experiences}</span><strong>{lines.length}</strong></p>
+                  {form.channel && <p className="xb-side-count"><span>{t.method}</span><strong>{form.channel === "email" ? t.channelEmail : form.channel === "phone" ? t.channelPhone : t.channelWhatsapp}</strong></p>}
+                  <p className="xb-request"><strong>{t.request}</strong> {t.requestSub}</p>
+                </div>
               </section>
               <section className="xb-col xb-contact">
                 <h2 className="xb-h">{t.contact}</h2>
@@ -237,38 +247,13 @@ export function BasketCheckout() {
                   ))}
                 </div>
                 {errors.channel && <small className="xb-err">{errors.channel}</small>}
+                <label className="xb-field xb-notes"><span>{t.notes}</span><textarea rows={4} placeholder={t.notesPh} value={form.notes} onChange={(e) => patch({ notes: e.target.value })} /></label>
+                <label className="xb-privacy"><input type="checkbox" checked={form.privacy} onChange={(e) => patch({ privacy: e.target.checked })} /><span>{t.privacy}</span></label>
+                {errors.privacy && <small className="xb-err">{errors.privacy}</small>}
               </section>
-              <aside className="xb-col xb-side">
-                <h2>{t.summary}</h2>
-                <p className="xb-side-count"><span>{t.experiences}</span><strong>{lines.length}</strong></p>
-                <ul>
-                  {lines.map((line) => {
-                    const item = experienceById(line.id, lang);
-                    const bits = [line.date ? showDate(line.date, lang) : "", line.period ? showPeriod(line.period, lang) : ""].filter(Boolean);
-                    const extras = extraFieldsFor(line.id).flatMap((field) => {
-                      const value = line.answers[field.id];
-                      if (!value) return [];
-                      const option = field.options.find((entry) => entry.value === value);
-                      return [`${lang === "it" ? field.label.it : field.label.en}: ${option ? (lang === "it" ? option.it : option.en) : value}`];
-                    });
-                    return (
-                      <li key={line.id}>
-                        <strong>{item?.title || t.unavailable}</strong>
-                        {bits.length > 0 && <span>{bits.join(", ")}</span>}
-                        <span>{t.people}: {line.people}</span>
-                        {extras.map((extra) => <span key={extra}>{extra}</span>)}
-                      </li>
-                    );
-                  })}
-                </ul>
-                {form.channel && <p className="xb-side-count"><span>{t.method}</span><strong>{form.channel === "email" ? t.channelEmail : form.channel === "phone" ? t.channelPhone : t.channelWhatsapp}</strong></p>}
-                <p className="xb-request"><strong>{t.request}</strong> {t.requestSub}</p>
-                <label className="xb-field xb-notes"><span>{t.notes}</span><textarea rows={3} placeholder={t.notesPh} value={form.notes} onChange={(e) => patch({ notes: e.target.value })} /></label>
-              </aside>
             </div>
             <div className="xb-bar">
-              <label className="xb-privacy"><input type="checkbox" checked={form.privacy} onChange={(e) => patch({ privacy: e.target.checked })} /><span>{t.privacy}</span></label>
-              {errors.privacy && <small className="xb-err">{errors.privacy}</small>}
+              <p className="xb-remind">{t.request}</p>
               {errors.form && <p role="alert">{errors.form}</p>}
               <div className="xb-bar-actions">
                 <a className="xb-text" href={EXPERIENCES_HREF}>{t.browse}</a>
