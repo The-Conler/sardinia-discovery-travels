@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
 import { CATEGORIES } from "./options";
@@ -180,6 +180,7 @@ function hasTiming(p: PlanState) {
 export function PlanView() {
   const lang = useSiteLang();
   const t = COPY[lang];
+  const wizardRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<PlanState>(empty);
   const [step, setStep] = useState<StepId>("kind");
   const [error, setError] = useState("");
@@ -189,6 +190,68 @@ export function PlanView() {
   const [dir, setDir] = useState<1 | -1>(1);
 
   useEffect(() => { setBarReady(true); }, []);
+
+  useLayoutEffect(() => {
+    const wiz = wizardRef.current;
+    if (!wiz) return;
+    const headerBottom = () => {
+      const header = document.querySelector<HTMLElement>(".travel-header");
+      if (!header) return 80;
+      const nodes = [header, header.querySelector(".nav-pill"), header.querySelector(".brand-mark")].filter((node): node is Element => Boolean(node));
+      let bottom = 0;
+      for (const node of nodes) bottom = Math.max(bottom, node.getBoundingClientRect().bottom);
+      const after = getComputedStyle(header, "::after");
+      const afterDrop = parseFloat(after.bottom);
+      const afterHeight = parseFloat(after.height);
+      if (after.content !== "none" && after.display !== "none" && Number.isFinite(afterDrop) && afterDrop < 0) {
+        const zoom = parseFloat(getComputedStyle(header).zoom) || parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+        const line = (Math.abs(afterDrop) + (Number.isFinite(afterHeight) ? afterHeight : 0)) * zoom;
+        bottom = Math.max(bottom, header.getBoundingClientRect().bottom + line);
+      }
+      return bottom;
+    };
+    const fit = () => {
+      const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+      const top = headerBottom();
+      const barTop = document.querySelector(".ct-bar")?.getBoundingClientRect().top ?? window.innerHeight - 96;
+      if (zoom >= 1) {
+        wiz.style.height = "";
+        wiz.style.maxHeight = "";
+        wiz.style.top = `${Math.ceil(top)}px`;
+        wiz.style.bottom = `${Math.ceil(window.innerHeight - barTop)}px`;
+        return;
+      }
+      if (wiz.dataset.fitted !== "1") {
+        wiz.style.height = "100dvh";
+        wiz.style.maxHeight = "100dvh";
+        let box = wiz.getBoundingClientRect().height;
+        const want = window.innerHeight;
+        if (box > 0 && Math.abs(box - want) > 1) {
+          const cssH = parseFloat(getComputedStyle(wiz).height);
+          const next = `${(cssH * want) / box}px`;
+          wiz.style.height = next;
+          wiz.style.maxHeight = next;
+          box = wiz.getBoundingClientRect().height;
+        }
+        wiz.dataset.fitted = "1";
+      }
+      const box = wiz.getBoundingClientRect().height;
+      const scale = box > 0 ? wiz.clientHeight / box : 1;
+      wiz.style.paddingTop = `${Math.ceil((top + 16) * scale)}px`;
+      wiz.style.paddingBottom = `${Math.ceil((window.innerHeight - barTop + 12) * scale)}px`;
+    };
+    fit();
+    const again = window.requestAnimationFrame(fit);
+    const onResize = () => {
+      delete wiz.dataset.fitted;
+      fit();
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.cancelAnimationFrame(again);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [barReady]);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -299,6 +362,7 @@ export function PlanView() {
       document.documentElement.scrollTop = 0;
     };
     toTop();
+    wizardRef.current?.scrollTo(0, 0);
     const frame = requestAnimationFrame(toTop);
     return () => cancelAnimationFrame(frame);
   }, [step]);
@@ -325,20 +389,10 @@ export function PlanView() {
     if (previous) go(previous);
   };
 
-  const indexBar = (
-    <header className="py-top">
-      <a className="py-logo" href="/">
-        <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
-      </a>
-      <a className="py-exit" href="/">{t.exit}</a>
-    </header>
-  );
-
   if (sent) {
     return (
       <div className="ct-page py-page">
-        {indexBar}
-        <div className="ct-wizard">
+        <div className="ct-wizard" ref={wizardRef}>
           <div className="ct-thanks">
             <h1 className="ct-title">{t.thanks}</h1>
             <p className="ct-sub">{t.thanksSub}</p>
@@ -422,8 +476,7 @@ export function PlanView() {
 
   return (
     <div className="ct-page py-page">
-      {indexBar}
-      <div className="ct-wizard">
+      <div className="ct-wizard" ref={wizardRef}>
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
           <div className="ct-split-body">
             {body}

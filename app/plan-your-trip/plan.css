@@ -297,13 +297,18 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: safe center;
+  justify-content: flex-start;
   min-height: calc(100 * var(--svh, 100svh));
   padding: calc(76 * var(--pu, 1px)) calc(28 * var(--pu, 1px)) calc(92 * var(--pu, 1px));
 }
-body:has(.py-page) .travel-header,
 body:has(.py-page) .site-footer { display: none; }
-/* The wizard is the whole screen. The contact bar's 96px pad, and any footer, must not lengthen the page. */
+.py-page .ct-wizard::before,
+.py-page .ct-wizard::after {
+  content: "";
+  flex: 1 1 0;
+  min-height: 0;
+  pointer-events: none;
+}
 html:has(.py-page),
 body:has(.py-page) { height: 100%; overflow: hidden; }
 body:has(.py-page) #smooth-wrapper,
@@ -1848,9 +1853,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 @media (min-width: 1024px) {
   .py-page .ct-wizard {
     justify-content: flex-start;
-    height: 100%;
+    height: 100dvh;
     min-height: 0;
-    max-height: 100%;
+    max-height: 100dvh;
     overflow-x: hidden;
     overflow-y: auto;
     padding: calc(92px / var(--site-zoom, 1)) calc(32px / var(--site-zoom, 1)) calc(124px / var(--site-zoom, 1));
@@ -2034,7 +2039,6 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   white-space: nowrap;
 }
 @media (min-width: 1024px) {
-  .py-page .ct-wizard:has(.ct-stage.is-kind) { justify-content: safe center; }
   .py-page .ct-stage.is-kind { min-height: 0; height: auto; justify-content: flex-start; }
   .py-page .py-kind-row {
     display: grid;
@@ -2230,8 +2234,9 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .py-budget-col:last-child { grid-column: 2; }
   .py-page .py-budget > .py-sum { grid-column: 2; margin: calc(12px / var(--site-zoom, 1)) 0 0; }
   .py-page .py-budget > .py-sum.is-band ul { grid-template-columns: 1fr 1fr; }
-  .py-page .py-budget .py-group { margin: calc(10px / var(--site-zoom, 1)) 0 calc(6px / var(--site-zoom, 1)); }
-  .py-page .py-budget .py-notes { flex: none; height: calc(72px / var(--site-zoom, 1)); min-height: calc(72px / var(--site-zoom, 1)); font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-group { margin: calc(6px / var(--site-zoom, 1)) 0 calc(4px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-notes { flex: none; height: calc(56px / var(--site-zoom, 1)); min-height: calc(56px / var(--site-zoom, 1)); font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-check { margin-top: calc(8px / var(--site-zoom, 1)); }
   .py-page .py-budget-includes .py-card,
   .py-page .py-budget-occasions .py-card,
   .py-page .py-budget-channels .py-card { min-height: calc(48px / var(--site-zoom, 1)); }
