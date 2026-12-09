@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PK } from "./copy";
-import { HERO_FOCUS, PACKAGES, spareNotes } from "./packages";
+import { HERO_FOCUS, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
@@ -108,7 +108,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const [saved, setSaved] = useState(false);
   const [slide, setSlide] = useState(0);
   const [glance, setGlance] = useState(0);
-  const others = PACKAGES.filter((item) => item.slug !== pkg.slug);
   const hikes = copy.days.map((day) => parseDayHike(day.text));
   const activeHike = profileDay != null && openDays.includes(profileDay) ? hikes[profileDay] ?? null : null;
   const anyHike = hikes.some(Boolean);
@@ -194,25 +193,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               </button>
             </div>
           </div>
-          <aside className="pkd-others">
-            <h2>{t.others}</h2>
-            <div className="pkd-other-list">
-              {others.map((other) => {
-                const shot = other.images.find(Boolean) ?? "";
-                const otherStock = shot ? "" : packageStock(other.slug) ?? "";
-                const src = shot || otherStock;
-                return (
-                  <a key={other.slug} className="pkd-other" href={`/pacchetti/${other.slug}`}>
-                    {src ? <img src={src} alt="" /> : null}
-                    {isStockPhoto(src) ? <StockLabel /> : null}
-                    <span className="pkd-other-shade" aria-hidden="true" />
-                    <span className="pkd-other-name">{other[lang].title}</span>
-                    <span className="pkd-other-go" aria-hidden="true"><Icon name="arrow" /></span>
-                  </a>
-                );
-              })}
-            </div>
-          </aside>
           <div className="pkd-glance">
             <div className="pkd-glance-head">
               <h2>{t.glance}</h2>
