@@ -328,14 +328,6 @@ export function PlanView() {
       <a className="py-logo" href="/">
         <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
       </a>
-      <nav className="py-index" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
-        <span className="py-index-label">{t.step(Math.min(index + 1, flow.length), flow.length)}</span>
-        <span className="py-index-track">
-          {flow.map((id, i) => (
-            <span key={id} className={!sent && i <= index ? "is-on" : ""} />
-          ))}
-        </span>
-      </nav>
     </header>
   );
 
@@ -406,12 +398,17 @@ export function PlanView() {
   const last = flow[flow.length - 1] === step;
   const bar = (
     <div className="ct-bar py-bar">
-      <div className="ct-progress" aria-hidden="true"><span style={{ width: `${((index + 1) / flow.length) * 100}%` }} /></div>
+      <nav className="py-index-track" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
+        {flow.map((id, i) => (
+          <span key={id} className={!sent && i <= index ? "is-on" : ""} />
+        ))}
+      </nav>
       <div className="ct-bar-inner">
         <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
           <span className="inner"><span className="py-arr" aria-hidden="true">←</span>{t.back}</span>
           <span className="circle" aria-hidden="true"><span>←</span></span>
         </button>
+        <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
         <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
           <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true">→</span></span>
           <span className="circle" aria-hidden="true"><span>→</span></span>
@@ -425,7 +422,6 @@ export function PlanView() {
       {indexBar}
       <div className="ct-wizard">
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
-          <p className="ct-count">{t.step(index + 1, flow.length)}</p>
           <div className="ct-split-body">
             {body}
             {error && <p className="ct-error" role="alert">{error}</p>}
