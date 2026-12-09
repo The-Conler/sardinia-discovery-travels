@@ -20,6 +20,20 @@ function BagIcon() {
   );
 }
 
+function BasketIcon() {
+  return (
+    <svg className="xb-fab-icon" viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8.2 9.6a3.8 3.8 0 0 1 7.6 0" />
+      <path d="M4.5 9.6h15L18.2 19a1.6 1.6 0 0 1-1.6 1.4H7.4A1.6 1.6 0 0 1 5.8 19L4.5 9.6Z" />
+      <path d="M5.6 13.2h12.8" />
+      <path d="M6.4 16.5h11.2" />
+      <path d="M9 9.6 8.3 20.2" />
+      <path d="M12 9.6v10.6" />
+      <path d="M15 9.6l.7 10.6" />
+    </svg>
+  );
+}
+
 export function BasketChrome() {
   const path = usePathname() || "";
   const hidden = path.includes("plan-your-trip") || path.includes("experience-basket");
@@ -69,7 +83,7 @@ export function BasketChrome() {
     <>
       {(lines.length > 0 || open) && (
         <button ref={fabRef} type="button" className="xb-fab" aria-label={t.open} onClick={() => setOpen(true)}>
-          <BagIcon />
+          <BasketIcon />
           {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
         </button>
       )}

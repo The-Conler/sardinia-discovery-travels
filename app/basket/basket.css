@@ -2,32 +2,42 @@
 
 .xb-fab {
   position: fixed;
-  z-index: 40;
-  right: 22px;
-  bottom: 22px;
-  width: 60px;
-  height: 60px;
+  z-index: 45;
+  right: 28px;
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: #2fbfc6;
-  color: #143033;
+  color: #fff;
+  line-height: 0;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+  box-shadow: none;
+  transition: transform 180ms ease;
 }
-.xb-fab:hover { filter: brightness(1.06); }
+.xb-fab:hover { transform: scale(1.04); }
+.xb-fab-icon { display: block; width: 27px; height: 27px; }
 .xb-fab-count {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  min-width: 20px;
-  height: 20px;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 22px;
+  height: 22px;
   padding: 0 5px;
   border-radius: 999px;
   background: #1f1d1c;
-  color: #f8f4ee;
-  font-size: 11px;
-  line-height: 20px;
-  text-align: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
 }
 .xb-dim {
   position: fixed;
@@ -115,7 +125,7 @@
 .xb-empty p:last-of-type { color: #b9b1a7; }
 
 @media (max-width: 1023px) {
-  .xb-fab { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .xb-fab { right: 28px; bottom: 28px; }
   .xb-drawer {
     top: auto;
     right: 0;
