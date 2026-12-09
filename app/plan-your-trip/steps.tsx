@@ -79,32 +79,37 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           <div className="py-cards cols-3">
             {cards.map((card) => <ChoiceCard key={card.id} icon={<DateIcon name={card.id === "idea" ? "compass" : "calendar"} />} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
           </div>
-          {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
-          {plan.flex === "flex" && <div className="py-dyn">
-            <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
-            <div className="py-cards py-flex cols-3">
-              {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
+          <div className="py-when-lower">
+            <div className="py-when-controls">
+              {plan.flex === "idea" && <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />}
+              {plan.flex === "flex" && <div className="py-dyn">
+                <GroupLabel>{it ? "Quanto puoi spostarti" : "How flexible"}</GroupLabel>
+                <div className="py-cards py-flex cols-3">
+                  {FLEX_SPAN.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.flexWindow === item.id} onClick={() => patch({ flexWindow: item.id })} />)}
+                </div>
+              </div>}
             </div>
-          </div>}
+            <div className="py-when-dates">
+              {plan.flex !== "idea" && (plan.flex === "fixed" && !single
+                ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+                : plan.flex !== "idea" ? <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} /> : null)}
+              <Summary
+                className="is-fit"
+                kicker={kicker}
+                title={it ? "Il periodo del tuo viaggio." : "Your travel period."}
+                rows={[
+                  { label: it ? "Data preferita" : "Preferred date", value: preferred || none },
+                  { label: it ? "Periodo indicativo" : "Approximate period", value: formatMonths(plan.month, lang) || none },
+                  { label: it ? "Flessibilità" : "Flexibility", value: [cards.find((card) => card.id === plan.flex)?.title, plan.flexWindow ? label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang) : ""].filter(Boolean).join(", ") || none },
+                  ...(duration ? [{ label: it ? "Durata" : "Duration", value: duration }] : []),
+                ]}
+                note={it ? "Utilizzeremo queste informazioni per proporti un'esperienza adatta al periodo che preferisci." : "We'll use this to suggest an experience that suits your preferred period."}
+              />
+            </div>
+          </div>
         </div>
       </>}
-      side={<>
-        {plan.flex !== "idea" && (plan.flex === "fixed" && !single
-          ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-          : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />)}
-        <Summary
-        className="is-fit"
-        kicker={kicker}
-        title={it ? "Il periodo del tuo viaggio." : "Your travel period."}
-        rows={[
-          { label: it ? "Data preferita" : "Preferred date", value: preferred || none },
-          { label: it ? "Periodo indicativo" : "Approximate period", value: formatMonths(plan.month, lang) || none },
-          { label: it ? "Flessibilità" : "Flexibility", value: [cards.find((card) => card.id === plan.flex)?.title, plan.flexWindow ? label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang) : ""].filter(Boolean).join(", ") || none },
-          ...(duration ? [{ label: it ? "Durata" : "Duration", value: duration }] : []),
-        ]}
-        note={it ? "Utilizzeremo queste informazioni per proporti un'esperienza adatta al periodo che preferisci." : "We'll use this to suggest an experience that suits your preferred period."}
-        />
-      </>}
+      side={null}
     />
   );
 }
@@ -300,11 +305,11 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
                 {WISHES.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
               </div>
             </>}
-            <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
-              { label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
+            {plan.stay ? <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+              { label: it ? "Tipo" : "Type", value: label(STAYS.find((item) => item.id === plan.stay)!, lang) },
               { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
               { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
-            ]} />
+            ]} /> : null}
           </div>
         </div>
       </div>}
@@ -539,7 +544,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
                 <HowIcon name={HOW[index].icon} />
                 <span className="py-how-copy">
                   <strong>{item.label}</strong>
-                  <small>{value || "\u00a0"}</small>
+                  <small className={value ? "is-set" : ""}>{value || "\u00a0"}</small>
                 </span>
                 <svg className="py-how-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
@@ -547,9 +552,8 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           })}
         </div>
         <div className="py-how-panel" role="tabpanel">
-          <h2>{q.title}</h2>
           <p>{q.hint}</p>
-          <div className={`py-cards ${q.options.length > 3 ? "cols-3" : "cols-3"}`}>
+          <div className={`py-cards py-how-opts${q.options.some((option) => "text" in option && option.text) ? " is-rich" : " is-plain"}`}>
             {q.options.map((option) => (
               <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
                 q.pick(option.id);
@@ -686,14 +690,14 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
                 ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
                 : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
             </label>
+            <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
+              { label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
+              { label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
+              { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
+              { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
+            ]} note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."} />
           </div>
         </div>
-        <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
-          { label: "Budget", value: `${money(String(amount), lang)} ${basis}` },
-          { label: it ? "Cosa comprende" : "What it includes", value: joinLabels(plan.includes, INCLUDES, lang, blank) },
-          { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
-          { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
-        ]} note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."} />
       </div>}
       side={null}
     />

@@ -77,6 +77,7 @@ const COPY = {
     thanks: "Thank you.",
     thanksSub: "We have your trip request.",
     home: "Back to the homepage",
+    exit: "Exit",
   },
   it: {
     step: (n: number, total: number) => `Passo ${n} di ${total}`,
@@ -142,6 +143,7 @@ const COPY = {
     thanks: "Grazie.",
     thanksSub: "Abbiamo la tua richiesta di viaggio.",
     home: "Torna alla homepage",
+    exit: "Esci",
   },
 } as const;
 
@@ -328,6 +330,7 @@ export function PlanView() {
       <a className="py-logo" href="/">
         <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
       </a>
+      <a className="py-exit" href="/">{t.exit}</a>
     </header>
   );
 

@@ -2017,3 +2017,236 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .ct-bar.py-bar .py-index-track > span { height: 4px; }
   .ct-bar.py-bar .py-index-label { font-size: 13.5px; }
 }
+
+/* Audit pass. Lengths are rendered pixels: divide by the site zoom. */
+.py-top {
+  height: calc(80px / var(--site-zoom, 1));
+  padding: 0 calc(32px / var(--site-zoom, 1));
+  background: #1f1d1c;
+  border-bottom: 1px solid rgba(248, 244, 238, .12);
+}
+.py-logo img { height: calc(52px / var(--site-zoom, 1)); width: auto; }
+.py-exit {
+  color: #f8f4ee;
+  font-size: calc(16px / var(--site-zoom, 1));
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (min-width: 1024px) {
+  .py-page .ct-wizard:has(.ct-stage.is-kind) { justify-content: center; }
+  .py-page .ct-stage.is-kind { min-height: 0; height: auto; justify-content: flex-start; }
+  .py-page .py-kind-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: calc(20px / var(--site-zoom, 1));
+    align-items: stretch;
+    width: 100%;
+  }
+  .py-page .py-kind-card {
+    flex: none;
+    width: auto;
+    max-width: none;
+    min-height: calc(248px / var(--site-zoom, 1));
+    height: auto;
+    padding: calc(28px / var(--site-zoom, 1));
+    gap: calc(12px / var(--site-zoom, 1));
+  }
+  .py-page .py-kind-title { font-size: calc(22px / var(--site-zoom, 1)); line-height: 1.2; }
+  .py-page .py-kind-text { font-size: calc(16px / var(--site-zoom, 1)); line-height: 1.45; }
+  .py-page .ct-stage.is-kind .ct-title { font-size: calc(44px / var(--site-zoom, 1)); }
+  .py-page .ct-stage.is-kind .ct-sub { font-size: calc(17px / var(--site-zoom, 1)); }
+
+  .py-page .ct-stage:not(.is-kind):has(.py-when) {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .ct-split-body,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-split,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-main,
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side { display: none; }
+  .py-page .py-when-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(320px / var(--site-zoom, 1)) minmax(calc(260px / var(--site-zoom, 1)), calc(320px / var(--site-zoom, 1)));
+    gap: calc(20px / var(--site-zoom, 1));
+    align-items: start;
+    margin-top: calc(16px / var(--site-zoom, 1));
+  }
+  .py-page .py-when-lower:not(:has(.py-dyn)):not(:has(.py-months)) {
+    grid-template-columns: calc(320px / var(--site-zoom, 1)) minmax(calc(260px / var(--site-zoom, 1)), calc(340px / var(--site-zoom, 1)));
+  }
+  .py-page .py-when-lower:has(.py-months) {
+    grid-template-columns: minmax(0, calc(420px / var(--site-zoom, 1))) minmax(calc(280px / var(--site-zoom, 1)), calc(360px / var(--site-zoom, 1)));
+  }
+  .py-page .py-when-controls:empty { display: none; }
+  .py-page .py-when .py-months,
+  .py-page .py-when-lower .py-cal {
+    width: 100%;
+    max-width: calc(420px / var(--site-zoom, 1));
+    margin: 0;
+    padding: calc(14px / var(--site-zoom, 1));
+    box-sizing: border-box;
+  }
+  .py-page .py-when-lower .py-cal-week,
+  .py-page .py-when-lower .py-cal-grid { width: 100%; margin: 0; }
+  .py-page .py-when-lower .py-cal-grid { gap: calc(4px / var(--site-zoom, 1)); }
+  .py-page .py-when-lower .py-cal-grid button,
+  .py-page .py-when-lower .py-cal-grid > span {
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+    font-size: calc(15px / var(--site-zoom, 1));
+  }
+  .py-page .py-when-lower .py-cal-bar strong { font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(8px / var(--site-zoom, 1)); }
+  .py-page .py-month { aspect-ratio: 1.35; height: auto; min-height: 0; font-size: calc(15px / var(--site-zoom, 1)); }
+  .py-page .py-when-dates { display: contents; }
+  .py-page .py-when-dates .py-sum { width: 100%; height: auto; min-height: 0; margin: 0; padding: calc(12px / var(--site-zoom, 1)); }
+  .py-page .py-when-dates .py-sum li { padding-top: calc(4px / var(--site-zoom, 1)); padding-bottom: calc(4px / var(--site-zoom, 1)); }
+  .py-page .py-when-dates .py-sum-note { margin-top: calc(8px / var(--site-zoom, 1)); font-size: calc(13px / var(--site-zoom, 1)); }
+  .py-page .py-when > .py-cards > .py-card.has-icon {
+    height: auto;
+    min-height: calc(112px / var(--site-zoom, 1));
+    max-height: none;
+  }
+  .py-page .py-flex { display: grid; grid-template-columns: 1fr; gap: calc(10px / var(--site-zoom, 1)); }
+  .py-page .py-flex .py-card { min-height: calc(52px / var(--site-zoom, 1)); height: auto; }
+
+  .py-page .py-who .py-count { overflow: visible; }
+  .py-page .py-who .py-count-copy > span,
+  .py-page .py-who .py-pills .py-card-title,
+  .py-page .py-who .py-needs .py-card-title { font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-who .py-count-copy small,
+  .py-page .py-who .py-group { font-size: calc(15px / var(--site-zoom, 1)); }
+  .py-page .py-ages.is-open {
+    margin: 0;
+    padding: calc(4px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1)) calc(10px / var(--site-zoom, 1));
+    background: transparent;
+  }
+  .py-page .py-ages-grid { display: flex; flex-wrap: wrap; gap: calc(8px / var(--site-zoom, 1)); }
+  .py-page .py-ages label { flex: 0 1 calc(132px / var(--site-zoom, 1)); min-width: calc(112px / var(--site-zoom, 1)); font-size: calc(14px / var(--site-zoom, 1)); }
+  .py-page .py-ages select { height: calc(40px / var(--site-zoom, 1)); font-size: calc(15px / var(--site-zoom, 1)); }
+
+  .py-page .py-arrive-cols { display: grid; grid-template-columns: 1fr 1fr; gap: calc(28px / var(--site-zoom, 1)); align-items: start; }
+  .py-page .py-arrive-points .py-card,
+  .py-page .py-arrive-go .py-card {
+    height: auto;
+    min-height: calc(68px / var(--site-zoom, 1));
+    max-height: none;
+  }
+  .py-page .py-arrive .py-card-title { font-size: calc(16px / var(--site-zoom, 1)); line-height: 1.25; white-space: normal; }
+  .py-page .py-arrive .py-sum { margin-top: calc(16px / var(--site-zoom, 1)); }
+
+  .py-page .py-stay-types { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12px / var(--site-zoom, 1)); align-items: stretch; }
+  .py-page .py-stay-types .py-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: auto;
+    min-height: calc(112px / var(--site-zoom, 1));
+    max-height: none;
+  }
+  .py-page .py-stay-types .py-card-title { white-space: normal; font-size: calc(16px / var(--site-zoom, 1)); line-height: 1.25; margin: 0; }
+  .py-page .py-stay-none .py-card {
+    min-height: calc(52px / var(--site-zoom, 1));
+    height: auto;
+    background: transparent;
+    border-style: dashed;
+    border-color: rgba(248, 244, 238, .28);
+  }
+  .py-page .py-stay .py-count-copy > span,
+  .py-page .py-stay .py-count-ctrl span { font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-stay-prefs { display: flex; flex-wrap: wrap; gap: calc(8px / var(--site-zoom, 1)); }
+  .py-page .py-stay-prefs .py-card {
+    width: auto;
+    flex: 0 1 auto;
+    min-height: calc(44px / var(--site-zoom, 1));
+    height: auto;
+    max-height: none;
+    border-radius: calc(12px / var(--site-zoom, 1));
+  }
+  .py-page .py-stay-cols { max-height: none; overflow: visible; align-items: start; }
+
+  .py-page .ct-stage:has(.py-how) { grid-template-columns: minmax(calc(300px / var(--site-zoom, 1)), 34%) minmax(0, 1fr); }
+  .py-page .ct-stage:has(.py-how) .py-how > .ct-title,
+  .py-page .ct-stage:has(.py-how) .py-how > .ct-sub { grid-column: 1 / -1; max-width: none; }
+  .py-page .ct-stage:has(.py-how) .py-how-nav {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    border: 0;
+    padding: 0;
+  }
+  .py-page .ct-stage:has(.py-how) .py-how-panel { grid-column: 2; grid-row: 3; align-self: start; }
+  .py-page .py-how-copy small.is-set { color: #9fd4d6; }
+  .py-page .py-how-opts.is-rich { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(12px / var(--site-zoom, 1)); }
+  .py-page .py-how-opts.is-rich .py-card { min-height: calc(156px / var(--site-zoom, 1)); height: auto; align-items: flex-start; }
+  .py-page .py-how-opts.is-rich .py-card-title { font-size: calc(17px / var(--site-zoom, 1)); }
+  .py-page .py-how-opts.is-rich .py-card-text { font-size: calc(15px / var(--site-zoom, 1)); line-height: 1.4; }
+  .py-page .py-how-opts.is-plain { display: flex; flex-wrap: wrap; gap: calc(10px / var(--site-zoom, 1)); }
+  .py-page .py-how-opts.is-plain .py-card { width: auto; min-height: calc(48px / var(--site-zoom, 1)); height: auto; }
+  .py-page .py-how-opts.is-plain .py-card-title { font-size: calc(16px / var(--site-zoom, 1)); }
+
+  .py-page .py-food-cols,
+  .py-page .py-budget-cols { max-height: none; overflow: visible; }
+  .py-page .py-food-cuisine {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: calc(12px / var(--site-zoom, 1));
+    max-height: none;
+    overflow: visible;
+  }
+  .py-page .py-food-cuisine .py-card { min-height: calc(72px / var(--site-zoom, 1)); height: auto; }
+  .py-page .py-food-allergy { height: calc(72px / var(--site-zoom, 1)); min-height: calc(72px / var(--site-zoom, 1)); font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-food { gap: calc(12px / var(--site-zoom, 1)); }
+  .py-page .py-food .py-sum { margin-top: calc(12px / var(--site-zoom, 1)); }
+
+  .py-page .py-budget .py-fields { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12px / var(--site-zoom, 1)); }
+  .py-page .py-budget-figure input { font-size: calc(44px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-field > span:first-child,
+  .py-page .py-budget .py-field-box input { font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .ct-stage:has(.py-budget),
+  .py-page .py-main:has(.py-budget),
+  .py-page .py-main > .py-budget { height: auto; min-height: 0; flex: 0 0 auto; align-self: start; }
+  .py-page .py-main > .py-budget { display: grid; }
+  .py-page .py-budget {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    column-gap: calc(28px / var(--site-zoom, 1));
+    align-items: start;
+  }
+  .py-page .py-budget > .ct-title,
+  .py-page .py-budget > .ct-sub { grid-column: 1 / -1; }
+  .py-page .py-budget-cols { display: contents; }
+  .py-page .py-budget-col:first-child { grid-column: 1; }
+  .py-page .py-budget-col:last-child { grid-column: 2; }
+  .py-page .py-budget > .py-sum { grid-column: 2; margin: calc(12px / var(--site-zoom, 1)) 0 0; }
+  .py-page .py-budget > .py-sum.is-band ul { grid-template-columns: 1fr 1fr; }
+  .py-page .py-budget .py-group { margin: calc(10px / var(--site-zoom, 1)) 0 calc(6px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-notes { flex: none; height: calc(72px / var(--site-zoom, 1)); min-height: calc(72px / var(--site-zoom, 1)); font-size: calc(16px / var(--site-zoom, 1)); }
+  .py-page .py-budget-includes .py-card,
+  .py-page .py-budget-occasions .py-card,
+  .py-page .py-budget-channels .py-card { min-height: calc(48px / var(--site-zoom, 1)); }
+  .py-page .py-budget .py-card-title { font-size: calc(15px / var(--site-zoom, 1)); }
+  .py-page .py-check { font-size: calc(14px / var(--site-zoom, 1)); line-height: 1.4; }
+}
+@media (max-width: 1023px) {
+  .py-top { height: 80px; min-height: 80px; flex-wrap: nowrap; padding: 0 16px; }
+  .py-logo img { height: 48px; }
+  .py-exit { font-size: 16px; }
+  .py-page .ct-wizard { top: 80px; bottom: 112px; }
+  .py-page .py-budget,
+  .py-page .py-budget-cols,
+  .py-page .py-when-lower { display: block; }
+  .py-page .py-when-dates { display: flex; flex-direction: column; gap: 12px; }
+  .py-page .py-budget > .py-sum,
+  .py-page .py-budget-col { grid-column: auto; }
+}
