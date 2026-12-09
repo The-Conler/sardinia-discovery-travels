@@ -1659,3 +1659,60 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 @media (max-width: 1023px) {
   .py-page .py-stay-cols { grid-template-columns: 1fr; }
 }
+.py-page:has(.py-do) .ct-wizard { overflow-x: hidden; overflow-y: auto; }
+.py-page .ct-stage:has(.py-do) { grid-template-columns: minmax(0, 1fr); }
+.py-page .ct-stage:has(.py-do) .py-side { display: none; }
+.py-page .py-do { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; flex: 0 0 auto; width: 100%; padding-bottom: 0; gap: calc(16px / var(--site-zoom, 1)); }
+.py-page .py-do-cols { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: calc(16px / var(--site-zoom, 1)); align-items: start; width: 100%; }
+.py-page .py-do-main, .py-page .py-do-side { min-width: 0; }
+.py-page .py-do .py-group { margin: 0 0 calc(12px / var(--site-zoom, 1)); }
+.py-page .py-do .py-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: calc(12px / var(--site-zoom, 1)); width: 100%; margin: 0; }
+.py-page .py-do .py-photo,
+.py-page .py-do .py-photo:nth-child(-n + 5),
+.py-page .py-do .py-photo:nth-child(n + 6) {
+  grid-column: auto;
+  width: auto;
+  max-width: none;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  min-height: 0;
+  border-radius: calc(14px / var(--site-zoom, 1));
+}
+.py-page .py-do .py-photo-title { left: calc(12px / var(--site-zoom, 1)); right: calc(40px / var(--site-zoom, 1)); bottom: calc(10px / var(--site-zoom, 1)); font-size: calc(16px / var(--site-zoom, 1)); line-height: 1.2; font-weight: 600; }
+.py-page .py-do .py-photo-ico { display: none; }
+.py-page .py-do .py-photo.is-on { box-shadow: inset 0 0 0 2px #2f7f88; }
+.py-page .py-do .py-photo.is-active { box-shadow: inset 0 0 0 3px #2fbfc6; }
+.py-page .py-do-panel { padding: calc(16px / var(--site-zoom, 1)); border-radius: calc(16px / var(--site-zoom, 1)); background: rgba(255, 255, 255, .04); }
+.py-page .py-do-kicker { margin: 0 0 calc(6px / var(--site-zoom, 1)); color: #2fbfc6; font-size: calc(12px / var(--site-zoom, 1)); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.py-page .py-do-panel h2 { margin: 0; font-size: calc(28px / var(--site-zoom, 1)); font-weight: 500; line-height: 1.15; }
+.py-page .py-do-panel > p { margin: calc(8px / var(--site-zoom, 1)) 0 0; color: rgba(248, 244, 238, .72); font-size: calc(15px / var(--site-zoom, 1)); }
+.py-page .py-do-opts, .py-page .py-do-areas { display: flex; flex-direction: column; gap: calc(4px / var(--site-zoom, 1)); margin-top: calc(12px / var(--site-zoom, 1)); }
+.py-page .py-do-areas { flex-direction: row; flex-wrap: wrap; gap: calc(8px / var(--site-zoom, 1)); }
+.py-page .py-do-opts .py-card, .py-page .py-do-areas .py-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(10px / var(--site-zoom, 1));
+  width: auto;
+  height: auto;
+  min-height: calc(40px / var(--site-zoom, 1));
+  max-height: none;
+  margin: 0;
+  padding: calc(8px / var(--site-zoom, 1)) calc(12px / var(--site-zoom, 1));
+  border-radius: calc(10px / var(--site-zoom, 1));
+  background: transparent;
+}
+.py-page .py-do-opts .py-card { width: 100%; }
+.py-page .py-do-opts .py-mark, .py-page .py-do-areas .py-mark { order: -1; position: static; margin: 0; flex: none; width: calc(20px / var(--site-zoom, 1)); height: calc(20px / var(--site-zoom, 1)); border-radius: 50%; }
+.py-page .py-do-opts .py-card-title, .py-page .py-do-areas .py-card-title { margin: 0; font-size: calc(15px / var(--site-zoom, 1)); white-space: normal; line-height: 1.25; }
+.py-page .py-do-side .py-group { margin-top: calc(20px / var(--site-zoom, 1)); }
+.py-page .py-do .py-sum { min-height: 0; height: auto; width: 100%; margin: calc(16px / var(--site-zoom, 1)) 0 0; }
+.py-page .py-do .py-sum li { display: flex; justify-content: space-between; align-items: baseline; gap: calc(12px / var(--site-zoom, 1)); }
+.py-page .py-do .py-sum li span { flex: none; }
+.py-page .py-do .py-sum li strong { margin-left: auto; text-align: right; white-space: normal; max-width: 62%; }
+@media (max-width: 1200px) {
+  .py-page .py-do .py-photos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1023px) {
+  .py-page .py-do-cols { grid-template-columns: 1fr; }
+}

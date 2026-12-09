@@ -349,24 +349,24 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
   const [focus, setFocus] = useState("");
   const [eventsOpen, setEventsOpen] = useState(plan.events.length > 0);
   const cat = CATEGORIES.find((item) => item.id === focus);
-  const chips = cat ? cat.items.slice(0, 8) : focus === "events" && (eventsOpen || plan.events.length > 0)
-    ? EVENTS.slice(0, 8).map((event) => ({ id: event.id, en: event.en.name, it: event.it.name }))
+  const chips = cat ? cat.items : focus === "events" && (eventsOpen || plan.events.length > 0)
+    ? EVENTS.map((event) => ({ id: event.id, en: event.en.name, it: event.it.name }))
     : [];
   const onCard = (id: string) => {
-    if (id === "blue") { setFocus(id); patch({ blueZone: !plan.blueZone }); return; }
-    if (id === "events") {
-      const on = eventsOpen || plan.events.length > 0;
-      setEventsOpen(!on);
-      if (on) patch({ events: [] });
-      setFocus(on ? "" : id);
+    const on = selected(id);
+    if (focus === id && on) {
+      if (id === "blue") patch({ blueZone: false });
+      else if (id === "events") { setEventsOpen(false); patch({ events: [] }); }
+      else toggleCategory(id);
+      const rest = plan.categories.filter((item) => item !== id);
+      setFocus(id === "events" || id === "blue" ? (rest[rest.length - 1] || "") : (rest[rest.length - 1] || ""));
       return;
     }
-    const turningOff = plan.categories.includes(id);
-    toggleCategory(id);
-    if (turningOff) {
-      const rest = plan.categories.filter((item) => item !== id);
-      setFocus(rest[rest.length - 1] || "");
-    } else setFocus(id);
+    setFocus(id);
+    if (on) return;
+    if (id === "blue") patch({ blueZone: true });
+    else if (id === "events") setEventsOpen(true);
+    else toggleCategory(id);
   };
   const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
   const interestNames = DO_CARDS.map((card) => {
@@ -378,46 +378,48 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
     ...plan.specs.map((id) => CATEGORIES.flatMap((cat) => cat.items).find((item) => item.id === id)).filter(Boolean).map((item) => label(item!, lang)),
     ...plan.events.map((id) => EVENTS.find((event) => event.id === id)).filter(Boolean).map((event) => label({ en: event!.en.name, it: event!.it.name }, lang)),
   ];
+  const focusName = focus === "blue" ? (it ? "La Blue Zone" : "The Blue Zone") : focus === "events" ? (it ? "Top Eventi" : "Top Events") : cat ? label(cat, lang) : "";
+  const optionOn = (id: string) => focus === "events" ? plan.events.includes(id) : plan.specs.includes(id);
   return (
     <Split
       main={<div className="py-do">
-      <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scegli una categoria per vedere le opzioni." : "Pick a category to see its options."} />
-      <div className="py-photos">
-        {DO_CARDS.map((card) => {
-          const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
-          if (!source) return null;
-          const standIn = card.image ? "" : planStock(card.id) ?? "";
-          return <PhotoCard key={card.id} icon={<DoIcon name={card.id} />} title={label(source, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
-        })}
-      </div>
-      {chips.length > 0 && <>
-        <GroupLabel>{it ? "Oppure esplora per interesse" : "Or explore by interest"}</GroupLabel>
-        <div className="py-chips">
-          {chips.map((item) => {
-            const on = focus === "events" ? plan.events.includes(item.id) : plan.specs.includes(item.id);
-            return <Chip key={item.id} multi selected={on} onClick={() => toggle(focus === "events" ? "events" : "specs", item.id)}>{label(item, lang)}</Chip>;
-          })}
+        <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scopri le esperienze che ti interessano." : "Discover the experiences that interest you."} />
+        <div className="py-do-cols">
+          <div className="py-do-main">
+            <GroupLabel>{it ? "Esplora per categoria" : "Explore by category"}</GroupLabel>
+            <div className="py-photos">
+              {DO_CARDS.map((card) => {
+                const source = card.id === "blue" ? { en: "The Blue Zone", it: "La Blue Zone" } : card.id === "events" ? { en: "Top Events", it: "Top Eventi" } : CATEGORIES.find((item) => item.id === card.id);
+                if (!source) return null;
+                const standIn = card.image ? "" : planStock(card.id) ?? "";
+                return <PhotoCard key={card.id} title={label(source, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} active={focus === card.id} onClick={() => onCard(card.id)} />;
+              })}
+            </div>
+          </div>
+          <div className="py-do-side">
+            <div className="py-do-panel">
+              {focusName ? <>
+                <p className="py-do-kicker">{it ? "Categoria selezionata" : "Selected category"}</p>
+                <h2>{focusName}</h2>
+                <p>{it ? "Personalizza la tua esperienza." : "Personalise your experience."}</p>
+                {chips.length > 0 && <div className="py-do-opts">
+                  {chips.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(focus === "events" ? "events" : "specs", item.id)} />)}
+                </div>}
+              </> : <p className="py-do-empty">{it ? "Scegli una categoria per vedere le opzioni." : "Pick a category to see its options."}</p>}
+            </div>
+            <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
+            <div className="py-do-areas">
+              {AREAS.filter((item) => item.id !== "none").map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />)}
+            </div>
+            <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "I tuoi interessi." : "Your interests."} rows={[
+              { label: it ? "Categorie" : "Categories", value: interestNames.join(", ") || blank },
+              { label: it ? "Esperienze" : "Experiences", value: detailNames.join(", ") || blank },
+              { label: it ? "Zone" : "Areas", value: joinLabels(plan.areas, AREAS, lang, blank) },
+            ]} />
+          </div>
         </div>
-      </>}
-      <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
-      <div className="py-chips">
-        {AREAS.filter((item) => item.id !== "none").map((item) => {
-          const on = plan.areas.includes(item.id);
-          return <Chip key={item.id} multi selected={on} onClick={() => toggle("areas", item.id)}>{label(item, lang)}</Chip>;
-        })}
-      </div>
       </div>}
-      side={<Summary
-        className="is-fit is-icons"
-        kicker={it ? "RIEPILOGO" : "SUMMARY"}
-        title={it ? "Quello che vuoi fare." : "What you want to do."}
-        rows={[
-          { icon: <DoIcon name="cultura" />, label: it ? "Interessi" : "Interests", value: interestNames.join(", ") || blank },
-          { icon: <DoIcon name="sport" />, label: it ? "Dettagli" : "Details", value: detailNames.join(", ") || blank },
-          { icon: <DoIcon name="mare" />, label: it ? "Zone" : "Areas", value: joinLabels(plan.areas, AREAS, lang, blank) },
-        ]}
-        note={it ? "Useremo queste scelte per proporti esperienze in linea." : "We'll use these choices to suggest experiences that fit."}
-      />}
+      side={null}
     />
   );
 }
