@@ -256,6 +256,12 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
 function StayIcon({ id }: { id: string }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
+  if (id === "st_hotel") return <svg {...p}><rect x="4" y="3" width="16" height="18" rx="1" /><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3" /></svg>;
+  if (id === "st_resort") return <svg {...p}><path d="M12 13v8M12 5v8" /><path d="M4 13a8 8 0 0 1 16 0" /></svg>;
+  if (id === "st_guesthouse") return <svg {...p}><path d="M4 11 12 4l8 7" /><path d="M7 10.5V20h10v-9.5" /><path d="M11 20v-4h2v4" /></svg>;
+  if (id === "st_bb") return <svg {...p}><path d="M6 8h10v5a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8Z" /><path d="M16 9h2a2 2 0 0 1 0 4h-2M8 20h8" /></svg>;
+  if (id === "st_agriturismo") return <svg {...p}><path d="M12 21V11" /><path d="M12 14C9 13 7 10 7 7c3 0 5 2 5 5" /><path d="M12 12c3-1 6-1 8-4-3 1-5 3-5 6" /></svg>;
+  if (id === "st_casavacanze") return <svg {...p}><path d="M3 20V10l5-4 5 4v10" /><path d="M13 20V12l4-3 4 3v8" /><path d="M6 20v-3h2v3" /></svg>;
   if (id === "hs_pool") return <svg {...p}><path d="M4 16c1.5-1.2 2.5-1.2 4 0s2.5 1.2 4 0 2.5-1.2 4 0 2.5 1.2 4 0" /></svg>;
   if (id === "hs_pets") return <svg {...p}><circle cx="6.5" cy="9" r="1.4" /><circle cx="10" cy="6.5" r="1.4" /><circle cx="14" cy="6.5" r="1.4" /><circle cx="17.5" cy="9" r="1.4" /><path d="M8.2 14c.6-1.5 2-2.4 3.8-2.4s3.2.9 3.8 2.4c.4 1.2.2 2.8-1.3 3.8-1 .6-1.6.8-2.5.8s-1.5-.2-2.5-.8c-1.5-1-1.7-2.6-1.3-3.8Z" /></svg>;
   if (id === "rooms") return <svg {...p}><rect x="4" y="8" width="16" height="11" rx="1.5" /><path d="M4 13h16M8 8V6h8v2" /></svg>;
@@ -265,29 +271,44 @@ function StayIcon({ id }: { id: string }) {
 /** Full holiday and weekend only. Remove this component and the "stay" id to drop the step. */
 export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
+  const types = STAYS.filter((item) => item.id !== "none");
+  const none = STAYS.find((item) => item.id === "none")!;
+  const needsRooms = Boolean(plan.stay && plan.stay !== "none");
+  const chooseStay = (id: string) => patch(id !== "none" && !plan.rooms ? { stay: id, rooms: "1" } : { stay: id });
   return (
     <Split
       main={<div className="py-stay">
         <Head title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
-        <div className="py-cards py-stay-types cols-3">
-          {STAYS.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => patch({ stay: item.id })} />)}
+        <div className="py-stay-cols">
+          <div className="py-stay-col">
+            <GroupLabel>{it ? "Tipo di alloggio" : "Accommodation type"}</GroupLabel>
+            <div className="py-cards py-stay-types">
+              {types.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => chooseStay(item.id)} />)}
+            </div>
+            <div className="py-stay-none">
+              <ChoiceCard icon={<StayIcon id="none" />} title={label(none, lang)} selected={plan.stay === "none"} onClick={() => chooseStay("none")} />
+            </div>
+          </div>
+          <div className="py-stay-col">
+            {needsRooms && <>
+              <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
+              <div className="py-count">
+                <Counter icon={<StayIcon id="rooms" />} label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
+              </div>
+              <GroupLabel>{it ? "Preferenze di alloggio" : "Accommodation preferences"}</GroupLabel>
+              <div className="py-cards py-stay-prefs">
+                {WISHES.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
+              </div>
+            </>}
+            <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+              { label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
+              { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
+              { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
+            ]} />
+          </div>
         </div>
-        {plan.stay && plan.stay !== "none" && <>
-          <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
-          <div className="py-count">
-            <Counter label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
-          </div>
-          <GroupLabel>{it ? "Preferenze" : "Wishes"}</GroupLabel>
-          <div className="py-cards py-stay-wishes cols-3">
-            {WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
-          </div>
-        </>}
       </div>}
-      side={<Summary className="is-fit is-icons" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
-        { icon: <StayIcon id="hotel" />, label: it ? "Tipo" : "Type", value: plan.stay ? label(STAYS.find((item) => item.id === plan.stay)!, lang) : blank },
-        { icon: <StayIcon id="rooms" />, label: it ? "Camere" : "Rooms", value: plan.rooms || blank },
-        { icon: <StayIcon id="hs_pets" />, label: it ? "Preferenze" : "Wishes", value: joinLabels(plan.wishes, WISHES, lang, blank) },
-      ]} />}
+      side={null}
     />
   );
 }

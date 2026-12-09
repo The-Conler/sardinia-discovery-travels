@@ -65,7 +65,7 @@ export const STAYS = [
   { id: "st_bb", en: "B&B", it: "B&B" },
   { id: "st_agriturismo", en: "Agriturismo", it: "Agriturismo" },
   { id: "st_casavacanze", en: "Holiday homes or apartments", it: "Case vacanza o appartamenti" },
-  { id: "none", en: "None needed", it: "Non serve" },
+  { id: "none", en: "I don't need accommodation", it: "Non mi serve un alloggio" },
 ] as const;
 
 export const WISHES = [
