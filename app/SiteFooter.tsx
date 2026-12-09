@@ -1,65 +1,246 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
+import "./footer-2.css";
+
+const FILM = "https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85";
+
+type GsapWindow = Window & {
+  gsap?: {
+    fromTo: (target: Element, from: object, to: object) => { scrollTrigger?: { kill: () => void } };
+    registerPlugin: (...plugins: unknown[]) => void;
+    set: (target: Element, vars: object) => void;
+  };
+  ScrollTrigger?: {
+    create: (vars: object) => { kill: () => void };
+    getAll: () => { kill: () => void }[];
+    refresh: () => void;
+  };
+  ScrollSmoother?: { get: () => { scrollTo: (n: number, smooth?: boolean) => void } | undefined };
+};
+
+function Arrow() {
+  return (
+    <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
+      <path d="M6 18 18 6M8 6h10v10" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   const it = useSiteLang() === "it";
+  const rootRef = useRef<HTMLElement>(null);
+  const plan = it ? "Pianifica il viaggio" : "Plan your trip";
+  const line = it
+    ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
+    : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.";
+  const explore = [
+    { href: "/", label: it ? "Esplora" : "Explore" },
+    { href: "/#experiences", label: it ? "Esperienze" : "Experiences" },
+    { href: "/destinations/north-sardinia", label: it ? "Nord della Sardegna" : "North Sardinia" },
+    { href: "/pacchetti", label: it ? "Pacchetti" : "Packages" },
+    { href: "/about", label: it ? "Chi siamo" : "About" },
+    { href: "/contact", label: it ? "Contatti" : "Contact" },
+  ];
+  const pages = [
+    { href: "/off-road", label: "4x4 Off Road" },
+    { href: "/private-transfers", label: it ? "Trasferimenti privati" : "Private Transfers" },
+    { href: "/hotels", label: it ? "Hotel" : "Hotels" },
+    { href: "/#faq", label: "FAQ" },
+  ];
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || getComputedStyle(root).display === "none") return;
+    const scene = root.querySelector<HTMLElement>("[data-footer-scene]");
+    const film = root.querySelector<HTMLElement>("[data-footer-film]");
+    const panel = root.querySelector<HTMLElement>("[data-footer-panel]");
+    const callout = root.querySelector<HTMLElement>("[data-footer-callout]");
+    const dim = root.querySelector<HTMLElement>("[data-footer-dim]");
+    const stage = root.querySelector<HTMLElement>("[data-footer-stage]");
+    if (!scene || !film || !panel || !callout || !dim || !stage) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const show = () => {
+      scene.classList.add("is-lit");
+      panel.dataset.arrive = "done";
+    };
+    if (reduce) {
+      show();
+      return;
+    }
+
+    let alive = true;
+    const cleanups: Array<() => void> = [];
+    const fallback = window.setTimeout(show, 2500);
+
+    const tops = root.querySelectorAll<HTMLAnchorElement>("[data-footer-top]");
+    const onTop = (event: Event) => {
+      event.preventDefault();
+      const smoother = (window as GsapWindow).ScrollSmoother?.get();
+      if (smoother) smoother.scrollTo(0, true);
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+    tops.forEach((link) => link.addEventListener("click", onTop));
+    cleanups.push(() => tops.forEach((link) => link.removeEventListener("click", onTop)));
+
+    const boot = () => {
+      const w = window as GsapWindow;
+      if (!alive) return;
+      if (!w.gsap || !w.ScrollTrigger) {
+        window.requestAnimationFrame(boot);
+        return;
+      }
+      window.clearTimeout(fallback);
+      const gsap = w.gsap;
+      const ScrollTrigger = w.ScrollTrigger;
+      const triggers: { kill: () => void }[] = [];
+      const track = (tween: { scrollTrigger?: { kill: () => void } } | { kill: () => void } | undefined) => {
+        const st = tween && "scrollTrigger" in tween ? tween.scrollTrigger : tween;
+        if (st) triggers.push(st);
+      };
+      const smoothed = Boolean(root.closest("#smooth-wrapper"));
+      if (smoothed) root.classList.add("is-smoothed");
+
+      const place = () => {
+        panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
+      };
+      place();
+
+      if (smoothed) {
+        track(ScrollTrigger.create({
+          trigger: scene,
+          start: "top top",
+          end: () => `+=${panel.offsetHeight}`,
+          pin: true,
+          pinSpacing: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        }));
+      }
+
+      track(ScrollTrigger.create({
+        trigger: scene,
+        start: "top 35%",
+        onEnter: () => scene.classList.add("is-lit"),
+        onEnterBack: () => scene.classList.add("is-lit"),
+        onLeaveBack: () => scene.classList.remove("is-lit"),
+      }));
+
+      track(gsap.fromTo(film, { yPercent: -8 }, {
+        yPercent: 8,
+        ease: "none",
+        scrollTrigger: { trigger: stage, start: "top bottom", end: "bottom top", scrub: true },
+      }));
+
+      track(gsap.fromTo(panel, { y: 196, scale: 1.1 }, {
+        y: 0,
+        scale: 1,
+        ease: "none",
+        scrollTrigger: { trigger: panel, start: "top bottom", end: "top 30%", scrub: 1.1 },
+      }));
+
+      track(gsap.fromTo(callout, { autoAlpha: 1 }, {
+        autoAlpha: 0,
+        ease: "none",
+        scrollTrigger: { trigger: panel, start: "top 75%", end: "top 40%", scrub: true },
+      }));
+
+      track(gsap.fromTo(dim, { opacity: 0 }, {
+        opacity: 0.35,
+        ease: "none",
+        scrollTrigger: { trigger: panel, start: "top bottom", end: "bottom bottom", scrub: true },
+      }));
+
+      panel.dataset.arrive = "waiting";
+      track(ScrollTrigger.create({
+        trigger: panel,
+        start: "top 72%",
+        once: true,
+        onEnter: () => { panel.dataset.arrive = "done"; },
+      }));
+
+      const onResize = () => { place(); ScrollTrigger.refresh(); };
+      window.addEventListener("resize", onResize);
+      ScrollTrigger.refresh();
+      cleanups.push(() => {
+        window.removeEventListener("resize", onResize);
+        triggers.forEach((trigger) => trigger.kill());
+        panel.style.marginTop = "";
+        root.classList.remove("is-smoothed");
+      });
+    };
+    boot();
+
+    return () => {
+      alive = false;
+      window.clearTimeout(fallback);
+      cleanups.forEach((fn) => fn());
+    };
+  }, []);
+
   return (
-        <footer id="main-footer" className="site-footer" aria-label="Footer">
-          <div className="site-footer-main">
-            <div className="site-footer-left">
-              <img
-                className="site-footer-logo"
-                src="/sardinia-logo.png"
-                alt="Sardinia Discovery Travels"
-                loading="lazy"
-                decoding="async"
-              />
-              <nav className="site-footer-nav" aria-label="Footer navigation">
-                <a href="/">{it ? "Esplora" : "Explore"}</a>
-                <a href="/#experiences">{it ? "Esperienze" : "Experiences"}</a>
-                <a href="/destinations/north-sardinia">{it ? "Nord della Sardegna" : "North Sardinia"}</a>
-                <a href="/pacchetti">{it ? "Pacchetti" : "Packages"}</a>
-                <a href="/about">{it ? "Chi siamo" : "About"}</a>
-                <a href="/contact">{it ? "Contatti" : "Contact"}</a>
-              </nav>
-              <p>
-                {it
-                  ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
-                  : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm."}
-              </p>
-              <div className="site-footer-socials" aria-label="Social links">
-                <a href="/#faq">FAQ</a>
-              </div>
+    <section ref={rootRef} id="main-footer" className="site-footer" data-footer-2 data-theme="dark" aria-label="Footer">
+      <div className="stage" data-footer-stage>
+        <section className="scene" data-footer-scene aria-label={plan}>
+          <div className="film" data-footer-film>
+            <img src={FILM} alt="" />
+          </div>
+          <div className="shade" aria-hidden="true" />
+          <div className="fade" aria-hidden="true" />
+          <div className="callout" data-footer-callout>
+            <h2>{line}</h2>
+            <a className="cta" href="/plan-your-trip">
+              <span className="circle start" aria-hidden="true"><Arrow /></span>
+              <span className="pill">{plan}</span>
+              <span className="circle end" aria-hidden="true"><Arrow /></span>
+            </a>
+          </div>
+          <div className="dim" aria-hidden="true" data-footer-dim />
+          <StockMark src={FILM} corner="right" />
+        </section>
+        <footer className="panel" data-footer-panel data-arrive="waiting">
+          <div className="lead">
+            <div className="item about" style={{ ["--index" as string]: 0 }}>
+              <p className="value"><span className="lift">Sardinia Discovery Travels</span></p>
             </div>
-
-            <div className="site-footer-links" aria-label="Footer pages">
-              <a href="/off-road">4x4 Off Road</a>
-              <a href="/private-transfers">{it ? "Trasferimenti privati" : "Private Transfers"}</a>
-              <a href="/hotels">{it ? "Hotel" : "Hotels"}</a>
+            <div className="item" style={{ ["--index" as string]: 1 }}>
+              <p className="label">{it ? "Sede" : "Office"}</p>
+              <p className="value"><span className="lift">Via Giovanni XXIII 2/a<br />07029 Tempio Pausania, Sassari</span></p>
             </div>
           </div>
-
-          <div className="site-footer-business" aria-label="Business and insurance information">
-            <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
-            <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Via Giovanni XXIII 2/a, 07029 Tempio Pausania, Sassari | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
-          </div>
-
-          <div className="site-footer-bottom">
-            <p>© 2026 Sardinia Discovery Travels</p>
-          </div>
-
-          <div className="site-footer-photo">
-          <img
-            className="site-footer-image"
-            src="https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85"
-            alt="Boat on turquoise water in Sardinia’s La Maddalena archipelago"
-            loading="lazy"
-            decoding="async"
-          />
-          <StockMark src="https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85" corner="right" />
+          <span className="rule" aria-hidden="true" />
+          <nav className="columns" aria-label="Footer">
+            <div className="column" style={{ ["--index" as string]: 0 }}>
+              <ul>
+                {explore.map((item) => (
+                  <li key={item.href}><a className="slide" href={item.href}><span className="slide-window"><span className="slide-text">{item.label}</span></span></a></li>
+                ))}
+              </ul>
+            </div>
+            <div className="column" style={{ ["--index" as string]: 1 }}>
+              <ul>
+                {pages.map((item) => (
+                  <li key={item.href}><a className="slide" href={item.href}><span className="slide-window"><span className="slide-text">{item.label}</span></span></a></li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+          <div className="legal label">
+            <a className="mark" href="/" aria-label="Sardinia Discovery Travels">
+              <img src="/sardinia-logo.png" alt="" />
+            </a>
+            <div className="fine">
+              <p>© 2026 Sardinia Discovery Travels</p>
+              <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
+              <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
+            </div>
+            <a className="top" href="#top" data-footer-top>{it ? "Torna su" : "Back to top"}</a>
           </div>
         </footer>
+      </div>
+    </section>
   );
 }
