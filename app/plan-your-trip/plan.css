@@ -1210,6 +1210,31 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when { margin-top: 0; gap: calc(20px / var(--site-zoom)); }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when:has(> .py-months) { gap: calc(8px / var(--site-zoom)); }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-months { margin-top: 0; }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when:has(> .py-dyn) { gap: 0; }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-dyn { width: 100%; margin: calc(24px / var(--site-zoom)) 0 0; }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-dyn .py-group { margin: 0 0 calc(12px / var(--site-zoom)); }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-flex {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: calc(16px / var(--site-zoom));
+    width: 100%;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-flex .py-card {
+    height: calc(56px / var(--site-zoom));
+    min-height: 0;
+    margin: 0;
+    padding: 0 calc(48px / var(--site-zoom)) 0 calc(16px / var(--site-zoom));
+    display: flex;
+    align-items: center;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-flex .py-mark {
+    top: 50%;
+    right: calc(16px / var(--site-zoom));
+    width: calc(22px / var(--site-zoom));
+    height: calc(22px / var(--site-zoom));
+    transform: translateY(-50%);
+  }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-cards {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1245,12 +1270,18 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
     box-sizing: border-box;
     width: calc(440px / var(--site-zoom));
     max-width: 100%;
-    margin: calc(8px / var(--site-zoom)) 0 0;
     padding: calc(10px / var(--site-zoom));
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-side > .py-cal {
     grid-column: 1;
     grid-row: 3;
+    margin: calc(8px / var(--site-zoom)) 0 0;
+  }
+  .py-page .ct-stage:not(.is-kind):has(.py-when) .py-when > .py-months { margin: 0; }
+  .py-page .ct-stage:not(.is-kind):has(.py-dyn) .py-cal-week,
+  .py-page .ct-stage:not(.is-kind):has(.py-dyn) .py-cal-grid {
+    width: 64%;
+    margin-inline: auto;
   }
   .py-page .ct-stage:not(.is-kind):has(.py-when) .py-cal-bar {
     display: grid;
@@ -1338,3 +1369,11 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   font-size: calc(15px / var(--site-zoom, 1));
 }
 .py-months .py-month:disabled { color: #b9b1a7; opacity: .4; cursor: default; background: transparent; }
+@media (max-width: 1023px) {
+  .py-page .py-when:has(> .py-dyn) { gap: 0; }
+  .py-page .py-dyn { width: 100%; margin: 24px 0 0; }
+  .py-page .py-dyn .py-group { margin: 0 0 12px; }
+  .py-page .py-flex { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 12px; width: 100%; }
+  .py-page .py-flex .py-card { height: 56px; min-height: 0; margin: 0; padding: 0 40px 0 14px; display: flex; align-items: center; }
+  .py-page .py-flex .py-mark { top: 50%; right: 14px; width: 22px; height: 22px; transform: translateY(-50%); }
+}
