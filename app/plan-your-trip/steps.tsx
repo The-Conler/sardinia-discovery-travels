@@ -465,7 +465,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
   const line = (en: string, italian: string) => (it ? italian : en);
   const questions = [
     {
-      id: "mode", label: it ? "Privata o condivisa" : "Private or shared", title: it ? "Privata o condivisa" : "Private or shared",
+      id: "mode", label: it ? "Tipo di esperienza" : "Experience type", title: it ? "Tipo di esperienza" : "Experience type",
       hint: it ? "Scegli la modalità di viaggio che preferisci." : "Choose the way of travelling you prefer.",
       done: !!plan.mode, multi: false,
       options: MODES.map((item) => ({
@@ -513,7 +513,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       pick: (id: string) => toggle("langs", id),
     },
     {
-      id: "pace", label: it ? "Ritmo" : "Pace", title: it ? "Ritmo" : "Pace",
+      id: "pace", label: it ? "Ritmo di viaggio" : "Travel pace", title: it ? "Ritmo di viaggio" : "Travel pace",
       hint: it ? "Il ritmo delle giornate." : "The rhythm of the days.",
       done: !!plan.pace, multi: false,
       options: PACE.map((item) => ({
@@ -532,13 +532,19 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       <Head title={it ? "Come preferisci viaggiare?" : "How would you like to travel?"} sub={it ? "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna." : "Tell us how you would like to experience Sardinia."} />
       <div className="py-how-grid">
         <div className="py-how-nav" role="tablist">
-          {questions.map((item, index) => (
-            <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => setActive(index)}>
-              <HowIcon name={HOW[index].icon} />
-              <span>{item.label}</span>
-              {item.done ? <span className="py-how-check">✓</span> : null}
-            </button>
-          ))}
+          {questions.map((item, index) => {
+            const value = item.options.filter((option) => item.selected.includes(option.id)).map((option) => option.title).join(", ");
+            return (
+              <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => setActive(index)}>
+                <HowIcon name={HOW[index].icon} />
+                <span className="py-how-copy">
+                  <strong>{item.label}</strong>
+                  <small>{value || "\u00a0"}</small>
+                </span>
+                <svg className="py-how-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+            );
+          })}
         </div>
         <div className="py-how-panel" role="tabpanel">
           <h2>{q.title}</h2>
