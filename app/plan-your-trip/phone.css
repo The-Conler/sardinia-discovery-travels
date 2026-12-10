@@ -1,7 +1,8 @@
 /* Phone layout for Plan your trip. Desktop and tablet rules live in plan.css. */
 .py-how-acc,
 .py-occasion,
-.py-phone-ico { display: none; }
+.py-phone-ico,
+.py-phone-range { display: none; }
 
 @media (max-width: 767px) {
   .py-page {
@@ -895,4 +896,223 @@
     background: #233435 !important;
     box-shadow: none !important;
   }
+
+  /* Final phone refinements. These follow the shared rhythm and outrank the rules above. */
+  .py-page,
+  .py-page .ct-wizard { overflow-x: hidden; max-width: 100%; }
+  .py-page { min-height: 100dvh; }
+  .py-page .py-kicker {
+    margin: 0 0 8px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.2;
+  }
+  .py-page .ct-title,
+  .py-page .ct-stage .ct-title,
+  .py-page .ct-stage.is-kind .ct-title,
+  .py-page .ct-stage:not(.is-kind) .ct-title,
+  .py-page .py-main .ct-title,
+  .py-page .py-how .ct-title,
+  .py-page .py-budget > .ct-title {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .py-page .ct-sub,
+  .py-page .py-main .ct-sub,
+  .py-page .py-how .ct-sub,
+  .py-page .py-budget > .ct-sub,
+  .py-page .ct-stage .ct-sub,
+  .py-page .ct-stage.is-kind .ct-sub,
+  .py-page .ct-stage:not(.is-kind) .ct-sub {
+    margin: 8px 0 20px !important;
+    padding: 0 !important;
+    font-size: 16px !important;
+  }
+  .py-page .ct-stage,
+  .py-page .ct-stage.is-kind,
+  .py-page .ct-split-body,
+  .py-page .ct-stage.is-kind .ct-split-body,
+  .py-page .py-main,
+  .py-page .py-who,
+  .py-page .py-food,
+  .py-page .py-arrive,
+  .py-page .py-stay,
+  .py-page .py-do,
+  .py-page .py-how,
+  .py-page .py-budget {
+    justify-content: flex-start !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 0 !important;
+  }
+  .py-page .py-group { margin: 24px 0 12px !important; }
+  .py-page .py-kicker + .ct-title + .ct-sub + .py-group,
+  .py-page .py-who > .py-who-cols .py-group:first-child { margin-top: 0 !important; }
+
+  .ct-bar.py-bar .ct-bar-inner {
+    column-gap: 10px !important;
+    row-gap: 8px !important;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  .ct-bar.py-bar .py-bar-mid { gap: 6px !important; }
+  .ct-bar.py-bar .py-index-label { font-size: 12px !important; line-height: 1.25; font-weight: 500; }
+  .ct-bar.py-bar .py-index-track { gap: 5px !important; }
+  .ct-bar.py-bar .py-index-track > span { height: 3px !important; }
+  .ct-bar.py-bar .button-02 .inner,
+  .ct-bar.py-bar .button-02:hover .inner,
+  .ct-bar.py-bar .button-02:disabled:hover .inner {
+    height: 44px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    padding: 0 14px !important;
+  }
+  .ct-bar.py-bar .py-arr { font-size: 15px; line-height: 1; }
+  .ct-bar.py-bar .button-02:not(.button-02--teal) .inner,
+  .ct-bar.py-bar .button-02:not(.button-02--teal):hover .inner {
+    background: #35312F !important;
+    border: 0 !important;
+    color: #F6F3EF !important;
+  }
+
+  .py-page .py-kind-row { gap: 12px !important; }
+  .py-page .py-kind-card { padding: 0 0 12px !important; }
+  .py-page .py-kind-card > img { aspect-ratio: 2 / 1 !important; }
+  .py-page .py-kind-title { margin: 12px 0 0 16px !important; }
+  .py-page .py-kind-card > .py-mark { margin: 12px 16px 0 0 !important; }
+  .py-page .py-kind-text { margin: 4px 16px 0 !important; font-size: 15px !important; }
+  .py-page .py-kind-tag { margin: 8px 16px 0 !important; }
+
+  .py-page .py-when { gap: 24px !important; }
+  .py-page .py-when > .py-cards.cols-3,
+  .py-page .py-when .py-flex { gap: 12px !important; }
+  .py-page .py-date-panel { display: none !important; }
+  .py-page .py-phone-range {
+    display: block;
+    margin: 12px 0 0;
+    padding: 0;
+    color: #F6F3EF;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .py-page .py-cal { width: 100% !important; min-width: 0; box-sizing: border-box; }
+  .py-page .py-cal-week,
+  .py-page .py-cal-grid { width: 100% !important; min-width: 0; margin: 0 !important; }
+  .py-page .py-cal-grid button,
+  .py-page .py-cal-week span { min-width: 0; padding: 0; }
+  .py-page .py-cal-grid button.is-on { background: #24B8BE !important; color: #100E0D !important; }
+  .py-page .py-cal-grid button.is-in { background: rgba(36, 184, 190, .22) !important; color: #F6F3EF !important; border-radius: 0 !important; }
+
+  .py-page .py-who-cols { display: flex !important; flex-direction: column; gap: 24px; }
+  .py-page .py-who-col .py-group { margin: 0 0 12px !important; }
+  .py-page .py-who-col .py-group ~ .py-group { margin-top: 24px !important; }
+  .py-page .py-counts { gap: 12px !important; }
+  .py-page .py-count { border: 0 !important; background: transparent !important; }
+  .py-page .py-count-row { border-top: 1px solid #45413E !important; }
+  .py-page .py-count-ctrl { margin-left: auto; }
+  .py-page .py-count-ctrl button { width: 32px; height: 32px; }
+  .py-page .py-count-ctrl span { min-width: 28px; font-variant-numeric: tabular-nums; }
+  .py-page .py-who .py-cards.cols-5 { gap: 12px !important; }
+  .py-page .py-who .py-cards.cols-5 .py-card {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    grid-template-areas: "icon title mark" !important;
+    align-items: center !important;
+    height: 64px !important;
+    min-height: 64px !important;
+    max-height: 64px !important;
+    padding: 0 14px !important;
+  }
+  .py-page .py-who .py-cards.cols-5 .py-card-icon { grid-area: icon; width: 22px; height: 22px; margin: 0 !important; }
+  .py-page .py-who .py-cards.cols-5 .py-card-title { grid-area: title; margin: 0 !important; align-self: center; }
+  .py-page .py-who .py-cards.cols-5 .py-mark { grid-area: mark; position: static !important; margin: 0 !important; }
+
+  .py-page .py-arrive-cols { display: flex !important; flex-direction: column; gap: 24px; }
+  .py-page .py-arrive-col > .py-group { margin-top: 0 !important; }
+  .py-page .py-arrive-points { gap: 12px !important; }
+  .py-page .py-arrive-points .py-card {
+    grid-template-columns: auto minmax(0, 1fr) auto auto !important;
+    grid-template-areas: "icon title code mark" !important;
+    align-items: center !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 12px 16px !important;
+  }
+  .py-page .py-arrive-points .py-card-title,
+  .py-page .py-arrive-points .py-card-icon,
+  .py-page .py-arrive-points .py-mark,
+  .py-page .py-arrive-points .py-card-code { align-self: center; }
+  .py-page .py-arrive-points .py-card-code { grid-area: code; margin: 0 8px; }
+  .py-page .py-arrive-go { gap: 12px !important; align-items: stretch; }
+  .py-page .py-arrive-go .py-card { min-height: 168px; height: 100% !important; }
+
+  .py-page .py-stay-types { gap: 12px !important; align-items: stretch; }
+  .py-page .py-stay-types .py-card { min-height: 120px; height: 100%; }
+  .py-page .py-stay-types .py-card-title { white-space: normal; }
+  .py-page .py-stay-none { margin-top: 12px; }
+
+  .py-page .py-do .py-photos { gap: 12px !important; align-items: stretch; }
+  .py-page .py-do .py-photo,
+  .py-page .py-do .py-photo:nth-child(-n + 6),
+  .py-page .py-do .py-photo:nth-child(n + 7) {
+    height: 100% !important;
+    grid-template-rows: auto minmax(52px, 1fr) !important;
+    align-items: stretch !important;
+  }
+  .py-page .py-do .py-photo img,
+  .py-page .py-do .py-photo-empty {
+    aspect-ratio: 4 / 3 !important;
+    object-fit: cover !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  .py-page .py-do .py-photo-title,
+  .py-page .py-do .py-photo .py-mark { align-self: center !important; }
+  .py-page .py-do .py-photo-title { white-space: normal !important; }
+
+  .py-page .py-how-acc { gap: 12px !important; }
+  .py-page .py-how-acc-head { min-height: 56px; align-items: center; }
+  .py-page .py-how-acc-body { gap: 10px; }
+
+  .py-page .py-food-cols { display: flex !important; flex-direction: column; gap: 24px; }
+  .py-page .py-food-col > .py-group:first-child { margin-top: 0 !important; }
+  .py-page .py-food-diets,
+  .py-page .py-food-cuisine { gap: 12px !important; align-items: stretch; }
+  .py-page .py-food-diets .py-card,
+  .py-page .py-food-cuisine .py-card { min-height: 112px; height: 100%; }
+  .py-page .py-food-allergy-block { margin-top: 24px; }
+  .py-page .py-food-allergy-block > .py-group { margin-top: 0 !important; }
+
+  .py-page .py-budget-grid,
+  .py-page .py-budget-stack { gap: 24px !important; }
+  .py-page .py-budget-figure { margin: 4px 0 8px !important; }
+  .py-page .py-slider { padding-top: 0 !important; }
+  .py-page .py-slider input {
+    margin: 8px 0 0 !important;
+    background: linear-gradient(90deg, #24B8BE var(--pct), #45413E var(--pct)) !important;
+  }
+  .py-page .py-slider input::-webkit-slider-thumb,
+  .py-page .py-slider input::-moz-range-thumb {
+    background: #fff !important;
+    border: 2px solid #24B8BE !important;
+    box-shadow: none !important;
+  }
+  .py-page .py-budget-includes,
+  .py-page .py-budget-channels { gap: 2px !important; }
+  .py-page .py-budget-includes .py-card,
+  .py-page .py-budget-includes .py-card.is-on,
+  .py-page .py-budget-channels .py-card,
+  .py-page .py-budget-channels .py-card.is-on {
+    grid-template-areas: "icon title mark" !important;
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding: 10px 0 !important;
+    min-height: 0 !important;
+    box-shadow: none !important;
+  }
+  .py-page .py-fields { gap: 16px !important; }
+  .py-page .py-field-box input { height: 48px !important; }
+  .py-page .py-bcard-contact .py-check { margin-top: 16px; }
 }

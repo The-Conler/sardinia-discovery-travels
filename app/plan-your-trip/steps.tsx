@@ -102,6 +102,7 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
                 : plan.flex === "fixed" && !single
                   ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
                   : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+              {plan.flex === "fixed" && !single && duration ? <p className="py-phone-range">{duration}</p> : null}
             </div>
             <div className="py-date-panel">
               <h2>{it ? "Seleziona le date" : "Select your dates"}</h2>

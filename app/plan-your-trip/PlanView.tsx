@@ -213,10 +213,17 @@ export function PlanView() {
     const fit = () => {
       const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
       const top = headerBottom();
-      const barTop = document.querySelector(".ct-bar")?.getBoundingClientRect().top ?? window.innerHeight - 96;
       const phone = window.innerWidth <= 767;
       const gapTop = zoom >= 1 ? 16 : 20;
-      const gapBottom = zoom >= 1 ? (phone ? 28 : 8) : 0;
+      const gapBottom = zoom >= 1 ? (phone ? 0 : 8) : 0;
+      const bar = document.querySelector<HTMLElement>(".ct-bar");
+      if (bar) {
+        if (phone && window.visualViewport) {
+          const vv = window.visualViewport;
+          bar.style.bottom = `${Math.max(0, window.innerHeight - vv.offsetTop - vv.height)}px`;
+        } else bar.style.bottom = "";
+      }
+      const barTop = bar?.getBoundingClientRect().top ?? window.innerHeight - 96;
       wiz.style.position = "fixed";
       wiz.style.left = "0px";
       wiz.style.right = "0px";
@@ -269,9 +276,13 @@ export function PlanView() {
       fit();
     };
     window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("scroll", onResize);
     return () => {
       window.cancelAnimationFrame(again);
       window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("scroll", onResize);
     };
   }, [barReady, step]);
 
