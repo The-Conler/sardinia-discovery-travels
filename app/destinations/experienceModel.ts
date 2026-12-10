@@ -414,7 +414,21 @@ type Entry = Block & {
   variants?: Variant[] | null;
   image?: string | null;
   gallery?: string[] | null;
+  /** Structured presentation for the boat experience page. Passed through as written. */
+  detail?: unknown;
 };
+
+function localizeDetail(value: unknown, lang: Lang): unknown {
+  if (Array.isArray(value)) return value.map((item) => localizeDetail(item, lang));
+  if (!value || typeof value !== "object") return value;
+  const record = value as Record<string, unknown>;
+  if (typeof record.en === "string" && typeof record.it === "string" && Object.keys(record).every((key) => key === "en" || key === "it")) {
+    return lang === "it" ? record.it : record.en;
+  }
+  const out: Record<string, unknown> = {};
+  for (const [key, item] of Object.entries(record)) out[key] = localizeDetail(item, lang);
+  return out;
+}
 
 const FACT_KEYS = ["duration", "times", "days", "period", "participants", "location", "meeting_point", "departure_port", "ports", "boat_types", "languages", "ages", "requirements", "what_to_bring", "operator"] as const;
 type FactKey = (typeof FACT_KEYS)[number];
@@ -648,8 +662,10 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
         for (const key of FACT_KEYS) if (variantHas(variant, key)) covered.add(key);
       }
       return {
+        sourceId: item.id,
         title: item.name,
         category,
+        detail: item.detail ? localizeDetail(item.detail, lang) : null,
         image: item.image ? `${base}${item.image}` : null,
         gallery: (item.gallery ?? []).map((file) => `${base}${file}`),
         labels: {
@@ -664,6 +680,10 @@ export function cardsForRegion(region: string, lang: Lang): ExperienceCard[] {
         variants: shown,
       };
     });
+}
+
+export function boatExperienceSlugs() {
+  return entries.filter((item) => item.group_slug === "boat-tours").map((item) => item.id);
 }
 
 export function publicCatalog() {

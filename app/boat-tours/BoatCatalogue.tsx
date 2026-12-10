@@ -155,7 +155,7 @@ export function BoatCatalogue() {
         title: card.title,
         description: (card.body?.lead || "").trim(),
         image: card.image || "",
-        href: "/destinations/north-sardinia",
+        href: card.sourceId ? `/boat-tours/${card.sourceId}` : "/boat-tours",
         boats,
         departure: locations[0] || "",
         locations,
@@ -221,6 +221,7 @@ export function BoatCatalogue() {
           const savedBasket = inBasket.has(card.id);
           return (
             <article className="bc-card" key={card.id}>
+              <a className="bc-open" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`} />
               {card.image ? (
                 <div className="bc-photo">
                   <img src={card.image} alt="" />

@@ -361,10 +361,36 @@
       "short_description_it": null,
       "mode": null,
       "mode_it": null,
-      "included": [],
-      "included_it": [],
-      "not_included": [],
-      "not_included_it": [],
+      "included": [
+        "Catamaran",
+        "Skipper",
+        "Snorkelling",
+        "Lunch",
+        "Drinks",
+        "Park entry",
+        "Fuel",
+        "Insurance"
+      ],
+      "included_it": [
+        "Catamarano",
+        "Skipper",
+        "Snorkeling",
+        "Pranzo",
+        "Bevande",
+        "Ingresso al parco",
+        "Carburante",
+        "Assicurazione"
+      ],
+      "not_included": [
+        "Beach towels",
+        "Transfers",
+        "Extra alcoholic drinks"
+      ],
+      "not_included_it": [
+        "Teli mare",
+        "Transfer",
+        "Alcolici extra"
+      ],
       "itinerary": [],
       "itinerary_it": [],
       "notes": [
@@ -382,38 +408,38 @@
       "internal_notes": [],
       "internal_notes_it": [],
       "facts": {
-        "duration": null,
-        "duration_it": null,
+        "duration": "7.5 hours",
+        "duration_it": "7,5 ore",
         "times": "All boats 09:30 - 17:30; Palau 10:00 - 18:00; RIB (Palau) 10:00 - 18:00",
         "times_it": "Orari: / Tutte 09:30 / 17:30 / Palau 10:00 / 18:00 / Gommone (Palau) 10:00 / 18:00",
         "days": null,
         "days_it": null,
         "period": null,
         "period_it": null,
-        "participants": null,
-        "participants_it": null,
+        "participants": "6–12",
+        "participants_it": "6–12",
         "location": null,
         "location_it": null,
-        "meeting_point": null,
-        "meeting_point_it": null,
+        "meeting_point": "Porto Cala Mangiavolpe, Piazza Umberto I, 07024 La Maddalena, Italy. Meeting time: 09:30.",
+        "meeting_point_it": "Porto Cala Mangiavolpe, Piazza Umberto I, 07024 La Maddalena, Italia. Orario di incontro: 09:30.",
         "departure_port": null,
         "departure_port_it": null,
         "ports": "Catamaran: Cannigione, Palau, Porto Rafael, Poltu Quatu, Santa Teresa; sailing boat: Cannigione, Palau, Santa Teresa; RIB: Palau; Monomarano: Maddalena, Palau",
         "ports_it": "Porti: Cannigione, Palau, Porto Rafael, Poltu Quatu, Santa Teresa / Porti: Cannigione, Palau, Santa Teresa / Porto gommone: Palau / Porto:MaddalenaPalau",
         "boat_types": "Catamaran - Sailing boat - RIB (gommone) - Yacht (yacht not on the Drive price list); the price table also lists a 'Monomarano' (as written in the doc)",
         "boat_types_it": "Tipologia imbarcazione: Catamarano - Barca a vela - Gommone / Yacht / non a listino Drive / Tipologia imbarcazione: Catamarano - Barca a vela - Gommone - Yacht / Monomarano",
-        "languages": null,
-        "languages_it": null,
+        "languages": "Italian, English and Spanish",
+        "languages_it": "Italiano, inglese e spagnolo",
         "ages": null,
         "ages_it": null,
         "requirements": null,
         "requirements_it": null,
-        "what_to_bring": null,
-        "what_to_bring_it": null,
+        "what_to_bring": "Beachwear, beach towel, hat, sunglasses and sunscreen. Solar oil is not permitted.",
+        "what_to_bring_it": "Costume, telo mare, cappello, occhiali da sole e crema solare. L'olio solare non è ammesso.",
         "operator": null,
         "operator_it": null,
-        "participants_min": null,
-        "participants_max": null
+        "participants_min": 6,
+        "participants_max": 12
       },
       "doc_status": null,
       "doc_status_it": null,
@@ -461,6 +487,501 @@
         "unmapped_lines": [],
         "partially_mapped_lines": [],
         "price_lines_omitted": 5
+      },
+      "detail": {
+        "badge": {
+          "en": "Catamaran · Sport",
+          "it": "Catamarano · Sport"
+        },
+        "title": {
+          "en": "La Maddalena Archipelago.",
+          "it": "Arcipelago di La Maddalena."
+        },
+        "subtitle": {
+          "en": "A day among hidden bays and crystal-clear waters.",
+          "it": "Una giornata tra baie nascoste e acque cristalline."
+        },
+        "duration": {
+          "en": "7.5 hours",
+          "it": "7,5 ore"
+        },
+        "participants": {
+          "en": "6–12",
+          "it": "6–12"
+        },
+        "departure": {
+          "en": "La Maddalena / Palau",
+          "it": "La Maddalena / Palau"
+        },
+        "season": {
+          "en": "Apr – Oct",
+          "it": "Apr – Ott"
+        },
+        "fromPrice": 89,
+        "departures": [
+          {
+            "en": "La Maddalena",
+            "it": "La Maddalena"
+          },
+          {
+            "en": "Palau",
+            "it": "Palau"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "/experiences/boat-maddalena-1.webp",
+            "alt": {
+              "en": "Pale cove and clear water in the La Maddalena archipelago",
+              "it": "Cala chiara e acqua limpida nell'arcipelago di La Maddalena"
+            },
+            "stock": false
+          },
+          {
+            "src": "/experiences/boat-maddalena-2.webp",
+            "alt": {
+              "en": "Turquoise water and granite rocks in the La Maddalena archipelago",
+              "it": "Acqua turchese e rocce di granito nell'arcipelago di La Maddalena"
+            },
+            "stock": false
+          },
+          {
+            "src": "/experiences/boat-maddalena-3.webp",
+            "alt": {
+              "en": "A sheltered bay in the La Maddalena archipelago",
+              "it": "Una baia riparata nell'arcipelago di La Maddalena"
+            },
+            "stock": false
+          }
+        ],
+        "introTitle": {
+          "en": "A day worth remembering.",
+          "it": "Una giornata da ricordare."
+        },
+        "intro": {
+          "en": "Discover the islands of La Maddalena aboard a sailing catamaran. Swim in secluded bays, explore crystal-clear waters and enjoy an authentic Sardinian lunch on board.",
+          "it": "Scopri le isole di La Maddalena a bordo di un catamarano a vela. Nuota in baie appartate, esplora acque cristalline e gusta un pranzo sardo a bordo."
+        },
+        "introMore": {
+          "en": "A boat tour around the La Maddalena archipelago. Departures are from Cannigione, Palau, Porto Rafael, Poltu Quatu or Santa Teresa, depending on the boat. The departure port can be customised, with an extra fuel cost. Some operators offer an additional sunset aperitif (3 h, 18:30–21:00).",
+          "it": "Un tour in barca nell'arcipelago di La Maddalena. Le partenze sono da Cannigione, Palau, Porto Rafael, Poltu Quatu o Santa Teresa, a seconda dell'imbarcazione. Il porto di partenza si può personalizzare, con un costo extra per il carburante. Alcuni operatori propongono un aperitivo al tramonto aggiuntivo (3 h, 18:30–21:00)."
+        },
+        "highlights": [
+          {
+            "src": "/experiences/boat-maddalena-2.webp",
+            "alt": {
+              "en": "Clear turquoise water in the La Maddalena archipelago",
+              "it": "Acqua turchese limpida nell'arcipelago di La Maddalena"
+            },
+            "stock": false,
+            "caption": {
+              "en": "Dive into the blue.",
+              "it": "Tuffati nel blu."
+            }
+          },
+          {
+            "src": "/experiences/boat-maddalena-1.webp",
+            "alt": {
+              "en": "Islands and a pale beach in the La Maddalena archipelago",
+              "it": "Isole e una spiaggia chiara nell'arcipelago di La Maddalena"
+            },
+            "stock": false,
+            "caption": {
+              "en": "Discover hidden islands.",
+              "it": "Scopri isole nascoste."
+            }
+          }
+        ],
+        "dayTitle": {
+          "en": "Your day at sea.",
+          "it": "La tua giornata in mare."
+        },
+        "dayLead": {
+          "en": "A full day of discovery, relaxation and authentic Sardinian flavours.",
+          "it": "Una giornata intera di scoperta, relax e sapori sardi."
+        },
+        "programme": [
+          {
+            "time": {
+              "en": "09:30 / 10:00",
+              "it": "09:30 / 10:00"
+            },
+            "title": {
+              "en": "Departure",
+              "it": "Partenza"
+            },
+            "text": {
+              "en": "Departure from La Maddalena or Palau, respectively.",
+              "it": "Partenza da La Maddalena o da Palau, rispettivamente."
+            }
+          },
+          {
+            "time": {
+              "en": "Morning",
+              "it": "Mattina"
+            },
+            "title": {
+              "en": "Explore the archipelago",
+              "it": "Esplora l'arcipelago"
+            },
+            "text": {
+              "en": "Two or three island stops, swimming and snorkelling. Possible stops: Spargi, Budelli, Santa Maria, Razzoli or Caprera.",
+              "it": "Due o tre soste sulle isole, nuoto e snorkeling. Soste possibili: Spargi, Budelli, Santa Maria, Razzoli o Caprera."
+            }
+          },
+          {
+            "time": {
+              "en": "Lunchtime",
+              "it": "Ora di pranzo"
+            },
+            "title": {
+              "en": "Aperitivo and lunch",
+              "it": "Aperitivo e pranzo"
+            },
+            "text": {
+              "en": "Authentic Sardinian flavours served on board.",
+              "it": "Sapori sardi serviti a bordo."
+            }
+          },
+          {
+            "time": {
+              "en": "17:00 / 17:30",
+              "it": "17:00 / 17:30"
+            },
+            "title": {
+              "en": "Return to port",
+              "it": "Rientro in porto"
+            },
+            "text": {
+              "en": "Return to Palau or La Maddalena, respectively.",
+              "it": "Rientro a Palau o a La Maddalena, rispettivamente."
+            }
+          }
+        ],
+        "programmeNote": {
+          "en": "The itinerary may vary depending on sea and weather conditions.",
+          "it": "L'itinerario può variare in base alle condizioni del mare e del meteo."
+        },
+        "tasteTitle": {
+          "en": "A taste of Sardinia.",
+          "it": "Un assaggio di Sardegna."
+        },
+        "tasteText": {
+          "en": "Enjoy a local aperitif followed by freshly prepared seafood pasta, Vermentino wine, Sardinian sweets and mirto.",
+          "it": "Un aperitivo locale, poi pasta al pesce preparata al momento, Vermentino, dolci sardi e mirto."
+        },
+        "tasteDiet": {
+          "en": "Vegetarian and fish-free options available.",
+          "it": "Sono disponibili opzioni vegetariane e senza pesce."
+        },
+        "tasteLimit": {
+          "en": "Other specific dietary requirements cannot be accommodated; bring your own packed lunch if needed.",
+          "it": "Altre esigenze alimentari specifiche non possono essere accolte; porta un pranzo al sacco se ti serve."
+        },
+        "tasteMore": {
+          "en": "Beer, fruit and local products are also served. Other specific dietary requirements cannot be accommodated; bring your own packed lunch if needed.",
+          "it": "Sono serviti anche birra, frutta e prodotti locali. Altre esigenze alimentari specifiche non possono essere accolte; porta un pranzo al sacco se ti serve."
+        },
+        "inclusions": [
+          {
+            "icon": "catamaran",
+            "label": {
+              "en": "Catamaran",
+              "it": "Catamarano"
+            }
+          },
+          {
+            "icon": "ship-wheel",
+            "label": {
+              "en": "Skipper",
+              "it": "Skipper"
+            }
+          },
+          {
+            "icon": "fish",
+            "label": {
+              "en": "Snorkelling",
+              "it": "Snorkeling"
+            }
+          },
+          {
+            "icon": "utensils",
+            "label": {
+              "en": "Lunch",
+              "it": "Pranzo"
+            }
+          },
+          {
+            "icon": "wine",
+            "label": {
+              "en": "Drinks",
+              "it": "Bevande"
+            }
+          },
+          {
+            "icon": "trees",
+            "label": {
+              "en": "Park entry",
+              "it": "Ingresso al parco"
+            }
+          },
+          {
+            "icon": "fuel",
+            "label": {
+              "en": "Fuel",
+              "it": "Carburante"
+            }
+          },
+          {
+            "icon": "shield",
+            "label": {
+              "en": "Insurance",
+              "it": "Assicurazione"
+            }
+          }
+        ],
+        "boatTitle": {
+          "en": "Your boat.",
+          "it": "La tua barca."
+        },
+        "boatName": {
+          "en": "Sport collection.",
+          "it": "Collezione Sport."
+        },
+        "boatText": {
+          "en": "A dynamic and convivial way to experience the sea.",
+          "it": "Un modo dinamico e conviviale di vivere il mare."
+        },
+        "boatImage": {
+          "src": "/experiences/boat-types/catamaran.webp",
+          "alt": {
+            "en": "A sailing catamaran on open turquoise water",
+            "it": "Un catamarano a vela in mare aperto turchese"
+          },
+          "stock": true
+        },
+        "boatSpecs": [
+          {
+            "icon": "ruler",
+            "label": {
+              "en": "12 metres",
+              "it": "12 metri"
+            }
+          },
+          {
+            "icon": "bed",
+            "label": {
+              "en": "4 cabins",
+              "it": "4 cabine"
+            }
+          },
+          {
+            "icon": "shower",
+            "label": {
+              "en": "Outdoor shower",
+              "it": "Doccia esterna"
+            }
+          }
+        ],
+        "boatMore": {
+          "en": "12 × 6.90 metres, four cabins, two bathrooms (one available during day tours), external shower, tender and Hi-Fi. Sport: dynamic and convivial. Comfort: more space and relaxation. Premium: more exclusive configurations and details.",
+          "it": "12 × 6,90 metri, quattro cabine, due bagni (uno disponibile durante le uscite giornaliere), doccia esterna, tender e Hi-Fi. Sport: dinamica e conviviale. Comfort: più spazio e relax. Premium: configurazioni e dettagli più esclusivi."
+        },
+        "rates": [
+          {
+            "key": "apr",
+            "period": {
+              "en": "Apr",
+              "it": "Apr"
+            },
+            "adult": 89,
+            "reduced": 69,
+            "child": 59,
+            "private": 1049
+          },
+          {
+            "key": "may",
+            "period": {
+              "en": "May",
+              "it": "Mag"
+            },
+            "adult": 109,
+            "reduced": 99,
+            "child": 79,
+            "private": 1290
+          },
+          {
+            "key": "jun",
+            "period": {
+              "en": "Jun",
+              "it": "Giu"
+            },
+            "adult": 129,
+            "reduced": 129,
+            "child": 129,
+            "private": 1490
+          },
+          {
+            "key": "jul",
+            "period": {
+              "en": "Jul",
+              "it": "Lug"
+            },
+            "adult": 159,
+            "reduced": 159,
+            "child": 159,
+            "private": 1890
+          },
+          {
+            "key": "aug",
+            "period": {
+              "en": "Aug",
+              "it": "Ago"
+            },
+            "adult": 179,
+            "reduced": 179,
+            "child": 179,
+            "private": 2090
+          },
+          {
+            "key": "sep1",
+            "period": {
+              "en": "1–15 Sep",
+              "it": "1–15 Set"
+            },
+            "adult": 159,
+            "reduced": 159,
+            "child": 159,
+            "private": 1890
+          },
+          {
+            "key": "sep2",
+            "period": {
+              "en": "16–30 Sep",
+              "it": "16–30 Set"
+            },
+            "adult": 149,
+            "reduced": 99,
+            "child": 69,
+            "private": 1750
+          },
+          {
+            "key": "oct",
+            "period": {
+              "en": "Oct",
+              "it": "Ott"
+            },
+            "adult": 120,
+            "reduced": 120,
+            "child": 120,
+            "private": 1390
+          }
+        ],
+        "rateNote": {
+          "en": "Child and private starting prices and age 10 eligibility require confirmation.",
+          "it": "I prezzi di partenza per bambini e per il privato, e l'idoneità dai 10 anni, richiedono conferma."
+        },
+        "includedLong": {
+          "en": "Included: catamaran excursion, park admission, skipper, fuel, tender, aperitif, lunch, water, white wine, beer, coffee, insurance and snorkelling equipment.",
+          "it": "Incluso: escursione in catamarano, ingresso al parco, skipper, carburante, tender, aperitivo, pranzo, acqua, vino bianco, birra, caffè, assicurazione e attrezzatura da snorkeling."
+        },
+        "excludedLong": {
+          "en": "Not included: beach towels, transfers and extra alcoholic drinks.",
+          "it": "Non incluso: teli mare, transfer e alcolici extra."
+        },
+        "bring": {
+          "en": "Beachwear, beach towel, hat, sunglasses and sunscreen. Solar oil is not permitted.",
+          "it": "Costume, telo mare, cappello, occhiali da sole e crema solare. L'olio solare non è ammesso."
+        },
+        "meetingAddress": {
+          "en": "Porto Cala Mangiavolpe, Piazza Umberto I, 07024 La Maddalena, Italy.",
+          "it": "Porto Cala Mangiavolpe, Piazza Umberto I, 07024 La Maddalena, Italia."
+        },
+        "meetingTime": {
+          "en": "Meeting time: 09:30.",
+          "it": "Orario di incontro: 09:30."
+        },
+        "meetingQuery": "Porto Cala Mangiavolpe, Piazza Umberto I, 07024 La Maddalena, Italy",
+        "useful": [
+          {
+            "label": {
+              "en": "Difficulty",
+              "it": "Difficoltà"
+            },
+            "value": {
+              "en": "Suitable for everyone.",
+              "it": "Adatto a tutti."
+            }
+          },
+          {
+            "label": {
+              "en": "Season",
+              "it": "Stagione"
+            },
+            "value": {
+              "en": "April–October.",
+              "it": "Aprile–ottobre."
+            }
+          },
+          {
+            "label": {
+              "en": "Participants",
+              "it": "Partecipanti"
+            },
+            "value": {
+              "en": "6–12 participants.",
+              "it": "6–12 partecipanti."
+            }
+          },
+          {
+            "label": {
+              "en": "Languages",
+              "it": "Lingue"
+            },
+            "value": {
+              "en": "Italian, English and Spanish.",
+              "it": "Italiano, inglese e spagnolo."
+            }
+          },
+          {
+            "label": {
+              "en": "Duration",
+              "it": "Durata"
+            },
+            "value": {
+              "en": "7 hours 30 minutes as listed by the operator.",
+              "it": "7 ore e 30 minuti, come indicato dall'operatore."
+            }
+          },
+          {
+            "label": {
+              "en": "Pets",
+              "it": "Animali"
+            },
+            "value": {
+              "en": "Pets not allowed.",
+              "it": "Animali non ammessi."
+            }
+          },
+          {
+            "label": {
+              "en": "Recommended for",
+              "it": "Consigliato per"
+            },
+            "value": {
+              "en": "Families, groups, special occasions and team building.",
+              "it": "Famiglie, gruppi, occasioni speciali e team building."
+            }
+          }
+        ],
+        "reviewsEmpty": {
+          "en": "No reviews are currently available.",
+          "it": "Non ci sono recensioni al momento."
+        },
+        "confirmNote": {
+          "en": "Final prices and availability must be confirmed by the operator.",
+          "it": "I prezzi finali e la disponibilità devono essere confermati dall'operatore."
+        }
       }
     },
     {

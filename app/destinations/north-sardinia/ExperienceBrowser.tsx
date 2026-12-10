@@ -26,6 +26,8 @@ export type DetailBody = {
 };
 export type ExperienceCard = {
   id?: string;
+  sourceId?: string;
+  detail?: unknown;
   title: string;
   category: string;
   image: string | null;

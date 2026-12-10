@@ -1,0 +1,503 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
+import { cardsForRegion, regionIds } from "../destinations/experienceCatalog";
+import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
+import { toggleBasket, updateBasket, useBasket } from "../basket/store";
+import { useSiteLang } from "../siteLang";
+import { StockLabel } from "../stock/StockLabel";
+
+const FAV_KEY = "sdt-experience-favourites";
+
+type Shot = { src: string; alt: string; stock?: boolean };
+type Rate = { key: string; period: string; adult: number; reduced: number; child: number; private: number };
+type Detail = {
+  badge?: string;
+  title?: string;
+  subtitle?: string;
+  duration?: string;
+  participants?: string;
+  departure?: string;
+  season?: string;
+  fromPrice?: number;
+  departures?: string[];
+  gallery?: Shot[];
+  introTitle?: string;
+  intro?: string;
+  introMore?: string;
+  highlights?: (Shot & { caption?: string })[];
+  dayTitle?: string;
+  dayLead?: string;
+  programme?: { time?: string; title?: string; text?: string }[];
+  programmeNote?: string;
+  tasteTitle?: string;
+  tasteText?: string;
+  tasteDiet?: string;
+  tasteLimit?: string;
+  tasteMore?: string;
+  inclusions?: { icon?: string; label?: string }[];
+  boatTitle?: string;
+  boatName?: string;
+  boatText?: string;
+  boatImage?: Shot;
+  boatSpecs?: { icon?: string; label?: string }[];
+  boatMore?: string;
+  rates?: Rate[];
+  rateNote?: string;
+  includedLong?: string;
+  excludedLong?: string;
+  bring?: string;
+  meetingAddress?: string;
+  meetingTime?: string;
+  meetingQuery?: string;
+  useful?: { label?: string; value?: string }[];
+  reviewsEmpty?: string;
+  confirmNote?: string;
+};
+
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message";
+
+function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
+  if (name === "arrow-left") return <svg {...p}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>;
+  if (name === "arrow-right") return <svg {...p}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
+  if (name === "heart") return <svg {...p}><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></svg>;
+  if (name === "bookmark") return <svg {...p}><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>;
+  if (name === "clock") return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>;
+  if (name === "users") return <svg {...p}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+  if (name === "map-pin") return <svg {...p}><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>;
+  if (name === "calendar") return <svg {...p}><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></svg>;
+  if (name === "chevron-down") return <svg {...p}><path d="m6 9 6 6 6-6" /></svg>;
+  if (name === "x") return <svg {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
+  if (name === "leaf") return <svg {...p}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6" /></svg>;
+  if (name === "catamaran") return <svg {...p}><path d="M4 15h16" /><path d="M6 15c0 2 1.2 3.2 2.6 3.2S11.2 17 11.2 15" /><path d="M12.8 15c0 2 1.2 3.2 2.6 3.2S18 17 18 15" /><path d="M7 15V11h10v4" /><path d="M12 11V7" /></svg>;
+  if (name === "ship-wheel") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M4.77 19 10 13.77" /><path d="M2 12h7.5" /><path d="M4.77 5 10 10.23" /></svg>;
+  if (name === "fish") return <svg {...p}><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /><path d="M18 12v.5" /><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /><path d="m7 10.67.01.66C7 13.99 5.58 16.03 2.73 16.5c-1-1.5-1-5 .23-6.5-1.24-1.5-1.24-5-.23-6.5C5.58 5.97 7 8 7 10.67" /></svg>;
+  if (name === "utensils") return <svg {...p}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>;
+  if (name === "wine") return <svg {...p}><path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg>;
+  if (name === "trees") return <svg {...p}><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 4.7-2.4" /><path d="M7 16v6" /><path d="M13 19v3" /><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.6L13 3l-1.4 1.5" /></svg>;
+  if (name === "fuel") return <svg {...p}><line x1="3" x2="15" y1="22" y2="22" /><line x1="4" x2="14" y1="9" y2="9" /><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" /></svg>;
+  if (name === "shield") return <svg {...p}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>;
+  if (name === "ruler") return <svg {...p}><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg>;
+  if (name === "bed") return <svg {...p}><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8v9" /></svg>;
+  if (name === "shower") return <svg {...p}><path d="M4 4h16" /><path d="M12 4v4" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /><path d="M8 16h.01" /><path d="M12 16h.01" /><path d="M16 16h.01" /><path d="M8 20h.01" /><path d="M12 20h.01" /><path d="M16 20h.01" /></svg>;
+  if (name === "tag") return <svg {...p}><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>;
+  if (name === "list") return <svg {...p}><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></svg>;
+  if (name === "anchor") return <svg {...p}><path d="M12 22V8" /><path d="M5 12H2a10 10 0 0 0 20 0h-3" /><circle cx="12" cy="5" r="3" /></svg>;
+  if (name === "bag") return <svg {...p}><path d="M6 8h12l-1 13H7L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>;
+  if (name === "info") return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>;
+  return <svg {...p}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>;
+}
+
+function isDetail(value: unknown): value is Detail {
+  return !!value && typeof value === "object";
+}
+
+function findCard(slug: string, lang: "en" | "it"): ExperienceCard | null {
+  const regions = ["north", ...regionIds().filter((region) => region !== "north")];
+  for (const region of regions) {
+    const card = cardsForRegion(region, lang).find((item) => item.sourceId === slug);
+    if (card) return card;
+  }
+  return null;
+}
+
+function readFavs(): string[] {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(FAV_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function euro(value: number, lang: "en" | "it") {
+  return new Intl.NumberFormat(lang === "it" ? "it-IT" : "en-GB", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
+}
+
+function rateFor(iso: string, rates: Rate[]) {
+  const parts = iso.split("-").map(Number);
+  const month = parts[1];
+  const day = parts[2];
+  const key = month === 4 ? "apr" : month === 5 ? "may" : month === 6 ? "jun" : month === 7 ? "jul" : month === 8 ? "aug" : month === 10 ? "oct" : month === 9 ? (day <= 15 ? "sep1" : "sep2") : "";
+  return rates.find((rate) => rate.key === key);
+}
+
+function factValue(card: ExperienceCard, test: RegExp) {
+  return card.body.facts.find((fact) => test.test(fact.label))?.value.trim() || "";
+}
+
+export function BoatExperienceDetail({ slug }: { slug: string }) {
+  const lang = useSiteLang();
+  const it = lang === "it";
+  const router = useRouter();
+  const basket = useBasket();
+  const card = useMemo(() => findCard(slug, lang), [slug, lang]);
+  const detail = isDetail(card?.detail) ? card.detail : null;
+  const [favs, setFavs] = useState<string[]>([]);
+  const [open, setOpen] = useState<string[]>([]);
+  const [more, setMore] = useState<Record<string, boolean>>({});
+  const [light, setLight] = useState<number | null>(null);
+  const [book, setBook] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [date, setDate] = useState("");
+  const [departure, setDeparture] = useState(detail?.departures?.[0] || "");
+  const [adults, setAdults] = useState(2);
+  const [reduced, setReduced] = useState(0);
+  const [children, setChildren] = useState(0);
+  const [exclusive, setExclusive] = useState(false);
+
+  useEffect(() => { setFavs(readFavs()); setMounted(true); }, []);
+  useEffect(() => { setDeparture(detail?.departures?.[0] || ""); }, [detail?.departures]);
+
+  const shots = detail?.gallery?.filter((shot) => shot.src) || (card?.gallery || []).map((src) => ({ src, alt: card?.title || "", stock: false }));
+  const lightShots = detail?.boatImage?.src ? [...shots, detail.boatImage] : shots;
+  const id = card?.id || "";
+  const saved = favs.includes(id);
+  const savedBasket = basket.some((line) => line.id === id);
+  const rate = date && detail?.rates ? rateFor(date, detail.rates) : undefined;
+  const guests = Math.max(0, adults) + Math.max(0, reduced) + Math.max(0, children);
+  const estimate = !rate ? null : exclusive ? rate.private : rate.adult * adults + rate.reduced * reduced + rate.child * children;
+
+  useEffect(() => {
+    if (light == null && !book) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") { setLight(null); setBook(false); }
+      if (light == null) return;
+      if (event.key === "ArrowRight") setLight((index) => index == null ? index : (index + 1) % lightShots.length);
+      if (event.key === "ArrowLeft") setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [light, book, lightShots.length]);
+
+  if (!card) return null;
+  const t = {
+    back: it ? "Torna alle esperienze" : "Back to experiences",
+    view: it ? "Vedi tutte le foto" : "View all photographs",
+    more: it ? "Leggi tutto" : "Read more",
+    less: it ? "Mostra meno" : "Show less",
+    included: it ? "Cosa include" : "What's included",
+    before: it ? "Prima di partire" : "Before you go",
+    duration: it ? "Durata" : "Duration",
+    participants: it ? "Partecipanti" : "Participants",
+    departure: it ? "Partenza" : "Departure",
+    season: it ? "Stagione" : "Season",
+    directions: it ? "Indicazioni" : "Directions",
+    from: it ? "Da, a persona" : "From, per person",
+    check: it ? "Verifica disponibilità" : "Check availability",
+    close: it ? "Chiudi" : "Close",
+    prev: it ? "Foto precedente" : "Previous photograph",
+    next: it ? "Foto successiva" : "Next photograph",
+    date: it ? "Data" : "Date",
+    adults: it ? "Adulti" : "Adults",
+    reduced: it ? "Ridotti" : "Reduced",
+    children: it ? "Bambini" : "Children",
+    exclusive: it ? "Uscita esclusiva / privata" : "Exclusive / private booking",
+    estimate: it ? "Stima" : "Estimate",
+    privateBoat: it ? "Barca privata" : "Private boat",
+    noRate: it ? "Per questa data non c'è una tariffa in tabella. La stagione indicata è aprile–ottobre." : "This date has no rate in the table. The listed season is April–October.",
+    add: it ? "Aggiungi alla richiesta" : "Add to your request",
+    basketNote: it ? "La richiesta viene aggiunta al basket delle esperienze. Non è una prenotazione confermata." : "The request is added to your experience basket. It is not a confirmed booking.",
+    favOn: it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`,
+    favOff: it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`,
+    markOn: it ? `Rimuovi ${card.title} dal basket` : `Remove ${card.title} from the basket`,
+    markOff: it ? `Salva ${card.title} nel basket` : `Save ${card.title} to the basket`,
+  };
+
+  const stats = [
+    detail?.duration || factValue(card, /^duration$|^durata$/i) ? { icon: "clock" as const, value: detail?.duration || factValue(card, /^duration$|^durata$/i), label: t.duration } : null,
+    detail?.participants || factValue(card, /participant|partecipant/i) ? { icon: "users" as const, value: detail?.participants || factValue(card, /participant|partecipant/i), label: t.participants } : null,
+    detail?.departure ? { icon: "map-pin" as const, value: detail.departure, label: t.departure } : null,
+    detail?.season ? { icon: "calendar" as const, value: detail.season, label: t.season } : null,
+  ].filter((item): item is { icon: "clock" | "users" | "map-pin" | "calendar"; value: string; label: string } => !!item?.value);
+
+  const inclusions = detail?.inclusions?.filter((item) => item.label) || card.body.included.map((label) => ({ icon: "anchor", label }));
+  const accordions = [
+    detail?.rates?.length ? { id: "rates", icon: "tag" as const, title: it ? "Prezzi e tariffe di stagione" : "Full pricing and seasonal rates" } : null,
+    (detail?.includedLong || detail?.excludedLong || card.body.included.length || card.body.notIncluded.length) ? { id: "include", icon: "list" as const, title: it ? "Inclusioni ed esclusioni" : "All inclusions and exclusions" } : null,
+    detail?.boatMore ? { id: "boat", icon: "anchor" as const, title: it ? "Specifiche e categorie della barca" : "Boat specifications and categories" } : null,
+    (detail?.bring || factValue(card, /bring|portare/i)) ? { id: "bring", icon: "bag" as const, title: it ? "Cosa portare" : "What to bring" } : null,
+    (detail?.meetingAddress || factValue(card, /meeting|incontro/i)) ? { id: "meet", icon: "map-pin" as const, title: it ? "Punto d'incontro" : "Meeting point" } : null,
+    detail?.useful?.length ? { id: "useful", icon: "info" as const, title: it ? "Informazioni utili" : "Useful information" } : null,
+    { id: "reviews", icon: "message" as const, title: it ? "Recensioni" : "Reviews" },
+  ].filter((item): item is { id: string; icon: IconName; title: string } => !!item);
+
+  const toggleFav = () => {
+    if (!id) return;
+    setFavs((current) => {
+      const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+      try { window.localStorage.setItem(FAV_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+  };
+  const toggleOpen = (key: string) => setOpen((current) => current.includes(key) ? current.filter((item) => item !== key) : [...current, key]);
+  const submit = () => {
+    if (!id || !date || !estimate || guests < 1) return;
+    if (!basket.some((line) => line.id === id)) toggleBasket(id);
+    const labels = it
+      ? { departure: "Partenza", adults: "Adulti", reduced: "Ridotti", children: "Bambini", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
+      : { departure: "Departure", adults: "Adults", reduced: "Reduced", children: "Children", exclusive: "Exclusive", estimate: "Estimate", note: "Note" };
+    updateBasket(id, {
+      date,
+      people: guests,
+      answers: {
+        [labels.departure]: departure,
+        [labels.adults]: String(adults),
+        [labels.reduced]: String(reduced),
+        [labels.children]: String(children),
+        [labels.exclusive]: exclusive ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
+        [labels.estimate]: euro(estimate, lang),
+        [labels.note]: detail?.confirmNote || "",
+      },
+    });
+    router.push("/experience-basket");
+  };
+
+  return (
+    <div className="xd">
+      <header className="xd-head">
+        <a className="xd-back" href="/boat-tours"><Icon name="arrow-left" size={18} />{t.back}</a>
+        <span className="xd-tools">
+          <button type="button" className={saved ? "is-on" : ""} aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" /></button>
+          <button type="button" className={savedBasket ? "is-on" : ""} aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>
+        </span>
+        {detail?.badge ? <p className="xd-badge"><Icon name="catamaran" size={14} />{detail.badge}</p> : null}
+        <h1>{detail?.title || card.title}</h1>
+        {detail?.subtitle ? <p className="xd-sub">{detail.subtitle}</p> : card.body.lead ? <p className="xd-sub">{card.body.lead}</p> : null}
+      </header>
+
+      {shots.length ? (
+        <div className="xd-gallery">
+          {shots.slice(0, 3).map((shot, index) => (
+            <button key={shot.src} type="button" className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} onClick={() => setLight(index)}>
+              <img src={shot.src} alt={shot.alt || ""} />
+              {shot.stock ? <StockLabel /> : null}
+            </button>
+          ))}
+          {lightShots.length > 1 ? <button type="button" className="xd-view" onClick={() => setLight(0)}>{t.view}</button> : null}
+        </div>
+      ) : null}
+
+      {stats.length ? (
+        <ul className="xd-stats">
+          {stats.map((item) => (
+            <li key={item.label}><Icon name={item.icon} /><strong>{item.value}</strong><span>{item.label}</span></li>
+          ))}
+        </ul>
+      ) : null}
+
+      {(detail?.intro || card.body.lead) ? (
+        <section className="xd-block">
+          {detail?.introTitle ? <h2>{detail.introTitle}</h2> : null}
+          <p className="xd-prose">{detail?.intro || card.body.lead}</p>
+          {detail?.introMore ? <button type="button" className="xd-more" aria-expanded={!!more.intro} onClick={() => setMore((current) => ({ ...current, intro: !current.intro }))}>{more.intro ? t.less : t.more}</button> : null}
+          {more.intro && detail?.introMore ? <p className="xd-prose">{detail.introMore}</p> : null}
+          {detail?.highlights?.length ? (
+            <ul className="xd-highlights" style={{ gridTemplateColumns: `repeat(${Math.min(detail.highlights.length, 3)}, minmax(0, 1fr))` }}>
+              {detail.highlights.map((shot) => (
+                <li key={shot.caption || shot.src}>
+                  <img src={shot.src} alt={shot.alt || ""} />
+                  {shot.stock ? <StockLabel /> : null}
+                  {shot.caption ? <p>{shot.caption}</p> : null}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
+      {detail?.programme?.length ? (
+        <section className="xd-block">
+          {detail.dayTitle ? <h2>{detail.dayTitle}</h2> : null}
+          {detail.dayLead ? <p className="xd-prose">{detail.dayLead}</p> : null}
+          <ol className="xd-day">
+            {detail.programme.map((step) => (
+              <li key={`${step.time}-${step.title}`}>
+                <span className="xd-dot" aria-hidden="true" />
+                <div>
+                  {step.time ? <p className="xd-time">{step.time}</p> : null}
+                  {step.title ? <h3>{step.title}</h3> : null}
+                  {step.text ? <p>{step.text}</p> : null}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {detail.programmeNote ? <p className="xd-note">{detail.programmeNote}</p> : null}
+        </section>
+      ) : null}
+
+      {detail?.tasteText ? (
+        <section className="xd-block xd-taste">
+          <div>
+            {detail.tasteTitle ? <h2>{detail.tasteTitle}</h2> : null}
+            <p className="xd-prose">{detail.tasteText}</p>
+            {detail.tasteDiet ? <p className="xd-diet"><Icon name="leaf" size={16} />{detail.tasteDiet}</p> : null}
+            {detail.tasteLimit ? <p className="xd-note">{detail.tasteLimit}</p> : null}
+            {detail.tasteMore ? <button type="button" className="xd-more" aria-expanded={!!more.taste} onClick={() => setMore((current) => ({ ...current, taste: !current.taste }))}>{more.taste ? t.less : t.more}</button> : null}
+            {more.taste && detail.tasteMore ? <p className="xd-prose">{detail.tasteMore}</p> : null}
+          </div>
+        </section>
+      ) : null}
+
+      {inclusions.length ? (
+        <section className="xd-block">
+          <h2>{t.included}</h2>
+          <ul className="xd-incs">
+            {inclusions.map((item) => (
+              <li key={item.label}><span><Icon name={(item.icon as IconName) || "anchor"} /></span>{item.label}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {(detail?.boatText || detail?.boatImage) ? (
+        <section className="xd-block xd-boat">
+          {detail.boatTitle ? <h2>{detail.boatTitle}</h2> : null}
+          <div className="xd-split">
+            {detail.boatImage?.src ? (
+              <div className="xd-boat-photo">
+                <img src={detail.boatImage.src} alt={detail.boatImage.alt || ""} />
+                {detail.boatImage.stock ? <StockLabel /> : null}
+              </div>
+            ) : null}
+            <div>
+              {detail.boatName ? <h3>{detail.boatName}</h3> : null}
+              {detail.boatText ? <p className="xd-prose">{detail.boatText}</p> : null}
+              {detail.boatSpecs?.length ? (
+                <ul className="xd-specs">
+                  {detail.boatSpecs.map((spec) => <li key={spec.label}><Icon name={(spec.icon as IconName) || "anchor"} size={16} />{spec.label}</li>)}
+                </ul>
+              ) : null}
+              {detail.boatMore ? <button type="button" className="xd-more" aria-expanded={!!more.boat} onClick={() => setMore((current) => ({ ...current, boat: !current.boat }))}>{more.boat ? t.less : t.more}</button> : null}
+              {more.boat && detail.boatMore ? <p className="xd-prose">{detail.boatMore}</p> : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <section className="xd-block xd-before">
+        <h2>{t.before}</h2>
+        {accordions.map((item) => {
+          const on = open.includes(item.id);
+          return (
+            <div className="xd-acc" key={item.id}>
+              <button type="button" aria-expanded={on} onClick={() => toggleOpen(item.id)}>
+                <Icon name={item.icon} size={18} />
+                <span>{item.title}</span>
+                <Icon name="chevron-down" size={18} />
+              </button>
+              {on ? (
+                <div className="xd-acc-body">
+                  {item.id === "rates" && detail?.rates ? (
+                    <>
+                      <div className="xd-table-wrap">
+                        <table>
+                          <thead>
+                            <tr>
+                              <th>{it ? "Periodo" : "Period"}</th>
+                              <th>{it ? "Adulto" : "Adult"}</th>
+                              <th>{it ? "Ridotto" : "Reduced"}</th>
+                              <th>{it ? "Bambino" : "Child"}</th>
+                              <th>{it ? "Privato" : "Private"}</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {detail.rates.map((row) => (
+                              <tr key={row.key}>
+                                <th scope="row">{row.period}</th>
+                                <td>{euro(row.adult, lang)}</td>
+                                <td>{euro(row.reduced, lang)}</td>
+                                <td>{euro(row.child, lang)}</td>
+                                <td>{euro(row.private, lang)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      {detail.rateNote ? <p className="xd-note">{detail.rateNote}</p> : null}
+                    </>
+                  ) : null}
+                  {item.id === "include" ? (
+                    <>
+                      {detail?.includedLong ? <p>{detail.includedLong}</p> : card.body.included.length ? <p>{card.body.included.join(", ")}</p> : null}
+                      {detail?.excludedLong ? <p>{detail.excludedLong}</p> : card.body.notIncluded.length ? <p>{card.body.notIncluded.join(", ")}</p> : null}
+                    </>
+                  ) : null}
+                  {item.id === "boat" && detail?.boatMore ? <p>{detail.boatMore}</p> : null}
+                  {item.id === "bring" ? <p>{detail?.bring || factValue(card, /bring|portare/i)}</p> : null}
+                  {item.id === "meet" ? (
+                    <>
+                      <p>{detail?.meetingAddress || factValue(card, /meeting|incontro/i)}</p>
+                      {detail?.meetingTime ? <p>{detail.meetingTime}</p> : null}
+                      {detail?.meetingQuery ? <a className="xd-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directions}</a> : null}
+                    </>
+                  ) : null}
+                  {item.id === "useful" && detail?.useful ? (
+                    <ul className="xd-useful">
+                      {detail.useful.map((row) => <li key={row.label}><strong>{row.label}</strong> {row.value}</li>)}
+                    </ul>
+                  ) : null}
+                  {item.id === "reviews" ? <p>{detail?.reviewsEmpty || (it ? "Non ci sono recensioni al momento." : "No reviews are currently available.")}</p> : null}
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </section>
+
+      {mounted && detail?.fromPrice ? createPortal(
+        <div className="xd-bar">
+          <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
+          <button type="button" onClick={() => setBook(true)}>{t.check} <Icon name="arrow-right" size={18} /></button>
+        </div>,
+        document.body,
+      ) : null}
+
+      {mounted && light != null && lightShots[light] ? createPortal(
+        <div className="xd-light" role="dialog" aria-modal="true" aria-label={t.view}>
+          <button type="button" className="xd-light-x" aria-label={t.close} onClick={() => setLight(null)}><Icon name="x" /></button>
+          <button type="button" aria-label={t.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length)}><Icon name="arrow-left" /></button>
+          <figure>
+            <img src={lightShots[light].src} alt={lightShots[light].alt || ""} />
+            {lightShots[light].stock ? <StockLabel /> : null}
+          </figure>
+          <button type="button" aria-label={t.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % lightShots.length)}><Icon name="arrow-right" /></button>
+        </div>,
+        document.body,
+      ) : null}
+
+      {mounted && book ? createPortal(
+        <div className="xd-sheet" role="dialog" aria-modal="true" aria-labelledby="xd-book-title">
+          <div className="xd-sheet-card" data-floating-avoid>
+            <button type="button" className="xd-light-x" aria-label={t.close} onClick={() => setBook(false)}><Icon name="x" /></button>
+            <h2 id="xd-book-title">{t.check}</h2>
+            <p className="xd-note">{detail?.confirmNote}</p>
+            <label>{t.date}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
+            {detail?.departures?.length ? (
+              <label>{t.departure}
+                <select value={departure} onChange={(event) => setDeparture(event.target.value)}>
+                  {detail.departures.map((place) => <option key={place}>{place}</option>)}
+                </select>
+              </label>
+            ) : null}
+            <div className="xd-counts">
+              <label>{t.adults}<input type="number" min={0} max={30} value={adults} onChange={(event) => setAdults(Number(event.target.value))} /></label>
+              <label>{t.reduced}<input type="number" min={0} max={30} value={reduced} onChange={(event) => setReduced(Number(event.target.value))} /></label>
+              <label>{t.children}<input type="number" min={0} max={30} value={children} onChange={(event) => setChildren(Number(event.target.value))} /></label>
+            </div>
+            <label className="xd-check"><input type="checkbox" checked={exclusive} onChange={(event) => setExclusive(event.target.checked)} />{t.exclusive}</label>
+            {date && !rate ? <p className="xd-note">{t.noRate}</p> : null}
+            {estimate != null ? <p className="xd-estimate"><small>{exclusive ? t.privateBoat : t.estimate}</small><strong>{euro(estimate, lang)}</strong></p> : null}
+            {detail?.rateNote ? <p className="xd-note">{detail.rateNote}</p> : null}
+            <p className="xd-note">{t.basketNote}</p>
+            <button type="button" className="xd-add" disabled={!date || !estimate || guests < 1} onClick={submit}>{t.add}</button>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
+    </div>
+  );
+}

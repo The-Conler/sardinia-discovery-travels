@@ -77,6 +77,11 @@ export function BasketCheckout() {
       const option = field.options.find((entry) => entry.value === value);
       return { id: field.id, label: lang === "it" ? field.label.it : field.label.en, value: option ? (lang === "it" ? option.it : option.en) : value };
     });
+    const known = new Set(answers.map((item) => item.id));
+    for (const [id, value] of Object.entries(line.answers)) {
+      if (!value.trim() || known.has(id)) continue;
+      answers.push({ id, label: id, value });
+    }
     return {
       id: line.id,
       title: item?.title || "",

@@ -59,6 +59,7 @@
   align-items: stretch;
 }
 .bc-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -108,7 +109,8 @@
   line-height: 1;
 }
 .bc-badge svg { color: #f5f2eb; }
-.bc-actions { gap: 4px; }
+.bc-open { position: absolute; inset: 0; z-index: 1; }
+.bc-actions { position: relative; z-index: 2; gap: 4px; }
 .bc-actions button {
   display: grid;
   place-items: center;
@@ -197,6 +199,8 @@
 .bc-depart small { color: #b7b3ac; font-size: 12px; }
 .bc-depart strong { color: #f5f2eb; font-size: 15px; font-weight: 600; }
 .bc-go {
+  position: relative;
+  z-index: 2;
   display: grid;
   place-items: center;
   flex: none;
