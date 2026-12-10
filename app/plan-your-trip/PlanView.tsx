@@ -214,8 +214,9 @@ export function PlanView() {
       const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
       const top = headerBottom();
       const barTop = document.querySelector(".ct-bar")?.getBoundingClientRect().top ?? window.innerHeight - 96;
+      const phone = window.innerWidth <= 767;
       const gapTop = zoom >= 1 ? 16 : 20;
-      const gapBottom = zoom >= 1 ? 8 : 0;
+      const gapBottom = zoom >= 1 ? (phone ? 28 : 8) : 0;
       wiz.style.position = "fixed";
       wiz.style.left = "0px";
       wiz.style.right = "0px";
@@ -232,7 +233,7 @@ export function PlanView() {
         wiz.style.paddingBottom = `${gapBottom}px`;
         wiz.style.setProperty("--py-gap", `${gapTop}px`);
         const slack = wiz.scrollHeight - wiz.clientHeight;
-        if (slack > 0) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop - slack)}px`);
+        if (slack > 0 && !phone) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop - slack)}px`);
         wiz.style.overflowY = "auto";
         return;
       }

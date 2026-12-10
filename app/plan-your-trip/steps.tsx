@@ -440,7 +440,7 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
         <div className="py-photos">
           {DO_CARDS.map((card) => {
             const standIn = card.image ? "" : planStock(card.id) ?? "";
-            return <PhotoCard key={card.id} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
+            return <PhotoCard key={card.id} className={card.id === "events" ? "is-span" : undefined} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
           })}
         </div>
         <div className={`py-do-personal${open && openOptions.length > 0 && openOptions.length <= 12 ? " is-open" : ""}`}>
@@ -501,6 +501,7 @@ function HowIcon({ name }: { name: typeof HOW[number]["icon"] }) {
 export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
   const [active, setActive] = useState(0);
+  const [acc, setAcc] = useState(0);
   const line = (en: string, italian: string) => (it ? italian : en);
   const questions = [
     {
@@ -599,6 +600,25 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           </div>
         </div>
       </div>
+      <div className="py-how-acc">
+        {questions.map((item, index) => {
+          const open = acc === index;
+          return (
+            <section key={item.id} className={open ? "is-open" : ""}>
+              <button type="button" className="py-how-acc-head" aria-expanded={open} onClick={() => setAcc(open ? -1 : index)}>
+                <HowIcon name={HOW[index].icon} />
+                <strong>{item.label}</strong>
+                <svg className="py-how-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </button>
+              {open ? <div className="py-how-acc-body">
+                {item.options.map((option) => (
+                  <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={item.selected.includes(option.id)} multi={item.multi} onClick={() => item.pick(option.id)} />
+                ))}
+              </div> : null}
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -695,7 +715,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
           <div className="py-budget-stack">
             <section className="py-bcard">
               <div className="py-bhead">
-                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="coins" /></span>
+                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="coins" /><svg className="py-phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 10h18" /><circle cx="16.5" cy="14.5" r="1" /></svg></span>
                 <div>
                   <h2>{it ? "Il tuo budget" : "Your budget"}</h2>
                   <p>{totalLabel}</p>
@@ -720,7 +740,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
             </section>
             <section className="py-bcard">
               <div className="py-bhead">
-                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="trip" /></span>
+                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="trip" /><svg className="py-phone-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M12 3.2v2.2M12 18.6v2.2M3.2 12h2.2M18.6 12h2.2M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6" /></svg></span>
                 <div>
                   <h2>{it ? "Dettagli del viaggio" : "Trip details"}</h2>
                   <p>{it ? "Aiutaci a personalizzare la proposta." : "Help us customise the proposal."}</p>
@@ -734,6 +754,12 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               <div className="py-cards py-budget-occasions">
                 {OCCASIONS.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.occasion === item.id} onClick={() => patch({ occasion: item.id })} />)}
               </div>
+              <label className="py-occasion">
+                <select value={plan.occasion} aria-label={it ? "Occasione" : "Occasion"} onChange={(e) => patch({ occasion: e.target.value })}>
+                  <option value="" disabled hidden></option>
+                  {OCCASIONS.map((item) => <option key={item.id} value={item.id}>{label(item, lang)}</option>)}
+                </select>
+              </label>
               <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
               <textarea className="py-notes" rows={2} value={plan.notes} placeholder={it ? "Aggiungi altri dettagli, preferenze o richieste particolari…" : "Add any other details, preferences or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
             </section>

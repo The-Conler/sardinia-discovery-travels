@@ -4,6 +4,7 @@ import { SiteHeader } from "../SiteHeader";
 import { PlanView } from "./PlanView";
 import "../contact/contact.css";
 import "./plan.css";
+import "./phone.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Plan your trip | Sardinia Discovery Travels",

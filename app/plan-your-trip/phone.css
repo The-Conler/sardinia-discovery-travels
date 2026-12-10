@@ -1,0 +1,898 @@
+/* Phone layout for Plan your trip. Desktop and tablet rules live in plan.css. */
+.py-how-acc,
+.py-occasion,
+.py-phone-ico { display: none; }
+
+@media (max-width: 767px) {
+  .py-page {
+    background: #201D1B;
+    color: #F6F3EF;
+  }
+  .py-page .ct-wizard {
+    background: #201D1B;
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  .py-page .ct-stage,
+  .py-page .ct-stage.is-kind,
+  .py-page .ct-split-body,
+  .py-page .ct-stage.is-kind .ct-split-body,
+  .py-page .py-main,
+  .py-page .py-split {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+    align-items: stretch !important;
+    box-shadow: none !important;
+  }
+  .py-page .py-kicker,
+  .py-page .ct-title,
+  .py-page .ct-sub,
+  .py-page .ct-stage.is-kind .py-kicker,
+  .py-page .ct-stage.is-kind .ct-title,
+  .py-page .ct-stage.is-kind .ct-sub {
+    align-self: stretch;
+    width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    text-align: left !important;
+    text-shadow: none !important;
+  }
+  .py-page .py-kicker {
+    margin-bottom: 8px !important;
+    color: #24B8BE !important;
+    font-size: 12px !important;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .py-page .ct-title,
+  .py-page .ct-stage .ct-title,
+  .py-page .ct-stage.is-kind .ct-title,
+  .py-page .ct-stage:not(.is-kind) .ct-title,
+  .py-page .py-main .ct-title,
+  .py-page .py-how .ct-title,
+  .py-page .py-budget > .ct-title {
+    font-size: 28px !important;
+    font-weight: 600 !important;
+    line-height: 1.15 !important;
+    color: #F6F3EF !important;
+  }
+  .py-page .ct-title::before { content: none !important; display: none !important; }
+  .py-page .ct-sub,
+  .py-page .py-main .ct-sub,
+  .py-page .py-how .ct-sub,
+  .py-page .py-budget > .ct-sub,
+  .py-page .ct-stage .ct-sub,
+  .py-page .ct-stage.is-kind .ct-sub,
+  .py-page .ct-stage:not(.is-kind) .ct-sub {
+    margin: 8px 0 16px !important;
+    max-width: none !important;
+    color: #B5AEA6 !important;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+  }
+  .py-page .py-group {
+    margin: 20px 0 12px;
+    color: #F6F3EF;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .py-page .py-sum { display: none !important; }
+  .py-page .py-card,
+  .py-page .py-kind-card,
+  .py-page .py-photo,
+  .py-page .py-bcard,
+  .py-page .py-cal,
+  .py-page .py-count-row,
+  .py-page .py-notes,
+  .py-page .py-field-box input,
+  .py-page .py-ages select {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  .py-page .py-card:active,
+  .py-page .py-photo:active,
+  .py-page .py-kind-card:active,
+  .py-page .py-chip:active { transform: none; }
+
+  .py-page .py-mark {
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    border: 1.5px solid #B5AEA6 !important;
+    background: transparent !important;
+    color: #100E0D;
+    box-shadow: none !important;
+  }
+  .py-page .is-on > .py-mark,
+  .py-page .py-card.is-on .py-mark,
+  .py-page .py-photo.is-on .py-mark,
+  .py-page .py-kind-card.is-on .py-mark {
+    border-color: #24B8BE !important;
+    background: #24B8BE !important;
+    color: #100E0D !important;
+  }
+
+  /* Header */
+  body:has(.py-page) .travel-header,
+  body:has(.py-page) .travel-header.is-top,
+  body:has(.py-page) .travel-header.is-scrolled {
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    transform: none !important;
+    background: #100E0D;
+  }
+  body:has(.py-page) .nav-pill,
+  body:has(.py-page) .travel-header.is-top .nav-pill,
+  body:has(.py-page) .travel-header.is-scrolled .nav-pill {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #100E0D !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  body:has(.py-page) .brand-mark,
+  body:has(.py-page) .travel-header.is-scrolled .brand-mark {
+    width: 40px !important;
+    height: 40px !important;
+  }
+  body:has(.py-page) .brand-mark img,
+  body:has(.py-page) .travel-header.is-scrolled .brand-mark img {
+    max-height: 40px !important;
+    filter: none;
+  }
+  body:has(.py-page) .nav-actions { gap: 8px; }
+  body:has(.py-page) .language-button,
+  body:has(.py-page) .menu-trigger,
+  body:has(.py-page) .travel-header.is-top .language-button,
+  body:has(.py-page) .travel-header.is-top .menu-trigger,
+  body:has(.py-page) .travel-header.is-scrolled .language-button,
+  body:has(.py-page) .travel-header.is-scrolled .menu-trigger {
+    min-width: 0 !important;
+    height: 34px !important;
+    padding: 0 12px !important;
+    gap: 6px;
+    font-size: 13px !important;
+    font-weight: 600;
+    color: #F6F3EF !important;
+    background: transparent !important;
+    border: 1px solid #45413E !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transform: none !important;
+  }
+
+  /* Fixed bar: label, nine segments, Back 1/3, Next 2/3 */
+  .ct-bar.py-bar {
+    background: #100E0D !important;
+    border-top: 1px solid #45413E;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .ct-bar.py-bar .ct-bar-inner {
+    display: grid !important;
+    grid-template-columns: 1fr 2fr !important;
+    grid-template-areas: "steps steps" "back next" !important;
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 10px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom)) !important;
+  }
+  .ct-bar.py-bar .py-bar-mid { grid-area: steps; width: 100%; min-width: 0; gap: 8px; }
+  .ct-bar.py-bar .py-index-label {
+    order: 1;
+    color: #B5AEA6;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .ct-bar.py-bar .py-index-track { order: 2; width: 100%; max-width: none; gap: 6px; padding: 0; }
+  .ct-bar.py-bar .py-index-track > span { height: 4px; border-radius: 999px; background: #45413E; }
+  .ct-bar.py-bar .py-index-track > span.is-on { background: #24B8BE; }
+  .ct-bar.py-bar .ct-bar-inner > .button-02:first-child { grid-area: back; width: 100%; justify-self: stretch; }
+  .ct-bar.py-bar .ct-bar-inner > .button-02:last-child { grid-area: next; width: 100%; justify-self: stretch; }
+  .ct-bar.py-bar .button-02 { width: 100%; height: auto; background: transparent; }
+  .ct-bar.py-bar .button-02 .inner,
+  .ct-bar.py-bar .button-02:hover .inner,
+  .ct-bar.py-bar .button-02:disabled:hover .inner {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 48px !important;
+    border-radius: 999px !important;
+    padding: 0 16px !important;
+    font-size: 16px !important;
+    box-shadow: none !important;
+  }
+  .ct-bar.py-bar .button-02:not(.button-02--teal) .inner {
+    background: transparent !important;
+    border: 1px solid #45413E;
+    color: #F6F3EF !important;
+  }
+  .ct-bar.py-bar .button-02--teal .inner { background: #1499A3 !important; border: 0; color: #fff !important; }
+  .ct-bar.py-bar .button-02:disabled .inner { opacity: .45; }
+
+  /* Shared selection row: icon, copy, circle */
+  .py-page .py-when > .py-cards .py-card,
+  .py-page .py-needs .py-card,
+  .py-page .py-arrive-points .py-card,
+  .py-page .py-stay-none .py-card,
+  .py-page .py-stay-prefs .py-card,
+  .py-page .py-how-acc-body .py-card,
+  .py-page .py-budget-includes .py-card,
+  .py-page .py-budget-channels .py-card {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "icon title mark" "icon text mark";
+    align-items: center;
+    column-gap: 12px;
+    row-gap: 2px;
+    width: 100%;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0;
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+    color: #F6F3EF;
+  }
+  .py-page .py-when > .py-cards .py-card:not(.has-icon),
+  .py-page .py-how-acc-body .py-card:not(.has-icon) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title mark" "text mark";
+  }
+  .py-page .py-when > .py-cards .py-card-icon,
+  .py-page .py-needs .py-card-icon,
+  .py-page .py-arrive-points .py-card-icon,
+  .py-page .py-stay-none .py-card-icon,
+  .py-page .py-stay-prefs .py-card-icon,
+  .py-page .py-how-acc-body .py-card-icon,
+  .py-page .py-budget-includes .py-card-icon,
+  .py-page .py-budget-channels .py-card-icon {
+    grid-area: icon;
+    width: 24px;
+    height: 24px;
+    margin: 0 !important;
+    color: #F6F3EF;
+  }
+  .py-page .py-when > .py-cards .py-card-title,
+  .py-page .py-needs .py-card-title,
+  .py-page .py-arrive-points .py-card-title,
+  .py-page .py-stay-none .py-card-title,
+  .py-page .py-stay-prefs .py-card-title,
+  .py-page .py-how-acc-body .py-card-title,
+  .py-page .py-budget-includes .py-card-title,
+  .py-page .py-budget-channels .py-card-title {
+    grid-area: title;
+    margin: 0 !important;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: left;
+    white-space: normal;
+  }
+  .py-page .py-when > .py-cards .py-card-text,
+  .py-page .py-how-acc-body .py-card-text,
+  .py-page .py-arrive-go .py-card-text {
+    grid-area: text;
+    margin: 0 !important;
+    color: #B5AEA6 !important;
+    font-size: 14px !important;
+    line-height: 1.35;
+  }
+  .py-page .py-when > .py-cards .py-mark,
+  .py-page .py-needs .py-mark,
+  .py-page .py-arrive-points .py-mark,
+  .py-page .py-stay-none .py-mark,
+  .py-page .py-stay-prefs .py-mark,
+  .py-page .py-how-acc-body .py-mark,
+  .py-page .py-budget-includes .py-mark,
+  .py-page .py-budget-channels .py-mark {
+    grid-area: mark;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    margin: 0 !important;
+  }
+  .py-page .py-card.is-on,
+  .py-page .py-kind-card.is-on,
+  .py-page .py-photo.is-on {
+    border-color: #24B8BE !important;
+    background: #233435 !important;
+    box-shadow: none !important;
+  }
+
+  /* Step 1 */
+  .py-page .py-kind-row {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    margin: 0;
+  }
+  .py-page .py-kind-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "img img" "title mark" "text text" "tag tag" !important;
+    align-items: center;
+    justify-content: start !important;
+    gap: 0 12px;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 0 16px !important;
+    overflow: hidden !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-kind-card > img {
+    grid-area: img;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .py-page .py-kind-shade,
+  .py-page .py-kind-card > svg { display: none !important; }
+  .py-page .py-kind-title {
+    grid-area: title;
+    margin: 16px 0 0 16px !important;
+    color: #F6F3EF !important;
+    font-size: 20px;
+    font-weight: 600;
+    text-shadow: none !important;
+  }
+  .py-page .py-kind-card > .py-mark {
+    grid-area: mark;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    margin: 16px 16px 0 0 !important;
+    justify-self: end;
+  }
+  .py-page .py-kind-text {
+    grid-area: text;
+    display: block !important;
+    margin: 6px 16px 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    color: #B5AEA6 !important;
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-line-clamp: unset !important;
+    text-shadow: none !important;
+  }
+  .py-page .py-kind-tag {
+    grid-area: tag;
+    margin: 12px 16px 0 !important;
+    height: auto;
+    padding: 0;
+    background: transparent;
+    color: #B5AEA6;
+    font-size: 14px;
+  }
+  .py-page .py-kind-note {
+    justify-content: flex-start;
+    margin-top: 16px;
+    color: #B5AEA6;
+    font-size: 14px;
+    font-style: normal;
+    text-align: left;
+  }
+
+  /* Step 2 */
+  .py-page .py-when { display: flex; flex-direction: column; gap: 16px; }
+  .py-page .py-when > .py-cards.cols-3,
+  .py-page .py-when .py-flex {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .py-page .py-when-lower,
+  .py-page .py-when-lower:not(:has(.py-dyn)):not(:has(.py-months)),
+  .py-page .py-when-lower:has(.py-months) {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    width: 100%;
+  }
+  .py-page .py-cal,
+  .py-page .py-months,
+  .py-page .py-date-panel {
+    width: 100% !important;
+    max-width: none !important;
+    background: #292624;
+    border: 1px solid #45413E;
+    border-radius: 16px;
+    box-shadow: none !important;
+  }
+  .py-page .py-date-panel { padding: 16px; }
+  .py-page .py-date-panel h2 { margin: 0 0 12px; font-size: 20px; font-weight: 600; color: #F6F3EF; }
+  .py-page .py-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .py-page .py-date-fields span { color: #B5AEA6; font-size: 14px; }
+  .py-page .py-date-fields strong { color: #F6F3EF; font-size: 16px; font-weight: 600; }
+  .py-page .py-cal-grid button.is-on { background: #24B8BE; color: #100E0D; }
+  .py-page .py-arrive-points .py-card-code {
+    grid-area: text;
+    color: #24B8BE;
+    font-size: 13px;
+    letter-spacing: .08em;
+  }
+
+  /* Step 3 */
+  .py-page .py-who,
+  .py-page .py-who-cols,
+  .py-page .py-who-col { display: block; width: 100%; }
+  .py-page .py-counts { display: flex; flex-direction: column; gap: 12px; background: transparent; }
+  .py-page .py-count { background: transparent; border-radius: 0; overflow: visible; }
+  .py-page .py-count-row {
+    background: #292624;
+    border: 1px solid #45413E !important;
+    border-radius: 16px;
+    padding: 16px;
+  }
+  .py-page .py-count-copy > span { font-size: 16px; color: #F6F3EF; }
+  .py-page .py-count-copy small { font-size: 14px; color: #B5AEA6; }
+  .py-page .py-count-ctrl button { border-color: #45413E; color: #F6F3EF; background: transparent; }
+  .py-page .py-ages { padding: 0; }
+  .py-page .py-ages select,
+  .py-page .py-ages input {
+    height: 48px;
+    border-radius: 16px;
+    border: 1px solid #45413E;
+    background: #201D1B;
+    color: #F6F3EF;
+    font-size: 16px;
+  }
+  .py-page .py-who .py-cards.cols-5 {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px;
+  }
+  .py-page .py-who .py-cards.cols-5 .py-card {
+    min-height: 96px;
+    height: 100%;
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-who .py-cards.cols-5 .py-card:last-child { grid-column: 1 / -1; }
+  .py-page .py-who .py-cards.cols-5 .py-card-title { font-size: 16px; font-weight: 600; }
+  .py-page .py-needs { display: flex !important; flex-direction: column; gap: 12px; }
+
+  /* Step 4 */
+  .py-page .py-arrive-cols,
+  .py-page .py-arrive-col { display: block; width: 100%; }
+  .py-page .py-arrive-points { display: flex !important; flex-direction: column; gap: 12px; }
+  .py-page .py-arrive-go {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .py-page .py-arrive-go .py-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-height: 168px;
+    height: auto !important;
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-arrive-go .py-card-icon { width: 24px; height: 24px; margin: 0 0 10px !important; }
+  .py-page .py-arrive-go .py-card-title { margin: 0 !important; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .py-page .py-arrive-go .py-card-text { margin: 6px 0 0 !important; }
+  .py-page .py-arrive-go .py-mark {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    margin: 0 !important;
+  }
+
+  /* Step 5 */
+  .py-page .py-stay-cols,
+  .py-page .py-stay-col { display: block; width: 100%; }
+  .py-page .py-stay-types {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .py-page .py-stay-types .py-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    min-height: 112px;
+    height: 100%;
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-stay-types .py-card-title { margin-top: 10px; font-size: 16px; font-weight: 600; }
+  .py-page .py-stay-types .py-mark,
+  .py-page .py-food-diets .py-mark,
+  .py-page .py-food-cuisine .py-mark {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    margin: 0 !important;
+  }
+  .py-page .py-stay-none { margin-top: 12px; }
+  .py-page .py-stay-prefs { display: flex !important; flex-direction: column; gap: 12px; }
+
+  /* Step 6 */
+  .py-page .py-do .py-photos {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+  }
+  .py-page .py-do .py-photo,
+  .py-page .py-do .py-photo:nth-child(-n + 6),
+  .py-page .py-do .py-photo:nth-child(n + 7) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas: "img img" "title mark" !important;
+    grid-column: auto !important;
+    align-items: center;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    overflow: hidden;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-do .py-photo.is-span,
+  .py-page .py-do .py-photo.is-span:nth-child(n) { grid-column: 1 / -1 !important; }
+  .py-page .py-do .py-photo img,
+  .py-page .py-do .py-photo-empty {
+    grid-area: img;
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .py-page .py-do .py-photo-shade { display: none !important; }
+  .py-page .py-do .py-photo-title {
+    grid-area: title;
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: block;
+    margin: 0;
+    padding: 14px 8px 14px 16px;
+    background: transparent;
+    color: #F6F3EF;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: normal;
+    align-self: center;
+  }
+  .py-page .py-do .py-photo .py-mark {
+    grid-area: mark;
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    margin: 0 12px 0 0 !important;
+    align-self: center;
+    justify-self: end;
+  }
+  .py-page .py-do-areas,
+  .py-page .py-do-inline {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .py-page .py-do-areas .py-card,
+  .py-page .py-do-inline .py-card {
+    display: inline-flex !important;
+    align-items: center;
+    width: auto !important;
+    min-height: 40px !important;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 999px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-do-areas .py-mark,
+  .py-page .py-do-inline .py-mark { display: none !important; }
+  .py-page .py-do-areas .py-card-title,
+  .py-page .py-do-inline .py-card-title { margin: 0; font-size: 14px; font-weight: 600; white-space: nowrap; }
+  .py-page .py-do-areas .py-card.is-on,
+  .py-page .py-do-inline .py-card.is-on {
+    border-color: #24B8BE !important;
+    background: #233435 !important;
+  }
+
+  /* Step 7 */
+  .py-page .py-how-grid { display: none !important; }
+  .py-page .py-how-acc { display: flex; flex-direction: column; gap: 12px; }
+  .py-page .py-how-acc section {
+    background: #292624;
+    border: 1px solid #45413E;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .py-page .py-how-acc-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 14px 16px;
+    border: 0;
+    background: transparent;
+    color: #F6F3EF;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .py-page .py-how-acc-head svg:first-child { width: 22px; height: 22px; flex: none; }
+  .py-page .py-how-acc-head strong { flex: 1; font-weight: 600; }
+  .py-page .py-how-acc-head .py-how-chev { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+  .py-page .py-how-acc section.is-open .py-how-chev { transform: rotate(180deg); }
+  .py-page .py-how-acc-body { display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+
+  /* Step 8 */
+  .py-page .py-food-cols,
+  .py-page .py-food-col { display: block; width: 100%; }
+  .py-page .py-food-diets,
+  .py-page .py-food-cuisine {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 12px !important;
+    width: 100%;
+  }
+  .py-page .py-food-diets .py-card,
+  .py-page .py-food-cuisine .py-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: auto !important;
+    min-height: 112px;
+    height: 100%;
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+  }
+  .py-page .py-food-diets .py-card-icon,
+  .py-page .py-food-cuisine .py-card-icon { width: 24px; height: 24px; margin: 0 0 10px !important; }
+  .py-page .py-food-diets .py-card-title,
+  .py-page .py-food-cuisine .py-card-title { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.25; }
+  .py-page .py-food-hint { margin: 0 0 12px; color: #B5AEA6; font-size: 14px; line-height: 1.4; }
+  .py-page .py-food-allergy,
+  .py-page .py-budget .py-notes {
+    width: 100%;
+    height: auto !important;
+    min-height: 120px !important;
+    padding: 14px 16px;
+    overflow: auto;
+    resize: vertical;
+    border: 1px solid #45413E;
+    border-radius: 16px;
+    background: #201D1B;
+    color: #F6F3EF;
+    font-size: 16px;
+  }
+
+  /* Step 9 */
+  .py-page .py-budget-grid,
+  .py-page .py-budget-stack { display: flex !important; flex-direction: column; gap: 16px; width: 100%; }
+  .py-page .py-bcard {
+    padding: 16px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #292624 !important;
+    box-shadow: none !important;
+  }
+  .py-page .py-bhead {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "icon title" "copy copy" "seg seg";
+    align-items: center;
+    gap: 6px 10px;
+    width: 100%;
+    margin: 0 0 16px;
+  }
+  .py-page .py-bhead > div:not(.py-seg) { display: contents; }
+  .py-page .py-bicon {
+    grid-area: icon;
+    width: 24px;
+    height: 24px;
+    background: transparent;
+    border-radius: 0;
+    color: #F6F3EF;
+    overflow: hidden;
+  }
+  .py-page .py-bicon svg { width: 22px; height: 22px; }
+  .py-page .py-bicon:has(.py-phone-ico) > svg:not(.py-phone-ico) { display: none; }
+  .py-page .py-bicon:has(.py-phone-ico) > .py-phone-ico { display: block; width: 22px; height: 22px; }
+  .py-page .py-bhead h2 { grid-area: title; margin: 0; font-size: 20px; font-weight: 600; line-height: 1.2; color: #F6F3EF; }
+  .py-page .py-bhead p { grid-area: copy; margin: 4px 0 0; color: #B5AEA6; font-size: 14px; line-height: 1.4; }
+  .py-page .py-bhead .py-seg {
+    grid-area: seg;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    margin: 10px 0 0;
+    padding: 4px;
+    border: 1px solid #45413E;
+    border-radius: 999px;
+    background: #201D1B;
+  }
+  .py-page .py-seg button {
+    min-height: 36px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #B5AEA6;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .py-page .py-bhead .py-seg button.is-on,
+  .py-page .py-seg button.is-on {
+    background: #45413E !important;
+    border-color: transparent !important;
+    color: #F6F3EF !important;
+  }
+  .py-page .py-budget-figure { margin: 8px 0 12px; }
+  .py-page .py-budget-figure strong {
+    display: block;
+    color: #F6F3EF;
+    font-size: 40px !important;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .py-page .py-slider { padding-top: 0; }
+  .py-page .py-slider input {
+    height: 4px;
+    margin: 18px 0 0;
+    background: #45413E !important;
+    box-shadow: none;
+  }
+  .py-page .py-slider input::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    background: #F6F3EF;
+    box-shadow: none;
+  }
+  .py-page .py-slider input::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    background: #F6F3EF;
+    box-shadow: none;
+  }
+  .py-page .py-slider-ends { color: #B5AEA6; font-size: 13px; }
+  .py-page .py-budget-type {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 56px;
+    margin-top: 8px;
+    padding: 0 20px;
+    border: 1px solid #45413E;
+    border-radius: 999px;
+    background: #201D1B;
+  }
+  .py-page .py-budget-type span { color: #B5AEA6; font-size: 18px; }
+  .py-page .py-budget-type input {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: #F6F3EF;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .py-page .py-budget-includes,
+  .py-page .py-budget-channels { display: flex !important; flex-direction: column; gap: 10px; }
+  .py-page .py-budget-occasions { display: none !important; }
+  .py-page .py-occasion { display: block; margin: 0 0 16px; }
+  .py-page .py-occasion select {
+    width: 100%;
+    height: 52px;
+    padding: 0 40px 0 16px;
+    border: 1px solid #45413E;
+    border-radius: 16px;
+    background: #201D1B url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23B5AEA6' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;
+    color: #F6F3EF;
+    font: inherit;
+    font-size: 16px;
+    appearance: none;
+  }
+  .py-page .py-fields { display: flex !important; flex-direction: column; gap: 14px; }
+  .py-page .py-field > span:first-child { color: #B5AEA6; font-size: 14px; font-weight: 500; }
+  .py-page .py-field-box { position: relative; display: block; }
+  .py-page .py-field-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 18px !important;
+    height: 18px !important;
+    transform: translateY(-50%);
+    color: #B5AEA6;
+    pointer-events: none;
+  }
+  .py-page .py-field-box input {
+    height: 52px !important;
+    padding-left: 40px !important;
+    border: 1px solid #45413E !important;
+    border-radius: 16px !important;
+    background: #201D1B !important;
+    color: #F6F3EF;
+    font-size: 16px !important;
+  }
+  .py-page .py-bcard-contact .py-check {
+    margin-top: 8px;
+    padding: 16px 0 0;
+    border-top: 1px solid #45413E;
+    border-radius: 0;
+    background: transparent;
+    color: #B5AEA6;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .py-page .py-check input { accent-color: #24B8BE; }
+
+  .py-page .py-card.is-on,
+  .py-page .py-kind-card.is-on,
+  .py-page .py-do .py-photo.is-on,
+  .py-page .py-when > .py-cards .py-card.is-on,
+  .py-page .py-needs .py-card.is-on,
+  .py-page .py-arrive-points .py-card.is-on,
+  .py-page .py-arrive-go .py-card.is-on,
+  .py-page .py-stay-types .py-card.is-on,
+  .py-page .py-stay-none .py-card.is-on,
+  .py-page .py-stay-prefs .py-card.is-on,
+  .py-page .py-who .py-cards.cols-5 .py-card.is-on,
+  .py-page .py-food-diets .py-card.is-on,
+  .py-page .py-food-cuisine .py-card.is-on,
+  .py-page .py-how-acc-body .py-card.is-on,
+  .py-page .py-budget-includes .py-card.is-on,
+  .py-page .py-budget-channels .py-card.is-on,
+  .py-page .py-do-areas .py-card.is-on,
+  .py-page .py-do-inline .py-card.is-on {
+    border-color: #24B8BE !important;
+    background: #233435 !important;
+    box-shadow: none !important;
+  }
+}
