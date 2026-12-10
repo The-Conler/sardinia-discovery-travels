@@ -28,8 +28,24 @@ function joinLabels(ids: string[], items: readonly { id: string; en: string; it:
   return names.length ? names.join(", ") : empty;
 }
 
-function Head({ title, sub }: { title: string; sub: string }) {
-  return (<><h1 className="ct-title">{title}</h1><p className="ct-sub">{sub}</p></>);
+const KICKERS = {
+  kind: { en: "Your journey", it: "Il tuo viaggio" },
+  dates: { en: "Travel dates", it: "Date di viaggio" },
+  travellers: { en: "Your group", it: "Il tuo gruppo" },
+  arrival: { en: "Arrival & transfers", it: "Arrivo e transfer" },
+  stay: { en: "Accommodation", it: "Alloggio" },
+  do: { en: "Your interests", it: "I tuoi interessi" },
+  how: { en: "Travel preferences", it: "Preferenze di viaggio" },
+  food: { en: "Food & dining", it: "Cibo e cucina" },
+  budget: { en: "Final details", it: "Dettagli finali" },
+} as const;
+
+export function stepKicker(id: keyof typeof KICKERS, lang: Lng) {
+  return KICKERS[id][lang];
+}
+
+function Head({ kicker, title, sub }: { kicker: string; title: string; sub: string }) {
+  return (<><p className="py-kicker">{kicker}</p><h1 className="ct-title">{title}</h1><p className="ct-sub">{sub}</p></>);
 }
 
 export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
@@ -68,7 +84,7 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
   return (
     <Split
       main={<>
-        <Head title={it ? "Quando vuoi vivere la tua esperienza?" : "When would you like to have your experience?"} sub={it ? "Scegli una data, un periodo indicativo o lasciati ispirare." : "Choose a date, an approximate period or get inspired."} />
+        <Head kicker={stepKicker("dates", lang)} title={it ? "Quando vuoi vivere la tua esperienza?" : "When would you like to have your experience?"} sub={it ? "Scegli una data, un periodo indicativo o lasciati ispirare." : "Choose a date, an approximate period or get inspired."} />
         <div className="py-when">
           <div className="py-cards cols-3">
             {cards.map((card) => <ChoiceCard key={card.id} icon={<DateIcon name={card.id === "idea" ? "compass" : "calendar"} />} title={card.title} text={card.text} selected={plan.flex === card.id} onClick={() => choose(card.id)} />)}
@@ -166,7 +182,7 @@ export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan:
   return (
     <Split
       main={<div className="py-who">
-        <Head title={it ? "Chi viaggia con te?" : "Who's travelling with you?"} sub={it ? "Aiutaci a conoscere meglio il tuo gruppo di viaggio." : "Help us get to know your travel group."} />
+        <Head kicker={stepKicker("travellers", lang)} title={it ? "Chi viaggia con te?" : "Who's travelling with you?"} sub={it ? "Aiutaci a conoscere meglio il tuo gruppo di viaggio." : "Help us get to know your travel group."} />
         <div className="py-who-cols">
         <div className="py-who-col">
         <GroupLabel>{it ? "Numero e tipologia di viaggiatori" : "Number and type of travellers"}</GroupLabel>
@@ -247,7 +263,7 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
   return (
     <Split
       main={<div className="py-arrive">
-        <Head title={it ? "Arrivo" : "Arrival"} sub={it ? "Dove arrivi, e se ti serve un transfer." : "Where you land, and whether you need a transfer."} />
+        <Head kicker={stepKicker("arrival", lang)} title={it ? "Arrivo" : "Arrival"} sub={it ? "Dove arrivi, e se ti serve un transfer." : "Where you land, and whether you need a transfer."} />
         <div className="py-arrive-cols">
           <div className="py-arrive-col">
             <GroupLabel>{it ? "Punto di arrivo" : "Arrival point"}</GroupLabel>
@@ -303,7 +319,7 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
   return (
     <Split
       main={<div className="py-stay">
-        <Head title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
+        <Head kicker={stepKicker("stay", lang)} title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
         <div className="py-stay-cols">
           <div className="py-stay-col">
             <GroupLabel>{it ? "Tipo di alloggio" : "Accommodation type"}</GroupLabel>
@@ -420,7 +436,7 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
   return (
     <Split
       main={<div className="py-do">
-        <Head title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scopri le esperienze che ti interessano." : "Discover the experiences that interest you."} />
+        <Head kicker={stepKicker("do", lang)} title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scopri le esperienze che ti interessano." : "Discover the experiences that interest you."} />
         <div className="py-photos">
           {DO_CARDS.map((card) => {
             const standIn = card.image ? "" : planStock(card.id) ?? "";
@@ -552,7 +568,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
   const q = questions[active];
   return (
     <div className="py-how">
-      <Head title={it ? "Come preferisci viaggiare?" : "How would you like to travel?"} sub={it ? "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna." : "Tell us how you would like to experience Sardinia."} />
+      <Head kicker={stepKicker("how", lang)} title={it ? "Come preferisci viaggiare?" : "How would you like to travel?"} sub={it ? "Raccontaci come ti piacerebbe vivere la tua esperienza in Sardegna." : "Tell us how you would like to experience Sardinia."} />
       <div className="py-how-grid">
         <div className="py-how-nav" role="tablist">
           {questions.map((item, index) => {
@@ -608,7 +624,7 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
   return (
     <Split
       main={<div className="py-food">
-        <Head title={it ? "Preferenze alimentari" : "Food preferences"} sub={it ? "Raccontaci i tuoi gusti e le tue eventuali esigenze alimentari." : "Tell us your tastes and any dietary needs."} />
+        <Head kicker={stepKicker("food", lang)} title={it ? "Preferenze alimentari" : "Food preferences"} sub={it ? "Raccontaci i tuoi gusti e le tue eventuali esigenze alimentari." : "Tell us your tastes and any dietary needs."} />
         <div className="py-food-cols">
           <div className="py-food-col">
             <GroupLabel>{it ? "Esigenze alimentari" : "Dietary requirements"}</GroupLabel>
@@ -674,7 +690,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
   return (
     <Split
       main={<div className="py-budget">
-        <Head title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
+        <Head kicker={stepKicker("budget", lang)} title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
         <div className="py-budget-grid">
           <div className="py-budget-stack">
             <section className="py-bcard">

@@ -6,7 +6,7 @@ import { useSiteLang } from "../siteLang";
 import { CATEGORIES } from "./options";
 import { packageBySlug } from "../pacchetti/packages";
 import { submitPlan, type PlanState } from "./submit";
-import { ArrivalStep, BudgetStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep } from "./steps";
+import { ArrivalStep, BudgetStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep, stepKicker } from "./steps";
 import { nightsBetween } from "./configurator";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -232,7 +232,7 @@ export function PlanView() {
         wiz.style.paddingBottom = `${gapBottom}px`;
         wiz.style.setProperty("--py-gap", `${gapTop}px`);
         const slack = wiz.scrollHeight - wiz.clientHeight;
-        if (slack > 0 && slack <= 8) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop - slack)}px`);
+        if (slack > 0) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop - slack)}px`);
         wiz.style.overflowY = "auto";
         return;
       }
@@ -255,7 +255,7 @@ export function PlanView() {
       const width = wiz.getBoundingClientRect().width;
       if (Math.abs(width - window.innerWidth) > 2) wiz.style.width = `${window.innerWidth * scale}px`;
       const slack = wiz.scrollHeight - wiz.clientHeight;
-      if (slack > 0 && slack <= 8) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop * scale - slack)}px`);
+      if (slack > 0) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop * scale - slack)}px`);
       wiz.style.overflowY = "auto";
     };
     fit();
@@ -433,6 +433,7 @@ export function PlanView() {
     ];
     body = (
       <>
+        <p className="py-kicker">{stepKicker("kind", lang)}</p>
         <h1 className="ct-title">{t.kindTitle}</h1>
         <p className="ct-sub">{t.kindSub}</p>
         {plan.packageSlug && packageBySlug(plan.packageSlug) ? (
@@ -485,12 +486,12 @@ export function PlanView() {
           <span className="circle" aria-hidden="true"><span>←</span></span>
         </button>
         <div className="py-bar-mid">
+          <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
           <nav className="py-index-track" aria-label={t.step(Math.min(index + 1, flow.length), flow.length)}>
             {flow.map((id, i) => (
               <span key={id} className={!sent && i <= index ? "is-on" : ""} />
             ))}
           </nav>
-          <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
         </div>
         <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
           <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true">→</span></span>
