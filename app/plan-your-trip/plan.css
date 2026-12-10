@@ -3519,4 +3519,15 @@ body:has(.py-page) .travel-header.is-scrolled {
   .ct-bar.py-bar .ct-bar-inner > .button-02:last-child { grid-area: next; justify-self: end; }
   .ct-bar.py-bar .py-index-label { font-size: 13px; white-space: nowrap; }
   .ct-bar.py-bar .py-index-track { width: 100%; max-width: none; }
+
+  /* Step 1 only: the column centers short flex items, so the kicker and subtitle sit in the middle. */
+  .py-page .ct-stage.is-kind .py-kicker,
+  .py-page .ct-stage.is-kind .ct-title,
+  .py-page .ct-stage.is-kind .ct-sub {
+    align-self: stretch;
+    width: 100%;
+    margin-left: 0;
+    margin-right: 0;
+    text-align: left;
+  }
 }
