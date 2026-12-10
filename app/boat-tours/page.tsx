@@ -5,6 +5,7 @@ import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { BoatLocations } from "./BoatLocations";
+import { BoatCatalogue } from "./BoatCatalogue";
 import { BoatTypes } from "./BoatTypes";
 import { BoatMosaic } from "./BoatMosaic";
 import { BoatReviews } from "./BoatReviews";
@@ -106,6 +107,8 @@ export default function BoatToursPage() {
             <BoatLocations />
 
             <BoatTypes />
+
+            <BoatCatalogue />
 
             <BoatMosaic />
 
