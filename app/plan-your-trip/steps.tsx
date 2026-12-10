@@ -699,7 +699,7 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
         <div className="py-food-allergy-block">
           <GroupLabel>{it ? "Allergie alimentari" : "Food allergies"}</GroupLabel>
           <textarea className="py-notes py-food-allergy" rows={2} value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "Please specify any food allergies..."} onChange={(e) => patch({ allergies: e.target.value })} />
-          <p className="py-food-hint">{it ? "Lascia vuoto se non hai nulla da indicare." : "Leave blank if you have nothing to specify."}</p>
+          <p className="py-food-hint">{it ? "Scrivi \"nessuna\" se non hai nulla da indicare." : "Write \"none\" if you have nothing to specify."}</p>
         </div>
         <Summary className="is-band" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title="" rows={[
           { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },

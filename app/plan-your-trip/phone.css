@@ -5,6 +5,20 @@
 .py-phone-range,
 .ct-bar.py-bar .py-bar-error { display: none; }
 
+/* Desktop and tablet: the in-page error sits under the fixed bar. Show it in the bar instead. Phone rules below stay as they are. */
+@media (min-width: 768px) {
+  .py-page .ct-split-body > .ct-error { display: none !important; }
+  .ct-bar.py-bar .py-bar-error {
+    display: block;
+    margin: 0;
+    padding: calc(10 * var(--pu, 1px)) var(--ct-gutter, 32px) 0;
+    color: #f3c2b4;
+    font-size: calc(15 * var(--pu, 1px));
+    font-weight: 500;
+    line-height: 1.4;
+  }
+}
+
 @media (max-width: 767px) {
   .py-page {
     background: #201D1B;
