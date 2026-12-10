@@ -658,7 +658,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
   }, []);
   const amount = Number(plan.budget);
   const shown = Number.isFinite(amount) ? amount : 1500;
-  const totalLabel = it ? "Budget totale per l'intero viaggio" : "Total budget for the whole trip";
+  const totalLabel = it ? "Budget totale per l'intero viaggio." : "Total budget for the whole trip.";
   const useSlider = () => {
     const snapped = Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, Math.round(shown / SLIDER_STEP) * SLIDER_STEP));
     setDraft(null);
@@ -675,14 +675,20 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
     <Split
       main={<div className="py-budget">
         <Head title={it ? "Budget e contatto" : "Budget and contact"} sub={it ? "Condividi le ultime informazioni per ricevere una proposta su misura." : "Share the last details to receive a tailor-made proposal."} />
-        <div className="py-budget-cols">
-          <div className="py-budget-col">
-            <div className="py-budget-box">
-              <div className="py-seg" role="radiogroup" aria-label={it ? "Come indicare il budget" : "How to enter the budget"}>
-                <button type="button" role="radio" aria-checked={entry === "slider"} className={entry === "slider" ? "is-on" : ""} onClick={useSlider}>{it ? "Usa il cursore" : "Use slider"}</button>
-                <button type="button" role="radio" aria-checked={entry === "type"} className={entry === "type" ? "is-on" : ""} onClick={() => { setDraft(null); setEntry("type"); }}>{it ? "Scrivi un importo" : "Type an amount"}</button>
+        <div className="py-budget-grid">
+          <div className="py-budget-stack">
+            <section className="py-bcard">
+              <div className="py-bhead">
+                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="coins" /></span>
+                <div>
+                  <h2>{it ? "Il tuo budget" : "Your budget"}</h2>
+                  <p>{totalLabel}</p>
+                </div>
+                <div className="py-seg" role="radiogroup" aria-label={it ? "Come indicare il budget" : "How to enter the budget"}>
+                  <button type="button" role="radio" aria-checked={entry === "slider"} className={entry === "slider" ? "is-on" : ""} onClick={useSlider}>{it ? "Usa il cursore" : "Use slider"}</button>
+                  <button type="button" role="radio" aria-checked={entry === "type"} className={entry === "type" ? "is-on" : ""} onClick={() => { setDraft(null); setEntry("type"); }}>{it ? "Scrivi un importo" : "Type an amount"}</button>
+                </div>
               </div>
-              <p className="py-budget-total-label">{totalLabel}</p>
               {entry === "slider" ? <>
                 <p className="py-budget-figure" aria-live="polite"><strong>{money(String(shown), lang)}</strong></p>
                 <div className="py-slider" style={{ ["--pct" as string]: `${Math.min(100, Math.max(0, ((Math.min(SLIDER_MAX, Math.max(SLIDER_MIN, shown)) - SLIDER_MIN) / (SLIDER_MAX - SLIDER_MIN)) * 100))}%` }}>
@@ -695,6 +701,15 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
                   <input inputMode="numeric" min={0} max={SLIDER_MAX} aria-label={totalLabel} value={draft ?? String(shown)} onFocus={() => setDraft(String(shown))} onChange={(e) => setDraft(e.target.value.replace(/[^\d]/g, ""))} onBlur={() => commitTyped(draft ?? String(shown))} onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); }} />
                 </label>
               )}
+            </section>
+            <section className="py-bcard">
+              <div className="py-bhead">
+                <span className="py-bicon" aria-hidden="true"><BudgetIcon id="trip" /></span>
+                <div>
+                  <h2>{it ? "Dettagli del viaggio" : "Trip details"}</h2>
+                  <p>{it ? "Aiutaci a personalizzare la proposta." : "Help us customise the proposal."}</p>
+                </div>
+              </div>
               <GroupLabel>{it ? "Cosa comprende" : "What it includes"}</GroupLabel>
               <div className="py-cards py-budget-includes">
                 {INCLUDES.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={label(item, lang)} selected={plan.includes.includes(item.id)} multi onClick={() => toggle("includes", item.id)} />)}
@@ -705,10 +720,16 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               </div>
               <GroupLabel>{it ? "Altre note" : "Other notes"}</GroupLabel>
               <textarea className="py-notes" rows={2} value={plan.notes} placeholder={it ? "Aggiungi altri dettagli, preferenze o richieste particolari…" : "Add any other details, preferences or special requests…"} onChange={(e) => patch({ notes: e.target.value })} />
-            </div>
+            </section>
           </div>
-          <div className="py-budget-col">
-            <GroupLabel>{it ? "I tuoi contatti" : "Your contact details"}</GroupLabel>
+          <section className="py-bcard py-bcard-contact">
+            <div className="py-bhead">
+              <span className="py-bicon" aria-hidden="true"><BudgetIcon id="name" /></span>
+              <div>
+                <h2>{it ? "I tuoi contatti" : "Your contact details"}</h2>
+                <p>{it ? "Così possiamo inviarti una proposta su misura." : "So we can send you a tailor-made proposal."}</p>
+              </div>
+            </div>
             <div className="py-fields">
               <label className="py-field"><span>{it ? "Nome" : "Name"}</span><span className="py-field-box"><BudgetIcon id="name" /><input autoComplete="name" placeholder={it ? "Il tuo nome e cognome" : "Your full name"} value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></span></label>
               <label className="py-field"><span>Email</span><span className="py-field-box"><BudgetIcon id="email" /><input type="email" autoComplete="email" placeholder={it ? "Il tuo indirizzo email" : "Your email address"} value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></span></label>
@@ -722,8 +743,8 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
             <label className="py-check">
               <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
               <span>{it
-                ? "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679)."
-                : "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679)."}</span>
+                ? <>Ho letto l'<em>informativa privacy</em> e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).</>
+                : <>I have read the <em>privacy notice</em> and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).</>}</span>
             </label>
             <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
               { label: totalLabel, value: money(String(shown), lang) },
@@ -731,7 +752,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               { label: it ? "Occasione" : "Occasion", value: plan.occasion ? label(OCCASIONS.find((item) => item.id === plan.occasion)!, lang) : blank },
               { label: it ? "Contatto preferito" : "Preferred contact", value: plan.channel ? label(CHANNELS.find((item) => item.id === plan.channel)!, lang) : blank },
             ]} note={it ? "Ti risponderemo con una proposta personalizzata, senza impegno." : "We'll reply with a personalised proposal, no obligation."} />
-          </div>
+          </section>
         </div>
       </div>}
       side={null}
@@ -751,7 +772,9 @@ function BudgetIcon({ id }: { id: string }) {
   if (id === "business") return <svg {...p}><rect x="3" y="8" width="18" height="11" rx="2" /><path d="M9 8V6h6v2" /></svg>;
   if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
   if (id === "email") return <svg {...p}><rect x="3.5" y="6" width="17" height="12" rx="2" /><path d="m4 7 8 6 8-6" /></svg>;
-  if (id === "phone" || id === "whatsapp") return <svg {...p}><path d="M8 4h3l1 4-2 1a12 12 0 0 0 5 5l1-2 4 1v3a2 2 0 0 1-2 2A14 14 0 0 1 6 6a2 2 0 0 1 2-2Z" /></svg>;
+  if (id === "whatsapp") return <svg {...p}><path d="M7.2 17.6 6 20.2l2.5-1.1A7.2 7.2 0 1 0 7.2 17.6Z" /></svg>;
+  if (id === "phone") return <svg {...p}><path d="M8 4h3l1 4-2 1a12 12 0 0 0 5 5l1-2 4 1v3a2 2 0 0 1-2 2A14 14 0 0 1 6 6a2 2 0 0 1 2-2Z" /></svg>;
+  if (id === "trip") return <svg {...p}><rect x="6" y="3.5" width="12" height="17" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>;
   if (id === "name") return <svg {...p}><circle cx="12" cy="8" r="2.6" /><path d="M6 19v-1.2A4.2 4.2 0 0 1 10.2 14h3.6A4.2 4.2 0 0 1 18 17.8V19" /></svg>;
   if (id === "country") return <svg {...p}><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" /><circle cx="12" cy="11" r="1.6" /></svg>;
   if (id === "coins") return <svg {...p}><ellipse cx="12" cy="7" rx="7" ry="2.4" /><path d="M5 7v4c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4V7" /><path d="M5 11v4c0 1.3 3.1 2.4 7 2.4s7-1.1 7-2.4v-4" /></svg>;
