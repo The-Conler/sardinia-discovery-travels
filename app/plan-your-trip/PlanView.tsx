@@ -285,7 +285,7 @@ export function PlanView() {
       const top = headerBottom();
       const phone = window.innerWidth <= 767;
       const gapTop = zoom >= 1 ? 16 : 20;
-      const gapBottom = zoom >= 1 ? (phone ? 0 : 8) : (error ? 16 : 0);
+      const gapBottom = zoom >= 1 ? (phone ? 0 : 8) : 0;
       const bar = document.querySelector<HTMLElement>(".ct-bar");
       if (bar) {
         if (phone && window.visualViewport) {
@@ -335,17 +335,6 @@ export function PlanView() {
       const slack = wiz.scrollHeight - wiz.clientHeight;
       if (slack > 0) wiz.style.setProperty("--py-gap", `${Math.max(0, gapTop * scale - slack)}px`);
       wiz.style.overflowY = "auto";
-      const barNow = bar?.getBoundingClientRect();
-      if (barNow) {
-        const prevTop = Number(wiz.dataset.barTop || 0);
-        if (prevTop && barNow.top < prevTop - 1) wiz.scrollTop += (prevTop - barNow.top) * scale;
-        wiz.dataset.barTop = String(barNow.top);
-      }
-      if (error && bar) {
-        const tail = wiz.querySelector(".ct-split-body")?.getBoundingClientRect().bottom ?? 0;
-        const over = tail - (bar.getBoundingClientRect().top - 16);
-        if (over > 1 && over < 80) wiz.scrollTop += over * scale;
-      }
     };
     fit();
     const again = window.requestAnimationFrame(() => {
@@ -356,16 +345,20 @@ export function PlanView() {
       delete wiz.dataset.scale;
       fit();
     };
+    const barEl = document.querySelector(".ct-bar");
+    const observer = barEl ? new ResizeObserver(onResize) : null;
+    if (barEl) observer?.observe(barEl);
     window.addEventListener("resize", onResize);
     window.visualViewport?.addEventListener("resize", onResize);
     window.visualViewport?.addEventListener("scroll", onResize);
     return () => {
       window.cancelAnimationFrame(again);
+      observer?.disconnect();
       window.removeEventListener("resize", onResize);
       window.visualViewport?.removeEventListener("resize", onResize);
       window.visualViewport?.removeEventListener("scroll", onResize);
     };
-  }, [barReady, step, error]);
+  }, [barReady, step]);
 
   useEffect(() => {
     const draft = readDraft();
