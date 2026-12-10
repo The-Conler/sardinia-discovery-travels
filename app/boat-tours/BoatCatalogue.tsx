@@ -26,7 +26,6 @@ type CatalogueCard = {
   locations: string[];
   duration: string;
   capacity: string;
-  included: { icon: IconName; label: string }[];
 };
 
 type IconName =
@@ -34,29 +33,6 @@ type IconName =
   | "umbrella" | "life-buoy" | "sunset" | "coffee" | "ship-wheel" | "lock" | "route" | "sandwich"
   | "clock" | "users" | "map-pin" | "heart" | "bookmark" | "arrow-up-right" | "chevron-down"
   | "catamaran" | "rib" | "motorboat" | "boat";
-
-const INCLUSION_ICONS: { test: RegExp; icon: IconName }[] = [
-  { test: /snorkel/i, icon: "fish" },
-  { test: /swim|nuot/i, icon: "waves" },
-  { test: /lunch|pranzo/i, icon: "utensils" },
-  { test: /drink|bevande/i, icon: "wine" },
-  { test: /sail|vela/i, icon: "sailboat" },
-  { test: /island|isola|stop/i, icon: "anchor" },
-  { test: /sight|visita/i, icon: "camera" },
-  { test: /sun deck|ponte sole/i, icon: "sun" },
-  { test: /shade|ombra/i, icon: "umbrella" },
-  { test: /equipment|attrezz/i, icon: "life-buoy" },
-  { test: /sunset|tramont/i, icon: "sunset" },
-  { test: /refresh|caff/i, icon: "coffee" },
-  { test: /skipper/i, icon: "ship-wheel" },
-  { test: /private|privat/i, icon: "lock" },
-  { test: /guided|guidat/i, icon: "route" },
-  { test: /snack/i, icon: "sandwich" },
-];
-
-function inclusionIcon(label: string): IconName {
-  return INCLUSION_ICONS.find((item) => item.test.test(label))?.icon ?? "anchor";
-}
 
 function fact(card: { body?: { facts?: { label: string; value: string }[] } }, test: RegExp) {
   return card.body?.facts?.find((row) => test.test(row.label))?.value.trim() || "";
@@ -91,21 +67,6 @@ function readFavs(): string[] {
   } catch {
     return [];
   }
-}
-
-const CARD_INCLUSION_ORDER = [/snorkel/i, /lunch|pranzo/i, /drink|bevande/i, /skipper/i];
-
-function pickCardInclusions(items: { icon: IconName; label: string }[]) {
-  const picked: { icon: IconName; label: string }[] = [];
-  for (const test of CARD_INCLUSION_ORDER) {
-    const found = items.find((item) => test.test(item.label) && !picked.includes(item));
-    if (found) picked.push(found);
-  }
-  for (const item of items) {
-    if (picked.length >= 4) break;
-    if (!picked.includes(item)) picked.push(item);
-  }
-  return picked.slice(0, 4);
 }
 
 function detailText(detail: unknown, key: string) {
@@ -163,7 +124,6 @@ export function BoatCatalogue() {
       const locations = portNames(fact(card, /^ports$|^porti$/i));
       const duration = fact(card, /durat/i);
       const capacity = fact(card, /participant|grupp|persone|capacity/i);
-      const included = pickCardInclusions((card.body?.included ?? []).filter(Boolean).map((label) => ({ icon: inclusionIcon(label), label })));
       return [{
         id: card.id,
         title: card.title,
@@ -175,7 +135,6 @@ export function BoatCatalogue() {
         locations,
         duration,
         capacity,
-        included,
       }];
     });
   }, [lang]);
@@ -261,16 +220,6 @@ export function BoatCatalogue() {
                   <div className="meta">
                     {card.duration ? <span><Icon name="clock" />{card.duration}</span> : <span />}
                     {card.capacity ? <span><Icon name="users" />{card.capacity}</span> : <span />}
-                  </div>
-                ) : null}
-                {card.included.length ? (
-                  <div>
-                    <p className="label">{it ? "COSA INCLUDE" : "WHAT'S INCLUDED"}</p>
-                    <div className="features">
-                      {card.included.map((item) => (
-                        <div className="feature" key={item.label}><span className="circle"><Icon name={item.icon} /></span>{item.label}</div>
-                      ))}
-                    </div>
                   </div>
                 ) : null}
                 <div className="footer">
