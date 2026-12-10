@@ -3348,8 +3348,19 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-budget-includes,
   .py-page .py-budget-channels { display: grid; grid-template-columns: 1fr; gap: 8px; }
   .py-page .py-budget-occasions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .py-page .py-bcard .py-card { display: flex; flex-direction: row; align-items: center; min-height: 46px; }
-  .py-page .py-bcard .py-mark { position: static; margin-left: auto; }
+  .py-page .py-bcard .py-budget-includes .py-card,
+  .py-page .py-bcard .py-budget-occasions .py-card,
+  .py-page .py-bcard .py-budget-channels .py-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 46px;
+  }
+  .py-page .py-bcard .py-card-icon { order: 1; margin: 0; flex: none; }
+  .py-page .py-bcard .py-card-title { order: 2; margin: 0; flex: 0 1 auto; text-align: left; }
+  .py-page .py-bcard .py-mark { order: 3; position: static; margin: 0 0 0 auto; flex: none; }
   .py-page .py-bcard-contact .py-fields { display: grid; grid-template-columns: 1fr; }
   .py-page .py-bcard .py-notes { min-height: 64px; height: auto; }
   .py-page .py-bcard-contact .py-check { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(248, 244, 238, .12); background: transparent; }
