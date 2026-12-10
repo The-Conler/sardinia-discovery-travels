@@ -12,7 +12,12 @@
 .xd h3 { font-size: 21px; letter-spacing: -.02em; font-weight: 600; }
 .xd p { color: #b7b3ac; }
 .xd svg { width: 24px; height: 24px; flex-shrink: 0; color: #a4c9c8; }
-.xd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-bottom: 32px; }
+.xd-head { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.xd-tools svg { color: #f5f2eb; width: 22px; height: 22px; }
+.xd-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0; color: #d5d1ca; font-size: 14px; }
+.xd-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.xd-meta svg { width: 17px; height: 17px; }
+.xd-dot { color: #77736e; }
 .xd-back { flex: 1; display: inline-flex; align-items: center; gap: 8px; color: #d5d1ca; font-size: 14px; text-decoration: none; }
 .xd-back svg { width: 18px; height: 18px; color: currentColor; }
 .xd-tools { display: flex; }
@@ -47,28 +52,41 @@
 .xd-day-photo { position: relative; min-height: 440px; margin: 0; overflow: hidden; border-radius: 16px; }
 .xd-day-photo img { position: absolute; inset: 0; height: 100%; width: 100%; }
 .xd-day-photo figcaption { position: absolute; bottom: 16px; left: 16px; right: 16px; background: #201e1cdd; border-radius: 10px; padding: 12px 16px; font-weight: 600; color: #f5f2eb; }
-.xd-dining { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 80px); }
-.xd-dining-photo { position: relative; border-radius: 16px; overflow: hidden; }
-.xd-dining-photo img { aspect-ratio: 5 / 4; height: auto; }
-.xd-dining h2 { margin: 9px 0 12px; }
-.xd-dining > div > p { font-size: 17px; max-width: 50ch; margin-bottom: 16px; }
-.xd-food { display: grid; gap: 12px; margin: 18px 0; }
-.xd-food > div { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #f5f2eb; }
-.xd-mini { display: grid; place-items: center; width: 34px; height: 34px; background: #3b4543; border-radius: 50%; flex: none; }
-.xd-mini svg { width: 19px; height: 19px; }
-.xd-includes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 20px; margin: 38px 0 12px; text-align: center; }
-.xd-inclusion { display: flex; align-items: center; flex-direction: column; gap: 12px; font-size: 15px; color: #f5f2eb; }
-.xd-circle { background: #3b4543; border-radius: 50%; width: 60px; height: 60px; display: grid; place-items: center; }
-.xd-circle svg { width: 28px; height: 28px; }
-.xd-boat .xd-split { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(28px, 5vw, 80px); margin-top: 26px; }
-.xd-boat-photo { position: relative; border-radius: 16px; overflow: hidden; }
-.xd-boat-photo img { aspect-ratio: 4 / 3; height: auto; }
-.xd-boat h3 { margin: 9px 0 12px; }
-.xd-boat p { margin-bottom: 16px; }
-.xd-boat-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; margin-top: 26px; }
-.xd-boat-specs > div { display: grid; gap: 4px; justify-items: start; }
-.xd-boat-specs strong { font-size: 23px; font-weight: 600; color: #f5f2eb; }
-.xd-boat-specs span { color: #b7b3ac; font-size: 14px; }
+.xd-food-section, .xd-boat { margin-top: 42px; padding-top: 32px; }
+.xd-food-section > p { margin-top: 13px; font-size: 17px; }
+.xd-compact-food, .xd-boat .xd-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 3vw, 44px); align-items: center; margin-top: 22px; }
+.xd-dining-photo, .xd-boat-photo { position: relative; border-radius: 16px; overflow: hidden; }
+.xd-dining-photo img, .xd-boat-photo img { width: 100%; height: clamp(190px, 19vw, 285px); object-fit: cover; aspect-ratio: auto; }
+.xd-simple-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0 0 16px; }
+.xd-simple-item { display: flex; align-items: center; gap: 10px; min-width: 0; color: #f5f2eb; }
+.xd-simple-item strong { font-size: 15px; font-weight: 600; }
+.xd-simple-item p { font-size: 14px; line-height: 1.35; margin: 0; color: #b7b3ac; }
+.xd-compact-food .xd-circle { width: 36px; height: 36px; flex: none; }
+.xd-compact-food .xd-circle svg { width: 20px; height: 20px; }
+.xd-diet-note { padding: 12px 0 0; border-top: 1px solid #494643; }
+.xd-diet-note strong { font-size: 14px; color: #f5f2eb; }
+.xd-diet-note p { font-size: 13px; margin-top: 4px; line-height: 1.5; }
+.xd-tiles { gap: 16px; margin: 28px 0 0; }
+.xd-tile { background: #292724; border-radius: 12px; padding: 20px; }
+.xd-tile strong { font-size: 16px; }
+.xd-tile svg { width: 24px; height: 24px; }
+.xd-excluded { border-top: 1px solid #494643; padding-top: 20px; margin-top: 20px; }
+.xd-excluded strong { color: #f5f2eb; }
+.xd-excluded p { margin-top: 8px; }
+.xd-circle { background: #3b4543; border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; }
+.xd-circle svg { width: 22px; height: 22px; }
+.xd-boat h3 { margin: 0 0 5px; }
+.xd-boat p { font-size: 14px; margin: 0 0 12px; }
+.xd-boat-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px 20px; margin-top: 12px; }
+.xd-boat-specs > div { display: grid; grid-template-columns: 22px 1fr; gap: 2px 8px; align-items: center; }
+.xd-boat-specs svg { width: 20px; height: 20px; grid-row: span 2; }
+.xd-boat-specs strong { font-size: 17px; font-weight: 600; color: #f5f2eb; }
+.xd-boat-specs span { color: #b7b3ac; font-size: 12px; }
+.xd-practical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.xd-card { background: #292724; border-radius: 14px; padding: 24px; }
+.xd-card h3 { margin-top: 12px; }
+.xd-card p { font-size: 16px; margin-top: 8px; }
+.xd-card a { color: #a4c9c8; display: inline-block; margin-top: 12px; }
 .xd-accordion { margin-top: 24px; }
 .xd-table-wrap { overflow: auto; }
 .xd table { width: 100%; border-collapse: collapse; font-size: 13px; }
@@ -93,7 +111,7 @@
 .disclosure-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--motion) var(--ease), visibility 0s linear var(--motion); }
 .disclosure-inner { min-height: 0; overflow: hidden; opacity: 0; filter: blur(5px); transition: opacity var(--motion) var(--ease), filter var(--motion) var(--ease); }
 .disclosure-inner > p, .disclosure-inner > .detail { padding: 0 0 18px 38px; color: #b7b3ac; font-size: 14px; margin: 0; }
-.xd-dining .disclosure-inner > p, .xd-boat .disclosure-inner > p { padding-left: 0; }
+.xd-food-section .disclosure-inner > p, .xd-boat .disclosure-inner > p { padding-left: 0; }
 .disclosure-toggle:checked + .disclosure-question { padding-block-end: 8px; }
 .disclosure-toggle:checked + .disclosure-question .disclosure-icon { transform: rotate(-45deg); }
 .disclosure-toggle:checked ~ .disclosure-answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion) var(--ease), visibility 0s; }
@@ -142,7 +160,9 @@
   .xd { zoom: calc(1 / var(--site-zoom)); width: 100%; padding-top: 100px; }
 }
 @media (max-width: 900px) {
-  .xd-includes { grid-template-columns: repeat(4, 1fr); }
+  .xd-compact-food, .xd-boat .xd-split { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .xd-compact-food .xd-simple-grid { grid-template-columns: 1fr; }
+  .xd-boat-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .xd-day-grid { gap: 26px; }
   .xd-day-photo { min-height: 380px; }
   .xd-gallery { aspect-ratio: 2.05; }
@@ -150,15 +170,16 @@
 @media (max-width: 650px) {
   .xd { padding: 150px 20px 120px; }
   .xd-section { margin-top: 36px; padding-top: 30px; }
-  .xd-day-grid, .xd-dining, .xd-boat .xd-split { grid-template-columns: 1fr; }
+  .xd-day-grid, .xd-compact-food, .xd-boat .xd-split, .xd-practical { grid-template-columns: 1fr; }
   .xd-day-photo { min-height: 300px; }
   .xd-gallery { aspect-ratio: 1.35; }
   .xd-stats { grid-template-columns: repeat(2, 1fr); gap: 20px; padding-top: 26px; }
-  .xd-includes { gap: 20px 8px; }
-  .xd-circle { width: 46px; height: 46px; }
-  .xd-circle svg { width: 23px; height: 23px; }
-  .xd-inclusion { font-size: 12px; }
-  .xd-dining-photo img { aspect-ratio: 4 / 3; }
+  .xd-dining-photo img, .xd-boat-photo img { height: 190px; }
+  .xd-compact-food .xd-simple-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .xd-card { padding: 18px; }
+  .xd-head { gap: 9px; margin-bottom: 20px; }
+  .xd-meta { gap: 8px; font-size: 13px; }
+  .xd-sub { font-size: 16px; }
   .xd h2 { font-size: 25px; }
   .xd-bar { padding: 12px 20px; padding-right: 5.5em; transform: translateY(110%); transition: transform .35s ease; pointer-events: none; }
   .xd-bar.is-on { transform: none; pointer-events: auto; }

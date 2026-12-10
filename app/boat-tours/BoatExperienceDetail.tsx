@@ -58,7 +58,7 @@ type Detail = {
   confirmNote?: string;
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -89,6 +89,8 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "anchor") return <svg {...p}><path d="M12 22V8" /><path d="M5 12H2a10 10 0 0 0 20 0h-3" /><circle cx="12" cy="5" r="3" /></svg>;
   if (name === "bag") return <svg {...p}><path d="M6 8h12l-1 13H7L6 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>;
   if (name === "info") return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></svg>;
+  if (name === "share") return <svg {...p}><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" /></svg>;
+  if (name === "boat") return <svg {...p}><path d="M12 2v14H3L12 2Zm2 4 6 10h-6M2 19h20l-3 3H5Z" /></svg>;
   return <svg {...p}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>;
 }
 
@@ -142,6 +144,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [book, setBook] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [barOn, setBarOn] = useState(true);
+  const [copied, setCopied] = useState(false);
   const statsRef = useRef<HTMLUListElement>(null);
   const [date, setDate] = useState("");
   const [departure, setDeparture] = useState(detail?.departures?.[0] || "");
@@ -194,7 +197,15 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
   if (!card) return null;
   const t = {
-    back: it ? "Torna alle esperienze" : "Back to experiences",
+    back: it ? "Esperienze in barca" : "Boat experiences",
+    share: it ? "Condividi" : "Share",
+    copied: it ? "Link copiato" : "Link copied",
+    diet: it ? "Opzioni alimentari" : "Dietary options",
+    notIncluded: it ? "Non incluso" : "Not included",
+    bringTitle: it ? "Cosa portare" : "What to bring",
+    languages: it ? "Lingue" : "Languages",
+    know: it ? "Da sapere" : "Good to know",
+    directionsGo: it ? "Indicazioni ↗" : "Get directions ↗",
     view: it ? "Vedi tutte le foto" : "View all photographs",
     more: it ? "Leggi tutto" : "Read more",
     less: it ? "Mostra meno" : "Show less",
@@ -254,14 +265,35 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   });
   const guestMax = detail?.participants?.match(/\d+/g)?.at(-1);
   if (guestMax) boatTiles.push({ icon: "users", value: guestMax, label: t.guests });
-  const tasteBits = `${detail?.tasteText || ""} ${detail?.tasteMore || ""}`;
-  const foodPoints = [
-    /lunch|pasta|pranzo/i.test(tasteBits) ? { icon: "utensils" as const, text: t.lunch } : null,
-    /wine|vermentino|vino/i.test(tasteBits) ? { icon: "wine" as const, text: t.wine } : null,
-    detail?.tasteDiet ? { icon: "leaf" as const, text: detail.tasteDiet } : null,
-  ].filter((item): item is { icon: IconName; text: string } => !!item);
+  const tasteBits = `${detail?.tasteText || ""} ${detail?.tasteMore || ""} ${detail?.includedLong || ""}`;
+  const foodItems: { icon: IconName; title: string; text: string }[] = [];
+  if (/aperitif|aperitivo/i.test(detail?.tasteText || "")) foodItems.push({ icon: "utensils", title: it ? "Aperitivo" : "Local aperitif", text: /local products|prodotti locali/i.test(detail?.tasteMore || "") ? (it ? "Prodotti locali" : "Local products") : "" });
+  if (/seafood pasta|pasta al pesce/i.test(detail?.tasteText || "")) foodItems.push({ icon: "utensils", title: it ? "Pranzo" : "Fresh lunch", text: it ? "Pasta al pesce" : "Seafood pasta" });
+  const drinkParts = [
+    /wine|vino|vermentino/i.test(tasteBits) ? (it ? "Vino" : "Wine") : "",
+    /beer|birra/i.test(tasteBits) ? (it ? "Birra" : "Beer") : "",
+    /\bwater\b|acqua/i.test(detail?.includedLong || "") ? (it ? "Acqua" : "Water") : "",
+  ].filter(Boolean);
+  if (drinkParts.length) foodItems.push({ icon: "wine", title: it ? "Bevande" : "Drinks", text: drinkParts.join(", ") });
+  const finishParts = [
+    /fruit|frutta/i.test(detail?.tasteMore || "") ? (it ? "Frutta" : "Fruit") : "",
+    /sweets|dolci/i.test(detail?.tasteText || "") ? (it ? "Dolci sardi" : "Sardinian sweets") : "",
+    /mirto/i.test(detail?.tasteText || "") ? "Mirto" : "",
+    /coffee|caff/i.test(detail?.includedLong || "") ? (it ? "Caffè" : "Coffee") : "",
+  ].filter(Boolean);
+  if (finishParts.length) foodItems.push({ icon: "utensils", title: it ? "Per finire" : "To finish", text: finishParts.join(", ") });
+  const lunchStep = detail?.programme?.find((step) => /aperitivo|lunch|pranzo/i.test(step.title || ""));
+  const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
+  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|difficolt|stagion|partecipant|animal|consigliat/i.test(row.label || ""));
+  const tenderListed = (detail?.inclusions ?? []).some((item) => /tender/i.test(item.label || ""));
+  if (!tenderListed && /tender/i.test(detail?.includedLong || "")) inclusions.push({ icon: "boat", label: "Tender" });
+  const notIncludedText = detail?.excludedLong || card.body.notIncluded.join(" · ");
+  const boatType = (detail?.badge || "").split("·")[0]?.trim() || "";
+  const collection = (detail?.boatName || "").replace(/\.$/, "");
+  const foodTitle = lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch");
+  const foodLead = lunchStep?.text || "";
+  const dietNote = [detail?.tasteDiet, detail?.tasteLimit].filter(Boolean).join(" ");
   const fullDescription = [detail?.intro, detail?.introMore || card.body.lead].filter(Boolean).join("\n\n");
-  const tasteReadMore = [detail?.tasteMore, detail?.tasteLimit].filter((line, index, all) => line && all.indexOf(line) === index).join(" ");
   const toggleFav = () => {
     if (!id) return;
     setFavs((current) => {
@@ -291,6 +323,25 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     });
     router.push("/experience-basket");
   };
+  const share = async () => {
+    const title = detail?.title || card.title;
+    const url = window.location.href;
+    try {
+      if (navigator.share) await navigator.share({ title, text: title, url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      try {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      } catch { /* clipboard unavailable */ }
+    }
+  };
 
   return (
     <div className="xd">
@@ -300,11 +351,18 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           <span className="xd-tools">
             <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" /></button>
             <button type="button" aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>
+            <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" /></button>
           </span>
         </div>
-        {detail?.badge ? <p className="xd-badge"><Icon name="boat" />{detail.badge}</p> : null}
         <h1>{detail?.title || card.title}</h1>
         {detail?.subtitle ? <p className="xd-sub">{detail.subtitle}</p> : card.body.lead ? <p className="xd-sub">{card.body.lead}</p> : null}
+        {(boatType || collection) ? (
+          <p className="xd-meta">
+            {boatType ? <span><Icon name="boat" />{boatType}</span> : null}
+            {boatType && collection ? <span className="xd-dot" aria-hidden="true">·</span> : null}
+            {collection ? <span>{collection}</span> : null}
+          </p>
+        ) : null}
       </header>
 
       {shots.length ? (
@@ -356,31 +414,29 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {detail?.tasteText ? (
-        <section className="xd-section xd-dining">
-          {detail.tasteImage?.src ? (
-            <div className="xd-dining-photo">
-              <img src={detail.tasteImage.src} alt={detail.tasteImage.alt || ""} />
-              {detail.tasteImage.stock ? <StockLabel /> : null}
-            </div>
-          ) : null}
-          <div>
-            <p className="xd-eyebrow">{t.onboard}</p>
-            {detail.tasteTitle ? <h2>{detail.tasteTitle}</h2> : null}
-            <p>{detail.tasteText}</p>
-            {foodPoints.length ? (
-              <div className="xd-food">
-                {foodPoints.map((point) => (
-                  <div key={point.text}><span className="xd-mini"><Icon name={point.icon} /></span><span>{point.text}</span></div>
-                ))}
+        <section className="xd-section xd-food-section">
+          <h2>{foodTitle}.</h2>
+          {foodLead ? <p>{foodLead}</p> : null}
+          <div className="xd-compact-food">
+            {detail.tasteImage?.src ? (
+              <div className="xd-dining-photo">
+                <img src={detail.tasteImage.src} alt={detail.tasteImage.alt || ""} />
+                {detail.tasteImage.stock ? <StockLabel /> : null}
               </div>
             ) : null}
-            {tasteReadMore ? (
-              <article className="disclosure-item">
-                <input className="disclosure-toggle" id={`xd-${slug}-taste`} type="checkbox" />
-                <label className="disclosure-question" htmlFor={`xd-${slug}-taste`}>{t.more}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-                <div className="disclosure-answer"><div className="disclosure-inner"><p>{tasteReadMore}</p></div></div>
-              </article>
-            ) : null}
+            <div>
+              {foodItems.length ? (
+                <div className="xd-simple-grid">
+                  {foodItems.map((item) => (
+                    <div className="xd-simple-item" key={item.title}>
+                      <span className="xd-circle"><Icon name={item.icon} /></span>
+                      <div><strong>{item.title}</strong>{item.text ? <p>{item.text}</p> : null}</div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+              {dietNote ? <div className="xd-diet-note"><strong>{t.diet}</strong><p>{dietNote}</p></div> : null}
+            </div>
           </div>
         </section>
       ) : null}
@@ -388,17 +444,18 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       {inclusions.length ? (
         <section className="xd-section">
           <h2>{t.included}.</h2>
-          <div className="xd-includes">
+          <div className="xd-simple-grid xd-tiles">
             {inclusions.map((item) => (
-              <div className="xd-inclusion" key={item.label}><span className="xd-circle"><Icon name={(item.icon as IconName) || "anchor"} /></span>{item.label}</div>
+              <div className="xd-simple-item xd-tile" key={item.label}><Icon name={(item.icon as IconName) || "anchor"} /><strong>{item.label}</strong></div>
             ))}
           </div>
+          {notIncludedText ? <div className="xd-excluded"><strong>{t.notIncluded}</strong><p>{notIncludedText.replace(/^Not included:\s*|^Non incluso:\s*/i, "")}</p></div> : null}
         </section>
       ) : null}
 
       {(detail?.boatText || detail?.boatImage) ? (
         <section className="xd-section xd-boat">
-          {detail.boatTitle ? <h2>{detail.boatTitle}</h2> : null}
+          <h2>{boatType ? (it ? `Il tuo ${boatType.toLowerCase()}.` : `Your ${boatType.toLowerCase()}.`) : (detail.boatTitle || "")}</h2>
           <div className="xd-split">
             {detail.boatImage?.src ? (
               <div className="xd-boat-photo">
@@ -430,6 +487,38 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
       <section className="xd-section">
         <h2>{t.before}</h2>
+        <div className="xd-practical">
+          {(detail?.meetingAddress || factValue(card, /meeting|incontro/i)) ? (
+            <div className="xd-card">
+              <Icon name="map-pin" />
+              <h3>{it ? "Punto d'incontro" : "Meeting point"}</h3>
+              <p>{detail?.meetingAddress || factValue(card, /meeting|incontro/i)}{detail?.meetingTime ? <><br />{detail.meetingTime.replace(/^Meeting time:\s*|^Orario di incontro:\s*/i, "")}</> : null}</p>
+              {detail?.meetingQuery ? <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
+              {detail?.meetingQuery ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directionsGo}</a> : null}
+            </div>
+          ) : null}
+          {(detail?.bring || factValue(card, /bring|portare/i)) ? (
+            <div className="xd-card">
+              <Icon name="bag" />
+              <h3>{t.bringTitle}</h3>
+              <p>{detail?.bring || factValue(card, /bring|portare/i)}</p>
+            </div>
+          ) : null}
+          {languages ? (
+            <div className="xd-card">
+              <Icon name="info" />
+              <h3>{t.languages}</h3>
+              <p>{languages}</p>
+            </div>
+          ) : null}
+          {goodToKnow.length ? (
+            <div className="xd-card">
+              <Icon name="info" />
+              <h3>{t.know}</h3>
+              {goodToKnow.map((row) => <p key={row.label}>{row.value}</p>)}
+            </div>
+          ) : null}
+        </div>
         <div className="xd-accordion">
           {fullDescription ? (
             <article className="disclosure-item">
@@ -457,48 +546,11 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               </div></div></div>
             </article>
           ) : null}
-          {(detail?.includedLong || detail?.excludedLong || card.body.included.length) ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-inc`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-inc`}><Icon name="shield" />{it ? "Inclusioni ed esclusioni" : "All inclusions and exclusions"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{[detail?.includedLong || card.body.included.join(", "), detail?.excludedLong || card.body.notIncluded.join(", ")].filter(Boolean).join(" ")}</div></div></div>
-            </article>
-          ) : null}
           {detail?.boatMore ? (
             <article className="disclosure-item">
               <input className="disclosure-toggle" id={`xd-${slug}-specs`} type="checkbox" />
               <label className="disclosure-question" htmlFor={`xd-${slug}-specs`}><Icon name="boat" />{it ? "Specifiche e categorie della barca" : "Boat specifications and categories"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
               <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail.boatMore}</div></div></div>
-            </article>
-          ) : null}
-          {(detail?.bring || factValue(card, /bring|portare/i)) ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-bring`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-bring`}><Icon name="bag" />{it ? "Cosa portare" : "What to bring"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail?.bring || factValue(card, /bring|portare/i)}</div></div></div>
-            </article>
-          ) : null}
-          {(detail?.meetingAddress || factValue(card, /meeting|incontro/i)) ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-meet`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-meet`}><Icon name="map-pin" />{it ? "Punto d'incontro" : "Meeting point"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">
-                <p>{detail?.meetingAddress || factValue(card, /meeting|incontro/i)}</p>
-                {detail?.meetingTime ? <p>{detail.meetingTime}</p> : null}
-                {detail?.meetingQuery ? (
-                  <>
-                    <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-                    <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directions}</a>
-                  </>
-                ) : null}
-              </div></div></div>
-            </article>
-          ) : null}
-          {detail?.useful?.length ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-useful`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-useful`}><Icon name="info" />{it ? "Informazioni utili" : "Useful information"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail"><ul className="xd-useful">{detail.useful.map((row) => <li key={row.label}><strong>{row.label}</strong> {row.value}</li>)}</ul></div></div></div>
             </article>
           ) : null}
           <article className="disclosure-item">
