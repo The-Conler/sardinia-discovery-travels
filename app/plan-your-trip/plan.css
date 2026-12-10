@@ -3425,3 +3425,98 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-budget > .ct-sub { margin: 6px 0 16px !important; font-size: 16px !important; }
   .ct-bar.py-bar .py-bar-mid { gap: 8px; }
 }
+
+/* Phone only. Desktop and tablet rules above stay as they are. */
+@media (max-width: 767px) {
+  .py-page .py-arrive-go { grid-template-columns: 1fr 1fr; }
+  .py-page .py-arrive-go .py-card {
+    position: relative;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    min-height: 148px;
+    height: auto !important;
+    padding: 14px 36px 14px 14px !important;
+    overflow: visible;
+  }
+  .py-page .py-arrive-go .py-card-icon { order: 1; width: 36px; height: 36px; margin: 0 0 8px !important; }
+  .py-page .py-arrive-go .py-card-title { order: 2; margin: 0 !important; white-space: normal; font-size: 16px; line-height: 1.2; }
+  .py-page .py-arrive-go .py-card-text { order: 3; margin: 6px 0 0; font-size: 13px; line-height: 1.35; color: rgba(248, 244, 238, .72); }
+  .py-page .py-arrive-go .py-mark {
+    order: 0;
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    margin: 0 !important;
+  }
+
+  .py-page .py-do .py-photos {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px;
+  }
+  .py-page .py-do .py-photo,
+  .py-page .py-do .py-photo:nth-child(-n + 6),
+  .py-page .py-do .py-photo:nth-child(n + 7) {
+    display: block !important;
+    grid-column: auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    padding-top: 78% !important;
+    overflow: hidden;
+  }
+  .py-page .py-do .py-photo-title {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    font-size: 15px;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .py-page .py-how-nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 0 0 auto !important;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .py-page .py-how-row {
+    display: grid !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 64px !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 16px !important;
+    padding: 12px 16px !important;
+  }
+
+  .py-page .py-kind-card > .py-mark {
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    left: auto !important;
+    bottom: auto !important;
+    z-index: 3;
+    margin: 0 !important;
+  }
+
+  .ct-bar.py-bar .ct-bar-inner {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "steps steps" "back next";
+    align-items: center;
+    row-gap: 10px;
+  }
+  .ct-bar.py-bar .py-bar-mid { grid-area: steps; width: 100%; min-width: 0; }
+  .ct-bar.py-bar .ct-bar-inner > .button-02:first-child { grid-area: back; justify-self: start; }
+  .ct-bar.py-bar .ct-bar-inner > .button-02:last-child { grid-area: next; justify-self: end; }
+  .ct-bar.py-bar .py-index-label { font-size: 13px; white-space: nowrap; }
+  .ct-bar.py-bar .py-index-track { width: 100%; max-width: none; }
+}
