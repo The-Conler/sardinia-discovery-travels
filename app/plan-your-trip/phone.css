@@ -2,7 +2,8 @@
 .py-how-acc,
 .py-occasion,
 .py-phone-ico,
-.py-phone-range { display: none; }
+.py-phone-range,
+.ct-bar.py-bar .py-bar-error { display: none; }
 
 @media (max-width: 767px) {
   .py-page {
@@ -458,15 +459,27 @@
   .py-page .py-count-copy small { font-size: 14px; color: #B5AEA6; }
   .py-page .py-count-ctrl button { border-color: #45413E; color: #F6F3EF; background: transparent; }
   .py-page .py-ages { padding: 0; }
+  .py-page .py-ages:not(.is-open) { display: none !important; }
   .py-page .py-ages select,
   .py-page .py-ages input {
     height: 48px;
     border-radius: 16px;
     border: 1px solid #45413E;
-    background: #201D1B;
+    background-color: #201D1B;
     color: #F6F3EF;
+    color-scheme: dark;
     font-size: 16px;
   }
+  .py-page .py-ages select {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 36px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.2 6 6.2 11 1.2' fill='none' stroke='%23F6F3EF' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 8px;
+  }
+  .py-page .py-ages select option { background-color: #201D1B; color: #F6F3EF; }
   .py-page .py-who .py-cards.cols-5 {
     display: grid !important;
     grid-template-columns: 1fr 1fr !important;
@@ -973,6 +986,16 @@
     border: 0 !important;
     color: #F6F3EF !important;
   }
+  .py-page .ct-split-body > .ct-error { display: none !important; }
+  .ct-bar.py-bar .py-bar-error {
+    display: block;
+    margin: 0;
+    padding: 8px 16px 0;
+    color: #f3c2b4;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
 
   .py-page .py-kind-row { gap: 12px !important; }
   .py-page .py-kind-card { padding: 0 0 12px !important; }
@@ -1050,7 +1073,9 @@
   .py-page .py-stay-types .py-card { min-height: 120px; height: 100%; }
   .py-page .py-stay-types .py-card-title { white-space: normal; }
   .py-page .py-stay-none { margin-top: 12px; }
+  .py-page .py-stay-col > .py-group:first-child { margin-top: 0 !important; }
 
+  .py-page .py-do .stock-label { display: none !important; }
   .py-page .py-do .py-photos { gap: 12px !important; align-items: stretch; }
   .py-page .py-do .py-photo,
   .py-page .py-do .py-photo:nth-child(-n + 6),

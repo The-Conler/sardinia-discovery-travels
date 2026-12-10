@@ -68,11 +68,38 @@ const COPY = {
     privacy: "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).",
     needKind: "Choose what you are planning.",
     needDates: "Add dates, or a month.",
+    needDateMode: "Choose fixed dates, flexible dates, or just an idea.",
+    needFlex: "Choose how far your dates can move.",
     needDateOrder: "The departure date is before the arrival date.",
     needPeople: "Add at least one adult.",
+    needGroup: "Choose a group type.",
     needAges: "Add an age for each child.",
+    needNeeds: "Choose at least one travel need.",
+    needArrival: "Choose where you arrive.",
+    needTransfer: "Choose a transfer.",
+    needStay: "Choose a type of accommodation.",
+    needRooms: "Choose how many rooms you need.",
+    needWishes: "Choose at least one accommodation preference.",
+    needInterest: "Choose at least one interest.",
+    needInterestOption: "Choose at least one option for each interest you opened.",
+    needEvents: "Choose at least one event.",
+    needArea: "Choose at least one area of Sardinia.",
+    needMode: "Choose how you would like to travel.",
+    needTime: "Choose a time of day.",
+    needLevel: "Choose a physical level.",
+    needLangs: "Choose at least one guide language.",
+    needPace: "Choose a travel pace.",
+    needDiet: "Choose at least one dietary requirement.",
+    needCuisine: "Choose at least one cuisine.",
+    needAllergies: "Write your food allergies, or say that you have none.",
+    needIncludes: "Choose what the budget includes.",
+    needOccasion: "Choose an occasion.",
+    needNotes: "Add a note about the trip.",
     needName: "Add your name.",
     needEmail: "Add a valid email.",
+    needPhone: "Add a phone number.",
+    needCountry: "Add your country.",
+    needChannel: "Choose how we should contact you.",
     needPrivacy: "The privacy consent is required to send.",
     thanks: "Thank you.",
     thanksSub: "We have your trip request.",
@@ -134,11 +161,38 @@ const COPY = {
     privacy: "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).",
     needKind: "Scegli cosa stai organizzando.",
     needDates: "Aggiungi le date, oppure un mese.",
+    needDateMode: "Scegli date fisse, date flessibili oppure solo un'idea.",
+    needFlex: "Scegli quanto puoi spostare le date.",
     needDateOrder: "La partenza è prima dell'arrivo.",
     needPeople: "Aggiungi almeno un adulto.",
+    needGroup: "Scegli una tipologia di gruppo.",
     needAges: "Aggiungi l'età di ogni bambino.",
+    needNeeds: "Scegli almeno un'esigenza di viaggio.",
+    needArrival: "Scegli dove arrivi.",
+    needTransfer: "Scegli un transfer.",
+    needStay: "Scegli un tipo di alloggio.",
+    needRooms: "Indica quante camere ti servono.",
+    needWishes: "Scegli almeno una preferenza di alloggio.",
+    needInterest: "Scegli almeno un interesse.",
+    needInterestOption: "Scegli almeno un'opzione per ogni interesse che hai aperto.",
+    needEvents: "Scegli almeno un evento.",
+    needArea: "Scegli almeno una zona della Sardegna.",
+    needMode: "Scegli come preferisci viaggiare.",
+    needTime: "Scegli una fascia oraria.",
+    needLevel: "Scegli un livello fisico.",
+    needLangs: "Scegli almeno una lingua della guida.",
+    needPace: "Scegli un ritmo di viaggio.",
+    needDiet: "Scegli almeno un'esigenza alimentare.",
+    needCuisine: "Scegli almeno una cucina.",
+    needAllergies: "Scrivi le allergie alimentari, oppure indica che non ne hai.",
+    needIncludes: "Scegli cosa comprende il budget.",
+    needOccasion: "Scegli un'occasione.",
+    needNotes: "Aggiungi una nota sul viaggio.",
     needName: "Aggiungi il nome.",
     needEmail: "Aggiungi un'email valida.",
+    needPhone: "Aggiungi un numero di telefono.",
+    needCountry: "Aggiungi il paese.",
+    needChannel: "Scegli come preferisci essere contattato.",
     needPrivacy: "Il consenso privacy è necessario per inviare.",
     thanks: "Grazie.",
     thanksSub: "Abbiamo la tua richiesta di viaggio.",
@@ -170,11 +224,25 @@ function stepsFor(kind: string): StepId[] {
   return kind === "experience" ? SINGLE : FULL;
 }
 
-function hasTiming(p: PlanState) {
-  if (p.flex === "fixed") return p.kind === "experience" ? Boolean(p.preferred) : Boolean(p.arrival && p.departure);
-  if (p.flex === "flex") return Boolean((p.preferred || p.month.trim()) && p.flexWindow);
-  if (p.flex === "idea") return Boolean(p.month.trim());
-  return false;
+const DRAFT_KEY = "sdt-plan-draft";
+const LIST_KEYS = ["childAges", "access", "wishes", "diets", "cuisine", "categories", "specs", "events", "areas", "bands", "langs", "includes"] as const;
+
+function readDraft(): { plan: PlanState; step: StepId } | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as { plan?: Partial<PlanState>; step?: StepId };
+    if (!data?.plan) return null;
+    const base = empty();
+    const plan = { ...base, ...data.plan };
+    for (const key of LIST_KEYS) if (!Array.isArray(plan[key])) plan[key] = base[key];
+    if (typeof plan.privacy !== "boolean") plan.privacy = false;
+    if (typeof plan.adults !== "number" || plan.adults < 1) plan.adults = base.adults;
+    const step = data.step && (FULL.includes(data.step) || SINGLE.includes(data.step)) ? data.step : "kind";
+    return { plan, step };
+  } catch {
+    return null;
+  }
 }
 
 export function PlanView() {
@@ -183,6 +251,8 @@ export function PlanView() {
   const wizardRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<PlanState>(empty);
   const [step, setStep] = useState<StepId>("kind");
+  const [hydrated, setHydrated] = useState(false);
+  const eventsOpenRef = useRef(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -284,9 +354,10 @@ export function PlanView() {
       window.visualViewport?.removeEventListener("resize", onResize);
       window.visualViewport?.removeEventListener("scroll", onResize);
     };
-  }, [barReady, step]);
+  }, [barReady, step, error]);
 
   useEffect(() => {
+    const draft = readDraft();
     const q = new URLSearchParams(window.location.search);
     const kind = q.get("kind") || "";
     const when = (q.get("when") || "").trim();
@@ -298,24 +369,33 @@ export function PlanView() {
     const dated = DATE.test(whenStart);
     const dates = dated
       ? kind === "experience"
-        ? { preferred: whenStart, flex: "fixed" }
+        ? { preferred: whenStart, flex: "fixed" as const, arrival: "", departure: "", nights: "" }
         : {
             arrival: whenStart,
             ...(DATE.test(whenEnd) ? { departure: whenEnd, nights: nightsBetween(whenStart, whenEnd) } : {}),
-            flex: "fixed",
+            flex: "fixed" as const,
           }
       : when
         ? { month: when }
         : {};
-    setPlan((current) => ({
-      ...current,
-      packageSlug: packageBySlug(packageSlug) ? packageSlug : current.packageSlug,
-      kind: known ? kind : current.kind,
+    const next = {
+      ...(draft?.plan ?? empty()),
+      packageSlug: packageBySlug(packageSlug) ? packageSlug : (draft?.plan.packageSlug ?? ""),
+      kind: known ? kind : (draft?.plan.kind ?? ""),
       ...dates,
-      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : current.adults,
-      budget: budget || current.budget,
-    }));
+      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (draft?.plan.adults ?? 2),
+      budget: budget || draft?.plan.budget || "",
+    };
+    setPlan(next);
+    const saved = draft?.step;
+    if (saved && stepsFor(next.kind).includes(saved)) setStep(saved);
+    setHydrated(true);
   }, []);
+
+  useEffect(() => {
+    if (!hydrated || sent) return;
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ plan, step })); } catch { /* ignore quota */ }
+  }, [plan, step, hydrated, sent]);
 
   useEffect(() => {
     setPlan((current) => current.language ? current : { ...current, language: lang });
@@ -353,16 +433,63 @@ export function PlanView() {
   const problem = (): string => {
     if (step === "kind" && !plan.kind) return t.needKind;
     if (step === "dates") {
-      if (plan.flex === "fixed" && plan.kind !== "experience" && plan.arrival && plan.departure && plan.departure < plan.arrival) return t.needDateOrder;
-      if (!hasTiming(plan)) return t.needDates;
+      if (!plan.flex) return t.needDateMode;
+      if (plan.flex === "fixed" && plan.kind !== "experience") {
+        if (plan.arrival && plan.departure && plan.departure < plan.arrival) return t.needDateOrder;
+        if (!plan.arrival || !plan.departure) return t.needDates;
+      } else if (plan.flex === "fixed" && !plan.preferred) return t.needDates;
+      else if (plan.flex === "flex") {
+        if (!plan.preferred) return t.needDates;
+        if (!plan.flexWindow) return t.needFlex;
+      } else if (plan.flex === "idea" && !plan.month.trim()) return t.needDates;
     }
     if (step === "travellers") {
       if (plan.adults < 1) return t.needPeople;
       if (plan.children > 0 && plan.childAges.slice(0, plan.children).some((age) => !age.trim())) return t.needAges;
+      if (!plan.group) return t.needGroup;
+      if (plan.access.length === 0) return t.needNeeds;
+    }
+    if (step === "arrival") {
+      if (!plan.arrivalPoint) return t.needArrival;
+      if (!plan.transfer) return t.needTransfer;
+    }
+    if (step === "stay") {
+      if (!plan.stay) return t.needStay;
+      if (plan.stay !== "none") {
+        if (!plan.rooms.trim()) return t.needRooms;
+        if (plan.wishes.length === 0) return t.needWishes;
+      }
+    }
+    if (step === "do") {
+      if (eventsOpenRef.current && plan.events.length === 0) return t.needEvents;
+      for (const id of plan.categories) {
+        const items = CATEGORIES.find((item) => item.id === id)?.items ?? [];
+        if (items.length && !items.some((item) => plan.specs.includes(item.id))) return t.needInterestOption;
+      }
+      if (plan.categories.length === 0 && !plan.blueZone && plan.events.length === 0) return t.needInterest;
+      if (plan.areas.length === 0) return t.needArea;
+    }
+    if (step === "how") {
+      if (!plan.mode) return t.needMode;
+      if (plan.bands.length === 0) return t.needTime;
+      if (!plan.level) return t.needLevel;
+      if (plan.langs.length === 0) return t.needLangs;
+      if (!plan.pace) return t.needPace;
+    }
+    if (step === "food") {
+      if (plan.diets.length === 0) return t.needDiet;
+      if (plan.cuisine.length === 0) return t.needCuisine;
+      if (!plan.allergies.trim()) return t.needAllergies;
     }
     if (step === "budget") {
+      if (plan.includes.length === 0) return t.needIncludes;
+      if (!plan.occasion) return t.needOccasion;
+      if (!plan.notes.trim()) return t.needNotes;
       if (!plan.name.trim()) return t.needName;
       if (!EMAIL.test(plan.email.trim())) return t.needEmail;
+      if (!plan.phone.trim()) return t.needPhone;
+      if (!plan.country.trim()) return t.needCountry;
+      if (!plan.channel) return t.needChannel;
       if (!plan.privacy) return t.needPrivacy;
     }
     return "";
@@ -410,6 +537,7 @@ export function PlanView() {
     setSending(true);
     try {
       await submitPlan(plan, lang);
+      try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       setSent(true);
     } finally {
       setSending(false);
@@ -456,7 +584,7 @@ export function PlanView() {
             const on = plan.kind === item.id;
             const photo = item.id === "holiday" ? "/destinations/north/ns-pelosa.webp" : item.id === "break" ? "/locations/castelsardo.jpg" : "/images/stock/experiences/kayak.jpg";
             return (
-              <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch({ kind: item.id })}>
+              <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch(item.id === plan.kind ? { kind: item.id } : { kind: item.id, arrival: "", departure: "", preferred: "", month: "", flex: "", flexWindow: "", nights: "" })}>
                 <img src={photo} alt="" />
                 <span className="py-kind-shade" aria-hidden="true" />
                 <LineIcon name={item.icon} />
@@ -480,7 +608,7 @@ export function PlanView() {
   } else if (step === "stay") {
     body = <StayStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "do") {
-    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} />;
+    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} eventsGate={(open) => { eventsOpenRef.current = open; }} />;
   } else if (step === "how") {
     body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "food") {
@@ -492,6 +620,7 @@ export function PlanView() {
   const last = flow[flow.length - 1] === step;
   const bar = (
     <div className="ct-bar py-bar">
+      {error ? <p className="py-bar-error" role="alert">{error}</p> : null}
       <div className="ct-bar-inner">
         <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
           <span className="inner"><span className="py-arr" aria-hidden="true">←</span>{t.back}</span>

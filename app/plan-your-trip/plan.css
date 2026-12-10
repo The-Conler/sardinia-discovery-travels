@@ -733,7 +733,8 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
   .py-field-box { position: relative; display: block; }
   .py-field-box svg { position: absolute; left: calc(12 * var(--pu, 1px)); top: 50%; width: calc(16 * var(--pu, 1px)); height: calc(16 * var(--pu, 1px)); transform: translateY(-50%); color: rgba(248, 244, 238, .7); pointer-events: none; }
   .py-field-box input { padding-left: calc(36 * var(--pu, 1px)); }
-  .py-page .ct-error { margin: calc(8 * var(--pu, 1px)) 0 0; color: #f3c2b4; font-size: calc(14 * var(--pu, 1px)); }
+  .py-page .ct-error { margin: calc(12 * var(--pu, 1px)) 0 0; color: #f3c2b4; font-size: calc(15 * var(--pu, 1px)); line-height: 1.4; }
+.py-page .ct-split-body > .ct-error { margin-top: calc(16 * var(--pu, 1px)); position: static; }
   .py-page .ct-thanks .button-02 .circle { display: none; }
   .py-page .ct-thanks .button-02 .inner { height: calc(46 * var(--pu, 1px)); border-radius: 999px; padding: 0 calc(22 * var(--pu, 1px)); background: #149aa3; color: #fff; }
   .py-sum-hero { font-size: calc(48 * var(--pu, 1px)); }
@@ -1443,14 +1444,23 @@ body:has(.site-menu-overlay.is-open) .ct-bar.py-bar { visibility: hidden; }
 .py-page .py-ages select {
   width: 100%;
   height: calc(40px / var(--site-zoom, 1));
-  padding: 0 calc(12px / var(--site-zoom, 1));
+  padding: 0 calc(36px / var(--site-zoom, 1)) 0 calc(12px / var(--site-zoom, 1));
   border-radius: 999px;
   border: 1px solid rgba(248, 244, 238, .2);
-  background: transparent;
+  background-color: #241f1d;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.2 6 6.2 11 1.2' fill='none' stroke='%23f8f4ee' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right calc(12px / var(--site-zoom, 1)) center;
+  background-size: calc(12px / var(--site-zoom, 1)) calc(8px / var(--site-zoom, 1));
   color: #f8f4ee;
+  color-scheme: dark;
+  -webkit-appearance: none;
+  appearance: none;
   font: inherit;
   font-size: calc(14px / var(--site-zoom, 1));
 }
+.py-page .py-ages select option,
+.py-page .py-ages select optgroup { background-color: #241f1d; color: #f8f4ee; }
 .py-page .py-who .py-pills {
   display: flex;
   flex-wrap: wrap;
@@ -2704,6 +2714,7 @@ body:has(.py-page) .travel-header.is-scrolled {
   }
   .py-page .py-date-panel h2 { margin: 0 0 calc(16px / var(--site-zoom, 1)); font-size: calc(26px / var(--site-zoom, 1)); font-weight: 600; }
   .py-page .py-date-fields { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12px / var(--site-zoom, 1)); }
+.py-page .py-date-fields > .is-span { grid-column: 1 / -1; }
   .py-page .py-date-fields > div { display: flex; flex-direction: column; gap: calc(6px / var(--site-zoom, 1)); min-width: 0; }
   .py-page .py-date-fields span,
   .py-page .py-date-label { color: rgba(248, 244, 238, .62); font-size: calc(13px / var(--site-zoom, 1)); }
@@ -2924,12 +2935,14 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-do .py-photos { grid-template-columns: repeat(30, minmax(0, 1fr)) !important; }
   .py-page .py-do .py-photo:nth-child(-n + 6) { grid-column: span 5 !important; }
   .py-page .py-do .py-photo:nth-child(n + 7) { grid-column: span 6 !important; }
+  .py-page .py-do { padding-bottom: calc(80px / var(--site-zoom, 1)); }
   .py-page .py-do-personal {
     margin-top: calc(16px / var(--site-zoom, 1));
     padding: calc(16px / var(--site-zoom, 1)) calc(18px / var(--site-zoom, 1)) calc(14px / var(--site-zoom, 1));
     border: 1px solid rgba(248, 244, 238, .12);
     border-radius: calc(18px / var(--site-zoom, 1));
     background: #262321;
+    scroll-margin-bottom: calc(120px / var(--site-zoom, 1));
   }
   .py-page .py-do-personal.is-open > .py-group:first-child { display: flex; align-items: center; gap: calc(10px / var(--site-zoom, 1)); }
   .py-page .py-do-personal.is-open > .py-group:first-child::before {
@@ -3331,7 +3344,7 @@ body:has(.py-page) .travel-header.is-scrolled {
     border-radius: 0;
     background: transparent;
   }
-  .py-page .py-bcard-contact .py-check em { font-style: normal; text-decoration: underline; text-underline-offset: 2px; }
+  .py-page .py-bcard-contact .py-check em { font-style: normal; text-decoration: none; }
 }
 @media (max-width: 1023px) {
   .py-page .py-budget-grid,
@@ -3364,7 +3377,7 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-bcard-contact .py-fields { display: grid; grid-template-columns: 1fr; }
   .py-page .py-bcard .py-notes { min-height: 64px; height: auto; }
   .py-page .py-bcard-contact .py-check { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(248, 244, 238, .12); background: transparent; }
-  .py-page .py-bcard-contact .py-check em { font-style: normal; text-decoration: underline; }
+  .py-page .py-bcard-contact .py-check em { font-style: normal; text-decoration: none; }
 }
 
 /* Shared title and progress. Lengths are visual pixels. */

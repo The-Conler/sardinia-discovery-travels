@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { EVENTS } from "../events/events";
 import {
@@ -73,9 +73,7 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
     patch(next);
   };
   const nights = nightsBetween(plan.arrival, plan.departure);
-  const duration = nights
-    ? (it ? `${nights} notti · ${Number(nights) + 1} giorni` : `${nights} nights · ${Number(nights) + 1} days`)
-    : "";
+  const duration = nights === "" ? "" : stayLength(Number(nights), it);
   const cards = [
     { id: "fixed", title: it ? "Date fisse" : "Fixed dates", text: it ? "Ho già una data precisa." : "I already have a precise date." },
     { id: "flex", title: it ? "Date flessibili" : "Flexible dates", text: it ? "Posso anticipare o posticipare." : "I can move it earlier or later." },
@@ -107,18 +105,35 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
             <div className="py-date-panel">
               <h2>{it ? "Seleziona le date" : "Select your dates"}</h2>
               <div className="py-date-fields">
-                <div>
-                  <span>{it ? "Da" : "From"}</span>
-                  <strong>{(plan.flex === "fixed" && !single ? formatDay(plan.arrival, lang) : formatDay(plan.preferred, lang)) || none}</strong>
-                </div>
-                <div>
-                  <span>{it ? "A" : "To"}</span>
-                  <strong>{plan.flex === "fixed" && !single ? (formatDay(plan.departure, lang) || none) : none}</strong>
-                </div>
+                {plan.flex === "fixed" && !single ? <>
+                  <div>
+                    <span>{it ? "Da" : "From"}</span>
+                    <strong>{formatDay(plan.arrival, lang) || none}</strong>
+                  </div>
+                  <div>
+                    <span>{it ? "A" : "To"}</span>
+                    <strong>{formatDay(plan.departure, lang) || none}</strong>
+                  </div>
+                </> : plan.flex === "idea" ? (
+                  <div className="is-span">
+                    <span>{it ? "Mese" : "Month"}</span>
+                    <strong>{formatMonths(plan.month, lang) || none}</strong>
+                  </div>
+                ) : (
+                  <div className="is-span">
+                    <span>{it ? "Data" : "Date"}</span>
+                    <strong>{formatDay(plan.preferred, lang) || none}</strong>
+                  </div>
+                )}
               </div>
-              <p className="py-date-label">{it ? "Durata" : "Duration"}</p>
-              <p className={`py-date-pill${duration ? " is-on" : ""}`}>{duration || (it ? "Scegli le date" : "Choose your dates")}</p>
-              {plan.flex === "idea" ? <p className="py-date-period">{formatMonths(plan.month, lang) || (it ? "Nessun mese scelto" : "No month chosen")}</p> : null}
+              <p className="py-date-label">{plan.flex === "fixed" && !single ? (it ? "Durata" : "Duration") : plan.flex === "idea" ? (it ? "Periodo" : "Period") : (it ? "Data scelta" : "Chosen date")}</p>
+              <p className={`py-date-pill${(plan.flex === "fixed" && !single ? duration : plan.flex === "idea" ? formatMonths(plan.month, lang) : formatDay(plan.preferred, lang)) ? " is-on" : ""}`}>
+                {plan.flex === "fixed" && !single
+                  ? (duration || (it ? "Scegli le date" : "Choose your dates"))
+                  : plan.flex === "idea"
+                    ? (formatMonths(plan.month, lang) || (it ? "Scegli un mese" : "Choose a month"))
+                    : (formatDay(plan.preferred, lang) || (it ? "Scegli una data" : "Choose a date"))}
+              </p>
               {plan.flex === "flex" && plan.flexWindow ? <p className="py-date-period">{label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang)}</p> : null}
               <p className="py-date-note">{it ? "Useremo questo periodo per proporti un'esperienza adatta." : "We'll use this to suggest an experience that suits your preferred period."}</p>
             </div>
@@ -128,6 +143,14 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
       side={null}
     />
   );
+}
+
+function stayLength(nights: number, it: boolean) {
+  if (!Number.isFinite(nights) || nights <= 0) return it ? "1 giorno" : "1 day";
+  const days = nights + 1;
+  const nightWord = it ? (nights === 1 ? "notte" : "notti") : (nights === 1 ? "night" : "nights");
+  const dayWord = it ? (days === 1 ? "giorno" : "giorni") : (days === 1 ? "day" : "days");
+  return `${nights} ${nightWord} · ${days} ${dayWord}`;
 }
 
 function DateIcon({ name }: { name: "calendar" | "compass" }) {
@@ -174,7 +197,7 @@ function suggestGroup(plan: PlanState) {
 
 export function TravellersStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
-  useEffect(() => {
+  useLayoutEffect(() => {
     const next = suggestGroup(plan);
     if (next !== plan.group) patch({ group: next });
   }, [plan.adults, plan.children, plan.older]);
@@ -382,12 +405,23 @@ function doOptions(id: string) {
   return CATEGORIES.find((item) => item.id === id)?.items ?? [];
 }
 
-export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
+export function DoStep({ lang, plan, patch, toggle, toggleCategory, eventsGate }: {
   lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle; toggleCategory: (id: string) => void;
+  eventsGate?: (open: boolean) => void;
 }) {
   const it = lang === "it";
   const [eventsOpen, setEventsOpen] = useState(plan.events.length > 0);
   const [open, setOpen] = useState("");
+  const personalRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { eventsGate?.(eventsOpen); }, [eventsGate, eventsOpen]);
+  useEffect(() => {
+    if (!open) return;
+    const node = personalRef.current;
+    const scroller = node?.closest(".ct-wizard");
+    if (!node || !scroller) return;
+    const top = node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    scroller.scrollTo({ top: Math.max(0, top - 12) });
+  }, [open]);
   const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
   const onCard = (id: string) => {
     if (selected(id)) {
@@ -444,7 +478,7 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory }: {
             return <PhotoCard key={card.id} className={card.id === "events" ? "is-span" : undefined} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
           })}
         </div>
-        <div className={`py-do-personal${open && openOptions.length > 0 && openOptions.length <= 12 ? " is-open" : ""}`}>
+        <div ref={personalRef} className={`py-do-personal${open && openOptions.length > 0 && openOptions.length <= 12 ? " is-open" : ""}`}>
           {open && openOptions.length > 0 && openOptions.length <= 12 && <>
             <GroupLabel>{doName(open, lang)}</GroupLabel>
             <p className="py-food-hint">{it ? "Scegli le esperienze che ti interessano." : "Choose the experiences that interest you."}</p>
@@ -777,7 +811,7 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               <label className="py-field"><span>{it ? "Nome" : "Name"}</span><span className="py-field-box"><BudgetIcon id="name" /><input autoComplete="name" placeholder={it ? "Il tuo nome e cognome" : "Your full name"} value={plan.name} onChange={(e) => patch({ name: e.target.value })} /></span></label>
               <label className="py-field"><span>Email</span><span className="py-field-box"><BudgetIcon id="email" /><input type="email" autoComplete="email" placeholder={it ? "Il tuo indirizzo email" : "Your email address"} value={plan.email} onChange={(e) => patch({ email: e.target.value })} /></span></label>
               <label className="py-field"><span>{it ? "Telefono / WhatsApp" : "Phone / WhatsApp"}</span><span className="py-field-box"><BudgetIcon id="phone" /><input type="tel" autoComplete="tel" placeholder={it ? "Il tuo numero di telefono" : "Your phone number"} value={plan.phone} onChange={(e) => patch({ phone: e.target.value })} /></span></label>
-              <label className="py-field"><span>{it ? "Paese" : "Country"}</span><span className="py-field-box"><BudgetIcon id="country" /><input autoComplete="country-name" placeholder={it ? "Seleziona il paese" : "Select your country"} value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></span></label>
+              <label className="py-field"><span>{it ? "Paese" : "Country"}</span><span className="py-field-box"><BudgetIcon id="country" /><input autoComplete="country-name" placeholder={it ? "Il tuo paese" : "Your country"} value={plan.country} onChange={(e) => patch({ country: e.target.value })} /></span></label>
             </div>
             <GroupLabel>{it ? "Canale di contatto preferito" : "Preferred contact channel"}</GroupLabel>
             <div className="py-cards py-budget-channels">
