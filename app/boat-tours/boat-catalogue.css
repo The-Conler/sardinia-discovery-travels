@@ -4,30 +4,39 @@
   padding: 8px clamp(24px, calc(5 * var(--vw)), 80px) 96px;
 }
 .bc-filters {
+  container-type: inline-size;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
   margin: 0 0 20px;
+  font-size: 16px;
 }
 .bc-drop {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.5em;
   box-sizing: border-box;
-  width: 210px;
+  width: 100%;
   height: 44px;
-  padding: 0 14px;
+  padding: 0 0.9em;
   border: 1px solid #3d3a36;
   border-radius: 999px;
   background: transparent;
   color: #f5f2eb;
+  font-size: 1em;
 }
-.bc-drop svg { flex: none; color: #f5f2eb; }
+/* Side by side only when both full labels fit. Otherwise each one is the full row. */
+@container (min-width: 34em) {
+  .bc-drop { width: 16.5em; }
+}
+.bc-drop svg { flex: none; width: 1em; height: 1em; color: #f5f2eb; }
 .bc-drop select {
   color-scheme: dark;
   appearance: none;
   -webkit-appearance: none;
+  flex: 1 1 auto;
   width: 100%;
   min-width: 0;
   height: 100%;
@@ -37,7 +46,8 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 15px;
+  font-size: 1em;
+  line-height: 1;
   cursor: pointer;
 }
 .bc-drop select:focus-visible,
@@ -115,7 +125,6 @@
 .bc-actions button.is-on svg { fill: currentColor; }
 .bc-body h3 {
   margin: 0;
-  min-height: 2.4em;
   color: #f5f2eb;
   font-size: 22px;
   font-weight: 650;
@@ -125,7 +134,6 @@
 .bc-desc {
   display: -webkit-box;
   margin: 0;
-  min-height: 2.8em;
   overflow: hidden;
   color: #b7b3ac;
   font-size: 15px;
@@ -208,9 +216,11 @@
 }
 @media (max-width: 700px) {
   .bc-catalogue { padding: 8px 16px 72px; }
-  .bc-filters { justify-content: stretch; }
-  .bc-drop { flex: 1 1 0; width: auto; min-width: 0; }
   .bc-grid { grid-template-columns: 1fr; }
   .bc-body h3 { font-size: 22px; }
-  .bc-desc, .bc-drop select, .bc-included li, .bc-depart strong { font-size: 16px; }
+  .bc-desc, .bc-included li, .bc-depart strong { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .bc-filters { font-size: 28px; }
+  .bc-drop { height: 80px; border-width: 2px; }
 }
