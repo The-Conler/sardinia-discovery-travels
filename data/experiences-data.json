@@ -580,6 +580,18 @@
             }
           },
           {
+            "src": "/partner-form/img/demo-food-pasta.jpg",
+            "alt": {
+              "en": "A pan of pasta, used here as a stand-in for the onboard lunch",
+              "it": "Una padella di pasta, usata qui come immagine provvisoria del pranzo a bordo"
+            },
+            "stock": true,
+            "caption": {
+              "en": "Taste Sardinia.",
+              "it": "Assaggia la Sardegna."
+            }
+          },
+          {
             "src": "/experiences/boat-maddalena-1.webp",
             "alt": {
               "en": "Islands and a pale beach in the La Maddalena archipelago",
@@ -678,9 +690,17 @@
           "en": "Other specific dietary requirements cannot be accommodated; bring your own packed lunch if needed.",
           "it": "Altre esigenze alimentari specifiche non possono essere accolte; porta un pranzo al sacco se ti serve."
         },
+        "tasteImage": {
+          "src": "/partner-form/img/demo-food-pasta.jpg",
+          "alt": {
+            "en": "A pan of pasta, used here as a stand-in for the onboard lunch",
+            "it": "Una padella di pasta, usata qui come immagine provvisoria del pranzo a bordo"
+          },
+          "stock": true
+        },
         "tasteMore": {
-          "en": "Beer, fruit and local products are also served. Other specific dietary requirements cannot be accommodated; bring your own packed lunch if needed.",
-          "it": "Sono serviti anche birra, frutta e prodotti locali. Altre esigenze alimentari specifiche non possono essere accolte; porta un pranzo al sacco se ti serve."
+          "en": "Beer, fruit and local products are also served.",
+          "it": "Sono serviti anche birra, frutta e prodotti locali."
         },
         "inclusions": [
           {

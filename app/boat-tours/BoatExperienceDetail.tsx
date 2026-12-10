@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { cardsForRegion, regionIds } from "../destinations/experienceCatalog";
@@ -37,6 +37,7 @@ type Detail = {
   tasteDiet?: string;
   tasteLimit?: string;
   tasteMore?: string;
+  tasteImage?: Shot;
   inclusions?: { icon?: string; label?: string }[];
   boatTitle?: string;
   boatName?: string;
@@ -142,6 +143,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [light, setLight] = useState<number | null>(null);
   const [book, setBook] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [barOn, setBarOn] = useState(true);
+  const statsRef = useRef<HTMLUListElement>(null);
   const [date, setDate] = useState("");
   const [departure, setDeparture] = useState(detail?.departures?.[0] || "");
   const [adults, setAdults] = useState(2);
@@ -150,6 +153,24 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [exclusive, setExclusive] = useState(false);
 
   useEffect(() => { setFavs(readFavs()); setMounted(true); }, []);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 700px)");
+    const update = () => {
+      if (!mq.matches) { setBarOn(true); return; }
+      const row = statsRef.current;
+      if (!row) { setBarOn(true); return; }
+      setBarOn(row.getBoundingClientRect().bottom <= window.innerHeight - 110);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    mq.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      mq.removeEventListener("change", update);
+    };
+  }, []);
   useEffect(() => { setDeparture(detail?.departures?.[0] || ""); }, [detail?.departures]);
 
   const shots = detail?.gallery?.filter((shot) => shot.src) || (card?.gallery || []).map((src) => ({ src, alt: card?.title || "", stock: false }));
@@ -282,7 +303,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {stats.length ? (
-        <ul className="xd-stats">
+        <ul className="xd-stats" ref={statsRef}>
           {stats.map((item) => (
             <li key={item.label}><Icon name={item.icon} /><strong>{item.value}</strong><span>{item.label}</span></li>
           ))}
@@ -331,13 +352,21 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
       {detail?.tasteText ? (
         <section className="xd-block xd-taste">
-          <div>
-            {detail.tasteTitle ? <h2>{detail.tasteTitle}</h2> : null}
-            <p className="xd-prose">{detail.tasteText}</p>
-            {detail.tasteDiet ? <p className="xd-diet"><Icon name="leaf" size={16} />{detail.tasteDiet}</p> : null}
-            {detail.tasteLimit ? <p className="xd-note">{detail.tasteLimit}</p> : null}
-            {detail.tasteMore ? <button type="button" className="xd-more" aria-expanded={!!more.taste} onClick={() => setMore((current) => ({ ...current, taste: !current.taste }))}>{more.taste ? t.less : t.more}</button> : null}
-            {more.taste && detail.tasteMore ? <p className="xd-prose">{detail.tasteMore}</p> : null}
+          <div className="xd-split">
+            {detail.tasteImage?.src ? (
+              <div className="xd-boat-photo">
+                <img src={detail.tasteImage.src} alt={detail.tasteImage.alt || ""} />
+                {detail.tasteImage.stock ? <StockLabel /> : null}
+              </div>
+            ) : null}
+            <div>
+              {detail.tasteTitle ? <h2>{detail.tasteTitle}</h2> : null}
+              <p className="xd-prose">{detail.tasteText}</p>
+              {detail.tasteDiet ? <p className="xd-diet"><Icon name="leaf" size={16} />{detail.tasteDiet}</p> : null}
+              {detail.tasteLimit ? <p className="xd-note">{detail.tasteLimit}</p> : null}
+              {detail.tasteMore ? <button type="button" className="xd-more" aria-expanded={!!more.taste} onClick={() => setMore((current) => ({ ...current, taste: !current.taste }))}>{more.taste ? t.less : t.more}</button> : null}
+              {more.taste && detail.tasteMore ? <p className="xd-prose">{detail.tasteMore}</p> : null}
+            </div>
           </div>
         </section>
       ) : null}
@@ -432,7 +461,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
                     <>
                       <p>{detail?.meetingAddress || factValue(card, /meeting|incontro/i)}</p>
                       {detail?.meetingTime ? <p>{detail.meetingTime}</p> : null}
-                      {detail?.meetingQuery ? <a className="xd-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directions}</a> : null}
+                      {detail?.meetingQuery ? (
+                        <>
+                          <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+                          <a className="xd-more" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directions}</a>
+                        </>
+                      ) : null}
                     </>
                   ) : null}
                   {item.id === "useful" && detail?.useful ? (
@@ -449,7 +483,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       </section>
 
       {mounted && detail?.fromPrice ? createPortal(
-        <div className="xd-bar">
+        <div className={`xd-bar${barOn ? " is-on" : ""}`}>
           <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
           <button type="button" onClick={() => setBook(true)}>{t.check} <Icon name="arrow-right" size={18} /></button>
         </div>,
@@ -459,12 +493,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       {mounted && light != null && lightShots[light] ? createPortal(
         <div className="xd-light" role="dialog" aria-modal="true" aria-label={t.view}>
           <button type="button" className="xd-light-x" aria-label={t.close} onClick={() => setLight(null)}><Icon name="x" /></button>
-          <button type="button" aria-label={t.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length)}><Icon name="arrow-left" /></button>
+          <button type="button" className="xd-side is-prev" aria-label={t.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length)}><Icon name="arrow-left" /></button>
           <figure>
             <img src={lightShots[light].src} alt={lightShots[light].alt || ""} />
             {lightShots[light].stock ? <StockLabel /> : null}
           </figure>
-          <button type="button" aria-label={t.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % lightShots.length)}><Icon name="arrow-right" /></button>
+          <button type="button" className="xd-side is-next" aria-label={t.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % lightShots.length)}><Icon name="arrow-right" /></button>
         </div>,
         document.body,
       ) : null}
