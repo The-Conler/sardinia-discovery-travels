@@ -25,6 +25,7 @@ type Detail = {
   fromPrice?: number;
   priceBasis?: "person" | "exclusive";
   priceLine?: string;
+  sourceUrl?: string;
   departures?: string[];
   gallery?: Shot[];
   introTitle?: string;
@@ -574,11 +575,13 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail.boatMore}</div></div></div>
             </article>
           ) : null}
-          <article className="disclosure-item">
-            <input className="disclosure-toggle" id={`xd-${slug}-reviews`} type="checkbox" />
-            <label className="disclosure-question" htmlFor={`xd-${slug}-reviews`}><Icon name="message" />{it ? "Recensioni" : "Reviews"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-            <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail?.reviewsEmpty || (it ? "Non ci sono recensioni al momento." : "No reviews are currently available.")}</div></div></div>
-          </article>
+          {detail?.reviewsEmpty || !detail?.sourceUrl ? (
+            <article className="disclosure-item">
+              <input className="disclosure-toggle" id={`xd-${slug}-reviews`} type="checkbox" />
+              <label className="disclosure-question" htmlFor={`xd-${slug}-reviews`}><Icon name="message" />{it ? "Recensioni" : "Reviews"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
+              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail?.reviewsEmpty || (it ? "Non ci sono recensioni al momento." : "No reviews are currently available.")}</div></div></div>
+            </article>
+          ) : null}
         </div>
       </section>
 

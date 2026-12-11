@@ -12,7 +12,8 @@ type Tour = {
   slug: string;
   sourceUrl: string;
   title: string;
-  cardSummary?: { summary?: string | null } | null;
+  cardSummary?: { summary?: string | null; categoryLabel?: string | null } | null;
+  categories?: string[] | null;
   coordinates?: { lat?: number | null; lng?: number | null } | null;
   descriptionText?: string | null;
   programSections?: Record<string, string> | null;
@@ -42,7 +43,7 @@ type Tour = {
   maxParticipants?: number | null;
 };
 
-const batch = (index as { slug: string }[]).slice(0, 10).map((row) => {
+const batch = (index as { slug: string }[]).slice(0, 15).map((row) => {
   const tour = (records as Tour[]).find((item) => item.slug === row.slug);
   if (!tour) throw new Error(`Missing boat tour record ${row.slug}`);
   return tour;
@@ -78,10 +79,14 @@ function portsFrom(itinerary: string, lang: Lang) {
   const found: string[] = [];
   for (const line of bullets(itinerary)) {
     const match = lang === "it"
-      ? (line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle(?:\s+ore)?\b/i) || line.match(/^Partenza\s+dal\s+(.+?)\s+ore\b/i))
+      ? (line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle(?:\s+ore)?\b/i)
+        || line.match(/^Partenza\s+dal\s+(.+?)\s+ore\b/i)
+        || line.match(/^Partenza\s+da\s+(.+?)\s+ore\b/i)
+        || line.match(/^Imbarco\s+da\s+(.+?)\s+alle(?:\s+ore)?\b/i))
       : line.match(/^Departure from\s+(.+?)\s+at\s+/i);
     if (!match) continue;
-    const name = /maddalena/i.test(match[1]) ? "La Maddalena" : match[1].trim();
+    const raw = match[1].trim().replace(/[,\s]+$/, "");
+    const name = /maddalena/i.test(raw) ? "La Maddalena" : raw;
     if (!found.includes(name)) found.push(name);
   }
   if (!found.length) {
@@ -116,6 +121,16 @@ function specTiles(specs: string, lang: Lang) {
   if (cabins) tiles.push({ label: lang === "it" ? `${cabins[1]} cabine` : `${cabins[1]} cabins` });
   if (/doccia esterna|outdoor shower/i.test(specs)) tiles.push({ label: lang === "it" ? "Doccia esterna" : "Outdoor shower" });
   return tiles;
+}
+
+type BoatFilter = "Catamaran" | "Sailboat" | "RIB" | "Motorboat";
+
+function boatKind(tour: Tour, lang: Lang): { word: string; filter: BoatFilter } {
+  const label = `${tour.categories?.[0] || ""} ${tour.cardSummary?.categoryLabel || ""}`.toLowerCase();
+  if (/gommone|\brib\b/.test(label)) return { word: lang === "it" ? "Gommone" : "RIB", filter: "RIB" };
+  if (/motore|motor/.test(label)) return { word: lang === "it" ? "Barca a motore" : "Motorboat", filter: "Motorboat" };
+  if (/vela|sail/.test(label)) return { word: lang === "it" ? "Barca a vela" : "Sailboat", filter: "Sailboat" };
+  return { word: lang === "it" ? "Catamarano" : "Catamaran", filter: "Catamaran" };
 }
 
 function collectionOf(specs: string) {
@@ -231,7 +246,7 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
   if (!tour) return null;
   const copy = copyOf(tour, lang);
   const collection = collectionOf(copy.boat.specs);
-  const boatWord = lang === "it" ? "Catamarano" : "Catamaran";
+  const boatWord = boatKind(tour, lang).word;
   const min = tour.minParticipants;
   const max = tour.maxParticipants;
   const participants = min != null && max != null ? `${min}–${max}` : min != null ? String(min) : max != null ? String(max) : "";
@@ -354,7 +369,7 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       image: photo?.largestWebp || "",
       imageSrcSet: photo?.srcset || undefined,
       href: `/boat-tours/${tour.slug}`,
-      boats: ["Catamaran"],
+      boats: [boatKind(tour, lang).filter],
       departure: detail?.departure || "",
       locations: detail?.departures || [],
       duration: detail?.duration || "",
