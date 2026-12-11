@@ -463,14 +463,18 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
-      {inclusions.length ? (
+      {(inclusions.length || notIncludedText) ? (
         <section className="xd-section">
-          <h2>{t.included}.</h2>
-          <div className="xd-simple-grid xd-tiles">
-            {inclusions.map((item) => (
-              <div className="xd-simple-item xd-tile" key={item.label}><Icon name={(item.icon as IconName) || "anchor"} /><strong>{item.label}</strong></div>
-            ))}
-          </div>
+          {inclusions.length ? (
+            <>
+              <h2>{t.included}.</h2>
+              <div className="xd-simple-grid xd-tiles">
+                {inclusions.map((item) => (
+                  <div className="xd-simple-item xd-tile" key={item.label}><Icon name={(item.icon as IconName) || "anchor"} /><strong>{item.label}</strong></div>
+                ))}
+              </div>
+            </>
+          ) : null}
           {notIncludedText ? <div className="xd-excluded"><strong>{t.notIncluded}</strong><p>{notIncludedText.replace(/^Not included:\s*|^Non incluso:\s*/i, "")}</p></div> : null}
         </section>
       ) : null}

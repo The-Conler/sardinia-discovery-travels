@@ -43,7 +43,7 @@ type Tour = {
   maxParticipants?: number | null;
 };
 
-const batch = (index as { slug: string }[]).slice(0, 20).map((row) => {
+const batch = (index as { slug: string }[]).slice(0, 23).map((row) => {
   const tour = (records as Tour[]).find((item) => item.slug === row.slug);
   if (!tour) throw new Error(`Missing boat tour record ${row.slug}`);
   return tour;
@@ -70,13 +70,19 @@ function proseAfterBullets(text: string) {
 }
 
 function englishBlocks(text: string) {
-  const parts = (`\n${text}`).split(/\n(?=Itinerary\n|Aperitif & Lunch\n|Boat Specifications\n)/);
+  const parts = (`\n${text}`).split(/\n(?=Itinerary\n|Aperitif & Lunch\n|On Board Experience\n|Boat Specifications\n)/);
   const out: Record<string, string> = {};
   for (const part of parts) {
-    const match = part.match(/^(Itinerary|Aperitif & Lunch|Boat Specifications)\s*\n([\s\S]*)$/);
+    const match = part.match(/^(Itinerary|Aperitif & Lunch|On Board Experience|Boat Specifications)\s*\n([\s\S]*)$/);
     if (match) out[match[1]] = match[2].trim();
   }
   return out;
+}
+
+function notIncluded(text: string) {
+  const items = bullets(text);
+  const extra = text.split("\n").map((line) => line.trim()).filter((line) => line && !/^[-•]/.test(line) && !/^(mandatory extras:?|fuel not included:?|it does not include)$/i.test(line));
+  return [...extra, ...items];
 }
 
 function portsFrom(itinerary: string, lang: Lang) {
@@ -131,7 +137,7 @@ function specTiles(specs: string, lang: Lang) {
 type BoatFilter = "Catamaran" | "Sailboat" | "RIB" | "Motorboat";
 
 function boatKind(tour: Tour, lang: Lang): { word: string; filter: BoatFilter } {
-  const label = `${tour.categories?.[0] || ""} ${tour.cardSummary?.categoryLabel || ""}`.toLowerCase();
+  const label = `${tour.categories?.[0] || ""} ${tour.cardSummary?.categoryLabel || ""} ${tour.title} ${tour.english?.title || ""}`.toLowerCase();
   if (/gommone|\brib\b/.test(label)) return { word: lang === "it" ? "Gommone" : "RIB", filter: "RIB" };
   if (/motore|motor/.test(label)) return { word: lang === "it" ? "Barca a motore" : "Motorboat", filter: "Motorboat" };
   if (/vela|sail/.test(label)) return { word: lang === "it" ? "Barca a vela" : "Sailboat", filter: "Sailboat" };
@@ -214,13 +220,16 @@ function copyOf(tour: Tour, lang: Lang) {
   return {
     title: lang === "it" ? tour.title : clean(tour.english?.title) || tour.title,
     lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
-    description: lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
+    description: [
+      lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
+      lang === "it" ? clean(tour.programSections?.["Esperienza a bordo"]) : clean(blocks["On Board Experience"]),
+    ].filter(Boolean).join("\n\n"),
     itinerary,
     ports: portsFrom(itinerary, lang),
     lunch: splitLunch(lunch),
     boat: splitBoat(boat),
     inclusions: lang === "it" ? (tour.inclusions || []).filter(Boolean) : bullets(en["What's included"] || ""),
-    exclusions: lang === "it" ? (tour.exclusions || []).filter(Boolean) : bullets(en["What's not included"] || ""),
+    exclusions: lang === "it" ? (tour.exclusions || []).filter(Boolean) : notIncluded(en["What's not included"] || ""),
     bring: lang === "it" ? (tour.whatToBring || []).filter(Boolean) : bullets(en["What to bring"] || ""),
     recommended: lang === "it" ? (tour.recommendedFor || []).filter(Boolean) : bullets(en["Recommended to"] || ""),
     meeting: clean(lang === "it" ? (tour.meetingPoint || detail("Luogo di ritrovo")) : (en["Meeting point"] || detail("Meeting point") || tour.meetingPoint)),
@@ -231,6 +240,7 @@ function copyOf(tour: Tour, lang: Lang) {
     pets: detail("Animali") || detail("Pets"),
     reductions: detail("Riduzioni") || detail("Reductions"),
     minimumAge: detail("Età minima") || detail("Minimum age"),
+    maximumAge: detail("Età massima") || detail("Maximum age"),
     meetingTime: detail("Orario di ritrovo") || detail("Meeting time") || clean(tour.meetingTime),
     min: numbered(detail("Min Partecipanti") || detail("Min Participants")),
     max: numbered(detail("Max Partecipanti") || detail("Max Participants")),
@@ -270,6 +280,7 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
     participants ? { label: lang === "it" ? "Partecipanti" : "Participants", value: participants } : null,
     copy.reductions ? { label: lang === "it" ? "Riduzioni" : "Reductions", value: copy.reductions } : null,
     copy.minimumAge ? { label: "Età minima", value: copy.minimumAge } : null,
+    copy.maximumAge ? { label: "Età massima", value: copy.maximumAge } : null,
     copy.pets ? { label: lang === "it" ? "Animali" : "Pets", value: copy.pets } : null,
     copy.recommended.length ? { label: lang === "it" ? "Consigliato" : "Recommended", value: copy.recommended.join(", ") } : null,
     copy.languages ? { label: lang === "it" ? "Lingue" : "Languages", value: copy.languages } : null,
