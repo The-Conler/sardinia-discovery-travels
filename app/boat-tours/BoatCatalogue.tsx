@@ -108,16 +108,38 @@ function Icon({ name }: { name: IconName }) {
   return <svg {...common}><path d="M3 17h18l-3 4H6zM12 3v14M12 4 4 14h8m2-8 5 8h-5" /></svg>;
 }
 
-export function BoatCatalogue() {
+export type BoatSearch = { id: number; port: string; destination: string };
+
+function covers(card: CatalogueCard, destination: string) {
+  if (destination === "all") return true;
+  const blob = `${card.title} ${card.description} ${card.departure} ${card.locations.join(" ")}`;
+  if (destination === "corsica") return /corsica|lavezzi|bonifacio/i.test(blob);
+  if (destination === "tavolara") return /tavolara|molara|capo coda/i.test(blob);
+  return !/corsica|lavezzi|bonifacio|tavolara|molara|capo coda/i.test(blob);
+}
+
+function matchesPort(card: CatalogueCard, port: string) {
+  if (port === "all") return true;
+  const needle = port.toLowerCase();
+  return [card.departure, ...card.locations].some((name) => name.toLowerCase().includes(needle));
+}
+
+export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   const lang = useSiteLang();
   const it = lang === "it";
   const basket = useBasket();
   const inBasket = new Set(basket.map((line) => line.id));
   const [boat, setBoat] = useState<"all" | BoatType>("all");
   const [place, setPlace] = useState("all");
+  const [destination, setDestination] = useState("all");
   const [favs, setFavs] = useState<string[]>([]);
 
   useEffect(() => { setFavs(readFavs()); }, []);
+  useEffect(() => {
+    if (!search) return;
+    setPlace(search.port);
+    setDestination(search.destination);
+  }, [search]);
 
   const cards = useMemo(() => {
     const current = cardsForRegion("north", lang).flatMap((card): CatalogueCard[] => {
@@ -145,13 +167,14 @@ export function BoatCatalogue() {
   const locations = useMemo(() => {
     const names = new Set<string>();
     for (const card of cards) for (const name of card.locations) names.add(name);
+    if (place !== "all" && ![...names].some((name) => name.toLowerCase() === place.toLowerCase())) names.add(place);
     return [...names];
-  }, [cards]);
+  }, [cards, place]);
 
   const visible = cards.filter((card) => {
     const boatOk = boat === "all" || card.boats.includes(boat);
-    const placeOk = place === "all" || card.locations.some((name) => name.toLowerCase() === place.toLowerCase());
-    return boatOk && placeOk;
+    const placeOk = place === "all" || card.locations.some((name) => name.toLowerCase() === place.toLowerCase() || name.toLowerCase().includes(place.toLowerCase()));
+    return boatOk && placeOk && covers(card, destination);
   });
 
   const toggleFav = (id: string) => {
@@ -171,7 +194,7 @@ export function BoatCatalogue() {
   };
 
   return (
-    <section className="bc-catalogue" aria-label={it ? "Esperienze in barca" : "Boat tour experiences"}>
+    <section className="bc-catalogue" id="catalogue" aria-label={it ? "Esperienze in barca" : "Boat tour experiences"}>
       <div className="filters">
         <label className="filter">
           <Icon name="boat" />

@@ -1,6 +1,7 @@
 /* Values copied from the boat-catalogue reference. Desktop site zoom is cancelled
    on this section so those pixels match the reference at the same viewport. */
 .bc-catalogue {
+  scroll-margin-top: 120px;
   box-sizing: border-box;
   background: #201e1c;
   color: #f5f2eb;

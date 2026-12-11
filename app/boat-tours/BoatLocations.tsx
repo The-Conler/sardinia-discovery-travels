@@ -94,7 +94,13 @@ export function BoatLocations() {
 
         <div className="boat-loc-copy" key={slide.name}>
           <p>{slide.text}</p>
-          <a className="button-02 button-02--teal" href="#book"><span className="inner">Discover the tour</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+          <a className="button-02 button-02--teal" href="#catalogue" onClick={(event) => {
+            const el = document.getElementById("catalogue");
+            const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+            if (!el || !smoother) return;
+            event.preventDefault();
+            smoother.scrollTo(el, true, "top 120px");
+          }}><span className="inner">Discover the tour</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
         </div>
       </div>
     </section>

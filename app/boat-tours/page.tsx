@@ -1,14 +1,40 @@
 "use client";
 
+import { useState } from "react";
 import { FloatingActions } from "../FloatingActions";
 import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
+import { useSiteLang } from "../siteLang";
 import { BoatLocations } from "./BoatLocations";
-import { BoatCatalogue } from "./BoatCatalogue";
+import { BoatCatalogue, type BoatSearch } from "./BoatCatalogue";
 import { BoatTypes } from "./BoatTypes";
 import { BoatMosaic } from "./BoatMosaic";
 import { BoatReviews } from "./BoatReviews";
+
+const PORTS = ["Palau", "Cannigione", "Olbia", "Santa Teresa", "Golfo Aranci", "San Teodoro", "La Maddalena", "Porto Rafael", "Poltu Quatu"];
+const DESTINATIONS = [
+  { id: "maddalena", en: "La Maddalena", it: "La Maddalena" },
+  { id: "tavolara", en: "Tavolara & Molara", it: "Tavolara e Molara" },
+  { id: "corsica", en: "Corsica", it: "Corsica" },
+];
+const MONTHS = [
+  { id: "4", en: "April", it: "Aprile" },
+  { id: "5", en: "May", it: "Maggio" },
+  { id: "6", en: "June", it: "Giugno" },
+  { id: "7", en: "July", it: "Luglio" },
+  { id: "8", en: "August", it: "Agosto" },
+  { id: "9", en: "September", it: "Settembre" },
+  { id: "10", en: "October", it: "Ottobre" },
+];
+
+function scrollToCatalogue() {
+  const el = document.getElementById("catalogue");
+  if (!el) return;
+  const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+  if (smoother) smoother.scrollTo(el, true, "top 120px");
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 function PinIcon() {
   return (
@@ -40,6 +66,13 @@ function GuestsIcon() {
 }
 
 export default function BoatToursPage() {
+  const it = useSiteLang() === "it";
+  const [port, setPort] = useState("Palau");
+  const [destination, setDestination] = useState("maddalena");
+  const [month, setMonth] = useState("");
+  const [guests, setGuests] = useState("2");
+  const [search, setSearch] = useState<BoatSearch | null>(null);
+
   return (
     <>
       <div id="smooth-wrapper">
@@ -58,37 +91,50 @@ export default function BoatToursPage() {
                 <h1 id="boat-hero-title" className="boat-hero-coast">Discover the Sardinian Coast Line</h1>
               </div>
 
-              <form className="boat-book" id="book" aria-label="Book a yacht experience">
-                <div className="boat-book-field">
+              <form className="boat-book" id="book" aria-label={it ? "Cerca esperienze in barca" : "Search boat experiences"} onSubmit={(event) => { event.preventDefault(); setSearch({ id: Date.now(), port, destination }); scrollToCatalogue(); }}>
+                <label className="boat-book-field">
                   <PinIcon />
                   <span>
-                    <small>Departure from</small>
-                    <strong>Monaco</strong>
+                    <small>{it ? "Partenza da" : "Departure from"}</small>
+                    <select className="boat-book-value" value={port} onChange={(event) => setPort(event.target.value)} aria-label={it ? "Partenza da" : "Departure from"}>
+                      <option value="all">{it ? "Tutti i porti" : "All ports"}</option>
+                      {PORTS.map((name) => <option key={name} value={name}>{name}</option>)}
+                    </select>
                   </span>
-                </div>
-                <div className="boat-book-field">
+                </label>
+                <label className="boat-book-field">
                   <PinIcon />
                   <span>
-                    <small>Arrival at</small>
-                    <strong>Marseille</strong>
+                    <small>{it ? "Destinazione" : "Destination"}</small>
+                    <select className="boat-book-value" value={destination} onChange={(event) => setDestination(event.target.value)} aria-label={it ? "Destinazione" : "Destination"}>
+                      <option value="all">{it ? "Tutte le destinazioni" : "All destinations"}</option>
+                      {DESTINATIONS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
+                    </select>
                   </span>
-                </div>
-                <div className="boat-book-field">
+                </label>
+                <label className="boat-book-field">
                   <CalendarIcon />
                   <span>
-                    <small>Dates</small>
-                    <strong>1–12 Aug 2021</strong>
+                    <small>{it ? "Date" : "Dates"}</small>
+                    <select className="boat-book-value" value={month} onChange={(event) => setMonth(event.target.value)} aria-label={it ? "Date" : "Dates"}>
+                      <option value="">{it ? "Scegli date" : "Select dates"}</option>
+                      {MONTHS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
+                    </select>
                   </span>
-                </div>
-                <div className="boat-book-field">
+                </label>
+                <label className="boat-book-field">
                   <GuestsIcon />
                   <span>
-                    <small>Guests</small>
-                    <strong>6 adults • 2 children</strong>
+                    <small>{it ? "Ospiti" : "Guests"}</small>
+                    <select className="boat-book-value" value={guests} onChange={(event) => setGuests(event.target.value)} aria-label={it ? "Ospiti" : "Guests"}>
+                      {Array.from({ length: 11 }, (_, index) => String(index + 1)).concat("12+").map((value) => (
+                        <option key={value} value={value}>{value === "12+" ? (it ? "12+ ospiti" : "12+ guests") : value === "1" ? (it ? "1 ospite" : "1 guest") : (it ? `${value} ospiti` : `${value} guests`)}</option>
+                      ))}
+                    </select>
                   </span>
-                </div>
-                <button className="boat-book-search" type="button">
-                  Search
+                </label>
+                <button className="boat-book-search" type="submit">
+                  {it ? "Cerca" : "Search"}
                 </button>
               </form>
             </section>
@@ -108,7 +154,7 @@ export default function BoatToursPage() {
 
             <BoatTypes />
 
-            <BoatCatalogue />
+            <BoatCatalogue search={search} />
 
             <BoatMosaic />
 
