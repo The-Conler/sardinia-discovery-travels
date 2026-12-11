@@ -1,0 +1,349 @@
+import index from "../../data/boat-tours-index.json";
+import records from "../../data/boat-tours-import.json";
+import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
+
+type Lang = "en" | "it";
+type Photo = {
+  srcset?: string | null;
+  largestWebp?: string | null;
+};
+type PriceRow = { period?: string; prices?: string };
+type Tour = {
+  slug: string;
+  sourceUrl: string;
+  title: string;
+  cardSummary?: { summary?: string | null } | null;
+  coordinates?: { lat?: number | null; lng?: number | null } | null;
+  descriptionText?: string | null;
+  programSections?: Record<string, string> | null;
+  inclusions?: string[] | null;
+  exclusions?: string[] | null;
+  recommendedFor?: string[] | null;
+  whatToBring?: string[] | null;
+  meetingPoint?: string | null;
+  seasonalPriceList?: PriceRow[] | null;
+  details?: Record<string, string | null> | null;
+  duration?: string | null;
+  departurePoint?: string | null;
+  meetingTime?: string | null;
+  languages?: string | null;
+  bookingBoxPrices?: string[] | null;
+  reviews?: string | null;
+  english?: {
+    title?: string | null;
+    metaDescription?: string | null;
+    bookingBoxPrices?: string[] | null;
+    details?: Record<string, string | null> | null;
+    otherSections?: Record<string, string> | null;
+    reviews?: string | null;
+  } | null;
+  photos?: Photo[] | null;
+  minParticipants?: number | null;
+  maxParticipants?: number | null;
+};
+
+const batch = (index as { slug: string }[]).slice(0, 5).map((row) => {
+  const tour = (records as Tour[]).find((item) => item.slug === row.slug);
+  if (!tour) throw new Error(`Missing boat tour record ${row.slug}`);
+  return tour;
+});
+
+export function importedBoatSlugs() {
+  return batch.map((tour) => tour.slug);
+}
+
+function clean(value: string | null | undefined) {
+  return (value || "").replace(/\u00a0/g, " ").trim();
+}
+
+function bullets(text: string) {
+  return text.split("\n").map((line) => line.trim()).filter((line) => /^[-•]/.test(line)).map((line) => line.replace(/^[-•]\s*/, "").trim()).filter(Boolean);
+}
+
+function proseAfterBullets(text: string) {
+  return text.split("\n").filter((line) => line.trim() && !/^[-•]/.test(line.trim())).join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function englishBlocks(text: string) {
+  const parts = (`\n${text}`).split(/\n(?=Itinerary\n|Aperitif & Lunch\n|Boat Specifications\n)/);
+  const out: Record<string, string> = {};
+  for (const part of parts) {
+    const match = part.match(/^(Itinerary|Aperitif & Lunch|Boat Specifications)\s*\n([\s\S]*)$/);
+    if (match) out[match[1]] = match[2].trim();
+  }
+  return out;
+}
+
+function portsFrom(itinerary: string, lang: Lang) {
+  const found: string[] = [];
+  for (const line of bullets(itinerary)) {
+    const match = lang === "it"
+      ? line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle ore/i)
+      : line.match(/^Departure from\s+(.+?)\s+at\s+/i);
+    if (!match) continue;
+    const name = /maddalena/i.test(match[1]) ? "La Maddalena" : match[1].trim();
+    if (!found.includes(name)) found.push(name);
+  }
+  return found;
+}
+
+function splitLunch(text: string) {
+  const parts = clean(text).split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+  const meal = parts[0] || "";
+  const rest = parts.slice(1).join("\n\n").trim();
+  const diet = /men[uù]|intolleran|packed lunch|dietary/i.test(rest) ? rest : "";
+  return { meal: diet ? meal : [meal, rest].filter(Boolean).join("\n\n"), diet };
+}
+
+function splitBoat(text: string) {
+  const source = clean(text);
+  const at = source.search(/SPORT,\s*COMFORT/i);
+  return {
+    specs: (at >= 0 ? source.slice(0, at) : source).trim(),
+    more: at >= 0 ? source.slice(at).trim() : "",
+  };
+}
+
+function specTiles(specs: string, lang: Lang) {
+  const tiles: { label: string }[] = [];
+  const length = specs.match(/(?:Lunghezza|Length):\s*([\d.,]+)\s*m/i);
+  const cabins = specs.match(/(\d+)\s*(?:cabine|cabins)/i);
+  if (length) tiles.push({ label: lang === "it" ? `${length[1]} metri` : `${length[1]} metres` });
+  if (cabins) tiles.push({ label: lang === "it" ? `${cabins[1]} cabine` : `${cabins[1]} cabins` });
+  if (/doccia esterna|outdoor shower/i.test(specs)) tiles.push({ label: lang === "it" ? "Doccia esterna" : "Outdoor shower" });
+  return tiles;
+}
+
+function collectionOf(specs: string) {
+  const head = specs.split("\n").map((line) => line.trim()).find(Boolean) || "";
+  if (/premium/i.test(head)) return "Premium";
+  if (/comfort/i.test(head)) return "Comfort";
+  if (/sport/i.test(head)) return "Sport";
+  return "";
+}
+
+function iconFor(label: string) {
+  const text = label.toLowerCase();
+  if (/park|parco/.test(text)) return "trees";
+  if (/skipper/.test(text)) return "ship-wheel";
+  if (/fuel|carburante/.test(text)) return "fuel";
+  if (/tender|dinghy/.test(text)) return "boat";
+  if (/aperitif|aperitivo|lunch|pranzo/.test(text)) return "utensils";
+  if (/coffee|caff/.test(text)) return "coffee";
+  if (/water|acqua|wine|vino|beer|birra/.test(text)) return "wine";
+  if (/insurance|assicurazione/.test(text)) return "shield";
+  if (/snorkel/.test(text)) return "fish";
+  if (/catamaran|catamarano|excursion|escursione/.test(text)) return "catamaran";
+  return "anchor";
+}
+
+function amount(blob: string, pattern: RegExp) {
+  const match = blob.match(pattern);
+  return match ? Number(match[1]) : null;
+}
+
+function ratesFrom(text: string, lang: Lang) {
+  const flat = text.replace(/\s+/g, " ").trim();
+  const rows: { key: string; period: string; start: string; end: string; adult: number | null; reduced: number | null; child: number | null; private: number | null }[] = [];
+  const re = /(?:dal|from)\s+(\d{2})\/(\d{2})\s+(?:al|to)\s+(\d{2})\/(\d{2})\s+(.*?)(?=(?:dal|from)\s+\d{2}\/|$)/gi;
+  for (const match of flat.matchAll(re)) {
+    const blob = match[5] || "";
+    const day = match[1];
+    const month = match[2];
+    const endDay = match[3];
+    const endMonth = match[4];
+    rows.push({
+      key: `${month}-${day}-${endMonth}-${endDay}`,
+      period: lang === "it" ? `dal ${day}/${month} al ${endDay}/${endMonth}` : `from ${day}/${month} to ${endDay}/${endMonth}`,
+      start: `${month}-${day}`,
+      end: `${endMonth}-${endDay}`,
+      adult: amount(blob, /(?:Intero|Full price):\s*([\d.]+)/i),
+      reduced: amount(blob, /(?:Ridotto|Reduced price):\s*([\d.]+)/i),
+      child: amount(blob, /(?:Bambini|Children):\s*([\d.]+)/i),
+      private: amount(blob, /(?:Esclusiva|Exclusive reservation):\s*([\d.]+)/i),
+    });
+  }
+  return rows;
+}
+
+function copyOf(tour: Tour, lang: Lang) {
+  const en = tour.english?.otherSections || {};
+  const blocks = lang === "en" ? englishBlocks(en["Complete program"] || "") : {};
+  const itinerary = lang === "it" ? clean(tour.programSections?.Itinerario) : clean(blocks.Itinerary);
+  const lunch = lang === "it" ? clean(tour.programSections?.["Aperitivo e Pranzo"]) : clean(blocks["Aperitif & Lunch"]);
+  const boat = lang === "it" ? clean(tour.programSections?.Imbarcazione) : clean(blocks["Boat Specifications"]);
+  const details = (lang === "it" ? tour.details : tour.english?.details) || {};
+  const detail = (key: string) => clean(details[key]);
+  const priceLines = (lang === "it" ? tour.bookingBoxPrices : tour.english?.bookingBoxPrices) || [];
+  const priceText = lang === "it"
+    ? (tour.seasonalPriceList || []).map((row) => `${row.period || ""} ${row.prices || ""}`).join("\n")
+    : (en["Price list"] || "");
+  return {
+    title: lang === "it" ? tour.title : clean(tour.english?.title) || tour.title,
+    lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
+    description: lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
+    itinerary,
+    ports: portsFrom(itinerary, lang),
+    lunch: splitLunch(lunch),
+    boat: splitBoat(boat),
+    inclusions: lang === "it" ? (tour.inclusions || []).filter(Boolean) : bullets(en["What's included"] || ""),
+    exclusions: lang === "it" ? (tour.exclusions || []).filter(Boolean) : bullets(en["What's not included"] || ""),
+    bring: lang === "it" ? (tour.whatToBring || []).filter(Boolean) : bullets(en["What to bring"] || ""),
+    recommended: lang === "it" ? (tour.recommendedFor || []).filter(Boolean) : bullets(en["Recommended to"] || ""),
+    meeting: clean(lang === "it" ? (tour.meetingPoint || detail("Luogo di ritrovo")) : (en["Meeting point"] || detail("Meeting point") || tour.meetingPoint)),
+    languages: detail("Lingue") || detail("Languages") || (lang === "it" ? clean(tour.languages) : ""),
+    duration: detail("Durata (ore)") || detail("Duration (hours)") || clean(tour.duration),
+    season: detail("Quando") || detail("When"),
+    difficulty: detail("Difficoltà") || detail("Difficulty"),
+    pets: detail("Animali") || detail("Pets"),
+    reductions: detail("Riduzioni") || detail("Reductions"),
+    meetingTime: detail("Orario di ritrovo") || detail("Meeting time") || clean(tour.meetingTime),
+    priceLines: priceLines.map(clean).filter(Boolean),
+    rates: ratesFrom(priceText, lang),
+    reviews: lang === "it" ? clean(tour.reviews) : clean(tour.english?.reviews) || clean(en.Reviews),
+  };
+}
+
+function shotsOf(tour: Tour, title: string) {
+  return (tour.photos || []).flatMap((photo) => {
+    const src = photo.largestWebp || "";
+    if (!src) return [];
+    return [{ src, srcSet: photo.srcset || undefined, alt: title, stock: false }];
+  });
+}
+
+export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard | null {
+  const tour = batch.find((item) => item.slug === slug);
+  if (!tour) return null;
+  const copy = copyOf(tour, lang);
+  const collection = collectionOf(copy.boat.specs);
+  const boatWord = lang === "it" ? "Catamarano" : "Catamaran";
+  const min = tour.minParticipants;
+  const max = tour.maxParticipants;
+  const participants = min != null && max != null ? `${min}–${max}` : min != null ? String(min) : max != null ? String(max) : "";
+  const fullPrice = copy.priceLines.find((line) => /^(Intero|Full price)\b/i.test(line));
+  const exclusiveLine = copy.priceLines.find((line) => /^(Esclusiva|Exclusive)\b/i.test(line));
+  const shown = fullPrice || exclusiveLine || "";
+  const fromMatch = shown.match(/([\d.]+)\s*€/);
+  const coords = tour.coordinates;
+  const meetingQuery = coords?.lat != null && coords?.lng != null ? `${coords.lat},${coords.lng}` : copy.meeting;
+  const shots = shotsOf(tour, copy.title);
+  const useful = [
+    copy.difficulty ? { label: lang === "it" ? "Difficoltà" : "Difficulty", value: copy.difficulty } : null,
+    copy.season ? { label: lang === "it" ? "Stagione" : "Season", value: copy.season } : null,
+    participants ? { label: lang === "it" ? "Partecipanti" : "Participants", value: participants } : null,
+    copy.reductions ? { label: lang === "it" ? "Riduzioni" : "Reductions", value: copy.reductions } : null,
+    copy.pets ? { label: lang === "it" ? "Animali" : "Pets", value: copy.pets } : null,
+    copy.recommended.length ? { label: lang === "it" ? "Consigliato" : "Recommended", value: copy.recommended.join(", ") } : null,
+    copy.languages ? { label: lang === "it" ? "Lingue" : "Languages", value: copy.languages } : null,
+  ].filter((row): row is { label: string; value: string } => !!row);
+  return {
+    id: `boat--${tour.slug}`,
+    sourceId: tour.slug,
+    title: copy.title,
+    category: lang === "it" ? "Tour in barca" : "Boat tour",
+    image: shots[0]?.src || null,
+    gallery: shots.map((shot) => shot.src),
+    labels: {
+      included: lang === "it" ? "Include" : "Included",
+      excluded: lang === "it" ? "Non include" : "Not included",
+      itinerary: lang === "it" ? "Itinerario" : "Itinerary",
+      options: lang === "it" ? "Opzioni" : "Options",
+      notes: lang === "it" ? "Note" : "Notes",
+      gallery: lang === "it" ? "Galleria" : "Gallery",
+    },
+    variants: [],
+    body: {
+      lead: copy.lead || null,
+      extra: null,
+      modeLabel: null,
+      mode: null,
+      facts: [
+        copy.duration ? { icon: "timer" as const, label: lang === "it" ? "Durata" : "Duration", value: copy.duration } : null,
+        participants ? { icon: "users" as const, label: lang === "it" ? "Partecipanti" : "Participants", value: participants } : null,
+        { icon: "check" as const, label: lang === "it" ? "Tipo di barca" : "Boat type", value: boatWord },
+        copy.ports.length ? { icon: "pin" as const, label: lang === "it" ? "Porti" : "Ports", value: copy.ports.join(", ") } : null,
+      ].filter((row): row is { icon: "timer" | "users" | "check" | "pin"; label: string; value: string } => !!row),
+      included: copy.inclusions,
+      notIncluded: copy.exclusions,
+      itinerary: bullets(copy.itinerary),
+      options: [],
+      notes: [],
+      other: [],
+    },
+    detail: {
+      sourceUrl: tour.sourceUrl,
+      badge: collection ? `${boatWord} · ${collection}` : boatWord,
+      title: copy.title,
+      duration: copy.duration,
+      participants,
+      departure: copy.ports.join(" / ") || tour.departurePoint || "",
+      season: copy.season,
+      fromPrice: fromMatch ? Number(fromMatch[1]) : undefined,
+      priceBasis: fullPrice ? "person" : "exclusive",
+      priceLine: fullPrice ? "" : shown,
+      departures: copy.ports,
+      gallery: shots,
+      intro: copy.description,
+      dayTitle: lang === "it" ? "Itinerario" : "Itinerary",
+      programme: bullets(copy.itinerary).map((title) => ({ title })),
+      programmeNote: proseAfterBullets(copy.itinerary),
+      tasteText: copy.lunch.meal,
+      tasteDiet: copy.lunch.diet,
+      tasteMore: copy.lunch.meal,
+      includedLong: copy.inclusions.join(", "),
+      inclusions: copy.inclusions.map((label) => ({ icon: iconFor(label), label })),
+      excludedLong: copy.exclusions.join(" · "),
+      boatName: collection,
+      boatText: copy.boat.specs,
+      boatMore: copy.boat.more,
+      boatSpecs: specTiles(copy.boat.specs, lang),
+      bring: copy.bring.join("\n"),
+      meetingAddress: copy.meeting,
+      meetingTime: copy.meetingTime ? (lang === "it" ? `Orario di ritrovo: ${copy.meetingTime}` : `Meeting time: ${copy.meetingTime}`) : "",
+      meetingQuery,
+      useful,
+      rates: copy.rates,
+      rateNote: copy.priceLines.join("\n"),
+      reviewsEmpty: copy.reviews,
+      confirmNote: lang === "it"
+        ? "I prezzi finali e la disponibilità devono essere confermati dall'operatore."
+        : "Final prices and availability must be confirmed by the operator.",
+    },
+  };
+}
+
+export type ImportedCatalogueCard = {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  imageSrcSet?: string;
+  href: string;
+  boats: ("Catamaran" | "Sailboat" | "RIB" | "Motorboat")[];
+  departure: string;
+  locations: string[];
+  duration: string;
+  capacity: string;
+};
+
+export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
+  return batch.map((tour) => {
+    const card = importedExperienceCard(tour.slug, lang);
+    const detail = card?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string } | undefined;
+    const photo = (tour.photos || []).find((item) => item.largestWebp);
+    return {
+      id: card?.id || `boat--${tour.slug}`,
+      title: card?.title || tour.title,
+      description: card?.body.lead || "",
+      image: photo?.largestWebp || "",
+      imageSrcSet: photo?.srcset || undefined,
+      href: `/boat-tours/${tour.slug}`,
+      boats: ["Catamaran"],
+      departure: detail?.departure || "",
+      locations: detail?.departures || [],
+      duration: detail?.duration || "",
+      capacity: detail?.participants || "",
+    };
+  });
+}

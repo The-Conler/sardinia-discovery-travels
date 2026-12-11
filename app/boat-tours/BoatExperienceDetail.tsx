@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { cardsForRegion, regionIds } from "../destinations/experienceCatalog";
+import { importedExperienceCard } from "./importedTours";
 import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
@@ -11,8 +12,8 @@ import { StockLabel } from "../stock/StockLabel";
 
 const FAV_KEY = "sdt-experience-favourites";
 
-type Shot = { src: string; alt: string; stock?: boolean };
-type Rate = { key: string; period: string; adult: number; reduced: number; child: number; private: number };
+type Shot = { src: string; srcSet?: string; alt: string; stock?: boolean };
+type Rate = { key: string; period: string; start?: string; end?: string; adult: number | null; reduced: number | null; child: number | null; private: number | null };
 type Detail = {
   badge?: string;
   title?: string;
@@ -22,6 +23,8 @@ type Detail = {
   departure?: string;
   season?: string;
   fromPrice?: number;
+  priceBasis?: "person" | "exclusive";
+  priceLine?: string;
   departures?: string[];
   gallery?: Shot[];
   introTitle?: string;
@@ -99,6 +102,8 @@ function isDetail(value: unknown): value is Detail {
 }
 
 function findCard(slug: string, lang: "en" | "it"): ExperienceCard | null {
+  const imported = importedExperienceCard(slug, lang);
+  if (imported) return imported;
   const regions = ["north", ...regionIds().filter((region) => region !== "north")];
   for (const region of regions) {
     const card = cardsForRegion(region, lang).find((item) => item.sourceId === slug);
@@ -121,11 +126,19 @@ function euro(value: number, lang: "en" | "it") {
 }
 
 function rateFor(iso: string, rates: Rate[]) {
+  if (rates.some((rate) => rate.start && rate.end)) {
+    const day = iso.slice(5);
+    return rates.find((rate) => rate.start && rate.end && day >= rate.start && day <= rate.end);
+  }
   const parts = iso.split("-").map(Number);
   const month = parts[1];
   const day = parts[2];
   const key = month === 4 ? "apr" : month === 5 ? "may" : month === 6 ? "jun" : month === 7 ? "jul" : month === 8 ? "aug" : month === 10 ? "oct" : month === 9 ? (day <= 15 ? "sep1" : "sep2") : "";
   return rates.find((rate) => rate.key === key);
+}
+
+function Photo({ shot, eager, sizes }: { shot: Shot; eager?: boolean; sizes: string }) {
+  return <img src={shot.src} srcSet={shot.srcSet} sizes={shot.srcSet ? sizes : undefined} alt={shot.alt || ""} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} />;
 }
 
 function factValue(card: ExperienceCard, test: RegExp) {
@@ -181,7 +194,9 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const savedBasket = basket.some((line) => line.id === id);
   const rate = date && detail?.rates ? rateFor(date, detail.rates) : undefined;
   const guests = Math.max(0, adults) + Math.max(0, reduced) + Math.max(0, children);
-  const estimate = !rate ? null : exclusive ? rate.private : rate.adult * adults + rate.reduced * reduced + rate.child * children;
+  const perPerson = !!detail?.rates?.some((row) => row.adult != null || row.reduced != null || row.child != null);
+  const exclusiveOn = exclusive || !perPerson;
+  const estimate = !rate ? null : exclusiveOn ? (rate.private ?? null) : (rate.adult ?? 0) * adults + (rate.reduced ?? 0) * reduced + (rate.child ?? 0) * children;
 
   useEffect(() => {
     if (light == null && !book) return;
@@ -228,7 +243,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     exclusive: it ? "Uscita esclusiva / privata" : "Exclusive / private booking",
     estimate: it ? "Stima" : "Estimate",
     privateBoat: it ? "Barca privata" : "Private boat",
-    noRate: it ? "Per questa data non c'è una tariffa in tabella. La stagione indicata è aprile–ottobre." : "This date has no rate in the table. The listed season is April–October.",
+    noRate: detail?.rates?.some((rate) => rate.start) ? (it ? "Per questa data non c'è una tariffa nel listino pubblicato." : "This date has no rate in the published table.") : (it ? "Per questa data non c'è una tariffa in tabella. La stagione indicata è aprile–ottobre." : "This date has no rate in the table. The listed season is April–October."),
     add: it ? "Aggiungi alla richiesta" : "Add to your request",
     basketNote: it ? "La richiesta viene aggiunta al basket delle esperienze. Non è una prenotazione confermata." : "The request is added to your experience basket. It is not a confirmed booking.",
     onboard: it ? "A BORDO" : "ON BOARD",
@@ -284,7 +299,13 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   if (finishParts.length) foodItems.push({ icon: "utensils", title: it ? "Per finire" : "To finish", text: finishParts.join(", ") });
   const lunchStep = detail?.programme?.find((step) => /aperitivo|lunch|pranzo/i.test(step.title || ""));
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
-  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|difficolt|stagion|partecipant|animal|consigliat/i.test(row.label || ""));
+  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz/i.test(row.label || ""));
+  const priceCols = [
+    { key: "adult" as const, label: it ? "Adulto" : "Adult", show: !!detail?.rates?.some((row) => row.adult != null) },
+    { key: "reduced" as const, label: it ? "Ridotto" : "Reduced", show: !!detail?.rates?.some((row) => row.reduced != null) },
+    { key: "child" as const, label: it ? "Bambino" : "Child", show: !!detail?.rates?.some((row) => row.child != null) },
+    { key: "private" as const, label: perPerson ? (it ? "Privato" : "Private") : (it ? "Esclusiva" : "Exclusive"), show: !!detail?.rates?.some((row) => row.private != null) },
+  ].filter((col) => col.show);
   const tenderListed = (detail?.inclusions ?? []).some((item) => /tender/i.test(item.label || ""));
   if (!tenderListed && /tender/i.test(detail?.includedLong || "")) inclusions.push({ icon: "boat", label: "Tender" });
   const notIncludedText = detail?.excludedLong || card.body.notIncluded.join(" · ");
@@ -303,7 +324,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     });
   };
   const submit = () => {
-    if (!id || !date || !estimate || guests < 1) return;
+    if (!id || !date || !estimate || (perPerson && guests < 1)) return;
     if (!basket.some((line) => line.id === id)) toggleBasket(id);
     const labels = it
       ? { departure: "Partenza", adults: "Adulti", reduced: "Ridotti", children: "Bambini", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
@@ -316,7 +337,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         [labels.adults]: String(adults),
         [labels.reduced]: String(reduced),
         [labels.children]: String(children),
-        [labels.exclusive]: exclusive ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
+        [labels.exclusive]: exclusiveOn ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
         [labels.estimate]: euro(estimate, lang),
         [labels.note]: detail?.confirmNote || "",
       },
@@ -369,7 +390,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         <div className="xd-gallery">
           {shots.slice(0, 3).map((shot, index) => (
             <button key={shot.src} type="button" className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} onClick={() => setLight(index)}>
-              <img src={shot.src} alt={shot.alt || ""} />
+              <Photo shot={shot} eager={index === 0} sizes={index === 0 ? "(max-width: 700px) 100vw, 70vw" : "(max-width: 700px) 50vw, 24vw"} />
               {shot.stock ? <StockLabel /> : null}
             </button>
           ))}
@@ -404,7 +425,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             </div>
             {dayPhoto ? (
               <figure className="xd-day-photo">
-                <img src={dayPhoto.src} alt={dayPhoto.alt || ""} />
+                <Photo shot={dayPhoto} sizes="(max-width: 700px) 100vw, 40vw" />
                 {dayPhoto.stock ? <StockLabel /> : null}
                 <figcaption>{detail.title || card.title}</figcaption>
               </figure>
@@ -416,11 +437,11 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       {detail?.tasteText ? (
         <section className="xd-section xd-food-section">
           <h2>{foodTitle}.</h2>
-          {foodLead ? <p>{foodLead}</p> : null}
+          {foodLead ? <p>{foodLead}</p> : detail.tasteText ? <p>{detail.tasteText}</p> : null}
           <div className="xd-compact-food">
             {detail.tasteImage?.src ? (
               <div className="xd-dining-photo">
-                <img src={detail.tasteImage.src} alt={detail.tasteImage.alt || ""} />
+                <Photo shot={detail.tasteImage} sizes="(max-width: 700px) 100vw, 40vw" />
                 {detail.tasteImage.stock ? <StockLabel /> : null}
               </div>
             ) : null}
@@ -459,7 +480,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           <div className="xd-split">
             {detail.boatImage?.src ? (
               <div className="xd-boat-photo">
-                <img src={detail.boatImage.src} alt={detail.boatImage.alt || ""} />
+                <Photo shot={detail.boatImage} sizes="(max-width: 700px) 100vw, 40vw" />
                 {detail.boatImage.stock ? <StockLabel /> : null}
               </div>
             ) : null}
@@ -534,10 +555,10 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">
                 <div className="xd-table-wrap">
                   <table>
-                    <thead><tr><th>{it ? "Periodo" : "Period"}</th><th>{it ? "Adulto" : "Adult"}</th><th>{it ? "Ridotto" : "Reduced"}</th><th>{it ? "Bambino" : "Child"}</th><th>{it ? "Privato" : "Private"}</th></tr></thead>
+                    <thead><tr><th>{it ? "Periodo" : "Period"}</th>{priceCols.map((col) => <th key={col.key}>{col.label}</th>)}</tr></thead>
                     <tbody>
                       {detail.rates.map((row) => (
-                        <tr key={row.key}><th scope="row">{row.period}</th><td>{euro(row.adult, lang)}</td><td>{euro(row.reduced, lang)}</td><td>{euro(row.child, lang)}</td><td>{euro(row.private, lang)}</td></tr>
+                        <tr key={row.key}><th scope="row">{row.period}</th>{priceCols.map((col) => <td key={col.key}>{row[col.key] == null ? "" : euro(row[col.key], lang)}</td>)}</tr>
                       ))}
                     </tbody>
                   </table>
@@ -563,7 +584,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
       {mounted && detail?.fromPrice ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
-          <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
+          <p>{detail.priceLine ? <strong>{detail.priceLine}</strong> : <><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></>}</p>
           <button type="button" onClick={() => setBook(true)}>{t.check} <Icon name="arrow-right" size={18} /></button>
         </div>,
         document.body,
@@ -574,7 +595,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           <button type="button" className="xd-light-x" aria-label={t.close} onClick={() => setLight(null)}><Icon name="x" /></button>
           <button type="button" className="xd-side is-prev" aria-label={t.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length)}><Icon name="arrow-left" /></button>
           <figure>
-            <img src={lightShots[light].src} alt={lightShots[light].alt || ""} />
+            <Photo shot={lightShots[light]} eager sizes="90vw" />
             {lightShots[light].stock ? <StockLabel /> : null}
           </figure>
           <button type="button" className="xd-side is-next" aria-label={t.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % lightShots.length)}><Icon name="arrow-right" /></button>
@@ -596,17 +617,19 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
                 </select>
               </label>
             ) : null}
-            <div className="xd-counts">
-              <label>{t.adults}<input type="number" min={0} max={30} value={adults} onChange={(event) => setAdults(Number(event.target.value))} /></label>
-              <label>{t.reduced}<input type="number" min={0} max={30} value={reduced} onChange={(event) => setReduced(Number(event.target.value))} /></label>
-              <label>{t.children}<input type="number" min={0} max={30} value={children} onChange={(event) => setChildren(Number(event.target.value))} /></label>
-            </div>
-            <label className="xd-check"><input type="checkbox" checked={exclusive} onChange={(event) => setExclusive(event.target.checked)} />{t.exclusive}</label>
+            {perPerson ? (
+              <div className="xd-counts">
+                <label>{t.adults}<input type="number" min={0} max={30} value={adults} onChange={(event) => setAdults(Number(event.target.value))} /></label>
+                <label>{t.reduced}<input type="number" min={0} max={30} value={reduced} onChange={(event) => setReduced(Number(event.target.value))} /></label>
+                <label>{t.children}<input type="number" min={0} max={30} value={children} onChange={(event) => setChildren(Number(event.target.value))} /></label>
+              </div>
+            ) : null}
+            {perPerson ? <label className="xd-check"><input type="checkbox" checked={exclusive} onChange={(event) => setExclusive(event.target.checked)} />{t.exclusive}</label> : null}
             {date && !rate ? <p className="xd-note">{t.noRate}</p> : null}
-            {estimate != null ? <p className="xd-estimate"><small>{exclusive ? t.privateBoat : t.estimate}</small><strong>{euro(estimate, lang)}</strong></p> : null}
+            {estimate != null ? <p className="xd-estimate"><small>{exclusiveOn ? t.privateBoat : t.estimate}</small><strong>{euro(estimate, lang)}</strong></p> : null}
             {detail?.rateNote ? <p className="xd-note">{detail.rateNote}</p> : null}
             <p className="xd-note">{t.basketNote}</p>
-            <button type="button" className="xd-add" disabled={!date || !estimate || guests < 1} onClick={submit}>{t.add}</button>
+            <button type="button" className="xd-add" disabled={!date || !estimate || (perPerson && guests < 1)} onClick={submit}>{t.add}</button>
           </div>
         </div>,
         document.body,

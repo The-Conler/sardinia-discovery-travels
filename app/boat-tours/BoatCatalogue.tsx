@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { cardsForRegion } from "../destinations/experienceCatalog";
+import { importedCatalogueCards } from "./importedTours";
 import { toggleBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import "./boat-catalogue.css";
@@ -19,6 +20,7 @@ type CatalogueCard = {
   title: string;
   description: string;
   image: string;
+  imageSrcSet?: string;
   href: string;
   boats: BoatType[];
   /** First port named in the catalogue ports fact. The record lists more than one. */
@@ -118,7 +120,7 @@ export function BoatCatalogue() {
   useEffect(() => { setFavs(readFavs()); }, []);
 
   const cards = useMemo(() => {
-    return cardsForRegion("north", lang).flatMap((card): CatalogueCard[] => {
+    const current = cardsForRegion("north", lang).flatMap((card): CatalogueCard[] => {
       if (!card.id || !SHOWN.has(card.id)) return [];
       const boats = boatTypes(fact(card, /boat type|tipi di barca|imbarcazion/i));
       const locations = portNames(fact(card, /^ports$|^porti$/i));
@@ -137,6 +139,7 @@ export function BoatCatalogue() {
         capacity,
       }];
     });
+    return [...current, ...importedCatalogueCards(lang)];
   }, [lang]);
 
   const locations = useMemo(() => {
@@ -197,7 +200,7 @@ export function BoatCatalogue() {
               <a className="bc-open" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`} />
               {card.image ? (
                 <div className="photo">
-                  <img src={card.image} alt="" />
+                  <img src={card.image} srcSet={card.imageSrcSet} sizes={card.imageSrcSet ? "(min-width: 1024px) 326px, 92vw" : undefined} alt="" loading={card.imageSrcSet ? "lazy" : undefined} />
                 </div>
               ) : null}
               <div className="content">

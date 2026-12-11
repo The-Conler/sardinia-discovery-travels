@@ -55,6 +55,8 @@
 .xd-food-section, .xd-boat { margin-top: 42px; padding-top: 32px; }
 .xd-food-section > p { margin-top: 13px; font-size: 17px; }
 .xd-compact-food, .xd-boat .xd-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 3vw, 44px); align-items: center; margin-top: 22px; }
+.xd-compact-food:not(:has(.xd-dining-photo)), .xd-boat .xd-split:not(:has(.xd-boat-photo)) { grid-template-columns: 1fr; }
+.xd-boat p, .xd-food-section > p, .xd-diet-note p, .xd-card p, .disclosure-inner p, .xd-note { white-space: pre-line; }
 .xd-dining-photo, .xd-boat-photo { position: relative; border-radius: 16px; overflow: hidden; }
 .xd-dining-photo img, .xd-boat-photo img { width: 100%; height: clamp(190px, 19vw, 285px); object-fit: cover; aspect-ratio: auto; }
 .xd-simple-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; margin: 0 0 16px; }
