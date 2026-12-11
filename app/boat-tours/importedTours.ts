@@ -43,7 +43,7 @@ type Tour = {
   maxParticipants?: number | null;
 };
 
-const batch = (index as { slug: string }[]).slice(0, 15).map((row) => {
+const batch = (index as { slug: string }[]).slice(0, 20).map((row) => {
   const tour = (records as Tour[]).find((item) => item.slug === row.slug);
   if (!tour) throw new Error(`Missing boat tour record ${row.slug}`);
   return tour;
@@ -55,6 +55,10 @@ export function importedBoatSlugs() {
 
 function clean(value: string | null | undefined) {
   return (value || "").replace(/\u00a0/g, " ").trim();
+}
+
+function numbered(value: string) {
+  return /^\d+$/.test(value) ? Number(value) : null;
 }
 
 function bullets(text: string) {
@@ -80,13 +84,14 @@ function portsFrom(itinerary: string, lang: Lang) {
   for (const line of bullets(itinerary)) {
     const match = lang === "it"
       ? (line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle(?:\s+ore)?\b/i)
+        || line.match(/^Partenza\s+dal\s+(.+?)\s+alle(?:\s+ore)?\b/i)
         || line.match(/^Partenza\s+dal\s+(.+?)\s+ore\b/i)
         || line.match(/^Partenza\s+da\s+(.+?)\s+ore\b/i)
         || line.match(/^Imbarco\s+da\s+(.+?)\s+alle(?:\s+ore)?\b/i))
       : line.match(/^Departure from\s+(.+?)\s+at\s+/i);
     if (!match) continue;
-    const raw = match[1].trim().replace(/[,\s]+$/, "");
-    const name = /maddalena/i.test(raw) ? "La Maddalena" : raw;
+    const raw = match[1].trim().replace(/[\s,–—-]+$/u, "").replace(/^the\s+/i, "");
+    const name = /^(?:la\s+)?maddalena$/i.test(raw) || /^isola di la maddalena$/i.test(raw) ? "La Maddalena" : raw;
     if (!found.includes(name)) found.push(name);
   }
   if (!found.length) {
@@ -227,6 +232,8 @@ function copyOf(tour: Tour, lang: Lang) {
     reductions: detail("Riduzioni") || detail("Reductions"),
     minimumAge: detail("Età minima") || detail("Minimum age"),
     meetingTime: detail("Orario di ritrovo") || detail("Meeting time") || clean(tour.meetingTime),
+    min: numbered(detail("Min Partecipanti") || detail("Min Participants")),
+    max: numbered(detail("Max Partecipanti") || detail("Max Participants")),
     priceLines: priceLines.map(clean).filter(Boolean),
     rates: ratesFrom(priceText, lang),
     reviews: lang === "it" ? clean(tour.reviews) : clean(tour.english?.reviews) || clean(en.Reviews),
@@ -247,8 +254,8 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
   const copy = copyOf(tour, lang);
   const collection = collectionOf(copy.boat.specs);
   const boatWord = boatKind(tour, lang).word;
-  const min = tour.minParticipants;
-  const max = tour.maxParticipants;
+  const min = copy.min ?? tour.minParticipants;
+  const max = copy.max ?? tour.maxParticipants;
   const participants = min != null && max != null ? `${min}–${max}` : min != null ? String(min) : max != null ? String(max) : "";
   const fullPrice = copy.priceLines.find((line) => /^(Intero|Full price)\b/i.test(line));
   const exclusiveLine = copy.priceLines.find((line) => /^(Esclusiva|Exclusive)\b/i.test(line));
