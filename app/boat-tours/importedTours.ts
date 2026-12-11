@@ -42,7 +42,7 @@ type Tour = {
   maxParticipants?: number | null;
 };
 
-const batch = (index as { slug: string }[]).slice(0, 5).map((row) => {
+const batch = (index as { slug: string }[]).slice(0, 10).map((row) => {
   const tour = (records as Tour[]).find((item) => item.slug === row.slug);
   if (!tour) throw new Error(`Missing boat tour record ${row.slug}`);
   return tour;
@@ -78,11 +78,15 @@ function portsFrom(itinerary: string, lang: Lang) {
   const found: string[] = [];
   for (const line of bullets(itinerary)) {
     const match = lang === "it"
-      ? line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle ore/i)
+      ? (line.match(/^Partenza\s+da(?:ll[’']Isola\s+di)?\s+(.+?)\s+alle(?:\s+ore)?\b/i) || line.match(/^Partenza\s+dal\s+(.+?)\s+ore\b/i))
       : line.match(/^Departure from\s+(.+?)\s+at\s+/i);
     if (!match) continue;
     const name = /maddalena/i.test(match[1]) ? "La Maddalena" : match[1].trim();
     if (!found.includes(name)) found.push(name);
+  }
+  if (!found.length) {
+    const first = bullets(itinerary)[0];
+    if (first) found.push(first);
   }
   return found;
 }
@@ -117,6 +121,7 @@ function specTiles(specs: string, lang: Lang) {
 function collectionOf(specs: string) {
   const head = specs.split("\n").map((line) => line.trim()).find(Boolean) || "";
   if (/premium/i.test(head)) return "Premium";
+  if (/luxury/i.test(head)) return "Luxury";
   if (/comfort/i.test(head)) return "Comfort";
   if (/sport/i.test(head)) return "Sport";
   return "";
@@ -166,12 +171,20 @@ function ratesFrom(text: string, lang: Lang) {
   return rows;
 }
 
+function boatSection(sections: Record<string, string> | null | undefined) {
+  const source = sections || {};
+  const named = clean(source.Imbarcazione);
+  if (named) return named;
+  const key = Object.keys(source).find((item) => /imbarc|della barca|boat/i.test(item));
+  return key ? clean(source[key]) : "";
+}
+
 function copyOf(tour: Tour, lang: Lang) {
   const en = tour.english?.otherSections || {};
   const blocks = lang === "en" ? englishBlocks(en["Complete program"] || "") : {};
   const itinerary = lang === "it" ? clean(tour.programSections?.Itinerario) : clean(blocks.Itinerary);
   const lunch = lang === "it" ? clean(tour.programSections?.["Aperitivo e Pranzo"]) : clean(blocks["Aperitif & Lunch"]);
-  const boat = lang === "it" ? clean(tour.programSections?.Imbarcazione) : clean(blocks["Boat Specifications"]);
+  const boat = lang === "it" ? boatSection(tour.programSections) : clean(blocks["Boat Specifications"]);
   const details = (lang === "it" ? tour.details : tour.english?.details) || {};
   const detail = (key: string) => clean(details[key]);
   const priceLines = (lang === "it" ? tour.bookingBoxPrices : tour.english?.bookingBoxPrices) || [];
@@ -197,6 +210,7 @@ function copyOf(tour: Tour, lang: Lang) {
     difficulty: detail("Difficoltà") || detail("Difficulty"),
     pets: detail("Animali") || detail("Pets"),
     reductions: detail("Riduzioni") || detail("Reductions"),
+    minimumAge: detail("Età minima") || detail("Minimum age"),
     meetingTime: detail("Orario di ritrovo") || detail("Meeting time") || clean(tour.meetingTime),
     priceLines: priceLines.map(clean).filter(Boolean),
     rates: ratesFrom(priceText, lang),
@@ -233,6 +247,7 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
     copy.season ? { label: lang === "it" ? "Stagione" : "Season", value: copy.season } : null,
     participants ? { label: lang === "it" ? "Partecipanti" : "Participants", value: participants } : null,
     copy.reductions ? { label: lang === "it" ? "Riduzioni" : "Reductions", value: copy.reductions } : null,
+    copy.minimumAge ? { label: "Età minima", value: copy.minimumAge } : null,
     copy.pets ? { label: lang === "it" ? "Animali" : "Pets", value: copy.pets } : null,
     copy.recommended.length ? { label: lang === "it" ? "Consigliato" : "Recommended", value: copy.recommended.join(", ") } : null,
     copy.languages ? { label: lang === "it" ? "Lingue" : "Languages", value: copy.languages } : null,

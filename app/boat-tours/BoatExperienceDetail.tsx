@@ -299,7 +299,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   if (finishParts.length) foodItems.push({ icon: "utensils", title: it ? "Per finire" : "To finish", text: finishParts.join(", ") });
   const lunchStep = detail?.programme?.find((step) => /aperitivo|lunch|pranzo/i.test(step.title || ""));
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
-  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz/i.test(row.label || ""));
+  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
   const priceCols = [
     { key: "adult" as const, label: it ? "Adulto" : "Adult", show: !!detail?.rates?.some((row) => row.adult != null) },
     { key: "reduced" as const, label: it ? "Ridotto" : "Reduced", show: !!detail?.rates?.some((row) => row.reduced != null) },
