@@ -55,7 +55,7 @@ export const TRANSFERS = [
   { id: "trasferimento_singolo", en: "One-way transfer", it: "Trasferimento singolo" },
   { id: "andata_ritorno", en: "Return trip", it: "Andata e ritorno" },
   { id: "noleggio_conducente", en: "Chauffeur hire", it: "Noleggio con conducente" },
-  { id: "none", en: "None", it: "Nessuno" },
+  { id: "rent_a_car", en: "Rent a car", it: "Noleggio auto" },
 ] as const;
 
 export const STAYS = [

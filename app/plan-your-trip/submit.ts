@@ -4,6 +4,20 @@ import { EVENTS } from "../events/events";
 import { packageLabel } from "../pacchetti/packages";
 import { CATEGORIES, textOf, type Lng } from "./options";
 
+export function needsPhysicalLevel(plan: { categories: string[]; specs: string[] }) {
+  return plan.categories.includes("natura")
+    || plan.categories.includes("sport")
+    || plan.specs.includes("snorkeling")
+    || plan.specs.includes("guida_gae");
+}
+
+export const HOW_IDS = ["mode", "time", "level", "langs", "pace"] as const;
+export type HowId = (typeof HOW_IDS)[number];
+
+export function howQuestionIds(plan: { categories: string[]; specs: string[] }): HowId[] {
+  return HOW_IDS.filter((id) => id !== "level" || needsPhysicalLevel(plan));
+}
+
 export type PlanState = {
   kind: string;
   arrival: string;
@@ -102,7 +116,7 @@ export function planSummary(p: PlanState): string {
   row("Places in mind", p.places);
   row("Private or shared", en(p.mode));
   row("Time of day", join(p.bands));
-  row("Physical level", en(p.level));
+  if (needsPhysicalLevel(p)) row("Physical level", en(p.level));
   row("Guide languages", join(p.langs));
   row("Pace", en(p.pace));
   row("Total budget for the whole trip (EUR)", p.budget);

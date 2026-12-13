@@ -7,7 +7,7 @@ import {
   ACCESS, AREAS, ARRIVALS, BANDS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX_SPAN, GROUPS, INCLUDES,
   LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label, type Lng,
 } from "./options";
-import type { PlanState } from "./submit";
+import { needsPhysicalLevel, type PlanState } from "./submit";
 import { Calendar, Chip, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
 import { isStockPhoto, planStock } from "../stock/slots";
 
@@ -298,7 +298,17 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
           <div className="py-arrive-col">
             <GroupLabel>Transfer</GroupLabel>
             <div className="py-cards py-arrive-go">
-              {TRANSFERS.map((item) => <ChoiceCard key={item.id} icon={<ArriveIcon name={item.id === "trasferimento_singolo" ? "bus" : item.id === "andata_ritorno" ? "return" : item.id === "noleggio_conducente" ? "car" : "none"} />} title={label(item, lang)} text={item.id === "trasferimento_singolo" ? (it ? "Un solo trasferimento dal punto di arrivo all'alloggio." : "A single transfer from your arrival point to your accommodation.") : item.id === "andata_ritorno" ? (it ? "Un trasferimento all'alloggio e ritorno in aeroporto o porto." : "A transfer to your accommodation and back to the airport or port.") : item.id === "noleggio_conducente" ? (it ? "Un autista privato a disposizione per muoversi sull'isola." : "A private driver at your disposal for flexible travel around the island.") : (it ? "Non mi serve un transfer o un autista." : "I don't need a transfer or driver service.")} selected={plan.transfer === item.id} onClick={() => patch({ transfer: item.id })} />)}
+              {TRANSFERS.map((item) => {
+                const icon = item.id === "trasferimento_singolo" ? "bus" : item.id === "andata_ritorno" ? "return" : "car";
+                const text = item.id === "trasferimento_singolo"
+                  ? (it ? "Un solo trasferimento dal punto di arrivo all'alloggio." : "A single transfer from your arrival point to your accommodation.")
+                  : item.id === "andata_ritorno"
+                    ? (it ? "Un trasferimento all'alloggio e ritorno in aeroporto o porto." : "A transfer to your accommodation and back to the airport or port.")
+                    : item.id === "noleggio_conducente"
+                      ? (it ? "Un autista privato a disposizione per muoversi sull'isola." : "A private driver at your disposal for flexible travel around the island.")
+                      : (it ? "Noleggia un'auto per esplorare l'isola in autonomia." : "Rent a car and explore the island at your own pace.");
+                return <ChoiceCard key={item.id} icon={<ArriveIcon name={icon} />} title={label(item, lang)} text={text} selected={plan.transfer === item.id} onClick={() => patch({ transfer: item.id })} />;
+              })}
             </div>
             <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo arrivo." : "Your arrival."} rows={[
               { label: it ? "Punto di arrivo" : "Arrival point", value: plan.arrivalPoint ? label(ARRIVALS.find((item) => item.id === plan.arrivalPoint)!, lang) : blank },
@@ -498,13 +508,7 @@ export function DoStep({ lang, plan, patch, toggle, toggleCategory, eventsGate }
   );
 }
 
-const HOW = [
-  { id: "mode", icon: "people" },
-  { id: "time", icon: "calendar" },
-  { id: "level", icon: "bars" },
-  { id: "langs", icon: "globe" },
-  { id: "pace", icon: "waves" },
-] as const;
+type HowIconName = "people" | "calendar" | "bars" | "globe" | "waves";
 
 function HowOptIcon({ id }: { id: string }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -524,7 +528,7 @@ function HowOptIcon({ id }: { id: string }) {
   return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c2.2 2.4 2.2 13.6 0 16M12 4c-2.2 2.4-2.2 13.6 0 16" /></svg>;
 }
 
-function HowIcon({ name }: { name: typeof HOW[number]["icon"] }) {
+function HowIcon({ name }: { name: HowIconName }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   if (name === "people") return <svg {...p}><circle cx="9" cy="8" r="2" /><circle cx="16" cy="9" r="1.6" /><path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4" /></svg>;
   if (name === "calendar") return <svg {...p}><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5V7M16 3.5V7M4 10h16" /></svg>;
@@ -533,14 +537,12 @@ function HowIcon({ name }: { name: typeof HOW[number]["icon"] }) {
   return <svg {...p}><path d="M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" /></svg>;
 }
 
-export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
+export function HowStep({ lang, plan, patch, toggle, howIndex, onHowIndex }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle; howIndex: number; onHowIndex: (index: number) => void }) {
   const it = lang === "it";
-  const [active, setActive] = useState(0);
-  const [acc, setAcc] = useState(0);
   const line = (en: string, italian: string) => (it ? italian : en);
   const questions = [
     {
-      id: "mode", label: it ? "Tipo di esperienza" : "Experience type", title: it ? "Tipo di esperienza" : "Experience type",
+      id: "mode", icon: "people" as const, label: it ? "Tipo di esperienza" : "Experience type", title: it ? "Tipo di esperienza" : "Experience type",
       hint: it ? "Scegli la modalità di viaggio che preferisci." : "Choose the way of travelling you prefer.",
       done: !!plan.mode, multi: false,
       options: MODES.map((item) => ({
@@ -553,7 +555,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       pick: (id: string) => patch({ mode: id }),
     },
     {
-      id: "time", label: it ? "Fascia oraria" : "Time of day", title: it ? "Fascia oraria" : "Time of day",
+      id: "time", icon: "calendar" as const, label: it ? "Fascia oraria" : "Time of day", title: it ? "Fascia oraria" : "Time of day",
       hint: it ? "Quando preferisci uscire." : "When you prefer to be out.",
       done: plan.bands.length > 0, multi: true,
       options: BANDS.map((item) => ({
@@ -567,7 +569,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       pick: (id: string) => toggle("bands", id),
     },
     {
-      id: "level", label: it ? "Livello fisico" : "Physical level", title: it ? "Livello fisico" : "Physical level",
+      id: "level", icon: "bars" as const, label: it ? "Livello fisico" : "Physical level", title: it ? "Livello fisico" : "Physical level",
       hint: it ? "Quanto sforzo vuoi." : "How much effort you want.",
       done: !!plan.level, multi: false,
       options: LEVELS.map((item) => ({
@@ -580,7 +582,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       pick: (id: string) => patch({ level: id }),
     },
     {
-      id: "langs", label: it ? "Lingue della guida" : "Guide languages", title: it ? "Lingue della guida" : "Guide languages",
+      id: "langs", icon: "globe" as const, label: it ? "Lingue della guida" : "Guide languages", title: it ? "Lingue della guida" : "Guide languages",
       hint: it ? "Lingue in cui la guida può accompagnarti." : "Languages your guide can use.",
       done: plan.langs.length > 0, multi: true,
       options: LANGS.map((item) => ({ id: item.id, title: label(item, lang) })),
@@ -588,7 +590,7 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       pick: (id: string) => toggle("langs", id),
     },
     {
-      id: "pace", label: it ? "Ritmo di viaggio" : "Travel pace", title: it ? "Ritmo di viaggio" : "Travel pace",
+      id: "pace", icon: "waves" as const, label: it ? "Ritmo di viaggio" : "Travel pace", title: it ? "Ritmo di viaggio" : "Travel pace",
       hint: it ? "Il ritmo delle giornate." : "The rhythm of the days.",
       done: !!plan.pace, multi: false,
       options: PACE.map((item) => ({
@@ -600,7 +602,8 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       selected: plan.pace ? [plan.pace] : [],
       pick: (id: string) => patch({ pace: id }),
     },
-  ];
+  ].filter((item) => item.id !== "level" || needsPhysicalLevel(plan));
+  const active = Math.min(Math.max(0, howIndex), Math.max(0, questions.length - 1));
   const q = questions[active];
   return (
     <div className="py-how">
@@ -610,8 +613,8 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           {questions.map((item, index) => {
             const value = item.options.filter((option) => item.selected.includes(option.id)).map((option) => option.title).join(", ");
             return (
-              <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => setActive(index)}>
-                <HowIcon name={HOW[index].icon} />
+              <button key={item.id} type="button" role="tab" aria-selected={index === active} className={`py-how-row${index === active ? " is-on" : ""}`} onClick={() => onHowIndex(index)}>
+                <HowIcon name={item.icon} />
                 <span className="py-how-copy">
                   <strong>{item.label}</strong>
                   <small className={value ? "is-set" : ""}>{value || "\u00a0"}</small>
@@ -625,11 +628,11 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
           <p>{q.hint}</p>
           <div className={`py-cards py-how-opts${q.id === "mode" ? " is-photo" : q.options.some((option) => "text" in option && option.text) ? " is-rich" : " is-plain"}`}>
             {q.options.map((option) => q.id === "mode" ? (
-              <PhotoCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} image={option.id === "privata" ? "/images/stock/experiences/trekking.jpg" : option.id === "condivisa" ? "/images/stock/experiences/kayak.jpg" : "/locations/castelsardo.jpg"} stock={false} selected={q.selected.includes(option.id)} onClick={() => { q.pick(option.id); setActive(Math.min(active + 1, questions.length - 1)); }} />
+              <PhotoCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} image={option.id === "privata" ? "/images/stock/experiences/trekking.jpg" : option.id === "condivisa" ? "/images/stock/experiences/kayak.jpg" : "/locations/castelsardo.jpg"} stock={false} selected={q.selected.includes(option.id)} onClick={() => { q.pick(option.id); onHowIndex(Math.min(active + 1, questions.length - 1)); }} />
             ) : (
               <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
                 q.pick(option.id);
-                if (!q.multi) setActive(Math.min(active + 1, questions.length - 1));
+                if (!q.multi) onHowIndex(Math.min(active + 1, questions.length - 1));
               }} />
             ))}
           </div>
@@ -637,11 +640,11 @@ export function HowStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanSt
       </div>
       <div className="py-how-acc">
         {questions.map((item, index) => {
-          const open = acc === index;
+          const open = active === index;
           return (
             <section key={item.id} className={open ? "is-open" : ""}>
-              <button type="button" className="py-how-acc-head" aria-expanded={open} onClick={() => setAcc(open ? -1 : index)}>
-                <HowIcon name={HOW[index].icon} />
+              <button type="button" className="py-how-acc-head" aria-expanded={open} onClick={() => onHowIndex(index)}>
+                <HowIcon name={item.icon} />
                 <strong>{item.label}</strong>
                 <svg className="py-how-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
@@ -699,7 +702,7 @@ export function FoodStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
         <div className="py-food-allergy-block">
           <GroupLabel>{it ? "Allergie alimentari" : "Food allergies"}</GroupLabel>
           <textarea className="py-notes py-food-allergy" rows={2} value={plan.allergies} placeholder={it ? "Indica eventuali allergie alimentari" : "Please specify any food allergies..."} onChange={(e) => patch({ allergies: e.target.value })} />
-          <p className="py-food-hint">{it ? "Scrivi \"nessuna\" se non hai nulla da indicare." : "Write \"none\" if you have nothing to specify."}</p>
+          <p className="py-food-hint">{it ? "Facoltativo." : "Optional."}</p>
         </div>
         <Summary className="is-band" kicker={it ? "LE TUE PREFERENZE" : "YOUR PREFERENCES"} title="" rows={[
           { label: it ? "Esigenze alimentari" : "Dietary needs", value: joinLabels(plan.diets, DIETS, lang, empty) },

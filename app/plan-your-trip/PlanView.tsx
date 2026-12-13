@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
 import { CATEGORIES } from "./options";
 import { packageBySlug } from "../pacchetti/packages";
-import { submitPlan, type PlanState } from "./submit";
+import { howQuestionIds, submitPlan, type HowId, type PlanState } from "./submit";
 import { ArrivalStep, BudgetStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep, stepKicker } from "./steps";
 import { nightsBetween } from "./configurator";
 
@@ -220,8 +220,9 @@ const empty = (): PlanState => ({
   name: "", email: "", phone: "", country: "", channel: "", language: "", privacy: false,
 });
 
-function stepsFor(kind: string): StepId[] {
-  return kind === "experience" ? SINGLE : FULL;
+function stepsFor(plan: Pick<PlanState, "kind" | "categories">): StepId[] {
+  const base = plan.kind === "experience" ? SINGLE : FULL;
+  return plan.categories.includes("enogastronomia") ? base : base.filter((id) => id !== "food");
 }
 
 const DRAFT_KEY = "sdt-plan-draft";
@@ -251,6 +252,7 @@ export function PlanView() {
   const wizardRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<PlanState>(empty);
   const [step, setStep] = useState<StepId>("kind");
+  const [howState, setHowState] = useState({ key: "", index: 0 });
   const [hydrated, setHydrated] = useState(false);
   const eventsOpenRef = useRef(false);
   const [error, setError] = useState("");
@@ -392,7 +394,7 @@ export function PlanView() {
     };
     setPlan(next);
     const saved = draft?.step;
-    if (saved && stepsFor(next.kind).includes(saved)) setStep(saved);
+    if (saved && stepsFor(next).includes(saved)) setStep(saved);
     setHydrated(true);
   }, []);
 
@@ -405,12 +407,19 @@ export function PlanView() {
     setPlan((current) => current.language ? current : { ...current, language: lang });
   }, [lang]);
 
-  const flow = stepsFor(plan.kind);
+  const flow = stepsFor(plan);
   const index = Math.max(0, flow.indexOf(step));
+  const howIds = howQuestionIds(plan);
+  const howKey = howIds.join("|");
+  if (howState.key !== howKey) {
+    setHowState({ key: howKey, index: Math.min(howState.index, Math.max(0, howIds.length - 1)) });
+  }
+  const howIndex = howState.index;
+  const setHowIndex = (index: number) => setHowState({ key: howKey, index });
 
   useEffect(() => {
-    if (!flow.includes(step)) setStep("travellers");
-  }, [plan.kind, step, flow]);
+    if (!flow.includes(step)) setStep(flow.includes("budget") ? "budget" : flow[0] ?? "kind");
+  }, [plan.kind, plan.categories, step, flow]);
 
   const patch = (partial: Partial<PlanState>) => setPlan((current) => ({ ...current, ...partial }));
 
@@ -451,7 +460,6 @@ export function PlanView() {
       if (plan.adults < 1) return t.needPeople;
       if (plan.children > 0 && plan.childAges.slice(0, plan.children).some((age) => !age.trim())) return t.needAges;
       if (!plan.group) return t.needGroup;
-      if (plan.access.length === 0) return t.needNeeds;
     }
     if (step === "arrival") {
       if (!plan.arrivalPoint) return t.needArrival;
@@ -473,17 +481,8 @@ export function PlanView() {
       if (plan.categories.length === 0 && !plan.blueZone && plan.events.length === 0) return t.needInterest;
       if (plan.areas.length === 0) return t.needArea;
     }
-    if (step === "how") {
-      if (!plan.mode) return t.needMode;
-      if (plan.bands.length === 0) return t.needTime;
-      if (!plan.level) return t.needLevel;
-      if (plan.langs.length === 0) return t.needLangs;
-      if (!plan.pace) return t.needPace;
-    }
     if (step === "food") {
-      if (plan.diets.length === 0) return t.needDiet;
-      if (plan.cuisine.length === 0) return t.needCuisine;
-      if (!plan.allergies.trim()) return t.needAllergies;
+      return "";
     }
     if (step === "budget") {
       if (plan.includes.length === 0) return t.needIncludes;
@@ -531,9 +530,30 @@ export function PlanView() {
     return () => cancelAnimationFrame(frame);
   }, [step]);
 
+  const howError = (id: HowId): string => {
+    if (id === "mode" && !plan.mode) return t.needMode;
+    if (id === "time" && plan.bands.length === 0) return t.needTime;
+    if (id === "level" && !plan.level) return t.needLevel;
+    if (id === "langs" && plan.langs.length === 0) return t.needLangs;
+    if (id === "pace" && !plan.pace) return t.needPace;
+    return "";
+  };
+
   const forward = async () => {
-    const message = problem();
-    if (message) { setError(message); return; }
+    if (step === "how") {
+      const ids = howQuestionIds(plan);
+      const at = Math.min(howIndex, Math.max(0, ids.length - 1));
+      const current = howError(ids[at]);
+      if (current) { setError(current); return; }
+      if (at < ids.length - 1) { setError(""); setHowIndex(at + 1); return; }
+      for (let i = 0; i < ids.length; i++) {
+        const message = howError(ids[i]);
+        if (message) { setHowIndex(i); setError(message); return; }
+      }
+    } else {
+      const message = problem();
+      if (message) { setError(message); return; }
+    }
     const at = flow.indexOf(step);
     const following = flow[at + 1];
     if (following) { go(following); return; }
@@ -614,7 +634,7 @@ export function PlanView() {
   } else if (step === "do") {
     body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} eventsGate={(open) => { eventsOpenRef.current = open; }} />;
   } else if (step === "how") {
-    body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
+    body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} howIndex={howIndex} onHowIndex={(index) => { setError(""); setHowIndex(index); }} />;
   } else if (step === "food") {
     body = <FoodStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else {
