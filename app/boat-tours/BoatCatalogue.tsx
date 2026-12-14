@@ -48,13 +48,19 @@ function boatTypes(value: string): BoatType[] {
   return found;
 }
 
+function placeName(name: string) {
+  const trimmed = name.replace(/\s+/g, " ").trim();
+  if (/^(?:la\s+)?maddalena$/i.test(trimmed) || /^isola di la maddalena$/i.test(trimmed)) return "La Maddalena";
+  return trimmed;
+}
+
 function portNames(value: string) {
   const cleaned = value.replace(/maddalena\s*palau/ig, "Maddalena, Palau").replace(/^(ports|porti)\s*:\s*/i, "");
   const names = new Set<string>();
   for (const chunk of cleaned.split("·")) {
     const body = chunk.replace(/^[^:]+:\s*/, "");
     for (const part of body.split(",")) {
-      const name = part.replace(/\s+/g, " ").trim();
+      const name = placeName(part);
       if (name) names.add(name);
     }
   }
@@ -161,7 +167,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
         capacity,
       }];
     });
-    return [...current, ...importedCatalogueCards(lang)];
+    return [...current, ...importedCatalogueCards(lang).map((card) => ({ ...card, locations: [...new Set(card.locations.map(placeName))] }))];
   }, [lang]);
 
   const locations = useMemo(() => {
