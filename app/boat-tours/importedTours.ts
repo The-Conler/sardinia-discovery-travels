@@ -239,7 +239,11 @@ function copyOf(tour: Tour, lang: Lang) {
         ? (lang === "it" ? "Tour privato in catamarano in Corsica del Sud" : "Private Catamaran Tour to South Corsica")
         : tour.slug === "la-maddalena-catamarano-santa-teresa-gallura"
           ? (lang === "it" ? "Tour in catamarano a La Maddalena" : "La Maddalena Catamaran Tour")
-          : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
+          : tour.slug === "escursione-giornaliera-barca-vela-corsica-teresa-gallura"
+            ? (lang === "it" ? "Tour privato in barca a vela in Corsica del Sud" : "Private Sailing Tour to South Corsica")
+            : tour.slug === "vela-la-maddalena-santa-teresa"
+              ? (lang === "it" ? "Tour in barca a vela a La Maddalena" : "La Maddalena Sailing Tour")
+              : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
     lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
     description: [
       lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
