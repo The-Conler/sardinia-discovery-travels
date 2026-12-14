@@ -395,26 +395,6 @@ type BoatChoice = {
   tasteMore?: string;
 };
 
-function choiceFrom(card: ExperienceCard, label: string): BoatChoice {
-  const detail = (card.detail || {}) as BoatChoice & { gallery?: GalleryShot[] };
-  return {
-    id: card.sourceId,
-    label,
-    rates: detail.rates,
-    rateNote: detail.rateNote,
-    fromPrice: detail.fromPrice,
-    priceLine: detail.priceLine,
-    programme: detail.programme,
-    programmeNote: detail.programmeNote,
-    boatText: detail.boatText,
-    boatSpecs: detail.boatSpecs,
-    boatMore: detail.boatMore,
-    intro: detail.intro,
-    tasteText: detail.tasteText,
-    tasteMore: detail.tasteMore,
-  };
-}
-
 function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
   const primary = tourCard(SPORT_5, lang);
   const other = tourCard(SPORT_4, lang);
@@ -444,7 +424,6 @@ function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
       badge: `${boatWord} · Standard`,
       boatName: "Standard",
       gallery,
-      choices: [choiceFrom(primary, "Sport 5"), choiceFrom(other, "Sport 4")],
     },
   };
 }
