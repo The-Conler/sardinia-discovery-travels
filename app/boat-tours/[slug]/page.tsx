@@ -25,12 +25,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
   if (!pageSlugs().includes(slug)) return {};
   const imported = importedExperienceCard(slug, "en");
-  const title = slug === "boat-la-maddalena" ? "La Maddalena Archipelago" : imported?.title || slug.replace(/-/g, " ");
+  const title = imported?.title || slug.replace(/-/g, " ");
   return pageMeta({
     title: `${title} | Boat tours | Sardinia Discovery Travels`,
-    description: slug === "boat-la-maddalena"
-      ? "A day among hidden bays and crystal-clear waters."
-      : imported?.body.lead || "A boat tour along the Sardinian coast.",
+    description: imported?.body.lead || "A boat tour along the Sardinian coast.",
     path: `/boat-tours/${slug}`,
   });
 }

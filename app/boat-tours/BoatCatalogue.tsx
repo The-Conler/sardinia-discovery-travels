@@ -1,14 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { cardsForRegion } from "../destinations/experienceCatalog";
 import { importedCatalogueCards } from "./importedTours";
 import { toggleBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import "./boat-catalogue.css";
-
-/** Only this catalogue id is shown for now. The card component stays data-driven. */
-const SHOWN = new Set(["north--la-maddalena-by-boat"]);
 
 const BOAT_OPTIONS = ["Catamaran", "Sailboat", "Monomaran", "RIB", "Motorboat"] as const;
 type BoatType = (typeof BOAT_OPTIONS)[number];
@@ -36,35 +32,10 @@ type IconName =
   | "clock" | "users" | "map-pin" | "heart" | "bookmark" | "arrow-up-right" | "chevron-down"
   | "catamaran" | "rib" | "motorboat" | "boat";
 
-function fact(card: { body?: { facts?: { label: string; value: string }[] } }, test: RegExp) {
-  return card.body?.facts?.find((row) => test.test(row.label))?.value.trim() || "";
-}
-
-function boatTypes(value: string): BoatType[] {
-  const found: BoatType[] = [];
-  if (/catamaran|catamarano/i.test(value)) found.push("Catamaran");
-  if (/sailing boat|sailboat|barca a vela/i.test(value)) found.push("Sailboat");
-  if (/\bRIB\b|gommone/i.test(value)) found.push("RIB");
-  return found;
-}
-
 function placeName(name: string) {
   const trimmed = name.replace(/\s+/g, " ").trim();
   if (/^(?:la\s+)?maddalena$/i.test(trimmed) || /^isola di la maddalena$/i.test(trimmed)) return "La Maddalena";
   return trimmed;
-}
-
-function portNames(value: string) {
-  const cleaned = value.replace(/maddalena\s*palau/ig, "Maddalena, Palau").replace(/^(ports|porti)\s*:\s*/i, "");
-  const names = new Set<string>();
-  for (const chunk of cleaned.split("·")) {
-    const body = chunk.replace(/^[^:]+:\s*/, "");
-    for (const part of body.split(",")) {
-      const name = placeName(part);
-      if (name) names.add(name);
-    }
-  }
-  return [...names];
 }
 
 function readFavs(): string[] {
@@ -75,12 +46,6 @@ function readFavs(): string[] {
   } catch {
     return [];
   }
-}
-
-function detailText(detail: unknown, key: string) {
-  if (!detail || typeof detail !== "object") return "";
-  const value = (detail as Record<string, unknown>)[key];
-  return typeof value === "string" ? value.trim() : "";
 }
 
 function Icon({ name }: { name: IconName }) {
@@ -147,28 +112,10 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
     setDestination(search.destination);
   }, [search]);
 
-  const cards = useMemo(() => {
-    const current = cardsForRegion("north", lang).flatMap((card): CatalogueCard[] => {
-      if (!card.id || !SHOWN.has(card.id)) return [];
-      const boats = boatTypes(fact(card, /boat type|tipi di barca|imbarcazion/i));
-      const locations = portNames(fact(card, /^ports$|^porti$/i));
-      const duration = fact(card, /durat/i);
-      const capacity = fact(card, /participant|grupp|persone|capacity/i);
-      return [{
-        id: card.id,
-        title: card.title,
-        description: (card.body?.lead || "").trim(),
-        image: card.image || "",
-        href: card.sourceId ? `/boat-tours/${card.sourceId}` : "/boat-tours",
-        boats,
-        departure: detailText(card.detail, "departure") || locations[0] || "",
-        locations,
-        duration,
-        capacity,
-      }];
-    });
-    return [...current, ...importedCatalogueCards(lang).map((card) => ({ ...card, locations: [...new Set(card.locations.map(placeName))] }))];
-  }, [lang]);
+  const cards = useMemo(
+    () => importedCatalogueCards(lang).map((card) => ({ ...card, locations: [...new Set(card.locations.map(placeName))] })),
+    [lang],
+  );
 
   const locations = useMemo(() => {
     const names = new Set<string>();

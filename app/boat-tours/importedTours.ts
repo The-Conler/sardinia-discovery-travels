@@ -56,6 +56,7 @@ export const MERGED_CATAMARAN_SLUG = "standard-catamaran-day-tour-la-maddalena";
 const MERGED_FROM: Record<string, string> = {
   [SPORT_5]: MERGED_CATAMARAN_SLUG,
   [SPORT_4]: MERGED_CATAMARAN_SLUG,
+  "boat-la-maddalena": MERGED_CATAMARAN_SLUG,
 };
 
 export function canonicalBoatSlug(slug: string) {
