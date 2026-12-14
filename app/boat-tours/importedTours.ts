@@ -49,8 +49,20 @@ const batch = (index as { slug: string }[]).slice(0, 23).map((row) => {
   return tour;
 });
 
+const SPORT_5 = "tour-catamarano-arcipelago-la-maddalena";
+const SPORT_4 = "arcipelago-la-maddalena-catamarano-sport4";
+export const MERGED_CATAMARAN_SLUG = "standard-catamaran-day-tour-la-maddalena";
+const MERGED_FROM: Record<string, string> = {
+  [SPORT_5]: MERGED_CATAMARAN_SLUG,
+  [SPORT_4]: MERGED_CATAMARAN_SLUG,
+};
+
+export function canonicalBoatSlug(slug: string) {
+  return MERGED_FROM[slug] || "";
+}
+
 export function importedBoatSlugs() {
-  return batch.map((tour) => tour.slug);
+  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG];
 }
 
 function clean(value: string | null | undefined) {
@@ -259,7 +271,7 @@ function shotsOf(tour: Tour, title: string) {
   });
 }
 
-export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard | null {
+function tourCard(slug: string, lang: Lang): ExperienceCard | null {
   const tour = batch.find((item) => item.slug === slug);
   if (!tour) return null;
   const copy = copyOf(tour, lang);
@@ -362,6 +374,83 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
   };
 }
 
+type GalleryShot = { src: string; srcSet?: string; alt: string; stock?: boolean };
+type BoatChoice = {
+  id: string;
+  label: string;
+  rates?: { key: string; period: string; start?: string; end?: string; adult: number | null; reduced: number | null; child: number | null; private: number | null }[];
+  rateNote?: string;
+  fromPrice?: number;
+  priceLine?: string;
+  programme?: { title?: string }[];
+  programmeNote?: string;
+  boatText?: string;
+  boatSpecs?: { label?: string }[];
+  boatMore?: string;
+  intro?: string;
+  tasteText?: string;
+  tasteMore?: string;
+};
+
+function choiceFrom(card: ExperienceCard, label: string): BoatChoice {
+  const detail = (card.detail || {}) as BoatChoice & { gallery?: GalleryShot[] };
+  return {
+    id: card.sourceId,
+    label,
+    rates: detail.rates,
+    rateNote: detail.rateNote,
+    fromPrice: detail.fromPrice,
+    priceLine: detail.priceLine,
+    programme: detail.programme,
+    programmeNote: detail.programmeNote,
+    boatText: detail.boatText,
+    boatSpecs: detail.boatSpecs,
+    boatMore: detail.boatMore,
+    intro: detail.intro,
+    tasteText: detail.tasteText,
+    tasteMore: detail.tasteMore,
+  };
+}
+
+function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
+  const primary = tourCard(SPORT_5, lang);
+  const other = tourCard(SPORT_4, lang);
+  if (!primary || !other) return null;
+  const primaryDetail = (primary.detail || {}) as BoatChoice & { gallery?: GalleryShot[]; badge?: string; title?: string; boatName?: string };
+  const otherDetail = (other.detail || {}) as { gallery?: GalleryShot[] };
+  const seen = new Set<string>();
+  const title = lang === "it"
+    ? "Tour giornaliero in catamarano Standard dall'Arcipelago di La Maddalena"
+    : "Standard Catamaran Day Tour from La Maddalena Archipelago";
+  const gallery = [...(primaryDetail.gallery || []), ...(otherDetail.gallery || [])].flatMap((shot) => {
+    if (!shot.src || seen.has(shot.src)) return [];
+    seen.add(shot.src);
+    return [{ ...shot, alt: title }];
+  });
+  const boatWord = lang === "it" ? "Catamarano" : "Catamaran";
+  return {
+    ...primary,
+    id: `boat--${MERGED_CATAMARAN_SLUG}`,
+    sourceId: MERGED_CATAMARAN_SLUG,
+    title,
+    image: gallery[0]?.src || primary.image,
+    gallery: gallery.map((shot) => shot.src),
+    detail: {
+      ...primaryDetail,
+      title,
+      badge: `${boatWord} · Standard`,
+      boatName: "Standard",
+      gallery,
+      choices: [choiceFrom(primary, "Sport 5"), choiceFrom(other, "Sport 4")],
+    },
+  };
+}
+
+export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard | null {
+  if (slug === MERGED_CATAMARAN_SLUG || canonicalBoatSlug(slug)) return mergedCatamaranCard(lang);
+  return tourCard(slug, lang);
+}
+
 export type ImportedCatalogueCard = {
   id: string;
   title: string;
@@ -377,11 +466,13 @@ export type ImportedCatalogueCard = {
 };
 
 export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
-  return batch.map((tour) => {
-    const card = importedExperienceCard(tour.slug, lang);
+  const hidden = new Set([SPORT_5, SPORT_4]);
+  const cards = batch.flatMap((tour) => {
+    if (hidden.has(tour.slug)) return [];
+    const card = tourCard(tour.slug, lang);
     const detail = card?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string } | undefined;
     const photo = (tour.photos || []).find((item) => item.largestWebp);
-    return {
+    return [{
       id: card?.id || `boat--${tour.slug}`,
       title: card?.title || tour.title,
       description: card?.body.lead || "",
@@ -393,6 +484,24 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       locations: detail?.departures || [],
       duration: detail?.duration || "",
       capacity: detail?.participants || "",
-    };
+    }];
   });
+  const merged = mergedCatamaranCard(lang);
+  const mergedDetail = merged?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string; gallery?: GalleryShot[] } | undefined;
+  if (!merged || !mergedDetail) return cards;
+  const cover = mergedDetail.gallery?.[0];
+  cards.push({
+    id: merged.id,
+    title: merged.title,
+    description: merged.body.lead || "",
+    image: cover?.src || merged.image || "",
+    imageSrcSet: cover?.srcSet,
+    href: `/boat-tours/${MERGED_CATAMARAN_SLUG}`,
+    boats: ["Catamaran"],
+    departure: mergedDetail.departure || "",
+    locations: mergedDetail.departures || [],
+    duration: mergedDetail.duration || "",
+    capacity: mergedDetail.participants || "",
+  });
+  return cards;
 }

@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { cardsForRegion, regionIds } from "../destinations/experienceCatalog";
-import { importedExperienceCard } from "./importedTours";
+import { canonicalBoatSlug, importedExperienceCard } from "./importedTours";
 import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
@@ -60,6 +60,22 @@ type Detail = {
   useful?: { label?: string; value?: string }[];
   reviewsEmpty?: string;
   confirmNote?: string;
+  choices?: {
+    id: string;
+    label: string;
+    rates?: Rate[];
+    rateNote?: string;
+    fromPrice?: number;
+    priceLine?: string;
+    programme?: { time?: string; title?: string; text?: string }[];
+    programmeNote?: string;
+    boatText?: string;
+    boatSpecs?: { icon?: string; label?: string }[];
+    boatMore?: string;
+    intro?: string;
+    tasteText?: string;
+    tasteMore?: string;
+  }[];
 };
 
 type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
@@ -153,7 +169,25 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const router = useRouter();
   const basket = useBasket();
   const card = useMemo(() => findCard(slug, lang), [slug, lang]);
-  const detail = isDetail(card?.detail) ? card.detail : null;
+  const source = isDetail(card?.detail) ? card.detail : null;
+  const choices = source?.choices || [];
+  const [choiceId, setChoiceId] = useState("");
+  const choice = choices.find((item) => item.id === choiceId) || choices[0];
+  const detail = source && choice ? {
+    ...source,
+    rates: choice.rates,
+    rateNote: choice.rateNote,
+    fromPrice: choice.fromPrice ?? source.fromPrice,
+    priceLine: choice.priceLine ?? source.priceLine,
+    programme: choice.programme,
+    programmeNote: choice.programmeNote,
+    boatText: choice.boatText,
+    boatSpecs: choice.boatSpecs,
+    boatMore: choice.boatMore,
+    intro: choice.intro,
+    tasteText: choice.tasteText,
+    tasteMore: choice.tasteMore,
+  } : source;
   const [favs, setFavs] = useState<string[]>([]);
   const [light, setLight] = useState<number | null>(null);
   const [book, setBook] = useState(false);
@@ -169,6 +203,10 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [exclusive, setExclusive] = useState(false);
 
   useEffect(() => { setFavs(readFavs()); setMounted(true); }, []);
+  useEffect(() => {
+    const next = canonicalBoatSlug(slug);
+    if (next) router.replace(`/boat-tours/${next}`);
+  }, [slug, router]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 700px)");
     const update = () => {
@@ -335,6 +373,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       date,
       people: guests,
       answers: {
+        ...(choice ? { [it ? "Barca" : "Boat"]: choice.label } : {}),
         [labels.departure]: departure,
         [labels.adults]: String(adults),
         [labels.reduced]: String(reduced),
@@ -385,6 +424,13 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             {boatType && collection ? <span className="xd-dot" aria-hidden="true">·</span> : null}
             {collection ? <span>{collection}</span> : null}
           </p>
+        ) : null}
+        {choices.length > 1 ? (
+          <label className="xd-boat-choice">{it ? "Barca" : "Boat"}
+            <select value={choice?.id || ""} onChange={(event) => setChoiceId(event.target.value)}>
+              {choices.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>
         ) : null}
       </header>
 

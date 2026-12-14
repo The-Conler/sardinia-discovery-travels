@@ -153,6 +153,8 @@
 .xd-sheet .xd-light-x { position: absolute; top: 12px; right: 12px; }
 .xd-sheet label, .xd-counts label { display: flex; flex-direction: column; gap: .3em; margin-top: 12px; color: #b7b3ac; }
 .xd-sheet input, .xd-sheet select { background: #201e1c; color: #f5f2eb; border: 1px solid #666; padding: 10px; border-radius: 8px; width: 100%; font: inherit; }
+.xd-boat-choice { display: flex; flex-direction: column; gap: 8px; margin: 18px 0 0; max-width: 280px; font-size: 14px; color: #f5f2eb; }
+.xd-boat-choice select { background: #201e1c; color: #f5f2eb; border: 1px solid #666; padding: 10px; border-radius: 8px; font: inherit; }
 .xd-counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .xd-check { flex-direction: row !important; align-items: center; color: #f5f2eb !important; }
 .xd-check input { width: 1.1em; height: 1.1em; }
