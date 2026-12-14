@@ -235,7 +235,9 @@ function copyOf(tour: Tour, lang: Lang) {
   return {
     title: tour.slug === MADDALENA_MONOMARAN
       ? (lang === "it" ? "Tour giornaliero in monomarano dall'Arcipelago di La Maddalena" : "Monomaran Day Tour from La Maddalena Archipelago")
-      : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
+      : tour.slug === "corsica-catamarano-tour-da-santa-teresa-gallura"
+        ? (lang === "it" ? "Tour privato in catamarano in Corsica" : "Private Catamaran Tour to Corsica")
+        : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
     lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
     description: [
       lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
