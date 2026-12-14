@@ -10,7 +10,7 @@ import "./boat-catalogue.css";
 /** Only this catalogue id is shown for now. The card component stays data-driven. */
 const SHOWN = new Set(["north--la-maddalena-by-boat"]);
 
-const BOAT_OPTIONS = ["Catamaran", "Sailboat", "RIB", "Motorboat"] as const;
+const BOAT_OPTIONS = ["Catamaran", "Sailboat", "Monomaran", "RIB", "Motorboat"] as const;
 type BoatType = (typeof BOAT_OPTIONS)[number];
 
 const FAV_KEY = "sdt-experience-favourites";
@@ -188,6 +188,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   const boatLabel = (type: "all" | BoatType) => {
     if (type === "all") return it ? "Tutti i tipi di barca" : "All boat types";
     if (type === "Sailboat") return it ? "Barca a vela" : "Sailboat";
+    if (type === "Monomaran") return it ? "Monomarano" : "Monomaran";
     if (type === "Motorboat") return it ? "Motoscafo" : "Motorboat";
     if (type === "RIB") return it ? "Gommone" : "RIB";
     return it ? "Catamarano" : "Catamaran";
@@ -228,7 +229,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
               ) : null}
               <div className="content">
                 <div className="top">
-                  {badge ? <span className="badge"><Icon name="boat" />{boatLabel(badge)}</span> : <span />}
+                  {badge ? <span className="badge"><Icon name={badge === "Monomaran" ? "sailboat" : "boat"} />{boatLabel(badge)}</span> : <span />}
                   <span className="actions">
                     <button type="button" className="plain" aria-pressed={saved} aria-label={saved ? (it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`) : (it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`)} onClick={() => toggleFav(card.id)}>
                       <Icon name="heart" />

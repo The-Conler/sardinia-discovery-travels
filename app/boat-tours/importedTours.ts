@@ -134,13 +134,13 @@ function specTiles(specs: string, lang: Lang) {
   return tiles;
 }
 
-type BoatFilter = "Catamaran" | "Sailboat" | "RIB" | "Motorboat";
+type BoatFilter = "Catamaran" | "Sailboat" | "Monomaran" | "RIB" | "Motorboat";
 
 function boatKind(tour: Tour, lang: Lang): { word: string; filter: BoatFilter } {
   const label = `${tour.categories?.[0] || ""} ${tour.cardSummary?.categoryLabel || ""} ${tour.title} ${tour.english?.title || ""}`.toLowerCase();
   if (/gommone|\brib\b/.test(label)) return { word: lang === "it" ? "Gommone" : "RIB", filter: "RIB" };
   if (/motore|motor/.test(label)) return { word: lang === "it" ? "Barca a motore" : "Motorboat", filter: "Motorboat" };
-  if (/monomaran/.test(label)) return { word: lang === "it" ? "Catamarano" : "Catamaran", filter: "Catamaran" };
+  if (/monomaran/.test(label)) return { word: lang === "it" ? "Monomarano" : "Monomaran", filter: "Monomaran" };
   if (/vela|sail/.test(label)) return { word: lang === "it" ? "Barca a vela" : "Sailboat", filter: "Sailboat" };
   return { word: lang === "it" ? "Catamarano" : "Catamaran", filter: "Catamaran" };
 }
@@ -369,7 +369,7 @@ export type ImportedCatalogueCard = {
   image: string;
   imageSrcSet?: string;
   href: string;
-  boats: ("Catamaran" | "Sailboat" | "RIB" | "Motorboat")[];
+  boats: ("Catamaran" | "Sailboat" | "Monomaran" | "RIB" | "Motorboat")[];
   departure: string;
   locations: string[];
   duration: string;

@@ -62,7 +62,7 @@ type Detail = {
   confirmNote?: string;
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -78,6 +78,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "x") return <svg {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
   if (name === "leaf") return <svg {...p}><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" /><path d="M2 21c0-3 1.85-5.36 5.08-6" /></svg>;
   if (name === "catamaran") return <svg {...p}><path d="M4 15h16" /><path d="M6 15c0 2 1.2 3.2 2.6 3.2S11.2 17 11.2 15" /><path d="M12.8 15c0 2 1.2 3.2 2.6 3.2S18 17 18 15" /><path d="M7 15V11h10v4" /><path d="M12 11V7" /></svg>;
+  if (name === "sailboat") return <svg {...p}><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" /><path d="M21 14 10 2 3 14h18Z" /><path d="M10 2v16" /></svg>;
   if (name === "ship-wheel") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M4.77 19 10 13.77" /><path d="M2 12h7.5" /><path d="M4.77 5 10 10.23" /></svg>;
   if (name === "fish") return <svg {...p}><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /><path d="M18 12v.5" /><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /><path d="m7 10.67.01.66C7 13.99 5.58 16.03 2.73 16.5c-1-1.5-1-5 .23-6.5-1.24-1.5-1.24-5-.23-6.5C5.58 5.97 7 8 7 10.67" /></svg>;
   if (name === "utensils") return <svg {...p}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>;
@@ -380,7 +381,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         {detail?.subtitle ? <p className="xd-sub">{detail.subtitle}</p> : card.body.lead ? <p className="xd-sub">{card.body.lead}</p> : null}
         {(boatType || collection) ? (
           <p className="xd-meta">
-            {boatType ? <span><Icon name="boat" />{boatType}</span> : null}
+            {boatType ? <span><Icon name={/monomaran/i.test(boatType) ? "sailboat" : "boat"} />{boatType}</span> : null}
             {boatType && collection ? <span className="xd-dot" aria-hidden="true">·</span> : null}
             {collection ? <span>{collection}</span> : null}
           </p>
