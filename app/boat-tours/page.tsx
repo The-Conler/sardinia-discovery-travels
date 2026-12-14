@@ -14,7 +14,7 @@ import { BoatReviews } from "./BoatReviews";
 
 const PORTS = ["Palau", "Cannigione", "Olbia", "Santa Teresa", "Golfo Aranci", "San Teodoro", "La Maddalena", "Porto Rafael", "Poltu Quatu"];
 const DESTINATIONS = [
-  { id: "maddalena", en: "La Maddalena", it: "La Maddalena" },
+  { id: "maddalena", en: "Maddalena Archipelago", it: "Arcipelago di La Maddalena" },
   { id: "tavolara", en: "Tavolara & Molara", it: "Tavolara e Molara" },
   { id: "corsica", en: "Corsica", it: "Corsica" },
 ];
