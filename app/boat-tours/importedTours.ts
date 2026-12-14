@@ -49,6 +49,7 @@ const batch = (index as { slug: string }[]).slice(0, 23).map((row) => {
   return tour;
 });
 
+const MADDALENA_MONOMARAN = "escursione-giornaliera-barca-a-vela--arcipelago-la-maddalena--imbarco-la-maddalena---palau-";
 const SPORT_5 = "tour-catamarano-arcipelago-la-maddalena";
 const SPORT_4 = "arcipelago-la-maddalena-catamarano-sport4";
 export const MERGED_CATAMARAN_SLUG = "standard-catamaran-day-tour-la-maddalena";
@@ -231,7 +232,9 @@ function copyOf(tour: Tour, lang: Lang) {
     ? (tour.seasonalPriceList || []).map((row) => `${row.period || ""} ${row.prices || ""}`).join("\n")
     : (en["Price list"] || "");
   return {
-    title: lang === "it" ? tour.title : clean(tour.english?.title) || tour.title,
+    title: tour.slug === MADDALENA_MONOMARAN
+      ? (lang === "it" ? "Tour giornaliero in monomarano dall'Arcipelago di La Maddalena" : "Monomaran Day Tour from La Maddalena Archipelago")
+      : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
     lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
     description: [
       lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
