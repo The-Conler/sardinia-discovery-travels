@@ -122,7 +122,9 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
     const names = new Set<string>();
     for (const card of cards) for (const name of card.locations) names.add(name);
     if (place !== "all" && ![...names].some((name) => name.toLowerCase() === place.toLowerCase())) names.add(place);
-    return [...names];
+    // Preserve the original location order after merging the Palau cards.
+    const first = ["Santa Teresa di Gallura", "Palau"];
+    return [...first.filter((name) => names.has(name)), ...[...names].filter((name) => !first.includes(name))];
   }, [cards, place]);
 
   const visible = cards.filter((card) => {
