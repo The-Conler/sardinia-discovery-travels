@@ -4810,7 +4810,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 }
 @media (prefers-reduced-motion: reduce) { .boatfleets-track, .boatfleets-progress i { transition: none; } }
 
-.boatfleets h2#boatfleets-title { white-space: nowrap; }
+@media (min-width: 761px) {
+  .boatfleets h2#boatfleets-title { white-space: nowrap; }
+}
 .boatfleet-places { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .boatfleet-places li { padding: 9px 16px; border-radius: 999px; background: rgba(248,244,238,.08); border: 1px solid rgba(248,244,238,.16); color: #f8f4ee; font-size: 14px; line-height: 1; letter-spacing: .01em; }
 /* trial: brand teal text cards */

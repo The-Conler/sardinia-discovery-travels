@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import { siteZoom } from "../siteZoom";
+import { useSiteLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
 
 // Line icons: paths from Lucide (https://lucide.dev), ISC licence
@@ -27,11 +28,27 @@ const Icon = ({ name }: { name: string }) => (
 );
 
 const P = "/experiences/boat-types/";
-const boats = [
+type Perk = [icon: string, en: string, it?: string];
+type Boat = {
+  name: string;
+  nameIt?: string;
+  perks: Perk[];
+  places: string[];
+  img: string;
+  alt: string;
+  altIt?: string;
+  body: string;
+  bodyIt?: string;
+  stock?: boolean;
+};
+const boats: Boat[] = [
   { name: "Catamaran", perks: [["sun","Sun & shade"],["waves","Swimming stops"],["fish","Snorkelling"]], places: ["Santa Teresa","Stintino","Olbia","Palau","Alghero","Cagliari"], img: P + "catamaran.webp", alt: "White sailing catamaran on bright turquoise water",
     body: "A wide, stable deck with room to spread out in the sun or the shade. The day runs at an easy pace, with stops in sheltered bays for swimming and snorkelling. Departures from Santa Teresa, Stintino, Olbia, Palau, Alghero and Cagliari." },
   { name: "Sailboat", perks: [["sailboat","Under sail"],["anchor","Clear anchorages"],["wind","Quiet coast"]], places: ["Santa Teresa","Porto Torres","Golfo Aranci","Arbatax","Alghero","Cagliari"], img: P + "sailboat.webp", alt: "Aerial view of a sailboat on clear turquoise sea",
     body: "Engine off, sails up. A quieter way to follow the coast, moving with the wind and dropping anchor where the water is clearest. Departures from Santa Teresa, Porto Torres, Golfo Aranci, Arbatax, Alghero and Cagliari." },
+  { name: "Monomaran", nameIt: "Monomarano", perks: [["sailboat","Under sail","Sotto vela"],["waves","Swimming stops","Soste bagno"],["fish","Snorkelling","Snorkeling"]], places: ["Palau","La Maddalena"], img: "/experiences/boat-tours/tour-vela-arcipelago-la-maddalena-da-palau/01-1920.webp", alt: "16-metre sailing monomaran anchored in turquoise water", altIt: "Monomarano a vela di 16 metri all'ancora in acqua turchese", stock: false,
+    body: "A 16-metre sailing monomaran, agile like a traditional sailboat and stable and spacious like a catamaran. Swimming and snorkelling stops, with an aperitif and lunch served on board. Departures from Palau and La Maddalena.",
+    bodyIt: "Un monomarano a vela di 16 metri, agile come una barca a vela tradizionale, stabile e spazioso come un catamarano. Soste per il bagno e lo snorkeling, con aperitivo e pranzo serviti a bordo. Partenze da Palau e La Maddalena." },
   { name: "RIB", perks: [["zap","Fast & light"],["mountain","Coves & caves"],["users","Small group"]], places: ["La Maddalena","Alghero","Cala Gonone","Cagliari"], img: P + "rib.webp", alt: "Aerial view of a speedboat cutting through turquoise water",
     body: "Fast, light and close to the water. A small group, a nimble boat and the freedom to reach coves and caves that larger boats pass by. Areas include La Maddalena, Alghero, Cala Gonone and Cagliari." },
   { name: "Yacht", perks: [["key","Private day"],["armchair","Comfort on deck"],["anchor","Calm anchorages"]], places: ["Santa Maria Navarrese","Baunei coast"], img: P + "yacht.webp", alt: "Motor yacht anchored in calm blue water below green hills",
@@ -39,6 +56,7 @@ const boats = [
 ];
 
 export function BoatTypes() {
+  const it = useSiteLang() === "it";
   const [index, setIndex] = useState(0);
   const [drag, setDrag] = useState(0);
   const [step, setStep] = useState(0);
@@ -79,7 +97,7 @@ export function BoatTypes() {
   return (
     <section className="boatfleets" aria-labelledby="boatfleets-title">
       <p className="boatfleets-label">Boat experiences</p>
-      <h2 id="boatfleets-title">Four boats. One coastline.</h2>
+      <h2 id="boatfleets-title">{it ? "Cinque barche. Una costa." : "Five boats. One coastline."}</h2>
 
       <div className="boatfleets-stage">
         <div
@@ -99,23 +117,26 @@ export function BoatTypes() {
             className={`boatfleets-track${start.current !== null && drag ? " is-dragging" : ""}`}
             style={{ transform: `translateX(${-Math.min(index * step, maxShift) + drag}px)` }}
           >
-            {boats.map((b, i) => (
+            {boats.map((b, i) => {
+              const name = it && b.nameIt ? b.nameIt : b.name;
+              return (
               <div className="boatfleet-pair" key={b.name} ref={i === 0 ? firstPair : undefined} aria-hidden={i !== index}>
                 <div className="boatfleet-photo">
-                  <img src={b.img} alt={b.alt} draggable={false} loading="lazy" />
-                  <StockMark src={b.img} />
+                  <img src={b.img} alt={it && b.altIt ? b.altIt : b.alt} draggable={false} loading="lazy" />
+                  {b.stock === false ? null : <StockMark src={b.img} />}
                 </div>
                 <article className="boatfleet-text">
-                  <p className="boatfleet-kicker">{b.name}</p>
+                  <p className="boatfleet-kicker">{name}</p>
                   <ul className="boatfleet-places">{b.places.map((p) => <li key={p}>{p}</li>)}</ul>
-                  <ul className="boatfleet-perks">{b.perks.map(([i, t]) => <li key={t}><span aria-hidden="true"><Icon name={i} /></span>{t}</li>)}</ul>
+                  <ul className="boatfleet-perks">{b.perks.map(([icon, en, italian]) => <li key={en}><span aria-hidden="true"><Icon name={icon} /></span>{it && italian ? italian : en}</li>)}</ul>
                   <div>
-                    <h3>{b.name}</h3>
-                    <p className="boatfleet-body">{b.body}</p>
+                    <h3>{name}</h3>
+                    <p className="boatfleet-body">{it && b.bodyIt ? b.bodyIt : b.body}</p>
                   </div>
                 </article>
               </div>
-            ))}
+              );
+            })}
           </div>
         </div>
         <button className="boatfleets-prev" type="button" aria-label="Previous boat" disabled={index === 0} onClick={() => go(index - 1)}>←</button>
