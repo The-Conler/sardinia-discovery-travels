@@ -33,6 +33,10 @@ type IconName =
   | "clock" | "users" | "map-pin" | "heart" | "bookmark" | "arrow-up-right" | "chevron-down"
   | "catamaran" | "rib" | "motorboat" | "boat";
 
+function catalogueTitle(title: string) {
+  return title.replace(/\s+(?:from\s+|dall['’]\s*|dalla\s+|dallo\s+|dagli\s+|dalle\s+|dai\s+|dal\s+|da\s+).+$/i, "").trim();
+}
+
 function placeName(name: string) {
   const trimmed = name.replace(/\s+/g, " ").trim();
   if (/^(?:la\s+)?maddalena$/i.test(trimmed) || /^isola di la maddalena$/i.test(trimmed)) return "La Maddalena";
@@ -196,7 +200,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
                   </span>
                 </div>
                 <div>
-                  <h2>{card.title}</h2>
+                  <h2>{catalogueTitle(card.title)}</h2>
                   <p className="desc">{card.description}</p>
                 </div>
                 {(card.duration || card.capacity) ? (
