@@ -60,22 +60,7 @@ type Detail = {
   useful?: { label?: string; value?: string }[];
   reviewsEmpty?: string;
   confirmNote?: string;
-  choices?: {
-    id: string;
-    label: string;
-    rates?: Rate[];
-    rateNote?: string;
-    fromPrice?: number;
-    priceLine?: string;
-    programme?: { time?: string; title?: string; text?: string }[];
-    programmeNote?: string;
-    boatText?: string;
-    boatSpecs?: { icon?: string; label?: string }[];
-    boatMore?: string;
-    intro?: string;
-    tasteText?: string;
-    tasteMore?: string;
-  }[];
+  choices?: (Omit<Detail, "choices"> & { id: string; label: string })[];
 };
 
 type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
@@ -175,18 +160,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const choice = choices.find((item) => item.id === choiceId) || choices[0];
   const detail = source && choice ? {
     ...source,
-    rates: choice.rates,
-    rateNote: choice.rateNote,
-    fromPrice: choice.fromPrice ?? source.fromPrice,
-    priceLine: choice.priceLine ?? source.priceLine,
-    programme: choice.programme,
-    programmeNote: choice.programmeNote,
-    boatText: choice.boatText,
-    boatSpecs: choice.boatSpecs,
-    boatMore: choice.boatMore,
-    intro: choice.intro,
-    tasteText: choice.tasteText,
-    tasteMore: choice.tasteMore,
+    ...choice,
+    // The title, badge and combined gallery describe the merged tour.
+    title: source.title,
+    badge: source.badge,
+    boatName: source.boatName,
+    gallery: source.gallery,
   } : source;
   const [favs, setFavs] = useState<string[]>([]);
   const [light, setLight] = useState<number | null>(null);
@@ -205,7 +184,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   useEffect(() => { setFavs(readFavs()); setMounted(true); }, []);
   useEffect(() => {
     const next = canonicalBoatSlug(slug);
-    if (next) router.replace(`/boat-tours/${next}`);
+    if (next) router.replace(`/boat-tours/${next}${window.location.search}`);
   }, [slug, router]);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 700px)");

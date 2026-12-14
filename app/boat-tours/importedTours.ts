@@ -49,11 +49,15 @@ const batch = (index as { slug: string }[]).slice(0, 23).map((row) => {
   return tour;
 });
 
-const MADDALENA_MONOMARAN = "escursione-giornaliera-barca-a-vela--arcipelago-la-maddalena--imbarco-la-maddalena---palau-";
+const SPORT_3 = "la-maddalena-catamarano-sport-da-la-maddalena-palau";
+const SPORT_2 = "escursione-giornaliera-catamarano-arcipelago-la-maddalena--imbarco-cannigione--porto-cervo-";
+export const MERGED_PALAU_SLUG = "standard-catamaran-tour-from-palau";
 const SPORT_5 = "tour-catamarano-arcipelago-la-maddalena";
 const SPORT_4 = "arcipelago-la-maddalena-catamarano-sport4";
 export const MERGED_CATAMARAN_SLUG = "standard-catamaran-day-tour-la-maddalena";
 const MERGED_FROM: Record<string, string> = {
+  [SPORT_3]: MERGED_PALAU_SLUG,
+  [SPORT_2]: MERGED_PALAU_SLUG,
   [SPORT_5]: MERGED_CATAMARAN_SLUG,
   [SPORT_4]: MERGED_CATAMARAN_SLUG,
   "boat-la-maddalena": MERGED_CATAMARAN_SLUG,
@@ -64,7 +68,7 @@ export function canonicalBoatSlug(slug: string) {
 }
 
 export function importedBoatSlugs() {
-  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG];
+  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG];
 }
 
 function clean(value: string | null | undefined) {
@@ -220,6 +224,30 @@ function boatSection(sections: Record<string, string> | null | undefined) {
   return key ? clean(source[key]) : "";
 }
 
+const TOUR_TITLES: Record<string, Record<Lang, string>> = {
+  "corsica-catamarano-tour-da-santa-teresa-gallura": { en: "Private Catamaran Tour to South Corsica", it: "Tour privato in catamarano in Corsica del Sud" },
+  "la-maddalena-catamarano-santa-teresa-gallura": { en: "La Maddalena Catamaran Tour", it: "Tour in catamarano a La Maddalena" },
+  "arcipelago-la-maddalena-catamarano-luxury-cannigione": { en: "Luxury Catamaran Tour from Cannigione", it: "Tour in catamarano Luxury da Cannigione" },
+  "arcipelago-la-maddalena-catamarano-luxury-da-porto-cervo-": { en: "Luxury Catamaran Tour from Porto Cervo", it: "Tour in catamarano Luxury da Porto Cervo" },
+  "escursione-giornaliera-catamarano-arcipelago-di-la-maddalena--cannigione-": { en: "La Maddalena Catamaran Tour from Cannigione", it: "Tour in catamarano a La Maddalena da Cannigione" },
+  "catamarano-luxury-olbia-tavolara-delfini": { en: "Tavolara Luxury Catamaran Tour", it: "Tour in catamarano Luxury a Tavolara" },
+  "escursione-giornaliera-catamarano-arcipelago-la-maddalena-porto-rafael-palau-": { en: "Luxury Catamaran Tour from Porto Rafael", it: "Tour in catamarano Luxury da Porto Rafael" },
+  "escursione-giornaliera-catamarano-arcipelago-la-maddalena-palau-": { en: "Luxury Catamaran Tour from Palau", it: "Tour in catamarano Luxury da Palau" },
+  "escursione-giornaliera-catamarano-arcipelago-la-maddalena-palau-porto-cervo": { en: "Standard Catamaran Tour from Cannigione", it: "Tour in catamarano Standard da Cannigione" },
+  "catamarano-la-maddalena-da-cannigione": { en: "La Maddalena Catamaran Tour from Cannigione", it: "Tour in catamarano a La Maddalena da Cannigione" },
+  "la-maddalena-catamarano-sport-da-la-maddalena-palau": { en: "Standard Catamaran Tour from Palau", it: "Tour in catamarano Standard da Palau" },
+  "escursione-giornaliera-catamarano-arcipelago-la-maddalena--imbarco-cannigione--porto-cervo-": { en: "Standard Catamaran Tour from Palau", it: "Tour in catamarano Standard da Palau" },
+  "tour-vela-arcipelago-la-maddalena-da-palau": { en: "La Maddalena Monomaran Tour from Palau", it: "Tour in monomarano a La Maddalena da Palau" },
+  "escursione-barca-a-vela-olbia-san-teodoro-tavolara-molara-puntaldia-dolphin-watch": { en: "Tavolara & Molara Sailing Tour", it: "Tour in barca a vela a Tavolara e Molara" },
+  "escursione-giornaliera-golfo-aranci--olbia-tavolara-molara-alla-ricerca-dei-delfini-": { en: "Tavolara Sailing & Dolphin Tour", it: "Tour in barca a vela a Tavolara con delfini" },
+  "escursione-giornaliera-barca-a-vela--arcipelago-la-maddalena--imbarco-la-maddalena---palau-": { en: "La Maddalena Monomaran Tour", it: "Tour in monomarano a La Maddalena" },
+  "tour-vela-arcipelago-la-maddalena-da-cannigione": { en: "La Maddalena Sailing Tour from Cannigione", it: "Tour in barca a vela a La Maddalena da Cannigione" },
+  "escursione-giornaliera-barca-vela-corsica-teresa-gallura": { en: "Private Sailing Tour to South Corsica", it: "Tour privato in barca a vela in Corsica del Sud" },
+  "maddalena-arcipelago-escursione-barca-vela-palau": { en: "La Maddalena Sailing Tour from Palau", it: "Tour in barca a vela a La Maddalena da Palau" },
+  "vela-la-maddalena-santa-teresa": { en: "La Maddalena Sailing Tour", it: "Tour in barca a vela a La Maddalena" },
+  "tour-gommone-arcipelago-la-maddalena-palau": { en: "Private La Maddalena RIB Tour", it: "Tour privato in gommone a La Maddalena" },
+};
+
 function copyOf(tour: Tour, lang: Lang) {
   const en = tour.english?.otherSections || {};
   const blocks = lang === "en" ? englishBlocks(en["Complete program"] || "") : {};
@@ -233,17 +261,7 @@ function copyOf(tour: Tour, lang: Lang) {
     ? (tour.seasonalPriceList || []).map((row) => `${row.period || ""} ${row.prices || ""}`).join("\n")
     : (en["Price list"] || "");
   return {
-    title: tour.slug === MADDALENA_MONOMARAN
-      ? (lang === "it" ? "Tour giornaliero in monomarano dall'Arcipelago di La Maddalena" : "Monomaran Day Tour from La Maddalena Archipelago")
-      : tour.slug === "corsica-catamarano-tour-da-santa-teresa-gallura"
-        ? (lang === "it" ? "Tour privato in catamarano in Corsica del Sud" : "Private Catamaran Tour to South Corsica")
-        : tour.slug === "la-maddalena-catamarano-santa-teresa-gallura"
-          ? (lang === "it" ? "Tour in catamarano a La Maddalena" : "La Maddalena Catamaran Tour")
-          : tour.slug === "escursione-giornaliera-barca-vela-corsica-teresa-gallura"
-            ? (lang === "it" ? "Tour privato in barca a vela in Corsica del Sud" : "Private Sailing Tour to South Corsica")
-            : tour.slug === "vela-la-maddalena-santa-teresa"
-              ? (lang === "it" ? "Tour in barca a vela a La Maddalena" : "La Maddalena Sailing Tour")
-              : (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
+    title: TOUR_TITLES[tour.slug]?.[lang] || (lang === "it" ? tour.title : clean(tour.english?.title) || tour.title),
     lead: lang === "it" ? clean(tour.cardSummary?.summary) : clean(tour.english?.metaDescription) || clean(tour.cardSummary?.summary),
     description: [
       lang === "it" ? clean(tour.descriptionText) : clean(en["What we will do"]),
@@ -388,6 +406,7 @@ function tourCard(slug: string, lang: Lang): ExperienceCard | null {
 
 type GalleryShot = { src: string; srcSet?: string; alt: string; stock?: boolean };
 type BoatChoice = {
+  subtitle?: string;
   id: string;
   label: string;
   rates?: { key: string; period: string; start?: string; end?: string; adult: number | null; reduced: number | null; child: number | null; private: number | null }[];
@@ -404,6 +423,44 @@ type BoatChoice = {
   tasteMore?: string;
 };
 
+function choiceFrom(card: ExperienceCard, label: string): BoatChoice {
+  // Keep the full original detail, including meeting, inclusions and price basis.
+  return { ...(card.detail as BoatChoice), id: card.sourceId || card.id, label, subtitle: card.body.lead || undefined };
+}
+
+function mergedPalauCard(lang: Lang): ExperienceCard | null {
+  const primary = tourCard(SPORT_3, lang);
+  const other = tourCard(SPORT_2, lang);
+  if (!primary || !other) return null;
+  const primaryDetail = primary.detail as BoatChoice & { gallery?: GalleryShot[] };
+  const otherDetail = other.detail as BoatChoice & { gallery?: GalleryShot[] };
+  const title = lang === "it"
+    ? "Tour in catamarano Standard da Palau"
+    : "Standard Catamaran Tour from Palau";
+  const seen = new Set<string>();
+  const gallery = [...(primaryDetail.gallery || []), ...(otherDetail.gallery || [])].flatMap((shot) => {
+    if (!shot.src || seen.has(shot.src)) return [];
+    seen.add(shot.src);
+    return [{ ...shot, alt: title }];
+  });
+  return {
+    ...primary,
+    id: `boat--${MERGED_PALAU_SLUG}`,
+    sourceId: MERGED_PALAU_SLUG,
+    title,
+    image: gallery[0]?.src || primary.image,
+    gallery: gallery.map((shot) => shot.src),
+    detail: {
+      ...primaryDetail,
+      title,
+      badge: `${lang === "it" ? "Catamarano" : "Catamaran"} · Standard`,
+      boatName: "Standard",
+      gallery,
+      choices: [choiceFrom(primary, "Sport 3"), choiceFrom(other, "Sport 2")],
+    },
+  };
+}
+
 function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
   const primary = tourCard(SPORT_5, lang);
   const other = tourCard(SPORT_4, lang);
@@ -412,8 +469,8 @@ function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
   const otherDetail = (other.detail || {}) as { gallery?: GalleryShot[] };
   const seen = new Set<string>();
   const title = lang === "it"
-    ? "Tour giornaliero in catamarano Standard dall'Arcipelago di La Maddalena"
-    : "Standard Catamaran Day Tour from La Maddalena Archipelago";
+    ? "Tour in catamarano Standard a La Maddalena"
+    : "La Maddalena Standard Catamaran Tour";
   const gallery = [...(primaryDetail.gallery || []), ...(otherDetail.gallery || [])].flatMap((shot) => {
     if (!shot.src || seen.has(shot.src)) return [];
     seen.add(shot.src);
@@ -438,7 +495,9 @@ function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
 }
 
 export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard | null {
-  if (slug === MERGED_CATAMARAN_SLUG || canonicalBoatSlug(slug)) return mergedCatamaranCard(lang);
+  const canonical = canonicalBoatSlug(slug) || slug;
+  if (canonical === MERGED_PALAU_SLUG) return mergedPalauCard(lang);
+  if (canonical === MERGED_CATAMARAN_SLUG) return mergedCatamaranCard(lang);
   return tourCard(slug, lang);
 }
 
@@ -454,10 +513,11 @@ export type ImportedCatalogueCard = {
   locations: string[];
   duration: string;
   capacity: string;
+  tier?: string;
 };
 
 export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
-  const hidden = new Set([SPORT_5, SPORT_4]);
+  const hidden = new Set([SPORT_5, SPORT_4, SPORT_3, SPORT_2]);
   const cards = batch.flatMap((tour) => {
     if (hidden.has(tour.slug)) return [];
     const card = tourCard(tour.slug, lang);
@@ -477,22 +537,24 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       capacity: detail?.participants || "",
     }];
   });
-  const merged = mergedCatamaranCard(lang);
-  const mergedDetail = merged?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string; gallery?: GalleryShot[] } | undefined;
-  if (!merged || !mergedDetail) return cards;
-  const cover = mergedDetail.gallery?.[0];
-  cards.push({
-    id: merged.id,
-    title: merged.title,
-    description: merged.body.lead || "",
-    image: cover?.src || merged.image || "",
-    imageSrcSet: cover?.srcSet,
-    href: `/boat-tours/${MERGED_CATAMARAN_SLUG}`,
-    boats: ["Catamaran"],
-    departure: mergedDetail.departure || "",
-    locations: mergedDetail.departures || [],
-    duration: mergedDetail.duration || "",
-    capacity: mergedDetail.participants || "",
-  });
+  for (const merged of [mergedCatamaranCard(lang), mergedPalauCard(lang)]) {
+    const mergedDetail = merged?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string; gallery?: GalleryShot[] } | undefined;
+    if (!merged || !mergedDetail) continue;
+    const cover = mergedDetail.gallery?.[0];
+    cards.push({
+      id: merged.id,
+      title: merged.title,
+      description: merged.body.lead || "",
+      image: cover?.src || merged.image || "",
+      imageSrcSet: cover?.srcSet,
+      href: `/boat-tours/${merged.sourceId}`,
+      ...(merged.sourceId === MERGED_PALAU_SLUG ? { tier: "Standard" } : {}),
+      boats: ["Catamaran"],
+      departure: mergedDetail.departure || "",
+      locations: mergedDetail.departures || [],
+      duration: mergedDetail.duration || "",
+      capacity: mergedDetail.participants || "",
+    });
+  }
   return cards;
 }

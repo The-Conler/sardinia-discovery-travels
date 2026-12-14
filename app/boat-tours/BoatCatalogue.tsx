@@ -24,6 +24,7 @@ type CatalogueCard = {
   locations: string[];
   duration: string;
   capacity: string;
+  tier?: string;
 };
 
 type IconName =
@@ -182,7 +183,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
               ) : null}
               <div className="content">
                 <div className="top">
-                  {badge ? <span className="badge"><Icon name={badge === "Monomaran" ? "sailboat" : "boat"} />{boatLabel(badge)}</span> : <span />}
+                  {badge ? <span className="badge"><Icon name={badge === "Monomaran" ? "sailboat" : "boat"} />{boatLabel(badge)}{card.tier ? ` · ${card.tier}` : ""}</span> : <span />}
                   <span className="actions">
                     <button type="button" className="plain" aria-pressed={saved} aria-label={saved ? (it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`) : (it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`)} onClick={() => toggleFav(card.id)}>
                       <Icon name="heart" />
