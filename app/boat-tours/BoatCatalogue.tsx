@@ -40,6 +40,7 @@ function catalogueTitle(title: string) {
 function placeName(name: string) {
   const trimmed = name.replace(/\s+/g, " ").trim();
   if (/^(?:la\s+)?maddalena$/i.test(trimmed) || /^isola di la maddalena$/i.test(trimmed)) return "La Maddalena";
+  if (/^la maddalena\s*[–—-]\s*(?:porto\s+)?cala mangiavolpe/i.test(trimmed)) return "La Maddalena";
   return trimmed;
 }
 
