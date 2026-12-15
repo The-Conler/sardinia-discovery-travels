@@ -26,9 +26,9 @@ const exploreItems = [
 
 const experienceItems = [
   { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
-  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", image: "/experiences/escursioni.png" },
+  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", href: "/escursioni", image: "/experiences/escursioni.png" },
   { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", image: "/experiences/hotel.png" },
-  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", image: "/experiences/cooking-class.png" },
+  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", href: "/cooking-class", image: "/experiences/cooking-class.png" },
   { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", image: "/experiences/boat-tour.webp" },
   {
     title: "Private transfer",
