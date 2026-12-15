@@ -104,8 +104,11 @@ export function isStockPhoto(src: string | null | undefined): boolean {
     }
   }
   path = path.split("?")[0].split("#")[0];
-  if (path.startsWith("/sardinia-discovery-travels/")) path = path.slice("/sardinia-discovery-travels".length);
-  const file = path.split("/").pop() ?? "";
+  const pages = "/sardinia-discovery-travels";
+  const stripped = path.startsWith(`${pages}/`) ? path.slice(pages.length) : path;
+  const file = stripped.split("/").pop() ?? "";
   if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
-  return !CLIENT_PHOTOS.has(path);
+  // The pages build rewrites these paths, so a client photo can be stored with or without the prefix.
+  const known = CLIENT_PHOTOS.has(path) || CLIENT_PHOTOS.has(stripped) || CLIENT_PHOTOS.has(`${pages}${stripped}`);
+  return !known;
 }
