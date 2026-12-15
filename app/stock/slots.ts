@@ -177,6 +177,12 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/buggy/g4.jpg",
   "/off-road/buggy/g5.jpg",
   "/off-road/buggy/side.jpg",
+  "/workshop/loom.jpg",
+  "/workshop/hands.jpg",
+  "/workshop/textiles.jpg",
+  "/workshop/baskets.jpg",
+  "/workshop/yarn.jpg",
+  "/workshop/atelier.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
