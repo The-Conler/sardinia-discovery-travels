@@ -222,10 +222,17 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     const root = document.documentElement;
     const body = document.body;
     const smoother = (window as unknown as {
-      ScrollSmoother?: { get?: () => { paused?: (value?: boolean) => void; scrollTop?: (value?: number) => number } | undefined };
+      ScrollSmoother?: { get?: () => { paused?: (value?: boolean) => void; scrollTo?: (value: number, smooth?: boolean) => void } | undefined };
     }).ScrollSmoother?.get?.();
-    const y = window.scrollY;
-    const smoothY = typeof smoother?.scrollTop === "function" ? Number(smoother.scrollTop()) : y;
+    const content = document.getElementById("smooth-content");
+    const visualY = () => {
+      const transform = content ? getComputedStyle(content).transform : "";
+      if (transform && transform !== "none") return Math.round(-new DOMMatrix(transform).m42);
+      return window.scrollY;
+    };
+    const y = visualY();
+    if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+    else window.scrollTo(0, y);
     smoother?.paused?.(true);
     const prevRoot = root.style.overflow;
     const prevBody = body.style.overflow;
@@ -244,9 +251,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       if (cardOf(event.target)) return;
       event.preventDefault();
     };
-    const onScroll = () => {
-      if (window.scrollY !== y) window.scrollTo(0, y);
+    const pin = () => {
+      if (Math.abs(visualY() - y) <= 1) return;
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
     };
+    const onScroll = () => pin();
     const onKey = (event: KeyboardEvent) => {
       if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
       const el = event.target instanceof HTMLElement ? event.target : null;
@@ -264,8 +274,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       window.removeEventListener("keydown", onKey);
       root.style.overflow = prevRoot;
       body.style.overflow = prevBody;
-      if (typeof smoother?.scrollTop === "function") smoother.scrollTop(smoothY);
-      window.scrollTo(0, y);
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
       smoother?.paused?.(false);
     };
   }, [book]);
