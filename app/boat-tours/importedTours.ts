@@ -1,6 +1,7 @@
 import index from "../../data/boat-tours-index.json";
 import records from "../../data/boat-tours-import.json";
 import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
+import { ALGHERO_SLUGS, algheroCatalogueCards, algheroExperienceCard } from "./algheroTours";
 
 type Lang = "en" | "it";
 type Photo = {
@@ -81,7 +82,7 @@ export function canonicalBoatSlug(slug: string) {
 }
 
 export function importedBoatSlugs() {
-  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG, MERGED_CANNIGIONE_SLUG];
+  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG, MERGED_CANNIGIONE_SLUG, ...ALGHERO_SLUGS];
 }
 
 function clean(value: string | null | undefined) {
@@ -571,7 +572,7 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
   if (canonical === MERGED_PALAU_SLUG) return mergedPalauCard(lang);
   if (canonical === MERGED_CATAMARAN_SLUG) return mergedCatamaranCard(lang);
   if (canonical === MERGED_CANNIGIONE_SLUG) return mergedCannigioneCard(lang);
-  return tourCard(slug, lang);
+  return algheroExperienceCard(slug, lang) || tourCard(slug, lang);
 }
 
 export type ImportedCatalogueCard = {
@@ -631,6 +632,9 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       duration: mergedDetail.duration || "",
       capacity: mergedDetail.participants || "",
     });
+  }
+  for (const card of algheroCatalogueCards(lang)) {
+    cards.push({ ...card, imageSrcSet: card.imageSrcSet });
   }
   return cards;
 }
