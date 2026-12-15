@@ -90,10 +90,10 @@
   .sx-page { zoom: calc(1 / var(--site-zoom)); width: 100%; padding-top: 120px; }
   .sx-page.sx-page--cards { padding-top: 48px; }
   .sx-hero {
-    min-height: calc(100svh / var(--site-zoom));
-    padding: calc(150px / var(--site-zoom)) calc(70px / var(--site-zoom)) calc(64px / var(--site-zoom));
+    min-height: calc(100 * var(--svh));
+    padding: calc(170px / var(--site-zoom)) calc(70px / var(--site-zoom)) calc(64px / var(--site-zoom));
   }
-  .sx-hero h1 { font-size: calc(4.6rem / var(--site-zoom)); }
+  .sx-hero h1 { font-size: clamp(2.2rem, 4.6vw, 4.6rem); }
   .sx-hero p { margin-top: calc(18px / var(--site-zoom)); font-size: calc(18px / var(--site-zoom)); }
 }
 @media (prefers-reduced-motion: reduce) { .sx-photo img { transition: none; } }
