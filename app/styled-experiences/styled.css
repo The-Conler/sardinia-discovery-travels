@@ -1,3 +1,28 @@
+.sx-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  min-height: calc(100 * var(--svh, 1svh));
+  padding: 150px clamp(24px, 4vw, 70px) 64px;
+  isolation: isolate;
+  color: #f8f4ee;
+  background: #1f1d1c;
+}
+.sx-hero-media { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.sx-hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+.sx-hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(31, 29, 28, 0.42) 0%, rgba(31, 29, 28, 0.08) 28%, rgba(31, 29, 28, 0.28) 55%, rgba(31, 29, 28, 0.86) 88%, #1f1d1c 100%),
+    linear-gradient(90deg, rgba(31, 29, 28, 0.5) 0%, rgba(31, 29, 28, 0.12) 50%, transparent 75%);
+}
+.sx-hero-copy { position: relative; z-index: 1; max-width: 44rem; }
+.sx-hero h1 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 4.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
+.sx-hero p { margin: 18px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.45; color: rgba(248, 244, 238, 0.88); }
+.sx-hero-media > .stock-label { z-index: 2; }
+.sx-page--cards { padding-top: 48px; }
 .sx-page {
   background: #201e1c;
   color: #f5f2eb;
@@ -52,6 +77,18 @@
 .xd-bar > a { display: inline-flex; align-items: center; gap: .45em; border: 0; background: #2c7882; color: #f5f2eb; padding: 13px 23px; border-radius: 50px; font: inherit; font-weight: 600; white-space: nowrap; text-decoration: none; }
 .sx-lines li { color: #f5f2eb; }
 @media (max-width: 1100px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 650px) { .sx-page { padding: 130px 20px 80px; } .sx-grid { grid-template-columns: 1fr; } }
-@media (min-width: 1024px) { .sx-page { zoom: calc(1 / var(--site-zoom)); width: 100%; padding-top: 120px; } }
+@media (max-width: 650px) {
+  .sx-hero { min-height: 100svh; padding: 150px 20px 32px; }
+  .sx-hero h1 { font-size: 2.2rem; }
+  .sx-hero p { font-size: 17px; }
+  .sx-hero-media > .stock-label { top: 136px; left: 16px; right: auto; max-width: 58%; }
+  .sx-page { padding: 130px 20px 80px; }
+  .sx-page--cards { padding-top: 40px; }
+  .sx-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 1024px) {
+  .sx-hero, .sx-page { zoom: calc(1 / var(--site-zoom)); width: 100%; }
+  .sx-page { padding-top: 120px; }
+  .sx-page.sx-page--cards { padding-top: 48px; }
+}
 @media (prefers-reduced-motion: reduce) { .sx-photo img { transition: none; } }

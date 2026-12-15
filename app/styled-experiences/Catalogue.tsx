@@ -10,11 +10,11 @@ function t(copy: { en: string; it: string }, it: boolean) {
   return it ? copy.it : copy.en;
 }
 
-export function Catalogue({ title, cards }: { title: { en: string; it: string }; cards: StyledCard[] }) {
+export function Catalogue({ title, cards, showTitle = true }: { title: { en: string; it: string }; cards: StyledCard[]; showTitle?: boolean }) {
   const it = useSiteLang() === "it";
   return (
-    <div className="sx-page">
-      <h1>{t(title, it)}</h1>
+    <div className={showTitle ? "sx-page" : "sx-page sx-page--cards"}>
+      {showTitle ? <h1>{t(title, it)}</h1> : null}
       <div className="sx-grid">
         {cards.map((card) => {
           const href = `/${card.group}/${card.slug}`;
