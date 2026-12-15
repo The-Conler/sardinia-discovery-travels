@@ -71,6 +71,25 @@
 .sx-foot strong { font-size: 15px; font-weight: 550; }
 .sx-go { position: relative; z-index: 2; background: #2c7882; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: inherit; text-decoration: none; }
 .sx-go:hover { background: #3b9099; }
+.sx-more {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border: 0;
+  border-radius: 16px;
+  background: rgba(8, 4, 2, 0.46);
+  color: #f5f2eb;
+  font: inherit;
+  font-size: 40px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  cursor: pointer;
+}
+.sx-more:hover { background: rgba(8, 4, 2, 0.58); }
 .sx-extra { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
 .sx-extra .xd-shot { position: relative; min-height: 280px; overflow: hidden; border-radius: 16px; }
 .sx-lines { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }

@@ -182,6 +182,7 @@ const CLIENT_PHOTOS = new Set([
   "/escursioni/ebike-belvi.jpg",
   "/escursioni/horse-belvi.jpg",
   "/shepherd-experiences/nelca-picnic.jpg",
+  "/shepherd-experiences/nelca-picnic-2.jpg",
   "/shepherd-experiences/nelca-lunch.jpg",
   "/escursioni/railway-trekking.jpg",
 ]);

@@ -17,6 +17,7 @@ export function Detail({ card }: { card: StyledCard }) {
   const it = useSiteLang() === "it";
   const [mounted, setMounted] = useState(false);
   const [barOn, setBarOn] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const statsRef = useRef<HTMLUListElement>(null);
   const back = card.group === "escursioni"
     ? { href: "/escursioni", en: "Escursioni", it: "Escursioni" }
@@ -34,6 +35,9 @@ export function Detail({ card }: { card: StyledCard }) {
     card.when && { icon: "clock", label: "", value: t(card.when, it) },
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
   const shots = card.gallery?.length ? card.gallery : [card.image];
+  const preview = shots.slice(0, 3);
+  const rest = shots.slice(3);
+  const moreLabel = it ? `Altre ${rest.length} foto` : `${rest.length} more photos`;
   const bar = card.duration
     ? { label: it ? "Durata" : "Duration", value: card.duration }
     : card.when
@@ -75,16 +79,24 @@ export function Detail({ card }: { card: StyledCard }) {
         <p className="xd-meta"><span>{t(card.badge, it)}</span></p>
       </header>
       <div className={shots.length < 2 ? "xd-gallery sx-solo" : "xd-gallery"}>
-        {shots.slice(0, 3).map((src, index) => (
-          <div className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} key={src}>
-            <img src={src} alt="" />
-            <StockMark src={src} />
-          </div>
-        ))}
+        {preview.map((src, index) => {
+          const lastWithMore = index === preview.length - 1 && rest.length > 0 && !moreOpen;
+          return (
+            <div className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} key={src}>
+              <img src={src} alt="" />
+              <StockMark src={src} />
+              {lastWithMore ? (
+                <button type="button" className="sx-more" onClick={() => setMoreOpen(true)} aria-label={moreLabel}>
+                  +{rest.length}
+                </button>
+              ) : null}
+            </div>
+          );
+        })}
       </div>
-      {shots.length > 3 ? (
+      {moreOpen && rest.length ? (
         <div className="sx-extra">
-          {shots.slice(3).map((src) => (
+          {rest.map((src) => (
             <div className="xd-shot" key={src}>
               <img src={src} alt="" />
               <StockMark src={src} />

@@ -122,7 +122,7 @@ export const ederaShepherd: StyledCard[] = [
       it: "Un’esperienza rilassante tra natura e sapori originali. Viene preparato un cesto personalizzato con piatti scelti al momento della prenotazione: salumi e formaggi, fritelline, melanzane alla parmigiana, lasagne, carne e dolcetti, accompagnati da un bicchiere di vino. Il picnic si svolge in autonomia nel castagneto secolare di Nelca, a due passi dalle Domus de Janas. Il menù si sceglie al momento della prenotazione. Non si possono ordinare singole pietanze.",
     },
     image: "/shepherd-experiences/nelca-picnic.jpg",
-    gallery: ["/shepherd-experiences/nelca-picnic.jpg"],
+    gallery: ["/shepherd-experiences/nelca-picnic.jpg", "/shepherd-experiences/nelca-picnic-2.jpg"],
     duration: { en: "Full day", it: "Intera giornata" },
     place: nelca,
     blocks: [
