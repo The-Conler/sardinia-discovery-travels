@@ -149,7 +149,7 @@
 .xd-light .xd-side.is-prev { left: 16px; }
 .xd-light .xd-side.is-next { right: 16px; }
 .xd-sheet { display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.xd-sheet-card { position: relative; width: min(650px, 100%); max-height: min(88vh, 760px); overflow: auto; padding: 24px; border-radius: 16px 16px 0 0; background: #292724; border: 1px solid #494643; }
+.xd-sheet-card { position: relative; width: min(650px, 100%); max-height: min(88vh, 760px); overflow: auto; overscroll-behavior: contain; padding: 24px; border-radius: 16px 16px 0 0; background: #292724; border: 1px solid #494643; }
 .xd-sheet .xd-light-x { position: absolute; top: 12px; right: 12px; }
 .xd-sheet label, .xd-counts label { display: flex; flex-direction: column; gap: .3em; margin-top: 12px; color: #b7b3ac; }
 .xd-sheet input, .xd-sheet select { background: #201e1c; color: #f5f2eb; border: 1px solid #666; padding: 10px; border-radius: 8px; width: 100%; font: inherit; }

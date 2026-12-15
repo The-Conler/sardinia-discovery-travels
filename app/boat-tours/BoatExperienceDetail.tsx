@@ -218,6 +218,58 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const estimate = !rate ? null : exclusiveOn ? (rate.private ?? null) : (rate.adult ?? 0) * adults + (rate.reduced ?? 0) * reduced + (rate.child ?? 0) * children;
 
   useEffect(() => {
+    if (!book) return;
+    const root = document.documentElement;
+    const body = document.body;
+    const smoother = (window as unknown as {
+      ScrollSmoother?: { get?: () => { paused?: (value?: boolean) => void; scrollTop?: (value?: number) => number } | undefined };
+    }).ScrollSmoother?.get?.();
+    const y = window.scrollY;
+    const smoothY = typeof smoother?.scrollTop === "function" ? Number(smoother.scrollTop()) : y;
+    smoother?.paused?.(true);
+    const prevRoot = root.style.overflow;
+    const prevBody = body.style.overflow;
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    const cardOf = (target: EventTarget | null) => {
+      const card = document.querySelector(".xd-sheet-card");
+      return card && target instanceof Node && card.contains(target) ? card : null;
+    };
+    const onWheel = (event: WheelEvent) => {
+      const card = cardOf(event.target);
+      if (card && card.scrollHeight > card.clientHeight + 1) card.scrollTop += event.deltaY;
+      event.preventDefault();
+    };
+    const onTouch = (event: TouchEvent) => {
+      if (cardOf(event.target)) return;
+      event.preventDefault();
+    };
+    const onScroll = () => {
+      if (window.scrollY !== y) window.scrollTo(0, y);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (!["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) return;
+      const el = event.target instanceof HTMLElement ? event.target : null;
+      if (el && /^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(el.tagName)) return;
+      event.preventDefault();
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchmove", onTouch, { passive: false });
+    window.addEventListener("scroll", onScroll);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = prevRoot;
+      body.style.overflow = prevBody;
+      if (typeof smoother?.scrollTop === "function") smoother.scrollTop(smoothY);
+      window.scrollTo(0, y);
+      smoother?.paused?.(false);
+    };
+  }, [book]);
+  useEffect(() => {
     if (light == null && !book) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setLight(null); setBook(false); }
