@@ -3,7 +3,7 @@
     "source": "Google Doc \"Copia di SARDINIA DISCOVERY TRAVELS - INFRASTRUTTURA\" (117Bakyi3vRHSbreomKGMLiQk3AZdip_TijjHQsV4XkI)",
     "version": 2,
     "generated": "2026-12-06",
-    "count": 43,
+    "count": 44,
     "notes": [
       "No prices anywhere (omitted on purpose); has_price_in_doc marks entries whose doc entry contains prices.",
       "The 3 existing Quad cards are excluded (doc entry \"Quad\" / adv-quad not included).",
@@ -2654,8 +2654,8 @@
       "other": [
         {
           "label": "Original text",
-          "value": "Possible partners: Sinnos Formaggi - (Gergei); Azienda Agricola M.Sechi - (Seulo)",
-          "value_it": "Testo originale / Possibili partner: / Sinnos Formaggi - (Gergei) / Azienda Agricola M.Sechi - (Seulo)"
+          "value": "Possible partners: Sinnos Formaggi - (Gergei); Azienda Agricola Massimo Secchi - (Seulo)",
+          "value_it": "Testo originale / Possibili partner: / Sinnos Formaggi - (Gergei) / Azienda Agricola Massimo Secchi - (Seulo)"
         }
       ],
       "partners": [
@@ -2669,11 +2669,11 @@
         },
         {
           "area": "Centro",
-          "name": "Azienda Agricola M. Sechi",
+          "name": "Azienda Agricola Massimo Secchi",
           "location": "Seulo",
           "note": "Possible partner",
           "note_it": "Possibile partner",
-          "row_it": "Centro | Azienda Agricola M. Sechi | Seulo | Possibile partner"
+          "row_it": "Centro | Azienda Agricola Massimo Secchi | Seulo | Possibile partner"
         }
       ],
       "variants": [
@@ -2820,7 +2820,7 @@
       "regions_basis": [
         "Caresi - Olbia (north) Porto Rotondo",
         "Sinnos Formaggi - Gergei (centre)",
-        "Partner: Azienda Agricola M. Sechi - Seulo",
+        "Partner: Azienda Agricola Massimo Secchi - Seulo",
         "Checklist: Cheese Tasting - (South)"
       ],
       "image": null,
@@ -7089,6 +7089,118 @@
         "unmapped_lines": [],
         "partially_mapped_lines": [],
         "price_lines_omitted": 6
+      }
+    },
+    {
+      "id": "fw-seulo-farm-tour",
+      "slug": "seulo-farm-tour",
+      "name": "Seulo farm tour with tasting of local products",
+      "original_name": "Seulo: Tour dell'azienda agricola con degustazione di prodotti tipici",
+      "group": "Food & Wine",
+      "group_slug": "food-wine",
+      "text": "Farm visit in Seulo with a tasting of local products. Public page: /shepherd-experiences/seulo-farm-tour",
+      "text_it": "Visita in fattoria a Seulo con degustazione di prodotti tipici. Pagina pubblica: /shepherd-experiences/seulo-farm-tour",
+      "short_description": null,
+      "short_description_it": null,
+      "mode": null,
+      "mode_it": null,
+      "included": [
+        "Visit to the farm",
+        "Tasting"
+      ],
+      "included_it": [
+        "Visita dell'azienda agricola",
+        "Degustazione"
+      ],
+      "not_included": [],
+      "not_included_it": [],
+      "itinerary": [],
+      "itinerary_it": [],
+      "notes": [
+        "Wheelchair accessible. No duration is stated. Price omitted from the public page."
+      ],
+      "notes_it": [
+        "Accessibile in sedia a rotelle. La durata non è indicata. Prezzo omesso dalla pagina pubblica."
+      ],
+      "options": [],
+      "options_it": [],
+      "internal_notes": [
+        "Partner: Azienda Agricola Massimo Secchi, Seulo. Not a marketplace listing."
+      ],
+      "internal_notes_it": [
+        "Partner: Azienda Agricola Massimo Secchi, Seulo."
+      ],
+      "facts": {
+        "duration": null,
+        "duration_it": null,
+        "times": null,
+        "times_it": null,
+        "days": null,
+        "days_it": null,
+        "period": null,
+        "period_it": null,
+        "participants": null,
+        "participants_it": null,
+        "location": "Taccu, Seulo",
+        "location_it": "Taccu, Seulo",
+        "meeting_point": "Taccu, 08030 Seulo",
+        "meeting_point_it": "Taccu, 08030 Seulo",
+        "departure_port": null,
+        "departure_port_it": null,
+        "ports": null,
+        "ports_it": null,
+        "boat_types": null,
+        "boat_types_it": null,
+        "languages": null,
+        "languages_it": null,
+        "ages": null,
+        "ages_it": null,
+        "requirements": "Wheelchair accessible",
+        "requirements_it": "Accessibile in sedia a rotelle",
+        "what_to_bring": "Water; clothing suited to the weather",
+        "what_to_bring_it": "Acqua; abbigliamento adeguato al clima",
+        "operator": "Azienda Agricola Massimo Secchi",
+        "operator_it": "Azienda Agricola Massimo Secchi",
+        "participants_min": null,
+        "participants_max": null
+      },
+      "doc_status": null,
+      "doc_status_it": null,
+      "data_gaps": [
+        "Duration is not stated"
+      ],
+      "data_gaps_it": [
+        "Durata non indicata"
+      ],
+      "other": [],
+      "partners": [
+        {
+          "area": "Centro",
+          "name": "Azienda Agricola Massimo Secchi",
+          "location": "Seulo",
+          "note": "Partner",
+          "note_it": "Partner",
+          "row_it": "Centro | Azienda Agricola Massimo Secchi | Seulo | Partner"
+        }
+      ],
+      "variants": [],
+      "regions": [
+        "interlands"
+      ],
+      "regions_basis": [
+        "Seulo (centre)"
+      ],
+      "image": null,
+      "gallery": [],
+      "image_type": null,
+      "category_it": null,
+      "text_status": "client_card",
+      "has_price_in_doc": true,
+      "coverage": {
+        "doc_lines_in_scope": 0,
+        "unmapped_lines": [],
+        "partially_mapped_lines": [],
+        "price_lines_omitted": 1
       }
     }
   ]

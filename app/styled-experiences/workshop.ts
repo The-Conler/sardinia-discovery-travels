@@ -11,7 +11,7 @@ export const WORKSHOP: StyledCard[] = [
       it: "Scopri la tessitura tradizionale sarda a Seulo, in un laboratorio artigianale attivo da oltre quarant’anni. Scopri la storia della tessitura sarda e la tecnica dei pibiones, un processo in rilievo che conferisce ai tessuti la tridimensionalità. Dopo la visita al laboratorio si passa alla pratica, sui telai a mano, sotto la guida dell’artigiana. Al termine c’è una degustazione di dolci tipici sardi e caffè.",
     },
     image: "/workshop/loom.jpg",
-    gallery: ["/workshop/loom.jpg", "/workshop/hands.jpg", "/workshop/textiles.jpg", "/workshop/baskets.jpg", "/workshop/yarn.jpg", "/workshop/atelier.jpg"],
+    gallery: ["/workshop/loom.jpg"],
     duration: { en: "1 or 2 hours", it: "1 o 2 ore" },
     people: { en: "Up to 4", it: "Fino a 4" },
     place: { en: "Seulo, Via Libertà 62", it: "Seulo, Via Libertà 62" },

@@ -112,4 +112,64 @@ export const SHEPHERD: StyledCard[] = [
       { title: { en: "Good to know", it: "Da sapere" }, lines: notes },
     ],
   },
+  {
+    group: "shepherd-experiences",
+    slug: "seulo-farm-tour",
+    title: { en: "Seulo farm tour with tasting of local products", it: "Seulo: tour dell’azienda agricola con degustazione di prodotti tipici" },
+    badge,
+    text: {
+      en: "Discover rural life with an authentic experience on a farm in Seulo, in the heart of Barbagia. Surrounded by unspoilt landscapes, you walk through the sheepfold, meet friendly sheep, goats, piglets and hens, and see where the island’s most genuine flavours come from. With the owners, it is a genuine, engaging experience: you hear stories of rural life, learn traditional farming techniques, and discover how each product takes shape with passion and originality. The visit ends with a tasting of typical local products such as artisan salami, pane carasau and local wine. A journey through flavours and culture in the heart of Sardinia.",
+      it: "Scopri la vita rurale con un’esperienza autentica in una fattoria a Seulo, nel cuore della Barbagia. Circondato da paesaggi incontaminati, camminerai nell’ovile, incontrerai pecore, capre, maialini e galline amichevoli e osserverai da dove provengono i sapori più genuini dell’isola. Accompagnato dai proprietari, vivrai un’esperienza vera e coinvolgente: ascolterai storie di vita rurale, imparerai le tecniche agricole tradizionali e scoprirai come ogni prodotto prende forma con passione e originalità. La visita si conclude con una degustazione di prodotti tipici locali come salame artigianale, pane carasau e vino locale. Un viaggio tra sapori e cultura nel cuore della Sardegna.",
+    },
+    image: "/shepherd-experiences/farm-tour.jpg",
+    gallery: ["/shepherd-experiences/farm-tour.jpg"],
+    place: { en: "Taccu, Seulo", it: "Taccu, Seulo" },
+    blocks: [
+      {
+        title: { en: "The visit", it: "La visita" },
+        lines: [
+          { en: "Rural life at a farm stay in Seulo, in Barbagia.", it: "La vita rurale in un agriturismo a Seulo, in Barbagia." },
+          { en: "A visit to a local farm in the heart of Barbagia.", it: "Una visita in un’azienda agricola locale, nel cuore della Barbagia." },
+          { en: "Meet sheep, goats, piglets and hens in their natural habitat.", it: "Incontro con pecore, capre, maialini e galline nel loro habitat naturale." },
+          { en: "Traditional farming techniques, with the owners of the farm.", it: "Le tecniche agricole tradizionali, dai proprietari dell’azienda agricola." },
+          { en: "A tasting of local products such as artisan cured meats and cheeses.", it: "Una degustazione di prodotti locali come salumi artigianali e formaggi." },
+        ],
+      },
+      {
+        title: { en: "Programme", it: "Programma" },
+        lines: [
+          { en: "A visit to the farm, and themed workshops on the farm’s production.", it: "Visita alla fattoria e laboratori tematici sulle attività produttive dell’azienda agricola." },
+          { en: "A taste of the typical products.", it: "Assaggio dei prodotti tipici." },
+        ],
+      },
+      {
+        title: { en: "Tasting", it: "Degustazione" },
+        lines: [
+          { en: "A board of cheeses of different ages, and other local products.", it: "Tagliere con formaggi di varie stagionature e altri prodotti locali." },
+        ],
+      },
+      {
+        title: { en: "What's included", it: "Cosa è incluso" },
+        lines: [
+          { en: "Visit to the farm", it: "Visita dell’azienda agricola" },
+          { en: "Tasting", it: "Degustazione" },
+        ],
+      },
+      {
+        title: { en: "What to bring", it: "Porta con te" },
+        lines: [
+          { en: "Water", it: "Acqua" },
+          { en: "Clothing suited to the weather", it: "Abbigliamento adeguato al clima" },
+        ],
+      },
+      {
+        title: { en: "Good to know", it: "Da sapere" },
+        lines: [
+          { en: "Meeting point: Taccu, 08030 Seulo.", it: "Punto di incontro: Taccu, 08030 Seulo." },
+          { en: "Options for allergies, intolerances, or vegetarian and vegan choices, on request at the number on the booking voucher, at least 24 hours in advance.", it: "Sono disponibili opzioni per allergie, intolleranze o soluzioni vegetariane e vegane, su richiesta al numero indicato sul voucher di prenotazione, con almeno 24 ore di anticipo." },
+          { en: "This experience is wheelchair accessible.", it: "Questa esperienza è accessibile in sedia a rotelle." },
+        ],
+      },
+    ],
+  },
 ];

@@ -40,7 +40,9 @@ export function Detail({ card }: { card: StyledCard }) {
       ? { label: it ? "Partenza" : "Departure", value: card.when }
       : card.people
         ? { label: it ? "Partecipanti" : "Participants", value: card.people }
-        : null;
+        : card.place
+          ? { label: it ? "Dove" : "Location", value: card.place }
+          : null;
 
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
