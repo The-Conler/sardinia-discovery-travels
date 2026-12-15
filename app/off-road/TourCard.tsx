@@ -1,13 +1,12 @@
 "use client";
 
-// Off road tour card, shared by the tours carousel (OffRoadView) and the
-// "Other tours" row on each tour page. The whole card opens the tour page
-// (a stretched link on the title); the heart and the booking link sit above it.
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
+// Quad tour card in the boat-catalogue card layout: photo, then the dark
+// content block. The card opens the tour page. The round arrow asks about
+// that tour. Nothing is invented: no price, no departure, no guest count.
+import { useCallback, useEffect, useState } from "react";
 import { HIcon } from "../hotels/icons";
 import { StockMark } from "../stock/StockLabel";
-import { barValue, cardFacts, tourHref } from "./offRoadData";
+import { tourHref } from "./offRoadData";
 import type { Tour } from "./offRoadData";
 
 const SAVED_KEY = "sdt-offroad-saved";
@@ -43,77 +42,56 @@ export function useSavedTours() {
       } catch {
         /* private mode: keep it for this visit only */
       }
+      window.dispatchEvent(new Event(SAVED_EVENT));
       return next;
     });
   }, []);
   return { saved, toggle };
 }
 
-type Gsap = { to: (t: unknown, v: Record<string, unknown>) => unknown };
-const gsapOf = () => (window as unknown as { gsap?: Gsap }).gsap;
-const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fact = (t: Tour, icon: string) => t.facts.find((item) => item.icon === icon)?.label;
 
 export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour: Tour; saved: boolean; onToggle: (id: string) => void; role?: string }) {
-  const ref = useRef<HTMLElement>(null);
-  const bar = barValue(t);
   const href = tourHref(t);
-
-  // Smooth hover: the card lifts a little and the photo zooms in slowly.
-  const hover = (on: boolean) => {
-    const g = gsapOf();
-    const el = ref.current;
-    if (!g || !el || !canHover()) return;
-    g.to(el, { y: on ? -6 : 0, duration: 0.6, ease: "power3.out", overwrite: "auto" });
-    g.to(el.querySelector(".ht-card-img"), { scale: on ? 1.06 : 1, duration: 1.2, ease: "power3.out", overwrite: "auto" });
-  };
-  const stop = (e: ReactMouseEvent) => e.stopPropagation();
+  const distance = fact(t, "route");
+  const level = fact(t, "mountain");
 
   return (
-    <article ref={ref} className="ht-card or-card" role={role} aria-label={t.name} onMouseEnter={() => hover(true)} onMouseLeave={() => hover(false)}>
-      <img className="ht-card-img" src={t.img} alt="" loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
-      <StockMark src={t.img} />
-      <div className="ht-card-shade" aria-hidden="true" />
-      <div className="or-card-top">
-        {t.book ? (
-          <a className="or-book" href={t.book} target="_blank" rel="noopener noreferrer" onClick={stop} aria-label={`Check availability for ${t.name} (opens in a new tab)`}>
-            Check availability
-          </a>
-        ) : (
-          <span />
-        )}
-        <button type="button" className={`ht-heart${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={`Save ${t.name}`} onClick={() => onToggle(t.id)}>
-          <HIcon name="heart" size={18} />
-        </button>
+    <article className="or-bcard" role={role} aria-label={t.name}>
+      <a className="or-bcard-open" href={href} aria-label={`Open ${t.name}`} />
+      <div className="or-bcard-photo">
+        <img src={t.img} alt="" loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
+        <StockMark src={t.img} />
       </div>
-      <div className="ht-card-body or-card-body">
-        <h3 className="ht-card-title">
-          <a className="or-card-link" href={href} draggable={false}>
-            {t.name}
-          </a>
-        </h3>
-        <p className="or-card-type">
-          <HIcon name="car" size={16} />
-          {t.meta}
-        </p>
-        {t.text && <p className="ht-card-text">{t.text}</p>}
-        {cardFacts(t).length > 0 && (
-          <ul className="or-chips" aria-label="Details">
-            {cardFacts(t).map((f) => (
-              <li key={f.label}>
-                <HIcon name={f.icon} size={16} />
-                {f.label}
-              </li>
-            ))}
-          </ul>
-        )}
-        <div className="or-bar">
-          <p className="or-bar-value">
-            <span>{bar.label}</span>
-            <strong>{bar.value}</strong>
-          </p>
-          <a className="or-ask" href={`${href}#ask`} draggable={false} aria-label={`Ask about ${t.name}`}>
-            Ask about this
-            <HIcon name="arrowRight" size={16} />
+      <div className="or-bcard-content">
+        <div className="or-bcard-top">
+          <span className="or-bcard-badge"><HIcon name="car" size={16} />{t.meta}</span>
+          <button type="button" className={`or-bcard-heart${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${t.name} from saved tours` : `Save ${t.name}`} onClick={() => onToggle(t.id)}>
+            <HIcon name="heart" size={18} />
+          </button>
+        </div>
+        <div>
+          <h3>{t.name}</h3>
+          {t.text ? <p className="or-bcard-desc">{t.text}</p> : null}
+        </div>
+        {(t.length || distance) ? (
+          <div className="or-bcard-meta">
+            {t.length ? <span><HIcon name="clock" size={18} />{t.length}</span> : <span />}
+            {distance ? <span><HIcon name="route" size={18} />{distance}</span> : null}
+          </div>
+        ) : null}
+        <div className="or-bcard-footer">
+          {level ? (
+            <div className="or-bcard-level">
+              <HIcon name="mountain" size={18} />
+              <div>
+                <small>Level</small>
+                <strong>{level}</strong>
+              </div>
+            </div>
+          ) : <span />}
+          <a className="or-bcard-go" href={`${href}#ask`} aria-label={`Ask about ${t.name}`}>
+            <HIcon name="arrowRight" size={18} />
           </a>
         </div>
       </div>

@@ -123,7 +123,7 @@ export function OffRoadView() {
   const step = (dir: 1 | -1) => {
     const t = trackRef.current;
     if (!t) return;
-    const card = t.querySelector<HTMLElement>(".ht-card");
+    const card = t.querySelector<HTMLElement>(".or-bcard");
     const gap = parseFloat(getComputedStyle(t).columnGap) || 0;
     const size = card ? card.offsetWidth + gap : t.clientWidth * 0.8;
     const max = t.scrollWidth - t.clientWidth;
@@ -354,7 +354,7 @@ export function OffRoadView() {
 
         {visible.length ? (
           <div
-            className="ht-track"
+            className="ht-track or-btrack"
             ref={trackRef}
             role="list"
             aria-label={toursTitle}
