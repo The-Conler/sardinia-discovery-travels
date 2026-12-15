@@ -7,7 +7,7 @@ import "./blue-zone.css";
 
 export const metadata: Metadata = pageMeta({
   title: "The Blue Zone | Sardinia Discovery Travels",
-  description: "Discover the people, places and everyday habits behind Sardinia's remarkable culture of longevity.",
+  description: "A Blue Zone is a region where people live longer, healthier lives. There are five original Blue Zones in the world, and Sardinia is one of them.",
   path: "/blue-zone",
 });
 

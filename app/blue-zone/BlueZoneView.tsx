@@ -4,6 +4,8 @@ import { type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
+import { Catalogue } from "../styled-experiences/Catalogue";
+import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
@@ -22,7 +24,17 @@ const COPY = {
     culture: "The culture of longevity",
     valueLine: "The value of a",
     valueAccent: "longer life.",
-    value: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, strong social bonds and everyday habits.",
+    value: "A Blue Zone is a region where people live longer, healthier lives. That longer life is tied to everyday habits: food, movement and community. There are five original Blue Zones in the world.",
+    zones: [
+      "Sardinia, Italy",
+      "Okinawa, Japan",
+      "Ikaria, Greece",
+      "Nicoya Peninsula, Costa Rica",
+      "Loma Linda, California",
+    ],
+    sardinia: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, strong social bonds and everyday habits.",
+    experiencesTitle: "Experiences in the Blue Zone, and close by.",
+    experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
@@ -48,7 +60,17 @@ const COPY = {
     culture: "La cultura della longevità",
     valueLine: "Il valore di una",
     valueAccent: "vita più lunga.",
-    value: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami sociali forti e abitudini quotidiane.",
+    value: "Una Blue Zone è una regione in cui le persone vivono più a lungo e in salute. La vita più lunga è legata alle abitudini di ogni giorno: il cibo, il movimento e la comunità. Nel mondo ce ne sono cinque, quelle originali.",
+    zones: [
+      "Sardegna, Italia",
+      "Okinawa, Giappone",
+      "Ikaria, Grecia",
+      "Penisola di Nicoya, Costa Rica",
+      "Loma Linda, California",
+    ],
+    sardinia: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami sociali forti e abitudini quotidiane.",
+    experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
+    experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
@@ -164,6 +186,10 @@ export function BlueZoneView() {
             <span className="bz-accent">{t.valueAccent}</span>
           </h2>
           <p>{t.value}</p>
+          <ul className="bz-zones">
+            {t.zones.map((zone) => <li key={zone}>{zone}</li>)}
+          </ul>
+          <p>{t.sardinia}</p>
         </div>
       </section>
 
@@ -200,6 +226,12 @@ export function BlueZoneView() {
           <p>{t.zoneText}</p>
         </div>
         <CircleLink href="/about-sardinia" label={t.about} />
+      </section>
+
+      <section className="bz-experiences" aria-labelledby="bz-experiences-title">
+        <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
+        <p>{t.experiencesLead}</p>
+        <Catalogue title={{ en: "Experiences", it: "Esperienze" }} cards={BLUE_ZONE_EXPERIENCES} showTitle={false} />
       </section>
 
       <section className="bz-close" aria-labelledby="bz-close-title">

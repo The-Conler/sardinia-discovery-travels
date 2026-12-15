@@ -17,10 +17,10 @@ export function Catalogue({ title, cards, showTitle = true }: { title: { en: str
       {showTitle ? <h1>{t(title, it)}</h1> : null}
       <div className="sx-grid">
         {cards.map((card) => {
-          const href = `/${card.group}/${card.slug}`;
+          const href = card.href ?? `/${card.group}/${card.slug}`;
           const foot = card.place ?? card.when;
           return (
-            <article className="sx-card" key={card.slug}>
+            <article className="sx-card" key={`${card.group}-${card.slug}`}>
               <a className="sx-open" href={href} aria-label={t(card.title, it)} />
               <div className="sx-photo">
                 <img src={card.image} alt="" />

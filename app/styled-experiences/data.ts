@@ -7,6 +7,8 @@ export type Copy = { en: string; it: string };
 export type StyledCard = {
   group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences" | "workshop";
   slug: string;
+  /** When set, the catalogue card opens this path instead of /group/slug. */
+  href?: string;
   title: Copy;
   badge: Copy;
   text: Copy;
