@@ -1,4 +1,5 @@
 import type { StyledCard } from "./data";
+import { cowbellCard } from "./cowbell";
 
 export const WORKSHOP: StyledCard[] = [
   {
@@ -74,4 +75,5 @@ export const WORKSHOP: StyledCard[] = [
       },
     ],
   },
+  cowbellCard("workshop"),
 ];
