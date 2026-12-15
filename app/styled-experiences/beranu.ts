@@ -50,8 +50,8 @@ export const gorropu: StyledCard = trip(
   "gorropu",
   { en: "Gorropu Gorge", it: "Gola di Gorropu" },
   {
-    en: "Carved by the erosive force of the Rio Flumineddu, Gorropu Gorge is Italy’s deepest canyon and one of the most spectacular in Europe. Its towering walls exceed 400 meters in height, enclosing a rugged and breathtaking trail. A must-visit for hikers from all over the world, it is also accessible to less experienced trekkers.",
-    it: "L’azione erosiva del Rio Flumineddu ha dato vita al canyon più profondo d’Italia e tra i più importanti d’Europa. Le pareti della gola superano i 400 m di altezza e racchiudono un percorso selvaggio e affascinante. Meta irrinunciabile per gli escursionisti di tutto il mondo, raggiungibile anche dai meno esperti.",
+    en: "One of the deepest canyons in Europe. Carved by the erosive force of the Rio Flumineddu, Gorropu Gorge is Italy’s deepest canyon and one of the most spectacular in Europe. Its towering walls exceed 400 meters in height, enclosing a rugged and breathtaking trail. A must-visit for hikers from all over the world, it is also accessible to less experienced trekkers.",
+    it: "Uno dei canyon più profondi d’Europa. L’azione erosiva del Rio Flumineddu ha dato vita al canyon più profondo d’Italia e tra i più importanti d’Europa. Le pareti della gola superano i 400 m di altezza e racchiudono un percorso selvaggio e affascinante. Meta irrinunciabile per gli escursionisti di tutto il mondo, raggiungibile anche dai meno esperti.",
   },
   ["/escursioni/gorropu-1.jpg", "/escursioni/gorropu-2.jpg", "/escursioni/gorropu-3.jpg"],
   { en: "8:30–9:00, return 15:00–15:30", it: "8.30–9.00, rientro 15.00–15.30" },
@@ -71,8 +71,8 @@ export const calaLuna: StyledCard = trip(
   "cala-luna",
   { en: "Cala Luna", it: "Cala Luna" },
   {
-    en: "Cala Luna is a natural monument of extraordinary charm, with a wild and unspoiled beauty. The cove lies at the mouth of the Rio Illune, a stream that for millennia has carved a long canyon, the Codula Ilune.",
-    it: "Cala Luna è un monumento naturale di straordinario fascino dalla bellezza selvaggia e incontaminata. La cala sorge nella foce del rio Illune, torrente che per millenni ha scavato un lungo canyon, la Codula Ilune.",
+    en: "Discover the beach that symbolises eastern Sardinia. Cala Luna is a natural monument of extraordinary charm, with a wild and unspoiled beauty. The cove lies at the mouth of the Rio Illune, a stream that for millennia has carved a long canyon, the Codula Ilune.",
+    it: "Scopri la spiaggia simbolo della Sardegna orientale. Cala Luna è un monumento naturale di straordinario fascino dalla bellezza selvaggia e incontaminata. La cala sorge nella foce del rio Illune, torrente che per millenni ha scavato un lungo canyon, la Codula Ilune.",
   },
   ["/escursioni/cala-luna-1.jpg", "/escursioni/cala-luna-2.jpg"],
   { en: "8:30–9:00, return 15:00–15:30", it: "8.30–9.00, rientro 15.00–15.30" },
@@ -96,8 +96,8 @@ export const saNurre: StyledCard = trip(
   "sa-nurre-de-su-hoda",
   { en: "Sa Nurre de Su Hoda", it: "Sa Nurre de Su Hoda" },
   {
-    en: "Sa Nurre de Su Hoda is located in the territory of Oliena, at the border with Dorgali, at the foot of Monte Tiscali. For a few weeks each year, a natural phenomenon illuminates the inside of the cave.",
-    it: "La grotta Sa Nurre de su Hoda si trova nel territorio di Oliena, al confine con il territorio di Dorgali, alle pendici del Monte Tiscali. Per poche settimane all’anno è possibile ammirare un fenomeno naturale che illumina la grotta al suo interno.",
+    en: "A cave, a beam of light in the darkness. Sa Nurre de Su Hoda is located in the territory of Oliena, at the border with Dorgali, at the foot of Monte Tiscali. For a few weeks each year, a natural phenomenon illuminates the inside of the cave, creating an extraordinary spectacle.",
+    it: "Una grotta, un fascio di luce nel buio. La grotta Sa Nurre de su Hoda si trova nel territorio di Oliena, al confine con il territorio di Dorgali, alle pendici del Monte Tiscali. Per poche settimane all’anno è possibile ammirare un fenomeno naturale che illumina la grotta al suo interno.",
   },
   ["/escursioni/sa-nurre-1.jpg", "/escursioni/sa-nurre-2.jpg", "/escursioni/sa-nurre-3.jpg"],
   { en: "9:00, return 15:00–15:30", it: "9.00, rientro 15.00–15.30" },
@@ -121,8 +121,8 @@ export const tiscali: StyledCard = trip(
   "tiscali",
   { en: "Tiscali", it: "Tiscali" },
   {
-    en: "The Tiscali village is a unique Nuragic settlement, nestled in a vast sinkhole. Monte Tiscali, about 500 meters high, separates the Supramonte of Oliena and Dorgali. Adventure and history intertwined in the heart of the Supramonte.",
-    it: "Il villaggio di Tiscali è un insediamento nuragico unico per topografia e architettura, incastonato in un’enorme dolina. Il monte Tiscali, alto circa 500 metri, separa il Supramonte di Oliena e di Dorgali. Avventura e storia si intrecciano nel cuore del Supramonte.",
+    en: "Adventure and history intertwined in the heart of the Supramonte. The Tiscali village is a unique Nuragic settlement in terms of topography and architecture, nestled in a vast sinkhole. According to scholars, it was likely the last stronghold of the Late Nuragic people against the advancing Romans. Monte Tiscali, approximately 500 meters high, separates the Supramonte of Oliena and Dorgali. At the summit of the mountain lies the sinkhole, originally a karst cave. After the collapse of its ceiling, the interior became home to a variety of plants typical of the Mediterranean scrubland.",
+    it: "Avventura e storia si intrecciano nel cuore del Supramonte. Il villaggio di Tiscali è un insediamento nuragico unico per topografia e architettura, incastonato in un’enorme dolina. Secondo gli studiosi fu probabilmente l’ultimo baluardo delle genti tardo-nuragiche contro l’avanzata romana. Il monte Tiscali, alto circa 500 metri, separa il Supramonte di Oliena e di Dorgali. Sulla cresta del monte si trova la dolina, in origine una grotta carsica. Dopo il crollo della volta, il suo interno fu colonizzato da piante della macchia mediterranea.",
   },
   ["/escursioni/tiscali-1.jpg", "/escursioni/tiscali-2.jpg", "/escursioni/tiscali-3.jpg", "/escursioni/tiscali-4.jpg"],
   { en: "8:30–9:00, return 15:00–16:00", it: "8.30–9.00, rientro 15.00–16.00" },
@@ -139,20 +139,20 @@ export const tiscali: StyledCard = trip(
 
 export const supramonte: StyledCard = trip(
   "supramonte",
-  { en: "Supramonte", it: "Supramonte" },
+  { en: "Supramonte, with lunch with the shepherd", it: "Supramonte, e pranzo con pastore" },
   {
-    en: "The Supramonte is a vast limestone and dolomitic mountain complex in central-eastern Sardinia, covering 35,000 hectares across Dorgali, Oliena, Orgosolo, Urzulei and Baunei. Lunch with traditional roasts and local products is preceded by a visit to the ancient shepherds’ huts.",
-    it: "Il Supramonte è un vasto complesso montuoso calcareo-dolomitico che occupa la parte centro-orientale della Sardegna. La sua estensione, 35 mila ettari, racchiude i territori di Dorgali, Oliena, Orgosolo, Urzulei e Baunei. Il pranzo, a base di arrosti tipici e prodotti tradizionali del Supramonte, è preceduto dalla visita agli antichi ovili dei caprai.",
+    en: "The Supramonte is a vast limestone and dolomitic mountain complex formed by carbonate plateaus in central-eastern Sardinia. Its expanse, covering 35,000 hectares, spans Dorgali, Oliena, Orgosolo, Urzulei and Baunei. In both itineraries the landscapes are breathtaking, with sites of historical and natural interest. Lunch with traditional roasts and local products is preceded by a visit to the ancient shepherds’ huts.",
+    it: "Il Supramonte è un vasto complesso montuoso calcareo-dolomitico formato da altopiani carbonatici che occupa la parte centro-orientale della Sardegna. La sua estensione, 35 mila ettari, racchiude i territori di Dorgali, Oliena, Orgosolo, Urzulei e Baunei. In entrambi gli itinerari i paesaggi sono mozzafiato, con svariati siti di interesse storico e naturalistico. Il pranzo, a base di arrosti tipici e prodotti tradizionali del Supramonte, è preceduto dalla visita agli antichi ovili dei caprai.",
   },
   ["/escursioni/supramonte-1.jpg", "/escursioni/supramonte-2.jpg", "/escursioni/supramonte-3.jpg"],
   { en: "8:30–9:00, return 15:00–16:00", it: "8.30–9.00, rientro 15.00–16.00" },
   [{
     title: { en: "Route", it: "Percorso" },
     lines: [
-      { en: "Departure from your accommodation (Dorgali or Cala Gonone) by off-road vehicle.", it: "Visita agli antichi ovili dei caprai, prima del pranzo." },
-      { en: "Journey through the landscapes of the Supramonte before stopping to visit the ancient shepherd huts.", it: "In entrambi gli itinerari i paesaggi sono mozzafiato, con svariati siti di interesse storico e naturalistico." },
+      { en: "Departure from your accommodation (Dorgali or Cala Gonone) by off-road vehicle.", it: "Partenza dalla propria struttura (Dorgali o Cala Gonone) con i fuoristrada." },
+      { en: "Journey through the landscapes of the Supramonte before stopping to visit the ancient shepherd huts.", it: "Si attraversano i paesaggi del Supramonte prima della visita agli antichi ovili dei caprai." },
       { en: "Lunch with roasts and traditional local products from the Supramonte.", it: "Pranzo a base di arrosti tipici e prodotti tradizionali del Supramonte." },
-      { en: "After the meal, continue exploring the surrounding area, learning about the region’s cultural and natural heritage.", it: "In entrambi gli itinerari i paesaggi sono mozzafiato, con svariati siti di interesse storico e naturalistico." },
+      { en: "After the meal, continue exploring the surrounding area, learning about the region’s cultural and natural heritage.", it: "Dopo il pranzo si prosegue alla scoperta del territorio circostante, tra siti di interesse storico e naturalistico." },
     ],
   }],
   undefined,
