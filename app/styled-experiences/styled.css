@@ -90,8 +90,23 @@
   cursor: pointer;
 }
 .sx-more:hover { background: rgba(8, 4, 2, 0.58); }
-.sx-extra { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
-.sx-extra .xd-shot { position: relative; min-height: 280px; overflow: hidden; border-radius: 16px; }
+.sx-light-count {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  z-index: 2;
+  margin: 0;
+  transform: translateX(-50%);
+  color: rgba(245, 242, 235, 0.9);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+.xd-light .xd-light-x { font-size: 28px; line-height: 1; }
+@media (max-width: 650px) {
+  .xd-light figure { inset: 64px 52px 56px; }
+  .xd-light .xd-side.is-prev { left: 6px; }
+  .xd-light .xd-side.is-next { right: 6px; }
+}
 .sx-lines { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .xd-gallery.sx-solo { grid-template-columns: 1fr; grid-template-rows: auto; aspect-ratio: 16 / 9; }
 .xd-gallery.sx-solo .xd-shot-main { grid-row: auto; min-height: 280px; }
