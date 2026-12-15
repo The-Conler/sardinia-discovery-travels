@@ -26,7 +26,6 @@ const buggy: StyledCard = {
 export const BLUE_ZONE_EXPERIENCES: StyledCard[] = [
   bySlug(SHEPHERD, "seulo-farm-tour"),
   bySlug(ESCURSIONI, "ebike-belvi"),
-  bySlug(ESCURSIONI, "horse-gennargentu"),
   bySlug(ESCURSIONI, "railway-trekking"),
   bySlug(SHEPHERD, "nelca-picnic"),
   bySlug(SHEPHERD, "nelca-lunch"),
