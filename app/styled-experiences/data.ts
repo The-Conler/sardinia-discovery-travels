@@ -1,4 +1,5 @@
 import { calaLuna, gorropu, saNurre, supramonte, tiscali } from "./beranu";
+import { grottaSuHoda, tiscaliVillage } from "./dorgali";
 
 export type Copy = { en: string; it: string };
 
@@ -65,6 +66,8 @@ export const ESCURSIONI: StyledCard[] = [
   saNurre,
   tiscali,
   supramonte,
+  tiscaliVillage,
+  grottaSuHoda,
 ];
 
 const cookingBadge: Copy = { en: "Cooking class", it: "Corso di cucina" };
