@@ -87,8 +87,13 @@
   .sx-grid { grid-template-columns: 1fr; }
 }
 @media (min-width: 1024px) {
-  .sx-hero, .sx-page { zoom: calc(1 / var(--site-zoom)); width: 100%; }
-  .sx-page { padding-top: 120px; }
+  .sx-page { zoom: calc(1 / var(--site-zoom)); width: 100%; padding-top: 120px; }
   .sx-page.sx-page--cards { padding-top: 48px; }
+  .sx-hero {
+    min-height: calc(100svh / var(--site-zoom));
+    padding: calc(150px / var(--site-zoom)) calc(70px / var(--site-zoom)) calc(64px / var(--site-zoom));
+  }
+  .sx-hero h1 { font-size: calc(4.6rem / var(--site-zoom)); }
+  .sx-hero p { margin-top: calc(18px / var(--site-zoom)); font-size: calc(18px / var(--site-zoom)); }
 }
 @media (prefers-reduced-motion: reduce) { .sx-photo img { transition: none; } }
