@@ -62,6 +62,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   const [shown, setShown] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
   const [barOn, setBarOn] = useState(false);
+  const statsRef = useRef<HTMLUListElement>(null);
 
   const fact = (...icons: string[]) => t.facts.find((f) => icons.includes(f.icon))?.label;
   const level = fact("mountain");
@@ -79,7 +80,24 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   useEffect(() => {
     const now = new Date();
     setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
-    setBarOn(true);
+  }, []);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 700px)");
+    const update = () => {
+      if (!mq.matches) { setBarOn(true); return; }
+      const row = statsRef.current;
+      if (!row) { setBarOn(true); return; }
+      setBarOn(row.getBoundingClientRect().bottom <= window.innerHeight - 110);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    mq.addEventListener("change", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+      mq.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -144,7 +162,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
         ) : null}
 
         {stats.length ? (
-          <ul className="xd-stats">
+          <ul className="xd-stats" ref={statsRef}>
             {stats.map((item) => (
               <li key={item.label}><Ico name={item.icon} /><strong>{item.value}</strong><span>{item.label}</span></li>
             ))}
@@ -231,13 +249,13 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
         ) : null}
       </div>
 
-      {barOn ? createPortal(
-        <div className="xd-bar is-on">
+      {createPortal(
+        <div className={`xd-bar${barOn ? " is-on" : ""}`}>
           <p><small>Duration</small><strong>{t.length}</strong></p>
           <button type="button" onClick={toAsk}>Ask about this tour <HIcon name="arrowRight" size={18} /></button>
         </div>,
         document.body,
-      ) : null}
+      )}
 
       {shown !== null && <Lightbox items={gallery} index={shown} onIndex={setShown} onClose={() => setShown(null)} />}
     </div>
