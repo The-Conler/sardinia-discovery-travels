@@ -56,6 +56,9 @@ export const MERGED_PALAU_SLUG = "standard-catamaran-tour-from-palau";
 const SPORT_5 = "tour-catamarano-arcipelago-la-maddalena";
 const SPORT_4 = "arcipelago-la-maddalena-catamarano-sport4";
 export const MERGED_CATAMARAN_SLUG = "standard-catamaran-day-tour-la-maddalena";
+const CANNIGIONE_CAT = "escursione-giornaliera-catamarano-arcipelago-di-la-maddalena--cannigione-";
+const LACONIA_STANDARD = "escursione-giornaliera-catamarano-arcipelago-la-maddalena-palau-porto-cervo";
+export const MERGED_CANNIGIONE_SLUG = "la-maddalena-archipelago-standard-catamaran-tour";
 const MERGED_FROM: Record<string, string> = {
   [SPORT_3]: MERGED_PALAU_SLUG,
   [SPORT_2]: MERGED_PALAU_SLUG,
@@ -63,6 +66,8 @@ const MERGED_FROM: Record<string, string> = {
   [SPORT_5]: MERGED_CATAMARAN_SLUG,
   [SPORT_4]: MERGED_CATAMARAN_SLUG,
   "boat-la-maddalena": MERGED_CATAMARAN_SLUG,
+  [CANNIGIONE_CAT]: MERGED_CANNIGIONE_SLUG,
+  [LACONIA_STANDARD]: MERGED_CANNIGIONE_SLUG,
 };
 
 export function canonicalBoatSlug(slug: string) {
@@ -76,7 +81,7 @@ export function canonicalBoatSlug(slug: string) {
 }
 
 export function importedBoatSlugs() {
-  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG];
+  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG, MERGED_CANNIGIONE_SLUG];
 }
 
 function clean(value: string | null | undefined) {
@@ -242,7 +247,7 @@ const TOUR_TITLES: Record<string, Record<Lang, string>> = {
   "escursione-giornaliera-catamarano-arcipelago-la-maddalena-porto-rafael-palau-": { en: "La Maddalena Archipelago Luxury Catamaran Tour", it: "Tour in catamarano Luxury nell'Arcipelago di La Maddalena" },
   "escursione-giornaliera-catamarano-arcipelago-la-maddalena-palau-": { en: "Luxury Catamaran Tour from Palau", it: "Tour in catamarano Luxury da Palau" },
   "escursione-giornaliera-catamarano-arcipelago-la-maddalena-palau-porto-cervo": { en: "La Maddalena Archipelago Standard Catamaran Tour", it: "Tour in catamarano Standard nell'Arcipelago di La Maddalena" },
-  "catamarano-la-maddalena-da-cannigione": { en: "La Maddalena Catamaran Tour from Cannigione", it: "Tour in catamarano a La Maddalena da Cannigione" },
+  "catamarano-la-maddalena-da-cannigione": { en: "La Maddalena Archipelago Comfort Catamaran Tour", it: "Tour in catamarano Comfort nell'Arcipelago di La Maddalena" },
   "la-maddalena-catamarano-sport-da-la-maddalena-palau": { en: "Standard Catamaran Tour from Palau", it: "Tour in catamarano Standard da Palau" },
   "escursione-giornaliera-catamarano-arcipelago-la-maddalena--imbarco-cannigione--porto-cervo-": { en: "Standard Catamaran Tour from Palau", it: "Tour in catamarano Standard da Palau" },
   "tour-vela-arcipelago-la-maddalena-da-palau": { en: "Maddalena Archipelago Monomaran Tour", it: "Tour in monomarano nell'Arcipelago di La Maddalena" },
@@ -524,10 +529,48 @@ function mergedCatamaranCard(lang: Lang): ExperienceCard | null {
   };
 }
 
+function mergedCannigioneCard(lang: Lang): ExperienceCard | null {
+  const comfort = tourCard(CANNIGIONE_CAT, lang);
+  const standard = tourCard(LACONIA_STANDARD, lang);
+  if (!comfort || !standard) return null;
+  const standardDetail = (standard.detail || {}) as BoatChoice & { gallery?: GalleryShot[] };
+  const comfortDetail = (comfort.detail || {}) as { gallery?: GalleryShot[] };
+  const seen = new Set<string>();
+  const title = lang === "it"
+    ? "Tour in catamarano Standard nell'Arcipelago di La Maddalena"
+    : "La Maddalena Archipelago Standard Catamaran Tour";
+  const gallery = [...(standardDetail.gallery || []), ...(comfortDetail.gallery || [])].flatMap((shot) => {
+    if (!shot.src || seen.has(shot.src)) return [];
+    seen.add(shot.src);
+    return [{ ...shot, alt: title }];
+  });
+  const boatWord = lang === "it" ? "Catamarano" : "Catamaran";
+  return {
+    ...standard,
+    id: `boat--${MERGED_CANNIGIONE_SLUG}`,
+    sourceId: MERGED_CANNIGIONE_SLUG,
+    title,
+    image: gallery[0]?.src || standard.image,
+    gallery: gallery.map((shot) => shot.src),
+    detail: {
+      ...standardDetail,
+      title,
+      badge: `${boatWord} · Standard`,
+      boatName: "Standard",
+      gallery,
+      choices: [
+        choiceFrom(standard, "Laconia, Cannigione"),
+        choiceFrom(comfort, "Cannigione"),
+      ],
+    },
+  };
+}
+
 export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard | null {
   const canonical = canonicalBoatSlug(slug) || slug;
   if (canonical === MERGED_PALAU_SLUG) return mergedPalauCard(lang);
   if (canonical === MERGED_CATAMARAN_SLUG) return mergedCatamaranCard(lang);
+  if (canonical === MERGED_CANNIGIONE_SLUG) return mergedCannigioneCard(lang);
   return tourCard(slug, lang);
 }
 
@@ -547,7 +590,7 @@ export type ImportedCatalogueCard = {
 };
 
 export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
-  const hidden = new Set([SPORT_5, SPORT_4, SPORT_3, SPORT_2]);
+  const hidden = new Set([SPORT_5, SPORT_4, SPORT_3, SPORT_2, CANNIGIONE_CAT, LACONIA_STANDARD]);
   const cards = batch.flatMap((tour) => {
     if (hidden.has(tour.slug)) return [];
     const card = tourCard(tour.slug, lang);
@@ -570,7 +613,7 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       capacity: detail?.participants || "",
     }];
   });
-  for (const merged of [mergedCatamaranCard(lang)]) {
+  for (const merged of [mergedCatamaranCard(lang), mergedCannigioneCard(lang)]) {
     const mergedDetail = merged?.detail as { departure?: string; departures?: string[]; duration?: string; participants?: string; gallery?: GalleryShot[] } | undefined;
     if (!merged || !mergedDetail) continue;
     const cover = mergedDetail.gallery?.[0];
@@ -583,8 +626,8 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       href: `/boat-tours/${merged.sourceId}`,
       ...(merged.sourceId === MERGED_PALAU_SLUG ? { tier: "Standard" } : {}),
       boats: ["Catamaran"],
-      departure: mergedDetail.departure || "",
-      locations: mergedDetail.departures || [],
+      departure: merged.sourceId === MERGED_CANNIGIONE_SLUG ? "La Conia, Cannigione" : (mergedDetail.departure || ""),
+      locations: merged.sourceId === MERGED_CANNIGIONE_SLUG ? ["La Conia, Cannigione"] : (mergedDetail.departures || []),
       duration: mergedDetail.duration || "",
       capacity: mergedDetail.participants || "",
     });
