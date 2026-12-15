@@ -57,7 +57,7 @@ export const KAYAK: StyledCard[] = [
       it: "Vivi un’indimenticabile avventura in kayak nel Parco di Tepilora, Sardegna. Scopri la natura incontaminata navigando lungo il Rio Posada o il Lago Maccheronis, circondato da flora e fauna straordinarie. Ideale per tutti, questa escursione combina divertimento e paesaggi mozzafiato, guidati da una Guida Ambientale Escursionistica esperta. Non serve saper nuotare: scegli il percorso EASY e goditi un’esperienza sicura e alla portata di tutti.",
     },
     ["/kayak/tepilora-1.jpg", "/kayak/tepilora-2.jpg", "/kayak/tepilora-3.jpg", "/kayak/tepilora-4.jpg", "/kayak/tepilora-5.jpg"],
-    { en: "2 hours (morning 08:30; afternoon 18:00)", it: "2 ore (mattina h 08:30; pomeriggio h 18:00)" },
+    { en: "2 hours", it: "2 ore" },
     { en: "Minimum 2", it: "Minimo 2" },
     { en: "Posada or Torpè", it: "Posada o Torpè" },
     [
@@ -66,6 +66,7 @@ export const KAYAK: StyledCard[] = [
         lines: [
           { en: "Kayaking", it: "Kayaking" },
           { en: "Difficulty: T - Tourist, FF - Family friendly", it: "Difficoltà: T - Turistica, FF - Family friendly" },
+          { en: "2 hours: morning 08:30, afternoon 18:00", it: "2 ore: mattina h 08:30, pomeriggio h 18:00" },
           { en: "Departure from Posada or Torpè, along the Rio Posada or Lago Maccheronis", it: "Partenza da Posada o Torpè, lungo il Rio Posada o il Lago Maccheronis" },
         ],
       },
@@ -86,7 +87,7 @@ export const KAYAK: StyledCard[] = [
       it: "Esplora le acque cristalline del Golfo di Orosei e l’incantevole Oasi di Biderosa in Sardegna con un’escursione in kayak e immergiti nella bellezza incontaminata di questi luoghi mozzafiato. Con guide esperte, si parte da una spiaggia del golfo di Orosei e ci si immerge nella serenità dell’Oasi di Biderosa, con le sue spiagge di sabbia bianca e l’immancabile nuotata a fine escursione. Esperienze per tutti i livelli di abilità, per un’immersione autentica nella natura selvaggia della Sardegna.",
     },
     ["/kayak/biderosa-2.jpg", "/kayak/biderosa-1.jpg"],
-    { en: "3 hours (time set according to wind and tide)", it: "3 ore (orario da definire in base al vento e alla marea)" },
+    { en: "3 hours", it: "3 ore" },
     { en: "Minimum 6", it: "Minimo 6" },
     { en: "Orosei, province of Nuoro", it: "Orosei (Provincia di Nuoro)" },
     [
@@ -94,6 +95,7 @@ export const KAYAK: StyledCard[] = [
         title: { en: "The trip", it: "L’escursione" },
         lines: [
           { en: "Difficulty: E - Hiker", it: "Difficoltà: E - Escursionista" },
+          { en: "3 hours, with the time set according to wind and tide", it: "3 ore, orario da definire in base al vento e alla marea" },
           { en: "Departure from a beach in the Gulf of Orosei, then the Oasi di Biderosa, with a swim at the end", it: "Partenza da una spiaggia del golfo di Orosei, poi l’Oasi di Biderosa, con la nuotata a fine escursione" },
         ],
       },
