@@ -38,6 +38,10 @@
 .xd-stats strong { color: #f5f2eb; font-size: 16px; }
 .xd-stats span { color: #a7a29b; font-size: 13px; }
 .xd-section { border-top: 1px solid #494643; padding-top: 48px; margin-top: 60px; }
+/* The boat "Read more" row already ends on a rule, so the next section's rule is the extra line. */
+.xd-boat:has(.disclosure-item) + .xd-section { border-top: 0; }
+/* A section that is only the "not included" block already has the section rule above it. */
+.xd-section > .xd-excluded:first-child { border-top: 0; }
 .xd-section > p, .xd-day-grid > div > p { margin-top: 14px; max-width: 78ch; font-size: 17px; }
 .xd-day-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(28px, 5vw, 80px); align-items: stretch; }
 .xd-timeline { margin: 30px 0 18px 6px; padding-left: 28px; border-left: 1px solid #47777b; }
