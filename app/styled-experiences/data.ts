@@ -3,7 +3,7 @@ import { calaLuna, gorropu, saNurre, supramonte, tiscali } from "./beranu";
 export type Copy = { en: string; it: string };
 
 export type StyledCard = {
-  group: "escursioni" | "cooking-class";
+  group: "escursioni" | "cooking-class" | "kayak";
   slug: string;
   title: Copy;
   badge: Copy;

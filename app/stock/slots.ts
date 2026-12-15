@@ -127,6 +127,13 @@ const CLIENT_PHOTOS = new Set([
   "/boat-tours/alghero/pelosa-catamarano-4.jpg",
   "/boat-tours/alghero/pelosa-catamarano-5.jpg",
   "/boat-tours/alghero/la-pelosa-4.jpg",
+  "/kayak/tepilora-1.jpg",
+  "/kayak/tepilora-2.jpg",
+  "/kayak/tepilora-3.jpg",
+  "/kayak/tepilora-4.jpg",
+  "/kayak/tepilora-5.jpg",
+  "/kayak/biderosa-1.jpg",
+  "/kayak/biderosa-2.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
