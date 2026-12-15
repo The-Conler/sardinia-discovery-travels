@@ -4,7 +4,7 @@ import { grottaSuHoda, tiscaliVillage } from "./dorgali";
 export type Copy = { en: string; it: string };
 
 export type StyledCard = {
-  group: "escursioni" | "cooking-class" | "kayak";
+  group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences";
   slug: string;
   title: Copy;
   badge: Copy;

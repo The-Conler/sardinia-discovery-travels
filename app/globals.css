@@ -1385,7 +1385,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .experiences-panel {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   width: min(calc(90 * var(--vw)), 1440px);
   height: 500px;
   margin-top: 26px;
@@ -1442,6 +1442,10 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .dropdown-layer.is-open .experience-card:nth-child(7) {
   transition-delay: 270ms;
+}
+
+.dropdown-layer.is-open .experience-card:nth-child(8) {
+  transition-delay: 315ms;
 }
 
 .experience-card-image {

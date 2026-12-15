@@ -141,6 +141,13 @@ const CLIENT_PHOTOS = new Set([
   "/kayak/tepilora-5.jpg",
   "/kayak/biderosa-1.jpg",
   "/kayak/biderosa-2.jpg",
+  "/shepherd-experiences/goats.jpg",
+  "/shepherd-experiences/goats-2.jpg",
+  "/shepherd-experiences/barn.jpg",
+  "/shepherd-experiences/games.jpg",
+  "/shepherd-experiences/tasting.jpg",
+  "/shepherd-experiences/cheese.jpg",
+  "/shepherd-experiences/dinner.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
