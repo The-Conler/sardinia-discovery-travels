@@ -1,3 +1,5 @@
+import { calaLuna, gorropu, saNurre, supramonte, tiscali } from "./beranu";
+
 export type Copy = { en: string; it: string };
 
 export type StyledCard = {
@@ -7,6 +9,7 @@ export type StyledCard = {
   badge: Copy;
   text: Copy;
   image: string;
+  gallery?: string[];
   duration?: Copy;
   people?: Copy;
   place?: Copy;
@@ -57,6 +60,11 @@ export const ESCURSIONI: StyledCard[] = [
       },
     ],
   },
+  gorropu,
+  calaLuna,
+  saNurre,
+  tiscali,
+  supramonte,
 ];
 
 const cookingBadge: Copy = { en: "Cooking class", it: "Corso di cucina" };

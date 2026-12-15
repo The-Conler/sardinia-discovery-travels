@@ -27,7 +27,14 @@ export function Detail({ card }: { card: StyledCard }) {
     card.place && { icon: "pin", label: it ? "Dove" : "Location", value: t(card.place, it) },
     card.when && { icon: "clock", label: "", value: t(card.when, it) },
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
-  const barValue = card.duration ?? card.people;
+  const shots = card.gallery?.length ? card.gallery : [card.image];
+  const bar = card.duration
+    ? { label: it ? "Durata" : "Duration", value: card.duration }
+    : card.when
+      ? { label: it ? "Partenza" : "Departure", value: card.when }
+      : card.people
+        ? { label: it ? "Partecipanti" : "Participants", value: card.people }
+        : null;
 
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => {
@@ -59,12 +66,24 @@ export function Detail({ card }: { card: StyledCard }) {
         <p className="xd-sub">{t(card.text, it)}</p>
         <p className="xd-meta"><span>{t(card.badge, it)}</span></p>
       </header>
-      <div className="xd-gallery sx-solo">
-        <div className="xd-shot xd-shot-main">
-          <img src={card.image} alt="" />
-          <StockMark src={card.image} />
-        </div>
+      <div className={shots.length < 2 ? "xd-gallery sx-solo" : "xd-gallery"}>
+        {shots.slice(0, 3).map((src, index) => (
+          <div className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} key={src}>
+            <img src={src} alt="" />
+            <StockMark src={src} />
+          </div>
+        ))}
       </div>
+      {shots.length > 3 ? (
+        <div className="sx-extra">
+          {shots.slice(3).map((src) => (
+            <div className="xd-shot" key={src}>
+              <img src={src} alt="" />
+              <StockMark src={src} />
+            </div>
+          ))}
+        </div>
+      ) : null}
       {stats.length ? (
         <ul className="xd-stats" ref={statsRef}>
           {stats.map((item) => (
@@ -80,9 +99,9 @@ export function Detail({ card }: { card: StyledCard }) {
           </ul>
         </section>
       ))}
-      {mounted && barValue ? createPortal(
+      {mounted && bar ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
-          <p><small>{card.duration ? (it ? "Durata" : "Duration") : (it ? "Partecipanti" : "Participants")}</small><strong>{t(barValue, it)}</strong></p>
+          <p><small>{bar.label}</small><strong>{t(bar.value, it)}</strong></p>
           <button type="button" onClick={() => { window.location.href = "/contact"; }}>{it ? "Contattaci" : "Ask about this"} <HIcon name="arrowRight" size={18} /></button>
         </div>,
         document.body,

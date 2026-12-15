@@ -34,10 +34,10 @@ export function Catalogue({ title, cards, showTitle = true }: { title: { en: str
                   <h2>{t(card.title, it)}</h2>
                   <p className="sx-desc">{t(card.text, it)}</p>
                 </div>
-                {(card.duration || card.people) ? (
+                {(card.duration || card.when || card.people) ? (
                   <div className="sx-meta">
-                    {card.duration ? <span><HIcon name="clock" size={18} />{t(card.duration, it)}</span> : <span />}
-                    {card.people ? <span><HIcon name="users" size={18} />{t(card.people, it)}</span> : null}
+                    {(card.duration ?? card.when) ? <span><HIcon name="clock" size={18} />{t((card.duration ?? card.when)!, it)}</span> : <span />}
+                    {card.people ? <span><HIcon name="users" size={18} />{t(card.people, it)}</span> : card.duration && card.when ? <span><HIcon name="clock" size={18} />{t(card.when, it)}</span> : null}
                   </div>
                 ) : null}
                 <div className="sx-footer">

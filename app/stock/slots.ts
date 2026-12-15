@@ -89,6 +89,21 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/quad-villa-ginestra.webp",
   "/about/claudio-alias.jpg",
   "/pacchetti/carnevale-mamoiada.webp",
+  "/escursioni/gorropu-1.jpg",
+  "/escursioni/gorropu-2.jpg",
+  "/escursioni/gorropu-3.jpg",
+  "/escursioni/cala-luna-1.jpg",
+  "/escursioni/cala-luna-2.jpg",
+  "/escursioni/sa-nurre-1.jpg",
+  "/escursioni/sa-nurre-2.jpg",
+  "/escursioni/sa-nurre-3.jpg",
+  "/escursioni/tiscali-1.jpg",
+  "/escursioni/tiscali-2.jpg",
+  "/escursioni/tiscali-3.jpg",
+  "/escursioni/tiscali-4.jpg",
+  "/escursioni/supramonte-1.jpg",
+  "/escursioni/supramonte-2.jpg",
+  "/escursioni/supramonte-3.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
