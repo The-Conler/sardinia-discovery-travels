@@ -12,26 +12,33 @@ export const TOUR_KINDS: TourKind[] = ["Half day", "Full day"];
 
 export type Fact = { icon: string; label: string };
 
-export type TourGroup = "Quad tours";
-export const TOUR_GROUPS: TourGroup[] = ["Quad tours"];
+export type TourGroup = "Quad tours" | "Buggy tours";
+export const TOUR_GROUPS: TourGroup[] = ["Quad tours", "Buggy tours"];
 
 export type Tour = {
   id: string;
   name: string;
+  /** Italian name, when this tour has one. Quad tours stay English. */
+  nameIt?: string;
   group: TourGroup;
   /** Type line under the name. */
   meta: string;
+  metaIt?: string;
   /** Price as given by the operator, written "180 €". Shown on the card when known. */
   price?: string;
   /** External booking page (opens in a new tab). */
   book?: string;
   /** Empty when the area is agreed with the guest. */
   area: Area | "";
-  kind: TourKind;
+  /** Empty when the page does not say half day or full day. */
+  kind: TourKind | "";
   img: string;
   pos?: string;
   text: string;
+  textIt?: string;
   facts: Fact[];
+  /** This tour's own photographs. When set, the page does not add stock photos. */
+  photos?: string[];
   /** Shown large at the bottom of the card, in place of a price. */
   length: string;
 };
@@ -97,6 +104,36 @@ const CLIENT_TOURS: Tour[] = [
     ],
     length: "6 to 7 hours",
   },
+  {
+    id: "buggy-gennargentu",
+    name: "Buggy tour on the Gennargentu",
+    nameIt: "Tour in buggy sul Gennargentu",
+    group: "Buggy tours",
+    meta: "Buggy tour",
+    metaIt: "Tour in buggy",
+    area: "Barbagia",
+    kind: "",
+    img: "/off-road/buggy/mountain.jpg",
+    text: "A 4x4 buggy excursion for a small group of up to 4 people, through the Barbagia of Aritzo and Belvì, from the Gennargentu to the hills of Mandrolisai, among chestnut, holm-oak and cork woods. The ride to the plateau takes about 35 minutes. On the plateau at 1,400 metres there is a walk of about 30 minutes, then the return is by buggy on the opposite side, with a view of the Piana di Gesturi.",
+    textIt: "Un’escursione in buggy 4x4 per un gruppo ristretto, al massimo 4 partecipanti, tra la Barbagia di Aritzo e quella di Belvì, dal massiccio del Gennargentu alle colline del Mandrolisai, tra boschi di castagni, lecci e querce da sughero. Il percorso in buggy fino all’altopiano dura circa 35 minuti. Sull’altopiano a 1.400 metri si prosegue a piedi per circa 30 minuti, poi si rientra in buggy sul lato opposto, con vista sulla Piana di Gesturi.",
+    facts: [{ icon: "users", label: "Up to 4" }],
+    photos: [
+      "/off-road/buggy/mountain.jpg",
+      "/off-road/buggy/plateau.jpg",
+      "/off-road/buggy/woods.jpg",
+      "/off-road/buggy/hill.jpg",
+      "/off-road/buggy/road.jpg",
+      "/off-road/buggy/lane.jpg",
+      "/off-road/buggy/line.jpg",
+      "/off-road/buggy/g1.jpg",
+      "/off-road/buggy/g2.jpg",
+      "/off-road/buggy/g3.jpg",
+      "/off-road/buggy/g4.jpg",
+      "/off-road/buggy/g5.jpg",
+      "/off-road/buggy/side.jpg",
+    ],
+    length: "",
+  },
 ];
 
 export const TOURS: Tour[] = CLIENT_TOURS;
@@ -151,7 +188,27 @@ export type TourDetails = {
  * meeting point and a video for every tour once the client sends them.
  */
 const NO_DETAILS: TourDetails = { stops: [], included: [] };
-export const detailsFor = (_t: Tour): TourDetails => NO_DETAILS;
+
+const BUGGY_DETAILS: TourDetails = {
+  stops: [
+    { title: "Barbagia of Aritzo and Belvì, the Gennargentu and Mandrolisai", text: "Chestnut, holm-oak and cork woods, on mule tracks and panoramic paths." },
+    { title: "About 35 minutes by buggy to the plateau", text: "The plateau is at 1,400 metres." },
+    { title: "A walk of about 30 minutes", text: "2 km, 80 m of elevation, medium difficulty. A point where you can see mouflons, wild horses and eagles." },
+    { title: "Back by buggy on the opposite side", text: "A view of the Piana di Gesturi." },
+    { title: "Two CF 800 Zforce two-seater buggies", text: "The guide leads. If the number of participants is odd, the guide drives one vehicle." },
+  ],
+  included: [
+    { icon: "car", title: "Buggy excursion" },
+    { icon: "user", title: "Driver guide" },
+    { icon: "check", title: "Fuel" },
+    { icon: "wine", title: "Food and drinks" },
+    { icon: "pin", title: "Hotel pickup and return" },
+  ],
+  rules: "Not suitable for pregnant women, children under 12, or people under 150 cm. Animals are not allowed. Times can change with the weather. If they do, the guide gets in touch within 24 hours of the start.",
+  meeting: "B&B La Baita di Aritzo, Via Bigna e Mariccu 4, 08031 Aritzo NU",
+};
+
+export const detailsFor = (t: Tour): TourDetails => (t.id === "buggy-gennargentu" ? BUGGY_DETAILS : NO_DETAILS);
 
 /*
  * Stock photos for the tour page galleries (public/off-road/stock/), from Pexels
@@ -175,6 +232,7 @@ export type GalleryItem = { src: string; pos?: string; alt: string; credit?: { a
 
 /** Gallery: the tour's own photo first, then stock photos of the same kind of tour. */
 export function galleryFor(t: Tour): GalleryItem[] {
+  if (t.photos?.length) return t.photos.map((src) => ({ src, alt: t.name }));
   return [
     { src: t.img, pos: t.pos, alt: t.name },
     ...STOCK.map((p) => ({ src: p.src, alt: p.alt, credit: { author: p.author, url: p.url } })),

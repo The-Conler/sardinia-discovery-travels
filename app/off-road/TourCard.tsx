@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { HIcon } from "../hotels/icons";
 import { StockMark } from "../stock/StockLabel";
+import { useSiteLang } from "../siteLang";
 import { tourHref } from "./offRoadData";
 import type { Tour } from "./offRoadData";
 
@@ -52,13 +53,17 @@ export function useSavedTours() {
 const fact = (t: Tour, icon: string) => t.facts.find((item) => item.icon === icon)?.label;
 
 export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour: Tour; saved: boolean; onToggle: (id: string) => void; role?: string }) {
+  const it = useSiteLang() === "it";
+  const name = it && t.nameIt ? t.nameIt : t.name;
+  const text = it && t.textIt ? t.textIt : t.text;
   const href = tourHref(t);
   const distance = fact(t, "route");
   const level = fact(t, "mountain");
+  const people = fact(t, "users");
 
   return (
-    <article className="or-bcard" role={role} aria-label={t.name}>
-      <a className="or-bcard-open" href={href} aria-label={`Open ${t.name}`} />
+    <article className="or-bcard" role={role} aria-label={name}>
+      <a className="or-bcard-open" href={href} aria-label={`Open ${name}`} />
       <div className="or-bcard-photo">
         <img src={t.img} alt="" loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
         <StockMark src={t.img} />
@@ -71,13 +76,14 @@ export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour
           </button>
         </div>
         <div>
-          <h3>{t.name}</h3>
-          {t.text ? <p className="or-bcard-desc">{t.text}</p> : null}
+          <h3>{name}</h3>
+          {text ? <p className="or-bcard-desc">{text}</p> : null}
         </div>
-        {(t.length || distance) ? (
+        {(t.length || distance || people) ? (
           <div className="or-bcard-meta">
             {t.length ? <span><HIcon name="clock" size={18} />{t.length}</span> : <span />}
             {distance ? <span><HIcon name="route" size={18} />{distance}</span> : null}
+            {people ? <span><HIcon name="users" size={18} />{people}</span> : null}
           </div>
         ) : null}
         <div className="or-bcard-footer">
@@ -90,7 +96,7 @@ export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour
               </div>
             </div>
           ) : <span />}
-          <a className="or-bcard-go" href={`${href}#ask`} aria-label={`Ask about ${t.name}`}>
+          <a className="or-bcard-go" href={`${href}#ask`} aria-label={`Ask about ${name}`}>
             <HIcon name="arrowRight" size={18} />
           </a>
         </div>

@@ -10,6 +10,7 @@ import { HIcon } from "../hotels/icons";
 import { scrollToEl } from "../hotels/ui";
 import { detailsFor, galleryFor, otherTours } from "./offRoadData";
 import type { GalleryItem, Tour } from "./offRoadData";
+import { useSiteLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
@@ -54,6 +55,10 @@ function Ico({ name }: { name: string }) {
 }
 
 export function TourDetail({ tour: t }: { tour: Tour }) {
+  const it = useSiteLang() === "it";
+  const name = it && t.nameIt ? t.nameIt : t.name;
+  const text = it && t.textIt ? t.textIt : t.text;
+  const meta = it && t.metaIt ? t.metaIt : t.meta;
   const d = detailsFor(t);
   const gallery = galleryFor(t);
   const others = otherTours(t);
@@ -69,9 +74,9 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   const level = fact("mountain");
   const distance = fact("route");
   const stats = [
-    { icon: "car", label: "Type", value: t.meta },
+    { icon: "car", label: "Type", value: meta },
     level && { icon: "mountain", label: "Level", value: level },
-    { icon: "clock", label: "Duration", value: t.length },
+    t.length ? { icon: "clock", label: "Duration", value: t.length } : null,
     distance && { icon: "route", label: "Distance", value: distance },
   ].filter(Boolean) as { icon: string; label: string; value: string }[];
   const route = d.stops.length ? d.stops.map((x) => ({ icon: "pin", label: x.title, text: x.text })) : ROUTE_PLACEHOLDER.map((x) => ({ ...x, text: undefined as string | undefined }));
@@ -146,9 +151,9 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
               </button>
             </span>
           </div>
-          <h1>{t.name}</h1>
-          {t.text ? <p className="xd-sub">{t.text}</p> : null}
-          <p className="xd-meta"><span><HIcon name="car" size={17} />{t.meta}</span></p>
+          <h1>{name}</h1>
+          {text ? <p className="xd-sub">{text}</p> : null}
+          <p className="xd-meta"><span><HIcon name="car" size={17} />{meta}</span></p>
         </header>
 
         {shots.length ? (
@@ -173,17 +178,20 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
 
         <section className="xd-section">
           <h2>About this tour</h2>
-          {t.text ? <p>{t.text}</p> : null}
+          {text ? <p>{text}</p> : null}
         </section>
 
         <section className="xd-section">
           <h2>What you will see</h2>
-          <p>The full route and its stops are confirmed in our reply.</p>
+          {d.stops.length ? null : <p>The full route and its stops are confirmed in our reply.</p>}
           <div className="xd-simple-grid xd-tiles">
             {route.map((stop) => (
               <div className="xd-simple-item xd-tile" key={stop.label}>
                 <Ico name={stop.icon} />
-                <strong>{stop.label}</strong>
+                <div>
+                  <strong>{stop.label}</strong>
+                  {stop.text ? <p>{stop.text}</p> : null}
+                </div>
               </div>
             ))}
           </div>
@@ -210,11 +218,13 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
               <h3>Ages and driving licence</h3>
               <p>{d.rules ?? PENDING}</p>
             </div>
-            <div className="xd-card">
-              <Ico name="bag" />
-              <h3>What to bring</h3>
-              <p>{d.bring ?? PENDING}</p>
-            </div>
+            {d.bring || !d.stops.length ? (
+              <div className="xd-card">
+                <Ico name="bag" />
+                <h3>What to bring</h3>
+                <p>{d.bring ?? PENDING}</p>
+              </div>
+            ) : null}
             <div className="xd-card">
               <Ico name="pin" />
               <h3>Meeting point</h3>
@@ -223,7 +233,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
           </div>
         </section>
 
-        <p className="ort-credits">
+        {gallery.some((item) => item.credit) ? <p className="ort-credits">
           The first photo is from this tour. The others are stock photos of similar tours, from{" "}
           {gallery.filter((g) => g.credit).map((g, i, all) => (
             <span key={g.src}>
@@ -232,7 +242,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
             </span>
           ))}{" "}
           on Pexels.
-        </p>
+        </p> : null}
       </div>
 
       <div className="ht-page or-page ort-rest">
@@ -253,7 +263,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
 
       {mounted ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
-          <p><small>Duration</small><strong>{t.length}</strong></p>
+          {t.length ? <p><small>Duration</small><strong>{t.length}</strong></p> : <p><strong>{meta}</strong></p>}
           <button type="button" onClick={toAsk}>Ask about this tour <HIcon name="arrowRight" size={18} /></button>
         </div>,
         document.body,

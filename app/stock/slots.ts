@@ -164,6 +164,19 @@ const CLIENT_PHOTOS = new Set([
   "/boat-tours/luux/aperitif-2.jpg",
   "/boat-tours/luux/aperitif-3.jpg",
   "/boat-tours/luux/aperitif-4.jpg",
+  "/off-road/buggy/mountain.jpg",
+  "/off-road/buggy/plateau.jpg",
+  "/off-road/buggy/woods.jpg",
+  "/off-road/buggy/hill.jpg",
+  "/off-road/buggy/road.jpg",
+  "/off-road/buggy/lane.jpg",
+  "/off-road/buggy/line.jpg",
+  "/off-road/buggy/g1.jpg",
+  "/off-road/buggy/g2.jpg",
+  "/off-road/buggy/g3.jpg",
+  "/off-road/buggy/g4.jpg",
+  "/off-road/buggy/g5.jpg",
+  "/off-road/buggy/side.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
