@@ -179,6 +179,11 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/buggy/side.jpg",
   "/workshop/loom.jpg",
   "/shepherd-experiences/farm-tour.jpg",
+  "/escursioni/ebike-belvi.jpg",
+  "/escursioni/horse-belvi.jpg",
+  "/shepherd-experiences/nelca-picnic.jpg",
+  "/shepherd-experiences/nelca-lunch.jpg",
+  "/trekking/railway.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {

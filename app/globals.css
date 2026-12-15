@@ -1460,6 +1460,10 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   transition-delay: 360ms;
 }
 
+.dropdown-layer.is-open .experience-card:nth-child(10) {
+  transition-delay: 405ms;
+}
+
 .experience-card-image {
   position: absolute;
   inset: 0;

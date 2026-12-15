@@ -1,4 +1,5 @@
 import type { StyledCard } from "./data";
+import { ederaShepherd } from "./edera";
 
 const badge = { en: "Experience", it: "Esperienza" };
 const place = { en: "Torpè", it: "Torpè" };
@@ -172,4 +173,5 @@ export const SHEPHERD: StyledCard[] = [
       },
     ],
   },
+  ...ederaShepherd,
 ];
