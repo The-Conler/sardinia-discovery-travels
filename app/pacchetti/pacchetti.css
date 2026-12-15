@@ -2042,6 +2042,19 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-dayanswer .pkd-dayrest { margin-left: calc(var(--daycol) + 14 * var(--pu) + 16 * var(--pu)); margin-right: calc(8 * var(--pu)); }
   .pkd-days > li .pkd-elev--in { position: relative; z-index: 1; margin: calc(8 * var(--pu)) 0 calc(12 * var(--pu)); background: #161412; }
 }
+/* The sea section used to arrive as a flat grey band. Its top fade is the
+   same colour as the cards above, and the photo is already there, so the
+   two sections meet without a grey gap. */
+body:has(.pk-page) [data-footer-2] .scene {
+  background: #161412;
+}
+body:has(.pk-page) [data-footer-2] .fade {
+  background: #161412;
+}
+body:has(.pk-page) [data-footer-2] .film {
+  opacity: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pkd-open-media img { transition: none; }
   .pkd .hk-line, .pkd .hk-area, .pkd .hk-halo, .pkd .hk-summit { animation: none; transition: none; }
