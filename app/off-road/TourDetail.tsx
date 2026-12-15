@@ -61,6 +61,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   const [today, setToday] = useState("");
   const [shown, setShown] = useState<number | null>(null);
   const [copied, setCopied] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [barOn, setBarOn] = useState(false);
   const statsRef = useRef<HTMLUListElement>(null);
 
@@ -80,6 +81,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   useEffect(() => {
     const now = new Date();
     setToday(new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    setMounted(true);
   }, []);
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 700px)");
@@ -249,13 +251,13 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
         ) : null}
       </div>
 
-      {createPortal(
+      {mounted ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
           <p><small>Duration</small><strong>{t.length}</strong></p>
           <button type="button" onClick={toAsk}>Ask about this tour <HIcon name="arrowRight" size={18} /></button>
         </div>,
         document.body,
-      )}
+      ) : null}
 
       {shown !== null && <Lightbox items={gallery} index={shown} onIndex={setShown} onClose={() => setShown(null)} />}
     </div>
