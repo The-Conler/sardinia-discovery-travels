@@ -148,6 +148,22 @@ const CLIENT_PHOTOS = new Set([
   "/shepherd-experiences/tasting.jpg",
   "/shepherd-experiences/cheese.jpg",
   "/shepherd-experiences/dinner.jpg",
+  "/boat-tours/luux/baunei-1.jpg",
+  "/boat-tours/luux/baunei-2.jpg",
+  "/boat-tours/luux/baunei-3.jpg",
+  "/boat-tours/luux/baunei-4.jpg",
+  "/boat-tours/luux/baunei-5.jpg",
+  "/boat-tours/luux/baunei-6.jpg",
+  "/boat-tours/luux/baunei-7.jpg",
+  "/boat-tours/luux/baunei-8.jpg",
+  "/boat-tours/luux/baunei-9.jpg",
+  "/boat-tours/luux/baunei-10.jpg",
+  "/boat-tours/luux/baunei-11.jpg",
+  "/boat-tours/luux/baunei-12.jpg",
+  "/boat-tours/luux/aperitif-1.jpg",
+  "/boat-tours/luux/aperitif-2.jpg",
+  "/boat-tours/luux/aperitif-3.jpg",
+  "/boat-tours/luux/aperitif-4.jpg",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
