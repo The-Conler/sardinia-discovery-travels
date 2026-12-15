@@ -63,7 +63,7 @@ type Detail = {
   choices?: (Omit<Detail, "choices"> & { id: string; label: string })[];
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "bed" | "shower" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -88,8 +88,13 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "fuel") return <svg {...p}><line x1="3" x2="15" y1="22" y2="22" /><line x1="4" x2="14" y1="9" y2="9" /><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" /></svg>;
   if (name === "shield") return <svg {...p}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>;
   if (name === "ruler") return <svg {...p}><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /><path d="m14.5 12.5 2-2" /><path d="m11.5 9.5 2-2" /><path d="m8.5 6.5 2-2" /><path d="m17.5 15.5 2-2" /></svg>;
+  if (name === "width") return <svg {...p}><path d="M21 12H3" /><path d="m6 9-3 3 3 3" /><path d="m18 9 3 3-3 3" /></svg>;
   if (name === "bed") return <svg {...p}><path d="M2 4v16" /><path d="M2 8h18a2 2 0 0 1 2 2v10" /><path d="M2 17h20" /><path d="M6 8v9" /></svg>;
   if (name === "shower") return <svg {...p}><path d="M4 4h16" /><path d="M12 4v4" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /><path d="M8 16h.01" /><path d="M12 16h.01" /><path d="M16 16h.01" /><path d="M8 20h.01" /><path d="M12 20h.01" /><path d="M16 20h.01" /></svg>;
+  if (name === "bath") return <svg {...p}><path d="M4 12h16" /><path d="M6 12V6a2 2 0 0 1 2-2h1" /><path d="M4 12a8 8 0 0 0 16 0" /><path d="M8 20h8" /></svg>;
+  if (name === "speaker") return <svg {...p}><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a4 4 0 0 1 0 7" /><path d="M18 6a7.5 7.5 0 0 1 0 12" /></svg>;
+  if (name === "sun") return <svg {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.9 4.9 1.4 1.4" /><path d="m17.7 17.7 1.4 1.4" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m4.9 19.1 1.4-1.4" /><path d="m17.7 6.3 1.4-1.4" /></svg>;
+  if (name === "ladder") return <svg {...p}><path d="M8 3v18" /><path d="M16 3v18" /><path d="M8 8h8" /><path d="M8 13h8" /><path d="M8 18h8" /></svg>;
   if (name === "tag") return <svg {...p}><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>;
   if (name === "list") return <svg {...p}><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></svg>;
   if (name === "anchor") return <svg {...p}><path d="M12 22V8" /><path d="M5 12H2a10 10 0 0 0 20 0h-3" /><circle cx="12" cy="5" r="3" /></svg>;
@@ -146,6 +151,117 @@ function Photo({ shot, eager, sizes }: { shot: Shot; eager?: boolean; sizes: str
 
 function factValue(card: ExperienceCard, test: RegExp) {
   return card.body.facts.find((fact) => test.test(fact.label))?.value.trim() || "";
+}
+
+type BoatCell = { icon: IconName; value: string; label: string };
+
+function titleCase(value: string) {
+  return value.toLowerCase().replace(/\p{L}+/gu, (word) => word.charAt(0).toUpperCase() + word.slice(1));
+}
+
+function metres(raw: string) {
+  const match = raw.match(/(\d+(?:[.,]\d+)?)/);
+  return match ? `${match[1]} m` : "";
+}
+
+function boatModel(header: string) {
+  const lagoon = header.match(/lagoon(?:\s+(\d{2,4}))?/i);
+  if (lagoon) {
+    const after = header.slice((lagoon.index || 0) + lagoon[0].length);
+    if (lagoon[1] && /^\s*(?:metr|mt\b|m\b)/i.test(after)) return "Lagoon";
+    return lagoon[1] ? `Lagoon ${lagoon[1]}` : "Lagoon";
+  }
+  const named = header.match(/sun\s+odyssey\s+[\d.]+|bavaria\s+[\d.]+(?:\s+cruiser|\s+geco)?|beneteau\s+cyclades\s+[\d.]+|lomac\s+[\d.]+/i);
+  return named ? titleCase(named[0]) : "";
+}
+
+function boatSubtitle(header: string, it: boolean) {
+  const collectionMatch = header.match(/\b(premium|luxury|comfort|sport)\b/i);
+  const collection = collectionMatch ? titleCase(collectionMatch[1]) : "";
+  const model = boatModel(header);
+  if (model && /catamaran|catamarano/i.test(header)) {
+    const type = it ? "catamarano" : "catamaran";
+    return collection ? `${model} ${type} · ${collection}` : `${model} ${type}`;
+  }
+  if (model) return model;
+  if (collection && /a vela|sailing/i.test(header)) return it ? `Catamarano a vela · ${collection}` : `Sailing catamaran · ${collection}`;
+  return collection;
+}
+
+function boatPresentation(text: string, it: boolean, guestMax?: string) {
+  const raw = text.split("\n").map((line) => line.trim()).filter(Boolean);
+  const header = raw[0] && !/^[-•]/.test(raw[0]) ? raw[0] : "";
+  const bullets = raw.filter((line) => /^[-•]/.test(line)).map((line) => line.replace(/^[-•]\s*/, "").trim());
+  const prose = raw.filter((line, index) => index > 0 && !/^[-•]/.test(line)).join("\n");
+  const cells: BoatCell[] = [];
+  let length = "";
+  let width = "";
+  let guests = "";
+  let cabins = "";
+  let cabinsClosed = false;
+  let bathrooms = "";
+  let bathroomNote = "";
+    let shower: "" | "outdoor" | "plain" = "";
+    let dinghy = false;
+  let hifiForMusic = false;
+  let hifi = false;
+  const extras: BoatCell[] = [];
+  for (const line of bullets) {
+    const lengthMatch = line.match(/(?:lunghezza|length)\s*:?\s*(\d+(?:[.,]\d+)?)/i);
+    const widthMatch = line.match(/(?:larghezza|width|beam)\s*:?\s*(\d+(?:[.,]\d+)?)/i);
+    const capacityMatch = line.match(/(?:capienza massima|maximum capacity)\s*:?\s*(\d+)/i);
+    const cabinMatch = line.match(/(\d+)\s*(?:cabine|cabins)\b/i);
+    const bathMatch = line.match(/(\d+)\s*(?:bagni|bathrooms)\b/i);
+    if (lengthMatch) length = metres(lengthMatch[1]);
+    else if (widthMatch) width = metres(widthMatch[1]);
+    else if (capacityMatch) guests = capacityMatch[1];
+    else if (cabinMatch) {
+      cabins = cabinMatch[1];
+      cabinsClosed = /non disponibil|not available/i.test(line);
+    } else if (bathMatch) {
+      bathrooms = bathMatch[1];
+      const available = line.match(/only\s+(\d+)\s+(?:bathroom\s+)?available|solo\s+(\d+)\s+bagno\s+disponibile/i);
+      const count = available?.[1] || available?.[2] || "";
+      if (count) {
+        bathroomNote = it
+          ? `Durante l'escursione, ${count} ${count === "1" ? "bagno è disponibile" : "bagni sono disponibili"} per gli ospiti.`
+          : `During the excursion, ${count} bathroom${count === "1" ? " is" : "s are"} available to guests.`;
+      }
+    } else if (/doccia|shower/i.test(line)) shower = /esterna|outdoor/i.test(line) ? "outdoor" : "plain";
+    else if (/tender|dinghy/i.test(line)) dinghy = /fuoribordo|outboard/i.test(line);
+    else if (/hi-?\s*fi/i.test(line)) {
+      hifi = true;
+      hifiForMusic = /musica|music/i.test(line);
+    } else {
+      const icon: IconName = /prendisole|sunbath|tendalino|sunroof|sole/i.test(line) ? "sun"
+        : /scaletta|ladder/i.test(line) ? "ladder"
+          : /gavon|storage|bag/i.test(line) ? "bag"
+            : "anchor";
+      extras.push({ icon, value: line, label: "" });
+    }
+  }
+  if (!guests && guestMax) guests = guestMax;
+  if (length) cells.push({ icon: "ruler", value: length, label: it ? "Lunghezza" : "Length" });
+  if (width) cells.push({ icon: "width", value: width, label: it ? "Larghezza" : "Width" });
+  if (guests) cells.push({ icon: "users", value: guests, label: it ? "Ospiti max." : "Max. guests" });
+  if (cabins) cells.push({ icon: "bed", value: cabins, label: it ? "Cabine" : "Cabins" });
+  if (bathrooms) cells.push({ icon: "bath", value: bathrooms, label: it ? "Bagni a bordo" : "Bathrooms on board" });
+  if (shower === "outdoor") cells.push({ icon: "shower", value: it ? "Doccia esterna" : "Outdoor shower", label: it ? "In coperta" : "On deck" });
+  else if (shower) cells.push({ icon: "shower", value: it ? "Doccia" : "Shower", label: "" });
+  if (dinghy) cells.push({ icon: "boat", value: it ? "Tender" : "Dinghy", label: it ? "Con motore fuoribordo" : "With outboard motor" });
+  else if (bullets.some((line) => /tender|dinghy/i.test(line))) cells.push({ icon: "boat", value: it ? "Tender" : "Dinghy", label: "" });
+  if (hifi) {
+    cells.push({
+      icon: "speaker",
+      value: it ? "Impianto Hi-Fi" : "Hi-Fi system",
+      label: hifiForMusic ? (it ? "Per la musica" : "For music") : (it ? "Audio di bordo" : "Onboard audio"),
+    });
+  }
+  const notes = [
+    cabinsClosed ? (it ? "Le cabine non sono disponibili per i tour giornalieri." : "Cabins are not available for day trips.") : "",
+    bathroomNote,
+  ].filter(Boolean);
+  return { subtitle: header ? boatSubtitle(header, it) : "", cells: [...cells, ...extras], notes, prose };
 }
 
 export function BoatExperienceDetail({ slug }: { slug: string }) {
@@ -350,17 +466,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
   const inclusions = detail?.inclusions?.filter((item) => item.label) || card.body.included.map((label) => ({ icon: "anchor", label }));
   const dayPhoto = shots[2] || shots[0];
-  const boatTiles = (detail?.boatSpecs ?? []).flatMap((spec) => {
-    const label = spec.label || "";
-    const metres = label.match(/^(\d+(?:[.,]\d+)?)\s*(metres|metri)\b/i);
-    if (metres) return [{ icon: "ruler" as const, value: `${metres[1]} m`, label: t.length }];
-    const cabins = label.match(/^(\d+)\s*(cabins|cabine)\b/i);
-    if (cabins) return [{ icon: "bed" as const, value: cabins[1], label: t.cabins }];
-    if (/shower|doccia/i.test(label)) return [{ icon: "shower" as const, value: /outdoor|estern/i.test(label) ? (it ? "Esterna" : "Outdoor") : label, label: t.shower }];
-    return [];
-  });
   const guestMax = detail?.participants?.match(/\d+/g)?.at(-1);
-  if (guestMax) boatTiles.push({ icon: "users", value: guestMax, label: t.guests });
+  const boatFacts = boatPresentation(detail?.boatText || "", it, guestMax);
   const tasteBits = `${detail?.tasteText || ""} ${detail?.tasteMore || ""} ${detail?.includedLong || ""}`;
   const foodItems: { icon: IconName; title: string; text: string }[] = [];
   if (/aperitif|aperitivo/i.test(detail?.tasteText || "")) foodItems.push({ icon: "utensils", title: it ? "Aperitivo" : "Local aperitif", text: /local products|prodotti locali/i.test(detail?.tasteMore || "") ? (it ? "Prodotti locali" : "Local products") : "" });
@@ -570,32 +677,32 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       {(detail?.boatText || detail?.boatImage) ? (
         <section className="xd-section xd-boat">
           <h2>{boatType ? (it ? `Il tuo ${boatType.toLowerCase()}.` : `Your ${boatType.toLowerCase()}.`) : (detail.boatTitle || "")}</h2>
-          <div className="xd-split">
-            {detail.boatImage?.src ? (
-              <div className="xd-boat-photo">
-                <Photo shot={detail.boatImage} sizes="(max-width: 700px) 100vw, 40vw" />
-                {detail.boatImage.stock ? <StockLabel /> : null}
-              </div>
-            ) : null}
-            <div>
-              {detail.boatName ? <h3>{detail.boatName}</h3> : null}
-              {detail.boatText ? <p>{detail.boatText}</p> : null}
-              {boatTiles.length ? (
-                <div className="xd-boat-specs">
-                  {boatTiles.map((spec) => (
-                    <div key={spec.label}><Icon name={spec.icon} /><strong>{spec.value}</strong><span>{spec.label}</span></div>
-                  ))}
-                </div>
-              ) : null}
-              {detail.boatMore ? (
-                <article className="disclosure-item">
-                  <input className="disclosure-toggle" id={`xd-${slug}-boat`} type="checkbox" />
-                  <label className="disclosure-question" htmlFor={`xd-${slug}-boat`}>{t.more}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-                  <div className="disclosure-answer"><div className="disclosure-inner"><p>{detail.boatMore}</p></div></div>
-                </article>
-              ) : null}
+          {boatFacts.subtitle ? <p className="xd-boat-sub">{boatFacts.subtitle}</p> : null}
+          {detail.boatImage?.src ? (
+            <div className="xd-boat-photo">
+              <Photo shot={detail.boatImage} sizes="(max-width: 700px) 100vw, 40vw" />
+              {detail.boatImage.stock ? <StockLabel /> : null}
             </div>
-          </div>
+          ) : null}
+          {boatFacts.cells.length ? (
+            <div className="xd-boat-grid">
+              {boatFacts.cells.map((spec) => (
+                <div key={`${spec.icon}-${spec.value}`}>
+                  <Icon name={spec.icon} />
+                  <div><strong>{spec.value}</strong>{spec.label ? <span>{spec.label}</span> : null}</div>
+                </div>
+              ))}
+            </div>
+          ) : detail.boatText ? <p>{detail.boatText}</p> : null}
+          {boatFacts.notes.map((note) => <p className="xd-boat-note" key={note}><Icon name="info" />{note}</p>)}
+          {boatFacts.prose ? <p className="xd-boat-prose">{boatFacts.prose}</p> : null}
+          {detail.boatMore ? (
+            <article className="disclosure-item">
+              <input className="disclosure-toggle" id={`xd-${slug}-boat`} type="checkbox" />
+              <label className="disclosure-question" htmlFor={`xd-${slug}-boat`}>{t.more}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
+              <div className="disclosure-answer"><div className="disclosure-inner"><p>{detail.boatMore}</p></div></div>
+            </article>
+          ) : null}
         </section>
       ) : null}
 
