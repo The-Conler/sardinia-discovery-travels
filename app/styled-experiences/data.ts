@@ -5,7 +5,7 @@ import { ederaEscursioni } from "./edera";
 export type Copy = { en: string; it: string };
 
 export type StyledCard = {
-  group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences" | "workshop" | "trekking";
+  group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences" | "workshop";
   slug: string;
   title: Copy;
   badge: Copy;

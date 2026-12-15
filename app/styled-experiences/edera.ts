@@ -70,6 +70,45 @@ export const ederaEscursioni: StyledCard[] = [
       },
     ],
   },
+  {
+    group: "escursioni",
+    slug: "railway-trekking",
+    title: { en: "Light railway trekking", it: "Trekking leggero in ferrovia" },
+    badge: { en: "Excursion", it: "Escursione" },
+    text: {
+      en: "A light trek along the evocative route of the old Mandas–Arbatax railway, with an aperitif in the historic station. Walk among bridges, tunnels and wild landscapes. The route suits less experienced walkers and offers unique views of the mountains and the Flumendosa valley. Outings can be arranged with a local guide, or on your own. Available all year.",
+      it: "Trekking leggero lungo il suggestivo tracciato dell’antica ferrovia Mandas–Arbatax, con aperitivo nella storica stazione. Si cammina tra ponti, gallerie e paesaggi selvaggi. Il percorso, adatto anche a camminatori poco esperti, offre viste uniche sulle montagne e sulla valle del Flumendosa. Possibilità di organizzare uscite con guida locale o in autonomia. Disponibile tutto l’anno.",
+    },
+    image: "/escursioni/railway-trekking.jpg",
+    gallery: ["/escursioni/railway-trekking.jpg"],
+    duration: { en: "2 hours", it: "2 ore" },
+    place: belvi,
+    when: { en: "All year", it: "Tutto l’anno" },
+    blocks: [
+      {
+        title: { en: "The walk", it: "La camminata" },
+        lines: [
+          { en: "Along the old Mandas–Arbatax railway.", it: "Lungo l’antica ferrovia Mandas–Arbatax." },
+          { en: "Bridges, tunnels and wild landscapes.", it: "Ponti, gallerie e paesaggi selvaggi." },
+          { en: "Unique views of the mountains and the Flumendosa valley.", it: "Viste uniche sulle montagne e sulla valle del Flumendosa." },
+          { en: "Suitable for less experienced walkers.", it: "Adatto anche a camminatori poco esperti." },
+        ],
+      },
+      {
+        title: { en: "The stop", it: "La sosta" },
+        lines: [
+          { en: "An aperitif in the historic station.", it: "Aperitivo nella storica stazione." },
+        ],
+      },
+      {
+        title: { en: "Good to know", it: "Da sapere" },
+        lines: [
+          { en: "With a local guide, or on your own.", it: "Con guida locale, oppure in autonomia." },
+          { en: "Available all year.", it: "Disponibile tutto l’anno." },
+        ],
+      },
+    ],
+  },
 ];
 
 export const ederaShepherd: StyledCard[] = [
@@ -142,48 +181,6 @@ export const ederaShepherd: StyledCard[] = [
         lines: [
           { en: "In the heart of the Nelca chestnut wood.", it: "Nel cuore del castagneto di Nelca." },
           { en: "For groups of 10 or more.", it: "Per gruppi da 10 persone in su." },
-        ],
-      },
-    ],
-  },
-];
-
-export const TREKKING: StyledCard[] = [
-  {
-    group: "trekking",
-    slug: "railway-trekking",
-    title: { en: "Light railway trekking", it: "Trekking leggero in ferrovia" },
-    badge: { en: "Trekking", it: "Trekking" },
-    text: {
-      en: "A light trek along the evocative route of the old Mandas–Arbatax railway, with an aperitif in the historic station. Walk among bridges, tunnels and wild landscapes. The route suits less experienced walkers and offers unique views of the mountains and the Flumendosa valley. Outings can be arranged with a local guide, or on your own. Available all year.",
-      it: "Trekking leggero lungo il suggestivo tracciato dell’antica ferrovia Mandas–Arbatax, con aperitivo nella storica stazione. Si cammina tra ponti, gallerie e paesaggi selvaggi. Il percorso, adatto anche a camminatori poco esperti, offre viste uniche sulle montagne e sulla valle del Flumendosa. Possibilità di organizzare uscite con guida locale o in autonomia. Disponibile tutto l’anno.",
-    },
-    image: "/trekking/railway.jpg",
-    gallery: ["/trekking/railway.jpg"],
-    duration: { en: "2 hours", it: "2 ore" },
-    place: belvi,
-    when: { en: "All year", it: "Tutto l’anno" },
-    blocks: [
-      {
-        title: { en: "The walk", it: "La camminata" },
-        lines: [
-          { en: "Along the old Mandas–Arbatax railway.", it: "Lungo l’antica ferrovia Mandas–Arbatax." },
-          { en: "Bridges, tunnels and wild landscapes.", it: "Ponti, gallerie e paesaggi selvaggi." },
-          { en: "Unique views of the mountains and the Flumendosa valley.", it: "Viste uniche sulle montagne e sulla valle del Flumendosa." },
-          { en: "Suitable for less experienced walkers.", it: "Adatto anche a camminatori poco esperti." },
-        ],
-      },
-      {
-        title: { en: "The stop", it: "La sosta" },
-        lines: [
-          { en: "An aperitif in the historic station.", it: "Aperitivo nella storica stazione." },
-        ],
-      },
-      {
-        title: { en: "Good to know", it: "Da sapere" },
-        lines: [
-          { en: "With a local guide, or on your own.", it: "Con guida locale, oppure in autonomia." },
-          { en: "Available all year.", it: "Disponibile tutto l’anno." },
         ],
       },
     ],

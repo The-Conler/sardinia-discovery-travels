@@ -26,9 +26,7 @@ export function Detail({ card }: { card: StyledCard }) {
         ? { href: "/shepherd-experiences", en: "Shepherd experiences", it: "Esperienze del pastore" }
         : card.group === "workshop"
           ? { href: "/workshop", en: "Workshop", it: "Laboratorio" }
-          : card.group === "trekking"
-            ? { href: "/trekking", en: "Trekking", it: "Trekking" }
-            : { href: "/cooking-class", en: "Cooking class", it: "Corso di cucina" };
+          : { href: "/cooking-class", en: "Cooking class", it: "Corso di cucina" };
   const stats = [
     card.duration && { icon: "clock", label: it ? "Durata" : "Duration", value: t(card.duration, it) },
     card.people && { icon: "users", label: it ? "Partecipanti" : "Participants", value: t(card.people, it) },
