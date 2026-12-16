@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useSiteLang } from "../siteLang";
+import { useSiteLang, useStoredLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
 
 /**
@@ -155,8 +155,16 @@ function isBookable(date: Date, today: Date) {
   return probe >= start && date.getDay() !== 0;
 }
 
+const CONSENT = {
+  en: "I agree to the processing of my personal data to answer this request.",
+  it: "Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.",
+  nl: "Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.",
+} as const;
+
 export function ContactForm() {
+  const stored = useStoredLang();
   const t = COPY[useSiteLang()];
+  const consent = CONSENT[stored];
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [date, setDate] = useState<Date | null>(null);
@@ -193,7 +201,7 @@ export function ContactForm() {
   return (
     <div className="cf">
       <header className="cf-hero">
-        <img src="/contact/sunset-hero-1200.webp" alt="" />
+        <img src="/contact/sunset-hero-1200.webp" alt={t.title} />
         <StockMark src="/contact/sunset-hero-1200.webp" corner="right" />
         <div className="cf-hero-copy">
           <p className="cf-kicker">{t.kicker}</p>
@@ -304,7 +312,13 @@ export function ContactForm() {
               </div>
               <input type="hidden" name="contactVia" value={method} />
             </fieldset>
-            <button className="cf-send" type="submit">{t.send}<Icon name="chevron" /></button>
+            <div className="cf-send-block">
+              <label className="cf-consent">
+                <input type="checkbox" name="consent" required />
+                <span>{consent}</span>
+              </label>
+              <button className="cf-send" type="submit">{t.send}<Icon name="chevron" /></button>
+            </div>
           </div>
           <input type="hidden" name="date" value={date ? date.toISOString().slice(0, 10) : ""} />
           <input type="hidden" name="time" value={time} />

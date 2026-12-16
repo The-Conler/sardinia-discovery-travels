@@ -1056,7 +1056,7 @@ export function HomeView() {
                   height="1920"
                   src="images/la-pelosa.png"
                   className="home-about-img"
-                  alt=""
+                  alt="The perfect Sardinia experience"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
@@ -1125,7 +1125,7 @@ export function HomeView() {
               {serviceCards.map((card) =>
                 card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Escursioni" || card.title === "Cooking Classes" ? (
                   <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Escursioni" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
@@ -1136,7 +1136,7 @@ export function HomeView() {
                   </a>
                 ) : (
                   <article className="service-story-card" key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">

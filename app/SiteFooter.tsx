@@ -225,7 +225,7 @@ export function SiteFooter() {
           </nav>
           <div className="legal label">
             <a className="mark" href="/" aria-label="Sardinia Discovery Travels">
-              <img src="/sardinia-logo.png" alt="" />
+              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
             <div className="fine">
               <p>© 2026 Sardinia Discovery Travels</p>

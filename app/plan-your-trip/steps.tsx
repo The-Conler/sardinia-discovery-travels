@@ -7,6 +7,7 @@ import {
   LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label, type Lng,
 } from "./options";
 import { needsPhysicalLevel, type PlanState } from "./submit";
+import { useStoredLang } from "../siteLang";
 import { Calendar, Chip, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
 
 type Patch = (partial: Partial<PlanState>) => void;
@@ -821,8 +822,15 @@ const SLIDER_MIN = 250;
 const SLIDER_MAX = 30000;
 const SLIDER_STEP = 50;
 
+const CONSENT = {
+  en: "I agree to the processing of my personal data to answer this request.",
+  it: "Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.",
+  nl: "Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.",
+} as const;
+
 export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
+  const stored = useStoredLang();
   const [entry, setEntry] = useState<"slider" | "type">("slider");
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => {
@@ -923,10 +931,8 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               {CHANNELS.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={label(item, lang)} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })} />)}
             </div>
             <label className="py-check">
-              <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
-              <span>{it
-                ? <>Ho letto l'<em>informativa privacy</em> e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).</>
-                : <>I have read the <em>privacy notice</em> and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).</>}</span>
+              <input type="checkbox" required checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
+              <span>{CONSENT[stored]}</span>
             </label>
             <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
               { label: totalLabel, value: money(String(shown), lang) },

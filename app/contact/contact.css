@@ -173,6 +173,9 @@
 .cf-slots button{height:34px;border:0;border-radius:999px;background:#2c2a28;color:#f8f4ee;font:inherit;font-size:13px;cursor:pointer;padding:0 4px}
 .cf-slots button.is-on{background:#f4f1ec;color:#1f1d1c}
 .cf-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.cf-send-block{display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:none}
+.cf-consent{display:flex;align-items:flex-start;gap:12px;max-width:36rem;margin:0;color:rgba(248,244,238,.92);font-size:15px;line-height:1.45}
+.cf-consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#f4f1ec}
 .cf-send{display:inline-flex;align-items:center;gap:8px;flex:none;height:44px;padding:0 22px;border:0;border-radius:999px;background:#f4f1ec;color:#1f1d1c;font:inherit;font-size:15px;font-weight:650;cursor:pointer}
 .cf-side{display:flex;flex-direction:column;gap:14px}
 .cf-line{display:flex;align-items:flex-start;gap:12px;margin:0;font-size:14px;line-height:1.55;color:rgba(248,244,238,.82)}
