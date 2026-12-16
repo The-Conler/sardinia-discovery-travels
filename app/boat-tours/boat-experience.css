@@ -144,7 +144,17 @@
 .disclosure-inner > p, .disclosure-inner > .detail { padding: 0 0 18px 38px; color: #b7b3ac; font-size: 14px; margin: 0; }
 .xd-food-section .disclosure-inner > p, .xd-boat .disclosure-inner > p { padding-left: 0; }
 .disclosure-toggle:checked + .disclosure-question { padding-block-end: 8px; }
-.disclosure-toggle:checked + .disclosure-question .disclosure-icon { transform: rotate(-45deg); }
+.disclosure-toggle:checked + .disclosure-question .disclosure-icon { transform: none; }
+.disclosure-toggle:checked + .disclosure-question .disclosure-mark::after { opacity: 0; }
+.xd-desc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px 40px; padding: 4px 0 20px; color: #f5f2eb; }
+.disclosure-inner > .xd-desc { padding-left: 0; }
+.xd-desc h3 { margin: 0 0 16px; font-size: 18px; font-weight: 650; color: #f5f2eb; }
+.xd-hi { display: flex; align-items: flex-start; gap: 12px; margin-top: 16px; }
+.xd-hi svg { width: 22px; height: 22px; margin-top: 2px; }
+.xd-hi strong { display: block; font-size: 16px; font-weight: 650; line-height: 1.3; color: #f5f2eb; }
+.xd-hi span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: #b7b3ac; }
+.xd-desc p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; color: #d5d1ca; }
+@media (max-width: 650px) { .xd-desc { grid-template-columns: 1fr; gap: 22px; } }
 .disclosure-toggle:checked ~ .disclosure-answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion) var(--ease), visibility 0s; }
 .disclosure-toggle:checked ~ .disclosure-answer .disclosure-inner { opacity: 1; filter: blur(0); }
 @media (hover: hover) { .disclosure-item:hover .disclosure-mark { transform: rotate(90deg); } }

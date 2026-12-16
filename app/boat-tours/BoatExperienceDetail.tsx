@@ -63,7 +63,7 @@ type Detail = {
   choices?: (Omit<Detail, "choices"> & { id: string; label: string })[];
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "shirt" | "towel" | "hat" | "glasses" | "globe" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "swimmer" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "shirt" | "towel" | "hat" | "glasses" | "globe" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -82,6 +82,7 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "sailboat") return <svg {...p}><path d="M22 18H2a4 4 0 0 0 4 4h12a4 4 0 0 0 4-4Z" /><path d="M21 14 10 2 3 14h18Z" /><path d="M10 2v16" /></svg>;
   if (name === "ship-wheel") return <svg {...p}><circle cx="12" cy="12" r="8" /><path d="M12 2v7.5" /><path d="m19 5-5.23 5.23" /><path d="M22 12h-7.5" /><path d="m19 19-5.23-5.23" /><path d="M12 14.5V22" /><path d="M4.77 19 10 13.77" /><path d="M2 12h7.5" /><path d="M4.77 5 10 10.23" /></svg>;
   if (name === "fish") return <svg {...p}><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /><path d="M18 12v.5" /><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /><path d="m7 10.67.01.66C7 13.99 5.58 16.03 2.73 16.5c-1-1.5-1-5 .23-6.5-1.24-1.5-1.24-5-.23-6.5C5.58 5.97 7 8 7 10.67" /></svg>;
+  if (name === "swimmer") return <svg {...p}><circle cx="16" cy="6" r="2" /><path d="M4 15c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" /><path d="M4 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" /><path d="M6 12l3-3 2 2 4-4" /></svg>;
   if (name === "utensils") return <svg {...p}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>;
   if (name === "wine") return <svg {...p}><path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg>;
   if (name === "trees") return <svg {...p}><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 4.7-2.4" /><path d="M7 16v6" /><path d="M13 19v3" /><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.6L13 3l-1.4 1.5" /></svg>;
@@ -212,6 +213,47 @@ function bringParts(text: string) {
     items.push({ icon: bringIcon(line), label: line });
   }
   return { items, notes };
+}
+
+function highlightIcon(text: string): IconName {
+  const value = text.toLowerCase();
+  if (/aperitif|aperitivo|lunch|pranzo|pasta|flavor|flavour|sapori/.test(value)) return "utensils";
+  if (/swim|snorkel|bagno|nuot/.test(value)) return "swimmer";
+  if (/dolphin|delfin/.test(value)) return "fish";
+  if (/sail|catamaran|catamarano|boat|gommone|vela|navig|rib\b/.test(value)) return "sailboat";
+  return "anchor";
+}
+
+function highlightRow(line: string) {
+  const split = line.split(/\s*:\s*/);
+  if (split.length > 1 && split[0].length > 0 && split[0].length < 90) {
+    return { title: split[0], line: split.slice(1).join(": ") };
+  }
+  return { title: line, line: "" };
+}
+
+function experienceLayout(text: string, it: boolean) {
+  const normalized = text.replace(/\r/g, "").trim();
+  const parts = normalized.split(/\n\s*(?:Description|Descrizione)\s*\n/i);
+  const highlightBlock = parts.length > 1 ? parts[0] : "";
+  const descriptionBlock = parts.length > 1 ? parts.slice(1).join("\n\n") : normalized;
+  const heading = highlightBlock.match(/^\s*(Highlights|Da non perdere|Cosa faremo)\b/i)?.[1] || "";
+  const highlights = highlightBlock
+    .replace(/^\s*(Highlights|Da non perdere|Cosa faremo)\s*/i, "")
+    .split(/\n+/)
+    .map((line) => line.replace(/^[-•]\s*/, "").trim())
+    .filter((line) => line && line !== "-")
+    .map((line) => ({ ...highlightRow(line), icon: highlightIcon(line) }));
+  const paragraphs = descriptionBlock
+    .split(/\n\s*\n/)
+    .map((part) => part.replace(/\s*\n\s*/g, " ").trim())
+    .filter((part) => part && !/^(Highlights|Da non perdere|Cosa faremo)$/i.test(part));
+  return {
+    leftTitle: heading || (it ? "Da non perdere" : "Highlights"),
+    rightTitle: it ? "La giornata a bordo" : "Your day on board",
+    highlights,
+    paragraphs,
+  };
 }
 
 function knowIcon(label: string): IconName {
@@ -569,7 +611,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const foodTitle = lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch");
   const foodLead = lunchStep?.text || "";
   const dietNote = [detail?.tasteDiet, detail?.tasteLimit].filter(Boolean).join(" ");
-  const fullDescription = [detail?.intro, detail?.introMore || card.body.lead].filter(Boolean).join("\n\n");
+  const descriptionSource = [detail?.intro, detail?.introMore].filter(Boolean).join("\n\n") || card.body.lead || "";
+  const experience = experienceLayout(descriptionSource, it);
   const toggleFav = () => {
     if (!id) return;
     setFavs((current) => {
@@ -824,11 +867,29 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           ) : null}
         </div>
         <div className="xd-accordion">
-          {fullDescription ? (
+          {experience.highlights.length || experience.paragraphs.length ? (
             <article className="disclosure-item">
               <input className="disclosure-toggle" id={`xd-${slug}-desc`} type="checkbox" />
               <label className="disclosure-question" htmlFor={`xd-${slug}-desc`}><Icon name="info" />{t.full}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><p>{fullDescription}</p></div></div>
+              <div className="disclosure-answer"><div className="disclosure-inner"><div className="xd-desc">
+                {experience.highlights.length ? (
+                  <div>
+                    <h3>{experience.leftTitle}</h3>
+                    {experience.highlights.map((item) => (
+                      <div className="xd-hi" key={item.title}>
+                        <Icon name={item.icon} />
+                        <div><strong>{item.title}</strong>{item.line ? <span>{item.line}</span> : null}</div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {experience.paragraphs.length ? (
+                  <div>
+                    <h3>{experience.rightTitle}</h3>
+                    {experience.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+                  </div>
+                ) : null}
+              </div></div></div>
             </article>
           ) : null}
           {detail?.reviewsEmpty || !detail?.sourceUrl ? (
