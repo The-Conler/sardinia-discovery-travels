@@ -125,7 +125,7 @@ export function SiteFooter() {
 
       track(ScrollTrigger.create({
         trigger: scene,
-        start: "top 35%",
+        start: "top bottom",
         onEnter: () => scene.classList.add("is-lit"),
         onEnterBack: () => scene.classList.add("is-lit"),
         onLeaveBack: () => scene.classList.remove("is-lit"),
