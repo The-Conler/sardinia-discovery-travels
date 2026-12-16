@@ -202,23 +202,18 @@ export function BlueZoneView() {
       };
       fit();
       const ctx = gsap.context(() => {
-        const rel = () => siteZoom();
-        const amount = () => {
-          fit();
-          return Math.max(0, (panels().length - 1) * (story.clientWidth / rel()));
-        };
-        gsap.to(track, {
-          x: () => -amount(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: story,
-            start: "top top",
-            end: () => "+=" + amount() * rel(),
-            pin: true,
-            scrub: 0.6,
-            snap: { snapTo: 1, duration: 0.4, delay: 0.05 },
-            anticipatePin: 0,
-            invalidateOnRefresh: true,
+        const ScrollTrigger = (window as unknown as { ScrollTrigger: { create: (vars: Record<string, unknown>) => { kill: () => void } } }).ScrollTrigger;
+        ScrollTrigger.create({
+          trigger: story,
+          start: "top top",
+          end: () => "+=" + window.innerHeight * 2,
+          pin: true,
+          anticipatePin: 0,
+          invalidateOnRefresh: true,
+          onUpdate: (self: { progress: number }) => {
+            fit();
+            const width = story.clientWidth / siteZoom();
+            gsap.set(track, { x: self.progress < 0.5 ? 0 : -width });
           },
         });
       }, story);
