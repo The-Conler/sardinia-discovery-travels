@@ -63,7 +63,7 @@ const experienceItems = [
   { title: "Kayak", titleIt: "Kayak", description: "Kayak in Sardinia, naturally spectacular.", descriptionIt: "Kayak in Sardegna, naturalmente spettacolare.", href: "/kayak", image: "/kayak/tepilora-1.jpg" },
   { title: "Shepherd experiences", titleIt: "Esperienze del pastore", description: "Close your eyes and open your mind.", descriptionIt: "Chiudi gli occhi e apri la mente.", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.jpg" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.jpg" },
-  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", image: "/experiences/boat-tour.webp" },
+  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
   {
     title: "Private transfer",
     titleIt: "Trasferimento privato",

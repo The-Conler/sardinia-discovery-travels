@@ -6,7 +6,6 @@ import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { useSiteLang } from "../siteLang";
-import { BoatLocations } from "./BoatLocations";
 import { BoatCatalogue, type BoatSearch } from "./BoatCatalogue";
 import { BoatTypes } from "./BoatTypes";
 import { BoatMosaic } from "./BoatMosaic";
@@ -149,8 +148,6 @@ export default function BoatToursPage() {
                 mix of nature, history, and indulgence.
               </p>
             </section>
-
-            <BoatLocations />
 
             <BoatTypes />
 
