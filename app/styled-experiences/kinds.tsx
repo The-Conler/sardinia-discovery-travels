@@ -40,6 +40,17 @@ export const ESCURSIONI_KINDS: Record<string, TrekKind[]> = {
   "monteleone-roccadoria-via-ferrata-della-regina": ["walking"],
   "supramonte-oliena-via-ferrata-di-pentumas": ["walking"],
   "tavolara-via-degli-angeli": ["walking"],
+  "authentic-barbagia-tour": ["car", "walking"],
+  "gallura-vermentino-costa-smeralda-tour": ["car"],
+  "capo-comino-hike-snorkel-tour": ["walking"],
+  "siniscola-sunset-hike-food-wine-tasting-tour": ["walking"],
+  "hidden-baronia-tour": ["car"],
+  "gorropu-canyon-hiking-tour": ["walking"],
+  "tiscali-lainattu-valley-hiking-tour": ["walking"],
+  "best-beaches-baronia-tour": ["car", "walking"],
+  "baronia-off-beaten-track-tour": ["car", "walking"],
+  "posada-free-walking-tour": ["walking"],
+  "cammino-100-torri-la-via-degli-angeli": ["walking"],
 };
 
 export const KIND_LABEL: Record<TrekKind, { en: string; it: string }> = {

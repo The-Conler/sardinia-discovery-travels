@@ -6,10 +6,11 @@ import { SiteFooter } from "../../SiteFooter";
 import { FloatingActions } from "../../FloatingActions";
 import { Detail } from "../../styled-experiences/Detail";
 import { nadirWine } from "../../styled-experiences/nadir";
+import { slowFood } from "../../styled-experiences/slow";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const CARDS = [nadirWine];
+const CARDS = [nadirWine, ...slowFood];
 
 export const dynamic = "force-static";
 

@@ -2,6 +2,7 @@ import { calaLuna, gorropu, saNurre, supramonte, tiscali } from "./beranu";
 import { grottaSuHoda, tiscaliVillage } from "./dorgali";
 import { ederaEscursioni } from "./edera";
 import { exploringEscursioni } from "./exploring";
+import { slowCooking, slowEscursioni } from "./slow";
 import { nadirEscursioni } from "./nadir";
 
 export type Copy = { en: string; it: string };
@@ -76,6 +77,7 @@ export const ESCURSIONI: StyledCard[] = [
   ...ederaEscursioni,
   ...nadirEscursioni,
   ...exploringEscursioni,
+  ...slowEscursioni,
 ];
 
 const cookingBadge: Copy = { en: "Cooking class", it: "Corso di cucina" };
@@ -142,6 +144,7 @@ export const COOKING: StyledCard[] = [
     people: { en: "Min 2, max 12", it: "Min: 2 / Max: 12" },
     blocks: [],
   },
+  ...slowCooking,
 ];
 
 export const catalogues = {
