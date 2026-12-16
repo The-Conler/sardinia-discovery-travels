@@ -76,13 +76,13 @@
   text-align: center;
 }
 [data-footer-2] .callout h2 {
-  max-width: 16em;
+  max-width: 100%;
   margin: 0;
-  font-size: var(--section-title-size);
+  font-size: min(var(--section-title-size), 48px);
   font-weight: 520;
   line-height: var(--section-title-line-height);
   letter-spacing: 0;
-  text-wrap: balance;
+  text-wrap: wrap;
   transition: color var(--lit-duration) var(--ease-out-quad);
 }
 [data-footer-2] .cta {

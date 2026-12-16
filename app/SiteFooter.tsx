@@ -35,7 +35,7 @@ export function SiteFooter() {
   const plan = it ? "Pianifica il viaggio" : "Plan your trip";
   const line = it
     ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
-    : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.";
+    : <>Tailor-made Sardinia<br />journeys, private discoveries, and island moments<br />shaped around your rhythm.</>;
   const explore = [
     { href: "/", label: it ? "Esplora" : "Explore" },
     { href: "/#experiences", label: it ? "Esperienze" : "Experiences" },
