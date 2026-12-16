@@ -274,6 +274,16 @@ export function BoatTypes() {
         const heading = headings[open]?.[it ? 1 : 0] || title;
         const pick = (nextBoat: number) => { setBoatAt(nextBoat); setShotAt(0); setExpanded(false); };
         const stepShot = (delta: number) => setShotAt((photos.length + shot + delta) % photos.length);
+        const viewExperiences = () => {
+          const type = open === "Yacht" ? "Motorboat" : open;
+          window.dispatchEvent(new CustomEvent("sdt-boat-type", { detail: type }));
+          setOpen(null);
+          const catalogue = document.getElementById("catalogue");
+          if (!catalogue) return;
+          const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+          if (smoother) smoother.scrollTo(catalogue, true, "top 120px");
+          else catalogue.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
         return (
         <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={heading} onClick={() => setOpen(null)}>
           <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
@@ -313,6 +323,9 @@ export function BoatTypes() {
                     </button>
                   ))}
                 </div>
+                <button type="button" className="bf-experiences" onClick={viewExperiences}>
+                  {it ? `Vedi le esperienze con ${boat.name}` : `View experiences with ${boat.name}`}
+                </button>
               </div>
             ) : null}
           </div>
