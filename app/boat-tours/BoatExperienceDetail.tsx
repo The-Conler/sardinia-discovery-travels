@@ -63,7 +63,7 @@ type Detail = {
   choices?: (Omit<Detail, "choices"> & { id: string; label: string })[];
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "shirt" | "towel" | "hat" | "glasses" | "globe" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -95,6 +95,11 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "speaker") return <svg {...p}><path d="M11 5 6 9H3v6h3l5 4V5Z" /><path d="M15.5 8.5a4 4 0 0 1 0 7" /><path d="M18 6a7.5 7.5 0 0 1 0 12" /></svg>;
   if (name === "sun") return <svg {...p}><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.9 4.9 1.4 1.4" /><path d="m17.7 17.7 1.4 1.4" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m4.9 19.1 1.4-1.4" /><path d="m17.7 6.3 1.4-1.4" /></svg>;
   if (name === "ladder") return <svg {...p}><path d="M8 3v18" /><path d="M16 3v18" /><path d="M8 8h8" /><path d="M8 13h8" /><path d="M8 18h8" /></svg>;
+  if (name === "shirt") return <svg {...p}><path d="M16 4 20 8v2h-3v10H7V10H4V8l4-4" /><path d="M8 4a4 4 0 0 0 8 0" /></svg>;
+  if (name === "towel") return <svg {...p}><path d="M4 7h16v11H4z" /><path d="M4 11h16" /><path d="M8 7V5h8v2" /></svg>;
+  if (name === "hat") return <svg {...p}><path d="M4 15a8 8 0 0 1 16 0" /><path d="M2 15h20" /><path d="M12 5v2" /></svg>;
+  if (name === "glasses") return <svg {...p}><circle cx="6" cy="14" r="3.5" /><circle cx="18" cy="14" r="3.5" /><path d="M9.5 14h5" /><path d="M2.5 14 4 9" /><path d="M21.5 14 20 9" /></svg>;
+  if (name === "globe") return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a14 14 0 0 1 0 20" /><path d="M12 2a14 14 0 0 0 0 20" /></svg>;
   if (name === "tag") return <svg {...p}><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /></svg>;
   if (name === "list") return <svg {...p}><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></svg>;
   if (name === "anchor") return <svg {...p}><path d="M12 22V8" /><path d="M5 12H2a10 10 0 0 0 20 0h-3" /><circle cx="12" cy="5" r="3" /></svg>;
@@ -151,6 +156,69 @@ function Photo({ shot, eager, sizes }: { shot: Shot; eager?: boolean; sizes: str
 
 function factValue(card: ExperienceCard, test: RegExp) {
   return card.body.facts.find((fact) => test.test(fact.label))?.value.trim() || "";
+}
+
+function splitMeeting(address: string) {
+  const cleaned = address.trim();
+  const piped = cleaned.split(/\s*\|\s*/).filter(Boolean);
+  if (piped.length > 1) {
+    return { place: piped[0], lines: piped.slice(1).join(", ").split(/\s*,\s*/).filter(Boolean) };
+  }
+  const bits = cleaned.split(/\s*,\s*/).filter(Boolean);
+  if (bits.length > 1) return { place: bits[0], lines: bits.slice(1) };
+  return { place: cleaned, lines: [] as string[] };
+}
+
+function clockText(value: string) {
+  return value.replace(/^Meeting time:\s*|^Orario di ritrovo:\s*/i, "").trim();
+}
+
+function bringIcon(label: string): IconName {
+  const text = label.toLowerCase();
+  if (/sunglass|occhiali/.test(text)) return "glasses";
+  if (/hat|copricapo|headgear|cappell/.test(text)) return "hat";
+  if (/sunscreen|crema|solar|spf|sun\b/.test(text)) return "sun";
+  if (/cloth|abbigliament|beachwear|\bwear\b/.test(text)) return "shirt";
+  if (/towel|telo|teli/.test(text)) return "towel";
+  return "bag";
+}
+
+function isWarning(line: string) {
+  return /attention|attenzione|not included|non sono inclusi|non è incluso|non inclusi|non è consentito|not permitted|olio solare|tanning oil/i.test(line);
+}
+
+function bringParts(text: string) {
+  const lines = text.split(/\n+/).map((line) => line.replace(/^[-•]\s*/, "").trim()).filter(Boolean);
+  const items: { icon: IconName; label: string }[] = [];
+  const notes: string[] = [];
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index];
+    const next = lines[index + 1] || "";
+    if (isWarning(line) && !/^[^(]+\([^)]+\)$/.test(line)) {
+      notes.push(line.replace(/^ATTENTION:\s*|^ATTENZIONE:\s*/i, ""));
+      continue;
+    }
+    if (/teli\s+mare|beach towels?/i.test(line) && isWarning(next)) {
+      notes.push(`${line}. ${next.replace(/^ATTENTION:\s*|^ATTENZIONE:\s*/i, "")}`);
+      index += 1;
+      continue;
+    }
+    const aside = line.match(/^(.*?)\s*\((.+)\)\s*$/);
+    if (aside && isWarning(aside[2])) {
+      items.push({ icon: bringIcon(aside[1]), label: aside[1].trim() });
+      notes.push(aside[2].replace(/\.$/, ""));
+      continue;
+    }
+    items.push({ icon: bringIcon(line), label: line });
+  }
+  return { items, notes };
+}
+
+function knowIcon(label: string): IconName {
+  const text = label.toLowerCase();
+  if (/stagion|season/.test(text)) return "calendar";
+  if (/participant|partecipant|recommended|consigliat|age|et[aà]/.test(text)) return "users";
+  return "info";
 }
 
 type BoatCell = { icon: IconName; value: string; label: string };
@@ -487,7 +555,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   if (finishParts.length) foodItems.push({ icon: "utensils", title: it ? "Per finire" : "To finish", text: finishParts.join(", ") });
   const lunchStep = detail?.programme?.find((step) => /aperitivo|lunch|pranzo/i.test(step.title || ""));
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
+  const languagePills = languages.split(/[|/·,]/).map((item) => item.trim()).filter(Boolean);
   const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
+  const meetingRaw = detail?.meetingAddress || factValue(card, /meeting|incontro/i);
+  const meeting = meetingRaw ? splitMeeting(meetingRaw) : null;
+  const clock = detail?.meetingTime ? clockText(detail.meetingTime) : "";
+  const bring = bringParts(detail?.bring || factValue(card, /bring|portare/i));
   const priceCols = [
     { key: "adult" as const, label: it ? "Adulto" : "Adult", show: !!detail?.rates?.some((row) => row.adult != null) },
     { key: "reduced" as const, label: it ? "Ridotto" : "Reduced", show: !!detail?.rates?.some((row) => row.reduced != null) },
@@ -709,34 +782,50 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       <section className="xd-section">
         <h2>{t.before}</h2>
         <div className="xd-practical">
-          {(detail?.meetingAddress || factValue(card, /meeting|incontro/i)) ? (
-            <div className="xd-card">
-              <Icon name="map-pin" />
-              <h3>{it ? "Punto d'incontro" : "Meeting point"}</h3>
-              <p>{detail?.meetingAddress || factValue(card, /meeting|incontro/i)}{detail?.meetingTime ? <><br />{detail.meetingTime.replace(/^Meeting time:\s*|^Orario di incontro:\s*/i, "")}</> : null}</p>
+          {meeting ? (
+            <div className="xd-card xd-go">
+              <div className="xd-go-head">
+                <Icon name="map-pin" />
+                <h3>{it ? "Punto d'incontro" : "Meeting point"}</h3>
+                {clock && clock.length <= 18 ? <span className="xd-go-time"><Icon name="clock" />{clock}</span> : null}
+              </div>
+              <p className="xd-go-place">{meeting.place}</p>
+              {meeting.lines.length ? <p className="xd-go-lines">{meeting.lines.join("\n")}</p> : null}
+              {clock && clock.length > 18 ? <p className="xd-go-lines">{clock}</p> : null}
               {detail?.meetingQuery ? <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
               {detail?.meetingQuery ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directionsGo}</a> : null}
             </div>
           ) : null}
-          {(detail?.bring || factValue(card, /bring|portare/i)) ? (
-            <div className="xd-card">
-              <Icon name="bag" />
-              <h3>{t.bringTitle}</h3>
-              <p>{detail?.bring || factValue(card, /bring|portare/i)}</p>
+          {bring.items.length || bring.notes.length ? (
+            <div className="xd-card xd-go">
+              <div className="xd-go-head">
+                <Icon name="bag" />
+                <h3>{t.bringTitle}</h3>
+              </div>
+              {bring.items.map((item) => (
+                <p className="xd-go-row" key={item.label}><Icon name={item.icon} />{item.label}</p>
+              ))}
+              {bring.notes.length ? <p className="xd-go-note"><Icon name="info" />{bring.notes.join("\n")}</p> : null}
             </div>
           ) : null}
-          {languages ? (
-            <div className="xd-card">
-              <Icon name="info" />
-              <h3>{t.languages}</h3>
-              <p>{languages}</p>
+          {languagePills.length ? (
+            <div className="xd-card xd-go">
+              <div className="xd-go-head">
+                <Icon name="globe" />
+                <h3>{t.languages}</h3>
+              </div>
+              <div className="xd-pills">{languagePills.map((item) => <span key={item}>{item}</span>)}</div>
             </div>
           ) : null}
           {goodToKnow.length ? (
-            <div className="xd-card">
-              <Icon name="info" />
-              <h3>{t.know}</h3>
-              {goodToKnow.map((row) => <p key={row.label}>{row.value}</p>)}
+            <div className="xd-card xd-go">
+              <div className="xd-go-head">
+                <Icon name="info" />
+                <h3>{t.know}</h3>
+              </div>
+              {goodToKnow.map((row) => (
+                <p className="xd-go-row" key={row.label}><Icon name={knowIcon(row.label)} />{row.value}</p>
+              ))}
             </div>
           ) : null}
         </div>

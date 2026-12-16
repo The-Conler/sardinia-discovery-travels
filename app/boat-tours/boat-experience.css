@@ -97,11 +97,27 @@
 .xd-boat-specs svg { width: 20px; height: 20px; grid-row: span 2; }
 .xd-boat-specs strong { font-size: 17px; font-weight: 600; color: #f5f2eb; }
 .xd-boat-specs span { color: #b7b3ac; font-size: 12px; }
-.xd-practical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.xd-practical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; align-items: start; }
 .xd-card { background: #292724; border-radius: 14px; padding: 24px; }
 .xd-card h3 { margin-top: 12px; }
 .xd-card p { font-size: 16px; margin-top: 8px; }
 .xd-card a { color: #a4c9c8; display: inline-block; margin-top: 12px; }
+.xd-go { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
+.xd-go-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.xd-go-head h3 { margin: 0; font-size: 18px; line-height: 1.2; }
+.xd-go-head > svg { width: 20px; height: 20px; }
+.xd-go-time { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex: none; border-radius: 999px; background: #34322f; padding: 4px 10px; color: #f5f2eb; font-size: 14px; line-height: 1; }
+.xd-go-time svg { width: 14px; height: 14px; }
+.xd-go .xd-go-place { margin: 2px 0 0; font-size: 16px; font-weight: 650; color: #f5f2eb; }
+.xd-go .xd-go-lines { margin: 0; font-size: 15px; line-height: 1.35; color: #d5d1ca; }
+.xd-go .xd-go-row { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 16px; line-height: 1.35; color: #f5f2eb; }
+.xd-go .xd-go-row svg { width: 18px; height: 18px; margin-top: 1px; }
+.xd-go .xd-go-note { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; border-radius: 12px; background: #201e1c; padding: 10px 12px; font-size: 15px; line-height: 1.4; color: #d5d1ca; }
+.xd-go .xd-go-note svg { width: 16px; height: 16px; margin-top: 2px; }
+.xd-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.xd-pills span { border-radius: 10px; background: #34322f; padding: 8px 14px; font-size: 15px; line-height: 1.2; color: #f5f2eb; }
+.xd-go .xd-map { height: 148px; margin: 2px 0 0; }
+.xd-go a { margin-top: 2px; font-size: 15px; }
 .xd-accordion { margin-top: 24px; }
 .xd-table-wrap { overflow: auto; }
 .xd table { width: 100%; border-collapse: collapse; font-size: 13px; }
