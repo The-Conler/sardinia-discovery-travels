@@ -684,7 +684,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const lunch = detail?.tasteText ? lunchPresentation(detail.tasteText, detail.tasteDiet || "", detail.includedLong || "", it) : null;
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
   const languagePills = languages.split(/[|/·,]/).map((item) => item.trim()).filter(Boolean);
-  const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
+  const goodToKnow = (detail?.useful ?? []).filter((row) => !/language|lingue/i.test(row.label || "") && /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
   const meetingRaw = detail?.meetingAddress || factValue(card, /meeting|incontro/i);
   const meeting = meetingRaw ? splitMeeting(meetingRaw) : null;
   const clock = detail?.meetingTime ? clockText(detail.meetingTime) : "";
@@ -761,11 +761,32 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     <div className={preview ? "xd xd-preview" : "xd"}>
       <header id="xd-overview">
         <div className="xd-head">
-          <a className="xd-back" href="/boat-tours"><Icon name="arrow-left" size={18} />{t.back}</a>
+          {preview ? (
+            <a className="button-02 button-02--dark xd-back" href="/boat-tours">
+              <span className="inner"><Icon name="arrow-left" size={18} />{t.back}</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
+            </a>
+          ) : (
+            <a className="xd-back" href="/boat-tours"><Icon name="arrow-left" size={18} />{t.back}</a>
+          )}
           <span className="xd-tools">
-            <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" />{preview ? <span>{it ? "Salva" : "Save"}</span> : null}</button>
+            {preview ? (
+              <button type="button" className="button-02 button-02--dark" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}>
+                <span className="inner"><Icon name="heart" />{it ? "Salva" : "Save"}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </button>
+            ) : (
+              <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" /></button>
+            )}
             {preview ? null : <button type="button" aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>}
-            <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" />{preview ? <span>{copied ? t.copied : (it ? "Condividi" : "Share")}</span> : null}</button>
+            {preview ? (
+              <button type="button" className="button-02 button-02--dark" aria-label={copied ? t.copied : t.share} onClick={share}>
+                <span className="inner"><Icon name="share" />{copied ? t.copied : (it ? "Condividi" : "Share")}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </button>
+            ) : (
+              <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" /></button>
+            )}
           </span>
         </div>
         {preview && (boatType || collection) ? <p className="xd-kicker">{[boatType, collection].filter(Boolean).join(" · ")}</p> : null}
@@ -801,7 +822,16 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               {shot.stock ? <StockLabel /> : null}
             </button>
           ))}
-          {lightShots.length > 1 ? <button type="button" className="xd-view" onClick={() => setLight(0)}>{preview ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg> : null}{preview ? (it ? "Vedi tutte le foto" : "View all photos") : t.view}</button> : null}
+          {lightShots.length > 1 ? (
+            preview ? (
+              <button type="button" className="xd-view button-02" onClick={() => setLight(0)}>
+                <span className="inner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>{it ? "Vedi tutte le foto" : "View all photos"}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </button>
+            ) : (
+              <button type="button" className="xd-view" onClick={() => setLight(0)}>{t.view}</button>
+            )
+          ) : null}
         </div>
       ) : null}
 
@@ -818,12 +848,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               <button type="button" key={target} className={index === 0 ? "is-on" : ""} onClick={() => jumpTo(target)}>{label}</button>
             ))}
           </div>
-          {detail?.fromPrice ? (
-            <div className="xd-price-row">
-              <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
-              <button type="button" onClick={() => setBook(true)}>{t.check} →</button>
-            </div>
-          ) : null}
         </>
       ) : null}
 
@@ -933,13 +957,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           ) : detail.boatText ? <p>{detail.boatText}</p> : null}
           {boatFacts.notes.map((note) => <p className="xd-boat-note" key={note}><Icon name="info" />{note}</p>)}
           {boatFacts.prose ? <p className="xd-boat-prose">{boatFacts.prose}</p> : null}
-          {detail.boatMore ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-boat`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-boat`}>{t.more}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><p>{detail.boatMore}</p></div></div>
-            </article>
-          ) : null}
         </section>
       ) : null}
 
@@ -999,6 +1016,12 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               <input className="disclosure-toggle" id={`xd-${slug}-desc`} type="checkbox" />
               <label className="disclosure-question" htmlFor={`xd-${slug}-desc`}><Icon name="info" />{t.full}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
               <div className="disclosure-answer"><div className="disclosure-inner"><div className="xd-desc">
+                {experience.paragraphs.length ? (
+                  <div>
+                    <h3>{experience.rightTitle}</h3>
+                    {experience.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
+                  </div>
+                ) : null}
                 {experience.highlights.length ? (
                   <div>
                     <h3>{experience.leftTitle}</h3>
@@ -1010,20 +1033,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
                     ))}
                   </div>
                 ) : null}
-                {experience.paragraphs.length ? (
-                  <div>
-                    <h3>{experience.rightTitle}</h3>
-                    {experience.paragraphs.map((paragraph) => <p key={paragraph.slice(0, 48)}>{paragraph}</p>)}
-                  </div>
-                ) : null}
               </div></div></div>
-            </article>
-          ) : null}
-          {detail?.reviewsEmpty || !detail?.sourceUrl ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-reviews`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-reviews`}><Icon name="message" />{it ? "Recensioni" : "Reviews"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail?.reviewsEmpty || (it ? "Non ci sono recensioni al momento." : "No reviews are currently available.")}</div></div></div>
             </article>
           ) : null}
         </div>
@@ -1032,7 +1042,14 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       {mounted && detail?.fromPrice ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
           <p>{detail.priceLine ? <strong>{detail.priceLine}</strong> : <><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></>}</p>
-          <button type="button" onClick={() => setBook(true)}>{t.check} <Icon name="arrow-right" size={18} /></button>
+          {preview ? (
+            <button type="button" className="button-02 button-02--teal" onClick={() => setBook(true)}>
+              <span className="inner">{t.check}</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
+            </button>
+          ) : (
+            <button type="button" onClick={() => setBook(true)}>{t.check} <Icon name="arrow-right" size={18} /></button>
+          )}
         </div>,
         document.body,
       ) : null}
