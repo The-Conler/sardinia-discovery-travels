@@ -218,9 +218,9 @@ export function isStockPhoto(src: string | null | undefined): boolean {
   const pages = "/sardinia-discovery-travels";
   const stripped = path.startsWith(`${pages}/`) ? path.slice(pages.length) : path;
   if (stripped.startsWith("/experiences/boat-fleet/")) return false;
-  if (stripped.startsWith("/escursioni/nadir/")) return false;
-  if (stripped.startsWith("/escursioni/exploring/")) return false;
-  if (stripped.startsWith("/off-road/exploring/")) return false;
+  // Match the folder name without a leading slash. The Pages build prefixes
+  // string literals that start with a route, which would miss these photos.
+  if (stripped.includes("escursioni/nadir/") || stripped.includes("escursioni/exploring/") || stripped.includes("off-road/exploring/")) return false;
   const file = stripped.split("/").pop() ?? "";
   if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
   // The pages build rewrites these paths, so a client photo can be stored with or without the prefix.
