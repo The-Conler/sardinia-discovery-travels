@@ -218,6 +218,7 @@ export function isStockPhoto(src: string | null | undefined): boolean {
   const pages = "/sardinia-discovery-travels";
   const stripped = path.startsWith(`${pages}/`) ? path.slice(pages.length) : path;
   if (stripped.startsWith("/experiences/boat-fleet/")) return false;
+  if (stripped.startsWith("/escursioni/nadir/")) return false;
   const file = stripped.split("/").pop() ?? "";
   if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
   // The pages build rewrites these paths, so a client photo can be stored with or without the prefix.

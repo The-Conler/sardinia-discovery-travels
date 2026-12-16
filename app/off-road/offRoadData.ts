@@ -1,3 +1,5 @@
+import { nadirOffroadPhotos } from "../styled-experiences/nadir";
+
 export type Area = "Gallura" | "Supramonte" | "Barbagia" | "Ogliastra";
 export type TourKind = "Half day" | "Full day";
 
@@ -12,8 +14,8 @@ export const TOUR_KINDS: TourKind[] = ["Half day", "Full day"];
 
 export type Fact = { icon: string; label: string };
 
-export type TourGroup = "Quad tours" | "Buggy tours";
-export const TOUR_GROUPS: TourGroup[] = ["Quad tours", "Buggy tours"];
+export type TourGroup = "Quad tours" | "Buggy tours" | "4x4 tours";
+export const TOUR_GROUPS: TourGroup[] = ["Quad tours", "Buggy tours", "4x4 tours"];
 
 export type Tour = {
   id: string;
@@ -133,6 +135,22 @@ const CLIENT_TOURS: Tour[] = [
       "/off-road/buggy/side.webp",
     ],
     length: "",
+  },
+  {
+    id: "offroad-farm-lunch",
+    name: "4x4 off-road excursion with a farm lunch",
+    nameIt: "Escursione 4x4 con pranzo contadino",
+    group: "4x4 tours",
+    meta: "4x4 tour",
+    metaIt: "Tour 4x4",
+    area: "",
+    kind: "Full day",
+    img: nadirOffroadPhotos[0],
+    text: "A day by 4x4 through the Marganai woods in the Iglesiente, from Cagliari. The route passes the karst ground of Domusnovas, the Reigraxius and Sa Duchessa mines, the Marganai deer oasis, and the empty village of Arenas. Lunch is at a mountain hut: cured meats and cheeses, carasau bread, pasta, seasonal vegetables, rustic desserts and house wine. The return to Cagliari is set for 17:00. Closed shoes, a hat and water are recommended. The page gives 8 hours.",
+    textIt: "Una giornata in 4x4 nei boschi del Marganai, nell’Iglesiente, da Cagliari. Il percorso passa dal carsismo di Domusnovas, dalle miniere di Reigraxius e Sa Duchessa, dall’oasi dei cervi del Marganai e dal villaggio disabitato di Arenas. Il pranzo è in una capanna di montagna: salumi e formaggi, pane carasau, pasta, verdure di stagione, dolci rustici e vino della casa. Il rientro a Cagliari è previsto alle 17:00. Sono consigliate scarpe chiuse, cappello e acqua. La pagina indica 8 ore.",
+    facts: [{ icon: "clock", label: "8 h" }],
+    photos: nadirOffroadPhotos,
+    length: "8 hours",
   },
 ];
 

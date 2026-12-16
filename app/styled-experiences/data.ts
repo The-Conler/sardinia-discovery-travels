@@ -1,11 +1,12 @@
 import { calaLuna, gorropu, saNurre, supramonte, tiscali } from "./beranu";
 import { grottaSuHoda, tiscaliVillage } from "./dorgali";
 import { ederaEscursioni } from "./edera";
+import { nadirEscursioni } from "./nadir";
 
 export type Copy = { en: string; it: string };
 
 export type StyledCard = {
-  group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences" | "workshop";
+  group: "escursioni" | "cooking-class" | "kayak" | "shepherd-experiences" | "workshop" | "food-and-wine";
   slug: string;
   /** When set, the catalogue card opens this path instead of /group/slug. */
   href?: string;
@@ -72,6 +73,7 @@ export const ESCURSIONI: StyledCard[] = [
   tiscaliVillage,
   grottaSuHoda,
   ...ederaEscursioni,
+  ...nadirEscursioni,
 ];
 
 const cookingBadge: Copy = { en: "Cooking class", it: "Corso di cucina" };
