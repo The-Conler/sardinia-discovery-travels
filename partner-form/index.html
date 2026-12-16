@@ -369,6 +369,14 @@ html:has(.ct-wizard.is-fleet){overflow:hidden}
 a.ct-term{color:inherit;text-decoration:none;cursor:pointer}
 .ct-term h3{margin:0;font-size:var(--t-q);font-weight:500;color:var(--ct-cream)}
 .ct-term-ph{margin:0;padding:16px 20px;border-radius:var(--ct-radius);border:1.5px dashed rgba(248,244,238,.28);color:var(--ct-muted);font-style:italic;line-height:1.45}
+.ct-partner-terms{max-height:70vh;overflow:auto;margin:0 0 16px;padding:8px 4px 8px 0;font-size:17px;line-height:1.5;color:var(--ct-cream)}
+.ct-partner-terms h1{margin:0 0 12px;font-size:28px;font-weight:500;line-height:1.15}
+.ct-partner-terms h2{margin:22px 0 8px;font-size:20px;font-weight:500;line-height:1.25}
+.ct-partner-terms h3{margin:14px 0 6px;font-size:17px;font-weight:500}
+.ct-partner-terms p,.ct-partner-terms li{margin:0 0 10px;font-size:17px;line-height:1.5}
+.ct-partner-terms .terms-fill{padding:12px 14px;border:1px solid rgba(248,244,238,.28);border-radius:12px}
+.ct-partner-link{margin:0 0 16px}
+.ct-partner-link a{color:inherit;text-decoration:underline}
 .ct-photo-spec{margin:16px 0 0;font-size:var(--t-hint);line-height:1.45;color:var(--ct-muted)}
 .ct-spec-note{margin:0;font-size:var(--t-hint);line-height:1.45;color:#ff6b6b}
 .ct-error[hidden]{display:none}
@@ -4440,7 +4448,8 @@ const EV = {
       <div class="ct-steppers">${stepper(P(i,`price.${b}.incl`), t('pr_incl'), t('pr_inclD'), 1, 200)}</div>
       </div>`).join('')}`); },
   cond: i => { const e=E(i); if(e.billing==='bill_receipt') e.billing=''; return split(head(t('cd_title'), t('cd_sub'), ecount(i)), `
-    <div class="ct-terms">${[['term_pay','pagamento'],['term_cancel','cancellazione'],['term_other','altre-condizioni']].map(([k,hash])=>`<a class="ct-term" href="../termini-e-condizioni/#${hash}"><h3>${t(k)}</h3><p class="ct-term-ph">${t('term_ph')}</p></a>`).join('')}</div>
+    <div class="ct-partner-terms" data-partner-terms></div>
+    <p class="ct-partner-link"><a href="../termini-partner/" target="_blank" rel="noopener">Termini e condizioni per i partner</a></p>
     ${check(P(i,'termsAccepted'), t('term_accept'))}
     ${toggle(P(i,'exclusive'), t('exclusive'), t('exclusiveD'), 'tip_excl')}
     ${group(t('billing'), pills(P(i,'billing'), CONFIG.billing))}`); },
@@ -5153,6 +5162,14 @@ function render(dir){
   stage.dataset.screen = s.id;
   rescueHelp();
   stage.innerHTML = s.view();
+  const termsBox = stage.querySelector('[data-partner-terms]');
+  if(termsBox){
+    fetch(new URL('../termini-partner/', location.href).href).then(r=>r.text()).then(html=>{
+      if(!termsBox.isConnected) return;
+      const article = new DOMParser().parseFromString(html, 'text/html').querySelector('.terms-doc');
+      if(article) termsBox.replaceChildren(...article.childNodes);
+    }).catch(()=>{});
+  }
   if(dir){ wiz.scrollTo({top:0}); window.scrollTo({top:0}); stage.querySelector('h1')?.focus({preventScroll:true}); }
   document.documentElement.lang = S.lang;
   document.querySelectorAll('[data-action="uilang"]').forEach(b=>{ const on=b.dataset.v===S.lang; b.classList.toggle('is-on',on); b.setAttribute('aria-pressed',on); });
