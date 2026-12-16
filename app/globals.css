@@ -30,7 +30,7 @@
      variables are 1vh / zoom, so a 100vh hero still fills the screen.
    - GSAP pins move the pinned element with a transform in screen pixels
      and copy its measured size onto a .pin-spacer. So the pinned elements
-     (.mosaic-reveal .camera and .north-gallery) and every .pin-spacer are
+     (.mosaic-reveal .camera, .north-gallery and .bz-story) and every .pin-spacer are
      kept at an effective zoom of 1, and the children of the pinned
      elements are zoomed again. Add new pinned elements to these lists.
    - Desktop-range media queries (1024px and up) were rescaled so they
@@ -65,7 +65,8 @@
   #smooth-content > *,
   body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet),
   .mosaic-reveal .camera > *,
-  .north-gallery > * {
+  .north-gallery > *,
+  .bz-story > * {
     zoom: var(--site-zoom);
     --vw: calc(var(--ivw, 1vw) / var(--site-zoom));
     --vh: calc(var(--ivh, 1vh) / var(--site-zoom));
@@ -76,7 +77,8 @@
 
   .pin-spacer,
   .mosaic-reveal .camera,
-  .north-gallery {
+  .north-gallery,
+  .bz-story {
     zoom: calc(1 / var(--site-zoom));
     --vw: var(--ivw, 1vw);
     --vh: var(--ivh, 1vh);
@@ -88,7 +90,8 @@
 
 @media (min-width: 1024px) {
   .pin-spacer > .camera,
-  .pin-spacer > .north-gallery {
+  .pin-spacer > .north-gallery,
+  .pin-spacer > .bz-story {
     zoom: 1;
   }
 }

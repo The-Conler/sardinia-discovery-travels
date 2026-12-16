@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
+import { siteZoom } from "../siteZoom";
 import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
@@ -157,77 +158,78 @@ export function BlueZoneView() {
     let cancel = () => {};
     let frame = 0;
 
+    const clear = () => {
+      if (story) {
+        story.style.height = "";
+        story.style.width = "";
+        story.style.maxWidth = "";
+      }
+      if (track) track.style.height = "";
+      track?.querySelectorAll<HTMLElement>(".bz-panel").forEach((panel) => {
+        panel.style.width = "";
+        panel.style.height = "";
+        panel.style.flex = "";
+      });
+    };
+
     const build = () => {
       cancel();
-      const gsap = (window as unknown as { gsap?: { to: (...args: unknown[]) => { scrollTrigger?: { kill: () => void }; kill: () => void }; set: (...args: unknown[]) => void } }).gsap;
+      const gsap = (window as unknown as {
+        gsap?: {
+          to: (...args: unknown[]) => { scrollTrigger?: { kill: () => void }; kill: () => void };
+          set: (...args: unknown[]) => void;
+          context: (fn: () => void, scope?: unknown) => { revert: () => void };
+        };
+      }).gsap;
       const ScrollTrigger = (window as unknown as { ScrollTrigger?: { refresh: () => void } }).ScrollTrigger;
       if (!story || !track || reduced || !desktop.matches || !gsap || !ScrollTrigger) {
-        if (story) {
-          story.style.height = "";
-          story.style.width = "";
-          story.style.maxWidth = "";
-        }
-        track?.querySelectorAll<HTMLElement>(".bz-panel").forEach((panel) => {
-          panel.style.width = "";
-          panel.style.flex = "";
-        });
+        clear();
         if (gsap && track) gsap.set(track, { clearProps: "transform" });
         return;
       }
-      const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
+      const panels = () => [...track.querySelectorAll<HTMLElement>(".bz-panel")];
       const fit = () => {
-        story.style.maxWidth = "none";
-        story.style.width = `${window.innerWidth}px`;
-        story.style.height = `${window.innerHeight}px`;
-        const box = story.getBoundingClientRect();
-        const scaleX = box.width / window.innerWidth || 1;
-        const scaleY = box.height / window.innerHeight || 1;
-        const width = window.innerWidth / scaleX;
-        const viewH = window.innerHeight / scaleY;
-        story.style.width = `${width}px`;
-        const list = [...panels()];
-        list.forEach((panel) => {
+        const rel = siteZoom();
+        const width = story.clientWidth / rel;
+        const height = story.clientHeight / rel;
+        track.style.height = `${height}px`;
+        panels().forEach((panel) => {
           panel.style.width = `${width}px`;
+          panel.style.height = `${height}px`;
           panel.style.flex = "none";
-          panel.style.height = "auto";
           panel.style.boxSizing = "border-box";
-          panel.style.overflow = "visible";
-        });
-        const tall = Math.max(viewH, ...list.map((panel) => panel.scrollHeight));
-        story.style.height = `${tall}px`;
-        list.forEach((panel) => {
-          panel.style.height = `${tall}px`;
         });
       };
       fit();
-      const distance = () => {
-        fit();
-        const count = panels().length;
-        return Math.max(0, (count - 1) * story.clientWidth);
-      };
-      const tween = gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: story,
-          start: "top 120px",
-          end: () => "+=" + distance(),
-          pin: true,
-          scrub: true,
-          invalidateOnRefresh: true,
-          anticipatePin: 0,
-        },
-      });
+      const ctx = gsap.context(() => {
+        const rel = () => siteZoom();
+        const amount = () => {
+          fit();
+          return Math.max(0, (panels().length - 1) * (story.clientWidth / rel()));
+        };
+        gsap.to(track, {
+          x: () => -amount(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: story,
+            start: "top top",
+            end: () => "+=" + amount() * rel(),
+            pin: true,
+            scrub: 0.6,
+            snap: { snapTo: 1, duration: 0.4, delay: 0.05 },
+            anticipatePin: 0,
+            invalidateOnRefresh: true,
+          },
+        });
+      }, story);
       ScrollTrigger.refresh();
-      cancel = () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        gsap.set(track, { clearProps: "transform" });
-      };
+      cancel = () => ctx.revert();
     };
 
     const boot = () => {
-      if ((window as unknown as { gsap?: unknown; ScrollTrigger?: unknown }).gsap) build();
+      const w = window as unknown as { gsap?: unknown; ScrollTrigger?: unknown; ScrollSmoother?: { get?: () => unknown } };
+      const smootherReady = !document.getElementById("smooth-wrapper") || w.ScrollSmoother?.get?.();
+      if (w.gsap && w.ScrollTrigger && smootherReady) build();
       else frame = window.requestAnimationFrame(boot);
     };
     boot();
