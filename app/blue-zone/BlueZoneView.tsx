@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "../siteLang";
-import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
@@ -293,15 +292,15 @@ export function BlueZoneView() {
           <h2 id="bz-life-title">{t.lifeTitle}</h2>
           <p>{t.life}</p>
         </div>
-        <div className="bz-life-cards">
+        <ul className="bz-life-habits">
           {t.habits.map((habit) => (
-            <div key={habit.id} className="bz-life-card">
-              <div className="bz-life-static">
-                <LifeRow icon={<Icon name={habit.icon} />} title={habit.label} line={habit.line} />
-              </div>
-            </div>
+            <li key={habit.id}>
+              <span className="bz-life-icon" aria-hidden="true"><Icon name={habit.icon} /></span>
+              <strong>{habit.label}</strong>
+              <span>{habit.line}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section className="bz-experiences" aria-labelledby="bz-experiences-title">

@@ -246,33 +246,57 @@
   line-height: 1.45;
 }
 .bz-life {
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
   background: #1f1d1c;
   padding-top: calc(36 * var(--pu));
   padding-bottom: calc(120 * var(--pu));
 }
 .bz-life-intro p {
-  max-width: 16em;
+  max-width: 34em;
   margin-top: calc(28 * var(--pu));
   font-size: calc(22 * var(--pu));
   line-height: 1.45;
 }
 
-.bz-life-tiles { display: flex; flex-wrap: wrap; gap: calc(10 * var(--pu)); margin-top: calc(28 * var(--pu)); }
-.bz-life-cards { display: flex; flex-direction: column; gap: calc(12 * var(--pu)); }
-.bz-life-card {
+.bz-life-habits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(40 * var(--pu)) calc(36 * var(--pu));
+  margin: calc(56 * var(--pu)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bz-life-habits li {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  align-items: flex-start;
+  gap: calc(12 * var(--pu));
+  min-width: 0;
   margin: 0;
   padding: 0;
-  border-radius: calc(18 * var(--pu));
-  border: 1px solid rgba(248, 244, 238, 0.12);
-  background: #2a2725;
-  color: #f8f4ee;
-  font: inherit;
-  text-align: left;
+  border: 0;
+  background: transparent;
+}
+.bz-life-icon {
+  display: grid;
+  place-items: center;
+  width: calc(28 * var(--pu));
+  height: calc(28 * var(--pu));
+  color: var(--bz-teal);
+}
+.bz-life-icon svg { width: 100%; height: 100%; }
+.bz-life-habits strong {
+  color: #fff;
+  font-size: calc(28 * var(--pu));
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.bz-life-habits li > span:last-child {
+  color: rgba(248, 244, 238, 0.72);
+  font-size: calc(18 * var(--pu));
+  line-height: 1.4;
 }
 .bz-life-card .acc-q,
 .bz-life-card .bz-life-static {
@@ -392,6 +416,7 @@
   .bz-panel-open { padding-top: 128px; }
   .bz-panel-long { display: flex; flex-direction: column; gap: 28px; }
   .bz-place, .bz-life { grid-template-columns: 1fr; gap: 28px; padding: 56px 20px; }
+  .bz-life-habits { grid-template-columns: 1fr; gap: 36px; margin-top: 36px; }
   .bz-place h2, .bz-life h2 { font-size: 48px; }
   .bz-panel-territory { min-height: 78svh; }
   .bz-film { width: auto; max-width: none; margin-left: -20px; margin-right: -20px; overflow-x: auto; scroll-snap-type: x mandatory; }
