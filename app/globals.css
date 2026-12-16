@@ -2285,6 +2285,94 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   transform: scale(1.075);
 }
 
+/* Phone and tablet: the four homepage sections stack on a 20px grid.
+   Desktop (1024px and up) keeps the rules above. */
+@media (max-width: 1023.98px) {
+  #home_about .home_about_wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #home_about .home_about_wrapper .image {
+    width: 100%;
+    flex-basis: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  #home_about .home_about_wrapper .image::after { content: none; }
+  #home_about .home_about_wrapper .info {
+    width: 100%;
+    margin-left: 0;
+    padding: 28px 20px 40px;
+  }
+  #home_about .home_about_wrapper .info .title h2 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+  }
+  #home_about .home_about_wrapper .info .text {
+    max-width: none;
+    margin: 16px 0 0;
+  }
+  #home_about .home_about_wrapper .info .text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .service-stories {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 8px 0 36px;
+    background: #1a1a1a;
+  }
+  .service-stories-header {
+    margin: 0 0 20px;
+    padding-inline: 20px;
+    text-align: left;
+  }
+  .service-stories-header p {
+    letter-spacing: 0.18em;
+  }
+  .service-stories-header h2 {
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+    letter-spacing: -0.04em;
+  }
+  .service-card-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
+    gap: 12px;
+    overflow: visible;
+    padding: 0 20px;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+  .service-story-card,
+  .service-story-card:hover {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1.02;
+    border-radius: 14px;
+    transform: none;
+  }
+  .service-card-copy {
+    min-height: 0;
+    grid-template-rows: auto;
+    row-gap: 0;
+    padding: 14px;
+  }
+  .service-card-copy p,
+  .service-card-copy span {
+    display: none;
+  }
+  .service-card-copy h3 {
+    max-width: 11ch;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+}
+
 .featured-journeys {
   position: relative;
   z-index: 4;
@@ -4396,6 +4484,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 #featured-journeys {
   position: relative;
   z-index: 4;
+  min-height: calc(100 * var(--vh));
   margin-top: calc(-4 * var(--vh));
   border-radius: 28px 28px 0 0;
   overflow: hidden;
@@ -4444,6 +4533,19 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 #google-reviews { margin-top: calc(-1 * var(--reviews-overlap)); }
 @media (max-width: 768px) {
   :root { --reviews-overlap: calc(9 * var(--vh)); }
+}
+@media (max-width: 1023.98px) {
+  :root { --reviews-overlap: 0px; }
+  #featured-journeys {
+    min-height: 88svh;
+    margin-top: 0;
+    border-radius: 0;
+  }
+  #google-reviews {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 /* Match the exposed space behind the homepage's moving sections. */

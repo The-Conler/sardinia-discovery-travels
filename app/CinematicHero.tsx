@@ -17,5 +17,5 @@ export function CinematicHero() {
     host.current?.append(section);
     return () => section.remove();
   }, []);
-  return <><link rel="stylesheet" href="/cinematic-hero/theme.css" /><div id="featured-journeys" ref={host} style={{ minHeight: 'calc(100 * var(--vh))' }} /></>;
+  return <><link rel="stylesheet" href="/cinematic-hero/theme.css" /><div id="featured-journeys" ref={host} /></>;
 }
