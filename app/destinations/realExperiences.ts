@@ -3,7 +3,7 @@ import type { SiteLang } from "../siteLang";
 import { importedCatalogueCards, importedExperienceCard } from "../boat-tours/importedTours";
 import { algheroCatalogueCards, algheroExperienceCard } from "../boat-tours/algheroTours";
 import { luuxCatalogueCards, luuxExperienceCard } from "../boat-tours/luuxTours";
-import { COOKING, ESCURSIONI, type Copy, type StyledCard } from "../styled-experiences/data";
+import { ESCURSIONI, type Copy, type StyledCard } from "../styled-experiences/data";
 import { KAYAK } from "../styled-experiences/kayak";
 import { SHEPHERD } from "../styled-experiences/shepherd";
 import { WORKSHOP } from "../styled-experiences/workshop";
@@ -113,7 +113,7 @@ function placed(lang: Lang): Placed[] {
     if (languages && !facts.some((fact) => /language|lingue/i.test(fact.label))) facts.push({ icon: "globe", label: lang === "it" ? "Lingue" : "Languages", value: languages });
     out.push({ regions, card: { ...card, id: item.id, title, category: lang === "it" ? "Tour in barca" : "Boat tour", labels: LABELS[lang], body: { ...card.body, facts } } });
   }
-  const styled = [...ESCURSIONI, ...COOKING, ...KAYAK, ...SHEPHERD, ...WORKSHOP].filter((card) => card.slug !== "trekking" && card.slug !== "shared");
+  const styled = [...ESCURSIONI, ...KAYAK, ...SHEPHERD, ...WORKSHOP].filter((card) => card.slug !== "trekking" && card.slug !== "shared");
   const styledSeen = new Set<string>();
   for (const card of styled) {
     if (styledSeen.has(card.slug)) continue;
