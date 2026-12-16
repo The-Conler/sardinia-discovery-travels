@@ -249,14 +249,7 @@
   .xd-section { margin-top: 36px; padding-top: 30px; }
   .xd-day-grid, .xd-compact-food, .xd-boat .xd-split, .xd-practical { grid-template-columns: 1fr; }
   .xd-day-photo { min-height: 300px; }
-  .xd-gallery {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(220px, 56vw) 132px;
-    aspect-ratio: auto;
-    gap: 8px;
-  }
-  .xd-shot-main { grid-column: 1 / -1; grid-row: 1; min-height: 220px; }
-  .xd-shot { min-height: 132px; }
+  .xd-gallery { aspect-ratio: 1.35; }
   .xd-stats { grid-template-columns: repeat(2, 1fr); gap: 20px; padding-top: 26px; }
   .xd-dining-photo img, .xd-boat-photo img { height: 190px; }
   .xd-compact-food .xd-simple-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }

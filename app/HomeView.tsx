@@ -13,6 +13,7 @@ import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
+import { PhoneMenu } from "./PhoneMenu";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import "./plan-your-trip/plan.css";
 
@@ -230,7 +231,6 @@ export function HomeView() {
     }
 
     const centerRail = () => {
-      if (window.matchMedia("(max-width: 700px)").matches) return;
       // Force an instant jump to the exact midpoint. scroll-behavior smooth
       // animates via rAF (can stall on load), and scroll-snap would nudge us
       // off-center — disable both for the jump, then restore for swiping.
@@ -269,7 +269,7 @@ export function HomeView() {
     serviceRailReturnTimer.current = window.setTimeout(() => {
       const rail = serviceRailRef.current;
 
-      if (!rail || isServiceRailHeld.current || window.matchMedia("(max-width: 700px)").matches) {
+      if (!rail || isServiceRailHeld.current) {
         return;
       }
 
@@ -892,6 +892,11 @@ export function HomeView() {
             </button>
 
             <div className="site-menu-content">
+              <PhoneMenu
+                lang={selectedLanguage.code === "it" ? "it" : "en"}
+                onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+              />
+              <div className="site-menu-legacy">
               <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
               {([
                 {
@@ -963,6 +968,7 @@ export function HomeView() {
               </p>
             </div>
             <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
+              </div>
             </div>
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>

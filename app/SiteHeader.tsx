@@ -7,6 +7,7 @@ import { createPortal } from "react-dom";
 import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
+import { PhoneMenu } from "./PhoneMenu";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -503,6 +504,11 @@ export function SiteHeader() {
           </button>
 
           <div className="site-menu-content">
+            <PhoneMenu
+              lang={selectedLanguage.code === "it" ? "it" : "en"}
+              onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+            />
+            <div className="site-menu-legacy">
             <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
             {([
               {
@@ -578,6 +584,7 @@ export function SiteHeader() {
               </p>
             </div>
             <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
+            </div>
           </div>
 
           <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
