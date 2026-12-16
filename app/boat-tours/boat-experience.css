@@ -87,6 +87,18 @@
 .xd-diet-note { padding: 12px 0 0; border-top: 1px solid #494643; }
 .xd-diet-note strong { font-size: 14px; color: #f5f2eb; }
 .xd-diet-note p { font-size: 13px; margin-top: 4px; line-height: 1.5; }
+.xd-include { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.xd-include-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.xd-include-1 { grid-template-columns: minmax(0, 460px); }
+.xd-include article { border-radius: 16px; background: #242220; padding: 18px 18px 16px; }
+.xd-include h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-size: 17px; }
+.xd-include h3 svg { width: 22px; height: 22px; }
+.xd-inc-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 8px; font-size: 16px; line-height: 1.35; color: #f5f2eb; }
+.xd-inc-row svg { width: 16px; height: 16px; margin-top: 2px; }
+.xd-out { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 16px 0 0; font-size: 16px; color: #d5d1ca; }
+.xd-out strong { color: #f5f2eb; font-weight: 650; }
+.xd-minus { position: relative; flex: none; width: 18px; height: 18px; border: 1.5px solid #a4c9c8; border-radius: 50%; }
+.xd-minus::before { content: ""; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; background: #a4c9c8; }
 .xd-tiles { gap: 16px; margin: 28px 0 0; }
 .xd-tile { background: #292724; border-radius: 12px; padding: 20px; }
 .xd-tile strong { font-size: 16px; }
@@ -231,6 +243,7 @@
   .xd-day-photo { min-height: 380px; }
   .xd-gallery { aspect-ratio: 2.05; }
 }
+@media (max-width: 800px) { .xd-include, .xd-include-2, .xd-include-1 { grid-template-columns: 1fr; } }
 @media (max-width: 650px) {
   .xd { padding: 150px 20px 120px; }
   .xd-section { margin-top: 36px; padding-top: 30px; }

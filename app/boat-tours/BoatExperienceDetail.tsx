@@ -310,6 +310,54 @@ function lunchPresentation(meal: string, diet: string, included: string, it: boo
   return { lead, items, options, notes };
 }
 
+function cap(value: string) {
+  const text = value.trim();
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : text;
+}
+
+function inclusionGroup(label: string): "water" | "food" | "cover" {
+  const text = label.toLowerCase();
+  if (/park|parco|ticket|biglietto|fuel|carburante|insurance|assicurazione/.test(text)) return "cover";
+  if (/aperitif|aperitivo|lunch|pranzo|water|acqua|wine|vino|beer|birra|coffee|caff|drink|bibit|snack|prosecco|tasting|degustazione/.test(text)) return "food";
+  return "water";
+}
+
+function isShortDrink(label: string) {
+  return /^(water|acqua|white wine|vino bianco|wine|vino|beer|birra)$/i.test(label.trim());
+}
+
+function drinkLine(parts: string[], it: boolean) {
+  const words = parts.map((part, index) => index === 0 ? cap(part) : part.toLowerCase());
+  if (words.length < 2) return words[0] || "";
+  return `${words.slice(0, -1).join(", ")} ${it ? "e" : "&"} ${words[words.length - 1]}`;
+}
+
+function groupInclusions(labels: string[], it: boolean, hasMenu: boolean) {
+  const buckets: Record<"water" | "food" | "cover", string[]> = { water: [], food: [], cover: [] };
+  const drinks: string[] = [];
+  let drinkAt = -1;
+  for (const label of labels) {
+    const group = inclusionGroup(label);
+    if (group === "food" && isShortDrink(label)) {
+      if (drinkAt < 0) drinkAt = buckets.food.length;
+      drinks.push(label);
+      continue;
+    }
+    const lunch = hasMenu && /lunch|pranzo/i.test(label);
+    buckets[group].push(lunch ? (it ? "Pranzo · Vedi il menu" : "Lunch · See menu") : cap(label));
+  }
+  if (drinks.length) buckets.food.splice(drinkAt, 0, drinkLine(drinks, it));
+  return [
+    { key: "water", icon: "sailboat" as const, title: it ? "In mare" : "On the water", items: buckets.water },
+    { key: "food", icon: "utensils" as const, title: it ? "Cibo e bevande" : "Food & drinks", items: buckets.food },
+    { key: "cover", icon: "shield" as const, title: it ? "Coperto per te" : "Covered for you", items: buckets.cover },
+  ];
+}
+
+function exclusionItems(text: string) {
+  return text.split(/\s*·\s*|\n+/).map((line) => line.replace(/^[-•]\s*/, "").replace(/^ATTENTION:\s*|^ATTENZIONE:\s*/i, "").trim()).filter((line) => line && !/^(it does not include|non include|non incluso|mandatory extras:?|fuel not included:?)$/i.test(line));
+}
+
 function knowIcon(label: string): IconName {
   const text = label.toLowerCase();
   if (/stagion|season/.test(text)) return "calendar";
@@ -644,6 +692,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const tenderListed = (detail?.inclusions ?? []).some((item) => /tender/i.test(item.label || ""));
   if (!tenderListed && /tender/i.test(detail?.includedLong || "")) inclusions.push({ icon: "boat", label: "Tender" });
   const notIncludedText = detail?.excludedLong || card.body.notIncluded.join(" · ");
+  const includedGroups = groupInclusions(inclusions.map((item) => item.label), it, !!detail?.tasteText);
+  const excludedLine = exclusionItems(notIncludedText).join(" · ");
   const boatType = (detail?.badge || "").split("·")[0]?.trim() || "";
   const collection = (detail?.boatName || "").replace(/\.$/, "");
   const foodTitle = (lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch")).replace(/\.$/, "");
@@ -805,19 +855,22 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
-      {(inclusions.length || notIncludedText) ? (
+      {(includedGroups.some((group) => group.items.length) || excludedLine) ? (
         <section className="xd-section">
-          {inclusions.length ? (
+          {includedGroups.some((group) => group.items.length) ? (
             <>
               <h2>{t.included}.</h2>
-              <div className="xd-simple-grid xd-tiles">
-                {inclusions.map((item) => (
-                  <div className="xd-simple-item xd-tile" key={item.label}><Icon name={(item.icon as IconName) || "anchor"} /><strong>{item.label}</strong></div>
+              <div className={`xd-include xd-include-${includedGroups.filter((group) => group.items.length).length}`}>
+                {includedGroups.filter((group) => group.items.length).map((group) => (
+                  <article key={group.key}>
+                    <h3><Icon name={group.icon} />{group.title}</h3>
+                    {group.items.map((item) => <div className="xd-inc-row" key={item}><Icon name="check" />{item}</div>)}
+                  </article>
                 ))}
               </div>
             </>
           ) : null}
-          {notIncludedText ? <div className="xd-excluded"><strong>{t.notIncluded}</strong><p>{notIncludedText.replace(/^Not included:\s*|^Non incluso:\s*/i, "")}</p></div> : null}
+          {excludedLine ? <p className="xd-out"><span className="xd-minus" aria-hidden="true" /><strong>{t.notIncluded}</strong><span>{excludedLine}</span></p> : null}
         </section>
       ) : null}
 
