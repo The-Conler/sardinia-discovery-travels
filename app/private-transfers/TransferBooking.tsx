@@ -128,10 +128,10 @@ export function TransferBooking() {
       layersRef.current.forEach(l => map.removeLayer(l));
       layersRef.current = [];
       if (from && to) {
-        const mk = (lat: number, lng: number) => L.circleMarker([lat, lng], { radius: 8, color: "#fff", weight: 2, fillColor: "#11b6bb", fillOpacity: 1 }).addTo(map);
+        const mk = (lat: number, lng: number) => L.circleMarker([lat, lng], { radius: 8, color: "#1c1a17", weight: 2, fillColor: "#f4efe6", fillOpacity: 1 }).addTo(map);
         layersRef.current.push(mk(from.lat, from.lng), mk(to.lat, to.lng));
         if (geomRef.current) {
-          const line = L.geoJSON(geomRef.current, { style: { color: "#11b6bb", weight: 4, opacity: 0.95 } }).addTo(map);
+          const line = L.geoJSON(geomRef.current, { style: { color: "#c9c2b6", weight: 4, opacity: 0.95 } }).addTo(map);
           layersRef.current.push(line);
           map.fitBounds(line.getBounds(), { padding: [40, 40] });
         } else {

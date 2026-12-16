@@ -69,8 +69,8 @@
   .pt-schedule figure{max-width:none;justify-self:stretch}
 }
 
-/* Booking section stays below the opening. */
-.pt-booking-section{position:relative;z-index:2;margin-top:0;padding:48px 0 64px}
+/* Booking section stays below the opening, in the same warm dark as the schedule. */
+.pt-booking-section{position:relative;z-index:2;margin-top:0;padding:56px 0 72px;background:#1c1a17;color:#f4f1ea}
 
 /* Step indicator */
 .pt-steps{list-style:none;display:flex;gap:8px;margin:0 0 30px;padding:0}
@@ -349,4 +349,61 @@
 .pt-waiting-orb [data-thinking-orb]{display:block;flex:none}
 .pt-btn.button-02:disabled{opacity:1}
 .pt-btn.button-02:disabled .inner{background:#245657;color:#d2e5e3}
+
+/* Booking form follows the schedule section: warm dark, cream type, cream pills. */
+.pt-booking-section .pt-panel,
+.pt-booking-section .pt-summary,
+.pt-booking-section .pt-done{background:#242220;border-color:rgba(244,239,230,.14);color:#f4f1ea}
+.pt-booking-section .pt-panel-title,
+.pt-booking-section .pt-summary h3,
+.pt-booking-section .pt-done h2{color:#f7f4ef;font-weight:560}
+.pt-booking-section .pt-field>span,
+.pt-booking-section .pt-seg-caption,
+.pt-booking-section .pt-summary dt,
+.pt-booking-section .pt-metric-k{color:#c9c2b6;letter-spacing:.02em;text-transform:none}
+.pt-booking-section .pt-field input,
+.pt-booking-section .pt-field select,
+.pt-booking-section .pt-field textarea{background:rgba(244,239,230,.05);border-color:rgba(244,239,230,.16);color:#f7f4ef}
+.pt-booking-section .pt-field input:focus,
+.pt-booking-section .pt-field select:focus,
+.pt-booking-section .pt-field textarea:focus{border-color:#c9c2b6}
+.pt-booking-section .pt-field select option{background:#242220;color:#f7f4ef}
+.pt-booking-section .pt-seg{background:rgba(244,239,230,.06);border-color:rgba(244,239,230,.16)}
+.pt-booking-section .pt-seg button{color:#c9c2b6}
+.pt-booking-section .pt-seg button.is-on{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-step-num{background:rgba(244,239,230,.08);color:#c9c2b6}
+.pt-booking-section .pt-step.is-active .pt-step-num{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-step.is-done .pt-step-num{background:rgba(244,239,230,.16);color:#f7f4ef}
+.pt-booking-section .pt-step.is-active .pt-step-label{color:#f7f4ef}
+.pt-booking-section .pt-step:not(:last-child)::after{background:rgba(244,239,230,.16)}
+.pt-booking-section .pt-btn{background:#f4efe6;color:#1c1a17;font-weight:650}
+.pt-booking-section .pt-btn:hover:not(:disabled){background:#fff}
+.pt-booking-section .pt-btn-ghost{background:transparent;border:1px solid rgba(244,239,230,.35);color:#f4efe6}
+.pt-booking-section .pt-btn-ghost:hover:not(:disabled){background:rgba(244,239,230,.08)}
+.pt-booking-section .pt-btn.button-02,
+.pt-booking-section .pt-btn.button-02 .inner,
+.pt-booking-section .pt-btn.button-02 .circle{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-btn.button-02{background:transparent}
+.pt-booking-section .pt-btn.button-02:disabled .inner{background:#3a3632;color:#c9c2b6}
+.pt-booking-section .pt-btn.button-02:focus-visible{outline-color:#f4efe6}
+.pt-booking-section .pt-stepper{border-color:rgba(244,239,230,.2)}
+.pt-booking-section .pt-stepper button{background:rgba(244,239,230,.06);color:#f4efe6}
+.pt-booking-section .pt-stepper button:hover{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-stepper span{color:#f7f4ef}
+.pt-booking-section .pt-ac-list{background:#242220;border-color:rgba(244,239,230,.16);color:#f4f1ea}
+.pt-booking-section .pt-ac-list button{color:#f4f1ea}
+.pt-booking-section .pt-ac-list button:hover{background:rgba(244,239,230,.12);color:#fff}
+.pt-booking-section .pt-summary dd,
+.pt-booking-section .pt-extra-label{color:#f4f1ea}
+.pt-booking-section .pt-extra-label small{color:#c9c2b6}
+.pt-booking-section .pt-summary-total dd,
+.pt-booking-section .pt-metric-price strong{color:#f4efe6}
+.pt-booking-section .pt-metrics{background:rgba(244,239,230,.12)}
+.pt-booking-section .pt-metrics>div{background:#1c1a17}
+.pt-booking-section .pt-metric-price{background:#2c2824 !important}
+.pt-booking-section .pt-map{background:#1a2422}
+.pt-booking-section .pt-map-route path{stroke:#c9c2b6}
+.pt-booking-section .pt-map-pin{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-done-badge{background:#f4efe6;color:#1c1a17}
+.pt-booking-section .pt-done p{color:#c9c2b6}
 @media(prefers-reduced-motion:reduce){.pt-waiting-orb{transition:none}}
