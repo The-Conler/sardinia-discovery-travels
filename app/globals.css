@@ -478,6 +478,17 @@ button {
 .language-switcher {
   position: relative;
 }
+/* The menu sits below the button. This bridge stays in the switcher so the
+   pointer can move from EN down to English, Italian or Dutch without the
+   menu closing in the gap. */
+.language-switcher.is-open::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -16px;
+  right: -16px;
+  height: 28px;
+}
 
 .language-button {
   display: inline-flex;
@@ -533,7 +544,7 @@ button {
 
 .language-menu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: 100%;
   right: 0;
   z-index: 30;
   display: grid;
@@ -562,6 +573,8 @@ button {
 
 .language-switcher.is-open .language-menu {
   pointer-events: auto;
+  border-top: 18px solid transparent;
+  background-clip: padding-box;
   visibility: visible;
   opacity: 1;
   transform: translateY(0) scale(1);

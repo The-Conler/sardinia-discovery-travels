@@ -154,6 +154,7 @@ export function HomeView() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
+  const languageClose = useRef<number | null>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [tripKind, setTripKind] = useState("");
   const [whenOpen, setWhenOpen] = useState(false);
@@ -654,7 +655,13 @@ export function HomeView() {
               <div
                 ref={languageMenu.ref}
               className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-                onMouseLeave={() => setIsLanguageOpen(false)}
+                onMouseEnter={() => {
+                if (languageClose.current) window.clearTimeout(languageClose.current);
+              }}
+              onMouseLeave={() => {
+                if (languageClose.current) window.clearTimeout(languageClose.current);
+                languageClose.current = window.setTimeout(() => setIsLanguageOpen(false), 220);
+              }}
               >
                 <button
                   className="language-button"

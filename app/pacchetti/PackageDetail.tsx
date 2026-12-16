@@ -4,23 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { HERO_FOCUS, spareNotes } from "./packages";
+import { HERO_FOCUS, THEMES, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
-import { LifeRow } from "../LifeRow";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
-function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people" | "arrow" | "bookmark" | "chevron" }) {
+function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people" | "arrow" | "bookmark" | "heart" | "chevron" }) {
   if (name === "back") return <svg {...svg}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>;
   if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
   if (name === "moon") return <svg {...svg}><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z" /></svg>;
   if (name === "clock") return <svg {...svg}><circle cx="12" cy="12" r="9" /><path d="M12 7v6l4 2" /></svg>;
   if (name === "people") return <svg {...svg}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
   if (name === "bookmark") return <svg {...svg}><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>;
+  if (name === "heart") return <svg {...svg}><path d="M19.5 12.6 12 20l-7.5-7.4A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 7.5 6.4z" /></svg>;
   if (name === "chevron") return <svg {...svg} width={16} height={16}><path d="m9 18 6-6-6-6" /></svg>;
   return <svg {...svg}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
 }
@@ -53,28 +53,19 @@ function groupNote(notes: string[] | undefined) {
   return notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
 }
 
-function splitItem(text: string) {
-  const parts = text.split(/\s+[–—]\s+/);
-  if (parts.length > 1) return { title: parts[0], line: parts.slice(1).join(" – ") };
-  return { title: text, line: "" };
+function peopleFact(note: string, lang: "it" | "en") {
+  const count = note.match(/(\d+)/);
+  if (!count) return null;
+  const label = /private group|gruppo privato/i.test(note)
+    ? (lang === "it" ? "Gruppo privato" : "Private group")
+    : (lang === "it" ? "Gruppo" : "Group");
+  return { icon: "people" as const, label, text: `${count[1]} ${lang === "it" ? "persone" : "people"}` };
 }
 
 function RowIcon({ kind }: { kind: "check" | "info" }) {
   const common = { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   if (kind === "info") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><path d="M12 8h.01" /></svg>;
   return <svg {...common}><path d="M20 6 9 17l-5-5" /></svg>;
-}
-
-function pad(n: number) {
-  return String(n).padStart(2, "0");
-}
-
-function scrollToItinerary() {
-  const el = document.getElementById("pkd-itinerary");
-  if (!el) return;
-  const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, pos: string) => void } | undefined } }).ScrollSmoother?.get?.();
-  if (smoother) smoother.scrollTo(el, true, "top 120px");
-  else window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 120, behavior: "smooth" });
 }
 
 export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
@@ -86,11 +77,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const slides = photos.length ? photos : standIn ? [standIn] : [];
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = groupNote(copy.notes);
+  const people = peopleFact(group, lang);
+  const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const facts = [
-    dates.length ? { icon: "calendar" as const, text: dates.join(" · ") } : null,
-    { icon: "clock" as const, text: t.nights(pkg.days, pkg.nights) },
-    group ? { icon: "people" as const, text: group } : null,
-  ].filter((row): row is { icon: "calendar" | "clock" | "people"; text: string } => !!row);
+    dates.length ? { icon: "calendar" as const, label: t.travelDates, text: dates.join(" · ") } : null,
+    pkg.days > 0 || pkg.nights > 0 ? { icon: "moon" as const, label: t.durationLabel, text: t.nights(pkg.days, pkg.nights) } : null,
+    people,
+  ].filter((row): row is { icon: "calendar" | "moon" | "people"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [
     ...highlights,
@@ -101,39 +94,18 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   params.set("package", pkg.slug);
   params.set("lang", lang);
   if (dates[0]) params.set("when", dates[0]);
-  const people = group.match(/(\d+)\s*(persone|people|persons|person)/i);
-  if (people) params.set("people", people[1]);
+  const peopleCount = group.match(/(\d+)\s*(persone|people|persons|person)/i);
+  if (peopleCount) params.set("people", peopleCount[1]);
   const requestHref = `/plan-your-trip?${params.toString()}`;
-  const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
-  const [openDays, setOpenDays] = useState<number[]>([]);
-  const [profileDay, setProfileDay] = useState<number | null>(null);
+  const [tab, setTab] = useState<"overview" | "itinerary" | "included" | "info">("overview");
   const [saved, setSaved] = useState(false);
   const [slide, setSlide] = useState(0);
-  const [glance, setGlance] = useState(0);
   const hikes = copy.days.map((day) => parseDayHike(day.text));
-  const activeHike = profileDay != null && openDays.includes(profileDay) ? hikes[profileDay] ?? null : null;
-  const anyHike = hikes.some(Boolean);
-
-  const toggleDay = (index: number) => {
-    setOpenDays((curr) => {
-      const closing = curr.includes(index);
-      const next = closing ? curr.filter((item) => item !== index) : [...curr, index];
-      setProfileDay((current) => {
-        if (!closing) return index;
-        if (current !== index) return current;
-        for (let i = next.length - 1; i >= 0; i -= 1) {
-          if (hikes[next[i]]) return next[i];
-        }
-        return next.length ? next[next.length - 1] : null;
-      });
-      return next;
-    });
-  };
 
   useEffect(() => {
     try { setSaved(window.localStorage.getItem(`sdt-pkg-${pkg.slug}`) === "1"); } catch { /* ignore */ }
     setSlide(0);
-    setGlance(0);
+    setTab("overview");
   }, [pkg.slug]);
 
   const tabSlot = useRef<HTMLDivElement>(null);
@@ -219,81 +191,44 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="pkd-open-frame">
-          <p className="pkd-crumb">
-            <a href="/pacchetti">{t.nav}</a>
-            <span aria-hidden="true">›</span>
-            <span className="is-current">{copy.title}</span>
-          </p>
-          {slides.length > 0 ? (
-            <button type="button" className="pkd-counter" onClick={() => setSlide((current) => (current + 1) % slides.length)} aria-label={t.nextPhoto}>
-              <span>{pad((slide % slides.length) + 1)}</span>
-              <span className="pkd-counter-sep" aria-hidden="true">—</span>
-              <span>{pad(slides.length)}</span>
-            </button>
-          ) : null}
+          <a className="pkd-back" href="/pacchetti"><Icon name="back" />{t.nav}</a>
           <div className="pkd-open-copy">
+            {theme ? <p className="pkd-kicker">{theme}</p> : null}
             <h1>{copy.title}</h1>
             <p className="pkd-lead">{copy.intro}</p>
-            {facts.length > 0 ? (
-              <ul className="pkd-facts">
-                {facts.map((fact) => (
-                  <li key={fact.icon}><Icon name={fact.icon} /><span>{fact.text}</span></li>
-                ))}
-              </ul>
-            ) : null}
-            <div className="pkd-actions">
-              <a className="button-02" href={requestHref}>
-                <span className="inner">{t.request}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
-              </a>
-              <button type="button" className={`btn-round${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={lang === "it" ? "Salva questo viaggio" : "Save this trip"} onClick={toggleSave}>
-                <Icon name="bookmark" />
-              </button>
-            </div>
-          </div>
-          <div className="pkd-glance">
-            <div className="pkd-glance-head">
-              <h2>{t.glance}</h2>
-              <button type="button" className="pkd-glance-jump" onClick={() => { setTab("itinerary"); requestAnimationFrame(scrollToItinerary); }}>
-                {t.viewItinerary} <span aria-hidden="true">→</span>
-              </button>
-            </div>
-            <div className="pkd-glance-days" role="list">
-              {copy.days.map((day, index) => {
-                const parts = splitDay(day.title);
-                const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
-                return (
-                  <button key={`${day.title}-${index}`} type="button" role="listitem" className={`pkd-glance-day${glance === index ? " is-on" : ""}`} aria-pressed={glance === index} onClick={() => setGlance(index)}>
-                    <span className="pkd-glance-kicker">{t.day(index + 1)}</span>
-                    {parts.date ? <span className="pkd-glance-date">{parts.date}</span> : null}
-                    {thumb ? (
-                      <span className="pkd-glance-shot">
-                        <img src={thumb} alt="" />
-                        {isStockPhoto(thumb) ? <StockLabel /> : null}
-                      </span>
-                    ) : null}
-                  </button>
-                );
-              })}
-            </div>
           </div>
         </div>
       </section>
 
-      {highlights.length > 0 && (
-        <section className="pkd-highlights" aria-label={lang === "it" ? "In evidenza" : "Highlights"}>
-          <h2>{lang === "it" ? "In evidenza" : "Highlights"}</h2>
-          <ul>
-            {highlights.map((item) => <li key={item}>{item}</li>)}
+      <section className="pkd-band" aria-label={t.travelDates}>
+        {facts.length > 0 ? (
+          <ul className="pkd-facts">
+            {facts.map((fact) => (
+              <li key={fact.icon}>
+                <Icon name={fact.icon} />
+                <span>
+                  <strong>{fact.text}</strong>
+                  <small>{fact.label}</small>
+                </span>
+              </li>
+            ))}
           </ul>
-        </section>
-      )}
+        ) : <span />}
+        <div className="pkd-actions">
+          <a className="pkd-request" href={requestHref}>{t.request} <span aria-hidden="true">→</span></a>
+          <button type="button" className={`pkd-save${saved ? " is-on" : ""}`} aria-pressed={saved} onClick={toggleSave}>
+            <Icon name="heart" />
+            <span>{t.save}</span>
+          </button>
+        </div>
+      </section>
 
       <div ref={tabSlot} className="pkd-tabslot" style={tabFixed ? { height: tabFixed.height } : undefined}>
         {tabFixed ? null : (
           <div className="pkd-tabbar" id="pkd-itinerary">
             <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
               {([
+                ["overview", t.tabOverview],
                 ["itinerary", t.tabItinerary],
                 ["included", t.tabIncluded],
                 ["info", t.tabInfo],
@@ -309,6 +244,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         <div className="pkd-tabbar is-stuck" id="pkd-itinerary" style={{ top: tabFixed.top, left: tabFixed.left, width: tabFixed.width }}>
           <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
             {([
+              ["overview", t.tabOverview],
               ["itinerary", t.tabItinerary],
               ["included", t.tabIncluded],
               ["info", t.tabInfo],
@@ -321,16 +257,29 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         document.body,
       )}
 
+      {tab === "overview" && highlights.length > 0 ? (
+        <section className="pkd-panel" aria-label={t.tabOverview}>
+          <h2>{t.tabOverview}</h2>
+          <ul className="pkd-openlist">
+            {highlights.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      ) : null}
+
       {tab === "itinerary" && (
-        <div className={`pkd-split${anyHike ? "" : " is-full"}`}>
+        <section className="pkd-panel" id="pkd-itinerary" aria-label={t.tabItinerary}>
+          <h2>{t.journeyTitle}</h2>
+          {dates[0] || pkg.days > 0 ? (
+            <p className="pkd-journey-meta">{[dates[0], pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""].filter(Boolean).join(" · ")}</p>
+          ) : null}
           <ol className="pkd-days">
             {copy.days.map((day, index) => {
               const parts = splitDay(day.title);
-              const on = openDays.includes(index);
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
+              const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
               return (
-                <li key={`${day.title}-${index}`} className={`acc${on ? " is-open" : ""}`}>
+                <li key={`${day.title}-${index}`}>
                   <div className="pkd-daymark">
                     <span>{t.day(index + 1)}</span>
                     {parts.date ? <small>{parts.date}</small> : null}
@@ -338,60 +287,42 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   <span className="pkd-dot" aria-hidden="true" />
                   <div className="pkd-daycopy">
                     {parts.heading ? <strong>{parts.heading}</strong> : null}
-                    <p className="pkd-daypreview acc-preview">{chunks ? chunks.lead : day.text}</p>
+                    <p>{chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text}</p>
+                    {hike ? <HikeViz profile={hike} lang={lang} uid={`day-${index}`} /> : null}
                   </div>
-                  <button type="button" className="pkd-dayopen acc-hit" aria-expanded={on} aria-label={parts.heading || parts.date || t.day(index + 1)} onClick={() => toggleDay(index)}>
-                    <span className="acc-icon is-chev"><Icon name="chevron" /></span>
-                  </button>
-                  <div className="acc-a pkd-dayanswer">
-                    <div className="acc-in">
-                      <div className="acc-body">
-                        {chunks ? <p className="pkd-dayrest">{chunks.lead}</p> : null}
-                        {hike ? (
-                          <div className="pkd-elev pkd-elev--in">
-                            <HikeViz profile={hike} lang={lang} uid={`day-${index}`} />
-                          </div>
-                        ) : null}
-                        {(chunks ? chunks.rest : day.text) ? <p className="pkd-dayrest">{chunks ? chunks.rest : day.text}</p> : null}
-                      </div>
-                    </div>
-                  </div>
+                  {thumb ? (
+                    <figure className="pkd-dayphoto">
+                      <img src={thumb} alt="" />
+                      {isStockPhoto(thumb) ? <StockLabel /> : null}
+                    </figure>
+                  ) : <span />}
                 </li>
               );
             })}
           </ol>
-          {anyHike ? (
-            <aside className="pkd-elev-side" aria-label={lang === "it" ? "Profilo altimetrico" : "Elevation profile"}>
-              {activeHike ? <HikeViz profile={activeHike} lang={lang} uid="side" /> : null}
-            </aside>
-          ) : null}
-        </div>
+        </section>
       )}
 
       {tab === "included" && (
-        <ul className="pkd-rows is-two">
-          {copy.included.map((item) => {
-            const row = splitItem(item);
-            return (
-              <li key={item} className="life-row">
-                <LifeRow icon={<RowIcon kind="check" />} title={row.title} line={row.line} />
-              </li>
-            );
-          })}
-        </ul>
+        <section className="pkd-panel" aria-label={t.tabIncluded}>
+          <h2>{t.tabIncluded}</h2>
+          <ul className="pkd-openlist">
+            {copy.included.map((item) => (
+              <li key={item}><RowIcon kind="check" /><span>{item}</span></li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {tab === "info" && (
-        <ul className="pkd-rows">
-          {info.map((item) => {
-            const row = splitItem(item);
-            return (
-              <li key={item} className="life-row">
-                <LifeRow icon={<RowIcon kind="info" />} title={row.title} line={row.line} />
-              </li>
-            );
-          })}
-        </ul>
+        <section className="pkd-panel" aria-label={t.tabInfo}>
+          <h2>{t.tabInfo}</h2>
+          <ul className="pkd-openlist">
+            {info.map((item) => (
+              <li key={item}><RowIcon kind="info" /><span>{item}</span></li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
