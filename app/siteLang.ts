@@ -67,10 +67,12 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   if (typeof document === "undefined") return;
   document.documentElement.lang = lang;
   const path = pagePath();
+  const raw = window.location.pathname.replace(/\/$/, "") || "/";
+  const italian = IT_TITLES[raw] || IT_TITLES[path];
   if (!englishTitles.has(path) && lang !== "it") englishTitles.set(path, document.title);
-  if (lang === "it" && IT_TITLES[path]) {
+  if (lang === "it" && italian) {
     if (!englishTitles.has(path)) englishTitles.set(path, document.title);
-    document.title = IT_TITLES[path];
+    document.title = italian;
     return;
   }
   const english = englishTitles.get(path);
