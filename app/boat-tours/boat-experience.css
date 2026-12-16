@@ -152,8 +152,8 @@
 .xd-add:disabled { opacity: .45; cursor: default; }
 .xd-light, .xd-sheet { position: fixed; inset: 0; z-index: 80; background: rgba(16, 14, 13, .92); }
 .xd-light { display: block; }
-.xd-light figure { position: absolute; inset: 72px; margin: 0; display: grid; place-items: center; }
-.xd-light img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; }
+.xd-light figure { position: absolute; inset: 72px; margin: 0; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; min-height: 0; min-width: 0; }
+.xd-light img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-width: 0; min-height: 0; object-fit: contain; border-radius: 12px; }
 .xd-light .xd-light-x, .xd-light .xd-side, .xd-sheet .xd-light-x {
   display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: #f5f2eb; cursor: pointer;
 }
