@@ -272,7 +272,8 @@
 .xd-preview .xd-facts { display: flex; flex-wrap: wrap; gap: 14px 22px; margin: 16px 0 0; padding: 0; list-style: none; }
 .xd-preview .xd-facts li { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; color: #f5f2eb; }
 .xd-preview .xd-facts svg { width: 18px; height: 18px; }
-.xd-preview .xd-view { background: #f5f2eb; color: #1a1816; }
+.xd-preview .xd-view { display: inline-flex; align-items: center; gap: 8px; background: #f4f1ea; color: #1a1816; font-size: 15px; }
+.xd-preview .xd-view svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .xd-preview .xd-tabs { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; border-bottom: 1px solid #494643; }
 .xd-preview .xd-tabs button { margin: 0; padding: 12px 0; border: 0; border-bottom: 2px solid transparent; background: none; color: #b7b3ac; font: inherit; font-size: 16px; cursor: pointer; }
 .xd-preview .xd-tabs button.is-on { color: #8fd0cc; border-bottom-color: #8fd0cc; }

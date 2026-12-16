@@ -764,7 +764,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           <a className="xd-back" href="/boat-tours"><Icon name="arrow-left" size={18} />{t.back}</a>
           <span className="xd-tools">
             <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" />{preview ? <span>{it ? "Salva" : "Save"}</span> : null}</button>
-            <button type="button" aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>
+            {preview ? null : <button type="button" aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>}
             <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" />{preview ? <span>{copied ? t.copied : (it ? "Condividi" : "Share")}</span> : null}</button>
           </span>
         </div>
@@ -801,7 +801,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               {shot.stock ? <StockLabel /> : null}
             </button>
           ))}
-          {lightShots.length > 1 ? <button type="button" className="xd-view" onClick={() => setLight(0)}>{t.view}</button> : null}
+          {lightShots.length > 1 ? <button type="button" className="xd-view" onClick={() => setLight(0)}>{preview ? <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg> : null}{preview ? (it ? "Vedi tutte le foto" : "View all photos") : t.view}</button> : null}
         </div>
       ) : null}
 
@@ -821,7 +821,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           {detail?.fromPrice ? (
             <div className="xd-price-row">
               <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
-              <button type="button" onClick={() => setBook(true)}>{t.check}</button>
+              <button type="button" onClick={() => setBook(true)}>{t.check} →</button>
             </div>
           ) : null}
         </>
