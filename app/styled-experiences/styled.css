@@ -226,7 +226,13 @@
     height: 260px;
     border-radius: 0 0 28px 28px;
   }
-  .sx-hero.sx-hero-open .sx-hero-media > .stock-label { top: 84px; left: 16px; }
+  .sx-hero.sx-hero-open .sx-hero-media > .stock-label,
+  .sx-hero.sx-hero-open .sx-hero-media > .stock-label.is-right {
+    top: auto;
+    right: auto;
+    bottom: 56px;
+    left: 16px;
+  }
   .sx-hero.sx-hero-open .boat-book {
     position: relative;
     left: auto;
