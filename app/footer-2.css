@@ -175,7 +175,7 @@
 [data-footer-2] .label { color: var(--glass-muted); font-size: 13px; line-height: 1.4; }
 [data-footer-2] .lead,
 [data-footer-2] .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-[data-footer-2] .legal { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 28px; align-items: stretch; }
+[data-footer-2] .legal { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 28px; align-items: center; }
 [data-footer-2] .lead .value {
   display: block;
   margin-top: 10px;
@@ -204,11 +204,12 @@
   [data-footer-2] .slide:hover .slide-text { transform: translateY(-2em); }
 }
 [data-footer-2] .legal { margin-top: 144px; }
-[data-footer-2] .legal .fine { margin: 0; max-width: 62ch; }
+[data-footer-2] .legal .fine { margin: 0; max-width: 62ch; align-self: center; }
 [data-footer-2] .legal .fine p { margin: 0; }
 [data-footer-2] .legal .fine p + p { margin-top: 8px; }
-[data-footer-2] .mark { display: flex; align-items: center; height: 100%; color: #fff; transition: opacity .3s var(--ease-out-quart); }
-[data-footer-2] .mark img { width: auto; height: 100%; }
+[data-footer-2] .legal .fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+[data-footer-2] .mark { display: flex; align-items: center; height: auto; align-self: center; color: #fff; transition: opacity .3s var(--ease-out-quart); }
+[data-footer-2] .mark img { width: auto; height: 56px; }
 @media (hover: hover) {
   [data-footer-2] .mark:hover { opacity: .6; }
 }
@@ -236,7 +237,7 @@
   [data-footer-2] .columns ul { gap: 8px; margin-top: 0; }
   [data-footer-2] .legal { grid-template-columns: auto minmax(0, 1fr); margin-top: 28px; align-items: start; }
   [data-footer-2] .mark { grid-column: auto; grid-row: 1; height: auto; }
-  [data-footer-2] .mark img { height: 72px; }
+  [data-footer-2] .mark img { height: 60px; }
   [data-footer-2] .legal .fine { grid-column: 1 / -1; }
   [data-footer-2] .top { grid-column: 2; grid-row: 1; align-self: end; }
   [data-footer-2] .slide-window { white-space: normal; }

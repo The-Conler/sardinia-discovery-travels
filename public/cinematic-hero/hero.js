@@ -87,6 +87,24 @@ class CinematicHero extends HTMLElement {
     });
     this.active = 0;
     this.busy = false;
+    const section = root.querySelector('section');
+    let swipeX = 0;
+    let swipeY = 0;
+    section.addEventListener('pointerdown', (event) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
+      swipeX = event.clientX;
+      swipeY = event.clientY;
+    });
+    section.addEventListener('pointerup', (event) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
+      const dx = event.clientX - swipeX;
+      const dy = event.clientY - swipeY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      const next = dx < 0
+        ? (this.active + 1) % slides.length
+        : (this.active - 1 + slides.length) % slides.length;
+      this.select(next);
+    });
     this.pending = null;
     this.ready = false; // clicks are enabled when the opening finishes
     this.handoffWindow = 1; // a late click lets the current reveal finish, then starts
@@ -168,7 +186,10 @@ class CinematicHero extends HTMLElement {
     const slide = slides[index];
     const root = this.shadowRoot;
     root.querySelector('h1 span:first-child').textContent = slide.headlineLine1;
-    root.querySelector('h1 span:last-child').textContent = slide.headlineLine2;
+    root.querySelector('h1 span:last-child').innerHTML = slide.headlineLine2.replace(
+      /unforgettable/gi,
+      '<em>unforgettable</em>',
+    );
     root.querySelector('.tagline strong').textContent = slide.taglineBold;
     root.querySelector('.tagline span').textContent = slide.taglineRest;
   }

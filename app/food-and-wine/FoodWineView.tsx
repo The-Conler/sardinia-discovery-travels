@@ -6,6 +6,9 @@ import { CloseCta } from "../CloseCta";
 import { StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { COOKING } from "../styled-experiences/data";
+import { nadirWine } from "../styled-experiences/nadir";
+import { slowFood } from "../styled-experiences/slow";
+import { cheeseTastings } from "../styled-experiences/cheeseTastings";
 import "../styled-experiences/styled.css";
 import "../close-cta.css";
 
@@ -85,10 +88,11 @@ export function FoodWineView() {
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
   const places = useMemo(() => {
-    const names = COOKING.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
+    const names = [...COOKING, nadirWine, ...slowFood, ...cheeseTastings].map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
     return [...new Set(names)];
   }, [it]);
-  const shown = place === "all" ? COOKING : COOKING.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
+  const foodCards = [...COOKING, nadirWine, ...slowFood, ...cheeseTastings];
+  const shown = place === "all" ? foodCards : foodCards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
   return (
     <>
       <section className="sx-hero sx-hero-open" aria-label={label}>

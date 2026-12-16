@@ -608,6 +608,48 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     };
   }, [book]);
   useEffect(() => {
+    if (light == null) return;
+    const root = document.documentElement;
+    const body = document.body;
+    const smoother = (window as unknown as {
+      ScrollSmoother?: { get?: () => { paused?: (value?: boolean) => void; scrollTo?: (value: number, smooth?: boolean) => void } | undefined };
+    }).ScrollSmoother?.get?.();
+    const content = document.getElementById("smooth-content");
+    const visualY = () => {
+      const transform = content ? getComputedStyle(content).transform : "";
+      if (transform && transform !== "none") return Math.round(-new DOMMatrix(transform).m42);
+      return window.scrollY;
+    };
+    const y = visualY();
+    if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+    else window.scrollTo(0, y);
+    smoother?.paused?.(true);
+    const prevRoot = root.style.overflow;
+    const prevBody = body.style.overflow;
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    const onWheel = (event: WheelEvent) => { event.preventDefault(); };
+    const onTouch = (event: TouchEvent) => { event.preventDefault(); };
+    const pin = () => {
+      if (Math.abs(visualY() - y) <= 1) return;
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchmove", onTouch, { passive: false });
+    window.addEventListener("scroll", pin);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("scroll", pin);
+      root.style.overflow = prevRoot;
+      body.style.overflow = prevBody;
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
+      smoother?.paused?.(false);
+    };
+  }, [light]);
+  useEffect(() => {
     if (light == null && !book) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") { setLight(null); setBook(false); }
@@ -630,7 +672,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     languages: it ? "Lingue" : "Languages",
     know: it ? "Da sapere" : "Good to know",
     directionsGo: it ? "Indicazioni ↗" : "Get directions ↗",
-    view: it ? "Vedi tutte le foto" : "View all photographs",
+    view: it ? "Foto" : "Photographs",
     more: it ? "Leggi tutto" : "Read more",
     less: it ? "Mostra meno" : "Show less",
     included: it ? "Cosa include" : "What's included",
@@ -698,6 +740,29 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const collection = (detail?.boatName || "").replace(/\.$/, "");
   const foodTitle = (lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch")).replace(/\.$/, "");
   const preview = slug === "la-maddalena-catamarano-santa-teresa-gallura";
+  const wideMeeting = slug === "costa-di-baunei-tour" || slug === "gulf-of-orosei-rib-silver";
+  const sideBySide = new Set([
+    "golfo-aranci-sunset-apericena",
+    "alghero-sailing-day",
+    "alghero-sailing-sunset-aperitif",
+    "cagliari-shared-cruise",
+    "evening-aperitif",
+    "golfo-aranci-motor-yacht-day",
+    "golfo-aranci-private-boat",
+    "gulf-of-orosei-catamaran",
+    "gulf-of-orosei-rib-gold",
+    "pelosa-catamaran",
+    "cagliari-private-full-day",
+    "cagliari-private-half-day",
+    "alghero-catamaran-sunset-aperitif",
+    "alghero-gozzo-tour",
+    "alghero-motor-catamaran-full-day",
+    "alghero-sailing-catamaran-full-day",
+    "asinara-catamaran",
+    "capo-caccia-catamaran-full-day",
+    "capo-caccia-catamaran-half-day",
+  ]).has(slug);
+  const pair = sideBySide && (includedGroups.some((group) => group.items.length) || !!excludedLine);
   const jumpTo = (target: string) => {
     const el = document.getElementById(target);
     if (!el) return;
@@ -816,22 +881,24 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
       {shots.length ? (
         <div className="xd-gallery">
-          {shots.slice(0, 3).map((shot, index) => (
-            <button key={shot.src} type="button" className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"} onClick={() => setLight(index)}>
-              <Photo shot={shot} eager={index === 0} sizes={index === 0 ? "(max-width: 700px) 100vw, 70vw" : "(max-width: 700px) 50vw, 24vw"} />
-              {shot.stock ? <StockLabel /> : null}
-            </button>
-          ))}
-          {lightShots.length > 1 ? (
-            preview ? (
-              <button type="button" className="xd-view button-02" onClick={() => setLight(0)}>
-                <span className="inner"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></svg>{it ? "Vedi tutte le foto" : "View all photos"}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
-              </button>
-            ) : (
-              <button type="button" className="xd-view" onClick={() => setLight(0)}>{t.view}</button>
-            )
-          ) : null}
+          {shots.slice(0, 3).map((shot, index, shown) => {
+            const hidden = lightShots.length - shown.length;
+            const more = index === shown.length - 1 && hidden > 0;
+            const moreLabel = it ? `Altre ${hidden} foto` : `${hidden} more photos`;
+            return (
+              <div key={shot.src} className={index === 0 ? "xd-shot xd-shot-main" : "xd-shot"}>
+                <button type="button" className="xd-shot-hit" onClick={() => setLight(index)} aria-label={shot.alt || card.title}>
+                  <Photo shot={shot} eager={index === 0} sizes={index === 0 ? "(max-width: 700px) 100vw, 70vw" : "(max-width: 700px) 50vw, 24vw"} />
+                </button>
+                {shot.stock ? <StockLabel /> : null}
+                {more ? (
+                  <button type="button" className="xd-more" onClick={() => setLight(index)} aria-label={moreLabel}>
+                    +{hidden}
+                  </button>
+                ) : null}
+              </div>
+            );
+          })}
         </div>
       ) : null}
 
@@ -916,6 +983,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
+      <div className={pair ? "xd-pair" : undefined}>
       {(includedGroups.some((group) => group.items.length) || excludedLine) ? (
         <section className="xd-section" id="xd-included">
           {includedGroups.some((group) => group.items.length) ? (
@@ -963,7 +1031,22 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       <section className="xd-section" id="xd-practical">
         <h2>{t.before}</h2>
         <div className="xd-practical">
-          {meeting ? (
+          {meeting && wideMeeting ? (
+            <div className="xd-card xd-go xd-go-aside">
+              <div className="xd-go-copy">
+                <div className="xd-go-head">
+                  <Icon name="map-pin" />
+                  <h3>{it ? "Punto d'incontro" : "Meeting point"}</h3>
+                  {clock && clock.length <= 18 ? <span className="xd-go-time"><Icon name="clock" />{clock}</span> : null}
+                </div>
+                <p className="xd-go-place">{meeting.place}</p>
+                {meeting.lines.length ? <p className="xd-go-lines">{meeting.lines.join("\n")}</p> : null}
+                {clock && clock.length > 18 ? <p className="xd-go-lines">{clock}</p> : null}
+                {detail?.meetingQuery ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directionsGo}</a> : null}
+              </div>
+              {detail?.meetingQuery ? <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
+            </div>
+          ) : meeting ? (
             <div className="xd-card xd-go">
               <div className="xd-go-head">
                 <Icon name="map-pin" />
@@ -1010,7 +1093,9 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             </div>
           ) : null}
         </div>
-        <div className="xd-accordion">
+      </section>
+      </div>
+      <div className="xd-accordion">
           {experience.highlights.length || experience.paragraphs.length ? (
             <article className="disclosure-item">
               <input className="disclosure-toggle" id={`xd-${slug}-desc`} type="checkbox" />
@@ -1037,7 +1122,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             </article>
           ) : null}
         </div>
-      </section>
 
       {mounted && detail?.fromPrice ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
@@ -1055,14 +1139,19 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {mounted && light != null && lightShots[light] ? createPortal(
-        <div className="xd-light" role="dialog" aria-modal="true" aria-label={t.view}>
+        <div className="xd-light" role="dialog" aria-modal="true" aria-label={t.view} onClick={() => setLight(null)}>
           <button type="button" className="xd-light-x" aria-label={t.close} onClick={() => setLight(null)}><Icon name="x" /></button>
-          <button type="button" className="xd-side is-prev" aria-label={t.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length)}><Icon name="arrow-left" /></button>
-          <figure>
+          {lightShots.length > 1 ? (
+            <button type="button" className="xd-side is-prev" aria-label={t.prev} onClick={(event) => { event.stopPropagation(); setLight((index) => index == null ? index : (index - 1 + lightShots.length) % lightShots.length); }}><Icon name="arrow-left" /></button>
+          ) : null}
+          <figure onClick={(event) => event.stopPropagation()}>
             <Photo shot={lightShots[light]} eager sizes="90vw" />
             {lightShots[light].stock ? <StockLabel /> : null}
           </figure>
-          <button type="button" className="xd-side is-next" aria-label={t.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % lightShots.length)}><Icon name="arrow-right" /></button>
+          {lightShots.length > 1 ? (
+            <button type="button" className="xd-side is-next" aria-label={t.next} onClick={(event) => { event.stopPropagation(); setLight((index) => index == null ? index : (index + 1) % lightShots.length); }}><Icon name="arrow-right" /></button>
+          ) : null}
+          <p className="xd-light-count">{light + 1} / {lightShots.length}</p>
         </div>,
         document.body,
       ) : null}

@@ -12,6 +12,8 @@ import { CinematicHero } from "./CinematicHero";
 import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
+import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
+import { PhoneMenu } from "./PhoneMenu";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import "./plan-your-trip/plan.css";
 
@@ -154,6 +156,14 @@ export function HomeView() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
+  useEffect(() => {
+    preloadMenuThumbs([
+      ...exploreItems.map((item) => item.image),
+      ...experienceItems.map((item) => item.image),
+      ...serviceItems.map((item) => item.image),
+      ...destinationItems.map((item) => item.image),
+    ]);
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [tripKind, setTripKind] = useState("");
   const [whenOpen, setWhenOpen] = useState(false);
@@ -221,6 +231,10 @@ export function HomeView() {
     }
 
     const centerRail = () => {
+      if (!window.matchMedia("(min-width: 1024px)").matches) {
+        rail.scrollLeft = 0;
+        return;
+      }
       // Force an instant jump to the exact midpoint. scroll-behavior smooth
       // animates via rAF (can stall on load), and scroll-snap would nudge us
       // off-center — disable both for the jump, then restore for swiping.
@@ -252,6 +266,7 @@ export function HomeView() {
   }, []);
 
   const returnServiceRailToMiddle = (delay = 480) => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     if (serviceRailReturnTimer.current) {
       window.clearTimeout(serviceRailReturnTimer.current);
     }
@@ -653,8 +668,7 @@ export function HomeView() {
               </a>
               <div
                 ref={languageMenu.ref}
-              className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-                onMouseLeave={() => setIsLanguageOpen(false)}
+                className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
               >
                 <button
                   className="language-button"
@@ -756,7 +770,7 @@ export function HomeView() {
                         activeExplore === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
@@ -780,7 +794,7 @@ export function HomeView() {
                   >
                     <span
                       className="experience-card-image"
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} />
                     </span>
@@ -800,7 +814,7 @@ export function HomeView() {
                   const description = it && item.descriptionIt ? item.descriptionIt : item.description;
                   return (
                   <a className="experience-card" href={item.href} key={item.title}>
-                    <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                    <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                       <StockMark src={item.image} />
                     </span>
                     <span className="experience-card-title">{title}</span>
@@ -840,7 +854,7 @@ export function HomeView() {
                         activeDestination === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
@@ -883,30 +897,63 @@ export function HomeView() {
             </button>
 
             <div className="site-menu-content">
+              <PhoneMenu
+                lang={selectedLanguage.code === "it" ? "it" : "en"}
+                onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+              />
+              <div className="site-menu-legacy">
               <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-              <nav className="site-menu-links" aria-label="Expanded navigation">
-                {(
-                  [
+              {([
+                {
+                  kicker: selectedLanguage.code === "it" ? "Esperienze" : "Experiences",
+                  items: experienceItems.map((item) => ({
+                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                    href: item.href ?? (item.title === "off road" ? "/off-road" : "/escursioni"),
+                  })),
+                },
+                {
+                  kicker: selectedLanguage.code === "it" ? "Servizi" : "Services",
+                  items: serviceItems.map((item) => ({
+                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                    href: item.href,
+                  })),
+                },
+                {
+                  kicker: selectedLanguage.code === "it" ? "Esplora" : "Explore",
+                  items: exploreItems.map((item) => ({
+                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                    href: item.href,
+                  })),
+                },
+                {
+                  kicker: selectedLanguage.code === "it" ? "Destinazioni" : "Destinations",
+                  items: destinationItems.map((item) => ({
+                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                    href: destinationHref(item.title),
+                  })),
+                },
+                {
+                  kicker: selectedLanguage.code === "it" ? "Pagine" : "Pages",
+                  items: [
                     { label: "Home", href: "/" },
-                    ...exploreItems.filter((item) => item.href !== "/food-and-wine").map((item) => ({
-                      label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                      href: item.href,
-                    })),
+                    { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
+                    { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
                     { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
                     { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                  ]
-                ).map((item, index) => (
-                  <a
-                    href={item.href}
-                    key={item.label}
-                    data-drawer-item=""
-                    style={{ "--item-index": index } as CSSProperties}
-                    onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
-                  >
-                    <span className="item-reveal"><span className="item-label">{item.label}</span></span>
-                  </a>
-                ))}
-              </nav>
+                  ],
+                },
+              ] as const).map((group) => (
+                <div className="site-menu-group" key={group.kicker}>
+                  <p className="site-menu-kicker">{group.kicker}</p>
+                  <nav className="site-menu-sublinks" aria-label={group.kicker}>
+                    {group.items.map((item) => (
+                      <a href={item.href} key={item.href + item.label} onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}>
+                        {item.label}
+                      </a>
+                    ))}
+                  </nav>
+                </div>
+              ))}
 
               <div className="site-menu-divider" aria-hidden="true" />
 
@@ -926,6 +973,7 @@ export function HomeView() {
               </p>
             </div>
             <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
+              </div>
             </div>
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
@@ -1013,7 +1061,7 @@ export function HomeView() {
                   height="1920"
                   src="images/la-pelosa.png"
                   className="home-about-img"
-                  alt=""
+                  alt="The perfect Sardinia experience"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
@@ -1082,7 +1130,7 @@ export function HomeView() {
               {serviceCards.map((card) =>
                 card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Escursioni" || card.title === "Cooking Classes" ? (
                   <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Escursioni" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
@@ -1093,7 +1141,7 @@ export function HomeView() {
                   </a>
                 ) : (
                   <article className="service-story-card" key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
