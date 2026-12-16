@@ -1,21 +1,24 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { HIcon } from "../hotels/icons";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
 import type { StyledCard } from "./data";
+import { KIND_LABEL, KindIcon, kindsFor } from "./kinds";
 import "./styled.css";
 
 function t(copy: { en: string; it: string }, it: boolean) {
   return it ? copy.it : copy.en;
 }
 
-export function Catalogue({ title, cards, showTitle = true }: { title: { en: string; it: string }; cards: StyledCard[]; showTitle?: boolean }) {
+export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds = false, emptyLabel }: { title: { en: string; it: string }; cards: StyledCard[]; showTitle?: boolean; toolbar?: ReactNode; showKinds?: boolean; emptyLabel?: string }) {
   const it = useSiteLang() === "it";
   return (
     <div className={showTitle ? "sx-page" : "sx-page sx-page--cards"}>
       {showTitle ? <h1>{t(title, it)}</h1> : null}
-      <div className="sx-grid">
+      {toolbar}
+      {cards.length ? <div className="sx-grid">
         {cards.map((card) => {
           const href = card.href ?? `/${card.group}/${card.slug}`;
           const foot = card.place ?? card.when;
@@ -29,6 +32,16 @@ export function Catalogue({ title, cards, showTitle = true }: { title: { en: str
               <div className="sx-content">
                 <div className="sx-top">
                   <span className="sx-badge">{t(card.badge, it)}</span>
+                  {showKinds && kindsFor(card.slug).length ? (
+                    <ul className="sx-kinds" aria-label={it ? "Include" : "Includes"}>
+                      {kindsFor(card.slug).map((kind) => (
+                        <li key={kind}>
+                          <span className="sr-only">{t(KIND_LABEL[kind], it)}</span>
+                          <KindIcon kind={kind} />
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                 </div>
                 <div>
                   <h2>{t(card.title, it)}</h2>
@@ -55,7 +68,7 @@ export function Catalogue({ title, cards, showTitle = true }: { title: { en: str
             </article>
           );
         })}
-      </div>
+      </div> : emptyLabel ? <p className="sx-match-none">{emptyLabel}</p> : null}
     </div>
   );
 }

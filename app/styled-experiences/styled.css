@@ -65,6 +65,31 @@
 .sx-card:hover .sx-photo img { transform: scale(1.035); transition: transform .5s ease; }
 .sx-content { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
 .sx-top, .sx-meta, .sx-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sx-top { flex-wrap: wrap; }
+.sx-kinds { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; color: #a4c9c8; flex: none; }
+.sx-kinds li { display: flex; }
+.sx-kindbar { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 22px; }
+.sx-kindbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid #494643;
+  background: transparent;
+  color: #f5f2eb;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.sx-kindbar button svg { width: 18px; height: 18px; flex: none; }
+.sx-kindbar button[aria-pressed="true"] { background: #2c7882; border-color: #2c7882; }
+.sx-kindbar button:focus-visible { outline: 2px solid #a4c9c8; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .sx-hero-open + #category-list .sx-page--cards:has(.sx-kindbar) { padding-top: 230px; }
+}
+.sx-match-none { margin: 0; color: #d5d1ca; font-size: 16px; }
 .sx-badge { display: flex; align-items: center; gap: 6px; border-radius: 30px; background: #2d5356; color: #cce4e5; padding: 6px 12px; font-size: 13px; }
 .sx-card h2 { font-size: clamp(20px, 1.35vw, 25px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 6px; font-weight: 650; }
 .sx-desc { margin: 0; color: #b7b3ac; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }

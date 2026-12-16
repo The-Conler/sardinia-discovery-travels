@@ -5,6 +5,7 @@ import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
 import type { StyledCard } from "./data";
 import { Catalogue } from "./Catalogue";
+import { KIND_LABEL, KindIcon, TREK_KINDS, type TrekKind, kindsFor } from "./kinds";
 
 const MONTHS = [
   { id: "4", en: "April", it: "Aprile" },
@@ -56,6 +57,7 @@ function scrollToList() {
 export function CategoryListing({ title, photo, cards }: { title: { en: string; it: string }; photo: string; cards: StyledCard[] }) {
   const it = useSiteLang() === "it";
   const [place, setPlace] = useState("all");
+  const [kind, setKind] = useState<"all" | TrekKind>("all");
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
   const label = it ? title.it : title.en;
@@ -63,7 +65,17 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
     const names = cards.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
     return [...new Set(names)];
   }, [cards, it]);
-  const shown = place === "all" ? cards : cards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
+  const cardKinds = (card: StyledCard) => card.group === "escursioni" ? kindsFor(card.slug) : [];
+  const hasKinds = cards.some((card) => cardKinds(card).length > 0);
+  const usedKinds = TREK_KINDS.filter((item) => cards.some((card) => cardKinds(card).includes(item)));
+  const shown = cards.filter((card) => {
+    const placeOk = place === "all" || Boolean(card.place && (it ? card.place.it : card.place.en) === place);
+    const kindOk = kind === "all" || cardKinds(card).includes(kind);
+    return placeOk && kindOk;
+  });
+  const emptyLabel = kind !== "all"
+    ? (it ? "Nessuna esperienza in questa categoria." : "No experiences in this category.")
+    : (it ? "Nessuna esperienza in questa località." : "No experiences in this location.");
 
   return (
     <>
@@ -119,7 +131,26 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
         </form>
       </section>
       <div id="category-list">
-        {shown.length ? <Catalogue title={title} cards={shown} showTitle={false} /> : <p className="sx-none">{it ? "Nessuna esperienza in questa località." : "No experiences in this location."}</p>}
+        {hasKinds || shown.length ? (
+          <Catalogue
+            title={title}
+            cards={shown}
+            showTitle={false}
+            showKinds={hasKinds}
+            emptyLabel={emptyLabel}
+            toolbar={hasKinds ? (
+              <div className="sx-kindbar" role="group" aria-label={it ? "Categorie" : "Categories"}>
+                <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>{it ? "Tutte" : "All"}</button>
+                {usedKinds.map((item) => (
+                  <button key={item} type="button" aria-pressed={kind === item} onClick={() => setKind(item)}>
+                    <KindIcon kind={item} />
+                    {it ? KIND_LABEL[item].it : KIND_LABEL[item].en}
+                  </button>
+                ))}
+              </div>
+            ) : undefined}
+          />
+        ) : <p className="sx-none">{emptyLabel}</p>}
       </div>
     </>
   );
