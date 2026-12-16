@@ -6,6 +6,7 @@ import { SITE_LANG_EVENT, isSiteLang, readSiteLang, writeSiteLang } from "./site
 import { createPortal } from "react-dom";
 import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
+import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -93,7 +94,14 @@ export function SiteHeader() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
-  const languageClose = useRef<number | null>(null);
+  useEffect(() => {
+    preloadMenuThumbs([
+      ...exploreItems.map((item) => item.image),
+      ...experienceItems.map((item) => item.image),
+      ...serviceItems.map((item) => item.image),
+      ...destinationItems.map((item) => item.image),
+    ]);
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuOrigin, setMenuOrigin] = useState<CSSProperties>({});
@@ -295,13 +303,6 @@ export function SiteHeader() {
             <div
               ref={languageMenu.ref}
               className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-              onMouseEnter={() => {
-                if (languageClose.current) window.clearTimeout(languageClose.current);
-              }}
-              onMouseLeave={() => {
-                if (languageClose.current) window.clearTimeout(languageClose.current);
-                languageClose.current = window.setTimeout(() => setIsLanguageOpen(false), 220);
-              }}
             >
               <button
                 className="language-button"
@@ -398,7 +399,7 @@ export function SiteHeader() {
                   <div
                     className={`explore-image-layer ${activeExplore === index ? "is-visible" : ""}`}
                     key={item.image}
-                    style={{ backgroundImage: `url(${item.image})` }}
+                    style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                   >
                     <StockMark src={item.image} corner="right" />
                   </div>
@@ -416,7 +417,7 @@ export function SiteHeader() {
                 const href = "href" in item && item.href ? item.href : item.title === "hotel" ? "/hotels" : item.title === "off road" ? "/off-road" : "/#experiences";
                 return (
                 <a className="experience-card" href={href} key={item.title}>
-                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                  <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                     <StockMark src={item.image} />
                   </span>
                   <span className="experience-card-title">{title}</span>
@@ -435,7 +436,7 @@ export function SiteHeader() {
                 const description = it && item.descriptionIt ? item.descriptionIt : item.description;
                 return (
                 <a className="experience-card" href={item.href} key={item.title}>
-                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                  <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                     <StockMark src={item.image} />
                   </span>
                   <span className="experience-card-title">{title}</span>
@@ -471,7 +472,7 @@ export function SiteHeader() {
                   <div
                     className={`destination-image-layer ${activeDestination === index ? "is-visible" : ""}`}
                     key={item.image}
-                    style={{ backgroundImage: `url(${item.image})` }}
+                    style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                   >
                     <StockMark src={item.image} corner="right" />
                   </div>

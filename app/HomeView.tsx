@@ -12,6 +12,7 @@ import { CinematicHero } from "./CinematicHero";
 import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
+import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import "./plan-your-trip/plan.css";
 
@@ -154,7 +155,14 @@ export function HomeView() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
-  const languageClose = useRef<number | null>(null);
+  useEffect(() => {
+    preloadMenuThumbs([
+      ...exploreItems.map((item) => item.image),
+      ...experienceItems.map((item) => item.image),
+      ...serviceItems.map((item) => item.image),
+      ...destinationItems.map((item) => item.image),
+    ]);
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [tripKind, setTripKind] = useState("");
   const [whenOpen, setWhenOpen] = useState(false);
@@ -654,14 +662,7 @@ export function HomeView() {
               </a>
               <div
                 ref={languageMenu.ref}
-              className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-                onMouseEnter={() => {
-                if (languageClose.current) window.clearTimeout(languageClose.current);
-              }}
-              onMouseLeave={() => {
-                if (languageClose.current) window.clearTimeout(languageClose.current);
-                languageClose.current = window.setTimeout(() => setIsLanguageOpen(false), 220);
-              }}
+                className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
               >
                 <button
                   className="language-button"
@@ -763,7 +764,7 @@ export function HomeView() {
                         activeExplore === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
@@ -787,7 +788,7 @@ export function HomeView() {
                   >
                     <span
                       className="experience-card-image"
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} />
                     </span>
@@ -807,7 +808,7 @@ export function HomeView() {
                   const description = it && item.descriptionIt ? item.descriptionIt : item.description;
                   return (
                   <a className="experience-card" href={item.href} key={item.title}>
-                    <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                    <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                       <StockMark src={item.image} />
                     </span>
                     <span className="experience-card-title">{title}</span>
@@ -847,7 +848,7 @@ export function HomeView() {
                         activeDestination === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
