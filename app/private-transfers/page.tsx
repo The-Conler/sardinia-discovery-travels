@@ -31,6 +31,32 @@ export default function PrivateTransfersPage() {
             <TransferOpening />
           </section>
 
+          <section className="pt-schedule" aria-label="Ways to travel">
+            <div className="pt-schedule-copy">
+              <h2>Private transfers on your schedule.</h2>
+              <p>From airport arrivals to evenings out. Arrange one ride, a return journey or a driver throughout your holiday.</p>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /><circle cx="12" cy="10" r="2.2" /></svg>
+                  <div><strong>Single transfers</strong><span>Airports, ports, hotels and any destination.</span></div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" /></svg>
+                  <div><strong>Days &amp; evenings out</strong><span>Beaches, restaurants and clubs, with a return pickup.</span></div>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></svg>
+                  <div><strong>A driver for your stay</strong><span>Selected dates or your entire holiday.</span></div>
+                </li>
+              </ul>
+              <a className="pt-schedule-go" href="#pt-booking">Plan your transfer <span aria-hidden="true">→</span></a>
+            </div>
+            <figure>
+              <img src="/transfers/schedule.webp" alt="A couple walking to a black van with a suitcase" />
+              <figcaption>illustrative image</figcaption>
+            </figure>
+          </section>
+
           <section className="pt-booking-section" id="pt-booking" aria-label="Book a transfer">
             <TransferBooking />
           </section>

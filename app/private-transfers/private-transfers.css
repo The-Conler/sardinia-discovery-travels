@@ -45,6 +45,30 @@
   }
 }
 
+.pt-schedule{display:grid;grid-template-columns:minmax(0,560px) minmax(280px,520px);gap:40px 64px;align-items:center;justify-content:space-between;padding:72px clamp(20px,4vw,72px);background:#1c1a17;color:#f4f1ea}
+.pt-schedule-copy{max-width:560px}
+.pt-schedule h2{margin:0;font-size:44px;font-weight:560;line-height:1.08;letter-spacing:-.03em;color:#f7f4ef}
+.pt-schedule-copy>p{margin:18px 0 0;max-width:46ch;font-size:18px;line-height:1.45;color:#d9d3c8}
+.pt-schedule ul{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:18px}
+.pt-schedule li{display:flex;align-items:flex-start;gap:14px}
+.pt-schedule svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:#8fb7b3;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.pt-schedule strong{display:block;font-size:18px;font-weight:650;line-height:1.25;color:#f7f4ef}
+.pt-schedule li span{display:block;margin-top:3px;font-size:16px;line-height:1.4;color:#c9c2b6}
+.pt-schedule-go{display:inline-flex;align-items:center;gap:8px;margin-top:28px;padding:14px 22px;border-radius:999px;background:#f4efe6;color:#1c1a17;font-size:16px;font-weight:650;text-decoration:none}
+.pt-schedule-go:hover{background:#fff}
+.pt-schedule figure{position:relative;margin:0;max-width:560px;justify-self:end}
+.pt-schedule img{display:block;width:100%;height:auto;border-radius:22px}
+.pt-schedule figcaption{position:absolute;left:16px;bottom:14px;margin:0;color:rgba(255,255,255,.92);font-size:13px;line-height:1.2;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+@media (min-width: 1024px) {
+  .pt-schedule { zoom: calc(1 / var(--site-zoom)); }
+}
+@media (max-width: 800px) {
+  .pt-schedule{grid-template-columns:1fr;gap:28px;padding:48px 16px 40px}
+  .pt-schedule h2{font-size:36px}
+  .pt-schedule-copy>p{font-size:17px}
+  .pt-schedule figure{max-width:none;justify-self:stretch}
+}
+
 /* Booking section stays below the opening. */
 .pt-booking-section{position:relative;z-index:2;margin-top:0;padding:48px 0 64px}
 
