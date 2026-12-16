@@ -79,7 +79,8 @@ export default function BoatToursPage() {
           <main className="boat-page">
             <SiteHeader />
 
-            <section className="boat-hero-wrap" aria-labelledby="boat-hero-title">
+            <section className="boat-hero-wrap" aria-label={it ? "Tour in barca" : "Boat tours"}>
+              <h1 className="sr-only">{it ? "Tour in barca" : "Boat tours"}</h1>
               <div className="boat-hero">
                 <img
                   src="/experiences/boat-hero.jpg"
@@ -87,7 +88,6 @@ export default function BoatToursPage() {
                 />
                 <StockMark src="/experiences/boat-hero.jpg" corner="right" />
                 <div className="boat-hero-shade" />
-                <h1 id="boat-hero-title" className="boat-hero-coast">Discover the Sardinian Coast Line</h1>
               </div>
 
               <form className="boat-book" id="book" aria-label={it ? "Cerca esperienze in barca" : "Search boat experiences"} onSubmit={(event) => { event.preventDefault(); setSearch({ id: Date.now(), port, destination }); scrollToCatalogue(); }}>
@@ -136,17 +136,6 @@ export default function BoatToursPage() {
                   {it ? "Cerca" : "Search"}
                 </button>
               </form>
-            </section>
-
-            <section className="boat-next" aria-labelledby="boat-next-title">
-              <h2 id="boat-next-title">Raw elegance, pristine shores</h2>
-              <p>
-                Rugged, wild, and undeniably beautiful, Corsica and Sardinia offer an escape into the untouched heart
-                of the Mediterranean. Corsica stuns with its dramatic mountain landscapes, hidden beaches, and rich
-                French-Italian culture, while Sardinia&rsquo;s Costa Smeralda is famed for its turquoise waters, luxury
-                resorts, and vibrant nightlife. Whether you seek adventure or relaxation, these islands offer a perfect
-                mix of nature, history, and indulgence.
-              </p>
             </section>
 
             <BoatTypes />
