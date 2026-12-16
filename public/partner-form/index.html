@@ -62,7 +62,7 @@ img{display:block}
 @media (max-width:640px){.ct-page,.ct-bar,.sd-header,.sd-modal{--t-title:34px;--t-title-xl:44px;--t-display:38px;--t-sub:17px;--t-q:18px;--t-card:16px}}
 
 /* ---------- Site header (stand-in for the real site header) ---------- */
-.sd-header{position:absolute;top:0;left:0;right:0;z-index:20;padding:clamp(28px,4.6vw,72px) var(--ct-gutter) 0}
+.sd-header{position:absolute;top:0;left:0;right:0;z-index:80;padding:clamp(28px,4.6vw,72px) var(--ct-gutter) 0;background:#1f1d1c}
 .sd-header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:clamp(20px,2.6vw,34px);border-bottom:1px solid rgba(248,244,238,.12)}
 .sd-logo{display:inline-flex;flex-direction:column;align-items:center;gap:2px;color:var(--ct-cream);text-decoration:none;line-height:1}
 .sd-logo img{display:block;width:auto;height:clamp(60px,6.4vw,88px)}
@@ -369,7 +369,8 @@ html:has(.ct-wizard.is-fleet){overflow:hidden}
 a.ct-term{color:inherit;text-decoration:none;cursor:pointer}
 .ct-term h3{margin:0;font-size:var(--t-q);font-weight:500;color:var(--ct-cream)}
 .ct-term-ph{margin:0;padding:16px 20px;border-radius:var(--ct-radius);border:1.5px dashed rgba(248,244,238,.28);color:var(--ct-muted);font-style:italic;line-height:1.45}
-.ct-partner-terms{max-height:70vh;overflow:auto;margin:0 0 16px;padding:8px 4px 8px 0;font-size:17px;line-height:1.5;color:var(--ct-cream)}
+.ct-partner-terms{max-height:70vh;margin:0 0 16px;overflow:hidden;contain:paint;position:relative;z-index:0;isolation:isolate;border-radius:12px}
+.ct-partner-terms-in{max-height:70vh;overflow:auto;overscroll-behavior:contain;padding:8px 4px 8px 0;font-size:17px;line-height:1.5;color:var(--ct-cream)}
 .ct-partner-terms h1{margin:0 0 12px;font-size:28px;font-weight:500;line-height:1.15}
 .ct-partner-terms h2{margin:22px 0 8px;font-size:20px;font-weight:500;line-height:1.25}
 .ct-partner-terms h3{margin:14px 0 6px;font-size:17px;font-weight:500}
@@ -1992,7 +1993,7 @@ const defaults = () => ({
         addr:'', comune:'', prov:'', region:'Sardegna', cap:'', country:'Italia', sameOp:true, opAddr:'', opComune:'',
         useContact:false, email:'', phone:'', website:'' },
   paths:[], exps:[], conv:newConv(),
-  consents:{ privacy:false, evaluation:false },
+  consents:{ privacy:false, evaluation:false, partnerTerms:false },
   help:[], submitted:null, submitting:false
 });
 
@@ -4448,7 +4449,7 @@ const EV = {
       <div class="ct-steppers">${stepper(P(i,`price.${b}.incl`), t('pr_incl'), t('pr_inclD'), 1, 200)}</div>
       </div>`).join('')}`); },
   cond: i => { const e=E(i); if(e.billing==='bill_receipt') e.billing=''; return split(head(t('cd_title'), t('cd_sub'), ecount(i)), `
-    <div class="ct-partner-terms" data-partner-terms></div>
+    <div class="ct-partner-terms"><div class="ct-partner-terms-in" data-partner-terms></div></div>
     <p class="ct-partner-link"><a href="../termini-partner/" target="_blank" rel="noopener">Termini e condizioni per i partner</a></p>
     ${check(P(i,'termsAccepted'), t('term_accept'))}
     ${toggle(P(i,'exclusive'), t('exclusive'), t('exclusiveD'), 'tip_excl')}
@@ -4694,7 +4695,7 @@ function screens(){
     add('exp_more','prop',VW.exp_more,()=>S.exps.length>0);
   }
   if(S.paths.includes('B')) ['conv_type','conv_details','conv_interest','conv_ops'].forEach(k=>{ if(k!=='conv_type' && !S.conv.type) return; add(k,'prop',VW[k],OK[k]); });
-  add('review','review',VW.review,()=>S.consents.privacy && S.consents.evaluation && incomplete().length===0);
+  add('review','review',VW.review,()=>S.consents.privacy && S.consents.evaluation && S.consents.partnerTerms && incomplete().length===0);
   add('thanks',null,VW.thanks);
   return L;
 }
@@ -4863,6 +4864,11 @@ VW.review = () => {
       <h2 class="rv-name rv-name--lg">${pathsTxt}</h2></section>
   </div>
   ${row2 ? `<div class="rv-row rv-row--2${convOn?' is-b':''}">${row2}</div>` : ''}
+  <section class="rv-terms" aria-label="${esc(t('cd_title'))}">
+    <div class="ct-partner-terms"><div class="ct-partner-terms-in" data-partner-terms></div></div>
+    <p class="ct-partner-link"><a href="../termini-partner/" target="_blank" rel="noopener">Termini e condizioni per i partner</a></p>
+    ${check('consents.partnerTerms', t('term_accept'))}
+  </section>
   <div class="rv-consents">${check('consents.privacy', t('r_privacy'))}${check('consents.evaluation', t('r_eval'))}<span class="rv-help" id="rvHelp"></span></div>
 </div>`;
 };
