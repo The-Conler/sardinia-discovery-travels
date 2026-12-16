@@ -24,19 +24,12 @@ function pad(n: number) {
 
 type FactIcon = "calendar" | "moon" | "people";
 
-function groupNote(notes: string[] | undefined) {
-  return notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
-}
-
-/** Dates, duration and group, and only when that package already has the value. */
+/** Dates and duration, and only when that package already has the value. */
 function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
-  const copy = pkg[lang];
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
-  const group = groupNote(copy.notes);
   const rows: { icon: FactIcon; text: string }[] = [];
   if (dates.length) rows.push({ icon: "calendar", text: dates.join(" · ") });
   if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: PK[lang].nights(pkg.days, pkg.nights) });
-  if (group) rows.push({ icon: "people", text: group });
   return rows;
 }
 

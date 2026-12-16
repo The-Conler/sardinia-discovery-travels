@@ -1624,10 +1624,11 @@ body:has(.pk-detail) { background: #161412; }
 .pk-slidehero-note {
   margin: calc(2 * var(--pu)) 0 0;
   max-width: calc(420 * var(--pu));
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.78);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   font-size: calc(13 * var(--pu));
   line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
 }
 .pk-slidehero-meta svg { flex: none; width: calc(16 * var(--pu)); height: calc(16 * var(--pu)); }
 .pk-slidehero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(12 * var(--pu)); margin-top: calc(6 * var(--pu)); }
