@@ -76,7 +76,10 @@ export function PackageHero({
   const touch = useRef<{ x: number; y: number } | null>(null);
   const openRef = useRef(false);
   const gen = useRef(0);
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() => {
+    const opening = HERO_SLIDES.findIndex((pkg) => pkg.slug === "esempio-supramonte");
+    return opening >= 0 ? opening : 0;
+  });
   const [leaving, setLeaving] = useState<number | null>(null);
   const [reveal, setReveal] = useState(false);
   const [prog, setProg] = useState({ key: 0, delay: "0s" });
@@ -235,10 +238,6 @@ export function PackageHero({
       <div className="pk-slidehero-shade" aria-hidden="true" />
       <div className="pk-slidehero-ui">
         <div className="pk-slidehero-meter">
-          <p className="pk-slidehero-count" aria-hidden="true">
-            <span>{pad(index + 1)}</span>
-            <span className="pk-slidehero-count-muted"> — {total}</span>
-          </p>
           <div className="pk-slidehero-segs" aria-hidden="true">
             {slides.map((pkg, i) => (
               <span key={pkg.slug} className={i === index ? "is-on" : ""}>
@@ -267,30 +266,41 @@ export function PackageHero({
               ))}
             </ul>
           ) : null}
+          <p className="pk-slidehero-note">{t.sampleLine}</p>
           <div className="pk-slidehero-actions">
-            <a className="pk-slidehero-btn is-fill" href="#pk-packages" onClick={onExplore}>{t.viewAll} <span aria-hidden="true">→</span></a>
-            <a className="pk-slidehero-btn is-line" href={packageHref}>{t.viewTrip}</a>
+            <a className="pk-slidehero-btn is-fill" href={packageHref}>{t.viewTrip} <span aria-hidden="true">→</span></a>
+            <a className="pk-slidehero-btn is-line" href="#pk-packages" onClick={onExplore}>{t.allPackages}</a>
           </div>
         </div>
-        <div className="pk-slidehero-switcher">
-            <div className="pk-slidehero-thumbs" role="tablist" aria-label={t.nav}>
-              {slides.map((pkg, i) => (
-                <button
-                  key={pkg.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === index}
-                  aria-label={copyOf(pkg).title}
-                  className={i === index ? "is-on" : ""}
-                  onClick={() => go(i, true)}
-                >
-                  <span className="pk-slidehero-num">{pad(i + 1)}.</span>
-                  <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
-                  <StockMark src={realPhoto(pkg)} />
-                </button>
-              ))}
-            </div>
-            <div className="pk-slidehero-thumbline" aria-hidden="true" />
+        <div className="pk-slidehero-rail">
+          <p className="pk-slidehero-count">
+            <span>{pad(index + 1)}</span>
+            <span className="pk-slidehero-count-muted"> / {total}</span>
+          </p>
+          <div className="pk-slidehero-thumbs" role="tablist" aria-label={t.nav}>
+            {slides.map((pkg, i) => (
+              <button
+                key={pkg.slug}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-label={copyOf(pkg).title}
+                className={i === index ? "is-on" : ""}
+                onClick={() => go(i, true)}
+              >
+                <span className="pk-slidehero-num" aria-hidden="true">{pad(i + 1)}</span>
+                <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+              </button>
+            ))}
+          </div>
+          <div className="pk-slidehero-arrows">
+            <button type="button" className="pk-slidehero-arrow" aria-label={t.prevSlide} onClick={() => go((index - 1 + slides.length) % slides.length, true)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <button type="button" className="pk-slidehero-arrow" aria-label={t.nextSlide} onClick={() => go((index + 1) % slides.length, true)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
