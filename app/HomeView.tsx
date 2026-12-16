@@ -11,7 +11,7 @@ import { GoogleReviews } from "./GoogleReviews";
 import { CinematicHero } from "./CinematicHero";
 import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
-import { readSiteLang, writeSiteLang } from "./siteLang";
+import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import "./plan-your-trip/plan.css";
 
@@ -186,9 +186,14 @@ export function HomeView() {
   }, [whenOpen]);
 
   useEffect(() => {
-    const code = readSiteLang();
-    const found = languages.find((language) => language.code === code);
-    if (found) setSelectedLanguage(found);
+    const apply = () => {
+      const code = readSiteLang();
+      const found = languages.find((language) => language.code === code);
+      if (found) setSelectedLanguage(found);
+    };
+    apply();
+    window.addEventListener(SITE_LANG_EVENT, apply);
+    return () => window.removeEventListener(SITE_LANG_EVENT, apply);
   }, []);
 
   useEffect(() => {

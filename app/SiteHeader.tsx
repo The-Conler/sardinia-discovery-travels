@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
-import { readSiteLang, writeSiteLang } from "./siteLang";
+import { SITE_LANG_EVENT, isSiteLang, readSiteLang, writeSiteLang } from "./siteLang";
 import { createPortal } from "react-dom";
 import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
@@ -101,11 +101,16 @@ export function SiteHeader() {
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    const code = readSiteLang();
-    const found = languages.find((language) => language.code === code);
-    if (found) setSelectedLanguage(found);
+    const apply = () => {
+      const code = readSiteLang();
+      const found = languages.find((language) => language.code === code);
+      if (found) setSelectedLanguage(found);
+    };
+    apply();
     const q = new URLSearchParams(window.location.search).get("lang");
-    if (q === "it" || q === "en") writeSiteLang(q);
+    if (isSiteLang(q)) writeSiteLang(q);
+    window.addEventListener(SITE_LANG_EVENT, apply);
+    return () => window.removeEventListener(SITE_LANG_EVENT, apply);
   }, []);
 
   useEffect(() => {

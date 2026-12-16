@@ -483,7 +483,7 @@ export function ContactWizard() {
           {head("What are you interested in?")}
           <MultiChoice legend="Choose all that apply" options={INTERESTS.map((opt) => showWine(opt, lang))} values={data.interests} onToggle={toggleWineList("interests")} layout="photos" />
           {data.interests.includes("wine") && (
-            <Toggle label={WINE_MULTI_COPY.en.label} sub={WINE_MULTI_COPY.en.hint} on={data.multiWinery} onChange={(v) => set("multiWinery", v)} />
+            <Toggle label={(lang === "nl" ? WINE_MULTI_COPY.nl : lang === "it" ? WINE_MULTI_COPY.it : WINE_MULTI_COPY.en).label} sub={(lang === "nl" ? WINE_MULTI_COPY.nl : lang === "it" ? WINE_MULTI_COPY.it : WINE_MULTI_COPY.en).hint} on={data.multiWinery} onChange={(v) => set("multiWinery", v)} />
           )}
           {data.interests.includes("other") && (
             <Field label="Tell us what you have in mind">
@@ -774,7 +774,7 @@ export function ContactWizard() {
           <Choice legend="How should we reply?" options={REPLY_VIA} value={data.replyVia} onChange={(v) => set("replyVia", v)} layout="pills" />
           <MultiChoice legend="What is it about?" sub="Optional" options={QUICK_TOPICS.map((opt) => showWine(opt, lang))} values={data.quickTopics} onToggle={toggleWineList("quickTopics")} layout="pills" />
           {data.quickTopics.includes("wine") && (
-            <Toggle label={WINE_MULTI_COPY.en.label} sub={WINE_MULTI_COPY.en.hint} on={data.multiWinery} onChange={(v) => set("multiWinery", v)} />
+            <Toggle label={(lang === "nl" ? WINE_MULTI_COPY.nl : lang === "it" ? WINE_MULTI_COPY.it : WINE_MULTI_COPY.en).label} sub={(lang === "nl" ? WINE_MULTI_COPY.nl : lang === "it" ? WINE_MULTI_COPY.it : WINE_MULTI_COPY.en).hint} on={data.multiWinery} onChange={(v) => set("multiWinery", v)} />
           )}
           <Field label="Rough dates" optional><input value={data.quickDates} onChange={(e) => set("quickDates", e.target.value)} placeholder="For example a week in mid June" /></Field>
           <div className="ct-steppers">
