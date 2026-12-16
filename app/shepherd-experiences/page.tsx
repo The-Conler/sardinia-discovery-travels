@@ -19,7 +19,7 @@ export default function ShepherdPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Shepherd experiences", it: "Esperienze del pastore" }} photo="/shepherd-experiences/goats.jpg" cards={SHEPHERD} />
+            <CategoryListing title={{ en: "Shepherd experiences", it: "Esperienze del pastore" }} photo="/shepherd-experiences/goats.webp" cards={SHEPHERD} />
           </main>
           <SiteFooter />
         </div>

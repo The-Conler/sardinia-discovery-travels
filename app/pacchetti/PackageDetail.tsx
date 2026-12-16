@@ -25,18 +25,18 @@ function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people
 }
 
 const DAY_PHOTOS = [
-  "/images/stock/experiences/alghero.jpg",
-  "/images/stock/experiences/bosa.jpg",
-  "/images/stock/experiences/castelsardo.jpg",
-  "/images/stock/experiences/cagliari.jpg",
-  "/images/stock/experiences/barumini.jpg",
-  "/images/stock/experiences/porto-flavia.jpg",
-  "/images/stock/packages/sardinia-hiking.jpg",
-  "/images/stock/experiences/trekking.jpg",
-  "/images/stock/experiences/nora.jpg",
-  "/images/stock/experiences/boat-tavolara.jpg",
-  "/images/stock/experiences/san-pantaleo.jpg",
-  "/images/stock/packages/hike-and-history.jpg",
+  "/images/stock/experiences/alghero.webp",
+  "/images/stock/experiences/bosa.webp",
+  "/images/stock/experiences/castelsardo.webp",
+  "/images/stock/experiences/cagliari.webp",
+  "/images/stock/experiences/barumini.webp",
+  "/images/stock/experiences/porto-flavia.webp",
+  "/images/stock/packages/sardinia-hiking.webp",
+  "/images/stock/experiences/trekking.webp",
+  "/images/stock/experiences/nora.webp",
+  "/images/stock/experiences/boat-tavolara.webp",
+  "/images/stock/experiences/san-pantaleo.webp",
+  "/images/stock/packages/hike-and-history.webp",
 ];
 
 function splitDay(title: string) {

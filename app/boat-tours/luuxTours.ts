@@ -99,7 +99,7 @@ const costa: {
     en: "On request, the route, the menu, or the stops at the coves can be adapted.",
     it: "Su richiesta si può adattare il percorso, il menu o le soste nelle cale.",
   },
-  photos: ["baunei-1.jpg", "baunei-9.jpg", "baunei-6.jpg", "baunei-4.jpg", "baunei-7.jpg", "baunei-3.jpg", "baunei-5.jpg", "baunei-8.jpg", "baunei-10.jpg", "baunei-11.jpg", "baunei-12.jpg", "baunei-2.jpg"],
+  photos: ["baunei-1.webp", "baunei-9.webp", "baunei-6.webp", "baunei-4.webp", "baunei-7.webp", "baunei-3.webp", "baunei-5.webp", "baunei-8.webp", "baunei-10.webp", "baunei-11.webp", "baunei-12.webp", "baunei-2.webp"],
 };
 
 const aperitif = {
@@ -156,7 +156,7 @@ const aperitif = {
     { icon: "wine", label: { en: "Sardinian wines, craft beers, alcoholic and soft drinks", it: "Vini sardi, birre artigianali, bibite alcoliche e analcoliche" } },
   ],
   note: { en: "", it: "" },
-  photos: ["aperitif-1.jpg", "aperitif-2.jpg", "aperitif-3.jpg", "aperitif-4.jpg"],
+  photos: ["aperitif-1.webp", "aperitif-2.webp", "aperitif-3.webp", "aperitif-4.webp"],
 };
 
 const TOURS = [costa, aperitif];

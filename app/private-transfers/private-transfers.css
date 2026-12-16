@@ -15,7 +15,7 @@
 
 /* Hero (full-bleed, cinematic) */
 .pt-hero{position:relative;isolation:isolate;text-align:center;padding:200px clamp(16px,calc(4 * var(--vw)),48px) 120px;overflow:hidden}
-.pt-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/transfers/hero.jpg") center/cover no-repeat}
+.pt-hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url("/transfers/hero.webp") center/cover no-repeat}
 .pt-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,17,16,.5) 0%,rgba(18,17,16,.7) 55%,var(--background) 100%)}
 .pt-hero>*{max-width:940px;margin-left:auto;margin-right:auto}
 .pt-hero .pt-eyebrow{margin-bottom:18px;color:#bfeae6}
@@ -242,8 +242,8 @@
 .pt-head-center{text-align:center;margin-left:auto;margin-right:auto}
 .pt-head-center .pt-block-sub{margin-left:auto;margin-right:auto}
 
-.pt-hiw-media img[src$="situations/airport.jpg"]{object-position:50% 80%}
-.pt-hiw-media img[src$="situations/ferry.jpg"]{object-position:30% 10%}
+.pt-hiw-media img[src$="situations/airport.webp"]{object-position:50% 80%}
+.pt-hiw-media img[src$="situations/ferry.webp"]{object-position:30% 10%}
 
 /* Choose a vehicle — shrinking pill and staggered arrow reveal */
 .pt-btn.button-02{position:relative;display:flex;align-items:center;width:300px;max-width:100%;height:48px;padding:0;gap:0;background:transparent;color:#06272c;transition:none}

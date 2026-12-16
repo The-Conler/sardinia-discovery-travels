@@ -8,7 +8,7 @@ const text = {
 const duration = { en: "1.5 to 2 hours", it: "1 ora e mezza o 2 ore" };
 const place = { en: "Tonara", it: "Tonara" };
 const photos = [
-  ...Array.from({ length: 14 }, (_, index) => `/workshop/cowbell/${index + 1}.jpg`),
+  ...Array.from({ length: 14 }, (_, index) => `/workshop/cowbell/${index + 1}.webp`),
   "/workshop/cowbell/vertical.webp",
 ];
 

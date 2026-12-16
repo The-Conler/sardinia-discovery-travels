@@ -9,10 +9,10 @@ import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
-  hero: "/images/blue-zone/stock/hero.jpg",
-  longevity: "/images/blue-zone/stock/longevity.jpg",
-  territory: "/images/blue-zone/stock/territory.jpg",
-  close: "/images/blue-zone/stock/close.jpg",
+  hero: "/images/blue-zone/stock/hero.webp",
+  longevity: "/images/blue-zone/stock/longevity.webp",
+  territory: "/images/blue-zone/stock/territory.webp",
+  close: "/images/blue-zone/stock/close.webp",
 };
 
 const COPY = {

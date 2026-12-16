@@ -36,12 +36,12 @@ const journeys = [
   ] }
 ];
 const stock = {
-  airport: "/transfers/situations/airport.jpg",
-  hotel: "/transfers/situations/hotel.jpg",
-  ferry: "/transfers/situations/ferry.jpg",
-  activity: "/transfers/situations/activity.jpg",
-  car: "/transfers/vclass-long.jpg",
-  cabin: "/transfers/interiors/cabin.jpg",
+  airport: "/transfers/situations/airport.webp",
+  hotel: "/transfers/situations/hotel.webp",
+  ferry: "/transfers/situations/ferry.webp",
+  activity: "/transfers/situations/activity.webp",
+  car: "/transfers/vclass-long.webp",
+  cabin: "/transfers/interiors/cabin.webp",
 };
 const journeyImages = [
   [stock.airport, stock.airport, stock.car, stock.hotel],

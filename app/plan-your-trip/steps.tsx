@@ -628,7 +628,7 @@ export function HowStep({ lang, plan, patch, toggle, howIndex, onHowIndex }: { l
           <p>{q.hint}</p>
           <div className={`py-cards py-how-opts${q.id === "mode" ? " is-photo" : q.options.some((option) => "text" in option && option.text) ? " is-rich" : " is-plain"}`}>
             {q.options.map((option) => q.id === "mode" ? (
-              <PhotoCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} image={option.id === "privata" ? "/images/stock/experiences/trekking.jpg" : option.id === "condivisa" ? "/images/stock/experiences/kayak.jpg" : "/locations/castelsardo.jpg"} stock={false} selected={q.selected.includes(option.id)} onClick={() => { q.pick(option.id); onHowIndex(Math.min(active + 1, questions.length - 1)); }} />
+              <PhotoCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} image={option.id === "privata" ? "/images/stock/experiences/trekking.webp" : option.id === "condivisa" ? "/images/stock/experiences/kayak.webp" : "/locations/castelsardo.webp"} stock={false} selected={q.selected.includes(option.id)} onClick={() => { q.pick(option.id); onHowIndex(Math.min(active + 1, questions.length - 1)); }} />
             ) : (
               <ChoiceCard key={option.id} icon={<HowOptIcon id={option.id} />} title={option.title} text={"text" in option ? option.text : undefined} selected={q.selected.includes(option.id)} multi={q.multi} onClick={() => {
                 q.pick(option.id);

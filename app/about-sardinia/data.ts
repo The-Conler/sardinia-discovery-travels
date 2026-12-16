@@ -15,20 +15,20 @@ export const PHOTOS: {
   pace: [string | null, string | null, string | null, string | null];
   islands: [string | null, string | null, string | null, string | null, string | null];
 } = {
-  hero: "/images/about-sardinia/stock/hero.jpg",
-  discover: "/images/about-sardinia/stock/discover.jpg",
+  hero: "/images/about-sardinia/stock/hero.webp",
+  discover: "/images/about-sardinia/stock/discover.webp",
   pace: [
-    "/images/about-sardinia/stock/pace-car.jpg",
-    "/images/about-sardinia/stock/pace-transfer.jpg",
-    "/images/about-sardinia/stock/pace-public.jpg",
-    "/images/about-sardinia/stock/pace-wheels.jpg",
+    "/images/about-sardinia/stock/pace-car.webp",
+    "/images/about-sardinia/stock/pace-transfer.webp",
+    "/images/about-sardinia/stock/pace-public.webp",
+    "/images/about-sardinia/stock/pace-wheels.webp",
   ],
   islands: [
-    "/images/about-sardinia/stock/island-maddalena.jpg",
-    "/images/about-sardinia/stock/island-asinara.jpg",
-    "/images/about-sardinia/stock/island-tavolara.jpg",
-    "/images/about-sardinia/stock/island-carloforte.jpg",
-    "/images/about-sardinia/stock/island-sant-antioco.jpg",
+    "/images/about-sardinia/stock/island-maddalena.webp",
+    "/images/about-sardinia/stock/island-asinara.webp",
+    "/images/about-sardinia/stock/island-tavolara.webp",
+    "/images/about-sardinia/stock/island-carloforte.webp",
+    "/images/about-sardinia/stock/island-sant-antioco.webp",
   ],
 };
 

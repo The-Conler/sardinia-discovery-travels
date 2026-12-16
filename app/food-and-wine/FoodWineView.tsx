@@ -7,7 +7,7 @@ import { Catalogue } from "../styled-experiences/Catalogue";
 import { COOKING } from "../styled-experiences/data";
 import "../close-cta.css";
 
-const HERO = "/images/stock/experiences/wine.jpg";
+const HERO = "/images/stock/experiences/wine.webp";
 const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
 const COPY = {

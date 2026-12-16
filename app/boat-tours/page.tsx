@@ -83,10 +83,10 @@ export default function BoatToursPage() {
               <h1 className="sr-only">{it ? "Tour in barca" : "Boat tours"}</h1>
               <div className="boat-hero">
                 <img
-                  src="/experiences/boat-hero.jpg"
+                  src="/experiences/boat-hero.webp"
                   alt="Aerial view of a motor yacht crossing clear turquoise water"
                 />
-                <StockMark src="/experiences/boat-hero.jpg" corner="right" />
+                <StockMark src="/experiences/boat-hero.webp" corner="right" />
                 <div className="boat-hero-shade" />
               </div>
 

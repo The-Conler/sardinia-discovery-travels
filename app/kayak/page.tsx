@@ -19,7 +19,7 @@ export default function KayakPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Kayak", it: "Kayak" }} photo="/kayak/tepilora-1.jpg" cards={KAYAK} />
+            <CategoryListing title={{ en: "Kayak", it: "Kayak" }} photo="/kayak/tepilora-1.webp" cards={KAYAK} />
           </main>
           <SiteFooter />
         </div>

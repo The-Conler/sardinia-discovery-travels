@@ -229,7 +229,7 @@ export function AboutView() {
           <div className="ab-founder">
             <figure className="ab-founder-photo">
               <img
-                src="/about/claudio-alias.jpg"
+                src="/about/claudio-alias.webp"
                 alt="Claudio Alias, founder of Sardinia Discovery Travels"
                 width={1000}
                 height={1000}

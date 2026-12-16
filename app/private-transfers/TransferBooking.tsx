@@ -29,10 +29,10 @@ const AIRPORTS: Place[] = [
 
 type Extra = { id: string; label: string; price: number; image: string };
 const EXTRAS: Extra[] = [
-  { id: "seat-infant", label: "Child seat (0–1 yr)", price: 12, image: "/transfers/extras/infant-seat.jpg" },
-  { id: "seat-toddler", label: "Child seat (3+ yr)", price: 12, image: "/transfers/extras/child-seat.jpg" },
-  { id: "booster", label: "Booster seat", price: 10, image: "/transfers/extras/booster.jpg" },
-  { id: "bike", label: "Bike box", price: 18, image: "/transfers/extras/bike-box.jpg" },
+  { id: "seat-infant", label: "Child seat (0–1 yr)", price: 12, image: "/transfers/extras/infant-seat.webp" },
+  { id: "seat-toddler", label: "Child seat (3+ yr)", price: 12, image: "/transfers/extras/child-seat.webp" },
+  { id: "booster", label: "Booster seat", price: 10, image: "/transfers/extras/booster.webp" },
+  { id: "bike", label: "Bike box", price: 18, image: "/transfers/extras/bike-box.webp" },
 ];
 
 // ---- Mock distance/time engine (swap for Google Directions later) ------------

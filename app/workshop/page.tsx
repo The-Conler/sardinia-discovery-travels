@@ -19,7 +19,7 @@ export default function WorkshopPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Workshop", it: "Laboratorio" }} photo="/workshop/loom.jpg" cards={WORKSHOP} />
+            <CategoryListing title={{ en: "Workshop", it: "Laboratorio" }} photo="/workshop/loom.webp" cards={WORKSHOP} />
           </main>
           <SiteFooter />
         </div>

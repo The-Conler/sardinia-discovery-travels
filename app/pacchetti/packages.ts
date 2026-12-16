@@ -86,7 +86,7 @@ export const PACKAGES: SamplePackage[] = [
       "/destinations/north/nd-costa-smeralda.webp",
       "/destinations/north/ns-yacht.webp",
       "/experiences/boat-tour.webp",
-      "/locations/la-maddalena.jpg",
+      "/locations/la-maddalena.webp",
     ],
     dates: [
       { it: "12–16 maggio 2027", en: "12–16 May 2027" },
@@ -260,7 +260,7 @@ export const PACKAGES: SamplePackage[] = [
     priceFrom: null,
     // Mamuthones and an Issohadore, Mamoiada. Photo by alice.grussu,
     // Wikimedia Commons, CC BY-SA 4.0. Resized copy stays under that licence.
-    // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.jpg
+    // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.webp
     images: ["/pacchetti/carnevale-mamoiada.webp"],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },

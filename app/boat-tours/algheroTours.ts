@@ -93,7 +93,7 @@ const asinara: Tour = {
     { icon: "utensils", label: lunchMenu },
     { icon: "fish", label: masks },
   ],
-  photos: ["asinara-pelosa-catamarano-1.jpg", "asinara-pelosa-catamarano-2.jpg", "asinara-pelosa-catamarano-3.jpg", "asinara-pelosa-catamarano-4.jpg", "asinara-pelosa-catamarano-5.jpg", "asinara-pelosa-catamarano-6.jpg"],
+  photos: ["asinara-pelosa-catamarano-1.webp", "asinara-pelosa-catamarano-2.webp", "asinara-pelosa-catamarano-3.webp", "asinara-pelosa-catamarano-4.webp", "asinara-pelosa-catamarano-5.webp", "asinara-pelosa-catamarano-6.webp"],
 };
 
 const capoFull: Tour = {
@@ -128,7 +128,7 @@ const capoFull: Tour = {
     { icon: "fish", label: masks },
     { icon: "boat", label: sup },
   ],
-  photos: ["capocaccia-catamarano-1.jpg", "capocaccia-catamarano-3.jpg", "capocaccia-catamarano-5.jpg", "capocaccia-catamarano-6.jpg", "capocaccia-catamarano-7.jpg", "Capocaccia-catamarano.jpg"],
+  photos: ["capocaccia-catamarano-1.webp", "capocaccia-catamarano-3.webp", "capocaccia-catamarano-5.webp", "capocaccia-catamarano-6.webp", "capocaccia-catamarano-7.webp", "Capocaccia-catamarano.webp"],
 };
 
 const slots: Copy = { en: "9:00–12:00, 12:00–15:00, 15:00–18:00, 18:00–20:00", it: "9:00–12:00, 12:00–15:00, 15:00–18:00, 18:00–20:00" };
@@ -164,7 +164,7 @@ const capoHalf: Tour = {
     { icon: "fish", label: masks },
     { icon: "boat", label: sup },
   ],
-  photos: ["capocaccia-catamarano-mezza-1.jpg", "capocaccia-catamarano-mezza-2.jpg", "capocaccia-catamarano-mezza-3.jpg", "capocaccia-catamarano-mezza-4.jpg", "capocaccia-catamarano-mezza-5.jpg", "capocaccia-catamarano-mezza-8.jpg"],
+  photos: ["capocaccia-catamarano-mezza-1.webp", "capocaccia-catamarano-mezza-2.webp", "capocaccia-catamarano-mezza-3.webp", "capocaccia-catamarano-mezza-4.webp", "capocaccia-catamarano-mezza-5.webp", "capocaccia-catamarano-mezza-8.webp"],
 };
 
 const pelosa: Tour = {
@@ -199,7 +199,7 @@ const pelosa: Tour = {
   inclusions: [
     { icon: "utensils", label: { en: "Tasting of local typical products", it: "Degustazione di prodotti tipici locali" } },
   ],
-  photos: ["pelosa-catamarano-1.jpg", "pelosa-catamarano-2.jpg", "pelosa-catamarano-4.jpg", "pelosa-catamarano-5.jpg", "la-pelosa-4.jpg"],
+  photos: ["pelosa-catamarano-1.webp", "pelosa-catamarano-2.webp", "pelosa-catamarano-4.webp", "pelosa-catamarano-5.webp", "la-pelosa-4.webp"],
 };
 
 const TOURS = [asinara, capoFull, capoHalf, pelosa];
