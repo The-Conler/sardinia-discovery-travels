@@ -697,6 +697,14 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const boatType = (detail?.badge || "").split("·")[0]?.trim() || "";
   const collection = (detail?.boatName || "").replace(/\.$/, "");
   const foodTitle = (lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch")).replace(/\.$/, "");
+  const preview = slug === "la-maddalena-catamarano-santa-teresa-gallura";
+  const jumpTo = (target: string) => {
+    const el = document.getElementById(target);
+    if (!el) return;
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (node: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (smoother) smoother.scrollTo(el, true, "top 120px");
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const descriptionSource = [detail?.intro, detail?.introMore].filter(Boolean).join("\n\n") || card.body.lead || "";
   const experience = experienceLayout(descriptionSource, it);
   const toggleFav = () => {
@@ -750,19 +758,26 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   };
 
   return (
-    <div className="xd">
-      <header>
+    <div className={preview ? "xd xd-preview" : "xd"}>
+      <header id="xd-overview">
         <div className="xd-head">
           <a className="xd-back" href="/boat-tours"><Icon name="arrow-left" size={18} />{t.back}</a>
           <span className="xd-tools">
-            <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" /></button>
+            <button type="button" aria-pressed={saved} aria-label={saved ? t.favOn : t.favOff} onClick={toggleFav}><Icon name="heart" />{preview ? <span>{it ? "Salva" : "Save"}</span> : null}</button>
             <button type="button" aria-pressed={savedBasket} aria-label={savedBasket ? t.markOn : t.markOff} onClick={() => id && toggleBasket(id)}><Icon name="bookmark" /></button>
-            <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" /></button>
+            <button type="button" aria-label={copied ? t.copied : t.share} onClick={share}><Icon name="share" />{preview ? <span>{copied ? t.copied : (it ? "Condividi" : "Share")}</span> : null}</button>
           </span>
         </div>
+        {preview && (boatType || collection) ? <p className="xd-kicker">{[boatType, collection].filter(Boolean).join(" · ")}</p> : null}
         <h1>{detail?.title || card.title}</h1>
-        {detail?.subtitle ? <p className="xd-sub">{detail.subtitle}</p> : card.body.lead ? <p className="xd-sub">{card.body.lead}</p> : null}
-        {(boatType || collection) ? (
+        {preview ? <p className="xd-sub">{it ? "Naviga tra baie turchesi, nuota lungo le isole e gusta il pranzo a bordo." : "Sail through turquoise bays, swim off island shores and enjoy lunch on board."}</p> : detail?.subtitle ? <p className="xd-sub">{detail.subtitle}</p> : card.body.lead ? <p className="xd-sub">{card.body.lead}</p> : null}
+        {preview ? (
+          <ul className="xd-facts">
+            <li><Icon name="map-pin" />{it ? "Da Santa Teresa" : "From Santa Teresa"}</li>
+            <li><Icon name="sailboat" />{it ? "Arcipelago di La Maddalena" : "La Maddalena Archipelago"}</li>
+            <li><Icon name="utensils" />{it ? "Pranzo incluso" : "Lunch included"}</li>
+          </ul>
+        ) : (boatType || collection) ? (
           <p className="xd-meta">
             {boatType ? <span><Icon name={/monomaran/i.test(boatType) ? "sailboat" : "boat"} />{boatType}</span> : null}
             {boatType && collection ? <span className="xd-dot" aria-hidden="true">·</span> : null}
@@ -790,6 +805,28 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </div>
       ) : null}
 
+      {preview ? (
+        <>
+          <div className="xd-tabs" role="tablist">
+            {([
+              ["xd-overview", it ? "Panoramica" : "Overview"],
+              ["xd-itinerary", it ? "Itinerario" : "Itinerary"],
+              ["xd-included", it ? "Cosa include" : "What's included"],
+              ["xd-your-boat", it ? "La tua barca" : "Your boat"],
+              ["xd-practical", it ? "Informazioni pratiche" : "Practical info"],
+            ] as const).map(([target, label], index) => (
+              <button type="button" key={target} className={index === 0 ? "is-on" : ""} onClick={() => jumpTo(target)}>{label}</button>
+            ))}
+          </div>
+          {detail?.fromPrice ? (
+            <div className="xd-price-row">
+              <p><small>{t.from}</small><strong>{euro(detail.fromPrice, lang)}</strong></p>
+              <button type="button" onClick={() => setBook(true)}>{t.check}</button>
+            </div>
+          ) : null}
+        </>
+      ) : null}
+
       {stats.length ? (
         <ul className="xd-stats" ref={statsRef}>
           {stats.map((item) => (
@@ -799,7 +836,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {detail?.programme?.length ? (
-        <section className="xd-section xd-day">
+        <section className="xd-section xd-day" id="xd-itinerary">
           <div className="xd-day-grid">
             <div>
               {detail.dayTitle ? <h2>{detail.dayTitle}</h2> : null}
@@ -856,7 +893,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {(includedGroups.some((group) => group.items.length) || excludedLine) ? (
-        <section className="xd-section">
+        <section className="xd-section" id="xd-included">
           {includedGroups.some((group) => group.items.length) ? (
             <>
               <h2>{t.included}.</h2>
@@ -875,7 +912,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       ) : null}
 
       {(detail?.boatText || detail?.boatImage) ? (
-        <section className="xd-section xd-boat">
+        <section className="xd-section xd-boat" id="xd-your-boat">
           <h2>{boatType ? (it ? `Il tuo ${boatType.toLowerCase()}.` : `Your ${boatType.toLowerCase()}.`) : (detail.boatTitle || "")}</h2>
           {boatFacts.subtitle ? <p className="xd-boat-sub">{boatFacts.subtitle}</p> : null}
           {detail.boatImage?.src ? (
@@ -906,7 +943,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
-      <section className="xd-section">
+      <section className="xd-section" id="xd-practical">
         <h2>{t.before}</h2>
         <div className="xd-practical">
           {meeting ? (

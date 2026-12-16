@@ -98,6 +98,9 @@ export function BoatTypes() {
   const [step, setStep] = useState(0);
   const [maxShift, setMaxShift] = useState(Infinity);
   const [open, setOpen] = useState<string | null>(null);
+  const [boatAt, setBoatAt] = useState(0);
+  const [shotAt, setShotAt] = useState(0);
+  const [expanded, setExpanded] = useState(false);
   const [mounted, setMounted] = useState(false);
   const start = useRef<number | null>(null);
   const moved = useRef(false);
@@ -105,6 +108,7 @@ export function BoatTypes() {
   const go = (n: number) => setIndex(Math.max(0, Math.min(boats.length - 1, step ? Math.ceil(maxShift / step) : boats.length - 1, n)));
 
   useEffect(() => { setMounted(true); }, []);
+  useEffect(() => { setBoatAt(0); setShotAt(0); setExpanded(false); }, [open]);
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
@@ -126,7 +130,7 @@ export function BoatTypes() {
     const prevBody = body.style.overflow;
     root.style.overflow = "hidden";
     body.style.overflow = "hidden";
-    const inside = (event: Event) => event.target instanceof Element && !!event.target.closest(".bf-sheet-scroll");
+    const inside = (event: Event) => event.target instanceof Element && !!event.target.closest(".bf-fleet");
     const onWheel = (event: WheelEvent) => { if (!inside(event)) event.preventDefault(); };
     const onTouch = (event: TouchEvent) => { if (!inside(event)) event.preventDefault(); };
     const pin = () => {
@@ -225,6 +229,7 @@ export function BoatTypes() {
                     <h3>{name}</h3>
                     <p className="boatfleet-body">{it && b.bodyIt ? b.bodyIt : b.body}</p>
                   </div>
+                  <span className="boatfleet-view">{it ? "Vedi" : "View"}</span>
                 </article>
               </div>
               );
@@ -241,21 +246,61 @@ export function BoatTypes() {
       {mounted && open && fleet[open] ? createPortal((() => {
         const card = boats.find((boat) => boat.name === open);
         const title = it && card?.nameIt ? card.nameIt : open;
+        const list = fleet[open];
+        const boat = list[Math.min(boatAt, list.length - 1)];
+        const photos = boat?.photos || [];
+        const shot = Math.min(shotAt, Math.max(0, photos.length - 1));
+        const headings: Record<string, [string, string]> = {
+          Catamaran: ["Meet our catamarans.", "I nostri catamarani."],
+          Sailboat: ["Meet our sailboats.", "Le nostre barche a vela."],
+          Monomaran: ["Meet our monomarans.", "I nostri monomarani."],
+          RIB: ["Meet our RIBs.", "I nostri gommoni."],
+          Yacht: ["Meet our yachts.", "I nostri yacht."],
+        };
+        const heading = headings[open]?.[it ? 1 : 0] || title;
+        const pick = (nextBoat: number) => { setBoatAt(nextBoat); setShotAt(0); setExpanded(false); };
+        const stepShot = (delta: number) => setShotAt((photos.length + shot + delta) % photos.length);
         return (
-        <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={title} onClick={() => setOpen(null)}>
-          <div className="bf-sheet-bar">
-            <h2>{title}</h2>
-            <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
-          </div>
-          <div className="bf-sheet-scroll" onClick={(event) => event.stopPropagation()}>
-            {fleet[open].map((boat) => (
-              <section className="bf-boat" key={boat.name}>
-                <h3>{boat.name}</h3>
-                <div className="bf-photos">
-                  {boat.photos.map((src) => <img key={src} src={src} alt="" />)}
+        <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={heading} onClick={() => setOpen(null)}>
+          <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
+          <div className="bf-fleet" onClick={(event) => event.stopPropagation()}>
+            <aside>
+              <p className="bf-kicker"><Icon name="sailboat" />{it ? "La nostra flotta" : "Our fleet"}</p>
+              <h2>{heading}</h2>
+              <p>{it ? "Scegli una barca da esplorare." : "Choose a boat to explore."}</p>
+              <ul>
+                {list.map((item, itemIndex) => (
+                  <li key={item.name}>
+                    <button type="button" className={itemIndex === boatAt ? "is-on" : ""} onClick={() => pick(itemIndex)}>
+                      <img src={item.photos[0]} alt="" />
+                      <span>{item.name}</span>
+                      <i aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+            {boat ? (
+              <div className="bf-stage">
+                <header>
+                  <div><h3>{boat.name}</h3><p>{title}</p></div>
+                  <span>{photos.length ? `${shot + 1} / ${photos.length}` : ""}</span>
+                </header>
+                <div className={expanded ? "bf-frame is-full" : "bf-frame"}>
+                  {photos[shot] ? <img src={photos[shot]} alt="" /> : null}
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}>‹</button> : null}
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}>›</button> : null}
+                  <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}>↗</button>
                 </div>
-              </section>
-            ))}
+                <div className="bf-thumbs">
+                  {photos.map((src, photoIndex) => (
+                    <button type="button" key={src} className={photoIndex === shot ? "is-on" : ""} aria-label={`${photoIndex + 1} / ${photos.length}`} onClick={() => { setShotAt(photoIndex); setExpanded(false); }}>
+                      <img src={src} alt="" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
         );
