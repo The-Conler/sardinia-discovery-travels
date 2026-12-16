@@ -216,20 +216,48 @@
 }
 
 .bz-long h2,
-.bz-life h2,
 .bz-close h2 {
   font-size: clamp(calc(34 * var(--pu)), calc(2.8 * var(--vw)), calc(56 * var(--pu)));
 }
 
 .bz-long-copy p { max-width: 36em; }
 
-.bz-place { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: calc(32 * var(--pu)); padding: calc(72 * var(--pu)) var(--bz-gutter) calc(12 * var(--pu)); background: #1f1d1c; }
-.bz-place-copy { max-width: 40em; }
-.bz-place h2 { font-size: clamp(calc(34 * var(--pu)), calc(2.8 * var(--vw)), calc(56 * var(--pu))); }
-.bz-place p { max-width: 40em; }
-.bz-life { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: start; background: #1f1d1c; }
-.bz-life h2 { font-weight: 600; font-size: clamp(calc(40 * var(--pu)), calc(3.2 * var(--vw)), calc(64 * var(--pu))); }
-.bz-life-intro p { max-width: 22em; }
+.bz-place {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(48 * var(--pu));
+  padding: calc(120 * var(--pu)) var(--bz-gutter) calc(36 * var(--pu));
+  background: #1f1d1c;
+}
+.bz-place-copy { max-width: none; }
+.bz-place h2,
+.bz-life h2 {
+  max-width: none;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.bz-place-copy > p:not(.bz-kicker) {
+  max-width: 34em;
+  margin-top: calc(28 * var(--pu));
+  font-size: calc(22 * var(--pu));
+  line-height: 1.45;
+}
+.bz-life {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  background: #1f1d1c;
+  padding-top: calc(36 * var(--pu));
+  padding-bottom: calc(120 * var(--pu));
+}
+.bz-life-intro p {
+  max-width: 16em;
+  margin-top: calc(28 * var(--pu));
+  font-size: calc(22 * var(--pu));
+  line-height: 1.45;
+}
 
 .bz-life-tiles { display: flex; flex-wrap: wrap; gap: calc(10 * var(--pu)); margin-top: calc(28 * var(--pu)); }
 .bz-life-cards { display: flex; flex-direction: column; gap: calc(12 * var(--pu)); }
@@ -339,6 +367,13 @@
     --svh: var(--ivh, 1svh);
     --dvh: var(--ivh, 1dvh);
   }
+
+  /* The page is drawn at half size, so these match the Discover words
+     (56–80px on screen) once that scale is applied. */
+  .bz-place h2,
+  .bz-life h2 {
+    font-size: clamp(112px, 10vw, 160px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -356,8 +391,8 @@
   .bz-panel { width: 100% !important; height: auto; flex: none; padding: 88px 20px 48px; }
   .bz-panel-open { padding-top: 128px; }
   .bz-panel-long { display: flex; flex-direction: column; gap: 28px; }
-  .bz-place, .bz-life { grid-template-columns: 1fr; gap: 28px; padding: 48px 20px; }
-  .bz-place h2 { font-size: 34px; }
+  .bz-place, .bz-life { grid-template-columns: 1fr; gap: 28px; padding: 56px 20px; }
+  .bz-place h2, .bz-life h2 { font-size: 48px; }
   .bz-panel-territory { min-height: 78svh; }
   .bz-film { width: auto; max-width: none; margin-left: -20px; margin-right: -20px; overflow-x: auto; scroll-snap-type: x mandatory; }
   .bz-film-track { padding-left: 20px; padding-right: 20px; gap: 12px; }
@@ -400,7 +435,7 @@
   }
   .bz-long h2,
   .bz-close h2 { font-size: 34px; }
-  .bz-life h2 { font-size: 40px; }
+  .bz-life h2 { font-size: 48px; }
   .bz-territory { margin: 0 20px; min-height: 420px; }
   .bz-territory-copy { max-width: none; padding: 28px 22px 88px; }
   .bz-territory h2 { font-size: 32px; }
