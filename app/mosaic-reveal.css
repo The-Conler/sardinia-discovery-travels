@@ -134,13 +134,15 @@
     padding: 36px 20px 8px;
     font-size: 40px;
   }
+  [data-mosaic-reveal] .camera { display: flex; flex-direction: column; }
+  [data-mosaic-reveal] .headline { order: -1; }
   [data-mosaic-reveal] .headline .line {
-    background-image: none;
-    -webkit-background-clip: border-box;
-    background-clip: border-box;
-    filter: none;
-    color: var(--mosaic-text);
-    -webkit-text-fill-color: var(--mosaic-text);
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    filter: none !important;
+    color: #fbf4ec !important;
+    -webkit-text-fill-color: #fbf4ec !important;
   }
   [data-mosaic-reveal] .collage {
     position: relative;

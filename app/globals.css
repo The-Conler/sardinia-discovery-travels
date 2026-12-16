@@ -5958,6 +5958,14 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     font-size: 17px;
     line-height: 1.5;
   }
+  #home_about [data-reveal-02],
+  #home_about [data-reveal-02] .word,
+  #home_about [data-reveal-02] .line,
+  .service-stories-header [data-reveal-02],
+  .service-stories-header [data-reveal-02] .word,
+  .service-stories-header [data-reveal-02] .line {
+    opacity: 1 !important;
+  }
 
   .service-stories-header { padding-inline: 20px; }
   .service-card-rail {
