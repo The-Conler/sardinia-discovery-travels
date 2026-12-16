@@ -21,14 +21,6 @@ type GsapWindow = Window & {
   ScrollSmoother?: { get: () => { scrollTo: (n: number, smooth?: boolean) => void } | undefined };
 };
 
-function Arrow() {
-  return (
-    <svg className="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" focusable="false">
-      <path d="M6 18 18 6M8 6h10v10" />
-    </svg>
-  );
-}
-
 export function SiteFooter() {
   const it = useSiteLang() === "it";
   const rootRef = useRef<HTMLElement>(null);
@@ -196,10 +188,9 @@ export function SiteFooter() {
           <div className="fade" aria-hidden="true" />
           <div className="callout" data-footer-callout>
             <h2>{line}</h2>
-            <a className="cta" href="/plan-your-trip">
-              <span className="circle start" aria-hidden="true"><Arrow /></span>
-              <span className="pill">{plan}</span>
-              <span className="circle end" aria-hidden="true"><Arrow /></span>
+            <a className="cta button-02" href="/plan-your-trip">
+              <span className="inner">{plan}</span>
+              <span className="circle" aria-hidden="true"><span>→</span></span>
             </a>
           </div>
           <div className="dim" aria-hidden="true" data-footer-dim />
