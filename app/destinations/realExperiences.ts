@@ -83,7 +83,7 @@ function styledCard(card: StyledCard, lang: Lang): ExperienceCard {
 }
 
 function boatSlug(href: string) {
-  return href.replace(/^\/boat-tours\//, "").replace(/\/$/, "");
+  return href.replace(/^.*\/boat-tours\//, "").replace(/\/$/, "");
 }
 
 type Placed = { regions: RegionId[]; card: ExperienceCard };
