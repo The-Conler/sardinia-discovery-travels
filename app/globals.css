@@ -414,7 +414,7 @@ button {
   background: transparent;
   border: 0;
   cursor: pointer;
-  font-size: clamp(12px, calc(0.62 * var(--vw)), 20px);
+  font-size: clamp(14px, calc(0.72 * var(--vw)), 22px);
   font-weight: 700;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
   transition:
@@ -431,7 +431,7 @@ button {
 }
 
 .travel-header.is-scrolled .nav-link {
-  font-size: clamp(12px, calc(0.55 * var(--vw)), 18px);
+  font-size: clamp(14px, calc(0.64 * var(--vw)), 20px);
   color: rgba(248, 244, 238, 0.74);
   text-shadow: none;
 }
