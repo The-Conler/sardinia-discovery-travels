@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { HIcon } from "./icons";
 import { Stepper, scrollToEl } from "./ui";
 import { AREAS, AMENITY_LABEL, STAY_TYPES, STAYS } from "./hotelsData";
@@ -141,6 +142,18 @@ export function HotelsView() {
       t.style.scrollSnapType = "";
     }, 700);
   };
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir || modalGalleryOpen()) return;
+      event.preventDefault();
+      stepRef.current(dir);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // `k` converts screen pixels to the track's own pixels (2 inside the 0.5 site zoom).
   const drag = useRef<{ x: number; left: number; moved: boolean; id: number; k: number } | null>(null);

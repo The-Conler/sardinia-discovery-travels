@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { PointerEvent } from "react";
 import { createPortal } from "react-dom";
+import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { siteZoom } from "../siteZoom";
 import { useSiteLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
@@ -171,10 +172,24 @@ export function BoatTypes() {
     return () => window.removeEventListener("resize", measure);
   }, []);
 
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
-    if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
-  };
+  useEffect(() => {
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir) return;
+      if (open) {
+        const photos = fleet[open]?.[boatAt]?.photos ?? [];
+        if (photos.length < 2) return;
+        event.preventDefault();
+        setShotAt((current) => (photos.length + current + dir) % photos.length);
+        return;
+      }
+      if (modalGalleryOpen()) return;
+      event.preventDefault();
+      go(index + dir);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, boatAt, index, maxShift, step]);
   const onDown = (e: PointerEvent) => { start.current = e.clientX; moved.current = false; };
   const onMove = (e: PointerEvent) => {
     if (start.current === null) return;
@@ -201,7 +216,6 @@ export function BoatTypes() {
           aria-roledescription="carousel"
           aria-label="Boat experiences"
           tabIndex={0}
-          onKeyDown={onKey}
           onPointerDown={onDown}
           onPointerMove={onMove}
           onPointerUp={onUp}

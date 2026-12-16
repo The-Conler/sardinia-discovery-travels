@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { galleryArrow, modalGalleryOpen } from "../../galleryKey";
 import { StockMark } from "../../stock/StockLabel";
 
 export type Destination = { name: string; line: string; image: string; href: string };
@@ -35,6 +36,19 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
     const stepSize = el.scrollWidth / el.children.length;
     el.scrollBy({ left: dir * stepSize, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
+  const goRef = useRef(go);
+  goRef.current = go;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir || modalGalleryOpen()) return;
+      if ([...document.querySelectorAll(".nsp")].some((el) => el.getClientRects().length > 0)) return;
+      event.preventDefault();
+      goRef.current(dir);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const linked = items.filter((item) => item.href && item.href !== "#");
   if (!linked.length) return null;

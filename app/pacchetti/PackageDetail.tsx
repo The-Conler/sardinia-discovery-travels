@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
 import { HERO_FOCUS, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
@@ -178,6 +179,18 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       if (frame) cancelAnimationFrame(frame);
     };
   }, [pkg.slug]);
+
+  useEffect(() => {
+    if (slides.length < 2) return;
+    const onKey = (event: KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir || modalGalleryOpen() || document.querySelector(".pk-drawer")) return;
+      event.preventDefault();
+      setSlide((current) => (current + dir + slides.length) % slides.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [slides.length]);
 
   useEffect(() => {
     if (slides.length < 2) return;

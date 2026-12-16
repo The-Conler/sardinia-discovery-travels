@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { galleryArrow } from "../../galleryKey";
 import { siteZoom } from "../../siteZoom";
 import { useSiteLang } from "../../siteLang";
 import { StockLabel } from "../../stock/StockLabel";
@@ -259,6 +260,24 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
   const [variant, setVariant] = useState(0);
   const step = (dir: number) => { if (n) setSlide(i => (i + dir + n) % n); };
   const nav = (dir: number) => setLightbox(i => (i === null || !slides.length ? i : (i + dir + slides.length) % slides.length));
+  const panelRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (n < 2) return;
+    const onKey = (event: KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir) return;
+      const panel = panelRef.current;
+      if (!panel || panel.getClientRects().length === 0) return;
+      if (lightbox !== null || document.querySelector(".north-lightbox")) return;
+      const claimed = event as KeyboardEvent & { galleryClaimed?: boolean };
+      if (claimed.galleryClaimed) return;
+      claimed.galleryClaimed = true;
+      event.preventDefault();
+      setSlide((i) => (i + dir + n) % n);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [n, lightbox]);
   const tabs: [Tab, string][] = [
     h.body.included.length ? ["included", h.labels.included] as [Tab, string] : null,
     h.body.notIncluded.length ? ["excluded", h.labels.excluded] as [Tab, string] : null,
@@ -274,7 +293,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
   const ask = lang === "it" ? "Chiedi di questa" : "Ask about this";
   const availability = lang === "it" ? "Vedi disponibilità" : "View availability";
   return (
-    <aside className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
+    <aside ref={panelRef} className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
       {onClose && (
         <button type="button" className="nsp-close" onClick={onClose} aria-label={`Close details for ${h.title}`}>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>

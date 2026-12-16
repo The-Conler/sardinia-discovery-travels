@@ -4,6 +4,7 @@
 // (app/hotels/HotelsView.tsx), adapted to 4x4 tours.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { HIcon } from "../hotels/icons";
 import { scrollToEl } from "../hotels/ui";
 import { AREAS, INCLUDED, PHOTO_CREDITS, TOUR_GROUPS, TOUR_KINDS, TOURS } from "./offRoadData";
@@ -114,6 +115,18 @@ export function OffRoadView() {
       t.style.scrollSnapType = "";
     }, 700);
   };
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const dir = galleryArrow(event);
+      if (!dir || modalGalleryOpen()) return;
+      event.preventDefault();
+      stepRef.current(dir);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const drag = useRef<{ x: number; left: number; moved: boolean; id: number; k: number } | null>(null);
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {

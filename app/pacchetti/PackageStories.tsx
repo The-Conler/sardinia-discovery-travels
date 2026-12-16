@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
 import { PACKAGES, THEMES, ZONES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
@@ -377,16 +378,13 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
     };
     listen(track, "click", onClick as EventListener);
     const onKey = (event: KeyboardEvent) => {
-      if (event.altKey || event.metaKey || event.ctrlKey) return;
-      const target = event.target as HTMLElement;
-      if (target.closest("input, textarea, select")) return;
-      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-      if (!host.contains(document.activeElement)) return;
+      const dir = galleryArrow(event);
+      if (!dir || modalGalleryOpen() || document.querySelector(".pk-drawer")) return;
       event.preventDefault();
       measure();
-      go(y + (event.key === "ArrowRight" ? 1 : -1));
+      go(y + dir);
     };
-    listen(host, "keydown", onKey as EventListener);
+    listen(window, "keydown", onKey as EventListener);
 
     let drag: { x: number; at: number; origin: number; index: number; moved: boolean; last: number; vx: number } | null = null;
     const onDown = (event: PointerEvent) => {

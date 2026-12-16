@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { galleryArrow } from "../galleryKey";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
 import { THEMES, packagePrice, spareNotes } from "./packages";
@@ -109,6 +110,12 @@ export function PackageDrawer({
         if (lightboxRef.current !== null) return;
         event.preventDefault();
         onClose();
+        return;
+      }
+      const dir = galleryArrow(event);
+      if (dir && lightboxRef.current === null && n > 1) {
+        event.preventDefault();
+        setSlide((i) => (i + dir + n) % n);
         return;
       }
       if (event.key !== "Tab") return;
