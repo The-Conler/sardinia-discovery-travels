@@ -232,6 +232,7 @@ export function SiteFooter() {
               <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
               <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
               <p><a href="/termini-e-condizioni/">{it ? "Termini e condizioni" : "Terms and conditions"}</a></p>
+              <p><a href="/termini-partner/">Termini e condizioni per i partner</a></p>
             </div>
             <a className="top" href="#top" data-footer-top>
               <svg viewBox="0 0 24 24" aria-hidden="true">
