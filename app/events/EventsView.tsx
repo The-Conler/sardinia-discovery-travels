@@ -13,6 +13,20 @@ import type { IslandEvent, SeasonId } from "./events";
 const SEASONS: SeasonId[] = ["winter", "spring", "summer", "autumn"];
 const PREVIEW_ID = "mamoiada";
 
+function lead(text: string) {
+  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  return sentence;
+}
+
+function Mini({ kind }: { kind: "pin" | "calendar" }) {
+  return (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "pin" ? <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /> : <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></>}
+      {kind === "pin" ? <circle cx="12" cy="10" r="2.2" /> : null}
+    </svg>
+  );
+}
+
 function Arrow() {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -174,15 +188,26 @@ export function EventsView() {
               const copy = event[lang];
               return (
                 <button type="button" className="ev-card" key={event.id} onClick={() => setOpenId(event.id)} aria-label={copy.name}>
-                  {event.image || eventStock(event.id) ? <img src={event.image || eventStock(event.id) || ""} alt="" /> : null}
-                  {isStockPhoto(event.image || eventStock(event.id)) ? <StockLabel /> : null}
-                  <span className="ev-card-shade" aria-hidden="true" />
-                  <span className="ev-card-copy">
-                    <span className="ev-card-num">{event.n}</span>
-                    <strong>{copy.name}</strong>
-                    <span className="ev-card-meta">{copy.place} · {copy.month}</span>
+                  <span className="ev-card-photo">
+                    {event.image || eventStock(event.id) ? <img src={event.image || eventStock(event.id) || ""} alt="" /> : null}
+                    {isStockPhoto(event.image || eventStock(event.id)) ? <StockLabel /> : null}
                   </span>
-                  <span className="ev-card-go" aria-hidden="true"><Arrow /></span>
+                  <span className="ev-card-body">
+                    <span className="ev-card-pill">{copy.season}</span>
+                    <strong>{copy.name}</strong>
+                    <span className="ev-card-line">{lead(copy.description)}</span>
+                    <span className="ev-card-when">
+                      <Mini kind="calendar" />
+                      <span>
+                        <small>{t.dateLabel}</small>
+                        <b>{copy.month}</b>
+                      </span>
+                    </span>
+                    <span className="ev-card-foot">
+                      <span className="ev-card-place"><Mini kind="pin" /> {copy.place}</span>
+                      <span className="ev-card-go" aria-hidden="true"><Arrow /></span>
+                    </span>
+                  </span>
                 </button>
               );
             })}

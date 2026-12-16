@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef } from "react";
 import { useSiteLang } from "../siteLang";
 import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
@@ -9,8 +9,6 @@ import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
-  hero: "/images/blue-zone/stock/hero.webp",
-  longevity: "/images/blue-zone/stock/longevity.webp",
   territory: "/images/blue-zone/stock/territory.webp",
   close: "/images/blue-zone/stock/close.webp",
 };
@@ -145,8 +143,6 @@ function CircleLink({ href, label, large, onClick }: { href: string; label: stri
   );
 }
 
-const FILM = [PHOTOS.hero, PHOTOS.longevity, PHOTOS.territory, PHOTOS.close];
-
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
@@ -259,59 +255,8 @@ export function BlueZoneView() {
     };
   }, []);
 
-  const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
-    const story = storyRef.current;
-    if (!story) return;
-    event.preventDefault();
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (value: number | Element, smooth?: boolean, pos?: string) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (smoother) smoother.scrollTo(story, true, "top top");
-    else story.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
   return (
     <div className="bz-page">
-      <section className="bz-panel bz-panel-open" aria-label={t.title}>
-            <div className="bz-film">
-              <div className="bz-film-track">
-                {FILM.map((src) => (
-                  <figure className="bz-film-card" key={src}>
-                    <img src={src} alt="" />
-                    <StockLabel />
-                  </figure>
-                ))}
-              </div>
-            </div>
-            <div className="bz-open-copy">
-              <p className="bz-kicker">{t.eyebrow}</p>
-              <h1>{t.title}</h1>
-              <p className="bz-lead">{t.description}</p>
-              <a className="button-02 bz-scroll" href="#bz-story" onClick={scrollNext}>
-                <span className="inner">{t.cta}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
-              </a>
-            </div>
-      </section>
-
-      <section className="bz-panel bz-panel-long" id="bz-longevity" aria-labelledby="bz-value-title">
-            <figure className="bz-long-photo">
-              <img src={PHOTOS.longevity} alt="" />
-              <StockLabel />
-            </figure>
-            <div className="bz-long-copy">
-              <p className="bz-kicker">{t.culture}</p>
-              <h2 id="bz-value-title">
-                {t.valueLine}
-                <br />
-                <span className="bz-accent">{t.valueAccent}</span>
-              </h2>
-              <p>{t.value}</p>
-              <ul className="bz-zones">
-                {t.zones.map((zone) => <li key={zone}>{zone}</li>)}
-              </ul>
-              <p>{t.sardinia}</p>
-            </div>
-      </section>
-
       <section className="bz-story" id="bz-story" ref={storyRef} aria-label={`${t.discoverLeft} ${t.discoverRight}`}>
         <div className="bz-discover">
           <div className="bz-discover-photo" ref={photoRef}>

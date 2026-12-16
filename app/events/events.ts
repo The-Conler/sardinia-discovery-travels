@@ -254,6 +254,7 @@ export const UI: Record<SiteLang, {
   all: string;
   seasons: Record<SeasonId, string>;
   empty: string;
+  dateLabel: string;
   location: string;
   month: string;
   season: string;
@@ -276,6 +277,7 @@ export const UI: Record<SiteLang, {
     all: "All events",
     seasons: { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" },
     empty: "No events match this selection.",
+    dateLabel: "Event date",
     location: "Location",
     month: "Month",
     season: "Season",
@@ -302,6 +304,7 @@ export const UI: Record<SiteLang, {
     all: "Tutti gli eventi",
     seasons: { winter: "Inverno", spring: "Primavera", summer: "Estate", autumn: "Autunno" },
     empty: "Nessun evento corrisponde a questa selezione.",
+    dateLabel: "Data",
     location: "Luogo",
     month: "Mese",
     season: "Stagione",
