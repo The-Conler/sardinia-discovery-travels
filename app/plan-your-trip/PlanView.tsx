@@ -292,7 +292,6 @@ export function PlanView() {
   const [step, setStep] = useState<StepId>("kind");
   const [howState, setHowState] = useState({ key: "", index: 0 });
   const [hydrated, setHydrated] = useState(false);
-  const eventsOpenRef = useRef(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -469,19 +468,6 @@ export function PlanView() {
     });
   };
 
-  const toggleCategory = (id: string) => {
-    setPlan((current) => {
-      const on = current.categories.includes(id);
-      const cat = CATEGORIES.find((item) => item.id === id);
-      const drop = new Set(cat?.items.map((item) => item.id) ?? []);
-      return {
-        ...current,
-        categories: on ? current.categories.filter((item) => item !== id) : [...current.categories, id],
-        specs: on ? current.specs.filter((item) => !drop.has(item)) : current.specs,
-      };
-    });
-  };
-
   const problem = (): string => {
     if (step === "kind" && !plan.kind) return t.needKind;
     if (step === "dates") {
@@ -522,7 +508,6 @@ export function PlanView() {
       }
     }
     if (step === "do") {
-      if (eventsOpenRef.current && plan.events.length === 0) return t.needEvents;
       for (const id of plan.categories) {
         const items = CATEGORIES.find((item) => item.id === id)?.items ?? [];
         if (items.length && !items.some((item) => plan.specs.includes(item.id))) return t.needInterestOption;
@@ -683,7 +668,7 @@ export function PlanView() {
   } else if (step === "stay") {
     body = <StayStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "do") {
-    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} eventsGate={(open) => { eventsOpenRef.current = open; }} />;
+    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "how") {
     body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} howIndex={howIndex} onHowIndex={(index) => { setError(""); setHowIndex(index); }} />;
   } else if (step === "food") {

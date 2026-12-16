@@ -3623,3 +3623,45 @@ body:has(.py-page) .travel-header.is-scrolled {
   .py-page .py-drive .py-field-box input,
   .py-page .py-drive .py-field-box select { height: 48px; font-size: 16px; padding-left: 14px; }
 }
+
+.py-page .py-do-cats { display: flex; flex-direction: column; gap: calc(22px / var(--site-zoom, 1)); width: 100%; }
+.py-page .py-do-cat .py-group { margin: 0 0 calc(12px / var(--site-zoom, 1)); }
+.py-page .py-do-across {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: calc(12px / var(--site-zoom, 1));
+  width: 100%;
+}
+.py-page .py-do-across .py-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 0 0 auto;
+  width: auto !important;
+  height: auto !important;
+  min-height: calc(64px / var(--site-zoom, 1)) !important;
+  max-height: none !important;
+  margin: 0;
+  padding: calc(12px / var(--site-zoom, 1)) calc(16px / var(--site-zoom, 1)) !important;
+  border-radius: calc(14px / var(--site-zoom, 1));
+  gap: calc(12px / var(--site-zoom, 1));
+}
+.py-page .py-do-across .py-card-title {
+  margin: 0 !important;
+  font-size: calc(16px / var(--site-zoom, 1)) !important;
+  line-height: 1.25;
+  white-space: normal;
+}
+.py-page .py-do-across .py-mark {
+  position: static !important;
+  order: 2;
+  margin: 0 0 0 calc(12px / var(--site-zoom, 1)) !important;
+  top: auto !important;
+  right: auto !important;
+  flex: none;
+  width: calc(22px / var(--site-zoom, 1)) !important;
+  height: calc(22px / var(--site-zoom, 1)) !important;
+  transform: none !important;
+}

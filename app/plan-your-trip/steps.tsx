@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { EVENTS } from "../events/events";
 import {
   ACCESS, AREAS, ARRIVALS, BANDS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX_SPAN, GROUPS, INCLUDES,
@@ -9,7 +8,6 @@ import {
 } from "./options";
 import { needsPhysicalLevel, type PlanState } from "./submit";
 import { Calendar, Chip, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
-import { isStockPhoto, planStock } from "../stock/slots";
 
 type Patch = (partial: Partial<PlanState>) => void;
 type Toggle = (key: "access" | "wishes" | "diets" | "cuisine" | "bands" | "langs" | "areas" | "includes" | "events" | "specs", id: string) => void;
@@ -552,120 +550,56 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
   );
 }
 
-const DO_CARDS = [
-  { id: "artigianato", image: "/about/gruppo-folk.webp" },
-  { id: "enogastronomia", image: "/destinations/north/ns-wine.webp" },
-  { id: "cultura", image: "/about/tile-culture-traditions.webp" },
-  { id: "natura", image: "/off-road/area-supramonte.webp" },
-  { id: "mare", image: "/experiences/boat-maddalena-1.webp" },
-  { id: "benessere", image: "" },
-  { id: "blue", image: "/explore/blue-zone.png" },
-  { id: "guide", image: "" },
-  { id: "trasporti", image: "/destinations/north/ns-transfer.webp" },
-  { id: "sport", image: "/destinations/north/ns-quad.webp" },
-  { id: "events", image: "/pacchetti/carnevale-mamoiada.webp" },
-];
-
-function doName(id: string, lang: Lng) {
-  if (id === "blue") return lang === "it" ? "La Blue Zone" : "The Blue Zone";
-  if (id === "events") return lang === "it" ? "Top Eventi" : "Top Events";
-  const cat = CATEGORIES.find((item) => item.id === id);
-  return cat ? label(cat, lang) : "";
-}
-
-function doOptions(id: string) {
-  if (id === "events") return EVENTS.map((event) => ({ id: event.id, en: event.en.name, it: event.it.name }));
-  if (id === "blue") return [];
-  return CATEGORIES.find((item) => item.id === id)?.items ?? [];
-}
-
-export function DoStep({ lang, plan, patch, toggle, toggleCategory, eventsGate }: {
-  lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle; toggleCategory: (id: string) => void;
-  eventsGate?: (open: boolean) => void;
-}) {
+export function DoStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
-  const [eventsOpen, setEventsOpen] = useState(plan.events.length > 0);
-  const [open, setOpen] = useState("");
-  const personalRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { eventsGate?.(eventsOpen); }, [eventsGate, eventsOpen]);
-  useEffect(() => {
-    if (!open) return;
-    const node = personalRef.current;
-    const scroller = node?.closest(".ct-wizard");
-    if (!node || !scroller) return;
-    const top = node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-    scroller.scrollTo({ top: Math.max(0, top - 12) });
-  }, [open]);
-  const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
-  const onCard = (id: string) => {
-    if (selected(id)) {
-      if (id === "blue") patch({ blueZone: false });
-      else if (id === "events") { setEventsOpen(false); patch({ events: [] }); }
-      else toggleCategory(id);
-      if (open === id) setOpen("");
-      return;
-    }
-    if (id === "blue") patch({ blueZone: true });
-    else if (id === "events") setEventsOpen(true);
-    else toggleCategory(id);
-    if (doOptions(id).length) setOpen(id);
+  const onSpec = (catId: string, itemId: string) => {
+    const cat = CATEGORIES.find((item) => item.id === catId);
+    const ids = new Set(cat?.items.map((item) => item.id) ?? []);
+    const specs = plan.specs.includes(itemId) ? plan.specs.filter((id) => id !== itemId) : [...plan.specs, itemId];
+    const still = specs.some((id) => ids.has(id));
+    const categories = still
+      ? (plan.categories.includes(catId) ? plan.categories : [...plan.categories, catId])
+      : plan.categories.filter((id) => id !== catId);
+    patch({ specs, categories });
   };
-  const countFor = (id: string) => {
-    if (id === "events") return plan.events.length;
-    const ids = new Set(doOptions(id).map((item) => item.id));
-    return plan.specs.filter((item) => ids.has(item)).length;
-  };
-  const openOptions = open ? doOptions(open) : [];
-  const openCount = open ? countFor(open) : 0;
-  const optionOn = (id: string) => open === "events" ? plan.events.includes(id) : plan.specs.includes(id);
-  const overlay = open && openOptions.length > 12 ? (
-    <div className="py-do-overlay" role="dialog" aria-modal="true" aria-label={doName(open, lang)}>
-      <div className="py-do-sheet">
-        <div className="py-do-sheet-head">
-          <div>
-            <h2>{doName(open, lang)}</h2>
-            <p>{it ? "Personalizza la tua esperienza." : "Personalise your experience."}</p>
-          </div>
-          <button type="button" className="py-do-x" onClick={() => setOpen("")}>{it ? "Chiudi" : "Close"}</button>
-        </div>
-        {openOptions.length > 0 && (
-          <div className="py-do-opts">
-            {openOptions.map((item) => (
-              <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(open === "events" ? "events" : "specs", item.id)} />
-            ))}
-          </div>
-        )}
-        <div className="py-do-sheet-foot">
-          <span>{openCount}</span>
-          <button type="button" className="py-do-done" onClick={() => setOpen("")}>{it ? "Fatto" : "Done"}</button>
-        </div>
-      </div>
-    </div>
-  ) : null;
   return (
     <Split
       main={<div className="py-do">
         <Head kicker={stepKicker("do", lang)} title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scopri le esperienze che ti interessano." : "Discover the experiences that interest you."} />
-        <div className="py-photos">
-          {DO_CARDS.map((card) => {
-            const standIn = card.image ? "" : planStock(card.id) ?? "";
-            return <PhotoCard key={card.id} className={card.id === "events" ? "is-span" : undefined} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
-          })}
-        </div>
-        <div ref={personalRef} className={`py-do-personal${open && openOptions.length > 0 && openOptions.length <= 12 ? " is-open" : ""}`}>
-          {open && openOptions.length > 0 && openOptions.length <= 12 && <>
-            <GroupLabel>{doName(open, lang)}</GroupLabel>
-            <p className="py-food-hint">{it ? "Scegli le esperienze che ti interessano." : "Choose the experiences that interest you."}</p>
-            <div className="py-do-inline">
-              {openOptions.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(open === "events" ? "events" : "specs", item.id)} />)}
+        <div className="py-do-cats">
+          {CATEGORIES.map((cat) => (
+            <section key={cat.id} className="py-do-cat" aria-label={label(cat, lang)}>
+              <GroupLabel>{label(cat, lang)}</GroupLabel>
+              <div className="py-do-across">
+                {cat.items.map((item) => (
+                  <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.specs.includes(item.id)} multi onClick={() => onSpec(cat.id, item.id)} />
+                ))}
+              </div>
+            </section>
+          ))}
+          <section className="py-do-cat" aria-label={it ? "La Blue Zone" : "The Blue Zone"}>
+            <GroupLabel>{it ? "La Blue Zone" : "The Blue Zone"}</GroupLabel>
+            <div className="py-do-across">
+              <ChoiceCard title={it ? "La Blue Zone" : "The Blue Zone"} selected={plan.blueZone} onClick={() => patch({ blueZone: !plan.blueZone })} />
             </div>
-          </>}
-          <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
-          <div className="py-do-areas">
-            {AREAS.filter((item) => item.id !== "none").map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />)}
-          </div>
+          </section>
+          <section className="py-do-cat" aria-label={it ? "Top Eventi" : "Top Events"}>
+            <GroupLabel>{it ? "Top Eventi" : "Top Events"}</GroupLabel>
+            <div className="py-do-across">
+              {EVENTS.map((event) => (
+                <ChoiceCard key={event.id} title={event[lang].name} selected={plan.events.includes(event.id)} multi onClick={() => toggle("events", event.id)} />
+              ))}
+            </div>
+          </section>
+          <section className="py-do-cat" aria-label={it ? "Zone della Sardegna" : "Areas of Sardinia"}>
+            <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
+            <div className="py-do-across">
+              {AREAS.filter((item) => item.id !== "none").map((item) => (
+                <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />
+              ))}
+            </div>
+          </section>
         </div>
-        {overlay && typeof document !== "undefined" ? createPortal(overlay, document.body) : null}
       </div>}
       side={null}
     />

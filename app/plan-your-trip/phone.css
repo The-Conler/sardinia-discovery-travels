@@ -1164,6 +1164,8 @@
     min-height: 0 !important;
     box-shadow: none !important;
   }
+  .py-page .py-do-across { display: flex !important; flex-wrap: wrap; align-items: flex-start; gap: 12px; }
+  .py-page .py-do-across .py-card { width: auto !important; flex: 0 0 auto; min-height: 56px; }
   .py-page .py-fields { gap: 16px !important; }
   .py-page .py-field-box input { height: 48px !important; }
   .py-page .py-bcard-contact .py-check { margin-top: 16px; }
