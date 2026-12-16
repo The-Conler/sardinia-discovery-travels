@@ -883,7 +883,7 @@ export function HomeView() {
                 {(
                   [
                     { label: "Home", href: "/" },
-                    ...exploreItems.map((item) => ({
+                    ...exploreItems.filter((item) => item.href !== "/food-and-wine").map((item) => ({
                       label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
                       href: item.href,
                     })),
