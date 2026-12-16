@@ -1962,6 +1962,15 @@ body:has(.pk-detail) { background: #161412; }
 .pkd-tablist::-webkit-scrollbar { display: none; }
 .pkd-tab { flex: none; height: auto; padding: calc(10 * var(--pu)) calc(2 * var(--pu)); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: rgba(246, 241, 234, 0.72); font: inherit; font-size: calc(16 * var(--pu)); cursor: pointer; white-space: nowrap; }
 .pkd-tab.is-on { background: transparent; border-bottom-color: #2f7f88; color: #2f7f88; }
+.pkd-tab.is-pill {
+  height: calc(44 * var(--pu));
+  padding: 0 calc(18 * var(--pu));
+  border: 1px solid rgba(246, 241, 234, 0.45);
+  border-radius: 999px;
+  background: transparent;
+  color: #f6f1ea;
+}
+.pkd-tab.is-pill.is-on { background: #f8f4ee; border-color: #f8f4ee; color: #1b1a18; }
 .pkd-tabrule { flex: 1; height: 1px; background: rgba(246, 241, 234, 0.22); }
 .pkd-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.9fr); gap: calc(40 * var(--pu)); align-items: start; margin-top: calc(36 * var(--pu)); }
 .pkd-split.is-full { grid-template-columns: minmax(0, 1fr); }

@@ -49,6 +49,24 @@ function splitDay(title: string) {
   return { date: "", heading: title };
 }
 
+/** Carnival days whose stored title is only a date. The reference names these days. */
+const CARNIVAL_HEADING: Record<string, { it: string; en: string }> = {
+  "3 February": { en: "Arrival in Olbia", it: "Arrivo a Olbia" },
+  "3 febbraio": { en: "Arrival in Olbia", it: "Arrivo a Olbia" },
+  "5 February": { en: "Oristano & Tharros", it: "Oristano e Tharros" },
+  "5 febbraio": { en: "Oristano & Tharros", it: "Oristano e Tharros" },
+  "6 February": { en: "Cabras & the Giants", it: "Cabras e i Giganti" },
+  "6 febbraio": { en: "Cabras e i Giganti", it: "Cabras e i Giganti" },
+  "8 February": { en: "Cheese-making in Seulo", it: "Lavorazione del formaggio a Seulo" },
+  "8 febbraio": { en: "Cheese-making in Seulo", it: "Lavorazione del formaggio a Seulo" },
+};
+
+function dayHeading(slug: string, parts: { date: string; heading: string }, lang: "it" | "en") {
+  if (parts.heading) return parts.heading;
+  if (slug !== "pacchetto-carnevale") return "";
+  return CARNIVAL_HEADING[parts.date]?.[lang] ?? "";
+}
+
 function groupNote(notes: string[] | undefined) {
   return notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
 }
@@ -233,7 +251,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                 ["included", t.tabIncluded],
                 ["info", t.tabInfo],
               ] as const).map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${id === "overview" ? "" : " is-pill"}${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
             <span className="pkd-tabrule" aria-hidden="true" />
@@ -249,7 +267,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               ["included", t.tabIncluded],
               ["info", t.tabInfo],
             ] as const).map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${id === "overview" ? "" : " is-pill"}${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
             ))}
           </div>
           <span className="pkd-tabrule" aria-hidden="true" />
@@ -286,7 +304,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   </div>
                   <span className="pkd-dot" aria-hidden="true" />
                   <div className="pkd-daycopy">
-                    {parts.heading ? <strong>{parts.heading}</strong> : null}
+                    {dayHeading(pkg.slug, parts, lang) ? <strong>{dayHeading(pkg.slug, parts, lang)}</strong> : null}
                     <p>{chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text}</p>
                     {hike ? <HikeViz profile={hike} lang={lang} uid={`day-${index}`} /> : null}
                   </div>
