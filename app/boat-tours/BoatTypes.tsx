@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
+import { createPortal } from "react-dom";
 import { siteZoom } from "../siteZoom";
 import { useSiteLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
@@ -41,6 +42,41 @@ type Boat = {
   bodyIt?: string;
   stock?: boolean;
 };
+function shots(folder: string, count: number) {
+  return Array.from({ length: count }, (_, index) => `/experiences/boat-fleet/${folder}/${String(index + 1).padStart(2, "0")}.webp`);
+}
+
+const fleet: Record<string, { name: string; photos: string[] }[]> = {
+  Catamaran: [
+    { name: "Tom Cat", photos: shots("catamaran/tom-cat", 6) },
+    { name: "Tenere", photos: shots("catamaran/tenere", 5) },
+    { name: "Moonlight", photos: shots("catamaran/moonlight", 5) },
+    { name: "Miguel", photos: shots("catamaran/miguel", 3) },
+    { name: "Glory Days", photos: shots("catamaran/glory-days", 2) },
+  ],
+  Sailboat: [
+    { name: "Napule", photos: shots("sailboat/napule", 5) },
+    { name: "Marc de Valery", photos: shots("sailboat/marc-de-valery", 5) },
+    { name: "Geco", photos: shots("sailboat/geco", 6) },
+  ],
+  Monomaran: [
+    { name: "Island Girl", photos: shots("monomaran/island-girl", 5) },
+  ],
+  RIB: [
+    { name: "BWA 33 GTO", photos: shots("rib/bwa-33-gto", 7) },
+    { name: "Joker Boat Clubman 28", photos: shots("rib/joker-boat-clubman-28", 4) },
+    { name: "Lomac 600", photos: shots("rib/lomac-600", 6) },
+  ],
+  Yacht: [
+    { name: "Riva 68 Diable", photos: shots("yacht/riva-68-diable", 6) },
+    { name: "Apex 60", photos: shots("yacht/apex-60", 7) },
+    { name: "Azimut Atlantis 45", photos: shots("yacht/azimut-atlantis-45", 8) },
+    { name: "Maori 64", photos: shots("yacht/maori-64", 8) },
+    { name: "Saxdor 320 GTO", photos: shots("yacht/saxdor-320-gto", 5) },
+    { name: "Fairline Targa 53 Open", photos: shots("yacht/fairline-targa-53-open", 4) },
+  ],
+};
+
 const boats: Boat[] = [
   { name: "Catamaran", perks: [["sun","Sun & shade"],["waves","Swimming stops"],["fish","Snorkelling"]], places: ["Santa Teresa","Stintino","Olbia","Palau","Alghero","Cagliari"], img: P + "catamaran.webp", alt: "White sailing catamaran on bright turquoise water",
     body: "A wide, stable deck with room to spread out in the sun or the shade. The day runs at an easy pace, with stops in sheltered bays for swimming and snorkelling. Departures from Santa Teresa, Stintino, Olbia, Palau, Alghero and Cagliari." },
@@ -61,10 +97,60 @@ export function BoatTypes() {
   const [drag, setDrag] = useState(0);
   const [step, setStep] = useState(0);
   const [maxShift, setMaxShift] = useState(Infinity);
+  const [open, setOpen] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const start = useRef<number | null>(null);
+  const moved = useRef(false);
   const firstPair = useRef<HTMLDivElement>(null);
   const go = (n: number) => setIndex(Math.max(0, Math.min(boats.length - 1, step ? Math.ceil(maxShift / step) : boats.length - 1, n)));
 
+  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const body = document.body;
+    const smoother = (window as unknown as {
+      ScrollSmoother?: { get?: () => { paused?: (value?: boolean) => void; scrollTo?: (value: number, smooth?: boolean) => void } | undefined };
+    }).ScrollSmoother?.get?.();
+    const content = document.getElementById("smooth-content");
+    const visualY = () => {
+      const transform = content ? getComputedStyle(content).transform : "";
+      if (transform && transform !== "none") return Math.round(-new DOMMatrix(transform).m42);
+      return window.scrollY;
+    };
+    const y = visualY();
+    if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+    else window.scrollTo(0, y);
+    smoother?.paused?.(true);
+    const prevRoot = root.style.overflow;
+    const prevBody = body.style.overflow;
+    root.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    const inside = (event: Event) => event.target instanceof Element && !!event.target.closest(".bf-sheet-scroll");
+    const onWheel = (event: WheelEvent) => { if (!inside(event)) event.preventDefault(); };
+    const onTouch = (event: TouchEvent) => { if (!inside(event)) event.preventDefault(); };
+    const pin = () => {
+      if (Math.abs(visualY() - y) <= 1) return;
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
+    };
+    const onKey = (event: globalThis.KeyboardEvent) => { if (event.key === "Escape") setOpen(null); };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchmove", onTouch, { passive: false });
+    window.addEventListener("scroll", pin);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchmove", onTouch);
+      window.removeEventListener("scroll", pin);
+      window.removeEventListener("keydown", onKey);
+      root.style.overflow = prevRoot;
+      body.style.overflow = prevBody;
+      if (typeof smoother?.scrollTo === "function") smoother.scrollTo(y, false);
+      else window.scrollTo(0, y);
+      smoother?.paused?.(false);
+    };
+  }, [open]);
   useEffect(() => {
     const measure = () => {
       const el = firstPair.current;
@@ -85,8 +171,13 @@ export function BoatTypes() {
     if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
     if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
   };
-  const onDown = (e: PointerEvent) => { start.current = e.clientX; };
-  const onMove = (e: PointerEvent) => { if (start.current !== null) setDrag((e.clientX - start.current) / siteZoom()); };
+  const onDown = (e: PointerEvent) => { start.current = e.clientX; moved.current = false; };
+  const onMove = (e: PointerEvent) => {
+    if (start.current === null) return;
+    const next = (e.clientX - start.current) / siteZoom();
+    if (Math.abs(next) > 60) moved.current = true;
+    setDrag(next);
+  };
   const onUp = () => {
     if (start.current === null) return;
     if (Math.abs(drag) > 60) go(index + (drag < 0 ? 1 : -1));
@@ -121,6 +212,7 @@ export function BoatTypes() {
               const name = it && b.nameIt ? b.nameIt : b.name;
               return (
               <div className="boatfleet-pair" key={b.name} ref={i === 0 ? firstPair : undefined} aria-hidden={i !== index}>
+                <button type="button" className="boatfleet-open" tabIndex={i === index ? 0 : -1} aria-label={it ? `Apri le barche ${name}` : `Open the ${name} boats`} onClick={() => { if (moved.current) return; setOpen(b.name); }} />
                 <div className="boatfleet-photo">
                   <img src={b.img} alt={it && b.altIt ? b.altIt : b.alt} draggable={false} loading="lazy" />
                   {b.stock === false ? null : <StockMark src={b.img} />}
@@ -146,6 +238,28 @@ export function BoatTypes() {
       <div className="boatfleets-progress" aria-hidden="true">
         <i style={{ width: `${((index + 1) / boats.length) * 100}%` }} />
       </div>
+      {mounted && open && fleet[open] ? createPortal((() => {
+        const card = boats.find((boat) => boat.name === open);
+        const title = it && card?.nameIt ? card.nameIt : open;
+        return (
+        <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={title} onClick={() => setOpen(null)}>
+          <div className="bf-sheet-bar">
+            <h2>{title}</h2>
+            <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
+          </div>
+          <div className="bf-sheet-scroll" onClick={(event) => event.stopPropagation()}>
+            {fleet[open].map((boat) => (
+              <section className="bf-boat" key={boat.name}>
+                <h3>{boat.name}</h3>
+                <div className="bf-photos">
+                  {boat.photos.map((src) => <img key={src} src={src} alt="" />)}
+                </div>
+              </section>
+            ))}
+          </div>
+        </div>
+        );
+      })(), document.body) : null}
     </section>
   );
 }

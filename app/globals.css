@@ -63,7 +63,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet),
   .mosaic-reveal .camera > *,
   .north-gallery > * {
     zoom: var(--site-zoom);
@@ -4811,7 +4811,24 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleets-viewport:active { cursor: grabbing; }
 .boatfleets-track { display: flex; gap: var(--bf-gap); transition: transform .8s cubic-bezier(.22,.8,.2,1); will-change: transform; }
 .boatfleets-track.is-dragging { transition: none; }
-.boatfleet-pair { display: flex; gap: var(--bf-gap); flex: none; }
+.boatfleet-pair { position: relative; display: flex; gap: var(--bf-gap); flex: none; }
+.boatfleet-open { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; border: 0; border-radius: 18px; background: transparent; cursor: pointer; }
+.boatfleet-open:focus-visible { outline: 2px solid #f8f4ee; outline-offset: 4px; }
+.bf-sheet { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; background: rgba(16, 14, 13, .94); color: #f8f4ee; }
+.bf-sheet-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex: none; padding: 20px 24px; }
+.bf-sheet-bar h2 { margin: 0; font-size: 32px; font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
+.bf-sheet-x { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #f8f4ee; color: #1f1d1c; font-size: 26px; line-height: 1; cursor: pointer; }
+.bf-sheet-scroll { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 8px 24px 48px; }
+.bf-boat + .bf-boat { margin-top: 36px; }
+.bf-boat h3 { margin: 0 0 14px; font-size: 22px; font-weight: 550; line-height: 1.2; }
+.bf-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.bf-photos img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+@media (max-width: 650px) {
+  .bf-sheet-bar { padding: 16px; }
+  .bf-sheet-bar h2 { font-size: 28px; }
+  .bf-sheet-scroll { padding: 8px 16px 40px; }
+  .bf-photos { grid-template-columns: 1fr; }
+}
 .boatfleet-photo, .boatfleet-text { flex: none; width: var(--bf-w); height: var(--bf-h); border-radius: 18px; overflow: hidden; }
 .boatfleet-photo { position: relative; }
 .boatfleet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
