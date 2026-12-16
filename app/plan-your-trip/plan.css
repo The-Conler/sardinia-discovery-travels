@@ -3665,3 +3665,48 @@ body:has(.py-page) .travel-header.is-scrolled {
   height: calc(22px / var(--site-zoom, 1)) !important;
   transform: none !important;
 }
+
+.py-page .py-when-lower,
+.py-page .py-when-lower:not(:has(.py-dyn)):not(:has(.py-months)),
+.py-page .py-when-lower:has(.py-months),
+.py-page .ct-stage:not(.is-kind):has(.py-when) .py-when-lower {
+  align-items: end !important;
+}
+.py-page .py-when-cal .py-cal-grid { gap: 0 !important; }
+.py-page .py-when-cal .py-cal-grid button.is-in {
+  border-radius: 0 !important;
+  background: rgba(47, 191, 198, .28) !important;
+}
+.py-page .py-when-cal .py-cal-grid button.is-start {
+  border-radius: 999px 0 0 999px !important;
+}
+.py-page .py-when-cal .py-cal-grid button.is-end {
+  border-radius: 0 999px 999px 0 !important;
+}
+.py-page .py-when-cal .py-cal-grid button.is-start.is-end {
+  border-radius: 999px !important;
+}
+.py-page .py-who-cols { align-items: start !important; }
+.py-page .py-who .py-pills {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: calc(12px / var(--site-zoom, 1)) !important;
+}
+.py-page .py-who .py-pills .py-card {
+  aspect-ratio: auto !important;
+  flex: 0 0 auto;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: auto !important;
+  min-height: calc(64px / var(--site-zoom, 1)) !important;
+  height: auto !important;
+  text-align: left;
+}
+.py-page .py-who .py-pills .py-mark {
+  position: static !important;
+  margin-left: auto !important;
+  top: auto !important;
+  right: auto !important;
+}
+.py-page .py-arrive-cols { align-items: end !important; }

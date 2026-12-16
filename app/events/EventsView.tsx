@@ -45,7 +45,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
         </dl>
       </div>
       <div className="nsp-foot">
-        <a className="button-02" href="/contact"><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
       </div>
     </aside>
   );

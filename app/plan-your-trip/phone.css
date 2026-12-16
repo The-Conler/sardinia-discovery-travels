@@ -1049,7 +1049,10 @@
   .py-page .py-cal-grid button,
   .py-page .py-cal-week span { min-width: 0; padding: 0; }
   .py-page .py-cal-grid button.is-on { background: #24B8BE !important; color: #100E0D !important; }
-  .py-page .py-cal-grid button.is-in { background: rgba(36, 184, 190, .22) !important; color: #F6F3EF !important; border-radius: 0 !important; }
+  .py-page .py-cal-grid button.is-in { background: rgba(36, 184, 190, .28) !important; color: #F6F3EF !important; border-radius: 0 !important; }
+  .py-page .py-cal-grid button.is-start { border-radius: 999px 0 0 999px !important; }
+  .py-page .py-cal-grid button.is-end { border-radius: 0 999px 999px 0 !important; }
+  .py-page .py-cal-grid button.is-start.is-end { border-radius: 999px !important; }
 
   .py-page .py-who-cols { display: flex !important; flex-direction: column; gap: 24px; }
   .py-page .py-who-col .py-group { margin: 0 0 12px !important; }

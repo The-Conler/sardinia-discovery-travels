@@ -79,7 +79,8 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   if (english && document.title !== english) document.title = english;
 }
 
-export function useSiteLang(): SiteLang {
+/** Stored choice, including Dutch. Page copy uses English when Dutch text does not exist. */
+export function useStoredLang(): SiteLang {
   const pathname = usePathname();
   const [lang, setLang] = useState<SiteLang>("en");
   useEffect(() => {
@@ -92,4 +93,9 @@ export function useSiteLang(): SiteLang {
     applyDocumentLang(lang);
   }, [lang, pathname]);
   return lang;
+}
+
+export function useSiteLang(): "en" | "it" {
+  const stored = useStoredLang();
+  return stored === "it" ? "it" : "en";
 }

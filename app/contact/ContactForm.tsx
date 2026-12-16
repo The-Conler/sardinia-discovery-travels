@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
 
@@ -30,6 +30,9 @@ const COPY = {
     emailPhInput: "you@example.com",
     messagePh: "Your message...",
     send: "Send request",
+    about: "Asking about",
+    people: "How many people",
+    transfer: "Do you need a transfer?",
     whatsapp: "Do you have WhatsApp?",
     yes: "Yes",
     no: "No",
@@ -71,6 +74,9 @@ const COPY = {
     emailPhInput: "tu@esempio.com",
     messagePh: "Il tuo messaggio...",
     send: "Invia richiesta",
+    about: "Richiesta per",
+    people: "Quante persone",
+    transfer: "Ti serve un transfer?",
     whatsapp: "Hai WhatsApp?",
     yes: "Sì",
     no: "No",
@@ -159,6 +165,15 @@ export function ContactForm() {
   const [whatsapp, setWhatsapp] = useState<"" | "yes" | "no">("");
   const [method, setMethod] = useState<Method>("");
   const [otherAppName, setOtherAppName] = useState("");
+  const [ask, setAsk] = useState<{ slug: string; title: string } | null>(null);
+  const [people, setPeople] = useState(2);
+  const [needsTransfer, setNeedsTransfer] = useState<"" | "yes" | "no">("");
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const slug = query.get("experience") || "";
+    const title = query.get("title") || "";
+    if (slug || title) setAsk({ slug, title: title || slug });
+  }, []);
 
   const times = slots();
   const year = cursor.getFullYear();
@@ -188,6 +203,27 @@ export function ContactForm() {
 
       <div className="cf-layout">
         <form className="cf-card" onSubmit={(event) => event.preventDefault()}>
+          {ask ? (
+            <div className="cf-ask">
+              <p className="cf-kicker">{t.about}</p>
+              <h2>{ask.title}</h2>
+              <label className="cf-field">
+                <span>{t.people}</span>
+                <span className="cf-input"><input type="number" name="people" min={1} max={40} value={people} onChange={(event) => setPeople(Math.max(1, Number(event.target.value) || 1))} /></span>
+              </label>
+              <fieldset className="cf-block">
+                <legend>{t.transfer}</legend>
+                <div className="cf-seg" role="radiogroup" aria-label={t.transfer}>
+                  {(["yes", "no"] as const).map((value) => (
+                    <button key={value} type="button" role="radio" aria-checked={needsTransfer === value} className={needsTransfer === value ? "is-on" : ""} onClick={() => setNeedsTransfer(value)}>{t[value]}</button>
+                  ))}
+                </div>
+                <input type="hidden" name="transfer" value={needsTransfer} />
+              </fieldset>
+              <input type="hidden" name="experience" value={ask.slug} />
+              <input type="hidden" name="experienceTitle" value={ask.title} />
+            </div>
+          ) : null}
           <div className="cf-row">
             <label className="cf-field">
               <span>{t.phone}</span>

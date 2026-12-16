@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { HIcon } from "../hotels/icons";
 import { StockMark } from "../stock/StockLabel";
+import { askHref } from "../contact/ask";
 import { useSiteLang } from "../siteLang";
 import type { StyledCard } from "./data";
 import "../boat-tours/boat-experience.css";
@@ -300,7 +301,7 @@ export function Detail({ card }: { card: StyledCard }) {
       {mounted && bar ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
           <p><small>{bar.label}</small><strong>{t(bar.value, it)}</strong></p>
-          <button type="button" onClick={() => { window.location.href = "/contact"; }}>{it ? "Contattaci" : "Ask about this"} <HIcon name="arrowRight" size={18} /></button>
+          <button type="button" onClick={() => { window.location.href = askHref(card.slug, t(card.title, it)); }}>{it ? "Contattaci" : "Ask about this"} <HIcon name="arrowRight" size={18} /></button>
         </div>,
         document.body,
       ) : null}

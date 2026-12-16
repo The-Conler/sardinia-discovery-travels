@@ -94,16 +94,18 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           </div>}
           <div className="py-when-lower">
             <div className="py-when-cal">
-              {plan.flex === "idea"
-                ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
+              {!plan.flex ? null : plan.flex === "idea"
+                ? <MonthPicker key="months" lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
                 : plan.flex === "fixed" && !single
-                  ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-                  : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+                  ? <Calendar key="range" lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+                  : <Calendar key="single" lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
               {plan.flex === "fixed" && !single && duration ? <p className="py-phone-range">{duration}</p> : null}
             </div>
             <div className="py-date-panel">
               <h2>{it ? "Seleziona le date" : "Select your dates"}</h2>
-              <div className="py-date-fields">
+              {!plan.flex ? (
+                <p className="py-date-note">{it ? "Scegli date fisse, date flessibili oppure solo un'idea." : "Choose fixed dates, flexible dates, or just an idea."}</p>
+              ) : <div className="py-date-fields">
                 {plan.flex === "fixed" && !single ? <>
                   <div>
                     <span>{it ? "Da" : "From"}</span>
@@ -124,17 +126,19 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
                     <strong>{formatDay(plan.preferred, lang) || none}</strong>
                   </div>
                 )}
-              </div>
-              <p className="py-date-label">{plan.flex === "fixed" && !single ? (it ? "Durata" : "Duration") : plan.flex === "idea" ? (it ? "Periodo" : "Period") : (it ? "Data scelta" : "Chosen date")}</p>
-              <p className={`py-date-pill${(plan.flex === "fixed" && !single ? duration : plan.flex === "idea" ? formatMonths(plan.month, lang) : formatDay(plan.preferred, lang)) ? " is-on" : ""}`}>
-                {plan.flex === "fixed" && !single
-                  ? (duration || (it ? "Scegli le date" : "Choose your dates"))
-                  : plan.flex === "idea"
-                    ? (formatMonths(plan.month, lang) || (it ? "Scegli un mese" : "Choose a month"))
-                    : (formatDay(plan.preferred, lang) || (it ? "Scegli una data" : "Choose a date"))}
-              </p>
-              {plan.flex === "flex" && plan.flexWindow ? <p className="py-date-period">{label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang)}</p> : null}
-              <p className="py-date-note">{it ? "Useremo questo periodo per proporti un'esperienza adatta." : "We'll use this to suggest an experience that suits your preferred period."}</p>
+              </div>}
+              {plan.flex ? <>
+                <p className="py-date-label">{plan.flex === "fixed" && !single ? (it ? "Durata" : "Duration") : plan.flex === "idea" ? (it ? "Periodo" : "Period") : (it ? "Data scelta" : "Chosen date")}</p>
+                <p className={`py-date-pill${(plan.flex === "fixed" && !single ? duration : plan.flex === "idea" ? formatMonths(plan.month, lang) : formatDay(plan.preferred, lang)) ? " is-on" : ""}`}>
+                  {plan.flex === "fixed" && !single
+                    ? (duration || (it ? "Scegli le date" : "Choose your dates"))
+                    : plan.flex === "idea"
+                      ? (formatMonths(plan.month, lang) || (it ? "Scegli un mese" : "Choose a month"))
+                      : (formatDay(plan.preferred, lang) || (it ? "Scegli una data" : "Choose a date"))}
+                </p>
+                {plan.flex === "flex" && plan.flexWindow ? <p className="py-date-period">{label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang)}</p> : null}
+                <p className="py-date-note">{it ? "Useremo questo periodo per proporti un'esperienza adatta." : "We'll use this to suggest an experience that suits your preferred period."}</p>
+              </> : null}
             </div>
           </div>
         </div>
