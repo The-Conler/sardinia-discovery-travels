@@ -1,0 +1,1 @@
+function e(e){if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return null;let t=e.target;return t instanceof Element&&t.closest(`input, textarea, select, [contenteditable='true']`)?null:e.key===`ArrowRight`?1:e.key===`ArrowLeft`?-1:null}function t(){return!!document.querySelector(`.xd-light, .ort-lb, .north-lightbox, .bf-sheet`)}export{t as n,e as t};
