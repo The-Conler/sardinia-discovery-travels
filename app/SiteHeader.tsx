@@ -504,29 +504,61 @@ export function SiteHeader() {
 
           <div className="site-menu-content">
             <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-            <nav className="site-menu-links" aria-label="Expanded navigation">
-              {(
-                [
+            {([
+              {
+                kicker: selectedLanguage.code === "it" ? "Esperienze" : "Experiences",
+                items: experienceItems.map((item) => ({
+                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                  href: item.href ?? (item.title === "off road" ? "/off-road" : "/escursioni"),
+                })),
+              },
+              {
+                kicker: selectedLanguage.code === "it" ? "Servizi" : "Services",
+                items: serviceItems.map((item) => ({
+                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                  href: item.href,
+                })),
+              },
+              {
+                kicker: selectedLanguage.code === "it" ? "Esplora" : "Explore",
+                items: exploreItems.map((item) => ({
+                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                  href: item.href,
+                })),
+              },
+              {
+                kicker: selectedLanguage.code === "it" ? "Destinazioni" : "Destinations",
+                items: destinationItems.map((item) => ({
+                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
+                  href: destinationHref(item.title),
+                })),
+              },
+              {
+                kicker: selectedLanguage.code === "it" ? "Pagine" : "Pages",
+                items: [
                   { label: "Home", href: "/" },
-                  ...exploreItems.filter((item) => item.href !== "/food-and-wine").map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: item.href,
-                  })),
+                  { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
+                  { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
                   { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
                   { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                ]
-              ).map((item, index) => (
-                <a
-                  href={item.href}
-                  key={item.label}
-                  data-drawer-item=""
-                    style={{ "--item-index": index } as CSSProperties}
-                  onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
-                >
-                    <span className="item-reveal"><span className="item-label">{item.label}</span></span>
-                </a>
-              ))}
-            </nav>
+                ],
+              },
+            ] as const).map((group) => (
+              <div className="site-menu-group" key={group.kicker}>
+                <p className="site-menu-kicker">{group.kicker}</p>
+                <nav className="site-menu-sublinks" aria-label={group.kicker}>
+                  {group.items.map((item) => (
+                    <a
+                      href={item.href}
+                      key={item.href + item.label}
+                      onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            ))}
 
             <div className="site-menu-divider" aria-hidden="true" />
 

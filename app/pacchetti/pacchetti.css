@@ -2075,6 +2075,21 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-dayanswer .pkd-dayrest { margin-left: calc(var(--daycol) + 14 * var(--pu) + 16 * var(--pu)); margin-right: calc(8 * var(--pu)); }
   .pkd-days > li .pkd-elev--in { position: relative; z-index: 1; margin: calc(8 * var(--pu)) 0 calc(12 * var(--pu)); background: #161412; }
 }
+@media (max-width: 700px) {
+  .pkd-band { flex-direction: column; align-items: stretch; gap: 18px; }
+  .pkd-band .pkd-facts { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pkd-band .pkd-facts li { padding: 0; border-left: 0; }
+  .pkd-band .pkd-actions { align-items: flex-start; }
+  .pkd-days > li {
+    grid-template-columns: 5.6em 14px minmax(0, 1fr);
+  }
+  .pkd-days > li::before { left: calc(5.6em + 6px); }
+  .pkd-days > li .pkd-dayphoto {
+    grid-column: 1 / -1;
+    height: 200px;
+  }
+  .pkd-dayanswer .pkd-dayrest { margin-left: 0; margin-right: 0; }
+}
 /* The sea section used to arrive as a flat grey band. Its top fade is the
    same colour as the cards above, and the photo is already there, so the
    two sections meet without a grey gap. */

@@ -755,6 +755,22 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   scrollbar-width: thin;
 }
 
+.site-menu-group { margin-top: 22px; }
+.site-menu-group .site-menu-kicker { margin-bottom: 4px; }
+.site-menu-sublinks { display: grid; }
+.site-menu-sublinks a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(246, 241, 234, 0.92);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.site-menu-sublinks a:hover,
+.site-menu-sublinks a:focus-visible { color: #fff; }
 .site-menu-destinations { margin-top: 16px; }
 .site-menu-destinations .site-menu-kicker { margin-bottom: 8px; }
 .site-menu-destination-links {
