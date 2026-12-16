@@ -17,8 +17,8 @@ const slides = [
     alt: 'Porto Flavia built into limestone cliffs above turquoise water'
   },
   {
-    image: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.jpg',
-    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.jpg',
+    image: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.webp',
+    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.webp',
     headlineLine1: 'Leave the noise.', headlineLine2: 'Enter the extraordinary.',
     taglineBold: 'Some moments deserve your full attention.',
     taglineRest: 'Step into the stillness and discover a different rhythm, where every detail has room to breathe.',

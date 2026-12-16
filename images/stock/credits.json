@@ -1,6 +1,6 @@
 [
   {
-    "file": "events/sa-sartiglia.jpg",
+    "file": "events/sa-sartiglia.webp",
     "query": "Sa Sartiglia Oristano cavallo",
     "title": "File:Sartiglia cavallo con coccarde.jpg",
     "license": "CC BY 2.0",
@@ -9,7 +9,7 @@
     "bytes": 948974
   },
   {
-    "file": "events/sant-efisio.jpg",
+    "file": "events/sant-efisio.webp",
     "query": "Sant'Efisio Cagliari costume tradizionale",
     "title": "File:Costume tradizionale di Suni.jpg",
     "license": "CC BY 2.0",
@@ -18,16 +18,16 @@
     "bytes": 230011
   },
   {
-    "file": "events/cavalcata.jpg",
+    "file": "events/cavalcata.webp",
     "query": "Cavalcata Sarda Sassari",
     "title": "File:Sassari-Cavalcata-Sarda-2006.jpg",
     "license": "CC BY-SA 3.0",
-    "artist": "Bjørn Christian Tørrissen",
+    "artist": "Bj\u00f8rn Christian T\u00f8rrissen",
     "page": "https://commons.wikimedia.org/wiki/File:Sassari-Cavalcata-Sarda-2006.jpg",
     "bytes": 817529
   },
   {
-    "file": "events/tempio.jpg",
+    "file": "events/tempio.webp",
     "query": "Carnevale Tempio Pausania",
     "title": "File:Carnevale di Tempio Pausania 4.jpg",
     "license": "CC BY 2.0",
@@ -36,7 +36,7 @@
     "bytes": 75417
   },
   {
-    "file": "events/time-in-jazz.jpg",
+    "file": "events/time-in-jazz.webp",
     "query": "Berchidda Sardegna",
     "title": "File:Berchidda - Panorama (02).JPG",
     "license": "CC BY-SA 4.0",
@@ -45,7 +45,7 @@
     "bytes": 656331
   },
   {
-    "file": "events/redentore.jpg",
+    "file": "events/redentore.webp",
     "query": "Monte Ortobene Nuoro",
     "title": "File:Nuoro - Il Monte Ortobene.jpg",
     "license": "CC BY-SA 3.0",
@@ -54,7 +54,7 @@
     "bytes": 820305
   },
   {
-    "file": "events/san-simplicio.jpg",
+    "file": "events/san-simplicio.webp",
     "query": "Basilica di San Simplicio Olbia",
     "title": "File:Olbia - Basilica di San Simplicio (01).JPG",
     "license": "CC BY-SA 3.0",
@@ -63,7 +63,7 @@
     "bytes": 537375
   },
   {
-    "file": "plan/benessere.jpg",
+    "file": "plan/benessere.webp",
     "query": "File:Sardara - Terme romane (01).jpg",
     "title": "File:Sardara - Terme romane (01).jpg",
     "license": "CC BY-SA 4.0",
@@ -72,7 +72,7 @@
     "bytes": 653135
   },
   {
-    "file": "experiences/boat-tavolara.jpg",
+    "file": "experiences/boat-tavolara.webp",
     "query": "Isola di Tavolara",
     "title": "File:Isola di Tavolara - panoramio.jpg",
     "license": "CC BY 3.0",
@@ -81,7 +81,7 @@
     "bytes": 445530
   },
   {
-    "file": "experiences/boat-alghero.jpg",
+    "file": "experiences/boat-alghero.webp",
     "query": "Capo Caccia Alghero",
     "title": "File:Alghero - Capo Caccia (10).JPG",
     "license": "CC BY-SA 3.0",
@@ -90,7 +90,7 @@
     "bytes": 230605
   },
   {
-    "file": "experiences/cooking.jpg",
+    "file": "experiences/cooking.webp",
     "query": "culurgiones pasta",
     "title": "File:Culurgione.jpg",
     "license": "CC BY-SA 2.0",
@@ -99,7 +99,7 @@
     "bytes": 42400
   },
   {
-    "file": "experiences/cheese.jpg",
+    "file": "experiences/cheese.webp",
     "query": "pecorino sardo",
     "title": "File:Pecorino Sardo Cheese.jpg",
     "license": "Public domain",
@@ -108,7 +108,7 @@
     "bytes": 140762
   },
   {
-    "file": "experiences/mirto.jpg",
+    "file": "experiences/mirto.webp",
     "query": "File:Myrtus communis.jpg",
     "title": "File:Myrtus communis.jpg",
     "license": "Public domain",
@@ -117,16 +117,16 @@
     "bytes": 144251
   },
   {
-    "file": "experiences/san-pantaleo.jpg",
+    "file": "experiences/san-pantaleo.webp",
     "query": "File:San Pantaleo Massiv.jpg",
     "title": "File:San Pantaleo Massiv.jpg",
     "license": "CC0",
-    "artist": "Ökologix",
+    "artist": "\u00d6kologix",
     "page": "https://commons.wikimedia.org/wiki/File:San_Pantaleo_Massiv.jpg",
     "bytes": 1019838
   },
   {
-    "file": "experiences/castelsardo.jpg",
+    "file": "experiences/castelsardo.webp",
     "query": "Castelsardo",
     "title": "File:Castelsardo, panorama (01).jpg",
     "license": "CC BY-SA 4.0",
@@ -135,7 +135,7 @@
     "bytes": 561740
   },
   {
-    "file": "experiences/cagliari.jpg",
+    "file": "experiences/cagliari.webp",
     "query": "Bastione Saint Remy Cagliari",
     "title": "File:Cagliari bastione di Saint Remy 1900.jpg",
     "license": "Public domain",
@@ -144,7 +144,7 @@
     "bytes": 51033
   },
   {
-    "file": "experiences/bosa.jpg",
+    "file": "experiences/bosa.webp",
     "query": "Bosa Sardegna castello",
     "title": "File:PAESAGGIO DI BOSA (OR) - SARDEGNA.JPG",
     "license": "CC BY-SA 3.0",
@@ -153,7 +153,7 @@
     "bytes": 762582
   },
   {
-    "file": "experiences/alghero.jpg",
+    "file": "experiences/alghero.webp",
     "query": "Alghero bastioni",
     "title": "File:Alghero Walls.jpg",
     "license": "Public domain",
@@ -162,7 +162,7 @@
     "bytes": 109769
   },
   {
-    "file": "experiences/giants-tomb.jpg",
+    "file": "experiences/giants-tomb.webp",
     "query": "Tomba dei giganti Sardegna",
     "title": "File:Sassari, tomba dei giganti di Sos Laccheddos (03).jpg",
     "license": "CC BY-SA 4.0",
@@ -171,7 +171,7 @@
     "bytes": 923369
   },
   {
-    "file": "experiences/four-by-four.jpg",
+    "file": "experiences/four-by-four.webp",
     "query": "fuoristrada Sardegna",
     "title": "File:Fuoristrada del Corpo forestale e di vigilanza ambientale della Sardegna.jpg",
     "license": "CC BY-SA 3.0",
@@ -180,7 +180,7 @@
     "bytes": 751100
   },
   {
-    "file": "experiences/barumini.jpg",
+    "file": "experiences/barumini.webp",
     "query": "Su Nuraxi Barumini",
     "title": "File:Nuraghe Su Nuraxi - Barumini - Sardinia - Italy - 30.jpg",
     "license": "CC BY-SA 3.0",
@@ -189,7 +189,7 @@
     "bytes": 778466
   },
   {
-    "file": "experiences/nora.jpg",
+    "file": "experiences/nora.webp",
     "query": "area archeologica Nora Sardegna",
     "title": "File:Archaeological site Nora - Pula - Sardinia - Italy - 15.jpg",
     "license": "CC BY-SA 3.0",
@@ -198,7 +198,7 @@
     "bytes": 799747
   },
   {
-    "file": "experiences/porto-flavia.jpg",
+    "file": "experiences/porto-flavia.webp",
     "query": "Porto Flavia Masua",
     "title": "File:44 Sonnenuntergang-Masua-Minen-Pan-di-Zucchero-Porto-Flavia-Iglesias-Sardinien-Italien.jpg",
     "license": "CC BY-SA 4.0",
@@ -207,7 +207,7 @@
     "bytes": 412219
   },
   {
-    "file": "experiences/filigree.jpg",
+    "file": "experiences/filigree.webp",
     "query": "filigrana sarda",
     "title": "File:Ciondolo sardo filigrana su coccu - amuleto scaccia malocchio piccola (1).jpg",
     "license": "CC BY-SA 4.0",
@@ -216,7 +216,7 @@
     "bytes": 879426
   },
   {
-    "file": "experiences/knives.jpg",
+    "file": "experiences/knives.webp",
     "query": "coltello sardo pattada",
     "title": "File:\" 12 - ITALY - Arburese - coltello sardo per scuoiare bovini - skinning knife from Sardinia (Italy) 2.JPG",
     "license": "CC BY-SA 3.0 it",
@@ -225,7 +225,7 @@
     "bytes": 727663
   },
   {
-    "file": "experiences/leather.jpg",
+    "file": "experiences/leather.webp",
     "query": "lavorazione cuoio",
     "title": "File:Leather working scouts 02.JPG",
     "license": "CC BY-SA 3.0",
@@ -234,7 +234,7 @@
     "bytes": 778318
   },
   {
-    "file": "experiences/campanacci.jpg",
+    "file": "experiences/campanacci.webp",
     "query": "Mamuthones Mamoiada",
     "title": "File:Mamuthones-FotoBallore.jpg",
     "license": "CC BY-SA 3.0",
@@ -243,7 +243,7 @@
     "bytes": 113427
   },
   {
-    "file": "experiences/ardia.jpg",
+    "file": "experiences/ardia.webp",
     "query": "Ardia di Sedilo",
     "title": "File:Santuario S.Costantino Sedilo 6 luglio 2006.jpg",
     "license": "Public domain",
@@ -252,7 +252,7 @@
     "bytes": 1121560
   },
   {
-    "file": "experiences/carnival-horse.jpg",
+    "file": "experiences/carnival-horse.webp",
     "query": "Sa Sartiglia Oristano",
     "title": "File:Oristano Sa Sartiglia.jpg",
     "license": "CC BY-SA 2.0",
@@ -261,7 +261,7 @@
     "bytes": 267806
   },
   {
-    "file": "experiences/candelieri.jpg",
+    "file": "experiences/candelieri.webp",
     "query": "Candelieri Sassari",
     "title": "File:Sassari - La Discesa dei candelieri (La Faradda).JPG",
     "license": "CC BY-SA 3.0",
@@ -270,8 +270,8 @@
     "bytes": 738695
   },
   {
-    "file": "packages/sardinia-hiking.jpg",
-    "query": "Cala Goloritzé",
+    "file": "packages/sardinia-hiking.webp",
+    "query": "Cala Goloritz\u00e9",
     "title": "File:Cala Goloritze o.jpg",
     "license": "CC BY 2.0",
     "artist": "delaere",
@@ -279,7 +279,7 @@
     "bytes": 593050
   },
   {
-    "file": "packages/hike-and-history.jpg",
+    "file": "packages/hike-and-history.webp",
     "query": "Su Romanzesu",
     "title": "File:Romanzesu-1.jpg",
     "license": "CC BY-SA 3.0",
@@ -288,7 +288,7 @@
     "bytes": 950591
   },
   {
-    "file": "experiences/boat-corsica.jpg",
+    "file": "experiences/boat-corsica.webp",
     "query": "Bonifacio scogliera",
     "title": "File:Bonifacio falaise en surplomb.jpg",
     "license": "CC BY-SA 2.0",
@@ -297,7 +297,7 @@
     "bytes": 427240
   },
   {
-    "file": "experiences/boat-cagliari.jpg",
+    "file": "experiences/boat-cagliari.webp",
     "query": "Sella del Diavolo Cagliari",
     "title": "File:Cagliari - Sella del Diavolo - Capo Sant'Elia.jpg",
     "license": "CC BY 2.0",
@@ -306,16 +306,16 @@
     "bytes": 799615
   },
   {
-    "file": "experiences/wine.jpg",
+    "file": "experiences/wine.webp",
     "query": "File:Il MIO vigneto (sx Pineta Banari- centro Monte Santu. dx Monte Pelau) - panoramio.jpg",
     "title": "File:Il MIO vigneto (sx Pineta Banari- centro Monte Santu. dx Monte Pelau) - panoramio.jpg",
     "license": "CC BY-SA 3.0",
-    "artist": "fadda domenico ange…",
+    "artist": "fadda domenico ange\u2026",
     "page": "https://commons.wikimedia.org/wiki/File:Il_MIO_vigneto_(sx_Pineta_Banari-_centro_Monte_Santu._dx_Monte_Pelau)_-_panoramio.jpg",
     "bytes": 784231
   },
   {
-    "file": "experiences/oil.jpg",
+    "file": "experiences/oil.webp",
     "query": "uliveto Sardegna",
     "title": "File:Sa Medada farmhouse and olive grove path, Jerzu, Sardinia.jpg",
     "license": "CC BY-SA 4.0",
@@ -324,7 +324,7 @@
     "bytes": 915366
   },
   {
-    "file": "experiences/trekking.jpg",
+    "file": "experiences/trekking.webp",
     "query": "File:Gola di Gorropu 01.jpg",
     "title": "File:Gola di Gorropu 01.jpg",
     "license": "CC BY 4.0",
@@ -333,7 +333,7 @@
     "bytes": 1210668
   },
   {
-    "file": "experiences/kayak.jpg",
+    "file": "experiences/kayak.webp",
     "query": "File:Kayaking (2683474447).jpg",
     "title": "File:Kayaking (2683474447).jpg",
     "license": "CC BY 2.0",
@@ -342,7 +342,7 @@
     "bytes": 481653
   },
   {
-    "file": "experiences/coral.jpg",
+    "file": "experiences/coral.webp",
     "query": "corallo rosso",
     "title": "File:Corallo vivo.jpg",
     "license": "CC BY 2.5",
@@ -351,7 +351,7 @@
     "bytes": 34056
   },
   {
-    "file": "experiences/barbagia.jpg",
+    "file": "experiences/barbagia.webp",
     "query": "Orgosolo murales",
     "title": "File:Murals in Orgosolo 07.jpg",
     "license": "CC BY-SA 4.0",
@@ -360,7 +360,7 @@
     "bytes": 795062
   },
   {
-    "file": "experiences/cork.jpg",
+    "file": "experiences/cork.webp",
     "query": "File:Sughero TempioPausania.jpg",
     "title": "File:Sughero TempioPausania.jpg",
     "license": "CC BY-SA 3.0",
@@ -369,7 +369,7 @@
     "bytes": 256620
   },
   {
-    "file": "experiences/shepherd.jpg",
+    "file": "experiences/shepherd.webp",
     "query": "File:Pecore a Su Gologone.jpg",
     "title": "File:Pecore a Su Gologone.jpg",
     "license": "CC BY-SA 4.0",
@@ -378,7 +378,7 @@
     "bytes": 210876
   },
   {
-    "file": "experiences/beekeeper.jpg",
+    "file": "experiences/beekeeper.webp",
     "query": "File:Alveare.JPG",
     "title": "File:Alveare.JPG",
     "license": "CC BY-SA 2.5",
@@ -387,7 +387,7 @@
     "bytes": 740046
   },
   {
-    "file": "plan/guide.jpg",
+    "file": "plan/guide.webp",
     "query": "File:Gola di Gorropu 03.jpg",
     "title": "File:Gola di Gorropu 03.jpg",
     "license": "CC BY 4.0",
@@ -396,7 +396,7 @@
     "bytes": 1072998
   },
   {
-    "file": "experiences/horse.jpg",
+    "file": "experiences/horse.webp",
     "query": "File:Giara horses.jpg",
     "title": "File:Giara horses.jpg",
     "license": "CC BY-SA 4.0",
@@ -405,7 +405,7 @@
     "bytes": 1141314
   },
   {
-    "file": "packages/barbastra-mtb.jpg",
+    "file": "packages/barbastra-mtb.webp",
     "query": "File:Mountain bike track, Glentress Forest - geograph.org.uk - 2869756.jpg",
     "title": "File:Mountain bike track, Glentress Forest - geograph.org.uk - 2869756.jpg",
     "license": "CC BY-SA 2.0",
