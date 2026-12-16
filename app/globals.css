@@ -1383,14 +1383,6 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   transform: scale(1);
 }
 
-.services-panel.experiences-panel {
-  width: max-content;
-  max-width: calc(100 * var(--vw) - 48px);
-}
-.services-panel .experience-card {
-  flex: 0 0 calc((100 * var(--vw) - 48px) / 7);
-  width: calc((100 * var(--vw) - 48px) / 7);
-}
 .experiences-panel {
   display: flex;
   flex-wrap: nowrap;

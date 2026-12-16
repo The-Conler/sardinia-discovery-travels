@@ -788,7 +788,7 @@ export function HomeView() {
             )}
 
             {renderedDropdown === "services" && (
-              <div className="dropdown-panel experiences-panel services-panel">
+              <div className="dropdown-panel experiences-panel">
                 {serviceItems.map((item) => {
                   const it = selectedLanguage.code === "it";
                   const title = it && item.titleIt ? item.titleIt : item.title;
