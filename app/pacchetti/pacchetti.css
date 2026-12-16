@@ -2068,7 +2068,7 @@ body:has(.pk-detail) { background: #161412; }
   .pkd-days > li::before { left: calc(var(--daycol) + 16px); }
   .pkd-daymark span { letter-spacing: 0.04em; }
   .pkd-tabbar { gap: 0; }
-  .pkd-tablist { flex: 1 1 auto; gap: 6px; padding-inline: 0; overflow: visible; }
+  .pkd-tablist { flex: 1 1 auto; gap: 6px; padding-inline: 0; overflow-x: auto; scrollbar-width: none; }
   .pkd-tab { flex: 0 0 auto; min-width: 0; height: auto; padding: 10px 2px; font-size: 16px; text-align: left; }
   .pkd-tabrule { display: none; }
   .pkd-days > li .pkd-dayanswer { grid-column: 1 / -1; grid-row: 2; }

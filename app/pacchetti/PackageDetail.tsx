@@ -80,10 +80,30 @@ function peopleFact(note: string, lang: "it" | "en") {
   return { icon: "people" as const, label, text: `${count[1]} ${lang === "it" ? "persone" : "people"}` };
 }
 
-function RowIcon({ kind }: { kind: "check" | "info" }) {
-  const common = { viewBox: "0 0 24 24", width: 22, height: 22, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
-  if (kind === "info") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 11v6" /><path d="M12 8h.01" /></svg>;
-  return <svg {...common}><path d="M20 6 9 17l-5-5" /></svg>;
+function FactTimeline({ items }: { items: string[] }) {
+  if (!items.length) return null;
+  return (
+    <ol className="pkd-days">
+      {items.map((item, index) => {
+        const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
+        return (
+          <li key={`${index}-${item}`}>
+            <div className="pkd-daymark">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <span className="pkd-dot" aria-hidden="true" />
+            <div className="pkd-daycopy">
+              <strong>{item}</strong>
+            </div>
+            <figure className="pkd-dayphoto">
+              <img src={thumb} alt="" />
+              {isStockPhoto(thumb) ? <StockLabel /> : null}
+            </figure>
+          </li>
+        );
+      })}
+    </ol>
+  );
 }
 
 export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
@@ -324,22 +344,14 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       {tab === "included" && (
         <section className="pkd-panel" aria-label={t.tabIncluded}>
           <h2>{t.tabIncluded}</h2>
-          <ul className="pkd-openlist">
-            {copy.included.map((item) => (
-              <li key={item}><RowIcon kind="check" /><span>{item}</span></li>
-            ))}
-          </ul>
+          <FactTimeline items={copy.included} />
         </section>
       )}
 
       {tab === "info" && (
         <section className="pkd-panel" aria-label={t.tabInfo}>
           <h2>{t.tabInfo}</h2>
-          <ul className="pkd-openlist">
-            {info.map((item) => (
-              <li key={item}><RowIcon kind="info" /><span>{item}</span></li>
-            ))}
-          </ul>
+          <FactTimeline items={info} />
         </section>
       )}
     </div>
