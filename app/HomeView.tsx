@@ -58,20 +58,16 @@ const exploreItems = [
 const experienceItems = [
   { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
   { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", image: "/experiences/hotel.png" },
   { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", href: "/cooking-class", image: "/experiences/cooking-class.png" },
   { title: "Kayak", titleIt: "Kayak", description: "Kayak in Sardinia, naturally spectacular.", descriptionIt: "Kayak in Sardegna, naturalmente spettacolare.", href: "/kayak", image: "/kayak/tepilora-1.jpg" },
   { title: "Shepherd experiences", titleIt: "Esperienze del pastore", description: "Close your eyes and open your mind.", descriptionIt: "Chiudi gli occhi e apri la mente.", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.jpg" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.jpg" },
   { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
-  {
-    title: "Private transfer",
-    titleIt: "Trasferimento privato",
-    description: "Smooth private rides across the island.",
-    descriptionIt: "Spostamenti privati e comodi in tutta l'isola.",
-    href: "/private-transfers",
-    image: "/explore/private-transfer.png",
-  },
+];
+
+const serviceItems = [
+  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.png" },
+  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.png" },
 ];
 
 function destinationHref(title: string) {
@@ -134,7 +130,7 @@ const serviceCards = [
   },
 ];
 
-type DropdownKey = "explore" | "experiences" | "destinations";
+type DropdownKey = "explore" | "experiences" | "services" | "destinations";
 
 const languages = [
   { code: "en", label: "English", shortLabel: "EN", flag: "🇬🇧" },
@@ -623,6 +619,11 @@ export function HomeView() {
                 active={activeDropdown === "experiences"}
                 onOpen={() => openDropdown("experiences")}
               />
+              <NavButton
+                label={selectedLanguage.code === "it" ? "Servizi" : "Services"}
+                active={activeDropdown === "services"}
+                onOpen={() => openDropdown("services")}
+              />
               <a className="nav-link nav-link-static" href="/pacchetti" onMouseEnter={closeDropdown} onFocus={closeDropdown}>
                 {selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}
               </a>
@@ -776,6 +777,25 @@ export function HomeView() {
                       className="experience-card-image"
                       style={{ backgroundImage: `url(${item.image})` }}
                     >
+                      <StockMark src={item.image} />
+                    </span>
+                    <span className="experience-card-title">{title}</span>
+                    <small>{description}</small>
+                  </a>
+                  );
+                })}
+              </div>
+            )}
+
+            {renderedDropdown === "services" && (
+              <div className="dropdown-panel experiences-panel services-panel">
+                {serviceItems.map((item) => {
+                  const it = selectedLanguage.code === "it";
+                  const title = it && item.titleIt ? item.titleIt : item.title;
+                  const description = it && item.descriptionIt ? item.descriptionIt : item.description;
+                  return (
+                  <a className="experience-card" href={item.href} key={item.title}>
+                    <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
                       <StockMark src={item.image} />
                     </span>
                     <span className="experience-card-title">{title}</span>
