@@ -209,3 +209,32 @@
   .sx-hero p { margin-top: calc(18px / var(--site-zoom)); font-size: calc(18px / var(--site-zoom)); }
 }
 @media (prefers-reduced-motion: reduce) { .sx-photo img { transition: none; } }
+@media (max-width: 700px) {
+  .sx-hero.sx-hero-open {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 12px;
+    overflow: visible;
+  }
+  .sx-hero.sx-hero-open .sx-hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 260px;
+    border-radius: 0 0 28px 28px;
+  }
+  .sx-hero.sx-hero-open .sx-hero-media > .stock-label { top: 84px; left: 16px; }
+  .sx-hero.sx-hero-open .boat-book {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 32px);
+    margin: -40px auto 0;
+    transform: none;
+  }
+  .sx-hero.sx-hero-open + #category-list .sx-page--cards,
+  .sx-hero.sx-hero-open + #category-list .sx-page--cards:has(.sx-kindbar) { padding-top: 12px; }
+}
