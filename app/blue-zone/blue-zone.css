@@ -64,7 +64,7 @@
 .bz-discover-photo { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 round 0); }
 .bz-discover-photo img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1); transform-origin: center center; }
 .bz-discover-title { position: relative; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 36px; height: 100%; margin: 0; padding: 0 40px; pointer-events: none; }
-.bz-discover-word { flex: 1 1 0; min-width: 0; margin: 0; color: #1a1816; font-size: clamp(56px, 5vw, 80px); font-weight: 500; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; opacity: 0; }
+.bz-discover-word { flex: 1 1 0; min-width: 0; margin: 0; color: #fff; font-size: clamp(56px, 5vw, 80px); font-weight: 500; letter-spacing: -0.035em; line-height: 0.95; text-wrap: balance; opacity: 1; }
 .bz-discover-word.is-left { text-align: right; }
 .bz-discover-word.is-right { text-align: left; }
 .bz-discover-slot { position: relative; flex: 0 1 46%; width: min(46%, 640px); aspect-ratio: 1080 / 210; }

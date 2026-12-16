@@ -188,7 +188,6 @@ export function BlueZoneView() {
     const paint = (amount: number) => {
       if (!photo || !slot || !left || !right) return;
       const clip = curve(amount);
-      const words = curve(Math.min(1, Math.max(0, (amount - 0.12) / 0.88)));
       const photoBox = photo.getBoundingClientRect();
       const slotBox = slot.getBoundingClientRect();
       const top = Math.max(0, slotBox.top - photoBox.top) * clip;
@@ -205,11 +204,21 @@ export function BlueZoneView() {
         label.style.right = "auto";
         label.style.bottom = "auto";
       }
-      const shift = (1 - words) * 280;
-      left.style.opacity = String(words);
-      right.style.opacity = String(words);
-      left.style.transform = `translate3d(${-shift}px,0,0)`;
-      right.style.transform = `translate3d(${shift}px,0,0)`;
+      const leftBox = left.getBoundingClientRect();
+      const rightBox = right.getBoundingClientRect();
+      const stacked = rightBox.top > leftBox.top + 40;
+      const travel = stacked ? 0 : (1 - clip) * Math.min(240, Math.max(120, slotBox.width * 0.34));
+      const shade = Math.round(255 + (26 - 255) * clip);
+      const color = `rgb(${shade},${shade},${Math.round(255 + (22 - 255) * clip)})`;
+      const shadow = clip > 0.9 ? "none" : `0 2px 16px rgba(0,0,0,${(0.45 * (1 - clip)).toFixed(3)})`;
+      left.style.opacity = "1";
+      right.style.opacity = "1";
+      left.style.color = color;
+      right.style.color = color;
+      left.style.textShadow = shadow;
+      right.style.textShadow = shadow;
+      left.style.transform = `translate3d(${travel}px,0,0)`;
+      right.style.transform = `translate3d(${-travel}px,0,0)`;
     };
 
     const build = () => {
