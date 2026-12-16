@@ -63,7 +63,7 @@ type Detail = {
   choices?: (Omit<Detail, "choices"> & { id: string; label: string })[];
 };
 
-type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "swimmer" | "utensils" | "wine" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "shirt" | "towel" | "hat" | "glasses" | "globe" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
+type IconName = "arrow-left" | "arrow-right" | "heart" | "bookmark" | "clock" | "users" | "map-pin" | "calendar" | "chevron-down" | "x" | "leaf" | "catamaran" | "sailboat" | "ship-wheel" | "fish" | "swimmer" | "utensils" | "pasta" | "wine" | "fruit" | "check" | "trees" | "fuel" | "shield" | "ruler" | "width" | "bed" | "shower" | "bath" | "speaker" | "sun" | "ladder" | "shirt" | "towel" | "hat" | "glasses" | "globe" | "tag" | "list" | "anchor" | "bag" | "info" | "message" | "share" | "boat";
 
 function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const p = { viewBox: "0 0 24 24", width: size, height: size, fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
@@ -84,7 +84,10 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   if (name === "fish") return <svg {...p}><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z" /><path d="M18 12v.5" /><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86" /><path d="m7 10.67.01.66C7 13.99 5.58 16.03 2.73 16.5c-1-1.5-1-5 .23-6.5-1.24-1.5-1.24-5-.23-6.5C5.58 5.97 7 8 7 10.67" /></svg>;
   if (name === "swimmer") return <svg {...p}><circle cx="16" cy="6" r="2" /><path d="M4 15c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" /><path d="M4 19c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0" /><path d="M6 12l3-3 2 2 4-4" /></svg>;
   if (name === "utensils") return <svg {...p}><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></svg>;
+  if (name === "pasta") return <svg {...p}><path d="M4 10h16" /><path d="M6 10c.4 5 2.4 8 6 8s5.6-3 6-8" /><path d="M8 7c.4-1.2 1.2-1.2 1.6 0" /><path d="M12 6.5c.4-1.2 1.2-1.2 1.6 0" /><path d="M16 7c.4-1.2 1.2-1.2 1.6 0" /></svg>;
   if (name === "wine") return <svg {...p}><path d="M8 22h8" /><path d="M7 10h10" /><path d="M12 15v7" /><path d="M12 15a5 5 0 0 0 5-5c0-2-.5-4-2-8H9c-1.5 4-2 6-2 8a5 5 0 0 0 5 5Z" /></svg>;
+  if (name === "fruit") return <svg {...p}><circle cx="12" cy="14" r="6" /><path d="M12 8c.4-2.2 2-3.4 4-3.6" /><path d="M12 8c1.2-1.4 2.6-.8 3.4.2" /></svg>;
+  if (name === "check") return <svg {...p}><path d="M5 12.5 9.5 17 19 7" /></svg>;
   if (name === "trees") return <svg {...p}><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 4.7-2.4" /><path d="M7 16v6" /><path d="M13 19v3" /><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.6L13 3l-1.4 1.5" /></svg>;
   if (name === "fuel") return <svg {...p}><line x1="3" x2="15" y1="22" y2="22" /><line x1="4" x2="14" y1="9" y2="9" /><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18" /><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5" /></svg>;
   if (name === "shield") return <svg {...p}><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></svg>;
@@ -254,6 +257,57 @@ function experienceLayout(text: string, it: boolean) {
     highlights,
     paragraphs,
   };
+}
+
+function joinAnd(parts: string[], it: boolean) {
+  if (!parts.length) return "";
+  const line = parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} ${it ? "e" : "and"} ${parts[parts.length - 1]}`;
+  return line.charAt(0).toUpperCase() + line.slice(1);
+}
+
+function lunchPresentation(meal: string, diet: string, included: string, it: boolean) {
+  const source = `${meal}\n${included}`;
+  const hasAperitif = /aperitif|aperitivo/i.test(meal);
+  const hasPasta = /fish-based pasta|pasta a base di pesce|pasta al pesce/i.test(meal);
+  const hasSeafood = /seafood first and second|primo e secondo di mare/i.test(meal);
+  const hasLight = /light lunch/i.test(meal);
+  const drinks: string[] = [];
+  if (/sardinian wines|vini sardi/i.test(source)) drinks.push(it ? "Vini sardi" : "Sardinian wines");
+  else if (/vermentino/i.test(source)) drinks.push("Vermentino");
+  else if (/\bwine\b|\bvino\b/i.test(source)) drinks.push(it ? "Vino" : "Wine");
+  if (/prosecco/i.test(source)) drinks.push("Prosecco DOCG");
+  if (/craft beer|birre artigian/i.test(source)) drinks.push(it ? "birre artigianali" : "craft beers");
+  else if (/\bbeer\b|\bbeers\b|birra/i.test(source)) drinks.push(it ? "birra" : "beer");
+  if (/alcoholic and soft|bibite alcoliche e analcoliche/i.test(source)) drinks.push(it ? "bibite alcoliche e analcoliche" : "alcoholic and soft drinks");
+  else if (/soft drink|analcolic|bibite analcoliche/i.test(source)) drinks.push(it ? "bibite analcoliche" : "soft drinks");
+  if (/\bwater\b|\bacqua\b/i.test(source)) drinks.push(it ? "acqua" : "water");
+  const finish: string[] = [];
+  if (/fruit|frutta/i.test(meal)) finish.push(it ? "Frutta" : "Fruit");
+  if (/biscuit|dolci|sweet/i.test(meal)) finish.push(it ? "dolci sardi" : "Sardinian biscuits");
+  if (/local dessert|dessert locale/i.test(meal)) finish.push(it ? "dessert locale" : "local dessert");
+  if (/mirto/i.test(meal)) finish.push("Mirto");
+  if (/coffee|caff/i.test(source)) finish.push(it ? "caffè" : "coffee");
+  const items: { icon: IconName; title: string; text: string }[] = [];
+  if (hasAperitif) items.push({ icon: "utensils", title: it ? "Aperitivo locale" : "Local aperitif", text: it ? "Prodotti tipici locali" : "Traditional local products" });
+  else if (/specialt|starter|cured meat|di terra o di mare/i.test(meal)) items.push({ icon: "utensils", title: it ? "Aperitivo" : "Aperitif", text: it ? "Specialità sarde, di terra o di mare" : "Sardinian specialties, seafood starters or cured meats" });
+  if (hasPasta) items.push({ icon: "pasta", title: it ? "Piatto principale" : "Main course", text: it ? "Pasta sarda a base di pesce" : "Fish-based Sardinian pasta" });
+  if (hasSeafood) items.push({ icon: "pasta", title: it ? "Piatto principale" : "Main course", text: it ? "Primo e secondo di mare" : "Seafood first and second course" });
+  if (hasLight) items.push({ icon: "utensils", title: "Light lunch", text: it ? "Light lunch a bordo" : "Onboard light lunch" });
+  if (drinks.length) items.push({ icon: "wine", title: it ? "Bevande" : "Drinks", text: joinAnd(drinks, it) });
+  if (/\bsnacks?\b/i.test(source)) items.push({ icon: "fruit", title: it ? "Snack" : "Snacks", text: "" });
+  if (finish.length) items.push({ icon: "fruit", title: it ? "Per finire" : "To finish", text: joinAnd(finish, it) });
+  const lead = hasAperitif && hasPasta
+    ? (it ? "Un aperitivo tradizionale sardo, pasta a base di pesce e sapori locali, serviti a bordo." : "A traditional Sardinian aperitif, fish-based pasta and local flavours, served on board.")
+    : meal.replace(/\s+/g, " ").trim();
+  const options = diet.split(/\n/).map((line) => line.replace(/^[-•]\s*/, "").trim()).filter((line) => /men[uù]/i.test(line)).map((line) => line.charAt(0).toUpperCase() + line.slice(1));
+  const notes: string[] = [];
+  if (/unable to accommodate|cannot be accommodated|non è possibile|non possono|eccezion/i.test(diet)) {
+    notes.push(it ? "Sono disponibili solo queste alternative. Altre richieste alimentari individuali non possono essere gestite a bordo." : "Only these alternatives are available. Other individual dietary requests cannot be accommodated on board.");
+  }
+  if (/packed lunch|pranzo al sacco/i.test(diet)) {
+    notes.push(it ? "Per altre esigenze specifiche, consigliamo di portare un proprio packed lunch fornito dalla struttura ricettiva." : "For other dietary requirements, we recommend bringing a packed lunch provided by your accommodation.");
+  }
+  return { lead, items, options, notes };
 }
 
 function knowIcon(label: string): IconName {
@@ -578,24 +632,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const dayPhoto = shots[2] || shots[0];
   const guestMax = detail?.participants?.match(/\d+/g)?.at(-1);
   const boatFacts = boatPresentation(detail?.boatText || "", it, guestMax);
-  const tasteBits = `${detail?.tasteText || ""} ${detail?.tasteMore || ""} ${detail?.includedLong || ""}`;
-  const foodItems: { icon: IconName; title: string; text: string }[] = [];
-  if (/aperitif|aperitivo/i.test(detail?.tasteText || "")) foodItems.push({ icon: "utensils", title: it ? "Aperitivo" : "Local aperitif", text: /local products|prodotti locali/i.test(detail?.tasteMore || "") ? (it ? "Prodotti locali" : "Local products") : "" });
-  if (/seafood pasta|pasta al pesce/i.test(detail?.tasteText || "")) foodItems.push({ icon: "utensils", title: it ? "Pranzo" : "Fresh lunch", text: it ? "Pasta al pesce" : "Seafood pasta" });
-  const drinkParts = [
-    /wine|vino|vermentino/i.test(tasteBits) ? (it ? "Vino" : "Wine") : "",
-    /beer|birra/i.test(tasteBits) ? (it ? "Birra" : "Beer") : "",
-    /\bwater\b|acqua/i.test(detail?.includedLong || "") ? (it ? "Acqua" : "Water") : "",
-  ].filter(Boolean);
-  if (drinkParts.length) foodItems.push({ icon: "wine", title: it ? "Bevande" : "Drinks", text: drinkParts.join(", ") });
-  const finishParts = [
-    /fruit|frutta/i.test(detail?.tasteMore || "") ? (it ? "Frutta" : "Fruit") : "",
-    /sweets|dolci/i.test(detail?.tasteText || "") ? (it ? "Dolci sardi" : "Sardinian sweets") : "",
-    /mirto/i.test(detail?.tasteText || "") ? "Mirto" : "",
-    /coffee|caff/i.test(detail?.includedLong || "") ? (it ? "Caffè" : "Coffee") : "",
-  ].filter(Boolean);
-  if (finishParts.length) foodItems.push({ icon: "utensils", title: it ? "Per finire" : "To finish", text: finishParts.join(", ") });
-  const lunchStep = detail?.programme?.find((step) => /aperitivo|lunch|pranzo/i.test(step.title || ""));
+  const lunchStep = detail?.programme?.find((step) => /aperitif|aperitivo|lunch|pranzo|tasting|degustazione/i.test(step.title || ""));
+  const lunch = detail?.tasteText ? lunchPresentation(detail.tasteText, detail.tasteDiet || "", detail.includedLong || "", it) : null;
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
   const languagePills = languages.split(/[|/·,]/).map((item) => item.trim()).filter(Boolean);
   const goodToKnow = (detail?.useful ?? []).filter((row) => /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
@@ -608,9 +646,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const notIncludedText = detail?.excludedLong || card.body.notIncluded.join(" · ");
   const boatType = (detail?.badge || "").split("·")[0]?.trim() || "";
   const collection = (detail?.boatName || "").replace(/\.$/, "");
-  const foodTitle = lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch");
-  const foodLead = lunchStep?.text || "";
-  const dietNote = [detail?.tasteDiet, detail?.tasteLimit].filter(Boolean).join(" ");
+  const foodTitle = (lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch")).replace(/\.$/, "");
   const descriptionSource = [detail?.intro, detail?.introMore].filter(Boolean).join("\n\n") || card.body.lead || "";
   const experience = experienceLayout(descriptionSource, it);
   const toggleFav = () => {
@@ -740,31 +776,32 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
-      {detail?.tasteText ? (
+      {lunch ? (
         <section className="xd-section xd-food-section">
           <h2>{foodTitle}.</h2>
-          {foodLead ? <p>{foodLead}</p> : detail.tasteText ? <p>{detail.tasteText}</p> : null}
-          <div className="xd-compact-food">
-            {detail.tasteImage?.src ? (
-              <div className="xd-dining-photo">
-                <Photo shot={detail.tasteImage} sizes="(max-width: 700px) 100vw, 40vw" />
-                {detail.tasteImage.stock ? <StockLabel /> : null}
-              </div>
-            ) : null}
-            <div>
-              {foodItems.length ? (
-                <div className="xd-simple-grid">
-                  {foodItems.map((item) => (
-                    <div className="xd-simple-item" key={item.title}>
-                      <span className="xd-circle"><Icon name={item.icon} /></span>
-                      <div><strong>{item.title}</strong>{item.text ? <p>{item.text}</p> : null}</div>
-                    </div>
-                  ))}
+          {lunch.lead ? <p className="xd-lunch-lead">{lunch.lead}</p> : null}
+          {lunch.items.length ? (
+            <div className={`xd-lunch-bar xd-lunch-${Math.min(lunch.items.length, 4)}`}>
+              {lunch.items.map((item) => (
+                <div className="xd-meal" key={item.title}>
+                  <Icon name={item.icon} />
+                  <div><strong>{item.title}</strong>{item.text ? <span>{item.text}</span> : null}</div>
                 </div>
-              ) : null}
-              {dietNote ? <div className="xd-diet-note"><strong>{t.diet}</strong><p>{dietNote}</p></div> : null}
+              ))}
             </div>
-          </div>
+          ) : null}
+          {lunch.options.length || lunch.notes.length ? (
+            <div className="xd-diet">
+              <article className="disclosure-item">
+                <input className="disclosure-toggle" id={`xd-${slug}-diet`} type="checkbox" defaultChecked />
+                <label className="disclosure-question" htmlFor={`xd-${slug}-diet`}><Icon name="info" />{t.diet}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
+                <div className="disclosure-answer"><div className="disclosure-inner"><div className="xd-diet-grid">
+                  {lunch.options.length ? <div>{lunch.options.map((option) => <div className="xd-diet-opt" key={option}><Icon name="check" />{option}</div>)}</div> : null}
+                  {lunch.notes.length ? <div>{lunch.notes.map((note) => <p key={note}>{note}</p>)}</div> : null}
+                </div></div></div>
+              </article>
+            </div>
+          ) : null}
         </section>
       ) : null}
 

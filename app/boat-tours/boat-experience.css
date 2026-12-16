@@ -57,7 +57,22 @@
 .xd-day-photo img { position: absolute; inset: 0; height: 100%; width: 100%; }
 .xd-day-photo figcaption { position: absolute; bottom: 16px; left: 16px; right: 16px; background: #201e1cdd; border-radius: 10px; padding: 12px 16px; font-weight: 600; color: #f5f2eb; }
 .xd-food-section, .xd-boat { margin-top: 42px; padding-top: 32px; }
-.xd-food-section > p { margin-top: 13px; font-size: 17px; }
+.xd-food-section > p, .xd-lunch-lead { margin-top: 10px; font-size: 16px; color: #d5d1ca; }
+.xd-lunch-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 22px; margin-top: 18px; border-radius: 18px; background: #242220; padding: 20px 22px; }
+.xd-lunch-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.xd-lunch-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.xd-lunch-1 { grid-template-columns: minmax(0, 1fr); }
+.xd-meal { display: flex; align-items: flex-start; gap: 12px; }
+.xd-meal svg { width: 22px; height: 22px; margin-top: 1px; }
+.xd-meal strong { display: block; font-size: 16px; font-weight: 650; line-height: 1.3; color: #f5f2eb; }
+.xd-meal span { display: block; margin-top: 3px; font-size: 15px; line-height: 1.35; color: #b7b3ac; }
+.xd-diet { margin-top: 12px; border-radius: 18px; background: #242220; padding: 2px 20px 6px; }
+.xd-diet .disclosure-item { border-bottom: 0; }
+.xd-diet .disclosure-question { font-size: 17px; font-weight: 650; }
+.xd-diet-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 16px 32px; padding: 2px 0 16px; }
+.xd-diet-opt { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 16px; color: #f5f2eb; }
+.xd-diet-opt svg { width: 18px; height: 18px; }
+.xd-diet-grid p { margin: 0 0 12px; font-size: 16px; line-height: 1.45; color: #d5d1ca; }
 .xd-compact-food, .xd-boat .xd-split { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 3vw, 44px); align-items: center; margin-top: 22px; }
 .xd-compact-food:not(:has(.xd-dining-photo)), .xd-boat .xd-split:not(:has(.xd-boat-photo)) { grid-template-columns: 1fr; }
 .xd-boat p, .xd-food-section > p, .xd-diet-note p, .xd-card p, .disclosure-inner p, .xd-note { white-space: pre-line; }
@@ -154,7 +169,12 @@
 .xd-hi strong { display: block; font-size: 16px; font-weight: 650; line-height: 1.3; color: #f5f2eb; }
 .xd-hi span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.4; color: #b7b3ac; }
 .xd-desc p { margin: 0 0 14px; font-size: 16px; line-height: 1.5; color: #d5d1ca; }
-@media (max-width: 650px) { .xd-desc { grid-template-columns: 1fr; gap: 22px; } }
+@media (max-width: 900px) { .xd-lunch-bar, .xd-lunch-3, .xd-lunch-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) {
+  .xd-desc, .xd-diet-grid { grid-template-columns: 1fr; gap: 22px; }
+  .xd-lunch-bar { grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; }
+  .xd-meal span, .xd-diet-grid p, .xd-lunch-lead { font-size: 16px; }
+}
 .disclosure-toggle:checked ~ .disclosure-answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion) var(--ease), visibility 0s; }
 .disclosure-toggle:checked ~ .disclosure-answer .disclosure-inner { opacity: 1; filter: blur(0); }
 @media (hover: hover) { .disclosure-item:hover .disclosure-mark { transform: rotate(90deg); } }
