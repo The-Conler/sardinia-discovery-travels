@@ -416,7 +416,7 @@ export function SiteHeader() {
           )}
 
           {renderedDropdown === "services" && (
-            <div className="dropdown-panel experiences-panel">
+            <div className="dropdown-panel experiences-panel services-panel">
               {serviceItems.map((item) => {
                 const it = selectedLanguage.code === "it";
                 const title = it && item.titleIt ? item.titleIt : item.title;

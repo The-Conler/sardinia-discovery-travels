@@ -1383,6 +1383,16 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   transform: scale(1);
 }
 
+.services-panel .experience-card {
+  flex: 0 0 auto;
+  width: min(460px, calc((100 * var(--vw) - 96px) / 2));
+  min-width: 0;
+  max-width: 460px;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 202 / 250;
+}
+
 .experiences-panel {
   display: flex;
   flex-wrap: nowrap;
@@ -1397,6 +1407,13 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   box-shadow:
     0 0 0 1px rgba(255, 255, 255, 0.04),
     0 22px 58px rgba(0, 0, 0, 0.5);
+}
+
+.services-panel {
+  width: max-content;
+  max-width: calc(100 * var(--vw) - 48px);
+  height: auto;
+  justify-content: flex-start;
 }
 
 .experience-card {
@@ -3432,6 +3449,11 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     width: calc(calc(100 * var(--vw)) - 36px);
   }
 
+  .services-panel {
+    width: max-content;
+    max-width: calc(calc(100 * var(--vw)) - 36px);
+  }
+
   .explore-panel,
   .destinations-panel {
     grid-template-columns: 1fr;
@@ -3533,6 +3555,10 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     min-width: 0;
     min-height: 220px;
     aspect-ratio: auto;
+  }
+
+  .services-panel {
+    width: calc(calc(100 * var(--vw)) - 36px);
   }
 
   .destination-option {
