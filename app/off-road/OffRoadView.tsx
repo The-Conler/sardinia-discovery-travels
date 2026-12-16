@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { HIcon } from "../hotels/icons";
-import { Stepper, scrollToEl } from "../hotels/ui";
+import { scrollToEl } from "../hotels/ui";
 import { AREAS, INCLUDED, PHOTO_CREDITS, TOUR_GROUPS, TOUR_KINDS, TOURS } from "./offRoadData";
 import type { Area, TourGroup, TourKind } from "./offRoadData";
 import { StockMark } from "../stock/StockLabel";
@@ -22,15 +22,13 @@ export function OffRoadView() {
   const [kind, setKind] = useState<TourKind | "">("");
   const [date, setDate] = useState("");
   const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
+  const [children] = useState(0);
   const [applied, setApplied] = useState<{ area: Area | ""; kind: TourKind | "" }>({ area: "", kind: "" });
   const [group, setGroup] = useState<TourGroup | "">("");
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
-  const [groupOpen, setGroupOpen] = useState(false);
   const { saved, toggle: toggleSaved } = useSavedTours();
   const [today, setToday] = useState("");
 
-  const groupRef = useRef<HTMLDivElement>(null);
   const toursRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
@@ -38,24 +36,6 @@ export function OffRoadView() {
     const d = new Date();
     setToday(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
   }, []);
-
-  useEffect(() => {
-    if (!groupOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (groupRef.current && !groupRef.current.contains(e.target as Node)) setGroupOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setGroupOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [groupOpen]);
-
-  const groupSummary = `${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}`;
 
   const visible = useMemo(
     () => TOURS.filter((t) => (!group || t.group === group) && (!applied.area || t.area === applied.area) && (!applied.kind || t.kind === applied.kind)),
@@ -68,7 +48,6 @@ export function OffRoadView() {
 
   const runSearch = (e?: FormEvent) => {
     e?.preventDefault();
-    setGroupOpen(false);
     setApplied({ area, kind });
     setSnapshot({ area, kind, date, adults, children, tour: "", at: Date.now() });
     resetTrack();
@@ -173,99 +152,53 @@ export function OffRoadView() {
   return (
     <div className="ht-page or-page">
       {/* 1. Hero with the search panel */}
-      <section className="ht-hero" aria-labelledby="ht-hero-title">
-        <div className="ht-hero-media" aria-hidden="true">
+      <section className="ht-hero or-open" aria-label="Off road">
+        <h1 id="ht-hero-title" className="sr-only">Off road</h1>
+        <div className="ht-hero-media">
           <img src="/off-road/hero-supramonte-track.webp" alt="" decoding="async" fetchPriority="high" />
           <StockMark src="/off-road/hero-supramonte-track.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
-        <div className="ht-hero-inner">
-          <div className="ht-hero-copy">
-            <Kicker>Off road</Kicker>
-            <h1 id="ht-hero-title" className="ht-title ht-title--xl">
-              Sardinia by 4x4
-            </h1>
-            <p className="ht-lead ht-hero-lead">
-              Dirt tracks, mountain passes and quiet villages you rarely reach by car. Choose a date, and we plan the day with you.
-            </p>
-          </div>
-
-          <form className="ht-search" role="search" aria-label="Search off road tours" onSubmit={runSearch}>
-            <div className="ht-search-fields">
-              <label className="ht-sf">
-                <span className="ht-sf-label">Area</span>
-                <span className="ht-sf-box">
-                  <HIcon name="pin" size={20} />
-                  <select value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Area">
-                    <option value="">Any area</option>
-                    {AREAS.map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.id}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </span>
-              </label>
-
-              <label className="ht-sf">
-                <span className="ht-sf-label">Date</span>
-                <span className="ht-sf-box ht-sf-dates">
-                  <HIcon name="calendar" size={20} />
-                  <input type="date" aria-label="Date" value={date} min={today || undefined} onChange={(e) => setDate(e.target.value)} />
-                </span>
-              </label>
-
-              <div className="ht-sf ht-sf--guests" ref={groupRef}>
-                <span className="ht-sf-label" id="ht-guests-label">Group</span>
-                <button
-                  type="button"
-                  className="ht-sf-box ht-sf-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded={groupOpen}
-                  aria-labelledby="ht-guests-label ht-guests-value"
-                  onClick={() => setGroupOpen((o) => !o)}
-                >
-                  <HIcon name="users" size={20} />
-                  <span id="ht-guests-value" className="ht-sf-value">{groupSummary}</span>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </button>
-                {groupOpen && (
-                  <div className="ht-guests" role="dialog" aria-label="Group">
-                    <div className="ct-steppers">
-                      <Stepper label="Adults" sub="13 and older" value={adults} min={1} max={16} onChange={setAdults} />
-                      <Stepper label="Children" sub="Up to 12" value={children} min={0} max={10} onChange={setChildren} />
-                    </div>
-                    <button type="button" className="ht-guests-done" onClick={() => setGroupOpen(false)}>
-                      Done
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="ht-search-foot">
-              <div className="ht-filter" role="group" aria-label="Length of tour">
-                <span className="ht-filter-label" aria-hidden="true">Filter</span>
-                {TOUR_KINDS.map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className={`ht-fpill${kind === k ? " is-on" : ""}`}
-                    aria-pressed={kind === k}
-                    onClick={() => setKind((cur) => (cur === k ? "" : k))}
-                  >
-                    {k}
-                  </button>
+        <form className="boat-book" aria-label="Search off road tours" onSubmit={runSearch}>
+          <label className="boat-book-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" /><circle cx="12" cy="11" r="2.2" /></svg>
+            <span>
+              <small>Location</small>
+              <select className="boat-book-value" value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Location">
+                <option value="">All locations</option>
+                {AREAS.map((a) => <option key={a.id} value={a.id}>{a.id}</option>)}
+              </select>
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" /><circle cx="12" cy="11" r="2.2" /></svg>
+            <span>
+              <small>Experience</small>
+              <select className="boat-book-value" value="Off road" aria-label="Experience" onChange={() => {}}>
+                <option>Off road</option>
+              </select>
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3.5v3M16 3.5v3M4 10h16" /></svg>
+            <span>
+              <small>Dates</small>
+              <input className="boat-book-value" type="date" aria-label="Dates" value={date} min={today || undefined} onChange={(e) => setDate(e.target.value)} />
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="2.4" /><circle cx="16" cy="9" r="2" /><path d="M4.8 18.5c.6-2.6 2.5-4 4.2-4s3.6 1.4 4.2 4" /><path d="M13.2 14.6c1.5-.3 3.2.5 4 2.9" /></svg>
+            <span>
+              <small>Guests</small>
+              <select className="boat-book-value" value={String(adults)} onChange={(e) => setAdults(Number(e.target.value))} aria-label="Guests">
+                {Array.from({ length: 12 }, (_, index) => String(index + 1)).map((value) => (
+                  <option key={value} value={value}>{value === "1" ? "1 guest" : `${value} guests`}</option>
                 ))}
-              </div>
-              <button type="submit" className="button-02 ht-search-btn">
-                <span className="inner"><HIcon name="search" size={18} /> Search</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
-              </button>
-            </div>
-          </form>
-        </div>
+              </select>
+            </span>
+          </label>
+          <button className="boat-book-search" type="submit">Search</button>
+        </form>
       </section>
 
       {/* Areas */}
@@ -316,6 +249,17 @@ export function OffRoadView() {
             <div>
               <h2 id="ht-stays-title" className="ht-title">{toursTitle}</h2>
               <div className="ht-filter or-groups" role="group" aria-label="Type of tour">
+                {TOUR_KINDS.map((k) => (
+                  <button
+                    key={k}
+                    type="button"
+                    className={`ht-fpill${kind === k ? " is-on" : ""}`}
+                    aria-pressed={kind === k}
+                    onClick={() => setKind((cur) => (cur === k ? "" : k))}
+                  >
+                    {k}
+                  </button>
+                ))}
                 {(["", ...TOUR_GROUPS] as (TourGroup | "")[]).map((g) => (
                   <button
                     key={g || "all"}

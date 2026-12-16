@@ -7,6 +7,11 @@
 }
 
 .or-page .ht-hero-media img { object-position: 50% 55%; }
+.or-page .ht-hero.or-open { align-items: stretch; overflow: visible; padding: 0; min-height: calc(100 * var(--svh) - 150px); height: calc(100 * var(--svh) - 150px); }
+.or-page .or-open .ht-hero-media { z-index: 0; border-radius: 0 0 28px 28px; }
+.or-page .or-open .ht-hero-shade { background: linear-gradient(180deg, rgba(7, 18, 28, 0.28), transparent 22%, rgba(7, 18, 28, 0.12)); }
+.or-page .or-open + .ht-section { padding-top: 88px; }
+.or-page .boat-book-field svg { width: 22px; height: 22px; }
 
 /* Tour type chips under the tours title */
 .or-groups { margin-top: calc(18 * var(--hu)); flex-wrap: wrap; }

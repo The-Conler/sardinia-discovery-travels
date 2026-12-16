@@ -3,9 +3,8 @@ import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
-import { Catalogue } from "../styled-experiences/Catalogue";
+import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { WORKSHOP } from "../styled-experiences/workshop";
-import { WorkshopIntro } from "./Intro";
 
 export const metadata: Metadata = pageMeta({
   title: "Workshop | Sardinia Discovery Travels",
@@ -20,8 +19,7 @@ export default function WorkshopPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <WorkshopIntro />
-            <Catalogue title={{ en: "Workshop", it: "Laboratorio" }} cards={WORKSHOP} showTitle={false} />
+            <CategoryListing title={{ en: "Workshop", it: "Laboratorio" }} photo="/workshop/loom.jpg" cards={WORKSHOP} />
           </main>
           <SiteFooter />
         </div>

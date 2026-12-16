@@ -1,0 +1,126 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { StockMark } from "../stock/StockLabel";
+import { useSiteLang } from "../siteLang";
+import type { StyledCard } from "./data";
+import { Catalogue } from "./Catalogue";
+
+const MONTHS = [
+  { id: "4", en: "April", it: "Aprile" },
+  { id: "5", en: "May", it: "Maggio" },
+  { id: "6", en: "June", it: "Giugno" },
+  { id: "7", en: "July", it: "Luglio" },
+  { id: "8", en: "August", it: "Agosto" },
+  { id: "9", en: "September", it: "Settembre" },
+  { id: "10", en: "October", it: "Ottobre" },
+];
+
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+      <circle cx="12" cy="11" r="2.2" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M8 3.5v3M16 3.5v3M4 10h16" />
+    </svg>
+  );
+}
+
+function GuestsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="9" cy="8" r="2.4" />
+      <circle cx="16" cy="9" r="2" />
+      <path d="M4.8 18.5c.6-2.6 2.5-4 4.2-4s3.6 1.4 4.2 4" />
+      <path d="M13.2 14.6c1.5-.3 3.2.5 4 2.9" />
+    </svg>
+  );
+}
+
+function scrollToList() {
+  const el = document.getElementById("category-list");
+  if (!el) return;
+  const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+  if (smoother) smoother.scrollTo(el, true, "top 120px");
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export function CategoryListing({ title, photo, cards }: { title: { en: string; it: string }; photo: string; cards: StyledCard[] }) {
+  const it = useSiteLang() === "it";
+  const [place, setPlace] = useState("all");
+  const [month, setMonth] = useState("");
+  const [guests, setGuests] = useState("2");
+  const label = it ? title.it : title.en;
+  const places = useMemo(() => {
+    const names = cards.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
+    return [...new Set(names)];
+  }, [cards, it]);
+  const shown = place === "all" ? cards : cards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
+
+  return (
+    <>
+      <section className="sx-hero sx-hero-open" aria-label={label}>
+        <h1 className="sr-only">{label}</h1>
+        <div className="sx-hero-media">
+          <img src={photo} alt="" decoding="async" fetchPriority="high" />
+          <StockMark src={photo} corner="right" />
+          <div className="sx-hero-shade" />
+        </div>
+        <form className="boat-book" aria-label={it ? `Cerca ${label}` : `Search ${label}`} onSubmit={(event) => { event.preventDefault(); scrollToList(); }}>
+          <label className="boat-book-field">
+            <PinIcon />
+            <span>
+              <small>{it ? "Località" : "Location"}</small>
+              <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
+                <option value="all">{it ? "Tutte le località" : "All locations"}</option>
+                {places.map((name) => <option key={name} value={name}>{name}</option>)}
+              </select>
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <PinIcon />
+            <span>
+              <small>{it ? "Esperienza" : "Experience"}</small>
+              <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
+                <option value={label}>{label}</option>
+              </select>
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <CalendarIcon />
+            <span>
+              <small>{it ? "Date" : "Dates"}</small>
+              <select className="boat-book-value" value={month} onChange={(event) => setMonth(event.target.value)} aria-label={it ? "Date" : "Dates"}>
+                <option value="">{it ? "Scegli date" : "Select dates"}</option>
+                {MONTHS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
+              </select>
+            </span>
+          </label>
+          <label className="boat-book-field">
+            <GuestsIcon />
+            <span>
+              <small>{it ? "Ospiti" : "Guests"}</small>
+              <select className="boat-book-value" value={guests} onChange={(event) => setGuests(event.target.value)} aria-label={it ? "Ospiti" : "Guests"}>
+                {Array.from({ length: 11 }, (_, index) => String(index + 1)).concat("12+").map((value) => (
+                  <option key={value} value={value}>{value === "12+" ? (it ? "12+ ospiti" : "12+ guests") : value === "1" ? (it ? "1 ospite" : "1 guest") : (it ? `${value} ospiti` : `${value} guests`)}</option>
+                ))}
+              </select>
+            </span>
+          </label>
+          <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
+        </form>
+      </section>
+      <div id="category-list">
+        {shown.length ? <Catalogue title={title} cards={shown} showTitle={false} /> : <p className="sx-none">{it ? "Nessuna esperienza in questa località." : "No experiences in this location."}</p>}
+      </div>
+    </>
+  );
+}

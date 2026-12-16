@@ -3,9 +3,8 @@ import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
-import { Catalogue } from "../styled-experiences/Catalogue";
+import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { SHEPHERD } from "../styled-experiences/shepherd";
-import { ShepherdIntro } from "./Intro";
 
 export const metadata: Metadata = pageMeta({
   title: "Shepherd experiences | Sardinia Discovery Travels",
@@ -20,8 +19,7 @@ export default function ShepherdPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <ShepherdIntro />
-            <Catalogue title={{ en: "Shepherd experiences", it: "Esperienze del pastore" }} cards={SHEPHERD} showTitle={false} />
+            <CategoryListing title={{ en: "Shepherd experiences", it: "Esperienze del pastore" }} photo="/shepherd-experiences/goats.jpg" cards={SHEPHERD} />
           </main>
           <SiteFooter />
         </div>

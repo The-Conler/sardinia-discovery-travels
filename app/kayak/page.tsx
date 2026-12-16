@@ -3,9 +3,8 @@ import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
-import { Catalogue } from "../styled-experiences/Catalogue";
+import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { KAYAK } from "../styled-experiences/kayak";
-import { KayakIntro } from "./Intro";
 
 export const metadata: Metadata = pageMeta({
   title: "Kayak | Sardinia Discovery Travels",
@@ -20,8 +19,7 @@ export default function KayakPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <KayakIntro />
-            <Catalogue title={{ en: "Kayak", it: "Kayak" }} cards={KAYAK} showTitle={false} />
+            <CategoryListing title={{ en: "Kayak", it: "Kayak" }} photo="/kayak/tepilora-1.jpg" cards={KAYAK} />
           </main>
           <SiteFooter />
         </div>

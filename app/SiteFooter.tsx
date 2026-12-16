@@ -241,7 +241,13 @@ export function SiteFooter() {
               <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
               <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
             </div>
-            <a className="top" href="#top" data-footer-top>{it ? "Torna su" : "Back to top"}</a>
+            <a className="top" href="#top" data-footer-top>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5" />
+                <path d="m6 11 6-6 6 6" />
+              </svg>
+              {it ? "Torna su" : "Back to top"}
+            </a>
           </div>
         </footer>
         <div className="py-foot-gap" aria-hidden="true" />

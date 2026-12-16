@@ -18,6 +18,13 @@
     linear-gradient(180deg, rgba(31, 29, 28, 0.42) 0%, rgba(31, 29, 28, 0.08) 28%, rgba(31, 29, 28, 0.28) 55%, rgba(31, 29, 28, 0.86) 88%, #1f1d1c 100%),
     linear-gradient(90deg, rgba(31, 29, 28, 0.5) 0%, rgba(31, 29, 28, 0.12) 50%, transparent 75%);
 }
+.sx-hero-open { overflow: visible; align-items: stretch; padding: 0; background: #1f1d1c; }
+.sx-hero-open .sx-hero-media { border-radius: 0 0 28px 28px; }
+.sx-hero-open .sx-hero-shade {
+  background: linear-gradient(180deg, rgba(7, 18, 28, 0.28), transparent 22%, rgba(7, 18, 28, 0.12));
+}
+.sx-hero-open + #category-list .sx-page--cards { padding-top: 96px; }
+.sx-none { margin: 0; padding: 96px clamp(20px, 3vw, 60px) 80px; background: #201e1c; color: #d5d1ca; font-size: 16px; }
 .sx-hero-copy { position: relative; z-index: 1; max-width: 44rem; }
 .sx-hero h1 { margin: 0; font-size: clamp(2.2rem, 4.6vw, 4.6rem); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
 .sx-hero p { margin: 18px 0 0; max-width: 44ch; font-size: 18px; line-height: 1.45; color: rgba(248, 244, 238, 0.88); }

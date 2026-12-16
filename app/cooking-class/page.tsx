@@ -3,7 +3,7 @@ import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
-import { Catalogue } from "../styled-experiences/Catalogue";
+import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { COOKING } from "../styled-experiences/data";
 
 export const metadata: Metadata = pageMeta({
@@ -19,7 +19,7 @@ export default function CookingClassPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <Catalogue title={{ en: "Cooking class", it: "Corso di cucina" }} cards={COOKING} />
+            <CategoryListing title={{ en: "Cooking class", it: "Corso di cucina" }} photo="/experiences/cooking-class.png" cards={COOKING} />
           </main>
           <SiteFooter />
         </div>
