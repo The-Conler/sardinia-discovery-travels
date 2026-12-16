@@ -1981,7 +1981,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 /* zoom-scaled (SITE ZOOM 0.5): was @media (max-width: 1024px) */
 @media (max-width: 1023.98px), (min-width: 1024px) and (max-width: 512px) { #home_about .home_about_wrapper .info { margin-left: unset; padding-inline: 20px; padding-block: 60px; } }
 @media (max-width: 768px)  { #home_about .home_about_wrapper .info { padding-inline: 3.5%; padding-block: 50px; } }
-#home_about .home_about_wrapper .info .title h2 { color: #ffffff; font-family: "Dream Avenue", serif; font-weight: normal; line-height: 1.1; font-size: var(--fluid-100px); }
+#home_about .home_about_wrapper .info .title h2 { color: #ffffff; font-family: "Dream Avenue", serif; font-weight: normal; line-height: 1.1; font-size: calc(var(--fluid-100px) * 1.18); }
 #home_about .home_about_wrapper .info .title h2 .home-about-title-accent { color: #079a98; }
 #home_about .home_about_wrapper .info .text { max-width: 62%; }
 @media (min-width: 1024px) { #home_about .home_about_wrapper .info .text { margin: 118px auto 0; } }
@@ -1989,7 +1989,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 @media (max-width: 1023.98px), (min-width: 1024px) and (max-width: 640px) { #home_about .home_about_wrapper .info .text { max-width: 72%; } }
 /* zoom-scaled (SITE ZOOM 0.5): was @media (max-width: 1024px) */
 @media (max-width: 1023.98px), (min-width: 1024px) and (max-width: 512px) { #home_about .home_about_wrapper .info .text { max-width: 450px; } }
-#home_about .home_about_wrapper .info .text p { color: #ffffff; font-size: clamp(0.864rem, 0.734rem + calc(0.324 * var(--vw)), 1.116rem); line-height: 1.45; letter-spacing: -0.015em; }
+#home_about .home_about_wrapper .info .text p { color: #ffffff; font-size: clamp(1.02rem, 0.866rem + calc(0.382 * var(--vw)), 1.317rem); line-height: 1.45; letter-spacing: -0.015em; }
 #home_about .home_about_wrapper .info .text p strong { display: block; margin-bottom: 14px; font-size: 0.86em; line-height: 1.1; letter-spacing: 0.08em; text-transform: uppercase; }
 @media (max-width: 768px) { #home_about .home_about_wrapper .info .text p { margin-block: 40px; } }
 
