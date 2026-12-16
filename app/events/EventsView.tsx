@@ -13,16 +13,74 @@ import type { IslandEvent, SeasonId } from "./events";
 const SEASONS: SeasonId[] = ["winter", "spring", "summer", "autumn"];
 const PREVIEW_ID = "mamoiada";
 
-function lead(text: string) {
-  const sentence = text.split(/(?<=\.)\s/)[0] ?? text;
-  return sentence;
+/** Dates taken from Valentina's card reference. They are not confirmed festival dates. */
+const ILLUSTRATIVE: Record<string, { on: string; en: string; it: string; category: { en: string; it: string } }> = {
+  "sa-sartiglia": {
+    on: "2027-02-07",
+    en: "Masked riders and equestrian tradition in the streets of Oristano.",
+    it: "La Sartiglia è la giostra equestre al centro del Carnevale di Oristano.",
+    category: { en: "Tradition", it: "Tradizione" },
+  },
+  "sant-efisio": {
+    on: "2027-05-01",
+    en: "A procession through Cagliari celebrating one of Sardinia's enduring traditions.",
+    it: "La festa di Sant'Efisio è la grande processione di maggio a Cagliari.",
+    category: { en: "Tradition", it: "Tradizione" },
+  },
+  mamoiada: {
+    on: "2027-01-17",
+    en: "Traditional masks, cowbells and village celebrations in Mamoiada.",
+    it: "Il Carnevale di Mamoiada è uno dei riti di maschera più antichi della Sardegna.",
+    category: { en: "Carnival", it: "Carnevale" },
+  },
+};
+
+function categoryOf(event: IslandEvent, lang: "en" | "it") {
+  const known = ILLUSTRATIVE[event.id];
+  if (known) return known.category[lang];
+  if (/carnival|carnevale/i.test(event.en.name)) return lang === "it" ? "Carnevale" : "Carnival";
+  if (/jazz/i.test(event.en.name)) return lang === "it" ? "Musica" : "Music";
+  return lang === "it" ? "Tradizione" : "Tradition";
 }
 
-function Mini({ kind }: { kind: "pin" | "calendar" }) {
+function lead(text: string) {
+  return text.split(/(?<=\.)\s/)[0] ?? text;
+}
+
+function daysUntil(iso: string) {
+  const [year, month, day] = iso.split("-").map(Number);
+  const target = new Date(year, month - 1, day);
+  const now = new Date();
+  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((target.getTime() - start.getTime()) / 86400000);
+}
+
+function formatWhen(iso: string, lang: "en" | "it") {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(year, month - 1, day));
+}
+
+function Mini({ kind }: { kind: "pin" | "calendar" | "clock" }) {
   return (
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {kind === "pin" ? <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z" /> : <><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M8 3v4M16 3v4M4 10h16" /></>}
-      {kind === "pin" ? <circle cx="12" cy="10" r="2.2" /> : null}
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {kind === "pin" ? (
+        <>
+          <path d="M12 21s-6.2-5.4-6.2-10.2a6.2 6.2 0 1 1 12.4 0C18.2 15.6 12 21 12 21z" />
+          <circle cx="12" cy="10.8" r="2.1" />
+        </>
+      ) : null}
+      {kind === "calendar" ? (
+        <>
+          <rect x="3.5" y="5" width="17" height="15" rx="2" />
+          <path d="M8 3.5v3.5M16 3.5v3.5M3.5 10h17" />
+        </>
+      ) : null}
+      {kind === "clock" ? (
+        <>
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 8v4.5l2.8 1.8" />
+        </>
+      ) : null}
     </svg>
   );
 }
@@ -174,6 +232,7 @@ export function EventsView() {
           <div>
             <h2 id="ev-collection-title">{t.collectionTitle}</h2>
             <p>{t.collectionSub}</p>
+            {list.some((event) => ILLUSTRATIVE[event.id]) ? <p className="ev-illustrative">{t.illustrative}</p> : null}
           </div>
           <div className="ev-filters" role="group" aria-label={t.all}>
             <button type="button" aria-pressed={season === "all"} onClick={() => setSeason("all")}>{t.all}</button>
@@ -186,6 +245,9 @@ export function EventsView() {
           <div className="ev-grid">
             {list.map((event) => {
               const copy = event[lang];
+              const sample = ILLUSTRATIVE[event.id];
+              const days = sample ? daysUntil(sample.on) : null;
+              const countdown = days !== null && days >= 0 ? (lang === "it" ? `${days} giorni` : days === 1 ? "1 day" : `${days} days`) : null;
               return (
                 <button type="button" className="ev-card" key={event.id} onClick={() => setOpenId(event.id)} aria-label={copy.name}>
                   <span className="ev-card-photo">
@@ -193,15 +255,26 @@ export function EventsView() {
                     {isStockPhoto(event.image || eventStock(event.id)) ? <StockLabel /> : null}
                   </span>
                   <span className="ev-card-body">
-                    <span className="ev-card-pill">{copy.season}</span>
+                    <span className="ev-card-pill">{categoryOf(event, lang)}</span>
                     <strong>{copy.name}</strong>
-                    <span className="ev-card-line">{lead(copy.description)}</span>
-                    <span className="ev-card-when">
-                      <Mini kind="calendar" />
+                    <span className="ev-card-line">{sample ? sample[lang] : lead(copy.description)}</span>
+                    <span className={`ev-card-when${countdown ? "" : " is-single"}`}>
                       <span>
-                        <small>{t.dateLabel}</small>
-                        <b>{copy.month}</b>
+                        <Mini kind="calendar" />
+                        <span>
+                          <small>{t.dateLabel}</small>
+                          <b>{sample ? formatWhen(sample.on, lang) : copy.month}</b>
+                        </span>
                       </span>
+                      {countdown ? (
+                        <span>
+                          <Mini kind="clock" />
+                          <span>
+                            <small>{t.startsIn}</small>
+                            <b>{countdown}</b>
+                          </span>
+                        </span>
+                      ) : null}
                     </span>
                     <span className="ev-card-foot">
                       <span className="ev-card-place"><Mini kind="pin" /> {copy.place}</span>

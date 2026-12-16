@@ -255,6 +255,8 @@ export const UI: Record<SiteLang, {
   seasons: Record<SeasonId, string>;
   empty: string;
   dateLabel: string;
+  startsIn: string;
+  illustrative: string;
   location: string;
   month: string;
   season: string;
@@ -278,6 +280,8 @@ export const UI: Record<SiteLang, {
     seasons: { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" },
     empty: "No events match this selection.",
     dateLabel: "Event date",
+    startsIn: "Starts in",
+    illustrative: "Dates and countdowns are illustrative.",
     location: "Location",
     month: "Month",
     season: "Season",
@@ -305,6 +309,8 @@ export const UI: Record<SiteLang, {
     seasons: { winter: "Inverno", spring: "Primavera", summer: "Estate", autumn: "Autunno" },
     empty: "Nessun evento corrisponde a questa selezione.",
     dateLabel: "Data",
+    startsIn: "Mancano",
+    illustrative: "Date e conti alla rovescia sono illustrativi.",
     location: "Luogo",
     month: "Mese",
     season: "Stagione",

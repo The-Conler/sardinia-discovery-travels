@@ -189,12 +189,19 @@
   align-items: stretch;
 }
 
+.ev-illustrative {
+  margin: calc(8 * var(--pu)) 0 0;
+  color: rgba(248, 244, 238, 0.62);
+  font-size: calc(14 * var(--pu));
+  line-height: 1.4;
+}
+
 .ev-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
-  border: 0;
+  border: 1px solid rgba(248, 244, 238, 0.14);
   border-radius: calc(22 * var(--pu));
   background: #242220;
   color: #f8f4ee;
@@ -233,12 +240,12 @@
 .ev-card-pill {
   display: inline-flex;
   align-items: center;
-  padding: calc(4 * var(--pu)) calc(10 * var(--pu));
+  padding: calc(5 * var(--pu)) calc(12 * var(--pu));
   border-radius: 999px;
-  background: #1f6f78;
-  color: #f4f1ea;
-  font-size: calc(13 * var(--pu));
-  font-weight: 600;
+  background: #11b6bb;
+  color: #06272c;
+  font-size: calc(14 * var(--pu));
+  font-weight: 650;
   line-height: 1.2;
 }
 
@@ -257,15 +264,36 @@
 }
 
 .ev-card-when {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: calc(12 * var(--pu));
   width: 100%;
   margin-top: auto;
   padding: calc(12 * var(--pu)) calc(14 * var(--pu));
-  border: 1px solid rgba(248, 244, 238, 0.14);
+  border: 1px solid rgba(248, 244, 238, 0.16);
   border-radius: calc(14 * var(--pu));
-  color: #8fb7b3;
+  color: rgba(248, 244, 238, 0.78);
+}
+
+.ev-card-when.is-single { grid-template-columns: 1fr; }
+
+.ev-card-when > span {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--pu));
+  min-width: 0;
+}
+
+.ev-card-when > span + span {
+  border-left: 1px solid rgba(248, 244, 238, 0.16);
+  padding-left: calc(14 * var(--pu));
+}
+
+.ev-card-when svg,
+.ev-card-place svg {
+  width: calc(22 * var(--pu));
+  height: calc(22 * var(--pu));
+  flex: none;
 }
 
 .ev-card-when small {
@@ -307,13 +335,13 @@
   width: calc(42 * var(--pu));
   height: calc(42 * var(--pu));
   border-radius: 50%;
-  background: #1f6f78;
-  color: #f4f1ea;
+  background: #11b6bb;
+  color: #06272c;
 }
 
 .ev-card-go svg { width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); }
 
-.ev-card:hover .ev-card-go { background: #2f8f99; }
+.ev-card:hover .ev-card-go { background: #17c7cc; }
 
 .ev-empty { margin: 0; color: rgba(248, 244, 238, 0.7); }
 
