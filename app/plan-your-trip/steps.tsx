@@ -33,6 +33,7 @@ const KICKERS = {
   dates: { en: "Travel dates", it: "Date di viaggio" },
   travellers: { en: "Your group", it: "Il tuo gruppo" },
   arrival: { en: "Arrival & transfers", it: "Arrivo e transfer" },
+  chauffeur: { en: "Chauffeur hire", it: "Noleggio con conducente" },
   stay: { en: "Accommodation", it: "Alloggio" },
   do: { en: "Your interests", it: "I tuoi interessi" },
   how: { en: "Travel preferences", it: "Preferenze di viaggio" },
@@ -322,6 +323,169 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
   );
 }
 
+/** Airports and ferry ports from the private-transfer booking. */
+const CHAUFFEUR_AIRPORTS = [
+  "Olbia Costa Smeralda Airport (OLB)",
+  "Alghero-Fertilia Airport (AHO)",
+  "Cagliari Elmas Airport (CAG)",
+  "Olbia Isola Bianca (ferry port)",
+  "Golfo Aranci (ferry port)",
+  "Porto Torres (ferry port)",
+  "Cagliari (ferry port)",
+  "Santa Teresa Gallura (ferry port)",
+  "Arbatax / Tortolì (ferry port)",
+];
+
+const DRIVE = {
+  en: {
+    title: "Ride details",
+    sub: "A private driver at your disposal for flexible travel around the island.",
+    trip: "Trip",
+    oneway: "One-way",
+    return: "Return",
+    pickupType: "Pickup type",
+    airport: "Airport",
+    hotel: "Hotel",
+    other: "Other",
+    pickupDate: "Pickup date",
+    pickupTime: "Pickup time",
+    returnDate: "Return date",
+    returnTime: "Return time",
+    airportPickup: "Airport / ferry port pickup",
+    hotelPickup: "Hotel pickup",
+    pickup: "Pickup location",
+    dropoff: "Drop-off location",
+    airportPh: "Select airport or ferry port…",
+    hotelPh: "Search your hotel or resort…",
+    addressPh: "Search any address in Sardinia…",
+    adults: "Adults",
+    children: "Children",
+    extras: "Extras",
+    seatInfant: "Child seat (0–1 yr)",
+    seatToddler: "Child seat (3+ yr)",
+    booster: "Booster seat",
+    bike: "Bike box",
+    summary: "Your chauffeur hire.",
+  },
+  it: {
+    title: "Dettagli della corsa",
+    sub: "Un autista privato a disposizione per muoversi sull'isola.",
+    trip: "Tratta",
+    oneway: "Solo andata",
+    return: "Andata e ritorno",
+    pickupType: "Tipo di pickup",
+    airport: "Aeroporto",
+    hotel: "Hotel",
+    other: "Altro",
+    pickupDate: "Data di pickup",
+    pickupTime: "Ora di pickup",
+    returnDate: "Data di ritorno",
+    returnTime: "Ora di ritorno",
+    airportPickup: "Pickup aeroporto / porto traghetti",
+    hotelPickup: "Pickup hotel",
+    pickup: "Luogo di pickup",
+    dropoff: "Luogo di destinazione",
+    airportPh: "Seleziona aeroporto o porto traghetti…",
+    hotelPh: "Cerca il tuo hotel o resort…",
+    addressPh: "Cerca un indirizzo in Sardegna…",
+    adults: "Adulti",
+    children: "Bambini",
+    extras: "Extra",
+    seatInfant: "Seggiolino (0–1 anno)",
+    seatToddler: "Seggiolino (3+ anni)",
+    booster: "Rialzo",
+    bike: "Box per bici",
+    summary: "Il tuo noleggio con conducente.",
+  },
+} as const;
+
+export function ChauffeurStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
+  const copy = DRIVE[lang];
+  const it = lang === "it";
+  const ret = plan.chauffeurTrip === "return";
+  const pickupLabel = plan.chauffeurPickup === "airport" ? copy.airportPickup : plan.chauffeurPickup === "hotel" ? copy.hotelPickup : copy.pickup;
+  const pickupPh = plan.chauffeurPickup === "airport" ? copy.airportPh : plan.chauffeurPickup === "hotel" ? copy.hotelPh : copy.addressPh;
+  const setPickup = (id: "airport" | "hotel" | "other") => patch({ chauffeurPickup: id, chauffeurFrom: "" });
+  const extras = [
+    [plan.chauffeurSeatInfant, copy.seatInfant],
+    [plan.chauffeurSeatToddler, copy.seatToddler],
+    [plan.chauffeurBooster, copy.booster],
+    [plan.chauffeurBike, copy.bike],
+  ].filter(([n]) => Number(n) > 0).map(([n, name]) => `${name} × ${n}`);
+  const tripLabel = plan.chauffeurTrip === "return" ? copy.return : plan.chauffeurTrip === "oneway" ? copy.oneway : blank;
+  const typeLabel = plan.chauffeurPickup === "airport" ? copy.airport : plan.chauffeurPickup === "hotel" ? copy.hotel : plan.chauffeurPickup === "other" ? copy.other : blank;
+  return (
+    <Split
+      main={<div className="py-drive">
+        <Head kicker={stepKicker("chauffeur", lang)} title={copy.title} sub={copy.sub} />
+        <div className="py-drive-cols">
+          <div className="py-drive-col">
+            <GroupLabel>{copy.trip}</GroupLabel>
+            <div className="py-cards py-drive-picks" role="radiogroup" aria-label={copy.trip}>
+              <ChoiceCard icon={<ArriveIcon name="bus" />} title={copy.oneway} selected={plan.chauffeurTrip === "oneway"} onClick={() => patch({ chauffeurTrip: "oneway" })} />
+              <ChoiceCard icon={<ArriveIcon name="return" />} title={copy.return} selected={plan.chauffeurTrip === "return"} onClick={() => patch({ chauffeurTrip: "return" })} />
+            </div>
+            <GroupLabel>{copy.pickupType}</GroupLabel>
+            <div className="py-cards py-drive-picks is-3" role="radiogroup" aria-label={copy.pickupType}>
+              <ChoiceCard icon={<ArriveIcon name="plane" />} title={copy.airport} selected={plan.chauffeurPickup === "airport"} onClick={() => setPickup("airport")} />
+              <ChoiceCard icon={<StayIcon id="st_hotel" />} title={copy.hotel} selected={plan.chauffeurPickup === "hotel"} onClick={() => setPickup("hotel")} />
+              <ChoiceCard icon={<ArriveIcon name="pin" />} title={copy.other} selected={plan.chauffeurPickup === "other"} onClick={() => setPickup("other")} />
+            </div>
+            <div className="py-fields">
+              <label className="py-field"><span>{copy.pickupDate}</span><span className="py-field-box"><input type="date" value={plan.chauffeurDate} onChange={(e) => patch({ chauffeurDate: e.target.value })} /></span></label>
+              <label className="py-field"><span>{copy.pickupTime}</span><span className="py-field-box"><input type="time" value={plan.chauffeurTime} onChange={(e) => patch({ chauffeurTime: e.target.value })} /></span></label>
+              {ret && <>
+                <label className="py-field"><span>{copy.returnDate}</span><span className="py-field-box"><input type="date" value={plan.chauffeurReturnDate} onChange={(e) => patch({ chauffeurReturnDate: e.target.value })} /></span></label>
+                <label className="py-field"><span>{copy.returnTime}</span><span className="py-field-box"><input type="time" value={plan.chauffeurReturnTime} onChange={(e) => patch({ chauffeurReturnTime: e.target.value })} /></span></label>
+              </>}
+            </div>
+            <label className="py-field"><span>{pickupLabel}</span><span className="py-field-box">
+              {plan.chauffeurPickup === "airport" ? (
+                <select value={plan.chauffeurFrom} onChange={(e) => patch({ chauffeurFrom: e.target.value })}>
+                  <option value="">{copy.airportPh}</option>
+                  {CHAUFFEUR_AIRPORTS.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              ) : (
+                <input value={plan.chauffeurFrom} placeholder={pickupPh} autoComplete="off" onChange={(e) => patch({ chauffeurFrom: e.target.value })} />
+              )}
+            </span></label>
+            <label className="py-field"><span>{copy.dropoff}</span><span className="py-field-box"><input value={plan.chauffeurTo} placeholder={copy.addressPh} autoComplete="off" onChange={(e) => patch({ chauffeurTo: e.target.value })} /></span></label>
+            <div className="py-drive-counts is-pair">
+              <div className="py-count"><Counter label={copy.adults} value={plan.chauffeurAdults} min={1} max={30} onChange={(n) => patch({ chauffeurAdults: n })} /></div>
+              <div className="py-count"><Counter label={copy.children} value={plan.chauffeurChildren} min={0} max={30} onChange={(n) => patch({ chauffeurChildren: n })} /></div>
+            </div>
+          </div>
+          <div className="py-drive-col">
+            <GroupLabel>{copy.extras}</GroupLabel>
+            <div className="py-drive-counts">
+              <div className="py-count"><Counter label={copy.seatInfant} value={plan.chauffeurSeatInfant} min={0} max={30} onChange={(n) => patch({ chauffeurSeatInfant: n })} /></div>
+              <div className="py-count"><Counter label={copy.seatToddler} value={plan.chauffeurSeatToddler} min={0} max={30} onChange={(n) => patch({ chauffeurSeatToddler: n })} /></div>
+              <div className="py-count"><Counter label={copy.booster} value={plan.chauffeurBooster} min={0} max={30} onChange={(n) => patch({ chauffeurBooster: n })} /></div>
+              <div className="py-count"><Counter label={copy.bike} value={plan.chauffeurBike} min={0} max={30} onChange={(n) => patch({ chauffeurBike: n })} /></div>
+            </div>
+            <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={copy.summary} rows={[
+              { label: copy.trip, value: tripLabel },
+              { label: copy.pickupType, value: typeLabel },
+              { label: copy.pickupDate, value: plan.chauffeurDate ? formatDay(plan.chauffeurDate, lang) : blank },
+              { label: copy.pickupTime, value: plan.chauffeurTime || blank },
+              ...(ret ? [
+                { label: copy.returnDate, value: plan.chauffeurReturnDate ? formatDay(plan.chauffeurReturnDate, lang) : blank },
+                { label: copy.returnTime, value: plan.chauffeurReturnTime || blank },
+              ] : []),
+              { label: copy.pickup, value: plan.chauffeurFrom.trim() || blank },
+              { label: copy.dropoff, value: plan.chauffeurTo.trim() || blank },
+              { label: copy.adults, value: String(plan.chauffeurAdults) },
+              { label: copy.children, value: String(plan.chauffeurChildren) },
+              { label: copy.extras, value: extras.length ? extras.join(", ") : blank },
+            ]} />
+          </div>
+        </div>
+      </div>}
+      side={null}
+    />
+  );
+}
+
 function StayIcon({ id }: { id: string }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
@@ -354,34 +518,34 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
     <Split
       main={<div className="py-stay">
         <Head kicker={stepKicker("stay", lang)} title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
-        <div className="py-stay-cols">
-          <div className="py-stay-col">
+        <div className={`py-stay-board${needsRooms ? " has-rooms" : ""}`}>
+          <div className="py-stay-head">
             <GroupLabel>{it ? "Tipo di alloggio" : "Accommodation type"}</GroupLabel>
-            <div className="py-cards py-stay-types">
-              {types.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => chooseStay(item.id)} />)}
-            </div>
-            <div className="py-stay-none">
-              <ChoiceCard icon={<StayIcon id="none" />} title={label(none, lang)} selected={plan.stay === "none"} onClick={() => chooseStay("none")} />
-            </div>
           </div>
-          <div className="py-stay-col">
+          <div className="py-stay-head py-stay-rooms-head">
             {needsRooms && <>
               <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
               <div className="py-count">
                 <Counter icon={<StayIcon id="rooms" />} label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
               </div>
               <GroupLabel>{it ? "Preferenze di alloggio" : "Accommodation preferences"}</GroupLabel>
-              <div className="py-cards py-stay-prefs">
-                {WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
-              </div>
             </>}
-            {plan.stay ? <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
-              { label: it ? "Tipo" : "Type", value: label(STAYS.find((item) => item.id === plan.stay)!, lang) },
-              { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
-              { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
-            ]} /> : null}
+          </div>
+          <div className="py-cards py-stay-types" role="radiogroup" aria-label={it ? "Tipo di alloggio" : "Accommodation type"}>
+            {types.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => chooseStay(item.id)} />)}
+            <div className="py-stay-none">
+              <ChoiceCard icon={<StayIcon id="none" />} title={label(none, lang)} selected={plan.stay === "none"} onClick={() => chooseStay("none")} />
+            </div>
+          </div>
+          <div className="py-cards py-stay-prefs" role="group" aria-label={it ? "Preferenze di alloggio" : "Accommodation preferences"}>
+            {needsRooms && WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
           </div>
         </div>
+        {plan.stay ? <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+          { label: it ? "Tipo" : "Type", value: label(STAYS.find((item) => item.id === plan.stay)!, lang) },
+          { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
+          { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
+        ]} /> : null}
       </div>}
       side={null}
     />
