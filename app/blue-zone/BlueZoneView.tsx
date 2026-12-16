@@ -176,10 +176,10 @@ export function BlueZoneView() {
       }
       const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
       const fit = () => {
-        story.style.width = "100%";
+        const width = window.innerWidth;
+        story.style.width = `${width}px`;
         story.style.maxWidth = "none";
         story.style.height = "auto";
-        const width = story.clientWidth;
         const list = [...panels()];
         list.forEach((panel) => {
           panel.style.width = `${width}px`;

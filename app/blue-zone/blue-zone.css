@@ -60,6 +60,9 @@
 .bz-circle:hover { background: #f8f4ee; color: #1a1918; border-color: #f8f4ee; }
 
 .bz-story { overflow: hidden; background: #1a1816; height: calc(100 * var(--vh)); }
+@media (min-width: 1024px) {
+  .pin-spacer:has(.bz-story) { zoom: 1; }
+}
 .bz-story-track { display: flex; height: 100%; }
 .bz-panel {
   position: relative;
