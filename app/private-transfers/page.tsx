@@ -4,6 +4,7 @@ import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
 import "./private-transfers.css";
 import { TransferBooking } from "./TransferBooking";
+import { TransferOpening } from "./TransferOpening";
 import { TransferFaq } from "./TransferFaq";
 import { TransferHowItWorks } from "./TransferHowItWorks";
 
@@ -20,13 +21,17 @@ export default function PrivateTransfersPage() {
       <SiteHeader />
       <div id="smooth-wrapper"><div id="smooth-content">
         <main className="pt-page">
-          <section className="pt-hero">
-            <p className="pt-eyebrow">Travel your way</p>
-            <h1>Private transfers{" "}<br />across the north.</h1>
-            <p className="pt-hero-sub">Door-to-door rides between airports, ferry ports and your stay — professional drivers, fixed prices and a meet &amp; greet on arrival.</p>
+          <section className="pt-open" aria-label="Private transfers">
+            <img className="pt-open-photo" src="/transfers/opening.webp" alt="A van on a coastal road above turquoise water" />
+            <p className="pt-open-note">illustrative image</p>
+            <div className="pt-open-copy">
+              <h1>Private transfers</h1>
+              <p>Airports, ferry ports and stays in northern Sardinia.</p>
+            </div>
+            <TransferOpening />
           </section>
 
-          <section className="pt-booking-section" aria-label="Book a transfer">
+          <section className="pt-booking-section" id="pt-booking" aria-label="Book a transfer">
             <TransferBooking />
           </section>
 

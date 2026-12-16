@@ -4,7 +4,7 @@ import { WaitingOrb } from "./WaitingOrb";
 import { StockMark } from "../stock/StockLabel";
 
 // ---- Types & data (test values — easy to edit) ------------------------------
-type Place = { label: string; lat: number; lng: number };
+export type Place = { label: string; lat: number; lng: number };
 // Popular presets shown before typing; autocomplete covers all of Sardinia.
 const PRESETS: Place[] = [
   { label: "Olbia Costa Smeralda Airport (OLB)", lat: 40.8992, lng: 9.5176 },
@@ -150,6 +150,21 @@ export function TransferBooking() {
     if (step === 0) return;
     if (mapObj.current) { mapObj.current.remove(); mapObj.current = null; layersRef.current = []; }
   }, [step]);
+
+  useEffect(() => {
+    const onSearch = (event: Event) => {
+      const detail = (event as CustomEvent<{ from?: Place | null; to?: Place | null; date?: string; time?: string; adults?: number }>).detail;
+      if (!detail) return;
+      if (detail.from) setFrom(detail.from);
+      if (detail.to) setTo(detail.to);
+      if (detail.date) setDate(detail.date);
+      if (detail.time) setTime(detail.time);
+      if (detail.adults) setAdults(detail.adults);
+      setStep(0);
+    };
+    window.addEventListener("sdt-transfer-search", onSearch);
+    return () => window.removeEventListener("sdt-transfer-search", onSearch);
+  }, []);
 
   const passengers = adults + children;
   const extrasTotal = EXTRAS.reduce((s, e) => s + (extras[e.id] || 0) * e.price, 0);
@@ -320,7 +335,7 @@ export function TransferBooking() {
   );
 }
 
-function AddressInput({ placeholder, value, onSelect, options }: { placeholder: string; value: Place | null; onSelect: (p: Place | null) => void; options?: Place[] }) {
+export function AddressInput({ placeholder, value, onSelect, options, className }: { placeholder: string; value: Place | null; onSelect: (p: Place | null) => void; options?: Place[]; className?: string }) {
   const [q, setQ] = useState(value?.label || "");
   const [items, setItems] = useState<Place[]>([]);
   const [open, setOpen] = useState(false);
@@ -350,7 +365,7 @@ function AddressInput({ placeholder, value, onSelect, options }: { placeholder: 
   };
   const pick = (p: Place) => { onSelect(p); setQ(p.label); setOpen(false); };
   return (
-    <div className="pt-ac">
+    <div className={className ? `pt-ac ${className}` : "pt-ac"}>
       <input
         value={q}
         placeholder={placeholder}
