@@ -208,13 +208,12 @@ export function BlueZoneView() {
       const rightBox = right.getBoundingClientRect();
       const stacked = rightBox.top > leftBox.top + 40;
       const travel = stacked ? 0 : (1 - clip) * Math.min(240, Math.max(120, slotBox.width * 0.34));
-      const shade = Math.round(255 + (26 - 255) * clip);
-      const color = `rgb(${shade},${shade},${Math.round(255 + (22 - 255) * clip)})`;
+      const mix = (from: number, to: number) => Math.round(from + (to - from) * clip);
       const shadow = clip > 0.9 ? "none" : `0 2px 16px rgba(0,0,0,${(0.45 * (1 - clip)).toFixed(3)})`;
       left.style.opacity = "1";
       right.style.opacity = "1";
-      left.style.color = color;
-      right.style.color = color;
+      left.style.color = "#fff";
+      right.style.color = `rgb(${mix(255, 7)},${mix(255, 154)},${mix(255, 152)})`;
       left.style.textShadow = shadow;
       right.style.textShadow = shadow;
       left.style.transform = `translate3d(${travel}px,0,0)`;
