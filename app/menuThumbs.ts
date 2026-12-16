@@ -1,6 +1,7 @@
 /** Small copy of a header-card photo. The page keeps the original file. */
 export function menuThumb(src: string) {
-  const name = src.replace(/^\//, "").replace(/\//g, "--").replace(/\.[^.]+$/, ".webp");
+  const [dir, file] = src.split("/").filter(Boolean).slice(-2);
+  const name = `${dir}--${file.replace(/\.[^.]+$/, ".webp")}`;
   return `/menu/${name}`;
 }
 
