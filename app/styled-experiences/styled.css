@@ -87,7 +87,28 @@
 .sx-kindbar button[aria-pressed="true"] { background: #2c7882; border-color: #2c7882; }
 .sx-kindbar button:focus-visible { outline: 2px solid #a4c9c8; outline-offset: 2px; }
 @media (max-width: 700px) {
-  .sx-hero-open + #category-list .sx-page--cards:has(.sx-kindbar) { padding-top: 230px; }
+  .sx-hero-open {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 8px;
+  }
+  .sx-hero-open .sx-hero-media {
+    position: relative;
+    inset: auto;
+    height: 220px;
+    border-radius: 0 0 28px 28px;
+  }
+  .sx-hero-open .boat-book {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: calc(100% - 32px);
+    margin: -28px auto 0;
+    transform: none;
+  }
+  .sx-hero-open + #category-list .sx-page--cards,
+  .sx-hero-open + #category-list .sx-page--cards:has(.sx-kindbar) { padding-top: 20px; }
 }
 .sx-match-none { margin: 0; color: #d5d1ca; font-size: 16px; }
 .sx-badge { display: flex; align-items: center; gap: 6px; border-radius: 30px; background: #2d5356; color: #cce4e5; padding: 6px 12px; font-size: 13px; }
