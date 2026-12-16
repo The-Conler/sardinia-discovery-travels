@@ -119,6 +119,51 @@
 @media (max-width: 767px) {
   [data-mosaic-reveal] .headline { font-size: 40px; }
 }
+@media (max-width: 700px) {
+  [data-mosaic-reveal] {
+    height: auto;
+    --mosaic-gap: 12px;
+  }
+  [data-mosaic-reveal] .camera {
+    height: auto;
+    overflow: visible;
+  }
+  [data-mosaic-reveal] .headline {
+    position: relative;
+    inset: auto;
+    padding: 36px 20px 8px;
+    font-size: 40px;
+  }
+  [data-mosaic-reveal] .headline .line {
+    background-image: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    filter: none;
+    color: var(--mosaic-text);
+    -webkit-text-fill-color: var(--mosaic-text);
+  }
+  [data-mosaic-reveal] .collage {
+    position: relative;
+    inset: auto;
+    transform: none;
+    padding: 16px 16px 36px;
+  }
+  [data-mosaic-reveal] .row,
+  [data-mosaic-reveal] .row.outer,
+  [data-mosaic-reveal] .row:not(.outer) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+  }
+  [data-mosaic-reveal] .tile,
+  [data-mosaic-reveal] .row.outer .tile,
+  [data-mosaic-reveal] .row:not(.outer) .tile:not(.featured),
+  [data-mosaic-reveal] .tile.featured {
+    width: 100%;
+    height: 220px;
+  }
+}
 [data-mosaic-reveal] .headline .line {
   display: block;
   width: fit-content;

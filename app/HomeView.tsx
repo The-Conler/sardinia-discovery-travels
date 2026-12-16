@@ -230,6 +230,7 @@ export function HomeView() {
     }
 
     const centerRail = () => {
+      if (window.matchMedia("(max-width: 700px)").matches) return;
       // Force an instant jump to the exact midpoint. scroll-behavior smooth
       // animates via rAF (can stall on load), and scroll-snap would nudge us
       // off-center — disable both for the jump, then restore for swiping.
@@ -268,7 +269,7 @@ export function HomeView() {
     serviceRailReturnTimer.current = window.setTimeout(() => {
       const rail = serviceRailRef.current;
 
-      if (!rail || isServiceRailHeld.current) {
+      if (!rail || isServiceRailHeld.current || window.matchMedia("(max-width: 700px)").matches) {
         return;
       }
 

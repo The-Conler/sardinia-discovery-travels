@@ -19,6 +19,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
 
   const cleanups = roots.map((root) => {
     root.mosaicRevealCleanup?.();
+    if (window.matchMedia("(max-width: 700px)").matches) return () => {};
     const camera = root.querySelector<HTMLElement>(".camera");
     const featured = root.querySelector<HTMLElement>("[data-featured]");
     const lines = root.querySelectorAll<HTMLElement>("[data-mosaic-headline] .line");

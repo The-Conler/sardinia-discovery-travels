@@ -5472,8 +5472,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 
   .hero-section .hero-eyebrow {
     margin-bottom: 12px;
-    font-size: 10px;
-    letter-spacing: 0.28em;
+    font-size: 13px;
+    letter-spacing: 0.18em;
   }
 
   .hero-section .hero-content h1 {
@@ -5511,6 +5511,18 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 
   .hero-section .trip-plan-kind {
     flex-direction: column;
+    gap: 8px;
+  }
+
+  .hero-section .trip-plan-choice span {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .hero-section .trip-plan .trip-field input,
+  .hero-section .trip-when-btn {
+    font-size: 16px;
   }
 
   .hero-section .trip-plan {
@@ -5923,3 +5935,60 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 .travel-header:has(.dropdown-layer.is-open)::after { opacity: 0; }
 .explore-list,
 .destination-list { background: #14110f; }
+
+/* Phone home: the about photo stays visible, experience cards stack, and
+   the closing photos sit one under another instead of a pinned desktop collage. */
+@media (max-width: 700px) {
+  #home_about .home_about_wrapper .image {
+    width: 100%;
+    height: 320px;
+    flex-basis: auto;
+  }
+  #home_about .home_about_wrapper .image::after { content: none; }
+  #home_about .home_about_wrapper .info {
+    width: 100%;
+    margin-left: 0;
+    padding: 28px 20px 40px;
+  }
+  #home_about .home_about_wrapper .info .text {
+    max-width: none;
+  }
+  #home_about .home_about_wrapper .info .text p {
+    margin-block: 20px 0;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  .service-stories-header { padding-inline: 20px; }
+  .service-card-rail {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    padding: 0 16px 36px;
+    gap: 16px;
+    cursor: auto;
+    scroll-snap-type: none;
+  }
+  .service-story-card {
+    width: 100%;
+    min-height: 460px;
+    scroll-snap-align: unset;
+  }
+  .service-card-copy {
+    min-height: 0;
+    padding: 24px 22px 28px;
+  }
+  .service-card-copy p {
+    font-size: 13px;
+    letter-spacing: 0.16em;
+  }
+  .service-card-copy h3 {
+    max-width: 12em;
+    font-size: 36px;
+  }
+  .service-card-copy span {
+    max-width: 34ch;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}
