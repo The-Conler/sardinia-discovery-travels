@@ -742,6 +742,9 @@ a.ct-term{color:inherit;text-decoration:none;cursor:pointer}
 
 /* Help button and glass panel */
 .ct-help-btn{position:fixed;right:var(--ct-gutter);bottom:calc(104px + env(safe-area-inset-bottom));z-index:1001;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(58,54,52,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ct-cream);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s var(--ct-ease),transform .35s var(--ease-bounce)}
+.ct-terms-jump{position:fixed;z-index:1002;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(58,54,52,.92);color:var(--ct-cream);cursor:pointer}
+.ct-terms-jump[hidden]{display:none}
+.ct-terms-jump svg{width:20px;height:20px}
 .ct-help-btn:hover{background:rgba(72,68,66,.75);transform:scale(1.04)}
 .ct-help-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(47,127,136,.3)}
 .ct-help-btn.is-low{bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -1284,6 +1287,7 @@ html.is-embed .sd-header-in{justify-content:flex-end;border-bottom:0;padding-bot
   </main>
 </div>
 
+<button type="button" class="ct-terms-jump" id="termsJump" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg></button>
 <button type="button" class="ct-help-btn" id="helpBtn" data-action="helpopen" aria-haspopup="dialog"></button>
 <button type="button" class="bt-float" id="boatFloat" data-action="boatsopen" hidden aria-haspopup="dialog" aria-controls="boatSheet" aria-expanded="false"><span class="bt-float-label"></span><span class="bt-float-ico" aria-hidden="true"></span></button>
 
@@ -5175,7 +5179,9 @@ function render(dir){
   rescueHelp();
   stage.innerHTML = s.view();
   const termsBox = stage.querySelector('[data-partner-terms]');
+  hideTermsJump();
   if(termsBox){
+    armTermsJump();
     fetch(new URL('../termini-partner/', location.href).href).then(r=>r.text()).then(html=>{
       if(!termsBox.isConnected) return;
       const article = new DOMParser().parseFromString(html, 'text/html').querySelector('.terms-doc');
@@ -6084,6 +6090,47 @@ $('fileIn').addEventListener('change', e => { addFiles(e.target.files); e.target
 document.addEventListener('dragleave', e => { const z=e.target.closest?.('[data-drop]'); if(z && !z.contains(e.relatedTarget)) z.classList.remove('is-drag'); });
 document.addEventListener('drop', e => { const z=e.target.closest?.('[data-drop]'); if(z){ e.preventDefault(); z.classList.remove('is-drag'); addFiles(e.dataTransfer.files); } });
 window.addEventListener('dragover', e => e.preventDefault()); window.addEventListener('drop', e => e.preventDefault());
+
+let termsJumpTimer = 0;
+function hideTermsJump(){
+  clearTimeout(termsJumpTimer);
+  const btn = $('termsJump');
+  if(btn) btn.hidden = true;
+}
+function placeTermsJump(){
+  const btn = $('termsJump'), help = $('helpBtn');
+  if(!btn || btn.hidden || !help) return;
+  const r = help.getBoundingClientRect();
+  const size = Math.max(48, Math.round(Math.min(r.width, r.height) || 48));
+  btn.style.width = size + 'px';
+  btn.style.height = size + 'px';
+  btn.style.left = Math.round(r.left + (r.width - size) / 2) + 'px';
+  btn.style.top = Math.round(r.top - size - 8) + 'px';
+}
+function armTermsJump(){
+  hideTermsJump();
+  if(!document.querySelector('[data-partner-terms]')) return;
+  termsJumpTimer = setTimeout(() => {
+    if(!document.querySelector('[data-partner-terms]')) return;
+    const btn = $('termsJump');
+    if(!btn) return;
+    btn.hidden = false;
+    placeTermsJump();
+  }, 5000);
+}
+function jumpTermsEnd(){
+  const inner = document.querySelector('.ct-partner-terms-in');
+  if(inner && inner.scrollHeight > inner.clientHeight + 2) inner.scrollTop = inner.scrollHeight;
+  else document.querySelector('.ct-partner-terms')?.scrollIntoView({ block:'end', behavior:'auto' });
+  const box = document.querySelector('.ct-partner-terms');
+  const accept = box?.parentElement?.querySelector('.ct-check');
+  if(accept) accept.scrollIntoView({ block:'nearest', behavior:'auto' });
+  placeTermsJump();
+}
+$('termsJump')?.addEventListener('click', jumpTermsEnd);
+$('wizard')?.addEventListener('scroll', placeTermsJump, { passive:true });
+window.addEventListener('scroll', placeTermsJump, { passive:true });
+window.addEventListener('resize', placeTermsJump);
 
 /* ---------- Boot ---------- */
 render();
