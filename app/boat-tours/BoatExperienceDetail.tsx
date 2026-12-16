@@ -561,12 +561,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const meeting = meetingRaw ? splitMeeting(meetingRaw) : null;
   const clock = detail?.meetingTime ? clockText(detail.meetingTime) : "";
   const bring = bringParts(detail?.bring || factValue(card, /bring|portare/i));
-  const priceCols = [
-    { key: "adult" as const, label: it ? "Adulto" : "Adult", show: !!detail?.rates?.some((row) => row.adult != null) },
-    { key: "reduced" as const, label: it ? "Ridotto" : "Reduced", show: !!detail?.rates?.some((row) => row.reduced != null) },
-    { key: "child" as const, label: it ? "Bambino" : "Child", show: !!detail?.rates?.some((row) => row.child != null) },
-    { key: "private" as const, label: perPerson ? (it ? "Privato" : "Private") : (it ? "Esclusiva" : "Exclusive"), show: !!detail?.rates?.some((row) => row.private != null) },
-  ].filter((col) => col.show);
   const tenderListed = (detail?.inclusions ?? []).some((item) => /tender/i.test(item.label || ""));
   if (!tenderListed && /tender/i.test(detail?.includedLong || "")) inclusions.push({ icon: "boat", label: "Tender" });
   const notIncludedText = detail?.excludedLong || card.body.notIncluded.join(" · ");
@@ -835,32 +829,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               <input className="disclosure-toggle" id={`xd-${slug}-desc`} type="checkbox" />
               <label className="disclosure-question" htmlFor={`xd-${slug}-desc`}><Icon name="info" />{t.full}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
               <div className="disclosure-answer"><div className="disclosure-inner"><p>{fullDescription}</p></div></div>
-            </article>
-          ) : null}
-          {detail?.rates?.length ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-rates`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-rates`}><Icon name="tag" />{it ? "Prezzi e tariffe di stagione" : "Full pricing and seasonal rates"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">
-                <div className="xd-table-wrap">
-                  <table>
-                    <thead><tr><th>{it ? "Periodo" : "Period"}</th>{priceCols.map((col) => <th key={col.key}>{col.label}</th>)}</tr></thead>
-                    <tbody>
-                      {detail.rates.map((row) => (
-                        <tr key={row.key}><th scope="row">{row.period}</th>{priceCols.map((col) => <td key={col.key}>{row[col.key] == null ? "" : euro(row[col.key], lang)}</td>)}</tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                {detail.rateNote ? <p>{detail.rateNote}</p> : null}
-              </div></div></div>
-            </article>
-          ) : null}
-          {detail?.boatMore ? (
-            <article className="disclosure-item">
-              <input className="disclosure-toggle" id={`xd-${slug}-specs`} type="checkbox" />
-              <label className="disclosure-question" htmlFor={`xd-${slug}-specs`}><Icon name="boat" />{it ? "Specifiche e categorie della barca" : "Boat specifications and categories"}<span className="disclosure-icon" aria-hidden="true"><span className="disclosure-mark" /></span></label>
-              <div className="disclosure-answer"><div className="disclosure-inner"><div className="detail">{detail.boatMore}</div></div></div>
             </article>
           ) : null}
           {detail?.reviewsEmpty || !detail?.sourceUrl ? (
