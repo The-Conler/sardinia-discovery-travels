@@ -49,6 +49,8 @@
   line-height: 0.96;
 }
 
+.fw-page .sx-hero-media img { object-position: center 60%; }
+.fw-page .sx-hero-open + .fw-block { padding-top: calc(150 * var(--pu)); }
 .fw-block { padding: calc(72 * var(--pu)) clamp(24px, calc(5 * var(--vw)), 80px) 0; }
 .fw-block h2 { margin: 0 0 calc(18 * var(--pu)); font-size: clamp(calc(32 * var(--pu)), calc(3 * var(--vw)), calc(52 * var(--pu))); font-weight: 550; letter-spacing: -.03em; }
 .fw-block > p { max-width: 46em; margin: 0; font-size: calc(17 * var(--pu)); line-height: 1.55; color: rgba(248, 244, 238, .82); }
@@ -70,6 +72,10 @@
   .fw-hero .stock-label { top: 136px; right: auto; left: 16px; font-size: 12px; }
   .fw-hero-copy { left: 20px; right: 20px; bottom: 36px; max-width: none; }
   .fw-hero h1 { font-size: clamp(40px, 11vw, 56px); }
+  .fw-page .sx-hero-open + .fw-block { padding-top: 160px; }
+@media (max-width: 700px) {
+  .fw-page .sx-hero-open + .fw-block { padding-top: 250px; }
+}
   .fw-block { padding: 48px 20px 0; }
   .fw-block h2 { font-size: 34px; }
   .fw-block > p, .fw-copy p { font-size: 16px; }
