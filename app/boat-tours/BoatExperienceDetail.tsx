@@ -740,6 +740,29 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const collection = (detail?.boatName || "").replace(/\.$/, "");
   const foodTitle = (lunchStep?.title || (it ? "Aperitivo e pranzo" : "Aperitif and lunch")).replace(/\.$/, "");
   const preview = slug === "la-maddalena-catamarano-santa-teresa-gallura";
+  const wideMeeting = slug === "costa-di-baunei-tour" || slug === "gulf-of-orosei-rib-silver";
+  const sideBySide = new Set([
+    "golfo-aranci-sunset-apericena",
+    "alghero-sailing-day",
+    "alghero-sailing-sunset-aperitif",
+    "cagliari-shared-cruise",
+    "evening-aperitif",
+    "golfo-aranci-motor-yacht-day",
+    "golfo-aranci-private-boat",
+    "gulf-of-orosei-catamaran",
+    "gulf-of-orosei-rib-gold",
+    "pelosa-catamaran",
+    "cagliari-private-full-day",
+    "cagliari-private-half-day",
+    "alghero-catamaran-sunset-aperitif",
+    "alghero-gozzo-tour",
+    "alghero-motor-catamaran-full-day",
+    "alghero-sailing-catamaran-full-day",
+    "asinara-catamaran",
+    "capo-caccia-catamaran-full-day",
+    "capo-caccia-catamaran-half-day",
+  ]).has(slug);
+  const pair = sideBySide && (includedGroups.some((group) => group.items.length) || !!excludedLine);
   const jumpTo = (target: string) => {
     const el = document.getElementById(target);
     if (!el) return;
@@ -960,6 +983,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         </section>
       ) : null}
 
+      <div className={pair ? "xd-pair" : undefined}>
       {(includedGroups.some((group) => group.items.length) || excludedLine) ? (
         <section className="xd-section" id="xd-included">
           {includedGroups.some((group) => group.items.length) ? (
@@ -1007,7 +1031,22 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       <section className="xd-section" id="xd-practical">
         <h2>{t.before}</h2>
         <div className="xd-practical">
-          {meeting ? (
+          {meeting && wideMeeting ? (
+            <div className="xd-card xd-go xd-go-aside">
+              <div className="xd-go-copy">
+                <div className="xd-go-head">
+                  <Icon name="map-pin" />
+                  <h3>{it ? "Punto d'incontro" : "Meeting point"}</h3>
+                  {clock && clock.length <= 18 ? <span className="xd-go-time"><Icon name="clock" />{clock}</span> : null}
+                </div>
+                <p className="xd-go-place">{meeting.place}</p>
+                {meeting.lines.length ? <p className="xd-go-lines">{meeting.lines.join("\n")}</p> : null}
+                {clock && clock.length > 18 ? <p className="xd-go-lines">{clock}</p> : null}
+                {detail?.meetingQuery ? <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(detail.meetingQuery)}`} target="_blank" rel="noreferrer">{t.directionsGo}</a> : null}
+              </div>
+              {detail?.meetingQuery ? <iframe className="xd-map" title={it ? "Mappa del punto d'incontro" : "Meeting point map"} src={`https://maps.google.com/maps?q=${encodeURIComponent(detail.meetingQuery)}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /> : null}
+            </div>
+          ) : meeting ? (
             <div className="xd-card xd-go">
               <div className="xd-go-head">
                 <Icon name="map-pin" />
@@ -1054,7 +1093,9 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             </div>
           ) : null}
         </div>
-        <div className="xd-accordion">
+      </section>
+      </div>
+      <div className="xd-accordion">
           {experience.highlights.length || experience.paragraphs.length ? (
             <article className="disclosure-item">
               <input className="disclosure-toggle" id={`xd-${slug}-desc`} type="checkbox" />
@@ -1081,7 +1122,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             </article>
           ) : null}
         </div>
-      </section>
 
       {mounted && detail?.fromPrice ? createPortal(
         <div className={`xd-bar${barOn ? " is-on" : ""}`}>
