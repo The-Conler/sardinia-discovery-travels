@@ -176,21 +176,23 @@ export function BlueZoneView() {
       }
       const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
       const fit = () => {
-        const width = window.innerWidth;
-        story.style.width = `${width}px`;
         story.style.maxWidth = "none";
-        story.style.height = "auto";
+        story.style.width = `${window.innerWidth}px`;
+        story.style.height = `${window.innerHeight}px`;
+        const box = story.getBoundingClientRect();
+        const scaleX = box.width / window.innerWidth || 1;
+        const scaleY = box.height / window.innerHeight || 1;
+        const width = window.innerWidth / scaleX;
+        const viewH = window.innerHeight / scaleY;
+        story.style.width = `${width}px`;
         const list = [...panels()];
         list.forEach((panel) => {
           panel.style.width = `${width}px`;
           panel.style.flex = "none";
           panel.style.height = "auto";
-          panel.style.minHeight = "100%";
           panel.style.boxSizing = "border-box";
           panel.style.overflow = "visible";
         });
-        const zoom = Number.parseFloat(getComputedStyle(story).zoom) || 1;
-        const viewH = window.innerHeight / zoom;
         const tall = Math.max(viewH, ...list.map((panel) => panel.scrollHeight));
         story.style.height = `${tall}px`;
         list.forEach((panel) => {
