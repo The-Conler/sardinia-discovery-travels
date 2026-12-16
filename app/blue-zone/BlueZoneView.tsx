@@ -176,13 +176,14 @@ export function BlueZoneView() {
       }
       const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
       const fit = () => {
-        story.style.width = "";
-        story.style.maxWidth = "100%";
-        const width = story.parentElement?.clientWidth || window.innerWidth;
+        const width = window.innerWidth;
+        const height = window.innerHeight;
         story.style.width = `${width}px`;
-        story.style.height = `${window.innerHeight}px`;
+        story.style.maxWidth = "none";
+        story.style.height = `${height}px`;
         panels().forEach((panel) => {
           panel.style.width = `${width}px`;
+          panel.style.height = "100%";
           panel.style.flex = "none";
           panel.style.boxSizing = "border-box";
         });
@@ -197,7 +198,7 @@ export function BlueZoneView() {
         ease: "none",
         scrollTrigger: {
           trigger: story,
-          start: "top 88px",
+          start: "top 96px",
           end: () => "+=" + distance(),
           pin: true,
           scrub: true,
