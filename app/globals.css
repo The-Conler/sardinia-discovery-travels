@@ -282,11 +282,9 @@ button {
 }
 
 .travel-header.is-scrolled {
-  top: 46px;
-  /* Wide enough that the centred links and the Partner / appointment / EN / Menu
-     group each keep their own column. 1700px (850px on screen) let the pills
-     cover Destinations and About. */
-  width: min(calc(96 * var(--vw)), 2400px);
+  top: 0;
+  width: calc(100 * var(--vw));
+  transform: translate(-50%, 0);
 }
 
 .travel-header::after {
@@ -358,11 +356,12 @@ button {
 
 .travel-header.is-scrolled .nav-pill {
   height: 104px;
-  padding: 0 38px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
-  background: rgba(9, 4, 3, 0.82);
-  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.48);
+  padding: 0 clamp(32px, calc(5.5 * var(--vw)), 110px);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+  background: rgba(9, 4, 3, 0.92);
+  box-shadow: none;
 }
 
 .brand-mark {
@@ -5757,6 +5756,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .brand-mark img, .travel-header.is-scrolled .brand-mark img { max-height: 72px; }
   .nav-pill, .travel-header.is-scrolled .nav-pill { column-gap: 10px; padding-inline: 14px; }
   .travel-header.is-top .nav-pill { height: 84px; padding-inline: 16px; }
+  .travel-header.is-scrolled .nav-pill { padding-inline: clamp(24px, 4vw, 56px); }
   .nav-actions, .travel-header.is-scrolled .nav-actions { gap: 8px; }
 }
 /* Phones: the Partner pill does not fit beside EN and Menu, so it moves into the menu. */
@@ -5798,6 +5798,22 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     padding: 0 22px;
     font-size: 22px;
     gap: 14px;
+  }
+
+  .travel-header.is-scrolled {
+    top: 0;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, 0);
+  }
+
+  .travel-header.is-scrolled .nav-pill {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    background: rgba(9, 4, 3, 0.92);
+    box-shadow: none;
   }
 }
 
