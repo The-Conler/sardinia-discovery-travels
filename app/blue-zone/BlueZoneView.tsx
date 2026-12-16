@@ -1,6 +1,6 @@
 "use client";
 
-import { type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
@@ -141,91 +141,187 @@ function CircleLink({ href, label, large, onClick }: { href: string; label: stri
   );
 }
 
+const FILM = [PHOTOS.hero, PHOTOS.longevity, PHOTOS.territory, PHOTOS.close];
+
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
+  const storyRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const story = storyRef.current;
+    const track = trackRef.current;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    let cancel = () => {};
+    let frame = 0;
+
+    const build = () => {
+      cancel();
+      const gsap = (window as unknown as { gsap?: { to: (...args: unknown[]) => { scrollTrigger?: { kill: () => void }; kill: () => void }; set: (...args: unknown[]) => void } }).gsap;
+      const ScrollTrigger = (window as unknown as { ScrollTrigger?: { refresh: () => void } }).ScrollTrigger;
+      if (!story || !track || reduced || !desktop.matches || !gsap || !ScrollTrigger) {
+        if (story) {
+          story.style.height = "";
+          story.style.width = "";
+          story.style.maxWidth = "";
+        }
+        track?.querySelectorAll<HTMLElement>(".bz-panel").forEach((panel) => {
+          panel.style.width = "";
+          panel.style.flex = "";
+        });
+        if (gsap && track) gsap.set(track, { clearProps: "transform" });
+        return;
+      }
+      const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
+      const fit = () => {
+        const width = window.innerWidth;
+        story.style.width = `${width}px`;
+        story.style.maxWidth = "100%";
+        story.style.height = `${window.innerHeight}px`;
+        panels().forEach((panel) => {
+          panel.style.width = `${width}px`;
+          panel.style.flex = "none";
+        });
+      };
+      fit();
+      const distance = () => {
+        fit();
+        return Math.max(0, track.scrollWidth - story.clientWidth);
+      };
+      const tween = gsap.to(track, {
+        x: () => -distance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: story,
+          start: "top top",
+          end: () => "+=" + distance(),
+          pin: true,
+          scrub: true,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+        },
+      });
+      ScrollTrigger.refresh();
+      cancel = () => {
+        tween.scrollTrigger?.kill();
+        tween.kill();
+        gsap.set(track, { clearProps: "transform" });
+      };
+    };
+
+    const boot = () => {
+      if ((window as unknown as { gsap?: unknown; ScrollTrigger?: unknown }).gsap) build();
+      else frame = window.requestAnimationFrame(boot);
+    };
+    boot();
+    desktop.addEventListener("change", build);
+    return () => {
+      cancel();
+      desktop.removeEventListener("change", build);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
+    const story = storyRef.current;
     const target = document.getElementById("bz-longevity");
-    if (!target) return;
+    if (!story || !target) return;
     event.preventDefault();
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (el: Element, smooth: boolean, pos: string) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (smoother) smoother.scrollTo(target, true, "top 24px");
-    else target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTop: () => number; scrollTo: (value: number | Element, smooth?: boolean, pos?: string) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      if (smoother) smoother.scrollTo(target, true, "top 24px");
+      else target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    const top = story.getBoundingClientRect().top + (smoother ? smoother.scrollTop() : window.scrollY);
+    const next = top + story.clientHeight;
+    if (smoother) smoother.scrollTo(next, true);
+    else window.scrollTo({ top: next, behavior: "smooth" });
   };
 
   return (
     <div className="bz-page">
-      <section className="bz-hero" aria-label={t.title}>
-        <div className="bz-hero-media" aria-hidden="true">
-          <img src={PHOTOS.hero} alt="" />
-        </div>
-        <div className="bz-hero-shade" aria-hidden="true" />
-        <StockLabel />
-        <div className="bz-hero-copy">
-          <p className="bz-kicker">{t.eyebrow}</p>
-          <h1>{t.title}</h1>
-          <p className="bz-lead">{t.description}</p>
-          <a className="button-02 bz-scroll" href="#bz-longevity" onClick={scrollNext}>
-            <span className="inner">{t.cta}</span>
-            <span className="circle" aria-hidden="true"><span>→</span></span>
-          </a>
-        </div>
-      </section>
-
-      <section className="bz-long" id="bz-longevity" aria-labelledby="bz-value-title">
-        <figure className="bz-long-photo">
-          <img src={PHOTOS.longevity} alt="" />
-          <StockLabel />
-        </figure>
-        <div className="bz-long-copy">
-          <p className="bz-kicker">{t.culture}</p>
-          <h2 id="bz-value-title">
-            {t.valueLine}
-            <br />
-            <span className="bz-accent">{t.valueAccent}</span>
-          </h2>
-          <p>{t.value}</p>
-          <ul className="bz-zones">
-            {t.zones.map((zone) => <li key={zone}>{zone}</li>)}
-          </ul>
-          <p>{t.sardinia}</p>
-        </div>
-      </section>
-
-      <section className="bz-life" aria-labelledby="bz-life-title">
-        <div className="bz-life-intro">
-          <h2 id="bz-life-title">{t.lifeTitle}</h2>
-          <p>{t.life}</p>
-          <div className="bz-life-tiles">
-            {t.habits.map((habit) => (
-              <span className="bz-life-tile" key={habit.id}><Icon name={habit.icon} /></span>
-            ))}
-          </div>
-        </div>
-        <div className="bz-life-cards">
-          {t.habits.map((habit) => (
-            <div key={habit.id} className="bz-life-card">
-              <div className="bz-life-static">
-                <LifeRow icon={<Icon name={habit.icon} />} title={habit.label} line={habit.line} />
+      <section className="bz-panel bz-panel-open" aria-label={t.title}>
+            <div className="bz-film">
+              <div className="bz-film-track">
+                {FILM.map((src) => (
+                  <figure className="bz-film-card" key={src}>
+                    <img src={src} alt="" />
+                    <StockLabel />
+                  </figure>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+            <div className="bz-open-copy">
+              <p className="bz-kicker">{t.eyebrow}</p>
+              <h1>{t.title}</h1>
+              <p className="bz-lead">{t.description}</p>
+              <a className="button-02 bz-scroll" href="#bz-longevity" onClick={scrollNext}>
+                <span className="inner">{t.cta}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </a>
+            </div>
       </section>
 
-      <section className="bz-territory" aria-labelledby="bz-zone-title">
-        <div className="bz-territory-media" aria-hidden="true">
-          <img src={PHOTOS.territory} alt="" />
+      <section className="bz-panel bz-panel-long" id="bz-longevity" aria-labelledby="bz-value-title">
+            <figure className="bz-long-photo">
+              <img src={PHOTOS.longevity} alt="" />
+              <StockLabel />
+            </figure>
+            <div className="bz-long-copy">
+              <p className="bz-kicker">{t.culture}</p>
+              <h2 id="bz-value-title">
+                {t.valueLine}
+                <br />
+                <span className="bz-accent">{t.valueAccent}</span>
+              </h2>
+              <p>{t.value}</p>
+              <ul className="bz-zones">
+                {t.zones.map((zone) => <li key={zone}>{zone}</li>)}
+              </ul>
+              <p>{t.sardinia}</p>
+            </div>
+      </section>
+
+      <section className="bz-story" ref={storyRef} aria-label={t.lifeTitle}>
+        <div className="bz-story-track" ref={trackRef}>
+          <article className="bz-panel bz-panel-life" aria-labelledby="bz-life-title">
+            <div className="bz-life-intro">
+              <h2 id="bz-life-title">{t.lifeTitle}</h2>
+              <p>{t.life}</p>
+              <div className="bz-life-tiles">
+                {t.habits.map((habit) => (
+                  <span className="bz-life-tile" key={habit.id}><Icon name={habit.icon} /></span>
+                ))}
+              </div>
+            </div>
+            <div className="bz-life-cards">
+              {t.habits.map((habit) => (
+                <div key={habit.id} className="bz-life-card">
+                  <div className="bz-life-static">
+                    <LifeRow icon={<Icon name={habit.icon} />} title={habit.label} line={habit.line} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </article>
+
+          <article className="bz-panel bz-panel-territory" aria-labelledby="bz-zone-title">
+            <div className="bz-territory-media" aria-hidden="true">
+              <img src={PHOTOS.territory} alt="" />
+            </div>
+            <div className="bz-territory-shade" aria-hidden="true" />
+            <StockLabel />
+            <div className="bz-territory-copy">
+              <p className="bz-kicker">{t.territory}</p>
+              <h2 id="bz-zone-title">{t.zone}</h2>
+              <p>{t.zoneText}</p>
+            </div>
+            <CircleLink href="/about-sardinia" label={t.about} />
+          </article>
         </div>
-        <div className="bz-territory-shade" aria-hidden="true" />
-        <StockLabel />
-        <div className="bz-territory-copy">
-          <p className="bz-kicker">{t.territory}</p>
-          <h2 id="bz-zone-title">{t.zone}</h2>
-          <p>{t.zoneText}</p>
-        </div>
-        <CircleLink href="/about-sardinia" label={t.about} />
       </section>
 
       <section className="bz-experiences" aria-labelledby="bz-experiences-title">

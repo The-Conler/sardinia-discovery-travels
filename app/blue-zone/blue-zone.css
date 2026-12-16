@@ -59,6 +59,37 @@
 .bz-circle.is-lg svg { width: calc(24 * var(--pu)); height: calc(24 * var(--pu)); }
 .bz-circle:hover { background: #f8f4ee; color: #1a1918; border-color: #f8f4ee; }
 
+.bz-story { overflow: hidden; background: #1a1816; height: calc(100 * var(--vh)); }
+.bz-story-track { display: flex; height: 100%; }
+.bz-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: calc(110 * var(--pu)) var(--bz-gutter) calc(40 * var(--pu));
+  overflow: hidden;
+}
+.bz-panel-open { height: 200vh; background: #1a1816; align-items: center; text-align: center; }
+.bz-panel-long { height: auto; width: 100%; background: #1f1d1c; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: calc(40 * var(--pu)); }
+.bz-panel-long h2,
+.bz-panel-territory h2 { font-size: clamp(calc(34 * var(--pu)), calc(2.8 * var(--vw)), calc(56 * var(--pu))); }
+.bz-panel-life { background: #24302e; display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); align-items: center; gap: calc(32 * var(--pu)); }
+.bz-panel-life .bz-life-cards { display: grid; grid-template-columns: 1fr 1fr; gap: calc(12 * var(--pu)); }
+.bz-panel-life h2 { font-size: clamp(calc(40 * var(--pu)), calc(3.2 * var(--vw)), calc(64 * var(--pu))); font-weight: 600; }
+.bz-panel-territory { background: #2a2725; }
+.bz-film { width: 100%; overflow: hidden; }
+.bz-film-track { display: flex; gap: calc(16 * var(--pu)); width: max-content; padding-left: 6vw; }
+.bz-film-card { position: relative; flex: 0 0 30vw; height: max(calc(170 * var(--pu)), calc(22 * var(--vh))); margin: 0; overflow: hidden; border-radius: calc(16 * var(--pu)); }
+.bz-film-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bz-open-copy { display: flex; flex-direction: column; align-items: center; max-width: calc(920 * var(--pu)); margin: calc(28 * var(--pu)) auto 0; }
+.bz-open-copy h1 { font-size: clamp(calc(42 * var(--pu)), calc(4.2 * var(--vw)), calc(76 * var(--pu))); }
+.bz-open-copy .bz-lead { max-width: 36em; }
+.bz-open-copy .bz-scroll { margin-top: calc(24 * var(--pu)); }
+
 .bz-hero {
   position: relative;
   height: calc(78 * var(--svh));
@@ -289,6 +320,19 @@
 }
 
 @media (max-width: 1023.98px) {
+  .bz-story { height: auto; overflow: visible; }
+  .bz-story-track { display: flex; flex-direction: column; width: 100%; height: auto; transform: none !important; }
+  .bz-panel { width: 100% !important; height: auto; flex: none; padding: 88px 20px 48px; }
+  .bz-panel-open { padding-top: 128px; }
+  .bz-panel-long, .bz-panel-life { display: flex; flex-direction: column; gap: 28px; }
+  .bz-panel-life .bz-life-cards { grid-template-columns: 1fr; }
+  .bz-panel-territory { min-height: 78svh; }
+  .bz-film { overflow-x: auto; scroll-snap-type: x mandatory; margin-right: -20px; margin-left: -20px; padding-left: 20px; }
+  .bz-film-track { padding-left: 0; }
+  .bz-film-card { flex: 0 0 78vw; height: 46vw; scroll-snap-align: center; }
+  .bz-open-copy h1 { font-size: clamp(36px, 10vw, 52px); }
+  .bz-panel-long h2, .bz-panel-territory h2 { font-size: 34px; }
+  .bz-panel-life h2 { font-size: 40px; }
   .bz-hero { height: auto; min-height: calc(100 * var(--svh)); }
   .bz-hero .stock-label { top: 168px; right: 16px; font-size: 12px; }
   .bz-page .stock-label { font-size: 12px; }
