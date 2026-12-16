@@ -7,10 +7,11 @@ import { FloatingActions } from "../../FloatingActions";
 import { Detail } from "../../styled-experiences/Detail";
 import { nadirWine } from "../../styled-experiences/nadir";
 import { slowFood } from "../../styled-experiences/slow";
+import { cheeseTastings } from "../../styled-experiences/cheeseTastings";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const CARDS = [nadirWine, ...slowFood];
+const CARDS = [nadirWine, ...slowFood, ...cheeseTastings];
 
 export const dynamic = "force-static";
 

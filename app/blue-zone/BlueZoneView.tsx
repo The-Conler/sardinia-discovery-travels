@@ -176,34 +176,44 @@ export function BlueZoneView() {
       }
       const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
       const fit = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        story.style.width = `${width}px`;
+        story.style.width = "100%";
         story.style.maxWidth = "none";
-        story.style.height = `${height}px`;
-        panels().forEach((panel) => {
+        story.style.height = "auto";
+        const width = story.clientWidth;
+        const list = [...panels()];
+        list.forEach((panel) => {
           panel.style.width = `${width}px`;
-          panel.style.height = "100%";
           panel.style.flex = "none";
+          panel.style.height = "auto";
+          panel.style.minHeight = "100%";
           panel.style.boxSizing = "border-box";
+          panel.style.overflow = "visible";
+        });
+        const zoom = Number.parseFloat(getComputedStyle(story).zoom) || 1;
+        const viewH = window.innerHeight / zoom;
+        const tall = Math.max(viewH, ...list.map((panel) => panel.scrollHeight));
+        story.style.height = `${tall}px`;
+        list.forEach((panel) => {
+          panel.style.height = `${tall}px`;
         });
       };
       fit();
       const distance = () => {
         fit();
-        return Math.max(0, track.scrollWidth - story.clientWidth);
+        const count = panels().length;
+        return Math.max(0, (count - 1) * story.clientWidth);
       };
       const tween = gsap.to(track, {
         x: () => -distance(),
         ease: "none",
         scrollTrigger: {
           trigger: story,
-          start: "top 96px",
+          start: "top 120px",
           end: () => "+=" + distance(),
           pin: true,
           scrub: true,
           invalidateOnRefresh: true,
-          anticipatePin: 1,
+          anticipatePin: 0,
         },
       });
       ScrollTrigger.refresh();

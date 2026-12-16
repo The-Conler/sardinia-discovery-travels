@@ -220,7 +220,7 @@ export function isStockPhoto(src: string | null | undefined): boolean {
   if (stripped.startsWith("/experiences/boat-fleet/")) return false;
   // Match the folder name without a leading slash. The Pages build prefixes
   // string literals that start with a route, which would miss these photos.
-  if (stripped.includes("escursioni/nadir/") || stripped.includes("escursioni/exploring/") || stripped.includes("escursioni/slow/") || stripped.includes("off-road/exploring/") || stripped.includes("cooking-class/sestu/")) return false;
+  if (stripped.includes("escursioni/nadir/") || stripped.includes("escursioni/exploring/") || stripped.includes("escursioni/slow/") || stripped.includes("off-road/exploring/") || stripped.includes("cooking-class/sestu/") || stripped.includes("food-and-wine/porto-rotondo/") || stripped.includes("food-and-wine/gergei/")) return false;
   const file = stripped.split("/").pop() ?? "";
   if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
   // The pages build rewrites these paths, so a client photo can be stored with or without the prefix.

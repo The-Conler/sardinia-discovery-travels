@@ -675,8 +675,8 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
       transparent 100%
     ),
     image-set(
-      url("/menu/cliffs-dusk.webp") type("image/webp"),
-      url("/menu/cliffs-dusk.webp") type("image/webp")
+      url("/menu/cliffs-dusk-menu.webp") type("image/webp"),
+      url("/menu/cliffs-dusk-menu.webp") type("image/webp")
     );
   background-repeat: no-repeat;
   background-size: cover, cover;

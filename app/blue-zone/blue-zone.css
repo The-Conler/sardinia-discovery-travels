@@ -70,7 +70,7 @@
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: calc(110 * var(--pu)) var(--bz-gutter) calc(40 * var(--pu));
+  padding: calc(140 * var(--pu)) var(--bz-gutter) calc(48 * var(--pu));
   overflow: hidden;
 }
 .bz-panel-open { height: auto; background: #1a1816; align-items: center; text-align: center; justify-content: flex-start; overflow: hidden; padding: calc(128 * var(--pu)) 0 calc(72 * var(--pu)); }
@@ -84,8 +84,8 @@
 .bz-panel-territory { background: #2a2725; }
 .bz-story { --pu: 1px; --vw: 1vw; --vh: 1vh; }
 .bz-film { width: 100%; overflow: hidden; }
-.bz-film-track { display: flex; gap: calc(16 * var(--pu)); width: max-content; padding-left: calc(24px / var(--site-zoom, 1)); }
-.bz-film-card { position: relative; flex: 0 0 56vw; aspect-ratio: 3 / 2; height: auto; margin: 0; overflow: hidden; border-radius: calc(18 * var(--pu)); }
+.bz-film-track { display: flex; gap: 18px; width: max-content; padding-left: 28px; }
+.bz-film-card { position: relative; flex: 0 0 min(1000px, 92vw); width: min(1000px, 92vw); height: 420px; margin: 0; overflow: hidden; border-radius: 18px; }
 .bz-film-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .bz-open-copy { display: flex; flex-direction: column; align-items: center; max-width: calc(920 * var(--pu)); margin: calc(28 * var(--pu)) auto 0; }
 .bz-open-copy h1 { font-size: clamp(calc(42 * var(--pu)), calc(4.2 * var(--vw)), calc(76 * var(--pu))); }
@@ -330,8 +330,8 @@
   .bz-panel-life .bz-life-cards { grid-template-columns: 1fr; }
   .bz-panel-territory { min-height: 78svh; }
   .bz-film { width: auto; max-width: none; margin-left: -20px; margin-right: -20px; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .bz-film-track { padding-left: 20px; padding-right: 20px; }
-  .bz-film-card { flex: 0 0 86vw; aspect-ratio: 16 / 9; height: auto; scroll-snap-align: start; }
+  .bz-film-track { padding-left: 20px; padding-right: 20px; gap: 12px; }
+  .bz-film-card { flex: 0 0 86vw; width: 86vw; height: auto; aspect-ratio: 16 / 9; scroll-snap-align: start; }
   .bz-open-copy h1 { font-size: clamp(36px, 10vw, 52px); }
   .bz-panel-long h2, .bz-panel-territory h2 { font-size: 34px; }
   .bz-panel-life h2 { font-size: 40px; }
