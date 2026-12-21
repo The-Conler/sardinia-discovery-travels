@@ -1,0 +1,1 @@
+function e(){window.ScrollTrigger?.config?.({ignoreMobileResize:!0})}function t(e){let t=window.innerWidth,n=e();return()=>(window.innerWidth!==t&&(t=window.innerWidth,n=e()),n)}function n(e){return window.innerWidth===e&&window.matchMedia(`(max-width: 1023px), (pointer: coarse)`).matches}export{e as n,t as r,n as t};
