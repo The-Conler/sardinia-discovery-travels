@@ -408,6 +408,7 @@ export function PlanView() {
     const people = Number(q.get("people"));
     const budget = (q.get("budget") || "").trim();
     const packageSlug = (q.get("package") || "").trim();
+    const carName = (q.get("car") || "").trim();
     const known = kind === "holiday" || kind === "break" || kind === "experience";
     const dated = DATE.test(whenStart);
     const dates = dated
@@ -428,6 +429,7 @@ export function PlanView() {
       ...dates,
       adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (draft?.plan.adults ?? 2),
       budget: budget || draft?.plan.budget || "",
+      notes: draft?.plan.notes || (carName ? `${localStorage.getItem("sdt-site-lang") === "it" ? "Auto richiesta" : "Requested car"}: ${carName}` : ""),
     };
     setPlan(next);
     const saved = draft?.step;
