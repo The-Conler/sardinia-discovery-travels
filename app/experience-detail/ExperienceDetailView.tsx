@@ -1,0 +1,313 @@
+"use client";
+
+import { useEffect, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { StockMark } from "../stock/StockLabel";
+import { detailCopy } from "./copy";
+import type { DetailFact, DetailModel } from "./model";
+import "./experience-detail.css";
+
+function titleParts(title: string) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 3) return { lead: title, accent: "" };
+  return { lead: words.slice(0, -1).join(" "), accent: words[words.length - 1] };
+}
+
+function AboutIcon({ label }: { label: string }) {
+  const text = label.toLowerCase();
+  const common = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (/durat|hour|ore|time|quando|when|season|stagion/.test(text)) {
+    return <svg {...common}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>;
+  }
+  if (/group|guest|people|partecip|ospit|grupp/.test(text)) {
+    return <svg {...common}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+  }
+  if (/lang|lingu/.test(text)) {
+    return <svg {...common}><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>;
+  }
+  if (/meet|depart|place|location|luogo|partenz|punto|area|zona/.test(text)) {
+    return <svg {...common}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
+  }
+  return <svg {...common}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>;
+}
+
+function FactList({ items, excluded }: { items: string[]; excluded?: boolean }) {
+  return (
+    <ul>
+      {items.map((item) => (
+        <li key={item} className={excluded ? "is-out" : undefined}>
+          <span className={excluded ? "ed-cross" : "ed-check"} aria-hidden="true">{excluded ? "×" : "✓"}</span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function ExperienceDetailView({ model, booking }: { model: DetailModel; booking: ReactNode }) {
+  const copy = detailCopy(model.it);
+  const [light, setLight] = useState<number | null>(null);
+  const photos = model.photos.filter((photo) => photo.src);
+  const shown = photos.slice(0, 4);
+  const extra = Math.max(0, photos.length - shown.length);
+  const parts = titleParts(model.title);
+  const included = model.included.length ? model.included : [];
+  const excluded = model.excluded;
+  const factsFallback: DetailFact[] = !included.length && !excluded.length ? model.about.slice(0, 4) : [];
+  const steps = model.steps.length ? model.steps : model.highlights.map((title) => ({ title }));
+  const bring = model.bring;
+  const know = model.know.length ? model.know : model.about.map((item) => `${item.label}: ${item.value}`);
+
+  useEffect(() => {
+    if (light == null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLight(null);
+      if (event.key === "ArrowRight") setLight((index) => index == null ? index : (index + 1) % photos.length);
+      if (event.key === "ArrowLeft") setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [light, photos.length]);
+
+  const open = (index: number) => setLight(index);
+
+  return (
+    <div className="ed">
+      <div className="ed-wrap">
+        <div className="ed-crumb-row">
+          <nav className="ed-crumbs" aria-label="Breadcrumb">
+            {model.crumbs.map((crumb, index) => (
+              <span key={`${crumb.label}-${index}`}>
+                {index > 0 ? <span className="ed-sep">/</span> : null}
+                {crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span className="ed-current">{crumb.label}</span>}
+              </span>
+            ))}
+          </nav>
+          <div className="ed-badges">
+            {model.badges.filter(Boolean).map((badge, index) => (
+              <span key={badge} className={index === 0 ? "is-teal" : "is-dark"}>{badge}</span>
+            ))}
+          </div>
+        </div>
+
+        <header className="ed-title">
+          <h1>
+            {parts.accent ? <>{parts.lead} <em>{parts.accent}</em></> : model.title}
+          </h1>
+          <div className="ed-meta">
+            <ul>
+              {model.meta.map((item) => (
+                <li key={`${item.label}-${item.value}`}><span>{item.label}</span> {item.value}</li>
+              ))}
+            </ul>
+            <div className="ed-meta-actions">
+              <button type="button" aria-pressed={model.saved} onClick={model.onSave}>{model.saved ? copy.saved : copy.save}</button>
+              <button type="button" onClick={model.onShare}>{model.shareLabel}</button>
+            </div>
+          </div>
+        </header>
+
+        {shown.length ? (
+          <div className={`ed-bento n${shown.length}`}>
+            <button type="button" className="ed-hero" onClick={() => open(0)}>
+              <img src={shown[0].src} srcSet={shown[0].srcSet} alt={shown[0].alt} />
+              <StockMark src={shown[0].src} />
+            </button>
+            {shown.length > 1 ? (
+              <div className="ed-side-shots">
+                <button type="button" className="ed-tile" onClick={() => open(1)}>
+                  <img src={shown[1].src} srcSet={shown[1].srcSet} alt={shown[1].alt} />
+                  <StockMark src={shown[1].src} />
+                </button>
+                {shown.length > 2 ? (
+                  <div className="ed-side-bottom">
+                    {shown.slice(2).map((photo, index) => (
+                      <button type="button" key={photo.src} className="ed-tile" onClick={() => open(index + 2)}>
+                        <img src={photo.src} srcSet={photo.srcSet} alt={photo.alt} />
+                        <StockMark src={photo.src} />
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+            {extra > 0 ? (
+              <button type="button" className="ed-more" onClick={() => open(0)}>+{extra} {copy.photos}</button>
+            ) : null}
+          </div>
+        ) : null}
+
+        <div className="ed-split">
+          <div className="ed-main">
+            {model.lead ? <p className="ed-lead">{model.lead}</p> : null}
+            {model.about.length ? (
+              <section>
+                <h2>{copy.about}</h2>
+                <div className="ed-about">
+                  {model.about.map((item) => (
+                    <div className="ed-about-item" key={`${item.label}-${item.value}`}>
+                      <span className="ed-about-icon"><AboutIcon label={item.label} /></span>
+                      <div>
+                        <strong>{item.label}</strong>
+                        <p>{item.value}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            ) : null}
+            {model.highlights.length ? (
+              <section>
+                <h2>{copy.highlights}</h2>
+                <ul className="ed-highlights">
+                  {model.highlights.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </section>
+            ) : null}
+          </div>
+          <aside className="ed-book">{booking}</aside>
+        </div>
+
+        <div className="ed-low">
+          <div className="ed-row">
+            <article className="ed-card">
+              <h2>{model.overviewTitle || copy.overview}</h2>
+              {model.overview.flatMap((paragraph) => paragraph.split(/\n{2,}/)).filter(Boolean).map((paragraph) => <p key={paragraph.slice(0, 80)}>{paragraph}</p>)}
+              {model.specs.length ? (
+                <div className="ed-specs">
+                  {model.specs.map((item) => (
+                    <div key={`${item.label}-${item.value}`}><strong>{item.value}</strong><span>{item.label}</span></div>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+            <article className="ed-card">
+              <h2>{copy.included}</h2>
+              {included.length || excluded.length ? (
+                <div className="ed-inc">
+                  {included.length ? (
+                    <div>
+                      <h3>{copy.includedHead}</h3>
+                      <FactList items={included} />
+                    </div>
+                  ) : null}
+                  {excluded.length ? (
+                    <div>
+                      <h3>{copy.excludedHead}</h3>
+                      <FactList items={excluded} excluded />
+                    </div>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="ed-specs">
+                  {factsFallback.map((item) => (
+                    <div key={`${item.label}-${item.value}`}><strong>{item.value}</strong><span>{item.label}</span></div>
+                  ))}
+                </div>
+              )}
+            </article>
+          </div>
+
+          <div className="ed-row">
+            <article className="ed-card">
+              <h2>{copy.expect}</h2>
+              {model.stepNote ? <p className="ed-note">{model.stepNote}</p> : null}
+              <ol className="ed-steps">
+                {steps.map((step, index) => (
+                  <li key={`${step.title}-${index}`}>
+                    <span>{index + 1}</span>
+                    <div>
+                      <div className="ed-step-top">
+                        <strong>{step.title}</strong>
+                        {step.time ? <small>{step.time}</small> : null}
+                      </div>
+                      {step.text ? <p>{step.text}</p> : null}
+                      {step.image ? <img src={step.image} alt="" /> : null}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </article>
+            <div className="ed-stack">
+              {model.extras.map((extraCard) => (
+                <article className="ed-card" key={extraCard.title}>
+                  <p className="ed-eyebrow">{extraCard.eyebrow || copy.onBoard}</p>
+                  <h2>{extraCard.title}</h2>
+                  <ul className="ed-plain">
+                    {extraCard.lines.map((line) => <li key={line}>{line}</li>)}
+                  </ul>
+                </article>
+              ))}
+              {(model.departure || model.returning) ? (
+                <article className="ed-card">
+                  <h2>{copy.departure}</h2>
+                  <div className="ed-meet">
+                    {model.departure ? <div><small>{copy.depart}</small><p>{model.departure}</p></div> : null}
+                    {model.returning ? <div><small>{copy.ret}</small><p>{model.returning}</p></div> : null}
+                  </div>
+                </article>
+              ) : null}
+              <article className="ed-card ed-curated">
+                <p className="ed-eyebrow">Sardinia Discovery Travels</p>
+                <h2>{copy.curated}</h2>
+                <p>{copy.curatedLead}</p>
+                <a className="ed-link" href="/plan-your-trip">{copy.plan}</a>
+              </article>
+            </div>
+          </div>
+
+          <div className="ed-row">
+            <article className="ed-card">
+              <h2>{copy.extra}</h2>
+              <div className="ed-two">
+                {bring.length ? (
+                  <div>
+                    <h3>{copy.bring}</h3>
+                    <ul className="ed-plain">{bring.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>
+                ) : null}
+                {know.length ? (
+                  <div>
+                    <h3>{copy.know}</h3>
+                    <ul className="ed-plain">{know.map((item) => <li key={item}>{item}</li>)}</ul>
+                  </div>
+                ) : null}
+              </div>
+            </article>
+            <article className="ed-card">
+              <h2>{copy.cancel}</h2>
+              <p>{copy.cancelLead}</p>
+              <dl className="ed-cancel">
+                {(model.cancelBoat ? copy.cancelBoatRows : copy.cancelRows).map(([when, refund]) => (
+                  <div key={when}><dt>{when}</dt><dd>{refund}</dd></div>
+                ))}
+              </dl>
+              <ul className="ed-plain">
+                {(model.cancelBoat ? copy.cancelBoatNotes : copy.cancelNotes).map((note) => <li key={note}>{note}</li>)}
+              </ul>
+              <a className="ed-link" href="/termini-e-condizioni">{copy.terms}</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      {light != null && photos[light] ? createPortal(
+        <div className="ed-light" role="dialog" aria-modal="true" aria-label={copy.photos}>
+          <button type="button" className="ed-light-back" aria-label={copy.close} onClick={() => setLight(null)} />
+          <button type="button" className="ed-light-x" aria-label={copy.close} onClick={() => setLight(null)}>×</button>
+          {photos.length > 1 ? (
+            <button type="button" className="ed-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}>‹</button>
+          ) : null}
+          <div className="ed-light-frame">
+            <img src={photos[light].src} srcSet={photos[light].srcSet} alt={photos[light].alt} />
+          </div>
+          {photos.length > 1 ? (
+            <button type="button" className="ed-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}>›</button>
+          ) : null}
+          <p>{light + 1} / {photos.length}</p>
+        </div>,
+        document.body,
+      ) : null}
+    </div>
+  );
+}
