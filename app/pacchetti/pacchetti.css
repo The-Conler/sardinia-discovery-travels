@@ -203,8 +203,8 @@ body:has(.pk-page) main { position: relative; }
 body:has(.pk-detail) { background: #161412; }
 @media (min-width: 1024px) {
   .pk-nsp-page {
-    padding-left: clamp(32px, calc(5.5 * var(--vw)), 110px);
-    padding-right: clamp(32px, calc(5.5 * var(--vw)), 110px);
+    padding-left: clamp(48px, 7vw, 112px);
+    padding-right: clamp(48px, 7vw, 112px);
   }
 }
 .pk-nsp-back { margin: 0 0 calc(16 * var(--pu)); }
@@ -2228,8 +2228,10 @@ body:has(.pk-page) [data-footer-2] .film {
     --pu: 1px;
     --svh: 1svh;
     --vw: 1vw;
-    margin-left: -55px;
-    margin-right: -55px;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
     height: auto;
     max-height: none;
     min-height: calc(100svh - 210px);

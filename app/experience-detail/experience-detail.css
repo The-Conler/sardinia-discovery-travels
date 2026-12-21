@@ -5,9 +5,10 @@
   line-height: 1.55;
 }
 .ed-wrap {
-  max-width: 1312px;
-  margin: 0 auto;
-  padding: 118px 40px 80px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 118px clamp(24px, 3.5vw, 56px) 80px;
 }
 .ed h1, .ed h2, .ed h3, .ed p { margin: 0; }
 .ed-crumb-row, .ed-meta, .ed-meta-actions, .ed-badges, .ed-crumbs {
