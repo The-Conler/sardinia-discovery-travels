@@ -16,7 +16,9 @@ import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
 import { syncHeaderChrome } from "./headerChrome";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
+import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
 import "./plan-your-trip/plan.css";
+import "./home-mobile.css";
 
 declare global {
   interface Window {
@@ -141,10 +143,19 @@ const languages = [
 ];
 
 const PLAN_KINDS = [
-  { id: "holiday", en: "Full holiday", it: "Vacanza completa" },
-  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni" },
-  { id: "experience", en: "Single experience", it: "Una singola esperienza" },
+  { id: "holiday", en: "Full holiday", it: "Vacanza completa", shortEn: "Full holiday", shortIt: "Vacanza" },
+  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
+  { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
+
+const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "living-better-blue-zone", "hike-and-history"]
+  .map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
+  .filter((pkg): pkg is (typeof PACKAGES)[number] => Boolean(pkg));
+
+function shortIntro(text: string) {
+  const sentence = text.split(/(?<=\.)\s/)[0] || text;
+  return sentence.length > 160 ? `${sentence.slice(0, 157).trim()}…` : sentence;
+}
 
 export function HomeView() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -176,6 +187,8 @@ export function HomeView() {
   const switchTimer = useRef<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const serviceRailRef = useRef<HTMLDivElement | null>(null);
+  const homeExpRailRef = useRef<HTMLDivElement | null>(null);
+  const [homeExpIndex, setHomeExpIndex] = useState(0);
   const serviceRailReturnTimer = useRef<number | null>(null);
   const isServiceRailHeld = useRef(false);
 
@@ -422,7 +435,7 @@ export function HomeView() {
       const text = document.querySelector<HTMLElement>("#home_about .info");
       if (!gsap || !ScrollTrigger || !cards) return;
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 768px)").matches) {
         cleanup = () => {};
         return;
       }
@@ -1020,7 +1033,8 @@ export function HomeView() {
                     setTripKind(item.id);
                     if (item.id === "experience") setWhenEnd("");
                   }} />
-                  <span>{selectedLanguage.code === "it" ? item.it : item.en}</span>
+                  <span className="trip-kind-full">{selectedLanguage.code === "it" ? item.it : item.en}</span>
+                  <span className="trip-kind-short">{selectedLanguage.code === "it" ? item.shortIt : item.shortEn}</span>
                 </label>
               ))}
             </div>
@@ -1049,6 +1063,7 @@ export function HomeView() {
               </label>
               <button className="trip-search-button" type="submit">
                 <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
+                <span className="trip-cta-arrow" aria-hidden="true"> →</span>
               </button>
             </div>
           </form>
@@ -1071,6 +1086,7 @@ export function HomeView() {
                 <StockMark src="images/la-pelosa.png" />
               </div>
               <div className="info">
+                <p className="home-about-eyebrow">{selectedLanguage.code === "it" ? "L'isola, con calma" : "The island, slowly"}</p>
                 <div className="title">
                   <h2 data-reveal-02="words" data-scroll="scrub">
                     Struggling to Find{" "}
@@ -1078,7 +1094,18 @@ export function HomeView() {
                       the Perfect Sardinia Experience?
                     </span>
                   </h2>
+                  <h2 className="home-about-title-mobile">
+                    {selectedLanguage.code === "it" ? "Fai fatica a trovare " : "Struggling to Find "}
+                    <span className="home-about-title-accent">
+                      {selectedLanguage.code === "it" ? "l'esperienza perfetta in Sardegna?" : "the Perfect Sardinia Experience?"}
+                    </span>
+                  </h2>
                 </div>
+                <p className="home-about-lead">
+                  {selectedLanguage.code === "it"
+                    ? "Organizzare un viaggio in Sardegna può sembrare troppo: tante scelte e poco tempo. Noi costruiamo itinerari su misura, così ogni dettaglio è già pensato."
+                    : "Planning a trip to Sardinia can feel overwhelming—too many choices, too little time. We craft tailor-made itineraries where every detail is taken care of."}
+                </p>
                 <div className="text">
                   <p data-reveal-02="words" data-scroll="scrub">
                     <strong>OVERWHELMED BY CHOICES?</strong>
@@ -1092,6 +1119,14 @@ export function HomeView() {
                   </p>
                 </div>
               </div>
+              <aside className="home-insight">
+                <strong>{selectedLanguage.code === "it" ? "TROPPE SCELTE?" : "OVERWHELMED BY CHOICES?"}</strong>
+                <p>
+                  {selectedLanguage.code === "it"
+                    ? "Evita le trappole per turisti e vivi il carattere autentico dell'isola, con un viaggio chiaro dall'inizio alla fine."
+                    : "Skip the tourist traps and settle into the island’s own rhythm, with a clear plan from the first day to the last."}
+                </p>
+              </aside>
             </div>
           </section>
 
@@ -1103,6 +1138,8 @@ export function HomeView() {
                 <br />
                 the island your way.
               </h2>
+              <p className="home-exp-kicker">{selectedLanguage.code === "it" ? "Esperienze in Sardegna" : "Curated experiences"}</p>
+              <h2 className="home-exp-title">{selectedLanguage.code === "it" ? "Cinque modi per scoprire l'isola." : "Five ways to discover the island."}</h2>
             </div>
 
             <div
@@ -1155,9 +1192,89 @@ export function HomeView() {
                 ),
               )}
             </div>
+
+            <div className="home-exp-mobile">
+              <div
+                ref={homeExpRailRef}
+                className="home-exp-rail"
+                aria-label={selectedLanguage.code === "it" ? "Esperienze" : "Experiences"}
+                onScroll={() => {
+                  const rail = homeExpRailRef.current;
+                  if (!rail) return;
+                  const card = rail.querySelector<HTMLElement>(".home-exp-card");
+                  if (!card) return;
+                  const step = card.offsetWidth + 12;
+                  setHomeExpIndex(Math.round(rail.scrollLeft / step));
+                }}
+              >
+                {experienceItems.map((item) => (
+                  <a className="home-exp-card" href={item.href} key={item.href}>
+                    <img src={item.image} alt="" loading="lazy" decoding="async" />
+                    <StockMark src={item.image} />
+                    <div className="home-exp-copy">
+                      <p>{selectedLanguage.code === "it" ? "Esperienza" : "Experience"}</p>
+                      <h3>{selectedLanguage.code === "it" ? item.titleIt : item.title}</h3>
+                      <span>{selectedLanguage.code === "it" ? item.descriptionIt : item.description}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <div className="home-exp-dots" aria-hidden="true">
+                {experienceItems.map((item, index) => (
+                  <button
+                    key={item.href}
+                    type="button"
+                    className={index === homeExpIndex ? "is-active" : ""}
+                    tabIndex={-1}
+                    onClick={() => {
+                      const rail = homeExpRailRef.current;
+                      const card = rail?.querySelectorAll<HTMLElement>(".home-exp-card")[index];
+                      card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </section>
 
-          <CinematicHero />
+          <CinematicHero>
+          <section className="home-packages" aria-label={selectedLanguage.code === "it" ? "Pacchetti in evidenza" : "Featured packages"}>
+            <p className="home-packages-kicker">{selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}</p>
+            <h2>{selectedLanguage.code === "it" ? "Viaggi da cui partire." : "Journeys to start from."}</h2>
+            {HOME_PACKAGES.map((pkg) => {
+              const it = selectedLanguage.code === "it";
+              const copy = it ? pkg.it : pkg.en;
+              const zone = ZONES.find((item) => item.id === pkg.zone);
+              const theme = THEMES.find((item) => item.id === pkg.theme);
+              const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
+              const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
+              const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
+              return (
+                <a className="home-package-card" href={href} key={pkg.slug}>
+                  <div className="home-package-photo">
+                    <img src={pkg.images[0]} alt="" loading="lazy" decoding="async" />
+                    <StockMark src={pkg.images[0]} />
+                    <span className="home-package-duration">{duration}</span>
+                  </div>
+                  <div className="home-package-body">
+                    <div className="home-package-pills">
+                      <span>{duration}</span>
+                      <span>{zone ? (it ? zone.it : zone.en) : (it ? "Sardegna" : "Sardinia")}</span>
+                      <span>{group ? (it ? "Piccolo gruppo" : "Small group") : (it ? "Su misura" : "Tailor-made")}</span>
+                      {theme ? <span>{it ? theme.it : theme.en}</span> : null}
+                    </div>
+                    <h3>{copy.title}</h3>
+                    <p>{shortIntro(copy.intro)}</p>
+                    <span className="home-package-link">{it ? "Scopri l'itinerario →" : "Explore itinerary →"}</span>
+                  </div>
+                </a>
+              );
+            })}
+            <a className="home-packages-all" href={selectedLanguage.code === "it" ? "/pacchetti/" : "/packages/"}>
+              {selectedLanguage.code === "it" ? "Tutti i pacchetti →" : "View all packages →"}
+            </a>
+          </section>
+          </CinematicHero>
 
           <GoogleReviews />
 
