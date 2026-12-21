@@ -70,7 +70,7 @@ const experienceItems = [
 const serviceItems = [
   { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.png" },
   { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.png" },
-  { title: "Rent a car", titleIt: "Noleggio", description: "Your own car, for the roads you choose.", descriptionIt: "La tua auto, per le strade che scegli.", href: "/plan-your-trip", image: "/explore/car-rental.webp" },
+  { title: "Rent a car", titleIt: "Noleggio", description: "Your own car, for the roads you choose.", descriptionIt: "La tua auto, per le strade che scegli.", href: "/rent-a-car", image: "/explore/car-rental.webp" },
 ];
 
 function destinationHref(title: string) {

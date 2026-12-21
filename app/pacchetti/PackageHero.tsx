@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
-import { HERO_FOCUS, PACKAGES } from "./packages";
+import { HERO_FOCUS, PACKAGES, packagePrice } from "./packages";
 import type { SamplePackage } from "./packages";
 
 function realPhoto(pkg: SamplePackage) {
@@ -22,7 +22,7 @@ function pad(n: number) {
   return String(n).padStart(2, "0");
 }
 
-type FactIcon = "calendar" | "moon" | "people";
+type FactIcon = "calendar" | "moon" | "people" | "euro";
 
 /** Dates and duration, and only when that package already has the value. */
 function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
@@ -30,6 +30,7 @@ function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
   const rows: { icon: FactIcon; text: string }[] = [];
   if (dates.length) rows.push({ icon: "calendar", text: dates.join(" · ") });
   if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: PK[lang].nights(pkg.days, pkg.nights) });
+  if (pkg.priceFrom != null) rows.push({ icon: "euro", text: `${PK[lang].from} ${packagePrice(pkg.priceFrom)} ${PK[lang].per}` });
   return rows;
 }
 
@@ -37,6 +38,7 @@ function FactIcon({ name }: { name: FactIcon }) {
   const svg = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
   if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
   if (name === "moon") return <svg {...svg}><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z" /></svg>;
+  if (name === "euro") return <svg {...svg}><path d="M18 7.5A6.5 6.5 0 1 0 18 16.5" /><path d="M5 10.5h9M5 13.5h9" /></svg>;
   return <svg {...svg}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
 }
 

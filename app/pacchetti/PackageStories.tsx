@@ -76,7 +76,7 @@ function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
   return [
     { icon: "calendar", label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },
-    group ? { icon: "users", label: t.factGroup, value: group } : price,
+    price ?? (group ? { icon: "users", label: t.factGroup, value: group } : null),
   ].filter((row): row is { icon: string; label: string; value: string } => !!row);
 }
 

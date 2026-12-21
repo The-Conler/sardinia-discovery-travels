@@ -257,7 +257,7 @@ export const PACKAGES: SamplePackage[] = [
     zone: null,
     days: 8,
     nights: 7,
-    priceFrom: null,
+    priceFrom: 1200,
     // Mamuthones and an Issohadore, Mamoiada. Photo by alice.grussu,
     // Wikimedia Commons, CC BY-SA 4.0. Resized copy stays under that licence.
     // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.webp

@@ -19,6 +19,7 @@ const IT_TITLES: Record<string, string> = {
   "/off-road": "Fuoristrada | Sardinia Discovery Travels",
   "/hotels": "Hotel | Sardinia Discovery Travels",
   "/private-transfers": "Transfer privati | Sardinia Discovery Travels",
+  "/rent-a-car": "Noleggio | Sardinia Discovery Travels",
   "/workshop": "Laboratorio | Sardinia Discovery Travels",
   "/shepherd-experiences": "Esperienze del pastore | Sardinia Discovery Travels",
   "/blue-zone": "La Blue Zone | Sardinia Discovery Travels",
