@@ -65,7 +65,7 @@ h1 em { font-style: normal; }
 /* Phone and tablet: one full-bleed photo, headline at the bottom left.
    Thumbnails and the divider stay on desktop. */
 @media (max-width: 1023.98px) {
-  section, .content { min-height: 88svh; }
+  section, .content { min-height: calc(88 * var(--svh, 1svh)); }
   .content {
     justify-content: flex-end;
     padding: 20px 20px 32px;
