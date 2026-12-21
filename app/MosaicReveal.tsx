@@ -60,10 +60,23 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     // which leaves the trigger's start stale. Refresh (debounced) when the page
     // content height actually changes.
     let lastH = 0;
+    let lastW = window.innerWidth;
+    let lastViewH = window.innerHeight;
     let t: ReturnType<typeof setTimeout> | undefined;
     const content = document.getElementById("smooth-content") ?? document.body;
     const ro = new ResizeObserver(() => {
       const h = content.offsetHeight;
+      const widthChanged = window.innerWidth !== lastW;
+      const viewHeightChanged = window.innerHeight !== lastViewH;
+      lastW = window.innerWidth;
+      lastViewH = window.innerHeight;
+      // iOS Safari changes innerHeight when the address bar moves. That must
+      // not refresh pinned sections. A content-height change at a stable
+      // viewport still refreshes, so late images can correct the pin start.
+      if (!widthChanged && viewHeightChanged && window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches) {
+        lastH = h;
+        return;
+      }
       if (Math.abs(h - lastH) < 2) return;
       lastH = h;
       clearTimeout(t);

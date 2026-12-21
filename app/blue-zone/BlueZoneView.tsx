@@ -5,6 +5,7 @@ import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
+import { isVerticalOnlyResize, lockMobileScrollTrigger, stablePinSpan } from "../scrollTriggerMobile";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
@@ -219,8 +220,10 @@ export function BlueZoneView() {
       right.style.transform = `translate3d(${-travel}px,0,0)`;
     };
 
+    const pinSpan = stablePinSpan(() => window.innerHeight);
     const build = () => {
       cancel();
+      lockMobileScrollTrigger();
       const gsap = (window as unknown as {
         gsap?: { context: (fn: () => void, scope?: unknown) => { revert: () => void } };
       }).gsap;
@@ -236,7 +239,7 @@ export function BlueZoneView() {
         ScrollTrigger.create({
           trigger: story,
           start: "top top",
-          end: () => "+=" + window.innerHeight * 1.45,
+          end: () => "+=" + pinSpan() * 1.45,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -254,10 +257,16 @@ export function BlueZoneView() {
       else frame = window.requestAnimationFrame(boot);
     };
     boot();
-    window.addEventListener("resize", build);
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (isVerticalOnlyResize(lastWidth)) return;
+      lastWidth = window.innerWidth;
+      build();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       cancel();
-      window.removeEventListener("resize", build);
+      window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(frame);
     };
   }, []);

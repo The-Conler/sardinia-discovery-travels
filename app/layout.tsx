@@ -131,6 +131,7 @@ AOS.init({
 });
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 var smoothContent = document.getElementById('smooth-content');
 var smoother = document.getElementById('smooth-wrapper') && smoothContent

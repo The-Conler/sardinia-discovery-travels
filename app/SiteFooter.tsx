@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
+import { isVerticalOnlyResize, lockMobileScrollTrigger, stablePinSpan } from "./scrollTriggerMobile";
 import "./footer-2.css";
 
 const FILM = "/footer/closing-coast.webp";
@@ -86,6 +87,7 @@ export function SiteFooter() {
         return;
       }
       window.clearTimeout(fallback);
+      lockMobileScrollTrigger();
       const gsap = w.gsap;
       const ScrollTrigger = w.ScrollTrigger;
       const triggers: { kill: () => void }[] = [];
@@ -97,7 +99,7 @@ export function SiteFooter() {
       if (smoothed) root.classList.add("is-smoothed");
 
       const phone = window.matchMedia("(max-width: 767px)");
-      const pinTravel = () => panel.offsetHeight;
+      const pinTravel = stablePinSpan(() => panel.offsetHeight);
       const place = () => {
         panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
       };
@@ -160,7 +162,7 @@ export function SiteFooter() {
 
       let lastWidth = window.innerWidth;
       const onResize = () => {
-        if (window.innerWidth === lastWidth && window.matchMedia("(pointer: coarse)").matches) return;
+        if (isVerticalOnlyResize(lastWidth)) return;
         lastWidth = window.innerWidth;
         place();
         ScrollTrigger.refresh();

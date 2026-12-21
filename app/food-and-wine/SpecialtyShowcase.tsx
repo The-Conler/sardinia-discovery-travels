@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { siteZoom } from "../siteZoom";
 import { SPECIALTIES } from "./specialties";
+import { lockMobileScrollTrigger, stablePinSpan } from "../scrollTriggerMobile";
 
 const COUNT = SPECIALTIES.length;
 
@@ -134,8 +135,10 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
     if (!pin) return;
     let cancel = () => {};
     let frame = 0;
+    const pinSpan = stablePinSpan(() => window.innerHeight);
     const build = () => {
       cancel();
+      lockMobileScrollTrigger();
       const ScrollTrigger = (window as unknown as {
         ScrollTrigger?: {
           create: (vars: Record<string, unknown>) => Trigger;
@@ -150,7 +153,7 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
       const trigger = ScrollTrigger.create({
         trigger: pin,
         start: "top top",
-        end: () => "+=" + window.innerHeight * 7,
+        end: () => "+=" + pinSpan() * 7,
         pin: true,
         pinSpacing: true,
         anticipatePin: 1,
