@@ -45,9 +45,9 @@
 }
 .home_about_wrapper .image { position: relative; }
 .hero-section > .stock-label { top: 132px; right: 28px; z-index: 4; }
-.hero-section > .travel-header .explore-image-layer .stock-label,
-.hero-section > .travel-header .destination-image-layer .stock-label,
-.hero-section > .travel-header .experience-card-image .stock-label {
+.travel-header .explore-image-layer .stock-label,
+.travel-header .destination-image-layer .stock-label,
+.travel-header .experience-card-image .stock-label {
   max-width: 46%;
   padding: 4px 8px;
   font-size: 22px;

@@ -41,6 +41,56 @@ function fact(model: DetailModel, test: RegExp) {
   return [...model.about, ...model.meta].find((item) => test.test(item.label))?.value || "";
 }
 
+const MONTHS: [RegExp, string, string][] = [
+  [/january|gennaio/i, "Jan", "Gen"],
+  [/february|febbraio/i, "Feb", "Feb"],
+  [/march|marzo/i, "Mar", "Mar"],
+  [/april|aprile/i, "Apr", "Apr"],
+  [/\bmay\b|maggio/i, "May", "Mag"],
+  [/june|giugno/i, "Jun", "Giu"],
+  [/july|luglio/i, "Jul", "Lug"],
+  [/august|agosto/i, "Aug", "Ago"],
+  [/september|settembre/i, "Sep", "Set"],
+  [/october|ottobre/i, "Oct", "Ott"],
+  [/november|novembre/i, "Nov", "Nov"],
+  [/december|dicembre/i, "Dec", "Dic"],
+];
+
+function compactSeason(value: string, it: boolean) {
+  if (/year[- ]round|all year|tutto l['’]anno/i.test(value)) return it ? "Tutto l'anno" : "Year-round";
+  const found = MONTHS.flatMap(([test, en, ita]) => {
+    const match = value.match(test);
+    return match?.index == null ? [] : [{ index: match.index, label: it ? ita : en }];
+  }).sort((a, b) => a.index - b.index);
+  if (found.length >= 2) return `${found[0].label} – ${found[found.length - 1].label}`;
+  if (found.length === 1) return found[0].label;
+  return "";
+}
+
+function compactPrice(value: string | undefined) {
+  if (!value) return "";
+  const match = value.replace(/\s+/g, " ").match(/(?:from|da)?\s*€\s*[\d.\s]+(?:,\d+)?|€\s*[\d.,]+|[\d.,]+\s*€/i);
+  if (!match) return "";
+  const amount = match[0].replace(/\s+/g, " ").trim();
+  return /^(from|da)\b/i.test(value.trim()) || /^(from|da)\b/i.test(amount) ? amount : amount;
+}
+
+function compactDuration(value: string) {
+  return value.split(/,\s+|·/)[0]?.trim() || value;
+}
+
+function barLead(model: DetailModel, copy: ReturnType<typeof detailCopy>) {
+  const season = compactSeason(fact(model, /season|stagion|when|quando/i), model.it);
+  if (season) return season;
+  const price = compactPrice(model.priceLine);
+  if (price) return price;
+  const duration = fact(model, /durat|hour|ore/i);
+  if (duration) return compactDuration(duration);
+  const when = compactDuration(fact(model, /season|stagion|when|quando/i));
+  if (when && when.length <= 22) return when;
+  return copy.request;
+}
+
 function MobileDetail({
   model,
   booking,
@@ -69,7 +119,7 @@ function MobileDetail({
   const duration = fact(model, /durat|hour|ore/i);
   const group = fact(model, /group|guest|people|partecip|ospit/i);
   const languages = fact(model, /lang|lingu/i);
-  const season = fact(model, /season|stagion|when|quando/i) || model.priceLine || duration;
+  const leadLine = barLead(model, copy);
   const unsuitable = model.know.filter((line) => /not suitable|non adatto|pregnant|incinta|under 1[0-8]|sotto i/i.test(line));
   const important = [...model.know.filter((line) => !unsuitable.includes(line)), ...model.bring];
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
@@ -236,11 +286,10 @@ function MobileDetail({
       {mounted ? createPortal(
         <div className="ed-m-bar">
           <div>
-            <small>{copy.tailored}</small>
-            <b>{season || copy.request}</b>
-            <i>{copy.flexCancel}</i>
+            <b>{leadLine}</b>
+            <small>{copy.barSub}</small>
           </div>
-          <button type="button" onClick={scrollToBook}>{copy.check}</button>
+          <button type="button" onClick={scrollToBook}>{copy.barCheck}</button>
         </div>,
         document.body,
       ) : null}

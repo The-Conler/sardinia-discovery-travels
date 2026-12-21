@@ -74,11 +74,10 @@ export default function BoatToursPage() {
 
   return (
     <>
+      <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main className="boat-page">
-            <SiteHeader />
-
             <section className="boat-hero-wrap" aria-label={it ? "Tour in barca" : "Boat tours"}>
               <h1 className="sr-only">{it ? "Tour in barca" : "Boat tours"}</h1>
               <div className="boat-hero">

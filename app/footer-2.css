@@ -22,7 +22,7 @@
   position: relative;
   z-index: 1;
   overflow-x: clip;
-  overflow-y: visible;
+  overflow-y: clip;
   background: transparent;
   color: #fff;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
@@ -257,4 +257,4 @@
   #smooth-content > [data-footer-2] { zoom: 1; }
   [data-footer-2] .pin-spacer { zoom: 1; }
 }
-[data-footer-2].site-footer { overflow: visible; overflow-x: clip; background: transparent; }
+[data-footer-2].site-footer { overflow: clip; background: transparent; }

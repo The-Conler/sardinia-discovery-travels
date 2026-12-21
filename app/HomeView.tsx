@@ -611,17 +611,6 @@ export function HomeView() {
 
   return (
     <>
-    <div id="smooth-wrapper">
-      <div id="smooth-content">
-        <main
-          className={`site-shell ${isMenuOpen ? "menu-open" : ""} ${
-            isScrolled ? "is-scrolled" : "is-top"
-          }`}
-        >
-          <section className="hero-section">
-        <StockMark src="/opening-picture.png" corner="right" />
-        <div className="hero-vignette" />
-
         <header
           className={`travel-header ${isScrolled ? "is-scrolled" : "is-top"}`}
           onMouseEnter={cancelClose}
@@ -986,6 +975,17 @@ export function HomeView() {
           </aside>
         </div>
         , document.body)}
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main
+          className={`site-shell ${isMenuOpen ? "menu-open" : ""} ${
+            isScrolled ? "is-scrolled" : "is-top"
+          }`}
+        >
+          <section className="hero-section">
+        <StockMark src="/opening-picture.png" corner="right" />
+        <div className="hero-vignette" />
+
 
         <div className="hero-content">
           <p className="hero-eyebrow">{selectedLanguage.code === "it" ? "La Sardegna, pensata per te" : "Sardinia, designed for you"}</p>

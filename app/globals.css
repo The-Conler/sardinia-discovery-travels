@@ -190,10 +190,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   min-height: calc(100 * var(--vh));
   margin: 0;
   background: var(--background);
@@ -3472,9 +3474,13 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   .travel-header::after,
   .travel-header.is-top::after { display: none; }
   .travel-header,
+  .travel-header.is-top,
   .travel-header.is-scrolled {
-    top: max(14px, env(safe-area-inset-top));
+    top: 0;
+    transform: translate(-50%, 0);
     width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: none;
   }
 
   .nav-pill,

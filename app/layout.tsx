@@ -135,7 +135,7 @@ var smoother = document.getElementById('smooth-wrapper') && smoothContent
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
       smooth: 1.2,
-      smoothTouch: 0.1,
+      smoothTouch: 0,
       effects: true
     })
   : null;

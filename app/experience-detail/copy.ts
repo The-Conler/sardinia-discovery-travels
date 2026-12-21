@@ -94,6 +94,8 @@ export function detailCopy(it: boolean) {
     request: it ? "Richiedi disponibilità" : "Request availability",
     requestLead: it ? "Dicci la data e ti confermiamo i posti." : "Tell us the date and we will confirm the places.",
     check: it ? "Verifica disponibilità →" : "Check availability →",
+    barCheck: it ? "Disponibilità →" : "Check availability →",
+    barSub: it ? "Su misura · Cancell. flessibile" : "Tailored quote · Free cancel",
     basket: it ? "Aggiungi al basket del viaggio" : "Add to my trip basket",
     basketOn: it ? "Nel basket del viaggio" : "In my trip basket",
     trust: it
