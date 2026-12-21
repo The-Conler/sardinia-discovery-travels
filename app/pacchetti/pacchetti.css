@@ -1310,8 +1310,8 @@ body:has(.pk-detail) { background: #161412; }
 @media (max-width: 860px) {
   body:has(.pk-page) .travel-header.is-scrolled { top: 0; width: 100%; transform: translate(-50%, 0); }
   body:has(.pk-page) .travel-header.is-scrolled .nav-pill {
-    border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0;
-    background: rgba(22, 20, 19, 0.92); backdrop-filter: blur(18px);
+    border: 0; border-bottom: 0; border-radius: 0;
+    background: #000; backdrop-filter: none;
   }
   .pk-deals, .pk-grid, .pk-lists, .pk-tiles { grid-template-columns: 1fr; }
   .pk-why { grid-template-columns: 1fr 1fr; }

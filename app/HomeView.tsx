@@ -14,6 +14,7 @@ import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
+import { syncHeaderChrome } from "./headerChrome";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import "./plan-your-trip/plan.css";
 
@@ -213,7 +214,9 @@ export function HomeView() {
     window.scrollTo({ top: 0, left: 0 });
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 120);
+      const scrolled = window.scrollY > 120;
+      setIsScrolled(scrolled);
+      syncHeaderChrome(scrolled);
       setActiveDropdown(null);
     };
 

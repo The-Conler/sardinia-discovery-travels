@@ -967,7 +967,7 @@
 }
 @media (max-width:860px){
   body:has(.north-page) .travel-header.is-scrolled{top:0;width:100%;transform:translate(-50%,0)}
-  body:has(.north-page) .travel-header.is-scrolled .nav-pill{border:0;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0;background:rgba(22,20,19,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  body:has(.north-page) .travel-header.is-scrolled .nav-pill{border:0;border-bottom:0;border-radius:0;background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 /* Hover flicker fix. The card itself used to lift with a transform, which

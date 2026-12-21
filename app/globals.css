@@ -5928,6 +5928,59 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   }
 }
 
+/* Phones: compact header controls, and the scrolled bar paints the safe area black. */
+@media (max-width: 768px) {
+  html[data-header-scrolled] {
+    background: #000;
+  }
+
+  .travel-header.is-scrolled {
+    background: #000;
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .travel-header .nav-pill,
+  .travel-header.is-top .nav-pill,
+  .travel-header.is-scrolled .nav-pill {
+    align-items: center;
+    min-height: 0;
+    padding: 8px 16px;
+  }
+
+  .travel-header.is-scrolled .nav-pill {
+    background: #000;
+    border-bottom: 0;
+  }
+
+  .travel-header .brand-mark,
+  .travel-header.is-scrolled .brand-mark,
+  .travel-header .brand-mark img,
+  .travel-header.is-scrolled .brand-mark img {
+    width: 36px;
+    height: 36px;
+    max-height: 36px;
+  }
+
+  .travel-header .nav-actions,
+  .travel-header.is-scrolled .nav-actions {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .travel-header .language-button,
+  .travel-header.is-scrolled .language-button,
+  .travel-header .menu-trigger,
+  .travel-header.is-scrolled .menu-trigger {
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    gap: 6px;
+  }
+}
+
 /* ==========================================================================
    Audit fixes (22 Oct 2026)
    ========================================================================== */
