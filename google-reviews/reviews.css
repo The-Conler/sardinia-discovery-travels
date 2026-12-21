@@ -128,3 +128,54 @@ section { padding-bottom: 2rem; }
   .quote { display: block; }
   .photo { top: 0; height: 100%; }
 }
+
+.review-open,
+.review-close { display: none; }
+
+@media (max-width: 768px) {
+  .review-open {
+    display: inline-flex;
+    position: absolute;
+    z-index: 5;
+    left: 16px;
+    bottom: 16px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b1a18;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .quote { bottom: 62px; }
+  .card.is-open .panel {
+    inset: 0;
+    max-height: none;
+    padding: 52px 18px 18px;
+    overflow-y: auto;
+    border-radius: inherit;
+    transform: none;
+  }
+  .card.is-open .quote,
+  .card.is-open .review-open,
+  .card.is-open .badge { opacity: 0; pointer-events: none; }
+  .review-close {
+    display: grid;
+    position: absolute;
+    z-index: 6;
+    top: 12px;
+    right: 12px;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f0ea;
+    color: #1b1a18;
+    font-size: 22px;
+    line-height: 1;
+  }
+}
