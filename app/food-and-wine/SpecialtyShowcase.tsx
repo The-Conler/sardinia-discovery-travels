@@ -56,6 +56,53 @@ function layoutTrack(stage: HTMLDivElement | null, track: HTMLDivElement | null,
   });
 }
 
+function CardReveal({
+  it,
+  index,
+  onClose,
+}: {
+  it: boolean;
+  index: number;
+  onClose: () => void;
+}) {
+  const spec = SPECIALTIES[index];
+  return (
+    <div
+      className="fw-spec-reveal"
+      role="button"
+      tabIndex={0}
+      onClick={(event) => {
+        event.stopPropagation();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter" || event.key === " " || event.key === "Escape") {
+          event.preventDefault();
+          onClose();
+        }
+      }}
+    >
+      <span className="fw-spec-grain" aria-hidden="true" />
+      <button
+        type="button"
+        className="fw-spec-close"
+        aria-label={it ? "Chiudi" : "Close"}
+        onClick={(event) => {
+          event.stopPropagation();
+          onClose();
+        }}
+      >
+        ×
+      </button>
+      <div className="fw-spec-reveal-copy">
+        <p className="fw-show-type">{it ? spec.type.it : spec.type.en}</p>
+        <h2>{spec.title}</h2>
+        <p>{it ? spec.text.it : spec.text.en}</p>
+      </div>
+    </div>
+  );
+}
+
 export function SpecialtyShowcase({ it }: { it: boolean }) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
@@ -64,12 +111,15 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
   const triggerRef = useRef<Trigger | null>(null);
   const [progress, setProgress] = useState(0);
   const [desktop, setDesktop] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
   const active = clamp(Math.round(progress * (COUNT - 1)), 0, COUNT - 1);
-  const item = SPECIALTIES[active];
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 769px)");
-    const sync = () => setDesktop(mq.matches);
+    const sync = () => {
+      setDesktop(mq.matches);
+      setOpen(null);
+    };
     sync();
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
@@ -138,10 +188,6 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
 
   const focusItem = (index: number) => {
     const next = clamp(index, 0, COUNT - 1);
-    if (!desktop) {
-      document.getElementById(`fw-spec-${next}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
     const trigger = triggerRef.current;
     if (!trigger) return;
     const target = trigger.start + (next / (COUNT - 1)) * (trigger.end - trigger.start);
@@ -150,24 +196,39 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
     else window.scrollTo({ top: target, behavior: "smooth" });
   };
 
+  const toggle = (index: number) => {
+    setOpen((current) => {
+      if (current === index) return null;
+      if (desktop) focusItem(index);
+      return index;
+    });
+  };
+
   useEffect(() => {
     if (!desktop) return;
     const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && open !== null) {
+        event.preventDefault();
+        setOpen(null);
+        return;
+      }
       const pin = pinRef.current;
       if (!pin) return;
       const rect = pin.getBoundingClientRect();
       if (rect.bottom < 80 || rect.top > window.innerHeight - 80) return;
       if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         event.preventDefault();
+        setOpen(null);
         focusItem(active + 1);
       } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
         event.preventDefault();
+        setOpen(null);
         focusItem(active - 1);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [desktop, active]);
+  }, [desktop, active, open]);
 
   useEffect(() => {
     if (!desktop) return;
@@ -177,23 +238,29 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
   return (
     <section
       ref={sectionRef}
-      className={`fw-show${desktop ? " is-desktop" : " is-mobile"}`}
+      className={`fw-show${desktop ? " is-desktop" : " is-mobile"}${open !== null ? " is-open" : ""}`}
       aria-label={it ? "Specialità sarde" : "Sardinian specialties"}
     >
       <div className="fw-show-pin" ref={pinRef}>
         <div className="fw-show-stage" ref={stageRef}>
           <div className="fw-show-track" ref={trackRef}>
             {SPECIALTIES.map((spec, index) => (
-              <button
+              <div
                 key={spec.title}
-                type="button"
-                className={`fw-spec-tile${index === active ? " is-active" : ""}`}
-                onClick={() => focusItem(index)}
-                aria-label={`${index + 1} — ${COUNT}: ${spec.title}`}
-                aria-current={index === active ? "true" : undefined}
+                className={`fw-spec-tile${index === active ? " is-active" : ""}${open === index ? " is-open" : ""}`}
               >
-                <img src={spec.image} alt={spec.title} decoding="async" />
-              </button>
+                <button
+                  type="button"
+                  className="fw-spec-hit"
+                  onClick={() => toggle(index)}
+                  aria-expanded={open === index}
+                  aria-label={`${index + 1} — ${COUNT}: ${spec.title}`}
+                  aria-current={index === active ? "true" : undefined}
+                >
+                  <img src={spec.image} alt="" decoding="async" />
+                </button>
+                {desktop && open === index ? <CardReveal it={it} index={index} onClose={() => setOpen(null)} /> : null}
+              </div>
             ))}
           </div>
           <span className="fw-show-cross" aria-hidden="true">+</span>
@@ -204,24 +271,24 @@ export function SpecialtyShowcase({ it }: { it: boolean }) {
             <span className="fw-show-total">— {COUNT}</span>
           </p>
         </div>
-        <div className="fw-show-copy">
-          <p className="fw-show-type">{it ? item.type.it : item.type.en}</p>
-          <h2>{item.title}</h2>
-          <p>{it ? item.text.it : item.text.en}</p>
-        </div>
       </div>
 
       <div className="fw-show-list">
         {SPECIALTIES.map((spec, index) => (
-          <article className="fw-spec-card" id={`fw-spec-${index}`} key={spec.title}>
+          <article className={`fw-spec-card${open === index ? " is-open" : ""}`} id={`fw-spec-${index}`} key={spec.title}>
             <div className="fw-spec-photo">
-              <img src={spec.image} alt={spec.title} decoding="async" />
-              <span className="fw-show-cross" aria-hidden="true">+</span>
+              <button
+                type="button"
+                className="fw-spec-hit"
+                onClick={() => toggle(index)}
+                aria-expanded={open === index}
+                aria-label={`${index + 1} — ${COUNT}: ${spec.title}`}
+              >
+                <img src={spec.image} alt="" decoding="async" />
+              </button>
+              {!desktop && open === index ? <CardReveal it={it} index={index} onClose={() => setOpen(null)} /> : <span className="fw-show-cross" aria-hidden="true">+</span>}
             </div>
             <p className="fw-show-count">{index + 1} — {COUNT}</p>
-            <p className="fw-show-type">{it ? spec.type.it : spec.type.en}</p>
-            <h2>{spec.title}</h2>
-            <p>{it ? spec.text.it : spec.text.en}</p>
           </article>
         ))}
       </div>
