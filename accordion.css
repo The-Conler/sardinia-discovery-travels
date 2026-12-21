@@ -6,16 +6,35 @@
   --acc-ease: linear(0, 0.163 5%, 0.387 10%, 0.564 15%, 0.692 20%, 0.783 25%, 0.847 30%, 0.892 35%, 0.924 40%, 0.946 45%, 0.962 50%, 0.973 55%, 0.981 60%, 0.987 65%, 0.991 70%, 0.993 75%, 0.995 80%, 0.997 85%, 0.998 90%, 0.999 95%, 1);
 }
 
-.acc { overflow: hidden; }
+.acc { position: relative; overflow: hidden; }
+
+.acc-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+label.acc-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
 
 .acc-q {
+  padding-bottom: 16px;
   transition: padding-bottom var(--acc-dur) var(--acc-ease);
 }
 
 .acc.is-open > .acc-q,
 .acc.is-open > .acc-pad,
 .acc:has(.acc-toggle:checked) > .acc-q {
-  padding-bottom: calc(8 * var(--pu, 1px));
+  padding-bottom: 8px;
 }
 
 .acc-a {
@@ -52,6 +71,30 @@
   transition: transform var(--acc-dur) var(--acc-ease);
 }
 
+.acc-icon.is-plus {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.acc-icon.is-plus::before,
+.acc-icon.is-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+.acc-icon.is-plus::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
 .acc.is-open .acc-icon.is-plus,
 .acc:has(.acc-toggle:checked) .acc-icon.is-plus {
   transform: rotate(-45deg);
@@ -66,17 +109,20 @@
   transform: rotate(180deg);
 }
 
-.acc-q:focus-visible {
-  outline: 2px solid #e4d6b7;
+.acc-q:focus-visible,
+.acc-toggle:focus-visible + .acc-q {
+  outline: 2px solid #11b6bb;
   outline-offset: 3px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .acc:not(.is-open) > .acc-q:hover .acc-icon.is-plus {
-    transform: rotate(18deg);
+  .acc:not(.is-open) > .acc-q:hover .acc-icon.is-plus,
+  .acc:not(:has(.acc-toggle:checked)) > .acc-q:hover .acc-icon.is-plus {
+    transform: rotate(90deg);
   }
-  .acc.is-open > .acc-q:hover .acc-icon.is-plus {
-    transform: rotate(-58deg);
+  .acc.is-open > .acc-q:hover .acc-icon.is-plus,
+  .acc:has(.acc-toggle:checked) > .acc-q:hover .acc-icon.is-plus {
+    transform: rotate(-45deg);
   }
   .acc:not(.is-open) > .acc-q:hover .acc-icon.is-chev,
   .acc:not(.is-open) .acc-hit:hover .acc-icon.is-chev {
