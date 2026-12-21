@@ -1,9 +1,36 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
 import { CARS, GROUPS, type Car, type CarGroup } from "./cars";
+
+const FAV_KEY = "sdt-experience-favourites";
+const SAVE_KEY = "sdt-rent-saved";
+
+function writeIds(key: string, ids: string[]) {
+  try { window.localStorage.setItem(key, JSON.stringify(ids)); } catch { /* ignore quota */ }
+  window.dispatchEvent(new Event("sdt-rent-saved"));
+}
+
+function subscribeIds(onStoreChange: () => void) {
+  window.addEventListener("storage", onStoreChange);
+  window.addEventListener("sdt-rent-saved", onStoreChange);
+  return () => {
+    window.removeEventListener("storage", onStoreChange);
+    window.removeEventListener("sdt-rent-saved", onStoreChange);
+  };
+}
+
+function useStoredIds(key: string) {
+  const raw = useSyncExternalStore(subscribeIds, () => window.localStorage.getItem(key) || "[]", () => "[]");
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 function Icon({ children }: { children: ReactNode }) {
   return (
@@ -33,16 +60,6 @@ function GearIcon() {
   );
 }
 
-function GaugeIcon() {
-  return (
-    <Icon>
-      <path d="M5.2 16.5a8 8 0 1 1 13.6 0" />
-      <path d="M12 13.2 15.4 9" />
-      <circle cx="12" cy="13.4" r="1.1" />
-    </Icon>
-  );
-}
-
 function PeopleIcon() {
   return (
     <Icon>
@@ -54,49 +71,18 @@ function PeopleIcon() {
   );
 }
 
-function DoorIcon() {
+function HeartIcon() {
   return (
     <Icon>
-      <path d="M6 4.5h9.5A1.5 1.5 0 0 1 17 6v13.5H6z" />
-      <path d="M17 8.5h2.2v8.2H17" />
-      <circle cx="13.4" cy="12.2" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
     </Icon>
   );
 }
 
-function EngineIcon() {
+function BookmarkIcon() {
   return (
     <Icon>
-      <path d="M8 8.5h7.5v8H8z" />
-      <path d="M8 11H5.5v3H8M15.5 10.2H18v4.2h-2.5M10.2 8.5V6.4h3.2V8.5M11 16.5v1.8h2.4" />
-    </Icon>
-  );
-}
-
-function DriveIcon() {
-  return (
-    <Icon>
-      <circle cx="7" cy="12" r="2.4" />
-      <circle cx="17" cy="12" r="2.4" />
-      <path d="M9.4 12h5.2M12 9.2v5.6" />
-    </Icon>
-  );
-}
-
-function BagIcon() {
-  return (
-    <Icon>
-      <path d="M7 9h10v10.2H7z" />
-      <path d="M9.2 9V7.4A2.8 2.8 0 0 1 12 4.6 2.8 2.8 0 0 1 14.8 7.4V9" />
-    </Icon>
-  );
-}
-
-function FuelIcon() {
-  return (
-    <Icon>
-      <path d="M6.5 19.2V6.4A1.6 1.6 0 0 1 8.1 4.8h5.2A1.6 1.6 0 0 1 14.9 6.4v12.8" />
-      <path d="M6.5 19.2h8.4M14.9 9.2h2.2l1.6 1.8v5.4a1.4 1.4 0 0 0 2.8 0V10" />
+      <path d="M6 4h12v17l-6-4-6 4z" />
     </Icon>
   );
 }
@@ -107,51 +93,11 @@ function shortGear(car: Car, it: boolean) {
   return it ? "Manuale" : "Manual";
 }
 
-function fuelLabel(car: Car, it: boolean) {
-  const engine = (it ? car.engineIt : car.engine) || "";
-  if (/diesel/i.test(engine)) return it ? "Diesel" : "Diesel";
-  if (/petrol|benzina/i.test(engine)) return it ? "Benzina" : "Petrol";
-  return "";
-}
-
-function barRight(car: Car, it: boolean) {
-  if (car.maxSpeed) return { icon: <GaugeIcon />, text: car.maxSpeed };
-  if (car.luggage) return { icon: <BagIcon />, text: it ? car.luggageIt! : car.luggage };
-  const fuel = fuelLabel(car, it);
-  if (fuel) return { icon: <FuelIcon />, text: fuel };
-  return { icon: <GaugeIcon />, text: it ? "Su richiesta" : "On request" };
-}
-
-function specRows(car: Car, it: boolean) {
-  const engine = car.engine ? (it ? car.engineIt! : car.engine) : "";
-  const drive = car.drive ? (it ? car.driveIt! : car.drive) : "";
-  const luggage = car.luggage ? (it ? car.luggageIt! : car.luggage) : "";
-  const gear = it ? car.equipmentIt : car.equipment;
-  const third = engine || luggage || gear || (it ? car.transmissionIt : car.transmission);
-  const fourth = drive || (third === luggage ? gear : luggage) || gear || (it ? car.transmissionIt : car.transmission);
-  return [
-    { icon: <PeopleIcon />, text: it ? car.passengersIt : car.passengers },
-    { icon: <DoorIcon />, text: it ? car.doorsIt : car.doors },
-    { icon: engine ? <EngineIcon /> : luggage && third === luggage ? <BagIcon /> : <EngineIcon />, text: third },
-    { icon: drive ? <DriveIcon /> : fourth === luggage ? <BagIcon /> : fourth === gear ? <EngineIcon /> : <GearIcon />, text: fourth },
-  ];
-}
-
-function extraRows(car: Car, it: boolean, used: string[]) {
-  const rows = [
-    car.luggage ? (it ? car.luggageIt! : car.luggage) : "",
-    car.equipment ? (it ? car.equipmentIt! : car.equipment) : "",
-    car.dimensions ? `${it ? "Dimensioni" : "Dimensions"} ${car.dimensions}` : "",
-    car.engine && used.includes(it ? car.engineIt! : car.engine) ? "" : car.engine ? (it ? car.engineIt! : car.engine) : "",
-    car.drive && used.includes(it ? car.driveIt! : car.drive) ? "" : car.drive ? (it ? car.driveIt! : car.drive) : "",
-    `${it ? "Cambio" : "Gearbox"}: ${it ? car.transmissionIt : car.transmission}`,
-  ];
-  return rows.filter((row) => row && !used.includes(row));
-}
-
 export function RentView() {
   const it = useSiteLang() === "it";
   const [filter, setFilter] = useState<CarGroup | "all">("all");
+  const favs = useStoredIds(FAV_KEY);
+  const saved = useStoredIds(SAVE_KEY);
   const groups = useMemo(
     () => GROUPS.filter((group) => filter === "all" || group.id === filter),
     [filter],
@@ -159,6 +105,11 @@ export function RentView() {
 
   const jump = (id: CarGroup | "all") => {
     setFilter(id);
+  };
+
+  const toggle = (key: string, id: string, current: string[]) => {
+    const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+    writeIds(key, next);
   };
 
   useEffect(() => {
@@ -218,19 +169,41 @@ export function RentView() {
               <div className="rc-grid">
                 {cars.map((car) => {
                   const name = it ? car.nameIt : car.name;
-                  const rows = specRows(car, it);
-                  const extras = extraRows(car, it, rows.map((row) => row.text));
-                  const right = barRight(car, it);
+                  const favId = `car:${car.id}`;
+                  const loved = favs.includes(favId);
+                  const marked = saved.includes(car.id);
                   return (
                     <article className="rc-card" key={car.id}>
-                      <div className="rc-studio">
+                      <div className="rc-photo">
                         <img src={car.image} alt={name} decoding="async" />
                       </div>
                       <div className="rc-body">
-                        <p className="rc-badge">
-                          <CarIcon />
-                          <span>{it ? car.bodyIt : car.body}</span>
-                        </p>
+                        <div className="rc-top">
+                          <p className="rc-badge">
+                            <CarIcon />
+                            <span>{it ? car.bodyIt : car.body}</span>
+                          </p>
+                          <span className="rc-actions">
+                            <button
+                              type="button"
+                              className="rc-plain"
+                              aria-pressed={loved}
+                              aria-label={loved ? (it ? `Rimuovi ${name} dai preferiti` : `Remove ${name} from favourites`) : (it ? `Aggiungi ${name} ai preferiti` : `Save ${name}`)}
+                              onClick={() => toggle(FAV_KEY, favId, favs)}
+                            >
+                              <HeartIcon />
+                            </button>
+                            <button
+                              type="button"
+                              className="rc-plain"
+                              aria-pressed={marked}
+                              aria-label={marked ? (it ? `Rimuovi ${name} dai salvati` : `Remove ${name} from saved cars`) : (it ? `Salva ${name}` : `Save ${name} for later`)}
+                              onClick={() => toggle(SAVE_KEY, car.id, saved)}
+                            >
+                              <BookmarkIcon />
+                            </button>
+                          </span>
+                        </div>
                         <h3>{name}</h3>
                         <p className="rc-blurb">{it ? car.blurbIt : car.blurb}</p>
                         <div className="rc-bar">
@@ -239,28 +212,10 @@ export function RentView() {
                             {shortGear(car, it)}
                           </span>
                           <span>
-                            {right.icon}
-                            {right.text}
+                            <PeopleIcon />
+                            {it ? car.passengersIt : car.passengers}
                           </span>
                         </div>
-                        <ul className="rc-specs">
-                          {rows.map((row) => (
-                            <li key={row.text}>
-                              {row.icon}
-                              <span>{row.text}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        {extras.length ? (
-                          <details className="rc-more">
-                            <summary>{it ? "Altri dettagli" : "More details"}</summary>
-                            <ul>
-                              {extras.map((row) => (
-                                <li key={row}>{row}</li>
-                              ))}
-                            </ul>
-                          </details>
-                        ) : null}
                         <a className="rc-foot" href={`/plan-your-trip?car=${encodeURIComponent(car.name)}`}>
                           <span>{it ? "Richiedi questa auto" : "Request this car"}</span>
                           <span className="rc-go" aria-hidden="true">↗</span>
