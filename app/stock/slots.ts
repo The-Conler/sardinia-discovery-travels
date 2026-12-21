@@ -200,6 +200,7 @@ const CLIENT_PHOTOS = new Set([
   "/shepherd-experiences/nelca-picnic-2.webp",
   "/shepherd-experiences/nelca-lunch.webp",
   "/escursioni/railway-trekking.webp",
+  "/footer/closing-coast.webp",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {

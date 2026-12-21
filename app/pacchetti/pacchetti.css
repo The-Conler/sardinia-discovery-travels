@@ -1756,7 +1756,7 @@ body:has(.pk-detail) { background: #161412; }
 }
 @media (max-width: 1023.98px) {
   .pk-slidehero-media { transform: none; transition: none; }
-  .pk-slidehero { height: auto; max-height: none; min-height: 100svh; overflow: visible; }
+  .pk-slidehero { height: auto; max-height: none; min-height: calc(100 * var(--svh)); overflow: visible; }
   .pk-slidehero-ui { display: flex; flex-direction: column; height: auto; padding: 140px 16px 16px; min-width: 0; gap: 18px; }
   .pk-slidehero-title { font-size: clamp(32px, 8.4vw, 44px); max-width: 10em; }
   .pk-slidehero-kicker { font-size: 11px; }

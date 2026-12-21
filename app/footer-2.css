@@ -38,7 +38,7 @@
   position: sticky;
   top: 0;
   z-index: 0;
-  height: 100svh;
+  height: calc(100 * var(--svh, 1svh));
   overflow: hidden;
   color: var(--text-1);
   background: var(--surface-1);
@@ -134,6 +134,9 @@
   [data-footer-2] .cta:active { scale: .97; }
 }
 [data-footer-2] .scene.is-lit .film { opacity: 1; }
+@media (max-width: 767px) {
+  [data-footer-2] .film { opacity: 1; }
+}
 [data-footer-2] .scene.is-lit .shade { opacity: .25; }
 [data-footer-2] .scene.is-lit .callout h2 { color: #fff; }
 [data-footer-2] .scene.is-lit .cta .pill { background: #fff; color: #0f0f0f; }

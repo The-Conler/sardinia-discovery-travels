@@ -51,9 +51,10 @@
    full-height hero is cropped. dvh is the visible screen. Desktop keeps vh. */
 @media (max-width: 1023.98px) {
   :root {
-    --vh: 1dvh;
-    --svh: 1svh;
-    --dvh: 1dvh;
+    /* Frozen to the first viewport height. Live dvh/svh change when the iOS URL bar moves. */
+    --vh: var(--ivh, 1svh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1svh);
   }
 }
 
@@ -192,6 +193,9 @@ html {
   scroll-behavior: smooth;
   overflow-x: clip;
 }
+@media (max-width: 1023px), (pointer: coarse) {
+  html { scroll-behavior: auto; }
+}
 
 body {
   overflow-x: clip;
@@ -236,7 +240,7 @@ button {
 
 .site-shell {
   min-height: calc(140 * var(--vh));
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #1f1d1c;
 }
 
@@ -4546,7 +4550,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 @media (max-width: 1023.98px) {
   :root { --reviews-overlap: 0px; }
   #featured-journeys {
-    min-height: 88svh;
+    min-height: calc(88 * var(--svh));
     margin-top: 0;
     border-radius: 0;
   }

@@ -123,6 +123,34 @@ function MobileDetail({
   const unsuitable = model.know.filter((line) => /not suitable|non adatto|pregnant|incinta|under 1[0-8]|sotto i/i.test(line));
   const important = [...model.know.filter((line) => !unsuitable.includes(line)), ...model.bring];
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+  const [barAway, setBarAway] = useState(false);
+  useEffect(() => {
+    if (!mounted) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const footer = document.getElementById("main-footer");
+      if (!footer) return;
+      const top = footer.getBoundingClientRect().top;
+      const view = window.innerHeight;
+      setBarAway((away) => {
+        if (!away && top < view * 0.62) return true;
+        if (away && top > view * 0.78) return false;
+        return away;
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [mounted]);
   const thumbs = photos.slice(1, 3);
   const scrollToBook = () => {
     const el = document.getElementById("ed-m-book");
@@ -284,7 +312,7 @@ function MobileDetail({
       </div>
 
       {mounted ? createPortal(
-        <div className="ed-m-bar">
+        <div className={`ed-m-bar${barAway ? " is-away" : ""}`} aria-hidden={barAway} inert={barAway || undefined}>
           <div>
             <b>{leadLine}</b>
             <small>{copy.barSub}</small>

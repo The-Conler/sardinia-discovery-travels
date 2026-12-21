@@ -5,7 +5,7 @@ import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
 import "./footer-2.css";
 
-const FILM = "https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85";
+const FILM = "/footer/closing-coast.webp";
 
 type GsapWindow = Window & {
   gsap?: {
@@ -158,7 +158,13 @@ export function SiteFooter() {
         onEnter: () => { panel.dataset.arrive = "done"; },
       }));
 
-      const onResize = () => { place(); ScrollTrigger.refresh(); };
+      let lastWidth = window.innerWidth;
+      const onResize = () => {
+        if (window.innerWidth === lastWidth && window.matchMedia("(pointer: coarse)").matches) return;
+        lastWidth = window.innerWidth;
+        place();
+        ScrollTrigger.refresh();
+      };
       window.addEventListener("resize", onResize);
       ScrollTrigger.refresh();
       cleanups.push(() => {

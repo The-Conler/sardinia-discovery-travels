@@ -355,11 +355,11 @@
 }
 
 @media (max-width: 1023.98px) {
-  .fw-hero { height: auto; min-height: 100svh; }
+  .fw-hero { height: auto; min-height: calc(100 * var(--svh)); }
   .fw-hero .stock-label { top: 136px; right: auto; left: 16px; font-size: 12px; }
   .fw-hero-copy { left: 20px; right: 20px; bottom: 36px; max-width: none; }
   .fw-hero h1 { font-size: clamp(40px, 11vw, 56px); }
-  .fw-page .fw-open.sx-hero { min-height: 100svh; height: auto; max-height: none; padding: 132px 20px 48px; }
+  .fw-page .fw-open.sx-hero { min-height: calc(100 * var(--svh)); height: auto; max-height: none; padding: 132px 20px 48px; }
   .fw-page .fw-open h1 { font-size: clamp(36px, 9.2vw, 56px); }
   .fw-page .fw-open p { font-size: 16px; }
   .fw-page .fw-search .boat-book { width: calc(100% - 32px); }
