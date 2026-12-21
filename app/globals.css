@@ -1418,7 +1418,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .services-panel .experience-card {
   flex: 0 0 auto;
-  width: min(460px, calc((100 * var(--vw) - 96px) / 2));
+  width: min(460px, calc((100 * var(--vw) - 96px) / 3));
   min-width: 0;
   max-width: 460px;
   height: auto;

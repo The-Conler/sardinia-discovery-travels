@@ -28,6 +28,7 @@ const EXPERIENCES: Row[] = [
 const SERVICES: Row[] = [
   { en: "Hotel", it: "Hotel", href: "/hotels", image: "/experiences/hotel.png" },
   { en: "Private transfer", it: "Trasferimento privato", href: "/private-transfers", image: "/explore/private-transfer.png" },
+  { en: "Rent a car", it: "Noleggio", href: "/plan-your-trip", image: "/explore/car-rental.webp" },
 ];
 
 const EXPLORE: Row[] = [
