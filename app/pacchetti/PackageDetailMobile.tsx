@@ -1,0 +1,227 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { PK } from "./copy";
+import { THEMES } from "./packages";
+import type { SamplePackage } from "./packages";
+import { useSiteLang } from "../siteLang";
+import { StockLabel } from "../stock/StockLabel";
+import { isStockPhoto, packageStock } from "../stock/slots";
+import { toggleBasket, useBasket } from "../basket/store";
+import { splitAtDistanceLine, parseDayHike } from "./hikeViz";
+
+function money(amount: number, lang: "it" | "en") {
+  const whole = Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
+  return lang === "it" ? `€${whole} / persona` : `€${whole} / person`;
+}
+
+function Icon({ name }: { name: "back" | "calendar" | "clock" | "people" | "euro" | "check" | "cross" | "basket" | "chevron" }) {
+  const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: name === "cross" ? "rgba(248,244,238,.55)" : "#11b6bb", strokeWidth: name === "basket" ? 1.55 : 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (name === "back") return <svg {...svg}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>;
+  if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
+  if (name === "clock") return <svg {...svg}><circle cx="12" cy="12" r="8" /><path d="M12 8v4.5l3 1.5" /></svg>;
+  if (name === "people") return <svg {...svg}><circle cx="9" cy="8" r="3" /><path d="M3.5 19c.6-3 2.6-4.6 5.5-4.6S14 16 14.5 19" /><circle cx="17" cy="9" r="2.2" /><path d="M16 14.6c2 .3 3.4 1.6 4 4.4" /></svg>;
+  if (name === "euro") return <svg {...svg}><path d="M17 7.5A6 6 0 1 0 17 16.5" /><path d="M4 10.5h8M4 13.5h8" /></svg>;
+  if (name === "check") return <svg {...svg}><path d="m5 12 5 5L20 7" /></svg>;
+  if (name === "cross") return <svg {...svg}><path d="m7 7 10 10M17 7 7 17" /></svg>;
+  if (name === "chevron") return <svg {...svg} width={16} height={16}><path d="m6 9 6 6 6-6" /></svg>;
+  return <svg {...svg}><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7 5 4H2" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>;
+}
+
+const DAY_PHOTOS = [
+  "/images/stock/experiences/alghero.webp",
+  "/images/stock/experiences/bosa.webp",
+  "/images/stock/experiences/castelsardo.webp",
+  "/images/stock/experiences/cagliari.webp",
+  "/images/stock/experiences/barumini.webp",
+  "/images/stock/experiences/porto-flavia.webp",
+  "/images/stock/packages/sardinia-hiking.webp",
+  "/images/stock/experiences/trekking.webp",
+];
+
+function splitDay(title: string) {
+  const parts = title.split(/\s+[–—-]\s+/);
+  const first = parts[0]?.trim() ?? "";
+  if (/^\d/.test(first) && parts.length > 1) return { date: first, heading: parts.slice(1).join(" – ") };
+  if (/^\d/.test(first)) return { date: first, heading: "" };
+  return { date: "", heading: title };
+}
+
+export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
+  const lang = useSiteLang() === "it" ? "it" : "en";
+  const it = lang === "it";
+  const t = PK[lang];
+  const copy = pkg[lang];
+  const photos = pkg.images.filter(Boolean);
+  const photo = photos[0] || packageStock(pkg.slug) || "";
+  const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
+  const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
+  const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
+  const peopleMatch = group.match(/(\d+)\s*[–-]\s*(\d+)/) || group.match(/(\d+)/);
+  const groupText = peopleMatch
+    ? `${peopleMatch[2] ? `${peopleMatch[1]}–${peopleMatch[2]}` : peopleMatch[1]} ${it ? "persone" : "people"}`
+    : "";
+  const price = pkg.priceFrom == null ? (it ? "Su richiesta" : "On request") : money(pkg.priceFrom, lang);
+  const barLead = pkg.priceFrom == null
+    ? (it ? "Su misura · su richiesta" : "Tailor-made · on request")
+    : (it ? `Da ${money(pkg.priceFrom, lang)}` : `From ${money(pkg.priceFrom, lang)}`);
+  const facts = [
+    dates.length ? { icon: "calendar" as const, label: it ? "Date" : "Dates", text: dates.join(" · ") } : null,
+    pkg.days > 0 ? { icon: "clock" as const, label: it ? "Durata" : "Duration", text: it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
+    groupText ? { icon: "people" as const, label: it ? "Gruppo" : "Group", text: groupText } : null,
+    { icon: "euro" as const, label: it ? "Prezzo da" : "Price from", text: price },
+  ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
+  const params = new URLSearchParams({ package: pkg.slug, lang });
+  if (dates[0]) params.set("when", dates[0]);
+  const requestHref = `/plan-your-trip?${params.toString()}`;
+  const basket = useBasket();
+  const basketId = `pkg:${pkg.slug}`;
+  const inBasket = basket.some((line) => line.id === basketId);
+  const [openIntro, setOpenIntro] = useState(false);
+  const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
+  const [openDay, setOpenDay] = useState(0);
+  const [barOn, setBarOn] = useState(false);
+  const [barAway, setBarAway] = useState(false);
+  const requestRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    setOpenIntro(false);
+    setTab("itinerary");
+    setOpenDay(0);
+  }, [pkg.slug]);
+
+  useEffect(() => {
+    const button = requestRef.current;
+    if (!button) return;
+    const io = new IntersectionObserver(([entry]) => setBarOn(!entry.isIntersecting), { threshold: 0.2 });
+    io.observe(button);
+    const onScroll = () => {
+      const footer = document.getElementById("main-footer");
+      if (!footer) return;
+      setBarAway(footer.getBoundingClientRect().top < window.innerHeight - 24);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [pkg.slug]);
+
+  const tabs = [
+    ["itinerary", it ? "Itinerario" : "Itinerary"],
+    ["included", it ? "Incluso" : "Included"],
+    ["info", "Info"],
+  ] as const;
+
+  const bar = barOn ? (
+    <div className={`pkd-phone-bar${barAway ? " is-away" : ""}`}>
+      <b>{barLead}</b>
+      <a href={requestHref}>{it ? "Richiedi →" : "Request →"}</a>
+    </div>
+  ) : null;
+
+  return (
+    <div className="pkd-phone">
+      <section className="pkd-phone-hero">
+        {photo ? <img src={photo} alt="" /> : null}
+        <span className="pkd-phone-shade" />
+        {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
+        <a className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"}><Icon name="back" />{t.nav}</a>
+        <div className="pkd-phone-copy">
+          {theme ? <p>{theme}</p> : null}
+          <h1>{copy.title}</h1>
+          <p className={`pkd-phone-intro${openIntro ? " is-open" : ""}`}>{copy.intro}</p>
+          <button type="button" onClick={() => setOpenIntro((open) => !open)}>
+            {openIntro ? (it ? "Mostra meno ⌃" : "Show less ⌃") : (it ? "Leggi di più ⌄" : "Read more ⌄")}
+          </button>
+        </div>
+      </section>
+
+      <ul className="pkd-phone-facts">
+        {facts.map((fact) => (
+          <li key={fact.label}>
+            <Icon name={fact.icon} />
+            <span><small>{fact.label}</small><strong>{fact.text}</strong></span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="pkd-phone-actions">
+        <a className="pkd-phone-request" href={requestHref} ref={requestRef}>{it ? "Richiedi questo viaggio →" : "Request this trip →"}</a>
+        <button type="button" className={inBasket ? "is-on" : ""} aria-pressed={inBasket} aria-label={inBasket ? (it ? "Nel basket del viaggio" : "In my trip basket") : (it ? "Aggiungi al basket del viaggio" : "Add to my trip basket")} onClick={() => toggleBasket(basketId)}>
+          <Icon name="basket" />
+        </button>
+      </div>
+
+      <div className="pkd-phone-tabs" role="tablist">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "is-on" : ""} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "itinerary" ? (
+        <ol className="pkd-phone-days">
+          {copy.days.map((day, index) => {
+            const parts = splitDay(day.title);
+            const carnival = pkg.slug === "pacchetto-carnevale" ? {
+              "3 February": "Arrival in Olbia", "3 febbraio": "Arrivo a Olbia",
+              "5 February": "Oristano & Tharros", "5 febbraio": "Oristano e Tharros",
+              "6 February": "Cabras & the Giants", "6 febbraio": "Cabras e i Giganti",
+              "8 February": "Cheese-making in Seulo", "8 febbraio": "Lavorazione del formaggio a Seulo",
+            }[parts.date] : "";
+            const heading = parts.heading || carnival || day.title;
+            const hike = parseDayHike(day.text);
+            const chunks = hike ? splitAtDistanceLine(day.text) : null;
+            const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
+            const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
+            const open = openDay === index;
+            return (
+              <li key={`${day.title}-${index}`} className={open ? "is-open" : ""}>
+                <button type="button" onClick={() => setOpenDay(open ? -1 : index)}>
+                  <span>{`${it ? "GIORNO" : "DAY"} ${index + 1}${parts.date ? ` · ${parts.date}` : ""}`}</span>
+                  <strong>{heading}</strong>
+                  <i aria-hidden="true">{open ? "⌃" : "⌄"}</i>
+                </button>
+                {open ? (
+                  <div>
+                    <p>{text}</p>
+                    <figure><img src={thumb} alt="" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      ) : null}
+
+      {tab === "included" ? (
+        <div className="pkd-phone-lists">
+          {copy.included.length ? (
+            <section>
+              <h2>{t.included}</h2>
+              <ul>{copy.included.map((item) => <li key={item}><Icon name="check" />{item}</li>)}</ul>
+            </section>
+          ) : null}
+          {copy.excluded.length ? (
+            <section>
+              <h2>{t.excluded}</h2>
+              <ul>{copy.excluded.map((item) => <li key={item} className="is-out"><Icon name="cross" />{item}</li>)}</ul>
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+
+      {tab === "info" ? (
+        <ul className="pkd-phone-info">
+          {facts.map((fact) => (
+            <li key={fact.label}><Icon name={fact.icon} /><span><small>{fact.label}</small><strong>{fact.text}</strong></span></li>
+          ))}
+        </ul>
+      ) : null}
+
+      {typeof document !== "undefined" && bar ? createPortal(bar, document.body) : null}
+    </div>
+  );
+}

@@ -10,6 +10,8 @@ import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
+import { PackageDetailMobile } from "./PackageDetailMobile";
+import "./package-detail-mobile.css";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -156,6 +158,10 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (window.matchMedia("(max-width: 768px)").matches) {
+        setTabFixed(null);
+        return;
+      }
       const slot = tabSlot.current;
       if (!slot) return;
       const header = document.querySelector(".travel-header")?.getBoundingClientRect().bottom ?? 96;
@@ -358,6 +364,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <FactTimeline items={info} />
         </section>
       )}
+      <PackageDetailMobile pkg={pkg} />
     </div>
   );
 }
