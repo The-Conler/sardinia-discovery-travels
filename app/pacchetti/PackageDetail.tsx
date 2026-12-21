@@ -73,12 +73,14 @@ function groupNote(notes: string[] | undefined) {
 }
 
 function peopleFact(note: string, lang: "it" | "en") {
+  const range = note.match(/(\d+)\s*[–-]\s*(\d+)/);
   const count = note.match(/(\d+)/);
   if (!count) return null;
   const label = /private group|gruppo privato/i.test(note)
     ? (lang === "it" ? "Gruppo privato" : "Private group")
     : (lang === "it" ? "Gruppo" : "Group");
-  return { icon: "people" as const, label, text: `${count[1]} ${lang === "it" ? "persone" : "people"}` };
+  const size = range ? `${range[1]}–${range[2]}` : count[1];
+  return { icon: "people" as const, label, text: `${size} ${lang === "it" ? "persone" : "people"}` };
 }
 
 function FactTimeline({ items }: { items: string[] }) {
@@ -122,7 +124,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     dates.length ? { icon: "calendar" as const, label: t.travelDates, text: dates.join(" · ") } : null,
     pkg.days > 0 || pkg.nights > 0 ? { icon: "moon" as const, label: t.durationLabel, text: t.nights(pkg.days, pkg.nights) } : null,
     people,
-    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, text: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` },
+    pkg.priceFrom == null ? { icon: "euro" as const, label: t.factPrice, text: t.quote } : { icon: "euro" as const, label: t.factPrice, text: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` },
   ].filter((row): row is { icon: "calendar" | "moon" | "people" | "euro"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [
@@ -255,7 +257,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </ul>
         ) : <span />}
         <div className="pkd-actions">
-          <a className="pkd-request" href={requestHref}>{t.request} <span aria-hidden="true">→</span></a>
+          <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} <span aria-hidden="true">→</span></a>
           <button type="button" className={`pkd-save${saved ? " is-on" : ""}`} aria-pressed={saved} onClick={toggleSave}>
             <Icon name="heart" />
             <span>{t.save}</span>
