@@ -9,6 +9,7 @@ import { COOKING } from "../styled-experiences/data";
 import { nadirWine } from "../styled-experiences/nadir";
 import { slowFood } from "../styled-experiences/slow";
 import { cheeseTastings } from "../styled-experiences/cheeseTastings";
+import { SpecialtyShowcase } from "./SpecialtyShowcase";
 import "../styled-experiences/styled.css";
 import "../close-cta.css";
 
@@ -60,21 +61,30 @@ function scrollToList() {
 }
 
 const HERO = "/images/stock/experiences/wine.webp";
-const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.";
 
 const COPY = {
   en: {
-    kitchen: "Sardinian kitchen",
     classes: "Cooking classes",
-    line1: "Don't just taste Sardinia.",
-    line2: "Experience it.",
+    line1: "Taste Sardinia,",
+    line2: "like a local",
+    sub1: "Vineyards, village tables,",
+    sub2: "and the people who cook.",
+    explore: "Explore experiences",
+    plan: "Plan your trip",
+    end1: "Don't just taste Sardinia.",
+    end2: "Experience it.",
     cta: "Plan your culinary journey",
   },
   it: {
-    kitchen: "Cucina sarda",
     classes: "Corsi di cucina",
-    line1: "Non limitarti ad assaggiare la Sardegna.",
-    line2: "Vivila.",
+    line1: "Assapora la Sardegna,",
+    line2: "come un locale",
+    sub1: "Vigne, tavole di paese",
+    sub2: "e chi cucina.",
+    explore: "Esplora le esperienze",
+    plan: "Organizza il viaggio",
+    end1: "Non limitarti ad assaggiare la Sardegna.",
+    end2: "Vivila.",
     cta: "Pianifica il tuo viaggio gastronomico",
   },
 };
@@ -95,13 +105,28 @@ export function FoodWineView() {
   const shown = place === "all" ? foodCards : foodCards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
   return (
     <>
-      <section className="sx-hero sx-hero-open" aria-label={label}>
-        <h1 className="sr-only">{label}</h1>
+      <section className="sx-hero sx-hero-open fw-open" aria-label={label}>
         <div className="sx-hero-media">
           <img src={HERO} alt="" decoding="async" fetchPriority="high" />
           <StockMark src={HERO} corner="right" />
           <div className="sx-hero-shade" />
         </div>
+        <div className="fw-open-copy">
+          <h1>
+            <span>{t.line1}</span>
+            <em>{t.line2}</em>
+          </h1>
+          <p>{t.sub1}<br />{t.sub2}</p>
+          <div className="fw-open-actions">
+            <button type="button" className="fw-open-primary" onClick={scrollToList}>{t.explore}</button>
+            <a className="fw-open-secondary" href="/plan-your-trip">{t.plan}</a>
+          </div>
+        </div>
+      </section>
+
+      <SpecialtyShowcase it={it} />
+
+      <section className="fw-search" id="fw-list">
         <form className="boat-book" aria-label={it ? `Cerca ${label}` : `Search ${label}`} onSubmit={(event) => { event.preventDefault(); scrollToList(); }}>
           <label className="boat-book-field">
             <PinIcon />
@@ -147,11 +172,6 @@ export function FoodWineView() {
         </form>
       </section>
 
-      <section className="fw-block" id="fw-list" aria-labelledby="fw-kitchen">
-        <h2 id="fw-kitchen">{t.kitchen}</h2>
-        <p>{LOREM}</p>
-      </section>
-
       <section className="fw-block" aria-labelledby="fw-classes">
         <h2 id="fw-classes">{t.classes}</h2>
         <Catalogue title={{ en: "Cooking classes", it: "Corsi di cucina" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
@@ -160,8 +180,8 @@ export function FoodWineView() {
       <div className="fw-end">
         <CloseCta
           id="fw-end-title"
-          line1={t.line1}
-          line2={t.line2}
+          line1={t.end1}
+          line2={t.end2}
           cta={t.cta}
           href="/contact"
         />
