@@ -134,8 +134,11 @@
   [data-footer-2] .cta:active { scale: .97; }
 }
 [data-footer-2] .scene.is-lit .film { opacity: 1; }
-@media (max-width: 767px) {
+@media (max-width: 768px), (pointer: coarse) {
   [data-footer-2] .film { opacity: 1; }
+  [data-footer-2] .film,
+  [data-footer-2] .panel { will-change: auto; }
+  [data-footer-2] .scene { position: relative; }
 }
 [data-footer-2] .scene.is-lit .shade { opacity: .25; }
 [data-footer-2] .scene.is-lit .callout h2 { color: #fff; }

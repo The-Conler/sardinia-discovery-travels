@@ -25,7 +25,7 @@ const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, botto
 
 const Tile = ({ img, eager }: { img: Img; eager?: boolean }) => (
   <div className="tile">
-    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="eager" decoding="async" />
     <StockMark src={img.src} />
   </div>
 );
@@ -96,7 +96,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
           <div className="row">
             <Tile img={middleLeft} />
             <div className="tile featured" data-featured>
-              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} decoding="async" />
+              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="eager" decoding="async" />
               <StockMark src={featured.src} />
             </div>
             <Tile img={middleRight} />

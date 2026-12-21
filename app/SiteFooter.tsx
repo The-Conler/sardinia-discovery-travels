@@ -98,12 +98,32 @@ export function SiteFooter() {
       const smoothed = Boolean(root.closest("#smooth-wrapper"));
       if (smoothed) root.classList.add("is-smoothed");
 
-      const phone = window.matchMedia("(max-width: 767px)");
+      const phone = window.matchMedia("(max-width: 768px), (pointer: coarse)");
       const pinTravel = stablePinSpan(() => panel.offsetHeight);
       const place = () => {
-        panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
+        // On a phone the panel follows the closing scene in normal flow.
+        // A negative margin plus a GSAP pin is what jumps under the iOS toolbar.
+        panel.style.marginTop = smoothed && !phone.matches ? `-${panel.offsetHeight}px` : "";
       };
       place();
+
+      if (phone.matches) {
+        scene.classList.add("is-lit");
+        panel.dataset.arrive = "done";
+        let lastWidth = window.innerWidth;
+        const onResize = () => {
+          if (isVerticalOnlyResize(lastWidth)) return;
+          lastWidth = window.innerWidth;
+          place();
+        };
+        window.addEventListener("resize", onResize);
+        cleanups.push(() => {
+          window.removeEventListener("resize", onResize);
+          panel.style.marginTop = "";
+          root.classList.remove("is-smoothed");
+        });
+        return;
+      }
 
       if (smoothed) {
         track(ScrollTrigger.create({
