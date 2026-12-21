@@ -38,10 +38,14 @@
   position: sticky;
   top: 0;
   z-index: 0;
-  height: calc(100 * var(--svh, 1svh));
+  /* The footer is not site-zoomed, so one screen is 100svh. var(--svh) is doubled on desktop. */
+  height: 100svh;
   overflow: hidden;
   color: var(--text-1);
   background: var(--surface-1);
+}
+@media (max-width: 1023px) {
+  [data-footer-2] .scene { height: calc(100 * var(--svh, 1svh)); }
 }
 [data-footer-2].is-smoothed .scene { position: relative; }
 [data-footer-2] .film,
