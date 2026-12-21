@@ -127,31 +127,29 @@
     list-style: none;
   }
 
-  .pkd-phone-facts li,
-  .pkd-phone-info li {
+  .pkd-phone-facts li {
     display: flex;
-    gap: 10px;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
     min-width: 0;
-    padding: 12px;
+    height: 100%;
+    padding: 14px 16px;
     border: 1px solid rgba(248, 244, 238, 0.14);
     border-radius: 16px;
     background: #2a2827;
   }
 
-  .pkd-phone-facts small,
-  .pkd-phone-info small {
-    display: block;
+  .pkd-phone-fact-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: rgba(248, 244, 238, 0.58);
     font-size: 12px;
   }
 
-  .pkd-phone-facts strong,
-  .pkd-phone-info strong {
-    display: block;
-    margin-top: 2px;
+  .pkd-phone-facts strong {
     color: #f8f4ee;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 650;
     line-height: 1.3;
   }
@@ -192,9 +190,7 @@
   }
 
   .pkd-phone-tabs {
-    position: sticky;
-    top: calc(64px + env(safe-area-inset-top, 0px));
-    z-index: 8;
+    position: static;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     margin-top: 18px;
@@ -312,18 +308,25 @@
     object-fit: cover;
   }
 
-  .pkd-phone-lists,
-  .pkd-phone-info {
+  .pkd-phone-lists {
     margin: 16px 14px;
   }
 
-  .pkd-phone-lists section,
   .pkd-phone-info {
+    margin: 16px 14px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(248, 244, 238, 0.1);
+    border-radius: 16px;
+    background: #2a2827;
+    list-style: none;
+  }
+
+  .pkd-phone-lists section {
     padding: 8px 14px 14px;
     border: 1px solid rgba(248, 244, 238, 0.14);
     border-radius: 18px;
     background: #2a2827;
-    list-style: none;
   }
 
   .pkd-phone-lists section + section { margin-top: 12px; }
@@ -335,8 +338,7 @@
 
   .pkd-phone-lists ul { margin: 0; padding: 0; list-style: none; }
 
-  .pkd-phone-lists li,
-  .pkd-phone-info li {
+  .pkd-phone-lists li {
     display: flex;
     gap: 10px;
     align-items: flex-start;
@@ -347,8 +349,39 @@
     line-height: 1.4;
   }
 
-  .pkd-phone-lists li:last-child,
+  .pkd-phone-lists li:last-child { border-bottom: 0; }
+
+  .pkd-phone-info li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    margin: 0;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    border-bottom: 1px solid rgba(248, 244, 238, 0.08);
+  }
+
   .pkd-phone-info li:last-child { border-bottom: 0; }
+
+  .pkd-phone-info svg { justify-self: center; }
+
+  .pkd-phone-info small {
+    display: block;
+    color: rgba(248, 244, 238, 0.58);
+    font-size: 12px;
+  }
+
+  .pkd-phone-info strong {
+    display: block;
+    margin-top: 2px;
+    color: #f8f4ee;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
 
   .pkd-phone-bar {
     position: fixed;

@@ -142,8 +142,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       <ul className="pkd-phone-facts">
         {facts.map((fact) => (
           <li key={fact.label}>
-            <Icon name={fact.icon} />
-            <span><small>{fact.label}</small><strong>{fact.text}</strong></span>
+            <span className="pkd-phone-fact-label"><Icon name={fact.icon} />{fact.label}</span>
+            <strong>{fact.text}</strong>
           </li>
         ))}
       </ul>
