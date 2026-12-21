@@ -6,6 +6,7 @@ import { CloseCta } from "../CloseCta";
 import { StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { COOKING } from "../styled-experiences/data";
+import { SHEPHERD } from "../styled-experiences/shepherd";
 import { nadirWine } from "../styled-experiences/nadir";
 import { slowFood } from "../styled-experiences/slow";
 import { cheeseTastings } from "../styled-experiences/cheeseTastings";
@@ -64,7 +65,7 @@ const HERO = "/images/stock/experiences/wine.webp";
 
 const COPY = {
   en: {
-    classes: "Cooking classes",
+    classes: "Food & Wine experiences",
     line1: "Taste Sardinia,",
     line2: "like a local",
     sub1: "Vineyards, village tables,",
@@ -76,7 +77,7 @@ const COPY = {
     cta: "Plan your culinary journey",
   },
   it: {
-    classes: "Corsi di cucina",
+    classes: "Esperienze di cibo e vino",
     line1: "Assapora la Sardegna,",
     line2: "come un locale",
     sub1: "Vigne, tavole di paese",
@@ -98,10 +99,10 @@ export function FoodWineView() {
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
   const places = useMemo(() => {
-    const names = [...COOKING, nadirWine, ...slowFood, ...cheeseTastings].map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
+    const names = [...COOKING, ...SHEPHERD, nadirWine, ...slowFood, ...cheeseTastings].map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
     return [...new Set(names)];
   }, [it]);
-  const foodCards = [...COOKING, nadirWine, ...slowFood, ...cheeseTastings];
+  const foodCards = [...nadirWine ? [nadirWine] : [], ...slowFood, ...cheeseTastings, ...COOKING, ...SHEPHERD];
   const shown = place === "all" ? foodCards : foodCards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
   return (
     <>
@@ -174,7 +175,7 @@ export function FoodWineView() {
 
       <section className="fw-block" aria-labelledby="fw-classes">
         <h2 id="fw-classes">{t.classes}</h2>
-        <Catalogue title={{ en: "Cooking classes", it: "Corsi di cucina" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
+        <Catalogue title={{ en: "Food & Wine experiences", it: "Esperienze di cibo e vino" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
       </section>
 
       <div className="fw-end">

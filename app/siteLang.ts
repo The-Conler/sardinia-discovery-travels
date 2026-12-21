@@ -13,7 +13,7 @@ const IT_TITLES: Record<string, string> = {
   "/": "Sardinia Discovery Travels",
   "/about": "Chi siamo | Sardinia Discovery Travels",
   "/boat-tours": "Tour in barca | Sardinia Discovery Travels",
-  "/escursioni": "Escursioni | Sardinia Discovery Travels",
+  "/escursioni": "Adventure | Sardinia Discovery Travels",
   "/cooking-class": "Corso di cucina | Sardinia Discovery Travels",
   "/kayak": "Kayak | Sardinia Discovery Travels",
   "/off-road": "Fuoristrada | Sardinia Discovery Travels",

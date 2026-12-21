@@ -342,8 +342,73 @@
 .ed-side.is-next { right: 18px; }
 .ed-light p { position: absolute; bottom: 18px; color: #fff; }
 
+.ed-mob, .ed-m-bar { display: none; }
+
 @media (min-width: 1024px) {
   .ed { zoom: calc(1 / var(--site-zoom)); }
+}
+
+@media (max-width: 767px) {
+  .ed-desk { display: none; }
+  .ed-mob { display: block; padding: 92px 0 108px; }
+  .ed-m-head { padding: 16px 16px 0; }
+  .ed-m-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .ed-m-tags span { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .ed-m-tags .is-solid { background: #2c7882; color: #fff; }
+  .ed-m-tags .is-soft { background: rgba(63, 210, 214, 0.12); border: 1px solid rgba(63, 210, 214, 0.3); color: #3fd2d6; }
+  .ed-mob h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
+  .ed-mob h1 em { font-family: var(--font-display-serif), "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400; }
+  .ed-m-lead { margin-top: 10px; color: rgba(248, 244, 238, 0.7); font-size: 14.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ed-m-gal { padding: 14px 16px 2px; }
+  .ed-m-hero { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 358 / 262; }
+  .ed-m-shot, .ed-m-thumbs button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #141312; }
+  .ed-m-hero img, .ed-m-thumbs img { width: 100%; height: 100%; object-fit: cover; }
+  .ed-m-fab { position: absolute; top: 10px; right: 10px; display: flex; gap: 8px; }
+  .ed-m-fab button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(31, 29, 28, 0.88); color: #f8f4ee; display: grid; place-items: center; }
+  .ed-m-fab button[aria-pressed="true"] { color: #3fd2d6; }
+  .ed-m-count { position: absolute; left: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(12, 10, 9, 0.7); font-size: 12px; font-weight: 600; }
+  .ed-m-thumbs { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+  .ed-m-thumbs.is-one { grid-template-columns: 1fr; }
+  .ed-m-thumbs button { aspect-ratio: 176 / 118; border-radius: 12px; overflow: hidden; }
+  .ed-m-dots { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px 8px; border-radius: 999px; background: rgba(12, 10, 9, 0.55); }
+  .ed-m-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(248, 244, 238, 0.55); }
+  .ed-m-dots i.is-on { background: #fff; }
+  .ed-m-body { padding: 0 16px; }
+  .ed-m-trust { margin-top: 18px; border: 1px solid rgba(248, 244, 238, 0.12); border-radius: 14px; padding: 14px 16px; display: flex; gap: 14px; align-items: center; }
+  .ed-m-trust span { color: #3fd2d6; font-size: 22px; }
+  .ed-m-trust b, .ed-m-feat b { display: block; }
+  .ed-m-trust p, .ed-m-feat p { color: rgba(248, 244, 238, 0.7); font-size: 14px; }
+  .ed-m-feats { margin-top: 18px; display: flex; flex-direction: column; gap: 18px; }
+  .ed-m-feat { display: flex; gap: 14px; }
+  .ed-m-ico { width: 44px; height: 44px; border-radius: 10px; background: rgba(63, 210, 214, 0.12); color: #3fd2d6; display: grid; place-items: center; flex-shrink: 0; }
+  .ed-m-sec { padding: 24px 0; border-top: 1px solid rgba(248, 244, 238, 0.12); margin-top: 8px; }
+  .ed-m-sec h2, .ed-m-book h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
+  .ed-m-bullets, .ed-m-inc, .ed-m-acc ul { margin: 0; padding: 0; list-style: none; }
+  .ed-m-bullets li { position: relative; padding-left: 18px; margin-top: 6px; }
+  .ed-m-bullets li::before { content: ""; position: absolute; left: 3px; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: #f8f4ee; }
+  .ed-m-time { margin: 0; padding: 0; list-style: none; }
+  .ed-m-time li { position: relative; display: flex; gap: 14px; padding-bottom: 18px; }
+  .ed-m-time li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 26px; bottom: 0; border-left: 2px dashed rgba(63, 210, 214, 0.45); }
+  .ed-m-time span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #3fd2d6; color: #3fd2d6; display: grid; place-items: center; font-size: 11.5px; font-weight: 700; flex-shrink: 0; }
+  .ed-m-time small { display: block; color: #3fd2d6; font-size: 13px; font-weight: 600; }
+  .ed-m-time p, .ed-m-desc, .ed-m-note, .ed-m-acc p, .ed-m-acc li { color: rgba(248, 244, 238, 0.7); }
+  .ed-m-more { margin-top: 8px; border: 0; background: none; color: #f8f4ee; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .ed-m-inc li { display: flex; gap: 12px; margin-top: 10px; }
+  .ed-m-inc span { color: #3fd2d6; }
+  .ed-m-inc .is-out span { color: #e0776b; }
+  .ed-m-acc { border-top: 1px solid rgba(248, 244, 238, 0.12); }
+  .ed-m-acc button { width: 100%; display: flex; justify-content: space-between; padding: 18px 0; border: 0; background: none; color: #f8f4ee; font: inherit; font-size: 17px; font-weight: 600; }
+  .ed-m-acc p, .ed-m-acc ul { padding-bottom: 16px; }
+  .ed-m-cancel { margin: 0; }
+  .ed-m-cancel div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(248, 244, 238, 0.12); }
+  .ed-m-cancel dd { margin: 0; font-weight: 600; text-align: right; }
+  .ed-m-book { margin-top: 8px; padding: 20px 16px; border-radius: 16px; background: linear-gradient(180deg, rgba(44, 120, 130, 0.35), rgba(44, 120, 130, 0.18)); border: 1px solid rgba(63, 210, 214, 0.3); }
+  .ed-m-book .ed-booking { padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .ed-m-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 14px; background: #292724; border-top: 1px solid rgba(248, 244, 238, 0.12); border-radius: 16px 16px 0 0; }
+  .ed-m-bar small { display: block; color: rgba(248, 244, 238, 0.7); font-size: 13px; }
+  .ed-m-bar b { display: block; font-size: 18px; }
+  .ed-m-bar i { display: inline-block; margin-top: 3px; font-style: normal; font-size: 12px; font-weight: 600; color: #3fd2d6; background: rgba(63, 210, 214, 0.12); padding: 2px 7px; border-radius: 5px; }
+  .ed-m-bar button { flex-shrink: 0; height: 46px; padding: 0 16px; border: 0; border-radius: 999px; background: #2c7882; color: #fff; font: inherit; font-weight: 600; }
 }
 @media (max-width: 1023px) {
   .ed-wrap { padding: 108px 20px 64px; }

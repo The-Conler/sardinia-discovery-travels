@@ -15,14 +15,11 @@ type NavEvent = {
 type Row = { en: string; it: string; href: string; image: string };
 
 const EXPERIENCES: Row[] = [
-  { en: "Boat tours", it: "Tour in barca", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
-  { en: "Shepherd experiences", it: "Esperienze del pastore", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.webp" },
-  { en: "Escursioni", it: "Escursioni", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { en: "Off road", it: "Fuoristrada", href: "/off-road", image: "/experiences/off-road.png" },
+  { en: "Off-Road", it: "Fuoristrada", href: "/off-road", image: "/experiences/off-road.png" },
+  { en: "Adventure", it: "Adventure", href: "/escursioni", image: "/experiences/escursioni.png" },
   { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.png" },
-  { en: "Cooking class", it: "Corso di cucina", href: "/cooking-class", image: "/experiences/cooking-class.png" },
-  { en: "Kayak", it: "Kayak", href: "/kayak", image: "/kayak/tepilora-1.webp" },
   { en: "Workshop", it: "Laboratorio", href: "/workshop", image: "/workshop/loom.webp" },
+  { en: "Boat Tours", it: "Tour in barca", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const SERVICES: Row[] = [

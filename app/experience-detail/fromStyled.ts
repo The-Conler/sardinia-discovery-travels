@@ -14,12 +14,12 @@ function blockLines(card: StyledCard, it: boolean, match: RegExp) {
 }
 
 export function styledGroup(card: StyledCard, it: boolean) {
-  if (card.group === "escursioni") return { href: "/escursioni", label: "Escursioni" };
-  if (card.group === "kayak") return { href: "/kayak", label: "Kayak" };
-  if (card.group === "shepherd-experiences") return { href: "/shepherd-experiences", label: it ? "Esperienze del pastore" : "Shepherd experiences" };
+  if (card.group === "escursioni" || card.group === "kayak") return { href: "/escursioni", label: "Adventure" };
   if (card.group === "workshop") return { href: "/workshop", label: it ? "Laboratorio" : "Workshop" };
-  if (card.group === "food-and-wine") return { href: "/food-and-wine", label: it ? "Cibo e vino" : "Food & Wine" };
-  return { href: "/cooking-class", label: it ? "Corso di cucina" : "Cooking class" };
+  if (card.group === "food-and-wine" || card.group === "cooking-class" || card.group === "shepherd-experiences") {
+    return { href: "/food-and-wine", label: it ? "Cibo e vino" : "Food & Wine" };
+  }
+  return { href: "/food-and-wine", label: it ? "Cibo e vino" : "Food & Wine" };
 }
 
 function stepFrom(line: string) {

@@ -58,13 +58,11 @@ const exploreItems = [
 ];
 
 const experienceItems = [
-  { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
-  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", href: "/cooking-class", image: "/experiences/cooking-class.png" },
-  { title: "Kayak", titleIt: "Kayak", description: "Kayak in Sardinia, naturally spectacular.", descriptionIt: "Kayak in Sardegna, naturalmente spettacolare.", href: "/kayak", image: "/kayak/tepilora-1.webp" },
-  { title: "Shepherd experiences", titleIt: "Esperienze del pastore", description: "Close your eyes and open your mind.", descriptionIt: "Chiudi gli occhi e apri la mente.", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.webp" },
+  { title: "Off-Road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", href: "/off-road", image: "/experiences/off-road.png" },
+  { title: "Adventure", titleIt: "Adventure", description: "Guided discoveries across coast, peaks, trails, and kayak.", descriptionIt: "Percorsi guidati tra costa, cime, sentieri e kayak.", href: "/escursioni", image: "/experiences/escursioni.png" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Tastings, cooking classes, and shepherd visits.", descriptionIt: "Degustazioni, corsi di cucina e visite dal pastore.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.webp" },
-  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
+  { title: "Boat Tours", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const serviceItems = [
