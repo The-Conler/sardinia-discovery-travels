@@ -18,28 +18,45 @@ export default function PartnerTermsPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main className="terms">
-            <article className="terms-doc">
+            <header className="terms-head">
               <h1>Termini e condizioni per i Partner</h1>
+            </header>
+            <div className="terms-layout">
+              <nav className="terms-index" aria-label="In questa pagina">
+                <a href="#oggetto">1. Oggetto</a>
+                <a href="#durata">2. Durata</a>
+                <a href="#prezzi">3. Prezzi</a>
+                <a href="#validita">4. Validità</a>
+                <a href="#pagamento">5. Pagamento</a>
+                <a href="#cliente">6. Cancellazione cliente</a>
+                <a href="#partner">7. Cancellazione partner</a>
+                <a href="#meteo">8. Meteo</a>
+                <a href="#interruzione">9. Interruzione</a>
+                <a href="#requisiti">10. Requisiti</a>
+                <a href="#legge">16. Legge</a>
+                <a href="#da-completare">Da completare</a>
+              </nav>
+            <article className="terms-doc">
               <p className="terms-sign">Sardinia Discovery Travels</p>
 
-              <h2>1. Oggetto e parti</h2>
+              <h2 id="oggetto">1. Oggetto e parti</h2>
               <p>Questo accordo regola la collaborazione tra Sardinia Discovery Travels di Alias Claudio (P.IVA 03012880906, Via Giovanni XXIII 2/a, 07029 Tempio Pausania – SS), di seguito &quot;Agenzia&quot;, e il fornitore che compila e invia il modulo, di seguito &quot;Partner&quot;.</p>
               <p>Il Partner fornisce i servizi e le esperienze descritti nel modulo. L&apos;Agenzia li promuove e li vende ai propri clienti, da soli o all&apos;interno di pacchetti.</p>
 
-              <h2>2. Durata e rinnovo della collaborazione</h2>
+              <h2 id="durata">2. Durata e rinnovo della collaborazione</h2>
               <p>La collaborazione inizia dal momento in cui l&apos;Agenzia accetta il modulo e termina il 31 dicembre dell&apos;anno di riferimento, in linea con la validità dei prezzi.</p>
               <p>Tra 2 e 4 settimane prima della scadenza, l&apos;Agenzia invia al Partner un&apos;email per il rinnovo. La collaborazione si rinnova solo con la conferma scritta del Partner, così il rinnovo resta documentato per iscritto.</p>
 
-              <h2>3. Prezzi netti e ricarico dell&apos;Agenzia</h2>
+              <h2 id="prezzi">3. Prezzi netti e ricarico dell&apos;Agenzia</h2>
               <p>I prezzi indicati dal Partner nel modulo sono prezzi netti, IVA inclusa se dovuta, cioè l&apos;importo totale che il Partner riceve per ogni servizio.</p>
               <p>L&apos;Agenzia rivende i servizi applicando un proprio ricarico, che stabilisce liberamente ma che in ogni caso non supera mai il 50% del prezzo netto del Partner. Il prezzo finale pagato dal cliente all&apos;Agenzia non modifica l&apos;importo dovuto al Partner.</p>
 
-              <h2>4. Validità dei prezzi</h2>
+              <h2 id="validita">4. Validità dei prezzi</h2>
               <p>I prezzi comunicati dal Partner all&apos;Agenzia valgono per l&apos;intero anno solare di riferimento, dal 1° gennaio al 31 dicembre.</p>
               <p>Una volta inviato il modulo, i prezzi sono confermati e non possono essere modificati per tutto l&apos;anno.</p>
               <p>In caso di emergenza che renda necessaria una modifica, il Partner deve comunicarla all&apos;Agenzia il prima possibile. La richiesta verrà valutata insieme e l&apos;eventuale modifica sarà valida solo dopo l&apos;approvazione scritta dell&apos;Agenzia.</p>
 
-              <h2>5. Pagamento</h2>
+              <h2 id="pagamento">5. Pagamento</h2>
               <p>I pagamenti tra l&apos;Agenzia e il Partner avvengono esclusivamente tramite bonifico bancario, secondo una delle seguenti modalità. Le tempistiche variano in base alla modalità scelta.</p>
               <h3>5.1 Caparra più saldo.</h3>
               <p>La caparra [confirmatoria / acconto: da definire] viene versata alla conferma della prenotazione, e il Partner la riceve entro un massimo di 15 giorni. Il saldo viene versato alla scadenza del periodo di cancellazione gratuita previsto per il servizio.</p>
@@ -54,10 +71,10 @@ export default function PartnerTermsPage() {
               <h3>5.3 Pagamento su fattura.</h3>
               <p>Il Partner emette fattura e l&apos;Agenzia paga entro [__] giorni dalla data della fattura.</p>
 
-              <h2>6. Cancellazione da parte del cliente</h2>
+              <h2 id="cliente">6. Cancellazione da parte del cliente</h2>
               <p>[Da definire: fino a quando è gratuita e cosa trattiene il Partner dopo quella data.]</p>
 
-              <h2>7. Cancellazione da parte del Partner</h2>
+              <h2 id="partner">7. Cancellazione da parte del Partner</h2>
               <p>Il Partner può annullare un servizio confermato solo per gravi motivi non dipendenti dalla sua volontà (per esempio un lutto, un allagamento o l&apos;inagibilità del locale, un incidente o una malattia grave).</p>
               <p>In questi casi il Partner avvisa subito l&apos;Agenzia e, a scelta dell&apos;Agenzia:</p>
               <ul>
@@ -65,7 +82,7 @@ export default function PartnerTermsPage() {
                 <li>rimborsa integralmente gli importi già ricevuti, entro [__] giorni. Se il servizio è a fattura, l&apos;Agenzia non lo paga.</li>
               </ul>
 
-              <h2>8. Meteo avverso e forza maggiore</h2>
+              <h2 id="meteo">8. Meteo avverso e forza maggiore</h2>
               <p>Se le condizioni meteo o altre cause di forza maggiore rendono necessario annullare un servizio o un&apos;esperienza, si procede in uno di questi due modi:</p>
               <ul>
                 <li>riprogrammazione a una nuova data, quando le condizioni permettono di svolgere l&apos;esperienza in sicurezza;</li>
@@ -79,7 +96,7 @@ export default function PartnerTermsPage() {
               <p>[Da definire: chi decide se le condizioni permettono l&apos;esperienza.]</p>
               <p>Il Partner comunica l&apos;annullamento all&apos;Agenzia il prima possibile, così che l&apos;Agenzia possa avvisare il cliente.</p>
 
-              <h2>9. Interruzione durante il servizio</h2>
+              <h2 id="interruzione">9. Interruzione durante il servizio</h2>
               <p>Meteo che peggiora durante l&apos;esperienza. Se le condizioni meteo peggiorano mentre il servizio è in corso e il Partner, per motivi di sicurezza, deve interromperlo, il Partner propone la riprogrammazione della parte non svolta oppure restituisce la quota corrispondente alla parte non svolta. Se il servizio è a fattura, l&apos;Agenzia paga solo la parte svolta.</p>
               <p>Guasti tecnici e imprevisti del Partner (per esempio un guasto al motore della barca, un&apos;avaria al veicolo o l&apos;indisponibilità dell&apos;autista o della guida). Non sono considerati forza maggiore. Il Partner deve:</p>
               <ul>
@@ -89,7 +106,7 @@ export default function PartnerTermsPage() {
               </ul>
               <p>In ogni caso il Partner avvisa immediatamente l&apos;Agenzia.</p>
 
-              <h2>10. Requisiti del Partner</h2>
+              <h2 id="requisiti">10. Requisiti del Partner</h2>
               <p>Il Partner dichiara di possedere tutte le licenze, autorizzazioni, abilitazioni e iscrizioni necessarie per svolgere la propria attività, e di avere un&apos;assicurazione di responsabilità civile valida per i servizi offerti. Il Partner si impegna a mantenerle per tutta la durata della collaborazione, a mostrarle all&apos;Agenzia su richiesta e a comunicare subito qualsiasi scadenza, sospensione o modifica.</p>
               <p>Il Partner è responsabile dei servizi che svolge, del proprio personale e dei propri mezzi, e tiene l&apos;Agenzia indenne da danni e richieste dei clienti causati da suoi errori o mancanze.</p>
 
@@ -121,7 +138,7 @@ export default function PartnerTermsPage() {
               <p>Ciascuna parte può chiudere la collaborazione prima della scadenza con un preavviso scritto di 3 mesi. Le prenotazioni già confermate restano valide e devono essere svolte alle condizioni concordate.</p>
               <p>L&apos;Agenzia può chiudere la collaborazione immediatamente, senza preavviso, in caso di gravi mancanze del Partner: servizi non svolti, mancanza di licenze o di assicurazione, comportamenti scorretti verso i clienti, o violazione del divieto di scavalcamento.</p>
 
-              <h2>16. Legge applicabile e foro competente</h2>
+              <h2 id="legge">16. Legge applicabile e foro competente</h2>
               <p>La collaborazione è regolata dalla legge italiana. Per qualsiasi controversia è competente in via esclusiva il Foro di Tempio Pausania.</p>
 
               <h2>17. Diritto di rivalsa dell&apos;Agenzia</h2>
@@ -142,7 +159,7 @@ export default function PartnerTermsPage() {
               <h2>22. Modifiche dei termini</h2>
               <p>L&apos;Agenzia può aggiornare questi termini comunicandolo per iscritto al Partner. Le modifiche valgono dal rinnovo successivo della collaborazione. Le prenotazioni già confermate restano regolate dai termini in vigore al momento della conferma.</p>
 
-              <h2>Informazioni da completare</h2>
+              <h2 id="da-completare">Informazioni da completare</h2>
               <h3>1. Punto 5.1 – Tipo di caparra (confermatoria o acconto)</h3>
               <p className="terms-fill">Per entrambe: 30% del costo totale.</p>
               <h3>2. Punto 5.2 – Entro quando si paga il pagamento totale anticipato</h3>
@@ -160,6 +177,7 @@ export default function PartnerTermsPage() {
               <h3>8. Punto 17 – Entro quanti giorni il Partner restituisce la somma (rivalsa)</h3>
               <p className="terms-fill">Entro 7.</p>
             </article>
+            </div>
           </main>
           <SiteFooter />
         </div>

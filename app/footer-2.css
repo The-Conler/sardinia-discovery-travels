@@ -1,5 +1,7 @@
 /* Footer 2. Lengths are rendered pixels: this block is not site-zoomed. */
 [data-footer-2] {
+  /* The photo paints the whole footer, including any sliver past the scene, so the page background never shows under it. */
+  background: #14110f url("/footer/closing-coast.webp") center / cover no-repeat;
   --ease-out-quad: cubic-bezier(.25, .46, .45, .94);
   --ease-out-quart: cubic-bezier(.165, .84, .44, 1);
   --ease-out-expo: cubic-bezier(.19, 1, .22, 1);
@@ -23,7 +25,6 @@
   z-index: 1;
   overflow-x: clip;
   overflow-y: clip;
-  background: transparent;
   color: #fff;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -55,6 +56,8 @@
 [data-footer-2] .film,
 [data-footer-2] .shade { opacity: 0; transition: opacity var(--lit-duration) var(--ease-out-quad); }
 [data-footer-2] .film { will-change: transform, opacity; }
+/* Taller than the scene so the parallax shift never uncovers the charcoal page colour at the bottom edge. */
+[data-footer-2] .scene .film { top: -14%; bottom: -14%; }
 [data-footer-2] .film img { width: 100%; height: 100%; object-fit: cover; }
 [data-footer-2] .shade,
 [data-footer-2] .dim { background: #000; pointer-events: none; }
@@ -171,7 +174,7 @@
 [data-footer-2] .panel {
   position: relative;
   z-index: 1;
-  margin: 0 var(--panel-margin) var(--panel-margin);
+  margin: 0 var(--panel-margin) 0;
   padding: var(--panel-padding);
   border-radius: 12px;
   background: var(--glass);
@@ -267,4 +270,9 @@
   #smooth-content > [data-footer-2] { zoom: 1; }
   [data-footer-2] .pin-spacer { zoom: 1; }
 }
-[data-footer-2].site-footer { overflow: clip; background: transparent; }
+[data-footer-2].site-footer { overflow: clip; }
+@media (max-width: 768px), (pointer: coarse) {
+  /* One cover photo on the footer, including the space under the links and any bar padding. */
+  [data-footer-2] .scene { background: transparent; }
+  [data-footer-2] .film { visibility: hidden; }
+}

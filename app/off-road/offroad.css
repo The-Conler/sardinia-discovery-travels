@@ -18,8 +18,8 @@
 
 /* Photo credits */
 .or-credits { padding: 0 0 calc(56 * var(--hu)); color: var(--ht-muted); font-size: calc(13 * var(--hu)); }
-.or-credits summary { cursor: pointer; width: max-content; color: var(--ht-muted); }
-.or-credits summary:hover { color: var(--ht-cream); }
+.or-credits .acc-q { cursor: pointer; width: max-content; color: var(--ht-muted); }
+.or-credits .acc-q:hover { color: var(--ht-cream); }
 .or-credits ul { margin: calc(12 * var(--hu)) 0 0; padding: 0; list-style: none; display: grid; gap: calc(6 * var(--hu)); }
 .or-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .or-credits a:hover { color: var(--ht-cream); }

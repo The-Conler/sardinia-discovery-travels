@@ -92,19 +92,24 @@
   }
 
   .pkd-phone-intro {
-    display: -webkit-box;
     margin: 10px 0 0;
-    overflow: hidden;
     color: rgba(248, 244, 238, 0.68);
     font-size: 15px;
     line-height: 1.45;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
   }
 
-  .pkd-phone-intro.is-open {
-    display: block;
-    -webkit-line-clamp: unset;
+  .pkd-phone-intro > .acc-a {
+    grid-template-rows: 4.35em;
+  }
+
+  .pkd-phone-intro.is-open > .acc-a {
+    grid-template-rows: 1fr;
+  }
+
+  .pkd-phone-intro .acc-body,
+  .pkd-phone-intro.is-open .acc-body {
+    opacity: 1;
+    filter: none;
   }
 
   .pkd-phone-copy button {
@@ -248,14 +253,20 @@
     background: #11b6bb;
   }
 
+  .pkd-phone-day {
+    border: 1px solid rgba(248, 244, 238, 0.14);
+    border-radius: 18px;
+    background: #2a2827;
+  }
+
   .pkd-phone-days button {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     width: 100%;
-    padding: 14px 14px 14px 16px;
-    border: 1px solid rgba(248, 244, 238, 0.14);
-    border-radius: 18px;
-    background: #2a2827;
+    padding: 14px 14px 16px 16px;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: transparent;
     color: #f8f4ee;
     text-align: left;
   }
@@ -282,8 +293,8 @@
     font-style: normal;
   }
 
-  .pkd-phone-days div {
-    padding: 0 4px 8px 16px;
+  .pkd-phone-days .acc-body {
+    padding: 0 14px 14px 16px;
   }
 
   .pkd-phone-days p {

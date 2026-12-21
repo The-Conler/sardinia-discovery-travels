@@ -75,26 +75,28 @@ export function PhoneMenu({
   const section = (group: (typeof groups)[number]) => {
     const isOpen = Boolean(open[group.id]);
     return (
-      <section className="phone-menu-group" key={group.id}>
+      <section className={`phone-menu-group acc${isOpen ? " is-open" : ""}`} key={group.id}>
         <button
-          className="phone-menu-title"
+          className="phone-menu-title acc-q"
           type="button"
           aria-expanded={isOpen}
           onClick={() => setOpen((current) => ({ ...current, [group.id]: !current[group.id] }))}
         >
           <span>{it ? group.it : group.en}</span>
-          <span className="phone-menu-mark" aria-hidden="true">{isOpen ? "–" : "+"}</span>
+          <i className="acc-icon is-plus" aria-hidden="true" />
         </button>
-        {isOpen ? (
-          <div className="phone-menu-rows">
-            {group.rows.map((row) => (
-              <a className="phone-menu-row" href={row.href} key={row.href} onClick={go(row.href)}>
-                <img src={menuThumb(row.image)} alt="" />
-                <span>{label(row, it)}</span>
-              </a>
-            ))}
+        <div className="acc-a">
+          <div className="acc-in">
+            <div className="phone-menu-rows acc-body">
+              {group.rows.map((row) => (
+                <a className="phone-menu-row" href={row.href} key={row.href} onClick={go(row.href)}>
+                  <img src={menuThumb(row.image)} alt="" />
+                  <span>{label(row, it)}</span>
+                </a>
+              ))}
+            </div>
           </div>
-        ) : null}
+        </div>
       </section>
     );
   };

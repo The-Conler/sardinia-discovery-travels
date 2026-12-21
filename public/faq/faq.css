@@ -19,10 +19,8 @@ section { background: var(--faq-background, #252428); color: var(--faq-text, #ff
 .item { background: var(--faq-item, #1a1a1a); border-radius: var(--faq-radius, 12px); }
 button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; border: 0; border-radius: inherit; background: transparent; color: inherit; padding: 1.65rem 1.8rem; font: inherit; font-size: clamp(1.2rem, calc(1.5 * var(--vw)), 1.35rem); font-weight: 500; line-height: 1.4; text-align: left; cursor: pointer; }
 button:hover { background: rgba(255,255,255,.035); }
-button:focus-visible { outline: 2px solid #e4d6b7; outline-offset: 3px; }
-.icon { position: relative; flex: 0 0 18px; width: 18px; height: 18px; }
-.icon::before, .icon::after { content: ''; position: absolute; background: currentColor; top: 8px; left: 1px; width: 16px; height: 1px; }
-.icon::after { transform: rotate(90deg); }
+button:focus-visible { outline: 2px solid #11b6bb; outline-offset: 3px; }
+.icon { position: relative; flex: 0 0 16px; width: 16px; height: 16px; }
 .answer p { margin: 0; padding: 0 1.8rem 1.65rem; color: var(--faq-muted, #9a9a9a); font-size: 1rem; line-height: 1.65; }
 
 /* Stack without a viewport-height gap on smaller screens. */

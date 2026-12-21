@@ -57,7 +57,7 @@ export function TransferFaq() {
               <li key={i} className={`acc${isOpen ? " is-open" : ""}`}>
                 <button type="button" className="acc-q" aria-expanded={isOpen} onClick={() => toggle(i)}>
                   <span>{f.q}</span>
-                  <em className="acc-icon is-plus" aria-hidden="true">+</em>
+                  <i className="acc-icon is-plus" aria-hidden="true" />
                 </button>
                 <div className="acc-a pt-faq-a" aria-hidden={!isOpen}><div className="acc-in"><p className="acc-body">{f.a}</p></div></div>
               </li>

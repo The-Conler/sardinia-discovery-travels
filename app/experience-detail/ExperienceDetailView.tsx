@@ -108,8 +108,8 @@ function MobileDetail({
   copy: ReturnType<typeof detailCopy>;
   more: boolean;
   setMore: (value: boolean) => void;
-  openInfo: string | null;
-  setOpenInfo: (value: string | null) => void;
+  openInfo: Set<string>;
+  setOpenInfo: (update: (prev: Set<string>) => Set<string>) => void;
   onOpen: (index: number) => void;
 }) {
   const title = mobileTitle(model.title);
@@ -277,21 +277,21 @@ function MobileDetail({
         ) : null}
 
         {unsuitable.length ? (
-          <div className="ed-m-acc">
-            <button type="button" onClick={() => setOpenInfo(openInfo === "unsuitable" ? null : "unsuitable")}>{copy.unsuitable}<span>{openInfo === "unsuitable" ? "⌃" : "⌄"}</span></button>
-            {openInfo === "unsuitable" ? <ul>{unsuitable.map((line) => <li key={line}>{line}</li>)}</ul> : null}
+          <div className={`ed-m-acc acc${openInfo.has("unsuitable") ? " is-open" : ""}`}>
+            <button type="button" className="acc-q" aria-expanded={openInfo.has("unsuitable")} onClick={() => setOpenInfo((prev) => { const next = new Set(prev); if (next.has("unsuitable")) next.delete("unsuitable"); else next.add("unsuitable"); return next; })}>{copy.unsuitable}<i className="acc-icon is-plus" aria-hidden="true" /></button>
+            <div className="acc-a"><div className="acc-in"><ul className="acc-body">{unsuitable.map((line) => <li key={line}>{line}</li>)}</ul></div></div>
           </div>
         ) : null}
         {model.departure ? (
-          <div className="ed-m-acc">
-            <button type="button" onClick={() => setOpenInfo(openInfo === "meeting" ? null : "meeting")}>{copy.meeting}<span>{openInfo === "meeting" ? "⌃" : "⌄"}</span></button>
-            {openInfo === "meeting" ? <p>{[model.departure, model.returning].filter(Boolean).join(" · ")}</p> : null}
+          <div className={`ed-m-acc acc${openInfo.has("meeting") ? " is-open" : ""}`}>
+            <button type="button" className="acc-q" aria-expanded={openInfo.has("meeting")} onClick={() => setOpenInfo((prev) => { const next = new Set(prev); if (next.has("meeting")) next.delete("meeting"); else next.add("meeting"); return next; })}>{copy.meeting}<i className="acc-icon is-plus" aria-hidden="true" /></button>
+            <div className="acc-a"><div className="acc-in"><p className="acc-body">{[model.departure, model.returning].filter(Boolean).join(" · ")}</p></div></div>
           </div>
         ) : null}
         {important.length ? (
-          <div className="ed-m-acc">
-            <button type="button" onClick={() => setOpenInfo(openInfo === "important" ? null : "important")}>{copy.important}<span>{openInfo === "important" ? "⌃" : "⌄"}</span></button>
-            {openInfo === "important" ? <ul>{important.map((line) => <li key={line}>{line}</li>)}</ul> : null}
+          <div className={`ed-m-acc acc${openInfo.has("important") ? " is-open" : ""}`}>
+            <button type="button" className="acc-q" aria-expanded={openInfo.has("important")} onClick={() => setOpenInfo((prev) => { const next = new Set(prev); if (next.has("important")) next.delete("important"); else next.add("important"); return next; })}>{copy.important}<i className="acc-icon is-plus" aria-hidden="true" /></button>
+            <div className="acc-a"><div className="acc-in"><ul className="acc-body">{important.map((line) => <li key={line}>{line}</li>)}</ul></div></div>
           </div>
         ) : null}
 
@@ -342,7 +342,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
   const copy = detailCopy(model.it);
   const [light, setLight] = useState<number | null>(null);
   const [more, setMore] = useState(false);
-  const [openInfo, setOpenInfo] = useState<string | null>(null);
+  const [openInfo, setOpenInfo] = useState<Set<string>>(() => new Set());
   const photos = model.photos.filter((photo) => photo.src);
   const shown = photos.slice(0, 4);
   const extra = Math.max(0, photos.length - shown.length);

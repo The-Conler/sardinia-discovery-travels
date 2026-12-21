@@ -156,12 +156,12 @@
 .xd-boat-specs svg { width: 20px; height: 20px; grid-row: span 2; }
 .xd-boat-specs strong { font-size: 17px; font-weight: 600; color: #f5f2eb; }
 .xd-boat-specs span { color: #b7b3ac; font-size: 12px; }
-.xd-practical { display: grid; grid-template-columns: repeat(4, minmax(0, 300px)); justify-content: start; align-items: stretch; gap: 16px; margin-top: 22px; }
+.xd-practical { display: grid; grid-template-columns: repeat(4, minmax(0, 300px)); justify-content: start; align-items: start; gap: 16px; margin-top: 22px; }
 .xd-card { background: #292724; border-radius: 14px; padding: 24px; }
 .xd-card h3 { margin-top: 12px; }
 .xd-card p { font-size: 16px; margin-top: 8px; }
 .xd-card a { color: #a4c9c8; display: inline-block; margin-top: 12px; }
-.xd-go { display: flex; flex-direction: column; gap: 8px; height: 100%; min-width: 0; overflow: hidden; padding: 16px; }
+.xd-go { display: flex; flex-direction: column; gap: 8px; height: auto; min-width: 0; overflow: hidden; padding: 16px; }
 .xd-go-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .xd-go-head h3 { margin: 0; font-size: 18px; line-height: 1.2; }
 .xd-go-head > svg { width: 20px; height: 20px; }
@@ -226,18 +226,21 @@
 }
 .disclosure-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; padding: 0; margin: 0; }
 .disclosure-question { cursor: pointer; display: flex; align-items: center; gap: 14px; margin: 0; padding: 22px 0; user-select: none; font-size: 17px; color: #f5f2eb; transition: padding-block-end var(--motion) var(--ease); }
-.disclosure-toggle:focus-visible + .disclosure-question { outline: 2px solid #a4c9c8; outline-offset: -2px; }
+.disclosure-toggle:focus-visible + .disclosure-question { outline: 2px solid #11b6bb; outline-offset: 3px; }
 .disclosure-icon { position: relative; flex: 0 0 16px; width: 16px; height: 16px; margin-left: auto; color: #b7b3ac; transition: transform var(--motion) var(--ease); }
 .disclosure-mark { position: absolute; inset: 0; transition: transform var(--motion) var(--ease); }
 .disclosure-mark::before, .disclosure-mark::after { content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 1.5px; border-radius: 999px; background: currentColor; transform: translate(-50%, -50%); }
 .disclosure-mark::after { transform: translate(-50%, -50%) rotate(90deg); }
 .disclosure-answer { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--motion) var(--ease), visibility 0s linear var(--motion); }
-.disclosure-inner { min-height: 0; overflow: hidden; opacity: 0; filter: blur(5px); transition: opacity var(--motion) var(--ease), filter var(--motion) var(--ease); }
+.disclosure-inner { min-height: 0; overflow: visible; opacity: 0; filter: blur(5px); transition: opacity var(--motion) var(--ease), filter var(--motion) var(--ease); }
 .disclosure-inner > p, .disclosure-inner > .detail { padding: 0 0 18px 38px; color: #b7b3ac; font-size: 14px; margin: 0; }
 .xd-food-section .disclosure-inner > p, .xd-boat .disclosure-inner > p { padding-left: 0; }
 .disclosure-toggle:checked + .disclosure-question { padding-block-end: 8px; }
-.disclosure-toggle:checked + .disclosure-question .disclosure-icon { transform: none; }
-.disclosure-toggle:checked + .disclosure-question .disclosure-mark::after { opacity: 0; }
+.disclosure-toggle:checked + .disclosure-question .disclosure-icon { transform: rotate(-45deg); }
+@media (hover: hover) {
+  .disclosure-item:hover .disclosure-icon { transform: rotate(90deg); }
+  .disclosure-toggle:checked + .disclosure-question:hover .disclosure-icon { transform: rotate(-45deg); }
+}
 .xd-desc { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px 40px; padding: 4px 0 20px; color: #f5f2eb; }
 .disclosure-inner > .xd-desc { padding-left: 0; }
 .xd-desc h3 { margin: 0 0 16px; font-size: 18px; font-weight: 650; color: #f5f2eb; }
@@ -254,7 +257,6 @@
 }
 .disclosure-toggle:checked ~ .disclosure-answer { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows var(--motion) var(--ease), visibility 0s; }
 .disclosure-toggle:checked ~ .disclosure-answer .disclosure-inner { opacity: 1; filter: blur(0); }
-@media (hover: hover) { .disclosure-item:hover .disclosure-mark { transform: rotate(90deg); } }
 @media (prefers-reduced-motion: reduce) { .disclosure-item { --motion: 0ms; } }
 
 .xd-bar, .xd-light, .xd-sheet { font-size: 16px; color: #f5f2eb; }

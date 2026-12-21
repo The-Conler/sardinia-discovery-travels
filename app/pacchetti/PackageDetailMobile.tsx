@@ -79,8 +79,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const basketId = `pkg:${pkg.slug}`;
   const inBasket = basket.some((line) => line.id === basketId);
   const [openIntro, setOpenIntro] = useState(false);
+  const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
   const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
-  const [openDay, setOpenDay] = useState(0);
   const [barOn, setBarOn] = useState(false);
   const [barAway, setBarAway] = useState(false);
   const requestRef = useRef<HTMLAnchorElement>(null);
@@ -88,7 +88,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   useEffect(() => {
     setOpenIntro(false);
     setTab("itinerary");
-    setOpenDay(0);
+    setOpenDays(new Set([0]));
   }, [pkg.slug]);
 
   useEffect(() => {
@@ -132,7 +132,11 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         <div className="pkd-phone-copy">
           {theme ? <p>{theme}</p> : null}
           <h1>{copy.title}</h1>
-          <p className={`pkd-phone-intro${openIntro ? " is-open" : ""}`}>{copy.intro}</p>
+          <div className={`pkd-phone-intro acc${openIntro ? " is-open" : ""}`}>
+            <div className="acc-a">
+              <div className="acc-in"><p className="acc-body">{copy.intro}</p></div>
+            </div>
+          </div>
           <button type="button" onClick={() => setOpenIntro((open) => !open)}>
             {openIntro ? (it ? "Mostra meno ⌃" : "Show less ⌃") : (it ? "Leggi di più ⌄" : "Read more ⌄")}
           </button>
@@ -176,20 +180,29 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const chunks = hike ? splitAtDistanceLine(day.text) : null;
             const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
             const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
-            const open = openDay === index;
+            const open = openDays.has(index);
             return (
-              <li key={`${day.title}-${index}`} className={open ? "is-open" : ""}>
-                <button type="button" onClick={() => setOpenDay(open ? -1 : index)}>
-                  <span>{`${it ? "GIORNO" : "DAY"} ${index + 1}${parts.date ? ` · ${parts.date}` : ""}`}</span>
-                  <strong>{heading}</strong>
-                  <i aria-hidden="true">{open ? "⌃" : "⌄"}</i>
-                </button>
-                {open ? (
-                  <div>
-                    <p>{text}</p>
-                    <figure><img src={thumb} alt="" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+              <li key={`${day.title}-${index}`}>
+                <div className={`pkd-phone-day acc${open ? " is-open" : ""}`}>
+                  <button type="button" className="acc-q" aria-expanded={open} onClick={() => setOpenDays((prev) => {
+                    const next = new Set(prev);
+                    if (next.has(index)) next.delete(index);
+                    else next.add(index);
+                    return next;
+                  })}>
+                    <span>{`${it ? "GIORNO" : "DAY"} ${index + 1}${parts.date ? ` · ${parts.date}` : ""}`}</span>
+                    <strong>{heading}</strong>
+                    <i className="acc-icon is-plus" aria-hidden="true" />
+                  </button>
+                  <div className="acc-a">
+                    <div className="acc-in">
+                      <div className="acc-body">
+                        <p>{text}</p>
+                        <figure><img src={thumb} alt="" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                      </div>
+                    </div>
                   </div>
-                ) : null}
+                </div>
               </li>
             );
           })}
