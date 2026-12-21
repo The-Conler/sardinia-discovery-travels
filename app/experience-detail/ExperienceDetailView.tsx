@@ -97,7 +97,7 @@ function MobileDetail({
           ))}
         </div>
         <h1>
-          {title.accent ? <>{title.lead}<em>{title.accent}</em>{title.tail}</> : model.title}
+          {title.accent ? <>{title.lead.trim()}{title.lead.trim() ? " " : ""}<em>{title.accent}</em>{title.tail}</> : model.title}
         </h1>
         {model.lead ? <p className="ed-m-lead">{model.lead}</p> : null}
       </div>
