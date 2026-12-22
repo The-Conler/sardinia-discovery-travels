@@ -580,7 +580,7 @@
             }
           },
           {
-            "src": "/partner-form/img/demo-food-pasta.jpg",
+            "src": "/partner-form/img/demo-food-pasta.webp",
             "alt": {
               "en": "A pan of pasta, used here as a stand-in for the onboard lunch",
               "it": "Una padella di pasta, usata qui come immagine provvisoria del pranzo a bordo"
@@ -691,7 +691,7 @@
           "it": "Altre esigenze alimentari specifiche non possono essere accolte; porta un pranzo al sacco se ti serve."
         },
         "tasteImage": {
-          "src": "/partner-form/img/demo-food-pasta.jpg",
+          "src": "/partner-form/img/demo-food-pasta.webp",
           "alt": {
             "en": "A pan of pasta, used here as a stand-in for the onboard lunch",
             "it": "Una padella di pasta, usata qui come immagine provvisoria del pranzo a bordo"

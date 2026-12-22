@@ -1,16 +1,16 @@
 // Swap images and copy here. No library, framework, or build step required.
 const slides = [
   {
-    image: '/cinematic-hero/photos/coastal-hike.png',
-    thumb: '/cinematic-hero/photos/coastal-hike.png',
+    image: '/cinematic-hero/photos/coastal-hike.webp',
+    thumb: '/cinematic-hero/photos/coastal-hike-m.webp',
     headlineLine1: 'Give your story an', headlineLine2: 'unforgettable entrance',
     taglineBold: 'Turn any first impression into a moment people remember.',
     taglineRest: 'A cinematic hero built to introduce your next idea, product, or story.',
     alt: 'Hiker on a rocky coastal trail overlooking the sea'
   },
   {
-    image: '/cinematic-hero/photos/porto-flavia.png',
-    thumb: '/cinematic-hero/photos/porto-flavia.png',
+    image: '/cinematic-hero/photos/porto-flavia.webp',
+    thumb: '/cinematic-hero/photos/porto-flavia-m.webp',
     headlineLine1: 'Follow the horizon.', headlineLine2: 'Find something new.',
     taglineBold: 'Let curiosity take you a little further.',
     taglineRest: 'Open waters, endless possibility, and a fresh perspective waiting just beyond the familiar.',
@@ -18,7 +18,7 @@ const slides = [
   },
   {
     image: '/cinematic-hero/photos/sa-stiddiosa.webp',
-    thumb: '/cinematic-hero/photos/sa-stiddiosa.webp',
+    thumb: '/cinematic-hero/photos/sa-stiddiosa-m.webp',
     headlineLine1: 'Leave the noise.', headlineLine2: 'Enter the extraordinary.',
     taglineBold: 'Some moments deserve your full attention.',
     taglineRest: 'Step into the stillness and discover a different rhythm, where every detail has room to breathe.',
@@ -58,15 +58,20 @@ class CinematicHero extends HTMLElement {
       </section>`;
     const images = root.querySelector('.images');
     const strip = root.querySelector('.thumbnails');
+    const mobile = window.matchMedia('(max-width: 700px)').matches;
+    const slideSrc = (slide) => mobile ? slide.image.replace(/\.webp$/, '-m.webp') : slide.image;
     slides.forEach((slide, index) => {
-      // Warm the full-size photos before a visitor selects another slide.
-      const preload = new Image();
-      preload.src = slide.image;
+      // Load the first photo now. Later slides wait until the visitor moves on.
+      if (index === 0) {
+        const preload = new Image();
+        preload.src = slideSrc(slide);
+      }
       const panel = document.createElement('div');
       panel.className = 'panel';
       const media = document.createElement('div');
       media.className = 'media';
-      media.style.backgroundImage = `url("${slide.image}")`;
+      media.style.backgroundImage = index === 0 ? `url("${slideSrc(slide)}")` : 'none';
+      media.dataset.src = slideSrc(slide);
       media.append(stockPill("right"));
       panel.append(media);
       panel.style.zIndex = index === 0 ? '1' : '0';
@@ -87,6 +92,24 @@ class CinematicHero extends HTMLElement {
     });
     this.active = 0;
     this.busy = false;
+    const section = root.querySelector('section');
+    let swipeX = 0;
+    let swipeY = 0;
+    section.addEventListener('pointerdown', (event) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
+      swipeX = event.clientX;
+      swipeY = event.clientY;
+    });
+    section.addEventListener('pointerup', (event) => {
+      if (window.matchMedia('(min-width: 1024px)').matches) return;
+      const dx = event.clientX - swipeX;
+      const dy = event.clientY - swipeY;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+      const next = dx < 0
+        ? (this.active + 1) % slides.length
+        : (this.active - 1 + slides.length) % slides.length;
+      this.select(next);
+    });
     this.pending = null;
     this.ready = false; // clicks are enabled when the opening finishes
     this.handoffWindow = 1; // a late click lets the current reveal finish, then starts
@@ -168,7 +191,10 @@ class CinematicHero extends HTMLElement {
     const slide = slides[index];
     const root = this.shadowRoot;
     root.querySelector('h1 span:first-child').textContent = slide.headlineLine1;
-    root.querySelector('h1 span:last-child').textContent = slide.headlineLine2;
+    root.querySelector('h1 span:last-child').innerHTML = slide.headlineLine2.replace(
+      /unforgettable/gi,
+      '<em>unforgettable</em>',
+    );
     root.querySelector('.tagline strong').textContent = slide.taglineBold;
     root.querySelector('.tagline span').textContent = slide.taglineRest;
   }
@@ -205,6 +231,7 @@ class CinematicHero extends HTMLElement {
     const incoming = panels[index];
     const outMedia = outgoing.querySelector('.media');
     const inMedia = incoming.querySelector('.media');
+    if (inMedia.dataset.src) inMedia.style.backgroundImage = `url("${inMedia.dataset.src}")`;
     const content = root.querySelector('.content');
     this.setActiveThumb(index);
     const gsap = await this.whenGsap();

@@ -35,6 +35,20 @@ export type PlanState = {
   access: string[];
   arrivalPoint: string;
   transfer: string;
+  chauffeurTrip: string;
+  chauffeurPickup: string;
+  chauffeurDate: string;
+  chauffeurTime: string;
+  chauffeurReturnDate: string;
+  chauffeurReturnTime: string;
+  chauffeurFrom: string;
+  chauffeurTo: string;
+  chauffeurAdults: number;
+  chauffeurChildren: number;
+  chauffeurSeatInfant: number;
+  chauffeurSeatToddler: number;
+  chauffeurBooster: number;
+  chauffeurBike: number;
   stay: string;
   rooms: string;
   wishes: string[];
@@ -99,6 +113,29 @@ export function planSummary(p: PlanState): string {
   row("Accessibility", join(p.access));
   row("Arrival point", en(p.arrivalPoint));
   row("Transfer", en(p.transfer));
+  if (p.transfer === "noleggio_conducente") {
+    const trip = p.chauffeurTrip === "return" ? "Return" : p.chauffeurTrip === "oneway" ? "One-way" : "";
+    const pickup = p.chauffeurPickup === "airport" ? "Airport" : p.chauffeurPickup === "hotel" ? "Hotel" : p.chauffeurPickup === "other" ? "Other" : "";
+    row("Chauffeur trip", trip);
+    row("Pickup type", pickup);
+    row("Pickup date", p.chauffeurDate);
+    row("Pickup time", p.chauffeurTime);
+    if (p.chauffeurTrip === "return") {
+      row("Return date", p.chauffeurReturnDate);
+      row("Return time", p.chauffeurReturnTime);
+    }
+    row("Pickup location", p.chauffeurFrom);
+    row("Drop-off location", p.chauffeurTo);
+    row("Chauffeur adults", String(p.chauffeurAdults));
+    row("Chauffeur children", String(p.chauffeurChildren));
+    const extras = [
+      p.chauffeurSeatInfant ? `Child seat (0–1 yr) × ${p.chauffeurSeatInfant}` : "",
+      p.chauffeurSeatToddler ? `Child seat (3+ yr) × ${p.chauffeurSeatToddler}` : "",
+      p.chauffeurBooster ? `Booster seat × ${p.chauffeurBooster}` : "",
+      p.chauffeurBike ? `Bike box × ${p.chauffeurBike}` : "",
+    ].filter(Boolean).join(", ");
+    row("Chauffeur extras", extras);
+  }
   row("Stay", en(p.stay));
   row("Rooms", p.rooms);
   row("Stay wishes", join(p.wishes));

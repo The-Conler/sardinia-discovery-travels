@@ -400,16 +400,21 @@ export function OffRoadView() {
       {/* Photo credits (Wikimedia Commons licences ask for attribution) */}
       <section className="or-credits" aria-label="Photo credits">
         <div className="ht-inner">
-          <details>
-            <summary>Photo credits</summary>
-            <ul>
-              {PHOTO_CREDITS.map((c) => (
-                <li key={c.file}>
-                  {c.file}: <a href={c.url} target="_blank" rel="noreferrer noopener">{c.title}</a>, {c.author}, {c.license}, via Wikimedia Commons
-                </li>
-              ))}
-            </ul>
-          </details>
+          <div className="acc or-credits-acc">
+            <input className="acc-toggle" id="or-photo-credits" type="checkbox" />
+            <label className="acc-q" htmlFor="or-photo-credits">Photo credits <i className="acc-icon is-plus" aria-hidden="true" /></label>
+            <div className="acc-a">
+              <div className="acc-in">
+                <ul className="acc-body">
+                  {PHOTO_CREDITS.map((c) => (
+                    <li key={c.file}>
+                      {c.file}: <a href={c.url} target="_blank" rel="noreferrer noopener">{c.title}</a>, {c.author}, {c.license}, via Wikimedia Commons
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </div>

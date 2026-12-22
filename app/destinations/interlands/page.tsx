@@ -13,7 +13,7 @@ export default function InterlandsPage() {
     <RegionPage
       title="Interlands"
       description="Mountain villages, vineyards, and slow inland rituals."
-      image="/destinations/interlands.png"
+      image="/destinations/interlands.webp"
       region="interlands"
       titleId="interlands-title"
     />

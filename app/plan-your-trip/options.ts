@@ -263,11 +263,9 @@ export const CATEGORIES: { id: string; en: string; it: string; items: Chip[] }[]
   {
     id: "trasporti", en: "Transport and mobility", it: "Trasporti e mobilità",
     items: [
-      { id: "ncc", en: "NCC (hire with driver)", it: "NCC" },
-      { id: "transfer", en: "Transfer", it: "Transfer" },
+      { id: "autista_vacanza", en: "Private driver for the whole vacation", it: "Autista privato per tutta la vacanza" },
       { id: "trasporto_gruppi", en: "Group transport", it: "Trasporto gruppi" },
       { id: "minibus", en: "Minibus", it: "Minibus" },
-      { id: "noleggio_conducente", en: "Chauffeur hire", it: "Noleggio con conducente" },
     ],
   },
   {
