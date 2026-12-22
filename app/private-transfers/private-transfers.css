@@ -507,7 +507,13 @@
   visibility: visible;
   opacity: 1;
 }
-.pt-page .north-step-more-inner > * { opacity: 1; transform: none; }
+.pt-page .north-step-more,
+.pt-page .north-step-more-inner > * {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  visibility: visible;
+}
 .pt-page .north-step-checks {
   border-top: 1px solid rgba(248, 244, 238, 0.11);
   border-bottom: 1px solid rgba(248, 244, 238, 0.11);
