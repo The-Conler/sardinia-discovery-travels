@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSiteLang } from "../siteLang";
-import { TRANSFER_COPY, type TransferMode } from "./copy";
+import { TRANSFER_COPY, type TransferChip, type TransferMode } from "./copy";
 
 export type Place = { label: string; lat: number; lng: number };
 
@@ -68,6 +68,7 @@ export function TransferBooking() {
   const [time, setTime] = useState("12:00");
   const [adults, setAdults] = useState(2);
   const [children, setChildren] = useState(0);
+  const [luggage, setLuggage] = useState(2);
   const [tripType, setTripType] = useState<"oneway" | "return">("oneway");
   const [returnDate, setReturnDate] = useState("");
   const [returnTime, setReturnTime] = useState("12:00");
@@ -76,6 +77,7 @@ export function TransferBooking() {
   const [stay, setStay] = useState<Place | null>(PORTO_CERVO);
   const [arrival, setArrival] = useState("");
   const [departure, setDeparture] = useState("");
+  const [chips, setChips] = useState<Record<TransferChip, boolean>>({ meet: true, track: true, seat: false, return: false });
   const [contact, setContact] = useState({ name: "", email: "", phone: "", flight: "", notes: "" });
   const [notice, setNotice] = useState("");
   const [contactOpen, setContactOpen] = useState(false);
@@ -133,10 +135,13 @@ export function TransferBooking() {
       }
       if (!mapObj.current) {
         mapObj.current = L.map(mapRef.current, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([40.98, 9.45], 9);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: "&copy; OpenStreetMap",
-          className: "pt-dark-tiles",
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 16,
+          attribution: "Tiles &copy; Esri",
+        }).addTo(mapObj.current);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 16,
+          attribution: "",
         }).addTo(mapObj.current);
       }
       const map = mapObj.current as any;
@@ -145,16 +150,18 @@ export function TransferBooking() {
       layersRef.current = [];
       const pin = (place: Place, letter: string) => {
         const name = shortPlace(place.label).replace(/[&<>"']/g, "");
+        const zoom = Number(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+        const unit = 1 / zoom;
         return L.marker([place.lat, place.lng], {
           icon: L.divIcon({
             className: "pt-pin",
             html: `<span class="pt-pin-letter">${letter}</span><span class="pt-pin-name">${name}</span>`,
-            iconSize: [168, 28],
-            iconAnchor: [14, 14],
+            iconSize: [168 * unit, 28 * unit],
+            iconAnchor: [14 * unit, 14 * unit],
           }),
         }).addTo(map);
       };
-      if (routeFrom) layersRef.current.push(pin(routeFrom, mode === "stay" ? "A" : "A"));
+      if (routeFrom) layersRef.current.push(pin(routeFrom, "A"));
       if (routeTo) layersRef.current.push(pin(routeTo, "B"));
       if (routeFrom && routeTo && geomRef.current) {
         const line = L.geoJSON(geomRef.current, { style: { color: "#11b6bb", weight: 3, opacity: 0.95 } }).addTo(map);
@@ -169,8 +176,14 @@ export function TransferBooking() {
       }
     };
     draw();
+    const onResize = () => {
+      const map = mapObj.current as { invalidateSize?: () => void } | null;
+      map?.invalidateSize?.();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
     };
   }, [mode, routeFrom, routeTo, route]);
 
@@ -187,7 +200,14 @@ export function TransferBooking() {
   const stayFare = mode === "stay" && stayDays ? stayDays * 420 : null;
   const fare = mode === "single" ? routeFare : mode === "days" ? dayFare : stayFare;
 
-  const activeMode = t.modes.find((item) => item.id === mode) ?? t.modes[0];
+  const routeLabel =
+    mode === "single"
+      ? `${from ? shortPlace(from.label) : "—"} → ${to ? shortPlace(to.label) : "—"}`
+      : mode === "days"
+        ? `${t.modes.find((item) => item.id === mode)?.label ?? ""}${from ? ` · ${shortPlace(from.label)}` : ""}`
+        : stay
+          ? shortPlace(stay.label)
+          : "—";
 
   const routeReady =
     mode === "single"
@@ -195,6 +215,16 @@ export function TransferBooking() {
       : mode === "days"
         ? !!from && !!date && hours > 0
         : !!stay && !!arrival && !!departure;
+
+  const toggleChip = (id: TransferChip) => {
+    if (id === "return") {
+      const next = tripType === "oneway" ? "return" : "oneway";
+      setTripType(next);
+      setChips((prev) => ({ ...prev, return: next === "return" }));
+      return;
+    }
+    setChips((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const requestQuote = () => {
     if (!routeReady) {
@@ -230,229 +260,194 @@ export function TransferBooking() {
   return (
     <section className="pt-plan" id="booking" aria-labelledby="pt-plan-title">
       <div className="pt-plan-head">
-        <div>
-          <p className="pt-kicker">{t.planEyebrow}</p>
-          <p className="pt-plan-intro">{t.planIntro}</p>
-        </div>
-        <h2 id="pt-plan-title">{t.planTitle}</h2>
+        <p className="pt-kicker">{t.planEyebrow}</p>
+        <h2 id="pt-plan-title">
+          {t.planTitleBefore} <em>{t.planTitleAccent}</em>
+          {t.planTitleAfter}
+        </h2>
       </div>
 
-      <div className="pt-modes">
-        <div className="pt-mode-tabs" role="tablist" aria-label={t.planEyebrow}>
-          {t.modes.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={mode === item.id}
-              className={mode === item.id ? "is-on" : undefined}
-              onClick={() => setMode(item.id)}
-            >
-              <span>{item.n}</span>
-              {item.label}
-            </button>
-          ))}
-        </div>
-        <p className="pt-mode-hint">{activeMode.hint}</p>
-      </div>
-
-      <div className="pt-board">
-        <div className="pt-board-bar">
-          {mode === "single" ? (
-            <div className="pt-journey">
-              <span>{t.journey}:</span>
-              <button type="button" className={tripType === "oneway" ? "is-on" : undefined} onClick={() => setTripType("oneway")}>
-                {t.oneWay}
+      <div className="pt-planner">
+        <div className="pt-planner-form">
+          <div className="pt-mode-tabs" role="tablist" aria-label={t.planEyebrow}>
+            {t.modes.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={mode === item.id}
+                className={mode === item.id ? "is-on" : undefined}
+                onClick={() => {
+                  setMode(item.id);
+                  if (item.id !== "single") {
+                    setTripType("oneway");
+                    setChips((prev) => ({ ...prev, return: false }));
+                  }
+                }}
+              >
+                {item.label}
               </button>
-              <span aria-hidden="true">/</span>
-              <button type="button" className={tripType === "return" ? "is-on" : undefined} onClick={() => setTripType("return")}>
-                {t.returnTrip}
-              </button>
-            </div>
-          ) : (
-            <p className="pt-journey-note">{activeMode.label}</p>
-          )}
-          <div className="pt-counts">
-            <Stepper label={t.adults} value={adults} min={1} onChange={setAdults} />
-            <Stepper label={t.children} value={children} min={0} onChange={setChildren} />
+            ))}
           </div>
-        </div>
 
-        {mode !== "stay" ? (
-          <div className="pt-route-fields">
-            <label className="pt-line">
-              <span>{t.start}</span>
-              <AddressInput placeholder={t.pickup} value={from} onSelect={setFrom} />
-            </label>
-            {mode === "single" ? (
-              <>
-                <button
-                  type="button"
-                  className="pt-swap"
-                  aria-label={t.swap}
-                  onClick={() => {
-                    setFrom(to);
-                    setTo(from);
-                  }}
-                >
-                  ⇄
-                </button>
-                <label className="pt-line">
-                  <span>{t.end}</span>
-                  <AddressInput placeholder={t.dropoff} value={to} onSelect={setTo} />
-                </label>
-              </>
-            ) : (
+          {mode !== "stay" ? (
+            <div className="pt-route-fields">
               <label className="pt-line">
-                <span>{t.itinerary}</span>
-                <input value={itinerary} onChange={(e) => setItinerary(e.target.value)} placeholder={t.itineraryPh} />
-              </label>
-            )}
-          </div>
-        ) : (
-          <label className="pt-line">
-            <span>{t.stayArea}</span>
-            <AddressInput placeholder={t.stayArea} value={stay} onSelect={setStay} />
-          </label>
-        )}
-
-        <div className="pt-meta-fields">
-          {mode === "stay" ? (
-            <>
-              <label className="pt-line">
-                <span>{t.arrival}</span>
-                <input type="date" value={arrival} onChange={(e) => setArrival(e.target.value)} />
-              </label>
-              <label className="pt-line">
-                <span>{t.departure}</span>
-                <input type="date" value={departure} onChange={(e) => setDeparture(e.target.value)} />
-              </label>
-            </>
-          ) : (
-            <>
-              <label className="pt-line">
-                <span>{t.date}</span>
-                <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
-              </label>
-              <label className="pt-line">
-                <span>{t.time}</span>
-                <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+                <span>{t.pickup}</span>
+                <AddressInput placeholder={t.pickup} value={from} onSelect={setFrom} />
               </label>
               {mode === "single" ? (
                 <label className="pt-line">
-                  <span>
-                    {t.flight} <em>{t.optional}</em>
-                  </span>
-                  <input value={contact.flight} onChange={(e) => setContact({ ...contact, flight: e.target.value })} />
+                  <span>{t.dropoff}</span>
+                  <AddressInput placeholder={t.dropoff} value={to} onSelect={setTo} />
                 </label>
               ) : (
-                <div className="pt-line">
-                  <span>{t.hours}</span>
-                  <Stepper label={t.hours} value={hours} min={3} onChange={setHours} hideLabel />
-                </div>
+                <label className="pt-line">
+                  <span>{t.itinerary}</span>
+                  <input value={itinerary} onChange={(e) => setItinerary(e.target.value)} placeholder={t.itineraryPh} />
+                </label>
               )}
-            </>
+            </div>
+          ) : (
+            <label className="pt-line">
+              <span>{t.stayArea}</span>
+              <AddressInput placeholder={t.stayArea} value={stay} onSelect={setStay} />
+            </label>
           )}
-        </div>
 
-        {mode === "single" && tripType === "return" ? (
           <div className="pt-meta-fields">
-            <label className="pt-line">
-              <span>{t.returnDate}</span>
-              <input type="date" value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />
-            </label>
-            <label className="pt-line">
-              <span>{t.returnTime}</span>
-              <input type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} />
-            </label>
+            {mode === "stay" ? (
+              <>
+                <label className="pt-line">
+                  <span>{t.arrival}</span>
+                  <input type="date" value={arrival} onChange={(e) => setArrival(e.target.value)} />
+                </label>
+                <label className="pt-line">
+                  <span>{t.departure}</span>
+                  <input type="date" value={departure} onChange={(e) => setDeparture(e.target.value)} />
+                </label>
+              </>
+            ) : (
+              <>
+                <label className="pt-line">
+                  <span>{t.date}</span>
+                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                </label>
+                <label className="pt-line">
+                  <span>{t.time}</span>
+                  <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+                </label>
+              </>
+            )}
           </div>
-        ) : null}
 
-        <div className="pt-map-wrap">
-          <p className="pt-map-caption">{mode === "stay" ? t.mapCaptionStay : t.mapCaption}</p>
-          <div className="pt-map" ref={mapRef} aria-label={t.mapCaption} />
-        </div>
+          {mode === "days" ? (
+            <div className="pt-line pt-hours">
+              <span>{t.hours}</span>
+              <Stepper label={t.hours} value={hours} min={3} onChange={setHours} hideLabel />
+            </div>
+          ) : null}
 
-        <div className="pt-ledger">
-          <div>
-            <span>{mode === "single" ? t.route : t.service}</span>
-            <strong>
-              {mode === "single"
-                ? `${from ? shortPlace(from.label) : "—"} → ${to ? shortPlace(to.label) : "—"}`
-                : mode === "days"
-                  ? `${activeMode.label}${from ? ` · ${shortPlace(from.label)}` : ""}`
-                  : stay
-                    ? shortPlace(stay.label)
-                    : "—"}
-            </strong>
-            <small>{t.vehicle}</small>
+          {mode === "single" ? (
+            <label className="pt-line">
+              <span>
+                {t.flight} <em>{t.optional}</em>
+              </span>
+              <input value={contact.flight} onChange={(e) => setContact({ ...contact, flight: e.target.value })} />
+            </label>
+          ) : null}
+
+          {mode === "single" && tripType === "return" ? (
+            <div className="pt-meta-fields">
+              <label className="pt-line">
+                <span>{t.returnDate}</span>
+                <input type="date" value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />
+              </label>
+              <label className="pt-line">
+                <span>{t.returnTime}</span>
+                <input type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} />
+              </label>
+            </div>
+          ) : null}
+
+          <div className="pt-counts">
+            <Stepper label={t.adults} value={adults} min={1} onChange={setAdults} />
+            <Stepper label={t.children} value={children} min={0} onChange={setChildren} />
+            <Stepper label={t.luggage} value={luggage} min={0} onChange={setLuggage} />
           </div>
-          <div>
-            <span>{mode === "single" ? t.distance : mode === "days" ? t.hoursLabel : t.datesLabel}</span>
-            <strong>
-              {mode === "single"
-                ? route
-                  ? `${route.km} km · ${fmtTime(route.minutes)}`
-                  : "—"
-                : mode === "days"
-                  ? `${hours} h`
-                  : stayDays
-                    ? `${stayDays}`
-                    : "—"}
-            </strong>
+
+          <div className="pt-chips">
+            {t.chips.map((chip) => {
+              if (chip.id === "return" && mode !== "single") return null;
+              const on = chip.id === "return" ? tripType === "return" : chips[chip.id];
+              return (
+                <button key={chip.id} type="button" className={on ? "is-on" : undefined} aria-pressed={on} onClick={() => toggleChip(chip.id)}>
+                  {chip.label}
+                </button>
+              );
+            })}
           </div>
-          <div>
-            <span>{t.fare}</span>
-            <strong>{fare != null ? eur(fare) : "—"}</strong>
-            <small>{t.fareNote}</small>
-          </div>
-          <div className="pt-ledger-cta">
-            <button type="button" className="pt-cream" onClick={requestQuote}>
+
+          <div className="pt-fare">
+            <div className="pt-fare-route">
+              <span>{mode === "single" ? t.route : t.service}</span>
+              <strong>{routeLabel}</strong>
+              <small>
+                {mode === "single" && route ? `${route.km} km · ${fmtTime(route.minutes)} · ` : ""}
+                {t.vehicle}
+              </small>
+            </div>
+            <div className="pt-fare-price">
+              <span>{t.fare}</span>
+              <strong>{fare != null ? eur(fare) : "—"}</strong>
+              <em>{t.fareNote}</em>
+            </div>
+            <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
               {t.quote} <span aria-hidden="true">→</span>
             </button>
           </div>
-        </div>
 
-        {notice && !contactOpen ? <p className="pt-notice">{notice}</p> : null}
+          {notice && !contactOpen ? <p className="pt-notice">{notice}</p> : null}
 
-        <div className={`pt-contact-reveal${contactOpen ? " is-open" : ""}`} id="pt-contact" aria-hidden={!contactOpen}>
-          <div className="pt-contact-reveal-inner">
-            <div className="pt-contact-panel">
-              <p className="pt-contact-summary">
-                {mode === "single"
-                  ? `${from ? shortPlace(from.label) : "—"} → ${to ? shortPlace(to.label) : "—"}`
-                  : mode === "days"
-                    ? `${activeMode.label}${from ? ` · ${shortPlace(from.label)}` : ""}`
-                    : stay
-                      ? shortPlace(stay.label)
-                      : "—"}
-                {fare != null ? ` · ${eur(fare)}` : ""}
-              </p>
-              <h3>{t.contactTitle}</h3>
-              <div className="pt-contact">
-                <label className="pt-line">
-                  <span>{t.name}</span>
-                  <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
-                </label>
-                <label className="pt-line">
-                  <span>{t.email}</span>
-                  <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
-                </label>
-                <label className="pt-line">
-                  <span>{t.phone}</span>
-                  <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
-                </label>
-                <label className="pt-line pt-line-wide">
-                  <span>{t.notes}</span>
-                  <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
-                </label>
+          <div className={`pt-contact-reveal${contactOpen ? " is-open" : ""}`} id="pt-contact" aria-hidden={!contactOpen}>
+            <div className="pt-contact-reveal-inner">
+              <div className="pt-contact-panel">
+                <p className="pt-contact-summary">
+                  {routeLabel}
+                  {fare != null ? ` · ${eur(fare)}` : ""}
+                </p>
+                <h3>{t.contactTitle}</h3>
+                <div className="pt-contact">
+                  <label className="pt-line">
+                    <span>{t.name}</span>
+                    <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
+                  </label>
+                  <label className="pt-line">
+                    <span>{t.email}</span>
+                    <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
+                  </label>
+                  <label className="pt-line">
+                    <span>{t.phone}</span>
+                    <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
+                  </label>
+                  <label className="pt-line pt-line-wide">
+                    <span>{t.notes}</span>
+                    <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
+                  </label>
+                </div>
+                {notice && contactOpen ? <p className="pt-notice">{notice}</p> : null}
+                <button type="button" className="pt-cream" onClick={sendRequest}>
+                  {t.send} <span aria-hidden="true">→</span>
+                </button>
               </div>
-              {notice && contactOpen ? <p className="pt-notice">{notice}</p> : null}
-              <button type="button" className="pt-cream" onClick={sendRequest}>
-                {t.send} <span aria-hidden="true">→</span>
-              </button>
             </div>
           </div>
+        </div>
+
+        <div className="pt-map-wrap">
+          <p className="pt-map-badge is-route">{routeLabel}</p>
+          {route ? <p className="pt-map-badge is-meta">{route.km} km · ~{route.minutes} min</p> : null}
+          <div className="pt-map" ref={mapRef} aria-label={mode === "stay" ? t.mapCaptionStay : t.mapCaption} />
         </div>
       </div>
     </section>
