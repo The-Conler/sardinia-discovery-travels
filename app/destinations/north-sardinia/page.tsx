@@ -7,7 +7,6 @@ import "./north-sardinia.css";
 import { NorthDestinations } from "./NorthDestinations";
 import { BookingSteps } from "./BookingSteps";
 import { RegionHighlights } from "../RegionHighlights";
-import { StockMark } from "../../stock/StockLabel";
 
 export const metadata: Metadata = pageMeta({
   title: "North Sardinia | Sardinia Discovery Travels",
@@ -37,14 +36,10 @@ export default function NorthSardiniaPage() {
             <picture>
               <source media="(max-width: 640px)" srcSet="/destinations/north/ns-hero-phone.webp" />
               <img src="/destinations/north/ns-hero.webp" alt="" fetchPriority="high" decoding="async" />
-              <StockMark src="/destinations/north/ns-hero.webp" corner="right" />
             </picture>
           </div>
           <div className="north-discovery-content">
-            <RegionHighlights
-              region="north"
-              heading={<div className="north-discovery-heading"><h1 id="north-title">North Sardinia</h1><p>Find your next island experience.</p></div>}
-            />
+            <RegionHighlights region="north" titleId="north-title" />
           </div>
         </section>
         <NorthDestinations items={destinations} />
