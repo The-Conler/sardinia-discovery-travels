@@ -9,7 +9,6 @@ import { SiteFooter } from "./SiteFooter";
 import { MosaicReveal } from "./MosaicReveal";
 import { GoogleReviews } from "./GoogleReviews";
 import { CinematicHero } from "./CinematicHero";
-import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
@@ -1286,7 +1285,6 @@ export function HomeView() {
         <SiteFooter />
       </div>
     </div>
-    <FloatingActions />
     </>
   );
 }

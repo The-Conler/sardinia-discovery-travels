@@ -180,14 +180,24 @@
   }
 
   .pkd-phone-actions button {
-    display: grid;
+    display: inline-flex;
     flex: none;
-    place-items: center;
+    align-items: center;
+    justify-content: center;
     width: 48px;
     height: 48px;
+    margin: 0;
+    padding: 0;
     border: 1px solid rgba(248, 244, 238, 0.16);
     border-radius: 50%;
     background: #2a2827;
+    line-height: 0;
+  }
+
+  .pkd-phone-actions button svg {
+    display: block;
+    /* The cart handle sits on the left, so the glyph reads a little right and high. */
+    transform: translate(-1px, 0.5px);
   }
 
   .pkd-phone-actions button.is-on {

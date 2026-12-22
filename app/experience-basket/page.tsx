@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { BasketCheckout } from "../basket/BasketCheckout";
 import "../basket/basket.css";
 
@@ -22,7 +21,6 @@ export default function ExperienceBasketPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

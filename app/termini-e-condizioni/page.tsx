@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { TermsView } from "./TermsView";
 import "./terms.css";
 
@@ -24,7 +23,6 @@ export default function TermsPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

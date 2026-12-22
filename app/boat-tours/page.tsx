@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { FloatingActions } from "../FloatingActions";
 import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
@@ -156,7 +155,6 @@ export default function BoatToursPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

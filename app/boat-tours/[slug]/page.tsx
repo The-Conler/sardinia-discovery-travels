@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { boatExperienceSlugs } from "../../destinations/experienceModel";
 import { importedBoatSlugs, importedExperienceCard } from "../importedTours";
 import { BoatExperienceDetail } from "../BoatExperienceDetail";
@@ -47,7 +46,6 @@ export default async function BoatExperiencePage({ params }: Props) {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

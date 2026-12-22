@@ -8,6 +8,7 @@ import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "./seo";
 import { BasketChrome } from "./basket/BasketChrome";
+import { FloatingActions } from "./FloatingActions";
 
 // Marks keyboard use on <html> so text fields only show the focus ring after a
 // key press (buttons and links already use :focus-visible). See globals.css.
@@ -88,6 +89,7 @@ export default function RootLayout({
       >
         {children}
         <BasketChrome />
+        <FloatingActions />
         <div className="vt-backdrop" aria-hidden="true" />
         <div className="vt-wipe" id="vt-wipe" aria-hidden="true" />
         <Script id="home-about-animations" strategy="afterInteractive">

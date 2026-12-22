@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { RentView } from "./RentView";
 import "../hotels/hotels.css";
 import "./rent.css";
@@ -26,7 +25,6 @@ export default function RentACarPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

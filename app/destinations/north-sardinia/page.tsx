@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import "./north-sardinia.css";
 import { NorthDestinations } from "./NorthDestinations";
 import { BookingSteps } from "./BookingSteps";
@@ -30,7 +29,6 @@ export default function NorthSardiniaPage() {
     <link rel="preload" as="image" href="/destinations/north/ns-hero-phone.webp" media="(max-width: 640px)" />
     <SiteHeader />
     {/* WhatsApp, Instagram and Contact bar, same as the other pages (outside the smooth scroller so it stays fixed). */}
-    <FloatingActions />
     <div id="smooth-wrapper"><div id="smooth-content">
       <main className="north-page">
         <section className="north-discovery north-discovery--hero" aria-labelledby="north-title">

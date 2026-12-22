@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { Detail } from "../../styled-experiences/Detail";
 import { nadirWine } from "../../styled-experiences/nadir";
 import { slowFood } from "../../styled-experiences/slow";
@@ -45,7 +44,6 @@ export default async function FoodWineDetailPage({ params }: Props) {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

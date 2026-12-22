@@ -94,18 +94,21 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   useEffect(() => {
     const button = requestRef.current;
     if (!button) return;
-    const io = new IntersectionObserver(([entry]) => setBarOn(!entry.isIntersecting), { threshold: 0.2 });
-    io.observe(button);
     const onScroll = () => {
+      const rect = button.getBoundingClientRect();
+      const mobile = window.matchMedia("(max-width: 768px)").matches;
+      // Keep the sticky bar hidden while any part of the main request button is still on screen.
+      const ctaVisible = rect.width > 0 && rect.bottom > 0 && rect.top < window.innerHeight;
+      setBarOn(mobile && !ctaVisible);
       const footer = document.getElementById("main-footer");
-      if (!footer) return;
-      setBarAway(footer.getBoundingClientRect().top < window.innerHeight - 24);
+      setBarAway(!!footer && footer.getBoundingClientRect().top < window.innerHeight - 24);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      io.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, [pkg.slug]);
 

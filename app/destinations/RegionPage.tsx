@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { BookingSteps } from "./north-sardinia/BookingSteps";
 import { RegionHighlights } from "./RegionHighlights";
 import "./north-sardinia/north-sardinia.css";
@@ -23,8 +22,7 @@ export function RegionPage({
     <>
       <link rel="preload" as="image" href={image} />
       <SiteHeader />
-      <FloatingActions />
-      <div id="smooth-wrapper"><div id="smooth-content">
+        <div id="smooth-wrapper"><div id="smooth-content">
         <main className="north-page">
           <section className="north-discovery north-discovery--hero" aria-labelledby={titleId}>
             <div className="north-hero-bg" aria-hidden="true">
