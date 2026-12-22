@@ -3,7 +3,7 @@
   color: #f8f4ee;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   min-height: calc(100 * var(--svh));
-  padding: 118px clamp(24px, 3.5vw, 56px) 88px;
+  padding: 148px clamp(24px, 3.5vw, 56px) 88px;
 }
 
 .terms-open { margin-bottom: 36px; max-width: none; }
@@ -58,27 +58,40 @@
   width: 100%;
 }
 
+html:has(.terms-page),
+body:has(.terms-page) {
+  background: #1f1d1c;
+}
+
 body:has(.terms-page) .travel-header,
 body:has(.terms-page) .travel-header.is-top,
 body:has(.terms-page) .travel-header.is-scrolled {
   top: 0;
   transform: translate(-50%, 0);
-  background: rgba(31, 29, 28, 0.94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+  background: transparent;
+  border: 0;
 }
 
 body:has(.terms-page) .travel-header .nav-pill,
 body:has(.terms-page) .travel-header.is-top .nav-pill,
 body:has(.terms-page) .travel-header.is-scrolled .nav-pill {
-  background: rgba(31, 29, 28, 0.94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(9, 4, 3, 0.92);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   border: 0;
-  border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 0;
   box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  html body:has(.terms-page) > .travel-header {
+    zoom: 1 !important;
+    --vw: var(--ivw, 1vw);
+    --vh: var(--ivh, 1vh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1dvh);
+  }
 }
 
 @media (max-width: 1023.98px) {

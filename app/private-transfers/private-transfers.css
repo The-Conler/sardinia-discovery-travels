@@ -1,4 +1,5 @@
 .pt-page {
+  --pu: calc(1px / var(--site-zoom, 1));
   background: #1f1d1c;
   color: #f8f4ee;
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
@@ -74,16 +75,17 @@
   margin: 0;
   max-width: 12ch;
   color: #f8f4ee;
+  font-family: var(--font-display-serif), Georgia, "Times New Roman", serif;
   font-size: clamp(42px, calc(4.4 * var(--vw, 1vw)), 76px);
-  font-weight: 520;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
 }
 
 @media (min-width: 1024px) {
   .pt-hero h1 {
-    font-size: clamp(64px, 5vw, 72px);
-    letter-spacing: -0.03em;
+    font-size: clamp(calc(64 * var(--pu)), calc(7.2 * var(--vw)), calc(96 * var(--pu)));
+    letter-spacing: -0.04em;
   }
 }
 
@@ -126,8 +128,9 @@
 .pt-how h2 {
   margin: 0;
   color: #f8f4ee;
+  font-family: var(--font-display-serif), Georgia, "Times New Roman", serif;
   font-size: clamp(36px, calc(3.4 * var(--vw, 1vw)), 60px);
-  font-weight: 520;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.02;
 }
@@ -184,7 +187,7 @@
 
 .pt-board {
   padding: 22px 24px 24px;
-  border: 1px solid rgba(248, 244, 238, 0.11);
+  border: 1px solid rgba(248, 244, 238, 0.12);
   border-radius: 18px;
   background: #242220;
 }
@@ -399,15 +402,23 @@
 }
 
 @media (min-width: 1024px) {
-  #smooth-content > main.pt-page,
-  .pt-page,
-  body:has(.pt-page) .travel-header {
-    zoom: 1;
-    --vw: var(--ivw, 1vw);
-    --vh: var(--ivh, 1vh);
-    --svh: var(--ivh, 1svh);
-    --dvh: var(--ivh, 1dvh);
-  }
+  .pt-hero { padding: calc(120 * var(--pu)) calc(56 * var(--pu)) calc(48 * var(--pu)); }
+  .pt-plan,
+  .pt-how,
+  .pt-faq { padding: calc(72 * var(--pu)) calc(56 * var(--pu)); }
+  .pt-plan h2,
+  .pt-faq h2,
+  .pt-how h2 { font-size: clamp(calc(40 * var(--pu)), calc(4.2 * var(--vw)), calc(64 * var(--pu))); }
+  .pt-board { padding: calc(22 * var(--pu)) calc(24 * var(--pu)) calc(24 * var(--pu)); }
+  .pt-map { height: calc(380 * var(--pu)); }
+  .pt-hero-aside p,
+  .pt-plan-intro,
+  .pt-faq-head p { font-size: calc(17 * var(--pu)); }
+  .pt-mode-tabs button { font-size: calc(16 * var(--pu)); }
+  .pt-line input,
+  .pt-ac input { font-size: calc(16 * var(--pu)); }
+  .pt-cream { padding: calc(14 * var(--pu)) calc(22 * var(--pu)); font-size: calc(15 * var(--pu)); }
+  .pt-kicker { font-size: calc(12 * var(--pu)); }
 }
 
 .pt-pin {
