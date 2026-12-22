@@ -60,8 +60,8 @@
 }
 
 .terms-page .terms-index {
-  position: sticky;
-  top: 108px;
+  position: static;
+  top: auto;
   margin: 0;
   padding: 18px 18px 8px;
   border: 1px solid rgba(248, 244, 238, 0.12);
@@ -217,7 +217,17 @@
 .terms-sign:last-child { margin-bottom: 0; }
 
 @media (min-width: 1024px) {
-  .terms { zoom: calc(1 / var(--site-zoom)); }
+  /* The page is a child of the zoomed shell. Leave it at zoom 1 so type stays crisp.
+     Do not scale it back up with zoom: 2. Sticky is not used on this page. */
+  #smooth-content > main:has(.terms-page),
+  #smooth-content > main.terms {
+    zoom: 1;
+    --vw: var(--ivw, 1vw);
+    --vh: var(--ivh, 1vh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1dvh);
+  }
+  .terms { zoom: 1; }
   .terms-page .terms-index > .acc-a { grid-template-rows: 1fr; }
   .terms-page .terms-index .acc-body { opacity: 1; filter: none; }
   .terms-page .terms-index > .acc-q .acc-icon { display: none; }
@@ -227,7 +237,7 @@
 @media (max-width: 1023.98px) {
   .terms { padding: 108px 14px 72px; }
   .terms-layout { grid-template-columns: 1fr; gap: 18px; }
-  .terms-page .terms-index { position: static; }
+  .terms-page .terms-index { position: static; top: auto; }
   .terms-card { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px; }
   .terms h1, .terms-head h1 { font-size: 36px; }
   .terms-card h2 { font-size: 20px; }
@@ -235,8 +245,8 @@
 
 /* Partner terms keep the same page shell and a readable document column. */
 .terms:not(.terms-page) .terms-index {
-  position: sticky;
-  top: 108px;
+  position: static;
+  top: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
