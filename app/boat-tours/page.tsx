@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { FloatingActions } from "../FloatingActions";
 import { StockMark } from "../stock/StockLabel";
 import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
@@ -74,18 +73,24 @@ export default function BoatToursPage() {
 
   return (
     <>
+      <link rel="preload" as="image" href="/experiences/boat-hero.webp" media="(min-width: 701px)" />
+      <link rel="preload" as="image" href="/experiences/boat-hero-m.webp" media="(max-width: 700px)" />
+      <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main className="boat-page">
-            <SiteHeader />
-
             <section className="boat-hero-wrap" aria-label={it ? "Tour in barca" : "Boat tours"}>
               <h1 className="sr-only">{it ? "Tour in barca" : "Boat tours"}</h1>
               <div className="boat-hero">
-                <img
-                  src="/experiences/boat-hero.webp"
-                  alt="Aerial view of a motor yacht crossing clear turquoise water"
-                />
+                <picture>
+                  <source media="(max-width: 700px)" srcSet="/experiences/boat-hero-m.webp" />
+                  <img
+                    src="/experiences/boat-hero.webp"
+                    alt="Aerial view of a motor yacht crossing clear turquoise water"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
                 <StockMark src="/experiences/boat-hero.webp" corner="right" />
                 <div className="boat-hero-shade" />
               </div>
@@ -150,7 +155,6 @@ export default function BoatToursPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

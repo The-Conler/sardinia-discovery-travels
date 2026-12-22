@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://sardiniadiscoverytravels.com";
 export const SITE_NAME = "Sardinia Discovery Travels";
 export const SHARE_IMAGE = {
-  url: "/og-image.jpg",
+  url: "/og-image.webp",
   width: 1200,
   height: 630,
   alt: "A motor yacht crossing clear turquoise water off the coast of Sardinia",

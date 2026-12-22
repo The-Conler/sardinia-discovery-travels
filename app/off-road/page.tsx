@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { OffRoadView } from "./OffRoadView";
 import "../contact/contact.css";
 import "../hotels/hotels.css";
@@ -27,7 +26,6 @@ export default function OffRoadPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

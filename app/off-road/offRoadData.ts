@@ -1,3 +1,6 @@
+import { niedduOffroadPhotos, orgosoloOffroadPhotos } from "../styled-experiences/exploring";
+import { nadirOffroadPhotos } from "../styled-experiences/nadir";
+
 export type Area = "Gallura" | "Supramonte" | "Barbagia" | "Ogliastra";
 export type TourKind = "Half day" | "Full day";
 
@@ -12,8 +15,8 @@ export const TOUR_KINDS: TourKind[] = ["Half day", "Full day"];
 
 export type Fact = { icon: string; label: string };
 
-export type TourGroup = "Quad tours" | "Buggy tours";
-export const TOUR_GROUPS: TourGroup[] = ["Quad tours", "Buggy tours"];
+export type TourGroup = "Quad tours" | "Buggy tours" | "4x4 tours";
+export const TOUR_GROUPS: TourGroup[] = ["Quad tours", "Buggy tours", "4x4 tours"];
 
 export type Tour = {
   id: string;
@@ -134,6 +137,54 @@ const CLIENT_TOURS: Tour[] = [
     ],
     length: "",
   },
+  {
+    id: "offroad-farm-lunch",
+    name: "4x4 off-road excursion with a farm lunch",
+    nameIt: "Escursione 4x4 con pranzo contadino",
+    group: "4x4 tours",
+    meta: "4x4 tour",
+    metaIt: "Tour 4x4",
+    area: "",
+    kind: "Full day",
+    img: nadirOffroadPhotos[0],
+    text: "A day by 4x4 through the Marganai woods in the Iglesiente, from Cagliari. The route passes the karst ground of Domusnovas, the Reigraxius and Sa Duchessa mines, the Marganai deer oasis, and the empty village of Arenas. Lunch is at a mountain hut: cured meats and cheeses, carasau bread, pasta, seasonal vegetables, rustic desserts and house wine. The return to Cagliari is set for 17:00. Closed shoes, a hat and water are recommended. The page gives 8 hours.",
+    textIt: "Una giornata in 4x4 nei boschi del Marganai, nell’Iglesiente, da Cagliari. Il percorso passa dal carsismo di Domusnovas, dalle miniere di Reigraxius e Sa Duchessa, dall’oasi dei cervi del Marganai e dal villaggio disabitato di Arenas. Il pranzo è in una capanna di montagna: salumi e formaggi, pane carasau, pasta, verdure di stagione, dolci rustici e vino della casa. Il rientro a Cagliari è previsto alle 17:00. Sono consigliate scarpe chiuse, cappello e acqua. La pagina indica 8 ore.",
+    facts: [{ icon: "clock", label: "8 h" }],
+    photos: nadirOffroadPhotos,
+    length: "8 hours",
+  },
+  {
+    id: "offroad-monte-nieddu-cascate",
+    name: "4x4 to the Rio Pitrisconi waterfalls, Monte Nieddu",
+    nameIt: "4x4 alle cascate del Rio Pitrisconi, Monte Nieddu",
+    group: "4x4 tours",
+    meta: "4x4 tour",
+    metaIt: "Tour 4x4",
+    area: "Gallura",
+    kind: "Half day",
+    img: niedduOffroadPhotos[0],
+    text: "A half-day 4x4 on Monte Nieddu, behind San Teodoro, a few kilometres south of Olbia. The page names Punta Maggiore at 970 metres as one of the highest peaks in Gallura, and woods of oak, downy oak and cork oak. The drive goes to the Pala di Monti viewpoint, with the Gulf of Olbia, Tavolara, San Teodoro and its lagoon, then a walk at Pitrisconi to the natural pools and the waterfall of Rio Pitrisconi. There is a stop at the Vedetta Palemonti viewpoint at 615 metres, and a tasting of typical products at the end. Included: the 4x4, a certified guide, and the tasting. Bring a swimsuit, a towel and trainers.",
+    textIt: "Un 4x4 di mezza giornata sul Monte Nieddu, alle spalle di San Teodoro, pochi chilometri a sud di Olbia. La pagina indica Punta Maggiore a 970 metri come una delle vette più alte della Gallura, e boschi di querce, roverelle e sughere. Si va al punto panoramico di Pala di Monti, con il Golfo di Olbia, Tavolara, San Teodoro e la laguna, poi una passeggiata a Pitrisconi fino alle piscine naturali e alla cascata del Rio Pitrisconi. C’è una sosta alla Vedetta Palemonti a 615 metri, e una degustazione di prodotti tipici alla fine. Incluso: il 4x4, una guida certificata e la degustazione. Porta costume, asciugamano e scarpe da ginnastica.",
+    facts: [{ icon: "clock", label: "Half day" }],
+    photos: niedduOffroadPhotos,
+    length: "Half day",
+  },
+  {
+    id: "offroad-orgosolo-monte-novo",
+    name: "4x4 to Orgosolo and Monte Novo San Giovanni",
+    nameIt: "4x4 a Orgosolo e Monte Novo San Giovanni",
+    group: "4x4 tours",
+    meta: "4x4 tour",
+    metaIt: "Tour 4x4",
+    area: "Barbagia",
+    kind: "Full day",
+    img: orgosoloOffroadPhotos[0],
+    text: "A full day from Olbia, San Teodoro and Padru to Orgosolo and Monte Novo San Giovanni. The page calls it easy and suitable for everyone. It includes the village and its murals, then a guided walk. A track through thick wood reaches a clearing and the limestone tacco of Monte Novo San Giovanni. A rock stair climbs to the top at 1,360 metres, with a view all round the mountains of the centre of Sardinia. Included: the 4x4, a certified guide, and shoes. Bring trainers. The page does not give a price.",
+    textIt: "Una giornata intera da Olbia, San Teodoro e Padru a Orgosolo e Monte Novo San Giovanni. La pagina la descrive facile e adatta a tutti. Include il paese e i murales, poi una camminata guidata. Una carrareccia nel bosco arriva a una radura e al tacco calcareo di Monte Novo San Giovanni. Una scalinata rocciosa sale alla cima a 1.360 metri, con vista a 360 gradi sulle montagne del centro della Sardegna. Incluso: il 4x4, una guida certificata e le scarpe. Porta scarpe da ginnastica. La pagina non indica un prezzo.",
+    facts: [{ icon: "clock", label: "Full day" }],
+    photos: orgosoloOffroadPhotos,
+    length: "Full day",
+  },
 ];
 
 export const TOURS: Tour[] = CLIENT_TOURS;
@@ -208,7 +259,41 @@ const BUGGY_DETAILS: TourDetails = {
   meeting: "B&B La Baita di Aritzo, Via Bigna e Mariccu 4, 08031 Aritzo NU",
 };
 
-export const detailsFor = (t: Tour): TourDetails => (t.id === "buggy-gennargentu" ? BUGGY_DETAILS : NO_DETAILS);
+const NIEDDU_4X4: TourDetails = {
+  stops: [
+    { title: "Vedetta Palemonti", text: "A viewpoint at 615 metres." },
+    { title: "Pala di Monti", text: "Views of the Gulf of Olbia, Tavolara, San Teodoro and its lagoon." },
+    { title: "Rio Pitrisconi", text: "A walk to the natural pools and the waterfall. A swim is possible." },
+    { title: "Tasting", text: "Typical products at the end of the excursion." },
+  ],
+  included: [
+    { icon: "car", title: "4x4" },
+    { icon: "user", title: "Certified guide" },
+    { icon: "wine", title: "Tasting of typical products" },
+  ],
+  bring: "A swimsuit, a towel and trainers.",
+  rules: "The page describes the excursion as suitable for everyone.",
+};
+
+const ORGOSOLO_4X4: TourDetails = {
+  stops: [
+    { title: "Orgosolo", text: "The village and its murals." },
+    { title: "Monte Novo San Giovanni", text: "A guided walk. A track through the wood reaches the limestone tacco, then a rock stair to the top at 1,360 metres." },
+  ],
+  included: [
+    { icon: "car", title: "4x4" },
+    { icon: "user", title: "Certified guide" },
+    { icon: "check", title: "Shoes" },
+  ],
+  bring: "Trainers.",
+  rules: "The page describes it as easy and suitable for everyone. Departure from Olbia, San Teodoro and Padru.",
+};
+
+export const detailsFor = (t: Tour): TourDetails =>
+  t.id === "buggy-gennargentu" ? BUGGY_DETAILS
+  : t.id === "offroad-monte-nieddu-cascate" ? NIEDDU_4X4
+  : t.id === "offroad-orgosolo-monte-novo" ? ORGOSOLO_4X4
+  : NO_DETAILS;
 
 /*
  * Stock photos for the tour page galleries (public/off-road/stock/), from Pexels

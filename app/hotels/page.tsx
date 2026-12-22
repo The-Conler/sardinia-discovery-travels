@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { HotelsView } from "./HotelsView";
 import "../contact/contact.css";
 import "./hotels.css";
@@ -26,7 +25,6 @@ export default function HotelsPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }
