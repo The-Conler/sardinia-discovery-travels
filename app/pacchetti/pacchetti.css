@@ -25,7 +25,11 @@ body:has(.pk-page) main { position: relative; }
 .pk-page > .pk-slidehero,
 .pk-page > .pk-examples-block { position: relative; z-index: 1; }
 .pk-page > .pk-examples-block { background: #161412; }
-.pk-page .north-steps { background: #161412; }
+.pk-page .north-steps {
+  background: #161412;
+  color: #f8f4ee;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
 /* Closed cards show the step itself: number above the title, the paragraph,
    icon rows, and (on the first card) the example package. Opening a card
    only widens it. */
@@ -132,13 +136,36 @@ body:has(.pk-page) main { position: relative; }
   color: inherit;
   text-decoration: none;
 }
-.pk-step-pack img {
+.pk-step-shot {
+  position: relative;
+  flex: none;
   width: 58px;
   height: 58px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+.pk-step-pack img,
+.pk-step-shot img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  max-width: 58px;
+  max-height: 58px;
   flex: none;
   object-fit: cover;
   border-radius: 10px;
 }
+.pk-step-shot .stock-label {
+  top: 2px;
+  left: 2px;
+  right: auto;
+  max-width: calc(100% - 4px);
+  padding: 1px 4px;
+  font-size: 8px;
+  line-height: 1.1;
+}
+.pk-step-shot .stock-full { display: none; }
+.pk-step-shot .stock-short { display: inline; }
 .pk-step-pack-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 auto; }
 .pk-step-pack-copy strong {
   color: #fff;
@@ -175,10 +202,14 @@ body:has(.pk-page) main { position: relative; }
     padding: calc(0.5 * var(--vw));
     border-radius: calc(0.9 * var(--vw));
   }
-  .pk-step-pack img {
-    width: calc(3.4 * var(--vw));
-    height: calc(3.4 * var(--vw));
-    border-radius: calc(0.55 * var(--vw));
+  .pk-step-pack img,
+  .pk-step-shot,
+  .pk-step-shot img {
+    width: 58px;
+    height: 58px;
+    max-width: 58px;
+    max-height: 58px;
+    border-radius: 10px;
   }
   .pk-step-pack-copy strong { font-size: calc(0.95 * var(--vw)); }
   .pk-step-pack-sub { font-size: calc(0.72 * var(--vw)); }
