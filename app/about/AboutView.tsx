@@ -54,6 +54,9 @@ const work = [
     itTitle: "Conoscenza locale",
     text: "Deep knowledge of the territory, built on years of living and working on the island.",
     itText: "Conoscenza profonda del territorio, costruita su anni di vita e di lavoro sull'isola.",
+    img: "/about/perda-e-liana.webp",
+    headline: "The island, known firsthand",
+    itHeadline: "L'isola, conosciuta di persona",
     icon: (
       <Icon>
         <circle cx="12" cy="12" r="10" />
@@ -67,6 +70,9 @@ const work = [
     itTitle: "Partner locali selezionati",
     text: "A network of selected local partners for stays, boats, guides, and on-the-ground help.",
     itText: "Una rete di partner locali selezionati per soggiorni, barche, guide e assistenza sul posto.",
+    img: "/about/gruppo-folk.webp",
+    headline: "People who live here",
+    itHeadline: "Persone che vivono qui",
     icon: (
       <Icon>
         <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
@@ -81,6 +87,9 @@ const work = [
     itTitle: "Pianificazione senza stress",
     text: "Attention to every detail, clear plans, and services chosen around what you actually need.",
     itText: "Attenzione a ogni dettaglio, piani chiari e servizi scelti intorno a ciò di cui hai davvero bisogno.",
+    img: "/transfers/opening.webp",
+    headline: "Every detail, already considered",
+    itHeadline: "Ogni dettaglio, già pensato",
     icon: (
       <Icon>
         <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
@@ -93,6 +102,9 @@ const work = [
     itTitle: "Con te durante il viaggio",
     text: "Our team stays by your side during the journey, with constant attention to your needs.",
     itText: "Il nostro team resta al tuo fianco durante il viaggio, con attenzione costante alle tue esigenze.",
+    img: "/menu/cliffs-dusk.webp",
+    headline: "Support that stays with you",
+    itHeadline: "Un supporto che resta con te",
     icon: (
       <Icon>
         <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
@@ -118,10 +130,24 @@ export function AboutView() {
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-ab-reveal]"));
+    const show = (node: HTMLElement) => node.classList.add("is-in");
+    let observer: IntersectionObserver | undefined;
+    if (reduce) reveals.forEach(show);
+    else {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) show(entry.target as HTMLElement);
+        });
+      }, { threshold: 0.3 });
+      reveals.forEach((node) => observer?.observe(node));
+    }
     return () => {
       window.removeEventListener("scroll", onScroll);
       if (frame) cancelAnimationFrame(frame);
       portrait.style.transform = "";
+      observer?.disconnect();
     };
   }, []);
   const pills = it
@@ -183,56 +209,34 @@ export function AboutView() {
         <TravelStories />
       </section>
 
-      <section className="ab-section ab-section--tight" id="how-we-work" aria-labelledby="ab-work-title">
-        <div className="ab-inner ab-inner--wide">
-          <div className="ab-section-head">
-            <p className="ab-kicker">{say("How we work", "Come lavoriamo", lang)}</p>
-            <h2 id="ab-work-title" className="ab-title">
-              {say("Clear plans, local partners, and steady support", "Piani chiari, partner locali e un supporto costante", lang)}
-            </h2>
-          </div>
-          <div className="ab-grid ab-grid--work">
-            {work.map((item) => (
-              <article className="ab-tile" key={item.title}>
-                <span className="ab-tile-icon">{item.icon}</span>
-                <h3>{it ? item.itTitle : item.title}</h3>
-                <p>{it ? item.itText : item.text}</p>
-              </article>
-            ))}
-          </div>
+      <section className="ab-section ab-work" id="how-we-work" aria-labelledby="ab-work-title">
+        <div className="ab-work-head" data-ab-reveal>
+          <h2 id="ab-work-title">
+            {it ? <>Piani chiari, partner locali e un <em>supporto costante</em></> : <>Clear plans, local partners, and <em>steady support</em></>}
+          </h2>
+          <p>
+            {say(
+              "Local knowledge, selected partners, and steady support from the first plan to the last day.",
+              "Conoscenza locale, partner selezionati e un supporto costante dal primo piano all'ultimo giorno.",
+              lang,
+            )}
+          </p>
         </div>
-      </section>
-
-      <section className="ab-section ab-section--tight" aria-labelledby="ab-cta-title">
-        <div className="ab-inner">
-          <div className="ab-cta">
-            <div className="ab-cta-media" aria-hidden="true">
-              <img src="/menu/cliffs-dusk.webp" alt="" loading="lazy" decoding="async" />
-              <StockMark src="/menu/cliffs-dusk.webp" corner="right" />
-            </div>
-            <p className="ab-kicker">{say("Plan with Claudio", "Pianifica con Claudio", lang)}</p>
-            <h2 id="ab-cta-title" className="ab-title">
-              {say("Ready to experience Sardinia with us?", "Pronto a vivere la Sardegna con noi?", lang)}
-            </h2>
-            <p className="ab-lead">
-              {say(
-                "Tell us when you are coming and what you want to do. Claudio and the team will help you shape a journey that fits.",
-                "Dicci quando arrivi e che cosa vuoi fare. Claudio e il team ti aiutano a costruire un viaggio adatto a te.",
-                lang,
-              )}
-            </p>
-            <a className="ab-cta-btn" href="/contact">
-              <span className="ab-cta-btn-text" aria-hidden="true">
-                <span className="ab-cta-btn-roller">
-                  <span className="ab-cta-btn-line">{say("Book an appointment", "Prenota un appuntamento", lang)}</span>
-                  <span className="ab-cta-btn-line">{say("Book an appointment", "Prenota un appuntamento", lang)}</span>
-                </span>
-                <span className="ab-cta-btn-ico"><ArrowIcon /></span>
-              </span>
-              <span className="sr-only">{say("Book an appointment", "Prenota un appuntamento", lang)}</span>
-              <span className="ab-cta-btn-arrow" aria-hidden="true"><ArrowIcon /></span>
-            </a>
-          </div>
+        <div className="ab-work-grid">
+          {work.map((item, index) => (
+            <article className="ab-work-card" data-ab-reveal key={item.title} style={{ ["--ab-delay" as string]: `${index * 0.2}s` }}>
+              <span className="ab-work-badge">{item.icon}</span>
+              <div className="ab-work-media">
+                <img src={item.img} alt="" loading="lazy" decoding="async" />
+                <StockMark src={item.img} />
+              </div>
+              <div className="ab-work-copy">
+                <p>{it ? item.itTitle : item.title}</p>
+                <h3>{it ? item.itHeadline : item.headline}</h3>
+                <span>{it ? item.itText : item.text}</span>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
     </div>

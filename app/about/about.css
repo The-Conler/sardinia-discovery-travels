@@ -123,6 +123,143 @@
   .ab-open-mark { font-size: calc(15 * var(--abu)); }
 }
 
+/* How we work: centered heading and four photo cards with a badge across the top edge. */
+.ab-work { padding-top: 88px; padding-bottom: 96px; }
+.ab-work-head {
+  max-width: 720px;
+  margin: 0 auto 64px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s linear 0.2s, transform 1s linear 0.2s;
+}
+.ab-work-head.is-in { opacity: 1; transform: none; }
+.ab-work-head h2 {
+  margin: 0;
+  color: #f8f4ee;
+  font-size: clamp(32px, 3.4vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.ab-work-head h2 em {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 500;
+}
+.ab-work-head p {
+  margin: 16px auto 0;
+  max-width: 46ch;
+  color: rgba(248, 244, 238, 0.68);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ab-work-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px 18px;
+  padding-top: 28px;
+}
+.ab-work-card {
+  position: relative;
+  min-height: 420px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out var(--ab-delay, 0s), transform 0.6s ease-out var(--ab-delay, 0s);
+}
+.ab-work-card.is-in { opacity: 1; transform: none; }
+.ab-work-badge {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 244, 238, 0.22);
+  background: #161412;
+  color: #f8f4ee;
+  transform: translate(-50%, -50%);
+}
+.ab-work-badge svg { width: 22px; height: 22px; color: #11b6bb; }
+.ab-work-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #1f1d1c;
+}
+.ab-work-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ab-work-card .stock-label { top: 14px; left: 14px; right: auto; }
+.ab-work-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(22, 20, 18, 0.08) 20%, rgba(22, 20, 18, 0.78) 100%);
+}
+.ab-work-copy {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  right: 18px;
+  bottom: 22px;
+  text-align: center;
+  color: #f8f4ee;
+}
+.ab-work-copy p {
+  margin: 0 0 8px;
+  color: rgba(248, 244, 238, 0.78);
+  font-size: 13px;
+}
+.ab-work-copy h3 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.ab-work-copy span {
+  display: block;
+  color: rgba(248, 244, 238, 0.78);
+  font-size: 14px;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  .ab-work-card:hover .ab-work-media img { transform: scale(1.05); }
+}
+@media (max-width: 1023px) {
+  .ab-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .ab-work-grid { grid-template-columns: 1fr; }
+  .ab-work-card { min-height: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-work-head, .ab-work-card { opacity: 1; transform: none; transition: none; }
+  .ab-work-media img { transition: none; }
+}
+@media (min-width: 1024px) {
+  .ab-work { padding-top: calc(72 * var(--abu)); padding-bottom: calc(88 * var(--abu)); }
+  .ab-work-head { margin-bottom: calc(72 * var(--abu)); }
+  .ab-work-head h2 { font-size: calc(48 * var(--abu)); }
+  .ab-work-head p { font-size: calc(16 * var(--abu)); }
+  .ab-work-grid { gap: calc(28 * var(--abu)) calc(18 * var(--abu)); padding-top: calc(28 * var(--abu)); }
+  .ab-work-card { min-height: calc(440 * var(--abu)); }
+  .ab-work-badge { width: calc(52 * var(--abu)); height: calc(52 * var(--abu)); }
+  .ab-work-badge svg { width: calc(22 * var(--abu)); height: calc(22 * var(--abu)); }
+  .ab-work-media { border-radius: calc(20 * var(--abu)); }
+  .ab-work-copy h3 { font-size: calc(22 * var(--abu)); }
+  .ab-work-copy span { font-size: calc(14 * var(--abu)); }
+}
+
 /* About page. Scoped to .ab-* — do not touch globals.css. */
 .ab-page {
   --ab-gutter: clamp(32px, calc(5.5 * var(--vw)), 110px);

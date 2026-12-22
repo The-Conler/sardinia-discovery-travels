@@ -269,6 +269,14 @@
 @media (min-width: 1024px) {
   #smooth-content > [data-footer-2] { zoom: 1; }
   [data-footer-2] .pin-spacer { zoom: 1; }
+  /* Keep the glass panel shorter than the viewport so its top stays below the fixed header. */
+  [data-footer-2] { --panel-padding: 26px; --panel-margin: 18px; }
+  [data-footer-2] .rule { margin: 36px 0 22px; }
+  [data-footer-2] .columns ul { gap: 7px; margin-top: 8px; }
+  [data-footer-2] .legal { margin-top: 56px; }
+  [data-footer-2] .legal .fine p + p { margin-top: 5px; }
+  [data-footer-2] .mark img { height: 46px; }
+  [data-footer-2] .lead .value { margin-top: 6px; }
 }
 [data-footer-2].site-footer { overflow: clip; }
 @media (max-width: 768px), (pointer: coarse) {
