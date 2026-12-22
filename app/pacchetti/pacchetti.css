@@ -139,18 +139,18 @@ body:has(.pk-page) main { position: relative; }
 .pk-step-shot {
   position: relative;
   flex: none;
-  width: 58px;
-  height: 58px;
+  width: 80px;
+  height: 80px;
   overflow: hidden;
   border-radius: 10px;
 }
 .pk-step-pack img,
 .pk-step-shot img {
   display: block;
-  width: 58px;
-  height: 58px;
-  max-width: 58px;
-  max-height: 58px;
+  width: 80px;
+  height: 80px;
+  max-width: 80px;
+  max-height: 80px;
   flex: none;
   object-fit: cover;
   border-radius: 10px;
@@ -205,10 +205,10 @@ body:has(.pk-page) main { position: relative; }
   .pk-step-pack img,
   .pk-step-shot,
   .pk-step-shot img {
-    width: 58px;
-    height: 58px;
-    max-width: 58px;
-    max-height: 58px;
+    width: 80px;
+    height: 80px;
+    max-width: 80px;
+    max-height: 80px;
     border-radius: 10px;
   }
   .pk-step-pack-copy strong { font-size: calc(0.95 * var(--vw)); }

@@ -18,7 +18,9 @@ export default function TermsPage() {
       <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <TermsView />
+          <main>
+            <TermsView />
+          </main>
           <SiteFooter />
         </div>
       </div>

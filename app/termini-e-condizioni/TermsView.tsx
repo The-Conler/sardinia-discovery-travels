@@ -41,7 +41,7 @@ export function TermsView() {
   const indexLabel = it ? "In questa pagina" : "On this page";
 
   return (
-    <main className="terms terms-page">
+    <div className="terms terms-page">
       <header className="terms-open">
         <p className="terms-crumb">
           <a href={it ? "/?lang=it" : "/"}>{it ? "Home" : "Home"}</a>
@@ -234,6 +234,6 @@ export function TermsView() {
           </section>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
