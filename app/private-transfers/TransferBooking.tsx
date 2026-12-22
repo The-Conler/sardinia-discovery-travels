@@ -78,6 +78,7 @@ export function TransferBooking() {
   const [departure, setDeparture] = useState("");
   const [contact, setContact] = useState({ name: "", email: "", phone: "", flight: "", notes: "" });
   const [notice, setNotice] = useState("");
+  const [contactOpen, setContactOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   const [route, setRoute] = useState<{ km: number; minutes: number } | null>(null);
@@ -132,24 +133,27 @@ export function TransferBooking() {
       }
       if (!mapObj.current) {
         mapObj.current = L.map(mapRef.current, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([40.98, 9.45], 9);
-        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-          maxZoom: 16,
-          attribution: "Tiles &copy; Esri",
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap",
+          className: "pt-dark-tiles",
         }).addTo(mapObj.current);
       }
       const map = mapObj.current as any;
       setTimeout(() => map.invalidateSize(), 0);
       layersRef.current.forEach((layer) => map.removeLayer(layer));
       layersRef.current = [];
-      const pin = (place: Place, letter: string) =>
-        L.marker([place.lat, place.lng], {
+      const pin = (place: Place, letter: string) => {
+        const name = shortPlace(place.label).replace(/[&<>"']/g, "");
+        return L.marker([place.lat, place.lng], {
           icon: L.divIcon({
             className: "pt-pin",
-            html: `<span>${letter}</span>`,
-            iconSize: [28, 28],
+            html: `<span class="pt-pin-letter">${letter}</span><span class="pt-pin-name">${name}</span>`,
+            iconSize: [168, 28],
             iconAnchor: [14, 14],
           }),
         }).addTo(map);
+      };
       if (routeFrom) layersRef.current.push(pin(routeFrom, mode === "stay" ? "A" : "A"));
       if (routeTo) layersRef.current.push(pin(routeTo, "B"));
       if (routeFrom && routeTo && geomRef.current) {
@@ -185,20 +189,26 @@ export function TransferBooking() {
 
   const activeMode = t.modes.find((item) => item.id === mode) ?? t.modes[0];
 
+  const routeReady =
+    mode === "single"
+      ? !!from && !!to && !!date && (tripType === "oneway" || !!returnDate)
+      : mode === "days"
+        ? !!from && !!date && hours > 0
+        : !!stay && !!arrival && !!departure;
+
   const requestQuote = () => {
-    const routeReady =
-      mode === "single"
-        ? !!from && !!to && !!date && (tripType === "oneway" || !!returnDate)
-        : mode === "days"
-          ? !!from && !!date && hours > 0
-          : !!stay && !!arrival && !!departure;
     if (!routeReady) {
       setNotice(t.needRoute);
       return;
     }
+    setNotice("");
+    setContactOpen(true);
+    window.setTimeout(() => document.getElementById("pt-contact")?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
+  };
+
+  const sendRequest = () => {
     if (!contact.name.trim() || !contact.email.trim()) {
       setNotice(t.needContact);
-      document.getElementById("pt-contact")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     setNotice("");
@@ -403,25 +413,47 @@ export function TransferBooking() {
           </div>
         </div>
 
-        <div className="pt-contact" id="pt-contact">
-          <label className="pt-line">
-            <span>{t.name}</span>
-            <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
-          </label>
-          <label className="pt-line">
-            <span>{t.email}</span>
-            <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
-          </label>
-          <label className="pt-line">
-            <span>{t.phone}</span>
-            <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
-          </label>
-          <label className="pt-line pt-line-wide">
-            <span>{t.notes}</span>
-            <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
-          </label>
+        {notice && !contactOpen ? <p className="pt-notice">{notice}</p> : null}
+
+        <div className={`pt-contact-reveal${contactOpen ? " is-open" : ""}`} id="pt-contact" aria-hidden={!contactOpen}>
+          <div className="pt-contact-reveal-inner">
+            <div className="pt-contact-panel">
+              <p className="pt-contact-summary">
+                {mode === "single"
+                  ? `${from ? shortPlace(from.label) : "—"} → ${to ? shortPlace(to.label) : "—"}`
+                  : mode === "days"
+                    ? `${activeMode.label}${from ? ` · ${shortPlace(from.label)}` : ""}`
+                    : stay
+                      ? shortPlace(stay.label)
+                      : "—"}
+                {fare != null ? ` · ${eur(fare)}` : ""}
+              </p>
+              <h3>{t.contactTitle}</h3>
+              <div className="pt-contact">
+                <label className="pt-line">
+                  <span>{t.name}</span>
+                  <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
+                </label>
+                <label className="pt-line">
+                  <span>{t.email}</span>
+                  <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
+                </label>
+                <label className="pt-line">
+                  <span>{t.phone}</span>
+                  <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
+                </label>
+                <label className="pt-line pt-line-wide">
+                  <span>{t.notes}</span>
+                  <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
+                </label>
+              </div>
+              {notice && contactOpen ? <p className="pt-notice">{notice}</p> : null}
+              <button type="button" className="pt-cream" onClick={sendRequest}>
+                {t.send} <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
         </div>
-        {notice ? <p className="pt-notice">{notice}</p> : null}
       </div>
     </section>
   );
