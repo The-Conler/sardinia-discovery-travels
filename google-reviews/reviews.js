@@ -3,7 +3,7 @@ const GOOGLE_REVIEWS_URL = '#';
 // Reviewer photos matched by the supplied filenames; review text supplied by the owner.
 const reviews = [
   {
-    "photo": "/sardinia-discovery-travels/google-reviews/photos/renee-williams.png",
+    "photo": "/sardinia-discovery-travels/google-reviews/photos/renee-williams.webp",
     "avatar": "",
     "initials": "RW",
     "name": "Renee Williams",
@@ -13,7 +13,7 @@ const reviews = [
     "fullText": "This boat tour was, without question, one of the highlights of our trip. From the moment we stepped aboard, our captain and crew were absolutely incredible. They made the entire experience feel so personal, taking the time to make sure everyone was comfortable and creating an unforgettable day for our family.\n\nThe boat itself was beautiful, spotless, and impeccably maintained. Every stop along the route was even more breathtaking than the last—the crystal-clear water and stunning scenery felt almost unreal.. No matter which route you choose, you’re guaranteed an amazing experience.\n\nThis wasn’t just a boat tour; it was a memory we’ll cherish forever. I cannot recommend this experience highly enough. Thank you for making our day so special.\n\nGrazie, and God bless!"
   },
   {
-    "photo": "/sardinia-discovery-travels/google-reviews/photos/katelyn-hill.png",
+    "photo": "/sardinia-discovery-travels/google-reviews/photos/katelyn-hill.webp",
     "avatar": "",
     "initials": "KH",
     "name": "Katelyn Hill",
@@ -23,7 +23,7 @@ const reviews = [
     "fullText": "Highly recommend this excursion! We spent my husband’s birthday on this tour with our 2 year old daughter and we loved every second of it. The crew was so accommodating and they did a great job of taking us to the most beautiful and uncrowded locations. The catamaran was amazing and so comfortable. We did our tour at the end of May and it wasn’t too busy. Our only regret was not wearing our shoes on the beach when the skipper suggested it, we live in Hawaii and thought we would be fine without shoes but we definitely wished we had them so we will definitely trust the skipper next time. Loved the tour, it was one of the best days of our trip!"
   },
   {
-    "photo": "/sardinia-discovery-travels/google-reviews/photos/april-arnone.png",
+    "photo": "/sardinia-discovery-travels/google-reviews/photos/april-arnone.webp",
     "avatar": "",
     "initials": "AA",
     "name": "April Arnone",
@@ -33,7 +33,7 @@ const reviews = [
     "fullText": "My husband and I had such a wonderful, private, sailboat experience! Our Captain was friendly, personable, and knowledgeable. We were shown the best spots and had some very tasty foods. The trip was also catered to our requests. Highly recommend. Great experience from start to finish! Thanks again!"
   },
   {
-    "photo": "/sardinia-discovery-travels/google-reviews/photos/lisa-zeno.png",
+    "photo": "/sardinia-discovery-travels/google-reviews/photos/lisa-zeno.webp",
     "avatar": "",
     "initials": "LZ",
     "name": "Lisa Zeno",
@@ -43,7 +43,7 @@ const reviews = [
     "fullText": "I began working with Claudio 4 months before our trip. I found him through a Sardinian travel website and also saw his agency mentioned on TripAdvisor.\n\nWe began an email correspondence. I told him what plans I hoped to do, he suggested some and he came up with a plan. 2 boat trips (Maddalena Archipelago and The Gulf of Orsei) and a cooking class!\n\nHe made all the arrangements (even wetsuits as the ocean temperature was still quite cold in May), communicated efficiently and was available for all of my questions.\n\nI cannot recommend Claudio and Sardinia Discovery Travels enough!"
   },
   {
-    "photo": "/sardinia-discovery-travels/google-reviews/photos/joseph-costa.png",
+    "photo": "/sardinia-discovery-travels/google-reviews/photos/joseph-costa.webp",
     "avatar": "",
     "initials": "JC",
     "name": "Joseph Costa",

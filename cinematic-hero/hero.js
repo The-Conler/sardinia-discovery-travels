@@ -1,16 +1,16 @@
 // Swap images and copy here. No library, framework, or build step required.
 const slides = [
   {
-    image: '/sardinia-discovery-travels/cinematic-hero/photos/coastal-hike.png',
-    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/coastal-hike.png',
+    image: '/sardinia-discovery-travels/cinematic-hero/photos/coastal-hike.webp',
+    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/coastal-hike-m.webp',
     headlineLine1: 'Give your story an', headlineLine2: 'unforgettable entrance',
     taglineBold: 'Turn any first impression into a moment people remember.',
     taglineRest: 'A cinematic hero built to introduce your next idea, product, or story.',
     alt: 'Hiker on a rocky coastal trail overlooking the sea'
   },
   {
-    image: '/sardinia-discovery-travels/cinematic-hero/photos/porto-flavia.png',
-    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/porto-flavia.png',
+    image: '/sardinia-discovery-travels/cinematic-hero/photos/porto-flavia.webp',
+    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/porto-flavia-m.webp',
     headlineLine1: 'Follow the horizon.', headlineLine2: 'Find something new.',
     taglineBold: 'Let curiosity take you a little further.',
     taglineRest: 'Open waters, endless possibility, and a fresh perspective waiting just beyond the familiar.',
@@ -18,7 +18,7 @@ const slides = [
   },
   {
     image: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.webp',
-    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa.webp',
+    thumb: '/sardinia-discovery-travels/cinematic-hero/photos/sa-stiddiosa-m.webp',
     headlineLine1: 'Leave the noise.', headlineLine2: 'Enter the extraordinary.',
     taglineBold: 'Some moments deserve your full attention.',
     taglineRest: 'Step into the stillness and discover a different rhythm, where every detail has room to breathe.',
@@ -58,15 +58,20 @@ class CinematicHero extends HTMLElement {
       </section>`;
     const images = root.querySelector('.images');
     const strip = root.querySelector('.thumbnails');
+    const mobile = window.matchMedia('(max-width: 700px)').matches;
+    const slideSrc = (slide) => mobile ? slide.image.replace(/\.webp$/, '-m.webp') : slide.image;
     slides.forEach((slide, index) => {
-      // Warm the full-size photos before a visitor selects another slide.
-      const preload = new Image();
-      preload.src = slide.image;
+      // Load the first photo now. Later slides wait until the visitor moves on.
+      if (index === 0) {
+        const preload = new Image();
+        preload.src = slideSrc(slide);
+      }
       const panel = document.createElement('div');
       panel.className = 'panel';
       const media = document.createElement('div');
       media.className = 'media';
-      media.style.backgroundImage = `url("${slide.image}")`;
+      media.style.backgroundImage = index === 0 ? `url("${slideSrc(slide)}")` : 'none';
+      media.dataset.src = slideSrc(slide);
       media.append(stockPill("right"));
       panel.append(media);
       panel.style.zIndex = index === 0 ? '1' : '0';
@@ -226,6 +231,7 @@ class CinematicHero extends HTMLElement {
     const incoming = panels[index];
     const outMedia = outgoing.querySelector('.media');
     const inMedia = incoming.querySelector('.media');
+    if (inMedia.dataset.src) inMedia.style.backgroundImage = `url("${inMedia.dataset.src}")`;
     const content = root.querySelector('.content');
     this.setActiveThumb(index);
     const gsap = await this.whenGsap();
