@@ -143,7 +143,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const peopleCount = group.match(/(\d+)\s*(persone|people|persons|person)/i);
   if (peopleCount) params.set("people", peopleCount[1]);
   const requestHref = `/plan-your-trip?${params.toString()}`;
-  const [tab, setTab] = useState<"overview" | "itinerary" | "included" | "info">("overview");
+  const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
   const basket = useBasket();
   const basketId = `pkg:${pkg.slug}`;
   const inBasket = basket.some((line) => line.id === basketId);
@@ -152,7 +152,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
 
   useEffect(() => {
     setSlide(0);
-    setTab("overview");
+    setTab("itinerary");
   }, [pkg.slug]);
 
   const tabSlot = useRef<HTMLDivElement>(null);
@@ -265,7 +265,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <div className="pkd-tabbar" id="pkd-itinerary">
             <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
               {([
-                ["overview", t.tabOverview],
                 ["itinerary", t.tabItinerary],
                 ["included", t.tabIncluded],
                 ["info", t.tabInfo],
@@ -280,12 +279,11 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       {tabFixed && createPortal(
         <div className="pkd-tabbar is-stuck" id="pkd-itinerary" style={{ top: tabFixed.top, left: tabFixed.left, width: tabFixed.width }}>
           <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
-            {([
-              ["overview", t.tabOverview],
-              ["itinerary", t.tabItinerary],
-              ["included", t.tabIncluded],
-              ["info", t.tabInfo],
-            ] as const).map(([id, label]) => (
+              {([
+                ["itinerary", t.tabItinerary],
+                ["included", t.tabIncluded],
+                ["info", t.tabInfo],
+              ] as const).map(([id, label]) => (
               <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
             ))}
           </div>
@@ -293,15 +291,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </div>,
         document.body,
       )}
-
-      {tab === "overview" && highlights.length > 0 ? (
-        <section className="pkd-panel" aria-label={t.tabOverview}>
-          <h2>{t.tabOverview}</h2>
-          <ul className="pkd-openlist">
-            {highlights.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      ) : null}
 
       {tab === "itinerary" && (
         <section className="pkd-panel" id="pkd-itinerary" aria-label={t.tabItinerary}>

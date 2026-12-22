@@ -239,34 +239,46 @@
   .pkd-phone-days {
     position: relative;
     margin: 18px 14px 0;
-    padding: 0 0 0 16px;
+    padding: 0;
     list-style: none;
-  }
-
-  .pkd-phone-days::before {
-    content: "";
-    position: absolute;
-    top: 8px;
-    bottom: 8px;
-    left: 5px;
-    width: 2px;
-    background: #11b6bb;
   }
 
   .pkd-phone-days li {
     position: relative;
+    display: grid;
+    grid-template-columns: max-content 12px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
     margin-bottom: 10px;
   }
 
-  .pkd-phone-days li::before {
-    content: "";
-    position: absolute;
-    top: 18px;
-    left: -14px;
-    width: 8px;
-    height: 8px;
+  .pkd-phone-daymark {
+    margin-top: 14px;
+    color: #11b6bb;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pkd-phone-daydot {
+    position: relative;
+    width: 10px;
+    height: 10px;
+    margin-top: 18px;
     border-radius: 50%;
     background: #11b6bb;
+    box-shadow: 0 0 0 4px rgba(17, 182, 187, 0.28), 0 0 12px rgba(17, 182, 187, 0.55);
+  }
+
+  .pkd-phone-days li:not(:last-child) .pkd-phone-daydot::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 14px;
+    bottom: -28px;
+    width: 1px;
+    background: rgba(248, 244, 238, 0.18);
+    transform: translateX(-50%);
   }
 
   .pkd-phone-day {

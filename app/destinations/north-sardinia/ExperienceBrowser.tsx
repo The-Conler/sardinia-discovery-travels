@@ -7,6 +7,7 @@ import { StockLabel } from "../../stock/StockLabel";
 import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
 import { toggleBasket, useBasket } from "../../basket/store";
+import { splitItineraryStop } from "../../itineraryTime";
 import { basketCopy } from "../../basket/copy";
 
 type Experience = { title: string };
@@ -322,9 +323,9 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
     return () => window.removeEventListener("keydown", onKey);
   }, [n, lightbox]);
   const tabs: [Tab, string][] = [
+    h.body.itinerary.length ? ["itinerary", h.labels.itinerary] as [Tab, string] : null,
     h.body.included.length ? ["included", h.labels.included] as [Tab, string] : null,
     h.body.notIncluded.length ? ["excluded", h.labels.excluded] as [Tab, string] : null,
-    h.body.itinerary.length ? ["itinerary", h.labels.itinerary] as [Tab, string] : null,
     h.body.options.length ? ["options", h.labels.options] as [Tab, string] : null,
     h.body.notes.length ? ["notes", h.labels.notes] as [Tab, string] : null,
     n ? ["gallery", h.labels.gallery] as [Tab, string] : null,
@@ -377,9 +378,10 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {active === "excluded" && <BulletList items={h.body.notIncluded} />}
               {active === "itinerary" && (
                 <ol className="nsp-timeline">
-                  {h.body.itinerary.map(stepText => (
-                    <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>
-                  ))}
+                  {h.body.itinerary.map((stepText, index) => {
+                    const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
+                    return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+                  })}
                 </ol>
               )}
               {active === "options" && <BulletList items={h.body.options} />}
@@ -405,7 +407,10 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
           <BulletList items={chosen.body.notIncluded} />
           {chosen.body.itinerary.length > 0 && (
             <ol className="nsp-timeline">
-              {chosen.body.itinerary.map(stepText => <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>)}
+              {chosen.body.itinerary.map((stepText, index) => {
+                const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
+                return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+              })}
             </ol>
           )}
           <BulletList items={chosen.body.options} />

@@ -186,6 +186,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const open = openDays.has(index);
             return (
               <li key={`${day.title}-${index}`}>
+                <span className="pkd-phone-daymark">{`${it ? "Giorno" : "Day"} ${index + 1}`}</span>
+                <span className="pkd-phone-daydot" aria-hidden="true" />
                 <div className={`pkd-phone-day acc${open ? " is-open" : ""}`}>
                   <button type="button" className="acc-q" aria-expanded={open} onClick={() => setOpenDays((prev) => {
                     const next = new Set(prev);
@@ -193,7 +195,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     else next.add(index);
                     return next;
                   })}>
-                    <span>{`${it ? "GIORNO" : "DAY"} ${index + 1}${parts.date ? ` · ${parts.date}` : ""}`}</span>
+                    {parts.date ? <span>{parts.date}</span> : null}
                     <strong>{heading}</strong>
                     <i className="acc-icon is-plus" aria-hidden="true" />
                   </button>

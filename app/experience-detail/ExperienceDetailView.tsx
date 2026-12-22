@@ -4,6 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
 import { detailCopy } from "./copy";
+import { splitItineraryStop } from "../itineraryTime";
 import type { DetailFact, DetailModel } from "./model";
 import "./experience-detail.css";
 
@@ -244,16 +245,19 @@ function MobileDetail({
           <section className="ed-m-sec">
             <h2>{copy.itinerary}</h2>
             <ol className="ed-m-time">
-              {model.steps.map((step, index) => (
+              {model.steps.map((step, index) => {
+                const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                return (
                 <li key={`${step.title}-${index}`}>
-                  <span>{index + 1}</span>
+                  <small>{step.time || stop.when}</small>
+                  <span aria-hidden="true" />
                   <div>
-                    {step.time ? <small>{step.time}</small> : null}
-                    <b>{step.title}</b>
+                    <b>{stop.text}</b>
                     {step.text ? <p>{step.text}</p> : null}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ol>
           </section>
         ) : null}
@@ -509,19 +513,20 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
               <h2>{copy.expect}</h2>
               {model.stepNote ? <p className="ed-note">{model.stepNote}</p> : null}
               <ol className="ed-steps">
-                {steps.map((step, index) => (
+                {steps.map((step, index) => {
+                  const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                  return (
                   <li key={`${step.title}-${index}`}>
-                    <span>{index + 1}</span>
+                    <small>{step.time || stop.when}</small>
+                    <span aria-hidden="true" />
                     <div>
-                      <div className="ed-step-top">
-                        <strong>{step.title}</strong>
-                        {step.time ? <small>{step.time}</small> : null}
-                      </div>
+                      <strong>{stop.text}</strong>
                       {step.text ? <p>{step.text}</p> : null}
                       {step.image ? <img src={step.image} alt="" /> : null}
                     </div>
                   </li>
-                ))}
+                  );
+                })}
               </ol>
             </article>
             <div className="ed-stack">

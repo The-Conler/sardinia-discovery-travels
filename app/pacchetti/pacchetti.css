@@ -2002,9 +2002,9 @@ body:has(.pk-detail) { background: #161412; }
 .pkd-days > li { position: relative; display: grid; grid-template-columns: calc(140 * var(--pu)) calc(18 * var(--pu)) minmax(0, 1fr) calc(42 * var(--pu)); gap: calc(14 * var(--pu)); align-items: start; padding: calc(18 * var(--pu)) 0; border-bottom: 1px solid rgba(246, 241, 234, 0.12); }
 .pkd-days > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(140 * var(--pu) + 8 * var(--pu)); width: 1px; background: rgba(246, 241, 234, 0.2); }
 .pkd-daymark { display: flex; flex-direction: column; gap: calc(4 * var(--pu)); }
-.pkd-daymark span { color: rgba(246, 241, 234, 0.55); font-size: calc(12 * var(--pu)); font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
+.pkd-daymark span { color: #11b6bb; font-size: calc(13 * var(--pu)); font-weight: 700; letter-spacing: 0.04em; text-transform: none; }
 .pkd-daymark small { color: #11b6bb; font-size: calc(13 * var(--pu)); }
-.pkd-dot { position: relative; z-index: 1; width: calc(10 * var(--pu)); height: calc(10 * var(--pu)); margin-top: calc(4 * var(--pu)); border-radius: 50%; background: #11b6bb; justify-self: center; }
+.pkd-dot { position: relative; z-index: 1; width: calc(10 * var(--pu)); height: calc(10 * var(--pu)); margin-top: calc(4 * var(--pu)); border-radius: 50%; background: #11b6bb; box-shadow: 0 0 0 calc(4 * var(--pu)) rgba(17, 182, 187, 0.28), 0 0 calc(12 * var(--pu)) rgba(17, 182, 187, 0.55); justify-self: center; }
 .pkd-daycopy { min-width: 0; }
 .pkd-daycopy strong { display: block; margin-bottom: calc(6 * var(--pu)); color: #f6f1ea; font-size: calc(18 * var(--pu)); font-weight: 650; }
 .pkd-daycopy p, .pkd-dayrest { margin: 0; color: rgba(246, 241, 234, 0.72); font-size: calc(15 * var(--pu)); line-height: 1.5; white-space: pre-line; }
@@ -2256,7 +2256,7 @@ body:has(.pk-page) [data-footer-2] .film {
 .pkd-days > li .pkd-daymark { grid-area: auto; }
 .pkd-days > li .pkd-dot { grid-area: auto; margin-top: calc(6 * var(--pu)); }
 .pkd-days > li .pkd-daycopy { grid-area: auto; }
-.pkd-daymark span { color: rgba(246, 241, 234, 0.72); font-size: calc(13 * var(--pu)); letter-spacing: 0.14em; text-transform: uppercase; }
+.pkd-daymark span { color: #11b6bb; font-size: calc(13 * var(--pu)); font-weight: 700; letter-spacing: 0.04em; text-transform: none; }
 .pkd-daymark small { color: rgba(246, 241, 234, 0.55); font-size: calc(15 * var(--pu)); }
 .pkd-daycopy strong { display: block; margin: 0 0 calc(10 * var(--pu)); color: #fff; font-size: calc(28 * var(--pu)); font-weight: 600; line-height: 1.15; }
 .pkd-daycopy p { margin: 0; color: rgba(246, 241, 234, 0.78); font-size: calc(16 * var(--pu)); line-height: 1.55; display: block; -webkit-line-clamp: unset; max-height: none; overflow: visible; }
