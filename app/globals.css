@@ -2996,7 +2996,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   background: #111;
 }
 
-.boat-hero > img {
+.boat-hero > img,
+.boat-hero > picture,
+.boat-hero > picture img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -4619,7 +4621,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   background: #12323a;
 }
 
-.boat-hero > img {
+.boat-hero > img,
+.boat-hero > picture img {
   object-position: center center;
   transform: none;
 }

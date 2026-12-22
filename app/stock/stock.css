@@ -68,6 +68,11 @@
     padding: 3px 8px;
     font-size: 11px;
   }
+  /* Destination heroes dropped the stock pill. Keep these two heroes clear of the header and titles. */
+  .boat-hero > .stock-label,
+  .ht-hero-media > .stock-label {
+    display: none;
+  }
   /* Package heroes: keep the pill on the photo, under the header, clear of the Menu button. */
   .pkd-open-media .stock-label {
     top: 136px;

@@ -1170,11 +1170,20 @@
   border-radius: 22px;
 }
 .dest-modal .nsp {
+  display: flex;
+  flex-direction: column;
   max-height: 88vh;
   overflow: hidden;
   border-radius: 22px;
 }
-.dest-modal .nsp-scroll { max-height: 88vh; }
+.dest-modal .nsp-scroll {
+  max-height: 88vh;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
 
 @media (max-width: 1023.98px) {
   .dest-card-grid.north-split-list,
