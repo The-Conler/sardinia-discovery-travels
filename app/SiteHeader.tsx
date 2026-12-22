@@ -125,14 +125,20 @@ export function SiteHeader() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrolled = window.scrollY > 120;
+      const wrapper = document.getElementById("smooth-wrapper");
+      const scrolled = Math.max(window.scrollY, wrapper?.scrollTop ?? 0) > 120;
       setIsScrolled(scrolled);
       syncHeaderChrome(scrolled);
       setActiveDropdown(null);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const wrapper = document.getElementById("smooth-wrapper");
+    wrapper?.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      wrapper?.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   useEffect(() => {
