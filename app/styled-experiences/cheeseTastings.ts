@@ -14,11 +14,11 @@ const shared: StyledCard["text"] = {
   it: "C’è anche una degustazione condivisa. Partecipanti: da 2 a 6 al massimo. Durata: 2 ore, mattina o pomeriggio. Prezzo di vendita: 90 euro. Include la degustazione. Non include autista, pranzo o guida. Si può prenotare un’esperienza privata, contattaci.",
 };
 
-function tastingCard(slug: string, place: StyledCard["place"], gallery: string[]): StyledCard {
+function tastingCard(slug: string, place: StyledCard["place"], gallery: string[], title: StyledCard["title"]): StyledCard {
   return {
     group: "food-and-wine",
     slug,
-    title: { en: "Cheese Tasting", it: "Degustazione di formaggi" },
+    title,
     badge: { en: "Food and wine", it: "Cibo e vino" },
     text: tasting,
     image: gallery[0],
@@ -46,10 +46,12 @@ export const cheeseTastings: StyledCard[] = [
     "cheese-tasting-porto-rotondo",
     { en: "Olbia (north), Porto Rotondo", it: "Olbia (nord), Porto Rotondo" },
     shots("porto-rotondo", 10),
+    { en: "Cheese Tasting in Porto Rotondo", it: "Degustazione di formaggi a Porto Rotondo" },
   ),
   tastingCard(
     "cheese-tasting-gergei",
     { en: "Gergei", it: "Gergei" },
     shots("gergei", 13),
+    { en: "Cheese Tasting in Gergei", it: "Degustazione di formaggi a Gergei" },
   ),
 ];

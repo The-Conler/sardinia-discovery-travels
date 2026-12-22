@@ -17,6 +17,7 @@ import { syncHeaderChrome } from "./headerChrome";
 import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
+import { packageStock } from "./stock/slots";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -116,7 +117,7 @@ const serviceCards = [
   },
   {
     eyebrow: "Guided Days",
-    title: "Escursioni",
+    title: "Adventure",
     description: "Coastlines, viewpoints, and trails shaped around your pace.",
     image: "/experiences/escursioni.webp",
   },
@@ -1077,14 +1078,14 @@ export function HomeView() {
                 <img
                   width="1280"
                   height="1920"
-                  src="images/la-pelosa.webp"
+                  src="/images/la-pelosa.webp"
                   className="home-about-img"
                   alt="The perfect Sardinia experience"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
                 />
-                <StockMark src="images/la-pelosa.webp" />
+                <StockMark src="/images/la-pelosa.webp" />
               </div>
               <div className="info">
                 <p className="home-about-eyebrow">{selectedLanguage.code === "it" ? "L'isola, con calma" : "The island, slowly"}</p>
@@ -1168,8 +1169,8 @@ export function HomeView() {
               }}
             >
               {serviceCards.map((card) =>
-                card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Escursioni" || card.title === "Cooking Classes" ? (
-                  <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Escursioni" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
+                card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Adventure" || card.title === "Cooking Classes" ? (
+                  <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Adventure" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
                     <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
@@ -1250,11 +1251,12 @@ export function HomeView() {
               const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
               const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
               const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
+              const photo = pkg.images[0] || packageStock(pkg.slug) || "";
               return (
                 <a className="home-package-card" href={href} key={pkg.slug}>
                   <div className="home-package-photo">
-                    <img src={pkg.images[0]} alt="" loading="lazy" decoding="async" />
-                    <StockMark src={pkg.images[0]} />
+                    {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : null}
+                    {photo ? <StockMark src={photo} /> : null}
                     <span className="home-package-duration">{duration}</span>
                   </div>
                   <div className="home-package-body">

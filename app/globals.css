@@ -4820,13 +4820,27 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 }
 
 @media (max-width: 700px) {
+  .boat-hero-wrap { display: flex; flex-direction: column; }
+  .boat-hero { min-height: 38dvh; height: 38dvh; }
+  .boat-hero-wrap .boat-book {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 28px);
+    margin: -28px 14px 12px;
+    padding: 8px 58px 8px 8px;
+  }
+  .boat-next { margin-top: 28px; }
   .boat-page {
     padding: 0;
     background: #1f1d1c;
   }
 
   .boat-hero {
-    min-height: calc(calc(100 * var(--vh)) - 24px);
+    min-height: 38dvh;
+    height: 38dvh;
     border-radius: 0 0 22px 22px;
     padding: 0;
   }
@@ -4836,9 +4850,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   }
 
   .boat-book {
-    bottom: 0;
     grid-template-columns: 1fr;
-    transform: translate(-50%, 50%);
   }
 
   .boat-book-field:nth-child(even) {
@@ -6194,4 +6206,11 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     border-radius: 12px;
     object-fit: cover;
   }
+}
+
+/* Keep the right-edge social dock from covering search fields, + buttons, and card actions. */
+@media (max-width: 640px) {
+  .ed-m-fab { right: 58px; }
+  .ht-search { padding-right: 58px; }
+  .ed-m-bar, .pkd-phone-bar { z-index: 46; }
 }

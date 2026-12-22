@@ -29,6 +29,7 @@ const IT_TITLES: Record<string, string> = {
   "/events": "Top Eventi | Sardinia Discovery Travels",
   "/about-sardinia": "Scopri la Sardegna | Sardinia Discovery Travels",
   "/pacchetti": "Pacchetti | Sardinia Discovery Travels",
+  "/termini-partner": "Termini e condizioni per i partner | Sardinia Discovery Travels",
 };
 
 const englishTitles = new Map<string, string>();
@@ -43,10 +44,18 @@ export function pagePath() {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
 
+function routeLang(path = pagePath()): SiteLang | null {
+  if (path === "/pacchetti" || path.startsWith("/pacchetti/") || path === "/termini-partner") return "it";
+  if (path === "/packages" || path.startsWith("/packages/")) return "en";
+  return null;
+}
+
 export function readSiteLang(): SiteLang {
   if (typeof window === "undefined") return "en";
   const q = new URLSearchParams(window.location.search).get("lang");
   if (isSiteLang(q)) return q;
+  const forced = routeLang();
+  if (forced) return forced;
   try {
     const saved = window.localStorage.getItem(SITE_LANG_KEY);
     if (isSiteLang(saved)) return saved;

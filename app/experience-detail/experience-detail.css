@@ -419,10 +419,9 @@
     padding: 8px 8px 8px 18px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
-    background: rgba(28, 30, 27, 0.9);
+    background: #1c1e1b;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    backdrop-filter: blur(20px) saturate(1.25);
-    -webkit-backdrop-filter: blur(20px) saturate(1.25);
+    isolation: isolate;
     transition: opacity 220ms ease, transform 220ms ease;
   }
   .ed-m-bar.is-away {
@@ -430,7 +429,8 @@
     pointer-events: none;
     transform: translateY(12px);
   }
-  .ed-m-bar > div { min-width: 0; }
+  .ed-m-bar > div { min-width: 0; overflow: hidden; }
+  .ed-m-bar small { max-width: 100%; }
   .ed-m-bar b {
     display: block;
     overflow: hidden;

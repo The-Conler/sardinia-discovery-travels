@@ -11,6 +11,7 @@
 .or-page .or-open .ht-hero-media { z-index: 0; border-radius: 0 0 28px 28px; }
 .or-page .or-open .ht-hero-shade { background: linear-gradient(180deg, rgba(7, 18, 28, 0.28), transparent 22%, rgba(7, 18, 28, 0.12)); }
 .or-page .or-open + .ht-section { padding-top: 88px; }
+.or-page .or-open .boat-book { z-index: 3; }
 .or-page .boat-book-field svg { width: 22px; height: 22px; }
 
 /* Tour type chips under the tours title */
@@ -26,6 +27,21 @@
 
 @media (max-width: 640px) {
   .or-credits { font-size: 13px; padding-bottom: 40px; }
+}
+@media (max-width: 700px) {
+  .or-page .ht-hero.or-open { flex-direction: column; min-height: 0; height: auto; }
+  .or-page .or-open .ht-hero-media { position: relative; inset: auto; width: 100%; height: 38dvh; min-height: 220px; }
+  .or-page .or-open .boat-book {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 28px);
+    margin: -28px 14px 12px;
+    padding: 8px 58px 8px 8px;
+  }
+  .or-page .or-open + .ht-section { padding-top: 28px; }
 }
 
 /* Header pinned to the very top as a full-width bar, the same as on the

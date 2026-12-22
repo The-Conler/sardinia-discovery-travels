@@ -9,6 +9,8 @@ const EXPERIENCE: Record<string, string> = {
   "A Day as a Beekeeper": "beekeeper.webp",
   "Oil Tasting": "oil.webp",
   "Cheese Tasting": "cheese.webp",
+  "Cheese Tasting in Porto Rotondo": "cheese.webp",
+  "Cheese Tasting in Gergei": "cheese.webp",
   "Mirto Tasting": "mirto.webp",
   "San Pantaleo & Costa Smeralda": "san-pantaleo.webp",
   "Castelsardo": "castelsardo.webp",

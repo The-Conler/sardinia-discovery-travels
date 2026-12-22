@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
 import { HERO_FOCUS, THEMES, spareNotes } from "./packages";
@@ -84,32 +83,6 @@ function peopleFact(note: string, lang: "it" | "en") {
   return { icon: "people" as const, label, text: `${size} ${lang === "it" ? "persone" : "people"}` };
 }
 
-function FactTimeline({ items }: { items: string[] }) {
-  if (!items.length) return null;
-  return (
-    <ol className="pkd-days">
-      {items.map((item, index) => {
-        const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
-        return (
-          <li key={`${index}-${item}`}>
-            <div className="pkd-daymark">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-            </div>
-            <span className="pkd-dot" aria-hidden="true" />
-            <div className="pkd-daycopy">
-              <strong>{item}</strong>
-            </div>
-            <figure className="pkd-dayphoto">
-              <img src={thumb} alt="" />
-              {isStockPhoto(thumb) ? <StockLabel /> : null}
-            </figure>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const lang = useSiteLang();
   const t = PK[lang];
@@ -143,64 +116,16 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const peopleCount = group.match(/(\d+)\s*(persone|people|persons|person)/i);
   if (peopleCount) params.set("people", peopleCount[1]);
   const requestHref = `/plan-your-trip?${params.toString()}`;
-  const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
   const basket = useBasket();
   const basketId = `pkg:${pkg.slug}`;
   const inBasket = basket.some((line) => line.id === basketId);
   const [slide, setSlide] = useState(0);
+  const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
   const hikes = copy.days.map((day) => parseDayHike(day.text));
 
   useEffect(() => {
     setSlide(0);
-    setTab("itinerary");
-  }, [pkg.slug]);
-
-  const tabSlot = useRef<HTMLDivElement>(null);
-  const [tabFixed, setTabFixed] = useState<{ top: number; left: number; width: number; height: number } | null>(null);
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (window.matchMedia("(max-width: 768px)").matches) {
-        setTabFixed(null);
-        return;
-      }
-      const slot = tabSlot.current;
-      if (!slot) return;
-      const header = document.querySelector(".travel-header")?.getBoundingClientRect().bottom ?? 96;
-      const spot = slot.getBoundingClientRect();
-      const zoom = Number(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-      const scale = 1 / zoom;
-      const gap = 16;
-      const top = Math.round((header + gap) * scale);
-      document.documentElement.style.setProperty("--pkd-tab-top", `${top}px`);
-      const next = spot.top < header + gap ? { top, left: Math.round(spot.left * scale), width: Math.round(spot.width * scale), height: Math.round(slot.offsetHeight || spot.height) } : null;
-      setTabFixed((prev) => {
-        if (!prev && !next) return prev;
-        if (prev && next && prev.top === next.top && prev.left === next.left && prev.width === next.width && prev.height === next.height) return prev;
-        return next;
-      });
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    const gsap = () => (window as unknown as { gsap?: { ticker: { add: (fn: () => void) => void; remove: (fn: () => void) => void } } }).gsap?.ticker;
-    let ticker = gsap();
-    ticker?.add(onScroll);
-    const wait = window.setInterval(() => {
-      if (ticker) { window.clearInterval(wait); return; }
-      ticker = gsap();
-      ticker?.add(onScroll);
-    }, 200);
-    return () => {
-      document.documentElement.style.removeProperty("--pkd-tab-top");
-      window.clearInterval(wait);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      ticker?.remove(onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    setOpenDays(new Set([0]));
   }, [pkg.slug]);
 
   useEffect(() => {
@@ -260,40 +185,8 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </div>
       </section>
 
-      <div ref={tabSlot} className="pkd-tabslot" style={tabFixed ? { height: tabFixed.height } : undefined}>
-        {tabFixed ? null : (
-          <div className="pkd-tabbar" id="pkd-itinerary">
-            <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
-              {([
-                ["itinerary", t.tabItinerary],
-                ["included", t.tabIncluded],
-                ["info", t.tabInfo],
-              ] as const).map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
-              ))}
-            </div>
-            <span className="pkd-tabrule" aria-hidden="true" />
-          </div>
-        )}
-      </div>
-      {tabFixed && createPortal(
-        <div className="pkd-tabbar is-stuck" id="pkd-itinerary" style={{ top: tabFixed.top, left: tabFixed.left, width: tabFixed.width }}>
-          <div className="pkd-tablist" role="tablist" aria-label={copy.title}>
-              {([
-                ["itinerary", t.tabItinerary],
-                ["included", t.tabIncluded],
-                ["info", t.tabInfo],
-              ] as const).map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
-            ))}
-          </div>
-          <span className="pkd-tabrule" aria-hidden="true" />
-        </div>,
-        document.body,
-      )}
-
-      {tab === "itinerary" && (
-        <section className="pkd-panel" id="pkd-itinerary" aria-label={t.tabItinerary}>
+      <section className="pkd-board" id="pkd-itinerary" aria-label={t.journeyTitle}>
+        <div className="pkd-board-main">
           <h2>{t.journeyTitle}</h2>
           {dates[0] || pkg.days > 0 ? (
             <p className="pkd-journey-meta">{[dates[0], pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""].filter(Boolean).join(" · ")}</p>
@@ -304,17 +197,33 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
               const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
+              const open = openDays.has(index);
+              const heading = dayHeading(pkg.slug, parts, lang) || parts.date || day.title;
               return (
-                <li key={`${day.title}-${index}`}>
+                <li key={`${day.title}-${index}`} className={`acc${open ? " is-open" : ""}`}>
                   <div className="pkd-daymark">
                     <span>{t.day(index + 1)}</span>
                     {parts.date ? <small>{parts.date}</small> : null}
                   </div>
                   <span className="pkd-dot" aria-hidden="true" />
                   <div className="pkd-daycopy">
-                    {dayHeading(pkg.slug, parts, lang) ? <strong>{dayHeading(pkg.slug, parts, lang)}</strong> : null}
-                    <p>{chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text}</p>
-                    {hike ? <HikeViz profile={hike} lang={lang} uid={`day-${index}`} /> : null}
+                    <button type="button" className="acc-q pkd-daytoggle" aria-expanded={open} onClick={() => setOpenDays((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(index)) next.delete(index);
+                      else next.add(index);
+                      return next;
+                    })}>
+                      <strong>{heading}</strong>
+                      <i className="acc-icon is-plus" aria-hidden="true" />
+                    </button>
+                    <div className="acc-a">
+                      <div className="acc-in">
+                        <div className="acc-body">
+                          <p>{chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text}</p>
+                          {hike ? <HikeViz profile={hike} lang={lang} uid={`day-${index}`} /> : null}
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   {thumb ? (
                     <figure className="pkd-dayphoto">
@@ -326,22 +235,26 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               );
             })}
           </ol>
-        </section>
-      )}
-
-      {tab === "included" && (
-        <section className="pkd-panel" aria-label={t.tabIncluded}>
-          <h2>{t.tabIncluded}</h2>
-          <FactTimeline items={copy.included} />
-        </section>
-      )}
-
-      {tab === "info" && (
-        <section className="pkd-panel" aria-label={t.tabInfo}>
-          <h2>{t.tabInfo}</h2>
-          <FactTimeline items={info} />
-        </section>
-      )}
+        </div>
+        <aside className="pkd-board-side">
+          <section className="pkd-side-card" aria-label={t.tabIncluded}>
+            <h2>{t.tabIncluded}</h2>
+            {copy.included.length ? (
+              <ul>{copy.included.map((item) => <li key={item}>{item}</li>)}</ul>
+            ) : null}
+            {copy.excluded.length ? (
+              <>
+                <h3>{t.excluded}</h3>
+                <ul className="is-out">{copy.excluded.map((item) => <li key={item}>{item}</li>)}</ul>
+              </>
+            ) : null}
+          </section>
+          <section className="pkd-side-card" aria-label={t.tabInfo}>
+            <h2>{t.tabInfo}</h2>
+            <ul>{info.map((item) => <li key={item}>{item}</li>)}</ul>
+          </section>
+        </aside>
+      </section>
       <PackageDetailMobile pkg={pkg} />
     </div>
   );

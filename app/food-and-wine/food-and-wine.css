@@ -364,6 +364,9 @@
   .fw-page .fw-open p { font-size: 16px; }
   .fw-page .fw-search .boat-book { width: calc(100% - 32px); }
 }
+@media (max-width: 640px) {
+  .fw-page .fw-search .boat-book { width: calc(100% - 28px); padding-right: 58px; }
+}
 
 @media (max-width: 768px) {
   .fw-show { height: auto; }
