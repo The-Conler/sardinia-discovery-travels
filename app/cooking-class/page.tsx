@@ -19,7 +19,7 @@ export default function CookingClassPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Cooking class", it: "Corso di cucina" }} photo="/experiences/cooking-class.png" cards={COOKING} />
+            <CategoryListing title={{ en: "Cooking class", it: "Corso di cucina" }} photo="/experiences/cooking-class.webp" cards={COOKING} />
           </main>
           <SiteFooter />
         </div>

@@ -130,7 +130,7 @@ export const PACKAGES: SamplePackage[] = [
     images: [
       "/off-road/hero-supramonte-track.webp",
       "/off-road/area-supramonte.webp",
-      "/cinematic-hero/photos/coastal-hike.png",
+      "/cinematic-hero/photos/coastal-hike.webp",
       "/about/perda-e-liana.webp",
     ],
     dates: [
@@ -173,7 +173,7 @@ export const PACKAGES: SamplePackage[] = [
     images: [
       "/destinations/north/ns-wine.webp",
       "/destinations/north/ns-cooking.webp",
-      "/explore/food-expierences.png",
+      "/explore/food-expierences.webp",
       "/about/tile-food-lovers.webp",
     ],
     dates: [
@@ -212,7 +212,7 @@ export const PACKAGES: SamplePackage[] = [
     nights: 5,
     priceFrom: 1480,
     images: [
-      "/destinations/interlands.png",
+      "/destinations/interlands.webp",
       "/about/tile-culture-traditions.webp",
       "/destinations/north/nd-castelsardo.webp",
       "/about/gruppo-folk.webp",

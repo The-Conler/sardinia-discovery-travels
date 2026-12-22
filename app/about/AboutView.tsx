@@ -190,7 +190,10 @@ export function AboutView() {
       <section className="ab-open" aria-labelledby="ab-hero-title">
         <div className="ab-open-hero">
           <div className="ab-open-media" aria-hidden="true">
-            <img src="/about/hero.webp" alt="" decoding="async" fetchPriority="high" />
+            <picture>
+              <source media="(max-width: 700px)" srcSet="/about/hero-m.webp" />
+              <img src="/about/hero.webp" alt="" decoding="async" fetchPriority="high" />
+            </picture>
             <div className="ab-open-shade" />
           </div>
           <div className="ab-open-copy">

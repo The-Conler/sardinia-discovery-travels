@@ -488,7 +488,6 @@ export function TravelStories() {
     const images = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return;
       strip.querySelectorAll("img").forEach((img) => {
-        img.loading = "eager";
         img.decode?.().catch(() => undefined);
       });
       images.disconnect();

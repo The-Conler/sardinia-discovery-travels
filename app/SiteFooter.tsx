@@ -210,7 +210,7 @@ export function SiteFooter() {
       <div className="stage" data-footer-stage>
         <section className="scene" data-footer-scene aria-label={plan}>
           <div className="film" data-footer-film>
-            <img src={FILM} alt="" />
+            <img src={FILM} alt="" loading="lazy" decoding="async" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="fade" aria-hidden="true" />

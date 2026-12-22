@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMeta({
 export default function PrivateTransfersPage() {
   return (
     <>
+      <link rel="preload" as="image" href="/transfers/opening.webp" />
       <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">

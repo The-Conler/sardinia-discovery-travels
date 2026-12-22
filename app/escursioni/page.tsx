@@ -20,7 +20,7 @@ export default function EscursioniPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Adventure", it: "Adventure" }} photo="/experiences/escursioni.png" cards={[...ESCURSIONI, ...KAYAK]} />
+            <CategoryListing title={{ en: "Adventure", it: "Adventure" }} photo="/experiences/escursioni.webp" cards={[...ESCURSIONI, ...KAYAK]} />
           </main>
           <SiteFooter />
         </div>

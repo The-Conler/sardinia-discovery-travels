@@ -26,6 +26,8 @@ const destinations = [
 ];
 export default function NorthSardiniaPage() {
   return <>
+    <link rel="preload" as="image" href="/destinations/north/ns-hero.webp" media="(min-width: 641px)" />
+    <link rel="preload" as="image" href="/destinations/north/ns-hero-phone.webp" media="(max-width: 640px)" />
     <SiteHeader />
     {/* WhatsApp, Instagram and Contact bar, same as the other pages (outside the smooth scroller so it stays fixed). */}
     <FloatingActions />

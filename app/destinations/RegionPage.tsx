@@ -21,6 +21,7 @@ export function RegionPage({
 }) {
   return (
     <>
+      <link rel="preload" as="image" href={image} />
       <SiteHeader />
       <FloatingActions />
       <div id="smooth-wrapper"><div id="smooth-content">

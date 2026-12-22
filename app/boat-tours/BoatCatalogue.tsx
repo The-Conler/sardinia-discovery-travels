@@ -194,7 +194,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
               <a className="bc-open" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`} />
               {card.image ? (
                 <div className="photo">
-                  <img src={card.image} srcSet={card.imageSrcSet} sizes={card.imageSrcSet ? "(min-width: 1024px) 326px, 92vw" : undefined} alt={catalogueTitle(card.title)} loading={card.imageSrcSet ? "lazy" : undefined} />
+                  <img src={card.image} srcSet={card.imageSrcSet} sizes={card.imageSrcSet ? "(min-width: 1024px) 326px, 92vw" : undefined} alt={catalogueTitle(card.title)} loading="lazy" decoding="async" />
                 </div>
               ) : null}
               <div className="content">

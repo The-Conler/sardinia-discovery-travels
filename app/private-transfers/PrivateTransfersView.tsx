@@ -29,7 +29,7 @@ export function PrivateTransfersView() {
   return (
     <main className="pt-page">
       <section className="pt-hero" aria-label={t.pill}>
-        <img className="pt-hero-photo" src="/transfers/opening.webp" alt="" />
+        <img className="pt-hero-photo" src="/transfers/opening.webp" alt="" decoding="async" fetchPriority="high" />
         <div className="pt-hero-inner">
           <div className="pt-hero-pills">
             <span className="pt-pill is-solid">{t.pill}</span>

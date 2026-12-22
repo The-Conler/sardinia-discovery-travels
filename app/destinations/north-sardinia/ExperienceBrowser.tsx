@@ -187,6 +187,12 @@ function BookmarkIcon() {
   );
 }
 
+function cardSrcSet(src: string) {
+  const match = src.match(/^(.*)-(\d+)\.webp$/);
+  if (!match || Number(match[2]) <= 900) return undefined;
+  return `${match[1]}-800.webp 800w, ${src} ${match[2]}w`;
+}
+
 function factValue(h: ExperienceCard, test: RegExp) {
   return h.body?.facts.find((fact) => test.test(fact.label))?.value.trim() || "";
 }
@@ -212,7 +218,7 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
     <article data-flip={h.title} className={`dest-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
       <button type="button" className="dest-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
       <div className="dest-card-photo">
-        {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
+        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
         {isStockPhoto(src) ? <StockLabel /> : null}
       </div>
       <div className="dest-card-body">

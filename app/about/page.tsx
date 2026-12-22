@@ -16,6 +16,8 @@ export const metadata: Metadata = pageMeta({
 export default function AboutPage() {
   return (
     <>
+      <link rel="preload" as="image" href="/about/hero.webp" media="(min-width: 701px)" />
+      <link rel="preload" as="image" href="/about/hero-m.webp" media="(max-width: 700px)" />
       <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">

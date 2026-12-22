@@ -15,32 +15,32 @@ type NavEvent = {
 type Row = { en: string; it: string; href: string; image: string };
 
 const EXPERIENCES: Row[] = [
-  { en: "Off-Road", it: "Fuoristrada", href: "/off-road", image: "/experiences/off-road.png" },
-  { en: "Adventure", it: "Adventure", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { en: "Off-Road", it: "Fuoristrada", href: "/off-road", image: "/experiences/off-road.webp" },
+  { en: "Adventure", it: "Adventure", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
   { en: "Workshop", it: "Laboratorio", href: "/workshop", image: "/workshop/loom.webp" },
   { en: "Boat Tours", it: "Tour in barca", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const SERVICES: Row[] = [
-  { en: "Hotel", it: "Hotel", href: "/hotels", image: "/experiences/hotel.png" },
-  { en: "Private transfer", it: "Trasferimento privato", href: "/private-transfers", image: "/explore/private-transfer.png" },
+  { en: "Hotel", it: "Hotel", href: "/hotels", image: "/experiences/hotel.webp" },
+  { en: "Private transfer", it: "Trasferimento privato", href: "/private-transfers", image: "/explore/private-transfer.webp" },
   { en: "Rent a car", it: "Noleggio", href: "/rent-a-car", image: "/explore/car-rental.webp" },
 ];
 
 const EXPLORE: Row[] = [
   { en: "About Sardinia", it: "Scopri la Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
-  { en: "The Blue Zone", it: "La Blue Zone", href: "/blue-zone", image: "/explore/blue-zone.png" },
+  { en: "The Blue Zone", it: "La Blue Zone", href: "/blue-zone", image: "/explore/blue-zone.webp" },
   { en: "Top Events", it: "Top Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
 ];
 
 const DESTINATIONS: Row[] = [
-  { en: "North", it: "Nord della Sardegna", href: "/destinations/north-sardinia", image: "/destinations/north-sardinia.png" },
-  { en: "South", it: "Sud della Sardegna", href: "/destinations/south-sardinia", image: "/destinations/south-sardinia.png" },
-  { en: "West", it: "Ovest della Sardegna", href: "/destinations/west-sardinia", image: "/destinations/west-sardinia.png" },
-  { en: "East", it: "Est della Sardegna", href: "/destinations/east-sardinia", image: "/destinations/east-sardinia.png" },
-  { en: "Interlands", it: "Entroterra", href: "/destinations/interlands", image: "/destinations/interlands.png" },
-  { en: "Islands", it: "Isole", href: "/destinations/islands", image: "/destinations/islands.png" },
+  { en: "North", it: "Nord della Sardegna", href: "/destinations/north-sardinia", image: "/destinations/north-sardinia.webp" },
+  { en: "South", it: "Sud della Sardegna", href: "/destinations/south-sardinia", image: "/destinations/south-sardinia.webp" },
+  { en: "West", it: "Ovest della Sardegna", href: "/destinations/west-sardinia", image: "/destinations/west-sardinia.webp" },
+  { en: "East", it: "Est della Sardegna", href: "/destinations/east-sardinia", image: "/destinations/east-sardinia.webp" },
+  { en: "Interlands", it: "Entroterra", href: "/destinations/interlands", image: "/destinations/interlands.webp" },
+  { en: "Islands", it: "Isole", href: "/destinations/islands", image: "/destinations/islands.webp" },
 ];
 
 function label(row: Row, it: boolean) {

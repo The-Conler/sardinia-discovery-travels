@@ -13,7 +13,7 @@ export default function EastSardiniaPage() {
     <RegionPage
       title="East Sardinia"
       description="Blue coves, mountain trails, and dramatic sea roads."
-      image="/destinations/east-sardinia.png"
+      image="/destinations/east-sardinia.webp"
       region="east"
       titleId="east-title"
     />

@@ -56,22 +56,22 @@ function followMenuLink(event: { preventDefault: () => void; metaKey: boolean; c
 
 const exploreItems = [
   { title: "About Sardinia", titleIt: "Scopri la Sardegna", description: "", descriptionIt: "", href: "/about-sardinia", image: "/about/hero.webp" },
-  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.png" },
+  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.webp" },
   { title: "Top Events", titleIt: "Top Eventi", description: "", descriptionIt: "", href: "/events", image: "/about/gruppo-folk.webp" },
-  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
 ];
 
 const experienceItems = [
-  { title: "Off-Road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", href: "/off-road", image: "/experiences/off-road.png" },
-  { title: "Adventure", titleIt: "Adventure", description: "Guided discoveries across coast, peaks, trails, and kayak.", descriptionIt: "Percorsi guidati tra costa, cime, sentieri e kayak.", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Tastings, cooking classes, and shepherd visits.", descriptionIt: "Degustazioni, corsi di cucina e visite dal pastore.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { title: "Off-Road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", href: "/off-road", image: "/experiences/off-road.webp" },
+  { title: "Adventure", titleIt: "Adventure", description: "Guided discoveries across coast, peaks, trails, and kayak.", descriptionIt: "Percorsi guidati tra costa, cime, sentieri e kayak.", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Tastings, cooking classes, and shepherd visits.", descriptionIt: "Degustazioni, corsi di cucina e visite dal pastore.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.webp" },
   { title: "Boat Tours", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const serviceItems = [
-  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.png" },
-  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.png" },
+  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.webp" },
+  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.webp" },
   { title: "Rent a car", titleIt: "Noleggio", description: "Your own car, for the roads you choose.", descriptionIt: "La tua auto, per le strade che scegli.", href: "/rent-a-car", image: "/explore/car-rental.webp" },
 ];
 
@@ -88,12 +88,12 @@ function destinationHref(title: string) {
 }
 
 const destinationItems = [
-  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.png" },
-  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.png" },
-  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.png" },
-  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.png" },
-  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.png" },
-  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.png" },
+  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.webp" },
+  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.webp" },
+  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.webp" },
+  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.webp" },
+  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.webp" },
+  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.webp" },
 ];
 
 const serviceCards = [
@@ -107,31 +107,31 @@ const serviceCards = [
     eyebrow: "Local Table",
     title: "Cooking Classes",
     description: "Hands-on recipes, island ingredients, and family traditions.",
-    image: "/experiences/cooking-class.png",
+    image: "/experiences/cooking-class.webp",
   },
   {
     eyebrow: "Wild Roads",
     title: "4x4 Off Road",
     description: "Rugged routes through Sardinia’s untamed landscapes.",
-    image: "/experiences/off-road.png",
+    image: "/experiences/off-road.webp",
   },
   {
     eyebrow: "Guided Days",
     title: "Escursioni",
     description: "Coastlines, viewpoints, and trails shaped around your pace.",
-    image: "/experiences/escursioni.png",
+    image: "/experiences/escursioni.webp",
   },
   {
     eyebrow: "Curated Stays",
     title: "Hotel",
     description: "Character stays with quiet comfort and island charm.",
-    image: "/experiences/hotel.png",
+    image: "/experiences/hotel.webp",
   },
   {
     eyebrow: "Smooth Arrival",
     title: "Private Transfers",
     description: "Seamless private rides from airport to coast, town, or retreat.",
-    image: "/explore/private-transfer.png",
+    image: "/explore/private-transfer.webp",
   },
 ];
 
@@ -636,7 +636,7 @@ export function HomeView() {
         >
           <nav className="nav-pill" aria-label="Primary navigation">
             <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-              <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
+              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
 
             <div className="nav-links">
@@ -1001,7 +1001,7 @@ export function HomeView() {
           }`}
         >
           <section className="hero-section">
-        <StockMark src="/opening-picture.png" corner="right" />
+        <StockMark src="/opening-picture.webp" corner="right" />
         <div className="hero-vignette" />
 
 
@@ -1078,14 +1078,14 @@ export function HomeView() {
                 <img
                   width="1280"
                   height="1920"
-                  src="images/la-pelosa.png"
+                  src="images/la-pelosa.webp"
                   className="home-about-img"
                   alt="The perfect Sardinia experience"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
                 />
-                <StockMark src="images/la-pelosa.png" />
+                <StockMark src="images/la-pelosa.webp" />
               </div>
               <div className="info">
                 <p className="home-about-eyebrow">{selectedLanguage.code === "it" ? "L'isola, con calma" : "The island, slowly"}</p>
