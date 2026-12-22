@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, type MouseEvent, type ReactNode } from "react";
-import { StockMark } from "../stock/StockLabel";
 import { useSiteLang, type SiteLang } from "../siteLang";
 import { TravelStories } from "./TravelStories";
 
@@ -117,20 +116,52 @@ export function AboutView() {
   const lang = useSiteLang();
   const it = lang === "it";
   useEffect(() => {
+    const footer = document.querySelector<HTMLElement>("[data-footer-2]");
+    const panel = document.querySelector<HTMLElement>("[data-footer-panel]");
+    const scene = document.querySelector<HTMLElement>("[data-footer-scene]");
+    const stage = document.querySelector<HTMLElement>("[data-footer-stage]");
+    if (scene) scene.style.display = "none";
+    const fitFooter = () => {
+      if (!footer || !panel || !stage) return;
+      stage.style.setProperty("height", "auto", "important");
+      stage.style.setProperty("min-height", `${panel.offsetHeight}px`, "important");
+      footer.style.setProperty("height", "auto", "important");
+      footer.style.setProperty("min-height", `${panel.offsetHeight + 28}px`, "important");
+    };
+    fitFooter();
+    window.addEventListener("resize", fitFooter);
     const portrait = document.querySelector<HTMLElement>(".ab-open-portrait");
-    if (!portrait || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
+    const readScroll = () => {
+      const smoother = (window as unknown as { ScrollSmoother?: { get: () => { scrollTop?: () => number } | undefined } }).ScrollSmoother?.get();
+      return smoother?.scrollTop?.() ?? window.scrollY;
+    };
     const update = () => {
       frame = 0;
-      const shift = Math.max(-18, Math.min(18, window.scrollY * -0.04));
-      portrait.style.transform = `translateY(calc(-58% + ${shift}px))`;
+      if (!portrait || reduceMotion || window.innerWidth < 801) {
+        if (portrait) portrait.style.transform = "";
+        return;
+      }
+      const progress = Math.max(0, Math.min(1, readScroll() / 450));
+      let lift = progress * 48;
+      portrait.style.transform = `translateY(calc(-50% - ${lift}px))`;
+      const top = portrait.getBoundingClientRect().top;
+      if (top < 88) {
+        const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
+        lift -= (88 - top) / zoom;
+        portrait.style.transform = `translateY(calc(-50% - ${lift}px))`;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.addEventListener("resize", onScroll);
+    const ticker = (window as unknown as { gsap?: { ticker?: { add: (fn: () => void) => void; remove: (fn: () => void) => void } } }).gsap?.ticker;
+    ticker?.add(update);
+    const reduce = reduceMotion;
     const reveals = Array.from(document.querySelectorAll<HTMLElement>("[data-ab-reveal]"));
     const show = (node: HTMLElement) => node.classList.add("is-in");
     let observer: IntersectionObserver | undefined;
@@ -140,13 +171,21 @@ export function AboutView() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) show(entry.target as HTMLElement);
         });
-      }, { threshold: 0.3 });
+      }, { threshold: 0.05 });
       reveals.forEach((node) => observer?.observe(node));
     }
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", fitFooter);
+      if (scene) scene.style.display = "";
+      footer?.style.removeProperty("height");
+      footer?.style.removeProperty("min-height");
+      stage?.style.removeProperty("height");
+      stage?.style.removeProperty("min-height");
+      ticker?.remove(update);
       if (frame) cancelAnimationFrame(frame);
-      portrait.style.transform = "";
+      if (portrait) portrait.style.transform = "";
       observer?.disconnect();
     };
   }, []);
@@ -159,27 +198,28 @@ export function AboutView() {
         <div className="ab-open-hero">
           <div className="ab-open-media" aria-hidden="true">
             <img src="/about/hero.webp" alt="" decoding="async" fetchPriority="high" />
-            <StockMark src="/about/hero.webp" corner="right" />
             <div className="ab-open-shade" />
           </div>
-          <p className="ab-open-mark"><span>+</span> {say("Mission", "Missione", lang)}</p>
-          <h1 id="ab-hero-title" className="ab-open-title">
-            {it ? <>Ti aiutiamo a scoprire l&apos;isola <em>in tutta la sua bellezza</em>.</> : <>We help you discover the island <em>in all its beauty</em>.</>}
-          </h1>
+          <div className="ab-open-copy">
+            <p className="ab-open-mark"><span>+</span> {say("Mission", "Missione", lang)}</p>
+            <h1 id="ab-hero-title" className="ab-open-title">
+              {it ? <>Ti aiutiamo a scoprire l&apos;isola <em>in tutta la sua bellezza</em>.</> : <>We help you discover the island <em>in all its beauty</em>.</>}
+            </h1>
+          </div>
         </div>
+        <figure className="ab-open-portrait">
+          <img
+            src="/about/claudio-alias.webp"
+            alt={say("Claudio Alias, founder of Sardinia Discovery Travels", "Claudio Alias, fondatore di Sardinia Discovery Travels", lang)}
+            width={1000}
+            height={1000}
+            decoding="async"
+          />
+        </figure>
         <div className="ab-open-story" id="who-we-are">
-          <figure className="ab-open-portrait">
-            <img
-              src="/about/claudio-alias.webp"
-              alt={say("Claudio Alias, founder of Sardinia Discovery Travels", "Claudio Alias, fondatore di Sardinia Discovery Travels", lang)}
-              width={1000}
-              height={1000}
-              decoding="async"
-            />
-          </figure>
           <div className="ab-open-col">
             <p className="ab-open-mark"><span>+</span> {say("Our approach", "Il nostro approccio", lang)}</p>
-            <h2>{say("Trips shaped around how you like to travel", "Viaggi costruiti intorno a come ti piace viaggiare", lang)}</h2>
+            <h2>{say("See the island clearly", "Vedere l'isola con chiarezza", lang)}</h2>
             <p>
               {say(
                 "We organize Sardinia vacation packages and custom itineraries for people who want to see the island clearly, from the coast to inland villages.",
@@ -228,7 +268,6 @@ export function AboutView() {
               <span className="ab-work-badge">{item.icon}</span>
               <div className="ab-work-media">
                 <img src={item.img} alt="" loading="lazy" decoding="async" />
-                <StockMark src={item.img} />
               </div>
               <div className="ab-work-copy">
                 <p>{it ? item.itTitle : item.title}</p>
