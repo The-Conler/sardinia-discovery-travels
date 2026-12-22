@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
+import { isVerticalOnlyResize, lockMobileScrollTrigger, stablePinSpan } from "./scrollTriggerMobile";
 import "./footer-2.css";
 
-const FILM = "https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85";
+const FILM = "/footer/closing-coast.webp";
 
 type GsapWindow = Window & {
   gsap?: {
@@ -86,6 +87,7 @@ export function SiteFooter() {
         return;
       }
       window.clearTimeout(fallback);
+      lockMobileScrollTrigger();
       const gsap = w.gsap;
       const ScrollTrigger = w.ScrollTrigger;
       const triggers: { kill: () => void }[] = [];
@@ -96,12 +98,32 @@ export function SiteFooter() {
       const smoothed = Boolean(root.closest("#smooth-wrapper"));
       if (smoothed) root.classList.add("is-smoothed");
 
-      const phone = window.matchMedia("(max-width: 767px)");
-      const pinTravel = () => panel.offsetHeight;
+      const phone = window.matchMedia("(max-width: 768px), (pointer: coarse)");
+      const pinTravel = stablePinSpan(() => panel.offsetHeight);
       const place = () => {
-        panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
+        // On a phone the panel follows the closing scene in normal flow.
+        // A negative margin plus a GSAP pin is what jumps under the iOS toolbar.
+        panel.style.marginTop = smoothed && !phone.matches ? `-${panel.offsetHeight}px` : "";
       };
       place();
+
+      if (phone.matches) {
+        scene.classList.add("is-lit");
+        panel.dataset.arrive = "done";
+        let lastWidth = window.innerWidth;
+        const onResize = () => {
+          if (isVerticalOnlyResize(lastWidth)) return;
+          lastWidth = window.innerWidth;
+          place();
+        };
+        window.addEventListener("resize", onResize);
+        cleanups.push(() => {
+          window.removeEventListener("resize", onResize);
+          panel.style.marginTop = "";
+          root.classList.remove("is-smoothed");
+        });
+        return;
+      }
 
       if (smoothed) {
         track(ScrollTrigger.create({
@@ -158,7 +180,13 @@ export function SiteFooter() {
         onEnter: () => { panel.dataset.arrive = "done"; },
       }));
 
-      const onResize = () => { place(); ScrollTrigger.refresh(); };
+      let lastWidth = window.innerWidth;
+      const onResize = () => {
+        if (isVerticalOnlyResize(lastWidth)) return;
+        lastWidth = window.innerWidth;
+        place();
+        ScrollTrigger.refresh();
+      };
       window.addEventListener("resize", onResize);
       ScrollTrigger.refresh();
       cleanups.push(() => {
@@ -225,12 +253,14 @@ export function SiteFooter() {
           </nav>
           <div className="legal label">
             <a className="mark" href="/" aria-label="Sardinia Discovery Travels">
-              <img src="/sardinia-logo.png" alt="" />
+              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
             <div className="fine">
               <p>© 2026 Sardinia Discovery Travels</p>
               <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
               <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
+              <p><a href="/termini-e-condizioni/">{it ? "Termini e condizioni" : "Terms and conditions"}</a></p>
+              <p><a href="/termini-partner/">Termini e condizioni per i partner</a></p>
             </div>
             <a className="top" href="#top" data-footer-top>
               <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -7,7 +7,10 @@ type HostGsap = {
     fromTo: (target: unknown, from: Record<string, unknown>, to: Record<string, unknown>, position?: number) => unknown;
   };
 };
-type HostScrollTrigger = { create: (vars: Record<string, unknown>) => unknown };
+type HostScrollTrigger = {
+  create: (vars: Record<string, unknown>) => unknown;
+  config?: (vars: { ignoreMobileResize: boolean }) => void;
+};
 
 /** The page scroller is the CDN GSAP (layout.tsx). Tweens must use that
  *  same copy with its ScrollTrigger registered. Mixing in the bundled
@@ -17,6 +20,7 @@ function pageGsap(): { g: HostGsap; ST: HostScrollTrigger } | null {
   const hosted = window as unknown as { gsap?: HostGsap; ScrollTrigger?: HostScrollTrigger };
   if (!hosted.gsap || !hosted.ScrollTrigger) return null;
   hosted.gsap.registerPlugin(hosted.ScrollTrigger);
+  hosted.ScrollTrigger.config?.({ ignoreMobileResize: true });
   return { g: hosted.gsap, ST: hosted.ScrollTrigger };
 }
 
@@ -210,6 +214,7 @@ export function sectionTransition01(scopeOrConfig: ParentNode | Record<string, u
         end: "top top",
         pin: section,
         pinSpacing: false,
+        anticipatePin: 1,
       });
 
       if (configuredMode === "parallax" && opacity !== null) {

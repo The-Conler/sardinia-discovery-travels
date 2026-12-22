@@ -370,7 +370,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         </div>
       )}
       <div data-anim className="nsp-foot">
-        <a className="button-02" href="/contact"><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
         <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
       </div>
       </div>

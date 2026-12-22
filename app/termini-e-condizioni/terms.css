@@ -1,0 +1,322 @@
+.terms {
+  background: #1f1d1c;
+  color: #f8f4ee;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: calc(100 * var(--svh));
+  padding: 118px clamp(24px, 3.5vw, 56px) 88px;
+}
+
+.terms-open { margin-bottom: 36px; max-width: none; }
+
+.terms-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+  color: rgba(248, 244, 238, 0.68);
+  font-size: 13px;
+}
+
+.terms-crumb a { color: inherit; text-decoration: none; }
+.terms-crumb a:hover { color: #11b6bb; }
+
+.terms-eyebrow {
+  margin: 0 0 12px;
+  color: #11b6bb;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.terms h1,
+.terms-head h1 {
+  margin: 0;
+}
+
+.terms-page h1 {
+  max-width: 16ch;
+  color: #f8f4ee;
+  font-size: clamp(40px, 4vw, 56px);
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.terms-lead {
+  margin: 16px 0 0;
+  max-width: 42ch;
+  color: rgba(248, 244, 238, 0.68);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.terms-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+body:has(.terms-page) .travel-header,
+body:has(.terms-page) .travel-header.is-top,
+body:has(.terms-page) .travel-header.is-scrolled {
+  top: 0;
+  transform: translate(-50%, 0);
+  background: rgba(31, 29, 28, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+}
+
+body:has(.terms-page) .travel-header .nav-pill,
+body:has(.terms-page) .travel-header.is-top .nav-pill,
+body:has(.terms-page) .travel-header.is-scrolled .nav-pill {
+  background: rgba(31, 29, 28, 0.94);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 0;
+  border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 1023.98px) {
+  body:has(.terms-page) .travel-header,
+  body:has(.terms-page) .travel-header.is-top,
+  body:has(.terms-page) .travel-header.is-scrolled {
+    width: 100%;
+  }
+}
+
+.terms-page .terms-index {
+  position: static;
+  top: auto;
+  width: 100%;
+  margin: 0;
+  padding: 16px 18px 12px;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 16px;
+  background: #242220;
+}
+
+.terms-page .terms-index > .acc-q {
+  margin: 0;
+  padding: 0 0 14px;
+  color: rgba(248, 244, 238, 0.68);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.terms-page .terms-index .acc-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 4px;
+}
+
+.terms-page .terms-index a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  color: rgba(248, 244, 238, 0.78);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.terms-page .terms-index a:hover,
+.terms-page .terms-index a.is-on {
+  background: rgba(17, 182, 187, 0.12);
+  color: #11b6bb;
+}
+
+.terms-page .terms-index a:focus-visible {
+  outline: 2px solid #11b6bb;
+  outline-offset: 2px;
+}
+
+.terms-stack { display: flex; flex-direction: column; gap: 14px; width: 100%; min-width: 0; }
+
+.terms-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 280px) minmax(0, 1fr);
+  gap: 12px 32px;
+  align-items: start;
+  margin: 0;
+  padding: 26px 28px;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 18px;
+  background: #2a2827;
+  scroll-margin-top: 120px;
+}
+
+.terms-card h2 {
+  margin: 0;
+  color: #f8f4ee;
+  font-size: 22px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.terms-num {
+  display: block;
+  margin-bottom: 8px;
+  color: #11b6bb;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+}
+
+.terms-card ul,
+.terms-card > div {
+  max-width: none;
+  min-width: 0;
+}
+
+.terms-card ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.terms-card li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 12px 16px;
+  color: rgba(248, 244, 238, 0.86);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.terms-card li:last-child { padding-bottom: 0; }
+
+.terms-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #11b6bb;
+}
+
+.terms-card a {
+  color: #f8f4ee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.terms-card a:hover { color: #11b6bb; }
+
+.terms-card table {
+  width: 100%;
+  margin: 0 0 16px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.terms-card th,
+.terms-card td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.terms-card th {
+  color: rgba(248, 244, 238, 0.68);
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.terms-card td { color: #f8f4ee; }
+
+.terms-sign {
+  margin: 0 0 10px;
+  color: rgba(248, 244, 238, 0.86);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.terms-sign:last-child { margin-bottom: 0; }
+
+@media (min-width: 1024px) {
+  /* The page is a child of the zoomed shell. Leave it at zoom 1 so type stays crisp.
+     Do not scale it back up with zoom: 2. Sticky is not used on this page. */
+  #smooth-content > main:has(.terms-page),
+  #smooth-content > main.terms {
+    zoom: 1;
+    --vw: var(--ivw, 1vw);
+    --vh: var(--ivh, 1vh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1dvh);
+  }
+  .terms { zoom: 1; }
+  .terms-page .terms-index > .acc-a { grid-template-rows: 1fr; }
+  .terms-page .terms-index .acc-body { opacity: 1; filter: none; }
+  .terms-page .terms-index > .acc-q .acc-icon { display: none; }
+  .terms-page .terms-index > .acc-q { cursor: default; }
+}
+
+@media (max-width: 1023.98px) {
+  .terms { padding: 108px 14px 72px; }
+  .terms-layout { gap: 18px; }
+  .terms-page .terms-index { position: static; top: auto; }
+  .terms-card { grid-template-columns: 1fr; gap: 12px; padding: 20px 16px; }
+  .terms h1, .terms-head h1 { font-size: 36px; }
+  .terms-card h2 { font-size: 20px; }
+}
+
+/* Partner terms keep the same page shell and a readable document column. */
+.terms:not(.terms-page) .terms-index {
+  position: static;
+  top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.terms:not(.terms-page) .terms-index a {
+  color: rgba(248, 244, 238, 0.78);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.terms:not(.terms-page) .terms-index a:hover { color: #11b6bb; }
+
+.terms-doc { width: 100%; max-width: none; min-width: 0; margin: 0; }
+
+.terms-doc h2 {
+  margin: 28px 0 12px;
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  scroll-margin-top: 120px;
+}
+
+.terms-doc h3 { margin: 16px 0 8px; font-size: 18px; font-weight: 560; }
+
+.terms-doc p,
+.terms-doc li { color: rgba(248, 244, 238, 0.86); font-size: 16px; line-height: 1.55; }
+
+.terms-doc a { color: #f8f4ee; }
+
+.terms-fill {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 12px;
+  background: #2a2827;
+}
