@@ -144,14 +144,7 @@ export function AboutView() {
         return;
       }
       const progress = Math.max(0, Math.min(1, readScroll() / 450));
-      let lift = progress * 48;
-      portrait.style.transform = `translateY(calc(-50% - ${lift}px))`;
-      const top = portrait.getBoundingClientRect().top;
-      if (top < 88) {
-        const zoom = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-        lift -= (88 - top) / zoom;
-        portrait.style.transform = `translateY(calc(-50% - ${lift}px))`;
-      }
+      portrait.style.transform = `translateY(calc(-50% - ${progress * 48}px))`;
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
