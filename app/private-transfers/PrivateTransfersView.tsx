@@ -19,7 +19,18 @@ export function PrivateTransfersView() {
           </div>
           <div className="pt-hero-aside">
             <p>{t.lead}</p>
-            <a className="pt-cream" href="#booking">
+            <a
+              className="pt-cream"
+              href="#booking"
+              onClick={(event) => {
+                const target = document.getElementById("booking");
+                if (!target) return;
+                event.preventDefault();
+                const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo?: (node: Element, smooth: boolean, position: string) => void } } }).ScrollSmoother?.get?.();
+                if (smoother?.scrollTo) smoother.scrollTo(target, true, "top 128px");
+                else target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            >
               {t.heroCta} <span aria-hidden="true">→</span>
             </a>
           </div>
