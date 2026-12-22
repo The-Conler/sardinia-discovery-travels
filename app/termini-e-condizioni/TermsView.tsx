@@ -89,7 +89,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="booking" aria-labelledby="booking-title">
-            <h2 id="booking-title"><span className="terms-num">01</span>1. Booking</h2>
+            <h2 id="booking-title"><span className="terms-num">01</span>Booking</h2>
             <ul>
               <li>A booking is confirmed when you accept these Terms, provide details for all Passengers, pay the deposit or full amount, and receive our written confirmation.</li>
               <li>Book at least 7 days ahead, subject to availability.</li>
@@ -98,7 +98,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="prices" aria-labelledby="prices-title">
-            <h2 id="prices-title"><span className="terms-num">02</span>2. Prices and Payment</h2>
+            <h2 id="prices-title"><span className="terms-num">02</span>Prices and Payment</h2>
             <ul>
               <li>Prices are per person unless stated otherwise, and are in EUR.</li>
               <li>A deposit is due at booking. The balance is due 15 days before the service.</li>
@@ -108,7 +108,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="cancellations" aria-labelledby="cancellations-title">
-            <h2 id="cancellations-title"><span className="terms-num">03</span>3. Cancellations and Refunds</h2>
+            <h2 id="cancellations-title"><span className="terms-num">03</span>Cancellations and Refunds</h2>
             <div>
               <table>
                 <thead>
@@ -142,7 +142,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="liability" aria-labelledby="liability-title">
-            <h2 id="liability-title"><span className="terms-num">04</span>4. Our Liability</h2>
+            <h2 id="liability-title"><span className="terms-num">04</span>Our Liability</h2>
             <ul>
               <li>Our total liability is limited to the price of the service you actually paid.</li>
               <li>We are not liable for indirect losses, such as lost profits, lost enjoyment, or emotional distress.</li>
@@ -154,7 +154,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="health" aria-labelledby="health-title">
-            <h2 id="health-title"><span className="terms-num">05</span>5. Health and Safety</h2>
+            <h2 id="health-title"><span className="terms-num">05</span>Health and Safety</h2>
             <ul>
               <li>You confirm that you and all Passengers are fit for the booked services.</li>
               <li>Tell us before booking about heart conditions, balance disorders, mobility limits, breathing conditions, allergies, pregnancy, or recent surgery.</li>
@@ -165,7 +165,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="weather" aria-labelledby="weather-title">
-            <h2 id="weather-title"><span className="terms-num">06</span>6. Weather</h2>
+            <h2 id="weather-title"><span className="terms-num">06</span>Weather</h2>
             <ul>
               <li>The Captain or service provider decides whether conditions are safe.</li>
               <li>Tours may go ahead in cloudy or lightly rainy weather if safety is not affected.</li>
@@ -173,14 +173,14 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="minors" aria-labelledby="minors-title">
-            <h2 id="minors-title"><span className="terms-num">07</span>7. Minors</h2>
+            <h2 id="minors-title"><span className="terms-num">07</span>Minors</h2>
             <ul>
               <li>Anyone under 18 must be accompanied by a responsible adult, who is fully responsible for supervision.</li>
             </ul>
           </section>
 
           <section className="terms-card" id="transfers" aria-labelledby="transfers-title">
-            <h2 id="transfers-title"><span className="terms-num">08</span>8. Transfers</h2>
+            <h2 id="transfers-title"><span className="terms-num">08</span>Transfers</h2>
             <ul>
               <li>The driver waits 45 minutes free of charge. Extra charges apply after that.</li>
               <li>Allow at least 2 hours for international flight connections and 1 hour for domestic ones.</li>
@@ -189,7 +189,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="complaints" aria-labelledby="complaints-title">
-            <h2 id="complaints-title"><span className="terms-num">09</span>9. Complaints</h2>
+            <h2 id="complaints-title"><span className="terms-num">09</span>Complaints</h2>
             <ul>
               <li>Report problems to our staff immediately, during the service if possible.</li>
               <li>
@@ -200,7 +200,7 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="privacy" aria-labelledby="privacy-title">
-            <h2 id="privacy-title"><span className="terms-num">10</span>10. Privacy</h2>
+            <h2 id="privacy-title"><span className="terms-num">10</span>Privacy</h2>
             <ul>
               <li>We process personal data under the EU General Data Protection Regulation (GDPR) to manage bookings and meet legal obligations.</li>
               <li>Marketing messages are sent only with your consent.</li>
@@ -209,14 +209,14 @@ export function TermsView() {
           </section>
 
           <section className="terms-card" id="law" aria-labelledby="law-title">
-            <h2 id="law-title"><span className="terms-num">11</span>11. Governing Law and Courts</h2>
+            <h2 id="law-title"><span className="terms-num">11</span>Governing Law and Courts</h2>
             <ul>
               <li>Disputes fall under the jurisdiction of the courts of Tempio Pausania, Sardinia, Italy.</li>
             </ul>
           </section>
 
           <section className="terms-card" id="changes" aria-labelledby="changes-title">
-            <h2 id="changes-title"><span className="terms-num">12</span>12. Changes and Acceptance</h2>
+            <h2 id="changes-title"><span className="terms-num">12</span>Changes and Acceptance</h2>
             <ul>
               <li>We may update these Terms. Changes take effect 30 days after publication on our website, and apply only to new bookings.</li>
               <li>By booking, you accept these Terms.</li>
