@@ -1186,6 +1186,107 @@
   .dest-card-grid.north-split-list,
   .north-split-body .dest-card-grid { grid-template-columns: 1fr; }
 }
+/* v6 destination opening: full-bleed photo fading into #161412, title and frosted category capsule on one row. */
+.north-page:has(.north-discovery--hero) { background: #161412; }
+.north-discovery--hero { background: #161412; overflow: hidden; }
+.north-hero-bg {
+  height: min(352px, 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0,0,0,.82) 58%, rgba(0,0,0,.42) 76%, rgba(0,0,0,.1) 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 38%, rgba(0,0,0,.82) 58%, rgba(0,0,0,.42) 76%, rgba(0,0,0,.1) 92%, transparent 100%);
+}
+.north-hero-bg::after {
+  background:
+    linear-gradient(180deg, rgba(22,20,18,.38) 0%, rgba(22,20,18,.06) 22%, rgba(22,20,18,.16) 48%, rgba(22,20,18,.55) 72%, rgba(22,20,18,.88) 90%, #161412 100%);
+}
+.north-discovery--hero .north-discovery-heading h1 {
+  margin: 0;
+  color: #f8f4ee;
+  font-family: var(--font-geist-sans), Geist, sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -0.04em;
+  text-shadow: none;
+}
+.north-discovery--hero .north-discovery-heading > p:last-child {
+  color: rgba(248, 244, 238, 0.72);
+  text-shadow: none;
+}
+.north-discovery--hero .north-split-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.north-discovery--hero .dest-capsule {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid rgba(248, 244, 238, 0.14);
+  border-radius: 999px;
+  background: rgba(36, 34, 32, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 12px 32px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  max-width: min(100%, 760px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.north-discovery--hero .dest-capsule::-webkit-scrollbar { display: none; }
+.north-discovery--hero .dest-capsule .north-category {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(248, 244, 238, 0.75);
+  font-weight: 500;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  transition: background 280ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.north-discovery--hero .dest-capsule .north-category:hover {
+  transform: none;
+  background: transparent;
+  color: #f8f4ee;
+}
+.north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
+.north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
+  background: #f8f4ee;
+  color: #161412;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.north-discovery--hero .north-split .north-results-heading { display: none; }
+.dest-empty { margin: 12px 0 0; color: rgba(248, 244, 238, 0.7); }
+@media (max-width: 900px) {
+  .north-discovery--hero { padding: 120px 16px 36px; }
+  .north-discovery--hero .north-split-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .north-discovery--hero .dest-capsule { max-width: 100%; }
+}
+@media (max-width: 640px) {
+  .north-hero-bg { height: min(338px, 100%); }
+  .north-discovery--hero { padding: 108px 16px 36px; }
+  .north-discovery--hero .north-discovery-heading h1 { font-size: 42px; }
+}
+@media (min-width: 1024px) {
+  .north-hero-bg { height: min(calc(31 * var(--vw)), 100%); }
+  .north-discovery--hero { padding: calc(16.5 * var(--vw)) calc(2.6 * var(--vw)) calc(3.6 * var(--vw)); }
+  .north-discovery--hero .north-discovery-heading h1 { font-size: calc(4.4 * var(--vw)); line-height: 1.02; }
+  .north-discovery--hero .north-discovery-heading > p:last-child { margin-top: calc(0.45 * var(--vw)); font-size: calc(1.15 * var(--vw)); }
+  .north-discovery--hero .north-split-top { margin-bottom: calc(4.2 * var(--vw)); }
+  .north-discovery--hero .dest-capsule { max-width: min(100%, calc(52 * var(--vw))); padding: calc(0.28 * var(--vw)); }
+  .north-discovery--hero .dest-capsule .north-category { height: calc(2.3 * var(--vw)); padding: 0 calc(0.95 * var(--vw)); font-size: calc(0.9 * var(--vw)); }
+}
+
 @media (min-width: 1024px) {
   .north-page { --pu: calc(1px / var(--site-zoom, 1)); }
   .dest-card-grid.north-split-list,

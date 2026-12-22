@@ -460,6 +460,7 @@ function DetailModal({ h, onClose }: { h: ExperienceCard; onClose: () => void })
 }
 
 export function ExperienceBrowser({ experiences, highlights, heading }: { experiences: Experience[]; highlights: ExperienceCard[]; heading?: ReactNode }) {
+  const lang = useSiteLang();
   const [category, setCategory] = useState("Highlights");
   const isHighlights = category === "Highlights";
   const basket = useBasket();
@@ -496,26 +497,21 @@ export function ExperienceBrowser({ experiences, highlights, heading }: { experi
   return <div className="north-browser north-split" id="north-experiences">
     <div className="north-split-top">
       {heading}
-      <div className="north-categories" role="group" aria-label="Experience categories">
+      <div className="north-categories dest-capsule" role="group" aria-label={lang === "it" ? "Categorie di esperienze" : "Experience categories"}>
         <button type="button" className="north-category north-category-highlight" aria-pressed={isHighlights} onClick={() => pickCategory("Highlights")}>
-          <CatIcon name="Highlights" />
-          <span className="north-category-label"><span>Highlights</span></span>
+          <span className="north-category-label"><span>{lang === "it" ? "In evidenza" : "Highlights"}</span></span>
         </button>
         {experiences.map((item, index) => <button type="button" className={`north-category north-category-${index}`} key={item.title} aria-pressed={category === item.title} onClick={() => pickCategory(item.title)}>
-          <CatIcon name={item.title} />
-          <span className="north-category-label"><span>{item.title}</span></span>
+          <span className="north-category-label"><span>{item.title === "Boat tour" ? "Boat Tours" : item.title}</span></span>
         </button>)}
       </div>
     </div>
     <div className="north-split-body">
-      <div className="north-results-heading">
-        <h2>{isHighlights ? "Our highlights" : category}</h2>
-        <p className="sr-only" role="status" aria-live="polite">{count} {count === 1 ? "experience" : "experiences"}</p>
-      </div>
+      <p className="sr-only" role="status" aria-live="polite">{count} {count === 1 ? "experience" : "experiences"}</p>
       <div className="north-split-left">
         <div className="north-split-left-inner">
           <div className="north-split-list dest-card-grid" ref={listRef} key={category}>
-            {visible.map(h => <SplitCard key={h.title} h={h} active={selected?.title === h.title} saved={saved.includes(h.title)} inBasket={!!h.id && inBasket.has(h.id)} onSelect={selectCard} onToggleSave={toggleSave} onToggleBasket={() => { if (h.id) toggleBasket(h.id); }} />)}
+            {visible.length ? visible.map(h => <SplitCard key={h.title} h={h} active={selected?.title === h.title} saved={saved.includes(h.title)} inBasket={!!h.id && inBasket.has(h.id)} onSelect={selectCard} onToggleSave={toggleSave} onToggleBasket={() => { if (h.id) toggleBasket(h.id); }} />) : <p className="dest-empty">{lang === "it" ? "Nessuna esperienza in questa categoria." : "No experiences in this category."}</p>}
           </div>
         </div>
       </div>
