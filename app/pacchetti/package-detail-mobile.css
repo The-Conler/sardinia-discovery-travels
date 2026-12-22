@@ -52,17 +52,23 @@
     z-index: 2;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 0 12px;
-    border: 1px solid rgba(248, 244, 238, 0.18);
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
     border-radius: 999px;
-    background: rgba(22, 20, 18, 0.55);
+    background: var(--hk, #11b6bb);
     color: #f8f4ee;
-    font-size: 14px;
-    font-weight: 600;
+    line-height: 0;
     text-decoration: none;
-    backdrop-filter: blur(12px);
+  }
+
+  .pkd-phone-back svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    stroke: #f8f4ee;
   }
 
   .pkd-phone-copy {

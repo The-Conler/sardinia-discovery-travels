@@ -239,7 +239,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="pkd-open-frame">
-          <a className="pkd-back" href="/pacchetti"><Icon name="back" />{t.nav}</a>
+          <a className="pkd-back" href={lang === "it" ? "/pacchetti" : "/packages"} aria-label={lang === "it" ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
           <div className="pkd-open-copy">
             {theme ? <p className="pkd-kicker">{theme}</p> : null}
             <h1>{copy.title}</h1>

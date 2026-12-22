@@ -131,7 +131,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         {photo ? <img src={photo} alt="" /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
-        <a className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"}><Icon name="back" />{t.nav}</a>
+        <a className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
         <div className="pkd-phone-copy">
           {theme ? <p>{theme}</p> : null}
           <h1>{copy.title}</h1>
