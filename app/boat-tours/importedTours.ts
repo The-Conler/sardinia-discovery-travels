@@ -3,6 +3,7 @@ import records from "../../data/boat-tours-import.json";
 import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBrowser";
 import { ALGHERO_SLUGS, algheroCatalogueCards, algheroExperienceCard } from "./algheroTours";
 import { LUUX_SLUGS, luuxCatalogueCards, luuxExperienceCard } from "./luuxTours";
+import { PARTNER_SLUGS, partnerCatalogueCards, partnerExperienceCard } from "./partnerTours";
 
 type Lang = "en" | "it";
 type Photo = {
@@ -83,7 +84,7 @@ export function canonicalBoatSlug(slug: string) {
 }
 
 export function importedBoatSlugs() {
-  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG, MERGED_CANNIGIONE_SLUG, ...ALGHERO_SLUGS, ...LUUX_SLUGS];
+  return [...batch.map((tour) => tour.slug), MERGED_CATAMARAN_SLUG, MERGED_PALAU_SLUG, MERGED_CANNIGIONE_SLUG, ...ALGHERO_SLUGS, ...LUUX_SLUGS, ...PARTNER_SLUGS];
 }
 
 function clean(value: string | null | undefined) {
@@ -573,7 +574,7 @@ export function importedExperienceCard(slug: string, lang: Lang): ExperienceCard
   if (canonical === MERGED_PALAU_SLUG) return mergedPalauCard(lang);
   if (canonical === MERGED_CATAMARAN_SLUG) return mergedCatamaranCard(lang);
   if (canonical === MERGED_CANNIGIONE_SLUG) return mergedCannigioneCard(lang);
-  return algheroExperienceCard(slug, lang) || luuxExperienceCard(slug, lang) || tourCard(slug, lang);
+  return algheroExperienceCard(slug, lang) || luuxExperienceCard(slug, lang) || partnerExperienceCard(slug, lang) || tourCard(slug, lang);
 }
 
 export type ImportedCatalogueCard = {
@@ -634,7 +635,7 @@ export function importedCatalogueCards(lang: Lang): ImportedCatalogueCard[] {
       capacity: mergedDetail.participants || "",
     });
   }
-  for (const card of [...algheroCatalogueCards(lang), ...luuxCatalogueCards(lang)]) {
+  for (const card of [...algheroCatalogueCards(lang), ...luuxCatalogueCards(lang), ...partnerCatalogueCards(lang)]) {
     cards.push({ ...card, imageSrcSet: card.imageSrcSet });
   }
   return cards;

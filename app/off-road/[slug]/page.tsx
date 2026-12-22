@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { TOURS, tourBySlug } from "../offRoadData";
 import { TourDetail } from "../TourDetail";
 import "../../contact/contact.css";
@@ -42,7 +41,6 @@ export default async function TourPage({ params }: Props) {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

@@ -43,6 +43,7 @@ function ContactIcon() {
 }
 
 export function FloatingActions() {
+  // The dock stays visible on every page and follows the scroll. It is not tucked away.
   const [tucked, setTucked] = useState(false);
   const manual = useRef<{ y: number } | null>(null);
 
@@ -58,15 +59,8 @@ export function FloatingActions() {
       !!el && el.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select, [contenteditable=true]");
 
     const apply = () => {
-      if (!mq.matches) { setTucked(false); return; }
-      // On a phone the bar stays in the edge until someone pulls it out, so it
-      // does not sit on top of text or thumbnails. A tap keeps it open until
-      // the next scroll.
-      if (manual.current && !fieldFocused && Math.abs(window.scrollY - manual.current.y) < 160) { setTucked(false); return; }
-      manual.current = null;
-      setTucked(true);
+      setTucked(false);
     };
-    if (mq.matches) setTucked(true);
 
     const onScroll = () => {
       if (raf) return;

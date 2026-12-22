@@ -13,12 +13,13 @@ const IT_TITLES: Record<string, string> = {
   "/": "Sardinia Discovery Travels",
   "/about": "Chi siamo | Sardinia Discovery Travels",
   "/boat-tours": "Tour in barca | Sardinia Discovery Travels",
-  "/escursioni": "Escursioni | Sardinia Discovery Travels",
+  "/escursioni": "Adventure | Sardinia Discovery Travels",
   "/cooking-class": "Corso di cucina | Sardinia Discovery Travels",
   "/kayak": "Kayak | Sardinia Discovery Travels",
   "/off-road": "Fuoristrada | Sardinia Discovery Travels",
   "/hotels": "Hotel | Sardinia Discovery Travels",
   "/private-transfers": "Transfer privati | Sardinia Discovery Travels",
+  "/rent-a-car": "Noleggio | Sardinia Discovery Travels",
   "/workshop": "Laboratorio | Sardinia Discovery Travels",
   "/shepherd-experiences": "Esperienze del pastore | Sardinia Discovery Travels",
   "/blue-zone": "La Blue Zone | Sardinia Discovery Travels",
@@ -79,7 +80,8 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   if (english && document.title !== english) document.title = english;
 }
 
-export function useSiteLang(): SiteLang {
+/** Stored choice, including Dutch. Page copy uses English when Dutch text does not exist. */
+export function useStoredLang(): SiteLang {
   const pathname = usePathname();
   const [lang, setLang] = useState<SiteLang>("en");
   useEffect(() => {
@@ -92,4 +94,9 @@ export function useSiteLang(): SiteLang {
     applyDocumentLang(lang);
   }, [lang, pathname]);
   return lang;
+}
+
+export function useSiteLang(): "en" | "it" {
+  const stored = useStoredLang();
+  return stored === "it" ? "it" : "en";
 }

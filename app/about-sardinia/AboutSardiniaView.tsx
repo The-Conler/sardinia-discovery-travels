@@ -322,7 +322,7 @@ export function AboutSardiniaView() {
                 <button type="button" className="acc-q" aria-expanded={on} onClick={() => toggleTip(tip.id)}>
                   <TipIcon name={tip.icon} />
                   <span>{tip.title[lang]}</span>
-                  <i className="acc-icon is-plus" aria-hidden="true">+</i>
+                  <i className="acc-icon is-plus" aria-hidden="true" />
                 </button>
                 <div className="as-fold acc-a">
                   <div className="acc-in"><p className="acc-body">{tip.body[lang]}</p></div>

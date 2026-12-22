@@ -13,7 +13,7 @@ export default function WestSardiniaPage() {
     <RegionPage
       title="West Sardinia"
       description="Wild cliffs, surf horizons, and untouched shores."
-      image="/destinations/west-sardinia.png"
+      image="/destinations/west-sardinia.webp"
       region="west"
       titleId="west-title"
     />

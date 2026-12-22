@@ -1,13 +1,13 @@
 "use client";
-import { useState, useEffect, useLayoutEffect, useCallback, useRef, type ReactNode } from "react";
+import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow } from "../../galleryKey";
-import { siteZoom } from "../../siteZoom";
 import { useSiteLang } from "../../siteLang";
 import { StockLabel } from "../../stock/StockLabel";
 import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
 import { toggleBasket, useBasket } from "../../basket/store";
+import { splitItineraryStop } from "../../itineraryTime";
 import { basketCopy } from "../../basket/copy";
 
 type Experience = { title: string };
@@ -180,36 +180,80 @@ function cardOverlay(h: ExperienceCard) {
   return { description, meta };
 }
 
+function BookmarkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 4h12v17l-6-4-6 4z" />
+    </svg>
+  );
+}
+
+function cardSrcSet(src: string) {
+  const match = src.match(/^(.*)-(\d+)\.webp$/);
+  if (!match || Number(match[2]) <= 900) return undefined;
+  return `${match[1]}-800.webp 800w, ${src} ${match[2]}w`;
+}
+
+function factValue(h: ExperienceCard, test: RegExp) {
+  return h.body?.facts.find((fact) => test.test(fact.label))?.value.trim() || "";
+}
+
 function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggleBasket }: { h: ExperienceCard; active: boolean; saved: boolean; inBasket: boolean; onSelect: (h: ExperienceCard) => void; onToggleSave: (title: string) => void; onToggleBasket: () => void }) {
   const lang = useSiteLang();
+  const it = lang === "it";
   const tip = basketCopy(lang);
   const standIn = h.image ? null : experienceStock(h.title);
   const src = h.image || standIn;
   const overlay = cardOverlay(h);
+  const duration = factValue(h, /durat/i);
+  const hours = factValue(h, /hour|ore/i);
+  const group = factValue(h, /participant|grupp|group size|persone|guest/i);
+  const place = h.body?.facts.find((fact) => fact.icon === "pin")?.value.trim() || "";
+  const boat = /boat|barca/i.test(h.category);
+  const meta = [
+    duration ? { icon: "clock" as const, text: duration } : null,
+    hours && hours !== duration ? { icon: "timer" as const, text: hours } : null,
+    group ? { icon: "users" as const, text: group } : null,
+  ].filter((item): item is { icon: "clock" | "timer" | "users"; text: string } => !!item);
   return (
-    <article data-flip={h.title} className={`north-split-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
-      {src ? <img src={src} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>}
-      {isStockPhoto(src) ? <StockLabel /> : null}
-      <div className="north-split-shade" />
-      {/* The whole card selects it; the heart and bag sit above this button. */}
-      <button type="button" className="north-split-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
-      <span className="north-hot-tag"><CatIcon name={h.category} /> {h.category}</span>
-      <div className="north-card-tools">
-        <button type="button" className={`north-hot-heart${saved ? " is-saved" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={(e) => { e.stopPropagation(); onToggleSave(h.title); }}>
-          <HeartIcon />
-        </button>
-        <button type="button" className={`north-hot-bag${inBasket ? " is-in" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} data-tip={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
-          {inBasket ? <BagCheck /> : <BagIcon />}
-        </button>
+    <article data-flip={h.title} className={`dest-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
+      <button type="button" className="dest-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
+      <div className="dest-card-photo">
+        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
+        {isStockPhoto(src) ? <StockLabel /> : null}
       </div>
-      <div className="north-split-copy">
-        <h3>{h.title}</h3>
-        {overlay.description ? <p className="north-split-desc">{overlay.description}</p> : <p className="north-split-desc" aria-hidden="true" />}
-        <div className="north-split-foot">
-          <ul className="north-split-meta">
-            {overlay.meta.map((item) => <li key={item.icon}><Line name={item.icon} />{item.text}</li>)}
-          </ul>
-          <span className="north-split-go" aria-hidden="true"><Line name="arrow" /></span>
+      <div className="dest-card-body">
+        <div className="dest-card-top">
+          <span className="dest-card-badge"><CatIcon name={h.category} /> {h.category}</span>
+          <span className="dest-card-actions">
+            <button type="button" className={`dest-card-icon${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={(e) => { e.stopPropagation(); onToggleSave(h.title); }}>
+              <HeartIcon />
+            </button>
+            <button type="button" className={`dest-card-icon${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
+              {inBasket ? <BagCheck /> : <BookmarkIcon />}
+            </button>
+          </span>
+        </div>
+        <div>
+          <h3>{h.title}</h3>
+          {overlay.description ? <p className="dest-card-desc">{overlay.description}</p> : null}
+        </div>
+        {meta.length ? (
+          <div className="dest-card-meta">
+            {meta.map((item) => <span key={item.icon}><Line name={item.icon} />{item.text}</span>)}
+          </div>
+        ) : null}
+        <div className="dest-card-foot">
+          <div className="dest-card-place">
+            <Line name="pin" />
+            <div>
+              <small>{boat ? (it ? "Partenza da" : "Departure from") : (it ? "Luogo" : "Location")}</small>
+              {place ? <strong>{place}</strong> : null}
+            </div>
+          </div>
+          <button type="button" className="dest-card-go" aria-label={`${h.title}, show details`} onClick={() => onSelect(h)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+          </button>
         </div>
       </div>
     </article>
@@ -279,9 +323,9 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
     return () => window.removeEventListener("keydown", onKey);
   }, [n, lightbox]);
   const tabs: [Tab, string][] = [
+    h.body.itinerary.length ? ["itinerary", h.labels.itinerary] as [Tab, string] : null,
     h.body.included.length ? ["included", h.labels.included] as [Tab, string] : null,
     h.body.notIncluded.length ? ["excluded", h.labels.excluded] as [Tab, string] : null,
-    h.body.itinerary.length ? ["itinerary", h.labels.itinerary] as [Tab, string] : null,
     h.body.options.length ? ["options", h.labels.options] as [Tab, string] : null,
     h.body.notes.length ? ["notes", h.labels.notes] as [Tab, string] : null,
     n ? ["gallery", h.labels.gallery] as [Tab, string] : null,
@@ -334,9 +378,10 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {active === "excluded" && <BulletList items={h.body.notIncluded} />}
               {active === "itinerary" && (
                 <ol className="nsp-timeline">
-                  {h.body.itinerary.map(stepText => (
-                    <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>
-                  ))}
+                  {h.body.itinerary.map((stepText, index) => {
+                    const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
+                    return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+                  })}
                 </ol>
               )}
               {active === "options" && <BulletList items={h.body.options} />}
@@ -362,7 +407,10 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
           <BulletList items={chosen.body.notIncluded} />
           {chosen.body.itinerary.length > 0 && (
             <ol className="nsp-timeline">
-              {chosen.body.itinerary.map(stepText => <li key={stepText}><span className="t" /><span className="dot" /><div><strong>{stepText}</strong></div></li>)}
+              {chosen.body.itinerary.map((stepText, index) => {
+                const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
+                return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+              })}
             </ol>
           )}
           <BulletList items={chosen.body.options} />
@@ -370,7 +418,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         </div>
       )}
       <div data-anim className="nsp-foot">
-        <a className="button-02" href="/contact"><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
         <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
       </div>
       </div>
@@ -394,64 +442,28 @@ const getGsap = () => (typeof window === "undefined" ? undefined : (window as un
 const getSmoother = () => (typeof window === "undefined" ? undefined : (window as unknown as { ScrollSmoother?: { get: () => Smoother | undefined } }).ScrollSmoother?.get());
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Phone and tablet: the detail opens as a bottom sheet that slides up.
-function DetailSheet({ h, closing, onClosed, onRequestClose }: { h: ExperienceCard; closing: boolean; onClosed: () => void; onRequestClose: () => void }) {
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const backRef = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    const g = getGsap();
-    if (!g || reducedMotion()) return;
-    g.fromTo(backRef.current, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "power2.out" });
-    g.fromTo(bodyRef.current, { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "expo.out" });
-  }, []);
+function DetailModal({ h, onClose }: { h: ExperienceCard; onClose: () => void }) {
   useEffect(() => {
-    if (!closing) return;
-    const g = getGsap();
-    if (!g || reducedMotion()) { onClosed(); return; }
-    g.to(backRef.current, { autoAlpha: 0, duration: 0.35, ease: "power2.in" });
-    g.to(bodyRef.current, { yPercent: 100, duration: 0.45, ease: "power3.in", onComplete: onClosed });
-  }, [closing, onClosed]);
-  // Swipe down to close: only when the sheet is scrolled to its top.
-  const closeRef = useRef(onRequestClose);
-  closeRef.current = onRequestClose;
-  useEffect(() => {
-    const body = bodyRef.current;
-    if (!body) return;
-    let y0 = 0, dy = 0, active = false;
-    const inside = (e: TouchEvent) => e.target instanceof Node && body.contains(e.target);
-    const start = (e: TouchEvent) => { if (!inside(e)) return; active = body.scrollTop <= 0; y0 = e.touches[0]?.clientY ?? 0; dy = 0; };
-    const move = (e: TouchEvent) => {
-      if (!active) return;
-      dy = Math.max(0, (e.touches[0]?.clientY ?? y0) - y0);
-      body.style.transform = dy > 0 ? `translateY(${dy}px)` : "";
+    const root = document.documentElement;
+    const prev = root.style.overflow;
+    root.style.overflow = "hidden";
+    const smoother = getSmoother();
+    smoother?.paused(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.querySelector(".north-lightbox")) onClose();
     };
-    const end = () => {
-      if (!active) return;
-      active = false;
-      if (dy > 90) { closeRef.current(); return; }
-      const g = getGsap();
-      if (dy > 0 && g && !reducedMotion()) g.to(body, { y: 0, duration: 0.4, ease: "power3.out", onComplete: () => { body.style.transform = ""; } });
-      else body.style.transform = "";
-    };
-    // Window, capture phase: the page's smooth scroller stops touch events
-    // from bubbling, so listeners on the sheet itself never hear them.
-    const opts = { capture: true, passive: true } as const;
-    window.addEventListener("touchstart", start, opts);
-    window.addEventListener("touchmove", move, opts);
-    window.addEventListener("touchend", end, true);
-    window.addEventListener("touchcancel", end, true);
+    window.addEventListener("keydown", onKey);
     return () => {
-      window.removeEventListener("touchstart", start, opts);
-      window.removeEventListener("touchmove", move, opts);
-      window.removeEventListener("touchend", end, true);
-      window.removeEventListener("touchcancel", end, true);
+      root.style.overflow = prev;
+      smoother?.paused(false);
+      window.removeEventListener("keydown", onKey);
     };
-  }, []);
+  }, [onClose]);
   return createPortal(
-    <div className="north-sheet" role="dialog" aria-modal="true" aria-label={`${h.title} details`}>
-      <div className="north-sheet-backdrop" ref={backRef} onClick={onRequestClose} />
-      <div className="north-sheet-body" ref={bodyRef}>
-        <DetailPanel h={h} sheet onClose={onRequestClose} />
+    <div className="dest-modal" role="dialog" aria-modal="true" aria-label={`${h.title} details`}>
+      <button type="button" className="dest-modal-backdrop" aria-label="Close details" onClick={onClose} />
+      <div className="dest-modal-dialog">
+        <DetailPanel h={h} onClose={onClose} />
       </div>
     </div>,
     document.body,
@@ -459,213 +471,62 @@ function DetailSheet({ h, closing, onClosed, onRequestClose }: { h: ExperienceCa
 }
 
 export function ExperienceBrowser({ experiences, highlights, heading }: { experiences: Experience[]; highlights: ExperienceCard[]; heading?: ReactNode }) {
+  const lang = useSiteLang();
   const [category, setCategory] = useState("Highlights");
   const isHighlights = category === "Highlights";
-  // "Highlights" shows every card in data order; a category pill shows that group.
   const basket = useBasket();
   const inBasket = new Set(basket.map((line) => line.id));
   const listFor = (cat: string) => (cat === "Highlights" ? highlights : highlights.filter(h => h.category === cat));
   const visible = listFor(category);
   const count = visible.length;
-  // Nothing is selected on load: the cards use the full width and the panel is closed.
   const [selectedTitle, setSelectedTitle] = useState<string | undefined>(undefined);
-  const selected = visible.find(h => h.title === selectedTitle);
-  // Desktop panel content: `shownTitle` trails `selectedTitle` by the fade-out.
-  const [shownTitle, setShownTitle] = useState<string | undefined>(undefined);
-  const shown = highlights.find(h => h.title === shownTitle);
-  const paneOpen = !!shown;
-  const [ghost, setGhost] = useState<string | null>(null);
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [sheetClosing, setSheetClosing] = useState(false);
+  const selected = highlights.find(h => h.title === selectedTitle);
   const [saved, setSaved] = useState<string[]>([]);
   const toggleSave = (title: string) => setSaved(list => (list.includes(title) ? list.filter(t => t !== title) : [...list, title]));
   const listRef = useRef<HTMLDivElement>(null);
-  const paneRef = useRef<HTMLDivElement>(null);
-  const latest = useRef(selected?.title);
-  latest.current = selected?.title;
-  const fromHeight = useRef<number | null>(null);
-  const outTween = useRef<Tween | null>(null);
-  const flipFrom = useRef<Map<string, DOMRect> | null>(null);
   const returnFocus = useRef<string | undefined>(undefined);
 
-  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
-  const cards = () => Array.from(document.querySelectorAll<HTMLElement>(".north-split [data-flip]"));
-  // FLIP, step 1: remember where every card is before the grid changes.
-  const captureRects = () => {
-    const m = new Map<string, DOMRect>();
-    cards().forEach(n => m.set(n.getAttribute("data-flip")!, n.getBoundingClientRect()));
-    flipFrom.current = m;
-  };
-  const focusCard = (title?: string) => {
-    if (!title) return;
-    const card = cards().find(n => n.getAttribute("data-flip") === title);
-    card?.querySelector<HTMLButtonElement>(".north-split-open")?.focus({ preventScroll: true });
-  };
-
-  const closeDetail = () => {
-    const g = getGsap();
-    const el = paneRef.current;
-    returnFocus.current = selectedTitle;
-    outTween.current?.kill();
-    const finish = () => {
-      captureRects();
-      setSelectedTitle(undefined);
-      setShownTitle(undefined);
-      setGhost(null);
-      requestAnimationFrame(() => focusCard(returnFocus.current));
-    };
-    if (!g || !el || reducedMotion()) { flipFrom.current = null; setSelectedTitle(undefined); setShownTitle(undefined); setGhost(null); requestAnimationFrame(() => focusCard(returnFocus.current)); return; }
-    outTween.current = g.to(el, { autoAlpha: 0, x: 40, duration: 0.35, ease: "power2.in", onComplete: finish });
-  };
+  const closeDetail = useCallback(() => {
+    const title = returnFocus.current;
+    setSelectedTitle(undefined);
+    requestAnimationFrame(() => {
+      if (!title) return;
+      document.querySelector<HTMLButtonElement>(`.dest-card[data-flip="${CSS.escape(title)}"] .dest-card-open`)?.focus({ preventScroll: true });
+    });
+  }, []);
 
   const pickCategory = (next: string) => {
     setCategory(next);
-    const list = listFor(next);
-    if (selectedTitle && !list.some(h => h.title === selectedTitle)) setSelectedTitle(list[0]?.title);
+    setSelectedTitle(undefined);
     listRef.current?.scrollTo({ top: 0, left: 0 });
   };
   const selectCard = (h: ExperienceCard) => {
-    if (!isDesktop()) {
-      // Phone and tablet: the details open as a bottom sheet.
-      setSelectedTitle(h.title);
-      setSheetClosing(false);
-      setSheetOpen(true);
-      return;
-    }
-    if (paneOpen && h.title === selectedTitle) { closeDetail(); return; } // second click closes
-    if (!paneOpen && !reducedMotion()) captureRects();
+    returnFocus.current = h.title;
     setSelectedTitle(h.title);
   };
-  const closeSheet = () => { returnFocus.current = latest.current; setSheetClosing(true); };
-  const sheetClosed = useCallback(() => {
-    setSheetOpen(false);
-    setSheetClosing(false);
-    setSelectedTitle(undefined);
-    requestAnimationFrame(() => focusCard(returnFocus.current));
-  }, []);
-
-  // Panel swap, step 1: fade the current content out, then switch.
-  const target = selected?.title;
-  useEffect(() => {
-    if (!target || target === shownTitle || !isDesktop()) return;
-    const g = getGsap();
-    const el = paneRef.current;
-    outTween.current?.kill();
-    if (!g || !el || el.offsetParent === null || reducedMotion()) { setShownTitle(target); return; }
-    const parts = el.querySelectorAll("[data-anim]");
-    const current = el.querySelector<HTMLImageElement>(".nsp-slide img.is-on");
-    fromHeight.current = el.offsetHeight;
-    outTween.current = g.to(parts, {
-      autoAlpha: 0, y: -6, duration: 0.2, ease: "power2.in",
-      onComplete: () => { setGhost(current?.getAttribute("src") ?? null); setShownTitle(latest.current); },
-    });
-  }, [target, shownTitle]);
-  // Step 2 (before paint): animate the height and stagger the new lines in.
-  useLayoutEffect(() => {
-    const g = getGsap();
-    const el = paneRef.current;
-    if (!g || !el || fromHeight.current === null) return;
-    const from = fromHeight.current;
-    fromHeight.current = null;
-    const to = el.offsetHeight;
-    if (Math.abs(to - from) > 1) g.fromTo(el, { height: from }, { height: to, duration: 0.65, ease: "power3.out", clearProps: "height" });
-    g.fromTo(el.querySelectorAll("[data-anim]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", stagger: 0.04, clearProps: "transform,opacity,visibility" });
-    const gh = el.querySelector(".nsp-ghost");
-    if (gh) g.to(gh, { autoAlpha: 0, duration: 0.6, ease: "power2.out", onComplete: () => setGhost(null) });
-  }, [shownTitle]);
-
-  // Open / close (before paint): FLIP the cards between 4 and 2 columns and
-  // slide the panel in from the right.
-  useLayoutEffect(() => {
-    const g = getGsap();
-    const from = flipFrom.current;
-    flipFrom.current = null;
-    if (!g || reducedMotion()) return;
-    if (from) {
-      const z = siteZoom();
-      cards().forEach(n => {
-        const prev = from.get(n.getAttribute("data-flip")!);
-        if (!prev) return;
-        const nx = n.getBoundingClientRect();
-        const dx = (prev.left - nx.left) / z;
-        const dy = (prev.top - nx.top) / z;
-        const sx = nx.width ? prev.width / nx.width : 1;
-        const sy = nx.height ? prev.height / nx.height : 1;
-        if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) return;
-        g.fromTo(n, { x: dx, y: dy, scaleX: sx, scaleY: sy, transformOrigin: "0 0" }, { x: 0, y: 0, scaleX: 1, scaleY: 1, duration: 0.75, ease: "power3.out", clearProps: "transform,transformOrigin" });
-      });
-    }
-    const el = paneRef.current;
-    if (paneOpen && el) {
-      g.fromTo(el, { autoAlpha: 0, x: 48 }, { autoAlpha: 1, x: 0, duration: 0.75, ease: "power3.out", delay: 0.06, clearProps: "transform,opacity,visibility" });
-      g.fromTo(el.querySelectorAll("[data-anim]"), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: "power3.out", delay: 0.16, stagger: 0.04, clearProps: "transform,opacity,visibility" });
-    }
-  }, [paneOpen]);
-
-  // Desktop: Escape closes the panel (unless the photo lightbox is open; it closes first).
-  useEffect(() => {
-    if (!paneOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || document.querySelector(".north-lightbox")) return;
-      closeDetail();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
-  // Sheet: lock page scroll, close on Escape or when the window grows to desktop.
-  useEffect(() => {
-    if (!sheetOpen) return;
-    const root = document.documentElement;
-    const prev = root.style.overflow;
-    root.style.overflow = "hidden";
-    const smoother = getSmoother();
-    smoother?.paused(true);
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape" && !document.querySelector(".north-lightbox")) { returnFocus.current = latest.current; setSheetClosing(true); } };
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const onMq = () => { if (mq.matches) sheetClosed(); };
-    window.addEventListener("keydown", onKey);
-    mq.addEventListener("change", onMq);
-    return () => {
-      root.style.overflow = prev;
-      smoother?.paused(false);
-      window.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", onMq);
-    };
-  }, [sheetOpen, sheetClosed]);
 
   return <div className="north-browser north-split" id="north-experiences">
     <div className="north-split-top">
       {heading}
-      <div className="north-categories" role="group" aria-label="Experience categories">
+      <div className="north-categories dest-capsule" role="group" aria-label={lang === "it" ? "Categorie di esperienze" : "Experience categories"}>
         <button type="button" className="north-category north-category-highlight" aria-pressed={isHighlights} onClick={() => pickCategory("Highlights")}>
-          <CatIcon name="Highlights" />
-          <span className="north-category-label"><span>Highlights</span></span>
+          <span className="north-category-label"><span>{lang === "it" ? "In evidenza" : "Highlights"}</span></span>
         </button>
         {experiences.map((item, index) => <button type="button" className={`north-category north-category-${index}`} key={item.title} aria-pressed={category === item.title} onClick={() => pickCategory(item.title)}>
-          <CatIcon name={item.title} />
-          <span className="north-category-label"><span>{item.title}</span></span>
+          <span className="north-category-label"><span>{item.title === "Boat tour" ? "Boat Tours" : item.title}</span></span>
         </button>)}
       </div>
     </div>
-    <div className={`north-split-body${paneOpen ? " is-open" : ""}`}>
-      <div className="north-results-heading">
-        <h2>{isHighlights ? "Our highlights" : category}</h2>
-        <p className="sr-only" role="status" aria-live="polite">{count} {count === 1 ? "experience" : "experiences"}</p>
-      </div>
+    <div className="north-split-body">
+      <p className="sr-only" role="status" aria-live="polite">{count} {count === 1 ? "experience" : "experiences"}</p>
       <div className="north-split-left">
         <div className="north-split-left-inner">
-          <div className="north-split-list" ref={listRef} key={category}>
-            {visible.map(h => <SplitCard key={h.title} h={h} active={(paneOpen || sheetOpen) && selected?.title === h.title} saved={saved.includes(h.title)} inBasket={!!h.id && inBasket.has(h.id)} onSelect={selectCard} onToggleSave={toggleSave} onToggleBasket={() => { if (h.id) toggleBasket(h.id); }} />)}
+          <div className="north-split-list dest-card-grid" ref={listRef} key={category}>
+            {visible.length ? visible.map(h => <SplitCard key={h.title} h={h} active={selected?.title === h.title} saved={saved.includes(h.title)} inBasket={!!h.id && inBasket.has(h.id)} onSelect={selectCard} onToggleSave={toggleSave} onToggleBasket={() => { if (h.id) toggleBasket(h.id); }} />) : <p className="dest-empty">{lang === "it" ? "Nessuna esperienza in questa categoria." : "No experiences in this category."}</p>}
           </div>
         </div>
       </div>
-      {shown && (
-        <div className="nsp-pane" ref={paneRef}>
-          <DetailPanel key={shown.title} h={shown} ghost={ghost} onClose={closeDetail} />
-        </div>
-      )}
     </div>
-    {sheetOpen && selected && typeof document !== "undefined" && <DetailSheet key={selected.title} h={selected} closing={sheetClosing} onClosed={sheetClosed} onRequestClose={closeSheet} />}
+    {selected && typeof document !== "undefined" && <DetailModal key={selected.title} h={selected} onClose={closeDetail} />}
   </div>;
 }
