@@ -4,18 +4,19 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { HERO_FOCUS, THEMES, packagePrice, spareNotes } from "./packages";
+import { HERO_FOCUS, THEMES, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { PackageDetailMobile } from "./PackageDetailMobile";
+import { toggleBasket, useBasket } from "../basket/store";
 import "./package-detail-mobile.css";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
-function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people" | "euro" | "arrow" | "bookmark" | "heart" | "chevron" }) {
+function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people" | "euro" | "arrow" | "bookmark" | "heart" | "chevron" | "basket" }) {
   if (name === "back") return <svg {...svg}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>;
   if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
   if (name === "moon") return <svg {...svg}><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z" /></svg>;
@@ -25,6 +26,7 @@ function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people
   if (name === "bookmark") return <svg {...svg}><path d="m19 21-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>;
   if (name === "heart") return <svg {...svg}><path d="M19.5 12.6 12 20l-7.5-7.4A4.5 4.5 0 0 1 12 6.2a4.5 4.5 0 0 1 7.5 6.4z" /></svg>;
   if (name === "chevron") return <svg {...svg} width={16} height={16}><path d="m9 18 6-6-6-6" /></svg>;
+  if (name === "basket") return <svg {...svg} stroke="#11b6bb" strokeWidth={1.55}><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7 5 4H2" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>;
   return <svg {...svg}><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>;
 }
 
@@ -78,9 +80,7 @@ function peopleFact(note: string, lang: "it" | "en") {
   const range = note.match(/(\d+)\s*[–-]\s*(\d+)/);
   const count = note.match(/(\d+)/);
   if (!count) return null;
-  const label = /private group|gruppo privato/i.test(note)
-    ? (lang === "it" ? "Gruppo privato" : "Private group")
-    : (lang === "it" ? "Gruppo" : "Group");
+  const label = lang === "it" ? "Gruppo" : "Group";
   const size = range ? `${range[1]}–${range[2]}` : count[1];
   return { icon: "people" as const, label, text: `${size} ${lang === "it" ? "persone" : "people"}` };
 }
@@ -122,12 +122,15 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const group = groupNote(copy.notes);
   const people = peopleFact(group, lang);
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
+  const priceText = pkg.priceFrom == null
+    ? (lang === "it" ? "Su richiesta" : "On request")
+    : `${lang === "it" ? "€" : "€"}${Math.round(pkg.priceFrom).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",")} / ${lang === "it" ? "persona" : "person"}`;
   const facts = [
-    dates.length ? { icon: "calendar" as const, label: t.travelDates, text: dates.join(" · ") } : null,
-    pkg.days > 0 || pkg.nights > 0 ? { icon: "moon" as const, label: t.durationLabel, text: t.nights(pkg.days, pkg.nights) } : null,
+    dates.length ? { icon: "calendar" as const, label: lang === "it" ? "Date" : "Dates", text: dates.join(" · ") } : null,
+    pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
     people,
-    pkg.priceFrom == null ? { icon: "euro" as const, label: t.factPrice, text: t.quote } : { icon: "euro" as const, label: t.factPrice, text: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` },
-  ].filter((row): row is { icon: "calendar" | "moon" | "people" | "euro"; label: string; text: string } => !!row);
+    { icon: "euro" as const, label: lang === "it" ? "Prezzo da" : "Price from", text: priceText },
+  ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [
     ...highlights,
@@ -142,12 +145,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   if (peopleCount) params.set("people", peopleCount[1]);
   const requestHref = `/plan-your-trip?${params.toString()}`;
   const [tab, setTab] = useState<"overview" | "itinerary" | "included" | "info">("overview");
-  const [saved, setSaved] = useState(false);
+  const basket = useBasket();
+  const basketId = `pkg:${pkg.slug}`;
+  const inBasket = basket.some((line) => line.id === basketId);
   const [slide, setSlide] = useState(0);
   const hikes = copy.days.map((day) => parseDayHike(day.text));
 
   useEffect(() => {
-    try { setSaved(window.localStorage.getItem(`sdt-pkg-${pkg.slug}`) === "1"); } catch { /* ignore */ }
     setSlide(0);
     setTab("overview");
   }, [pkg.slug]);
@@ -219,15 +223,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     return () => window.clearInterval(timer);
   }, [pkg.slug, slides.length]);
 
-  const toggleSave = () => {
-    const next = !saved;
-    setSaved(next);
-    try {
-      if (next) window.localStorage.setItem(`sdt-pkg-${pkg.slug}`, "1");
-      else window.localStorage.removeItem(`sdt-pkg-${pkg.slug}`);
-    } catch { /* ignore */ }
-  };
-
   return (
     <div className="pk-detail pk-nsp-page pkd">
       <section className="pkd-open" aria-label={copy.title}>
@@ -253,20 +248,16 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <ul className="pkd-facts">
             {facts.map((fact) => (
               <li key={fact.icon}>
-                <Icon name={fact.icon} />
-                <span>
-                  <strong>{fact.text}</strong>
-                  <small>{fact.label}</small>
-                </span>
+                <span className="pkd-fact-label"><Icon name={fact.icon} />{fact.label}</span>
+                <strong>{fact.text}</strong>
               </li>
             ))}
           </ul>
         ) : <span />}
         <div className="pkd-actions">
-          <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} <span aria-hidden="true">→</span></a>
-          <button type="button" className={`pkd-save${saved ? " is-on" : ""}`} aria-pressed={saved} onClick={toggleSave}>
-            <Icon name="heart" />
-            <span>{t.save}</span>
+          <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} →</a>
+          <button type="button" className={`pkd-cart${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? (lang === "it" ? "Nel basket del viaggio" : "In my trip basket") : (lang === "it" ? "Aggiungi al basket del viaggio" : "Add to my trip basket")} onClick={() => toggleBasket(basketId)}>
+            <Icon name="basket" />
           </button>
         </div>
       </section>
@@ -281,7 +272,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                 ["included", t.tabIncluded],
                 ["info", t.tabInfo],
               ] as const).map(([id, label]) => (
-                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${id === "overview" ? "" : " is-pill"}${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+                <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
               ))}
             </div>
             <span className="pkd-tabrule" aria-hidden="true" />
@@ -297,7 +288,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               ["included", t.tabIncluded],
               ["info", t.tabInfo],
             ] as const).map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${id === "overview" ? "" : " is-pill"}${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
+              <button key={id} type="button" role="tab" aria-selected={tab === id} className={`pkd-tab${tab === id ? " is-on" : ""}`} onClick={() => setTab(id)}>{label}</button>
             ))}
           </div>
           <span className="pkd-tabrule" aria-hidden="true" />
