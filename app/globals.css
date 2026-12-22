@@ -64,7 +64,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop):not(.dest-modal),
   .mosaic-reveal .camera > *,
   .north-gallery > *,
   .bz-story > *,
@@ -4599,7 +4599,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 /* boat tour reference hero */
 .boat-page {
   min-height: calc(100 * var(--vh));
-  padding: 0 0 72px;
+  padding: 0;
   color: #172033;
   background: #1f1d1c;
   overflow: visible;
@@ -4818,7 +4818,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 
 @media (max-width: 700px) {
   .boat-page {
-    padding: 0 0 120px;
+    padding: 0;
     background: #1f1d1c;
   }
 
