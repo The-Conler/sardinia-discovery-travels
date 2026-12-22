@@ -1263,7 +1263,12 @@ html.is-embed .sd-logo{display:none}
 html.is-embed .sd-header,html.is-embed body.rv-compact .sd-header{padding-top:90px}
 html.is-embed .sd-header-in{justify-content:flex-end;border-bottom:0;padding-bottom:0}
 @media (max-width:1023px){html.is-embed .sd-header,html.is-embed body.rv-compact .sd-header{padding-top:126px}html.is-embed .ct-wizard:not(.is-intro){padding-top:236px}}
-@media (max-width:860px){html.is-embed .sd-header,html.is-embed body.rv-compact .sd-header{padding-top:142px}html.is-embed .ct-wizard:not(.is-intro){padding-top:216px}html.is-embed .ct-intro{padding-top:216px}}
+@media (max-width:860px){
+  html.is-embed .sd-header,html.is-embed body.rv-compact .sd-header{display:none}
+  html.is-embed .ct-wizard:not(.is-intro){padding-top:84px}
+  html.is-embed .ct-intro{padding-top:84px}
+  html.is-embed .ct-help-btn{left:16px;right:auto;bottom:calc(24px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
