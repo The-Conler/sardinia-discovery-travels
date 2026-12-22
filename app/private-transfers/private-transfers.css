@@ -92,6 +92,7 @@
 .pt-how,
 .pt-faq {
   padding: 72px clamp(24px, calc(3.5 * var(--vw, 1vw)), 56px);
+  scroll-margin-top: 128px;
 }
 
 .pt-plan-head,
@@ -369,7 +370,19 @@
   pointer-events: none;
 }
 
-.pt-map { height: 320px; }
+.pt-map { height: 380px; }
+
+@media (min-width: 1024px) {
+  #smooth-content > main.pt-page,
+  .pt-page,
+  body:has(.pt-page) .travel-header {
+    zoom: 1;
+    --vw: var(--ivw, 1vw);
+    --vh: var(--ivh, 1vh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1dvh);
+  }
+}
 
 .pt-pin {
   background: none;
@@ -509,6 +522,25 @@
 .pt-page .north-step-checks li:first-child { border-top: 0; }
 .pt-page .north-step-glow,
 .pt-page .north-step-mark { display: none; }
+
+@media (min-width: 1024px) {
+  .pt-page .north-steps-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr) 22px minmax(0, 1fr);
+    gap: 0;
+  }
+  .pt-page .north-step-bridge { width: 22px; align-self: stretch; }
+  .pt-page .north-step-neck { --r: 11px; }
+  .pt-page .north-step-bridge::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 46%;
+    height: 1px;
+    background: rgba(248, 244, 238, 0.22);
+  }
+}
 .pt-page .north-mock {
   background: #242220;
   border-color: rgba(248, 244, 238, 0.11);
@@ -541,6 +573,10 @@
 }
 
 .pt-faq .acc-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
   width: 100%;
   padding: 18px 18px 16px;
   border: 0;
@@ -588,6 +624,6 @@
   }
   .pt-ledger > div:last-child { border-bottom: 0; }
   .pt-ledger-cta { justify-content: flex-start; }
-  .pt-map { height: 240px; }
+  .pt-map { height: 260px; }
   .pt-page .north-steps { padding-left: 14px; padding-right: 14px; }
 }

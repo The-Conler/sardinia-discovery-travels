@@ -38,12 +38,15 @@ const eur = (n: number) => `€${Math.round(n)}`;
 
 const LEAFLET_VERSION = "1.9.4";
 function ensureLeaflet() {
-  if (typeof document === "undefined" || (window as unknown as { L?: unknown }).L) return;
-  if (document.getElementById("leaflet-js")) return;
-  const css = document.createElement("link");
-  css.rel = "stylesheet";
-  css.href = `https://cdnjs.cloudflare.com/ajax/libs/leaflet/${LEAFLET_VERSION}/leaflet.css`;
-  document.head.appendChild(css);
+  if (typeof document === "undefined") return;
+  if (!document.getElementById("leaflet-css")) {
+    const css = document.createElement("link");
+    css.id = "leaflet-css";
+    css.rel = "stylesheet";
+    css.href = `https://cdnjs.cloudflare.com/ajax/libs/leaflet/${LEAFLET_VERSION}/leaflet.css`;
+    document.head.appendChild(css);
+  }
+  if ((window as unknown as { L?: unknown }).L || document.getElementById("leaflet-js")) return;
   const js = document.createElement("script");
   js.id = "leaflet-js";
   js.src = `https://cdnjs.cloudflare.com/ajax/libs/leaflet/${LEAFLET_VERSION}/leaflet.js`;
@@ -122,15 +125,16 @@ export function TransferBooking() {
     let raf = 0;
     const draw = () => {
       const L = (window as unknown as { L?: any }).L;
-      if (!L || !mapRef.current) {
+      const cssReady = (document.getElementById("leaflet-css") as HTMLLinkElement | null)?.sheet;
+      if (!L || !cssReady || !mapRef.current) {
         raf = requestAnimationFrame(draw);
         return;
       }
       if (!mapObj.current) {
         mapObj.current = L.map(mapRef.current, { zoomControl: false, attributionControl: true, scrollWheelZoom: false }).setView([40.98, 9.45], 9);
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          maxZoom: 19,
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 16,
+          attribution: "Tiles &copy; Esri",
         }).addTo(mapObj.current);
       }
       const map = mapObj.current as any;
