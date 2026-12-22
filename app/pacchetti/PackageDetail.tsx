@@ -16,8 +16,7 @@ import "./package-detail-mobile.css";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
-function Icon({ name }: { name: "back" | "calendar" | "moon" | "clock" | "people" | "euro" | "arrow" | "bookmark" | "heart" | "chevron" | "basket" }) {
-  if (name === "back") return <svg {...svg}><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>;
+function Icon({ name }: { name: "calendar" | "moon" | "clock" | "people" | "euro" | "arrow" | "bookmark" | "heart" | "chevron" | "basket" }) {
   if (name === "calendar") return <svg {...svg}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
   if (name === "moon") return <svg {...svg}><path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z" /></svg>;
   if (name === "clock") return <svg {...svg}><circle cx="12" cy="12" r="9" /><path d="M12 7v6l4 2" /></svg>;
@@ -234,7 +233,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="pkd-open-frame">
-          <a className="pkd-back" href={lang === "it" ? "/pacchetti" : "/packages"} aria-label={lang === "it" ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
           <div className="pkd-open-copy">
             {theme ? <p className="pkd-kicker">{theme}</p> : null}
             <h1>{copy.title}</h1>

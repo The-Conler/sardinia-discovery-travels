@@ -5654,6 +5654,15 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   navigation: auto;
 }
 
+/* iOS Safari stretches a cross-document snapshot when the old and new pages
+   differ in height, which flattens the page into a band above a blank screen.
+   Phones and touch screens navigate immediately instead. */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
 :root {
   view-transition-name: none;
 }

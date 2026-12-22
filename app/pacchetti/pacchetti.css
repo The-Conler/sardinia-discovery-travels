@@ -2127,41 +2127,6 @@ body:has(.pk-page) [data-footer-2] .film {
   opacity: 1;
 }
 
-.pkd-back {
-  position: relative;
-  z-index: 3;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  width: calc(38 * var(--pu));
-  height: calc(38 * var(--pu));
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--hk, #11b6bb);
-  color: #f8f4ee;
-  line-height: 0;
-  text-decoration: none;
-  transition: background 180ms ease, transform 180ms ease;
-}
-.pkd-back svg {
-  display: block;
-  width: calc(18 * var(--pu));
-  height: calc(18 * var(--pu));
-  stroke: #f8f4ee;
-}
-@media (hover: hover) and (pointer: fine) {
-  .pkd-back:hover {
-    background: #0e9aa0;
-    transform: translateY(-1px);
-  }
-}
-.pkd-back:focus-visible {
-  outline: 2px solid #f8f4ee;
-  outline-offset: 3px;
-}
 .pkd-kicker {
   margin: 0 0 calc(12 * var(--pu));
   color: #11b6bb;

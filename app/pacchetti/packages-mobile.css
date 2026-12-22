@@ -93,6 +93,14 @@
     object-fit: cover;
   }
 
+  .pk-mobile-photo .stock-label {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: auto;
+    max-width: calc(100% - 24px);
+  }
+
   .pk-mobile-days,
   .pk-mobile-price {
     position: absolute;

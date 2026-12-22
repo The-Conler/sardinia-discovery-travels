@@ -1,7 +1,8 @@
 // Framed Page Transition.
 //
 // Every link on this site is a plain <a href>, so each navigation is a full
-// document load and no client router owns it. The page scripts (ScrollSmoother,
+// document load and no client router owns it. Phones skip the transition: iOS
+// Safari stretches the snapshot when page heights differ. The page scripts (ScrollSmoother,
 // ScrollTrigger pins, mosaics, AOS, SplitText headings, the contact wizard)
 // initialise once per document. The transition therefore uses the native
 // cross-document View Transition API (@view-transition { navigation: auto } in
@@ -16,6 +17,11 @@ export const FRAMED_TRANSITION_SCRIPT = `(function () {
   var html = document.documentElement;
   var FRAME_EASE = "cubic-bezier(0.46, 0.03, 0.515, 0.955)";
   var SMALL = "(max-width: 480px)";
+  var PLAIN = "(max-width: 1023px), (hover: none), (pointer: coarse)";
+
+  function plainNav() {
+    return window.matchMedia(PLAIN).matches;
+  }
 
   function clear() {
     html.removeAttribute("data-transitioning");
@@ -53,13 +59,22 @@ export const FRAMED_TRANSITION_SCRIPT = `(function () {
 
   // Old document: name the page, wipe and persistent chrome just before capture.
   window.addEventListener("pageswap", function (event) {
+    if (plainNav()) {
+      if (event.viewTransition) event.viewTransition.skipTransition();
+      clear();
+      return;
+    }
     if (event.viewTransition) html.setAttribute("data-transitioning", "out");
   });
 
   // New document (also fires on first load and bfcache restores).
   window.addEventListener("pagereveal", function (event) {
     var vt = event.viewTransition;
-    if (!vt) { clear(); return; }
+    if (!vt || plainNav()) {
+      if (vt) vt.skipTransition();
+      clear();
+      return;
+    }
     html.setAttribute("data-transitioning", "in");
     // A page without the right social bar must not keep the old bar's group,
     // which would otherwise still carry its backdrop-filter.
