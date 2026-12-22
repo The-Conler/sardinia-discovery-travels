@@ -45,13 +45,14 @@
 }
 .home_about_wrapper .image { position: relative; }
 .hero-section > .stock-label { top: 132px; right: 28px; z-index: 4; }
-.hero-section > .travel-header .explore-image-layer .stock-label,
-.hero-section > .travel-header .destination-image-layer .stock-label,
-.hero-section > .travel-header .experience-card-image .stock-label {
-  max-width: 46%;
+.travel-header .explore-image-layer .stock-label,
+.travel-header .destination-image-layer .stock-label,
+.travel-header .experience-card-image .stock-label {
+  max-width: calc(100% - 16px);
   padding: 4px 8px;
-  font-size: 22px;
+  font-size: 12px;
   line-height: 1.15;
+  white-space: nowrap;
 }
 .site-menu-photo-note { position: relative; align-self: flex-start; min-height: 22px; margin: 2px 0 0; }
 .site-menu-photo-note .stock-label { position: static; display: inline-block; max-width: 16em; padding: 3px 8px; font-size: 11px; line-height: 1.2; }

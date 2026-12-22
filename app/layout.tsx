@@ -56,6 +56,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#1f1d1c" />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){function fit(){document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){if(!/viewport-fit\\s*=/.test(meta.content))meta.content+=", viewport-fit=cover";});}fit();document.addEventListener("DOMContentLoaded",fit);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();` }} />
         {/* Framed Page Transition: hold the first render until the page markup is parsed. */}
         <link rel="expect" href="#vt-wipe" {...{ blocking: "render" }} />
         <script dangerouslySetInnerHTML={{ __html: FRAMED_TRANSITION_SCRIPT }} />
@@ -128,6 +131,7 @@ AOS.init({
 });
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 var smoothContent = document.getElementById('smooth-content');
 var smoother = document.getElementById('smooth-wrapper') && smoothContent
@@ -135,7 +139,7 @@ var smoother = document.getElementById('smooth-wrapper') && smoothContent
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
       smooth: 1.2,
-      smoothTouch: 0.1,
+      smoothTouch: 0,
       effects: true
     })
   : null;

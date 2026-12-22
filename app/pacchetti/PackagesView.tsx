@@ -10,6 +10,8 @@ import { PackageHero } from "./PackageHero";
 import { PackageHow } from "./PackageHow";
 import { PackageExamples } from "./PackageStories";
 import { sectionTransition01 } from "./sectionTransition01";
+import { PackageMobileList } from "./PackageMobileList";
+import "./packages-mobile.css";
 
 export function PackagesView() {
   const lang = useSiteLang();
@@ -173,7 +175,10 @@ export function PackagesView() {
 
       <PackageExamples lang={lang} />
 
+      <PackageMobileList lang={lang === "it" ? "it" : "en"} />
+
       <PackageHow lang={lang} />
+      <a className="pk-mobile-custom" href="/plan-your-trip">{lang === "it" ? "Pianifica un viaggio su misura →" : "Plan a custom trip →"}</a>
     </div>
   );
 }
