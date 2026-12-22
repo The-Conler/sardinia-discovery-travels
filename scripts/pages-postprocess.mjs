@@ -47,3 +47,15 @@ for (const f of walk(out)) {
   fs.mkdirSync(dir, { recursive: true });
   fs.copyFileSync(f, path.join(dir, "index.html"));
 }
+
+// The frozen partner page is server HTML, so its language button stays on EN
+// until this reads the same choice the rest of the site stores.
+const langSync = `<script>(function(){function apply(){try{var q=new URLSearchParams(location.search).get("lang");var lang=(q==="it"||q==="nl"||q==="en")?q:localStorage.getItem("sdt-site-lang");if(lang!=="it"&&lang!=="nl"&&lang!=="en")return;document.documentElement.lang=lang;var short={en:"EN",it:"IT",nl:"NL"}[lang];document.querySelectorAll(".language-button").forEach(function(btn){var span=btn.querySelector("span");if(span)span.textContent=short;});document.querySelectorAll(".language-option").forEach(function(opt){var text=opt.textContent||"";var on=(lang==="en"&&text.indexOf("English")>=0)||(lang==="it"&&text.indexOf("Italian")>=0)||(lang==="nl"&&text.indexOf("Dutch")>=0);opt.classList.toggle("is-selected",on);});}catch(e){}}apply();document.addEventListener("DOMContentLoaded",apply);setTimeout(apply,400);setTimeout(apply,1200);})();</script>`;
+for (const file of ["partner.html", "partner/index.html"]) {
+  const target = path.join(out, file);
+  if (!fs.existsSync(target)) continue;
+  let html = fs.readFileSync(target, "utf8");
+  if (html.includes("sdt-site-lang")) continue;
+  html = html.includes("</body>") ? html.replace("</body>", `${langSync}</body>`) : html + langSync;
+  fs.writeFileSync(target, html);
+}

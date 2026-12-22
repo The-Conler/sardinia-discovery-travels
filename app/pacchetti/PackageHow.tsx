@@ -37,8 +37,10 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       ],
       mock: (
         <a className="pk-step-pack" href={`/pacchetti/${pkg.slug}`}>
-          <img src={pkg.images[0]} alt="" />
-          <StockMark src={pkg.images[0]} />
+          <span className="pk-step-shot">
+            <img src={pkg.images[0]} alt="" />
+            <StockMark src={pkg.images[0]} />
+          </span>
           <span className="pk-step-pack-copy">
             <strong>{copy.title}</strong>
             <span className="pk-step-pack-sub">{theme}</span>

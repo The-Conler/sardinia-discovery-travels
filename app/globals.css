@@ -8,7 +8,7 @@
   --glass: rgba(9, 4, 3, 0.72);
   --glass-deep: rgba(7, 3, 2, 0.88);
   --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
-  --canyon-photo: url("/opening-picture.png");
+  --canyon-photo: url("/opening-picture.webp");
 }
 
 /* =====================================================================
@@ -30,7 +30,7 @@
      variables are 1vh / zoom, so a 100vh hero still fills the screen.
    - GSAP pins move the pinned element with a transform in screen pixels
      and copy its measured size onto a .pin-spacer. So the pinned elements
-     (.mosaic-reveal .camera and .north-gallery) and every .pin-spacer are
+     (.mosaic-reveal .camera, .north-gallery and .bz-story) and every .pin-spacer are
      kept at an effective zoom of 1, and the children of the pinned
      elements are zoomed again. Add new pinned elements to these lists.
    - Desktop-range media queries (1024px and up) were rescaled so they
@@ -51,9 +51,10 @@
    full-height hero is cropped. dvh is the visible screen. Desktop keeps vh. */
 @media (max-width: 1023.98px) {
   :root {
-    --vh: 1dvh;
-    --svh: 1svh;
-    --dvh: 1dvh;
+    /* Frozen to the first viewport height. Live dvh/svh change when the iOS URL bar moves. */
+    --vh: var(--ivh, 1svh);
+    --svh: var(--ivh, 1svh);
+    --dvh: var(--ivh, 1svh);
   }
 }
 
@@ -63,9 +64,11 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop):not(.dest-modal),
   .mosaic-reveal .camera > *,
-  .north-gallery > * {
+  .north-gallery > *,
+  .bz-story > *,
+  .fw-show-pin > * {
     zoom: var(--site-zoom);
     --vw: calc(var(--ivw, 1vw) / var(--site-zoom));
     --vh: calc(var(--ivh, 1vh) / var(--site-zoom));
@@ -76,7 +79,9 @@
 
   .pin-spacer,
   .mosaic-reveal .camera,
-  .north-gallery {
+  .north-gallery,
+  .bz-story,
+  .fw-show-pin {
     zoom: calc(1 / var(--site-zoom));
     --vw: var(--ivw, 1vw);
     --vh: var(--ivh, 1vh);
@@ -88,7 +93,9 @@
 
 @media (min-width: 1024px) {
   .pin-spacer > .camera,
-  .pin-spacer > .north-gallery {
+  .pin-spacer > .north-gallery,
+  .pin-spacer > .bz-story,
+  .pin-spacer > .fw-show-pin {
     zoom: 1;
   }
 }
@@ -184,10 +191,15 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  html { scroll-behavior: auto; }
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   min-height: calc(100 * var(--vh));
   margin: 0;
   background: var(--background);
@@ -228,7 +240,7 @@ button {
 
 .site-shell {
   min-height: calc(140 * var(--vh));
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #1f1d1c;
 }
 
@@ -260,6 +272,26 @@ button {
   pointer-events: none;
 }
 
+.header-dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+  background: rgba(22, 20, 18, 0.34);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-dropdown-backdrop.is-open {
+  opacity: 1;
+}
+
+@media (max-width: 1023.98px) {
+  .header-dropdown-backdrop { display: none; }
+}
+
 .travel-header {
   position: fixed;
   top: 14px;
@@ -279,11 +311,9 @@ button {
 }
 
 .travel-header.is-scrolled {
-  top: 46px;
-  /* Wide enough that the centred links and the Partner / appointment / EN / Menu
-     group each keep their own column. 1700px (850px on screen) let the pills
-     cover Destinations and About. */
-  width: min(calc(96 * var(--vw)), 2400px);
+  top: 0;
+  width: calc(100 * var(--vw));
+  transform: translate(-50%, 0);
 }
 
 .travel-header::after {
@@ -355,11 +385,12 @@ button {
 
 .travel-header.is-scrolled .nav-pill {
   height: 104px;
-  padding: 0 38px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 999px;
-  background: rgba(9, 4, 3, 0.82);
-  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.48);
+  padding: 0 clamp(32px, calc(5.5 * var(--vw)), 110px);
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0;
+  background: rgba(9, 4, 3, 0.92);
+  box-shadow: none;
 }
 
 .brand-mark {
@@ -478,6 +509,18 @@ button {
 .language-switcher {
   position: relative;
 }
+/* The menu sits below the button. This bridge stays in the switcher so the
+   pointer can move from EN down to English, Italian or Dutch without the
+   menu closing in the gap. */
+.language-switcher.is-open::before {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: -40px;
+  right: -40px;
+  height: 280px;
+  z-index: 25;
+}
 
 .language-button {
   display: inline-flex;
@@ -533,7 +576,7 @@ button {
 
 .language-menu {
   position: absolute;
-  top: calc(100% + 14px);
+  top: calc(100% - 8px);
   right: 0;
   z-index: 30;
   display: grid;
@@ -562,6 +605,8 @@ button {
 
 .language-switcher.is-open .language-menu {
   pointer-events: auto;
+  border-top: 18px solid transparent;
+  background-clip: padding-box;
   visibility: visible;
   opacity: 1;
   transform: translateY(0) scale(1);
@@ -661,8 +706,8 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
       transparent 100%
     ),
     image-set(
-      url("/menu/cliffs-dusk.webp") type("image/webp"),
-      url("/menu/cliffs-dusk.webp") type("image/webp")
+      url("/menu/cliffs-dusk-menu.webp") type("image/webp"),
+      url("/menu/cliffs-dusk-menu.webp") type("image/webp")
     );
   background-repeat: no-repeat;
   background-size: cover, cover;
@@ -741,6 +786,22 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
   scrollbar-width: thin;
 }
 
+.site-menu-group { margin-top: 22px; }
+.site-menu-group .site-menu-kicker { margin-bottom: 4px; }
+.site-menu-sublinks { display: grid; }
+.site-menu-sublinks a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: rgba(246, 241, 234, 0.92);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.site-menu-sublinks a:hover,
+.site-menu-sublinks a:focus-visible { color: #fff; }
 .site-menu-destinations { margin-top: 16px; }
 .site-menu-destinations .site-menu-kicker { margin-bottom: 8px; }
 .site-menu-destination-links {
@@ -1386,7 +1447,7 @@ body:has(.site-menu-overlay.is-open) .floating-actions {
 
 .services-panel .experience-card {
   flex: 0 0 auto;
-  width: min(460px, calc((100 * var(--vw) - 96px) / 2));
+  width: min(460px, calc((100 * var(--vw) - 96px) / 3));
   min-width: 0;
   max-width: 460px;
   height: auto;
@@ -2253,6 +2314,94 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   transform: scale(1.075);
 }
 
+/* Phone and tablet: the four homepage sections stack on a 20px grid.
+   Desktop (1024px and up) keeps the rules above. */
+@media (max-width: 1023.98px) {
+  #home_about .home_about_wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #home_about .home_about_wrapper .image {
+    width: 100%;
+    flex-basis: auto;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  #home_about .home_about_wrapper .image::after { content: none; }
+  #home_about .home_about_wrapper .info {
+    width: 100%;
+    margin-left: 0;
+    padding: 28px 20px 40px;
+  }
+  #home_about .home_about_wrapper .info .title h2 {
+    font-size: clamp(1.85rem, 8vw, 2.35rem);
+  }
+  #home_about .home_about_wrapper .info .text {
+    max-width: none;
+    margin: 16px 0 0;
+  }
+  #home_about .home_about_wrapper .info .text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .service-stories {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 8px 0 36px;
+    background: #1a1a1a;
+  }
+  .service-stories-header {
+    margin: 0 0 20px;
+    padding-inline: 20px;
+    text-align: left;
+  }
+  .service-stories-header p {
+    letter-spacing: 0.18em;
+  }
+  .service-stories-header h2 {
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+    letter-spacing: -0.04em;
+  }
+  .service-card-rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-flow: row;
+    gap: 12px;
+    overflow: visible;
+    padding: 0 20px;
+    scroll-snap-type: none;
+    cursor: auto;
+  }
+  .service-story-card,
+  .service-story-card:hover {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1 / 1.02;
+    border-radius: 14px;
+    transform: none;
+  }
+  .service-card-copy {
+    min-height: 0;
+    grid-template-rows: auto;
+    row-gap: 0;
+    padding: 14px;
+  }
+  .service-card-copy p,
+  .service-card-copy span {
+    display: none;
+  }
+  .service-card-copy h3 {
+    max-width: 11ch;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+  }
+}
+
 .featured-journeys {
   position: relative;
   z-index: 4;
@@ -2847,7 +2996,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   background: #111;
 }
 
-.boat-hero > img {
+.boat-hero > img,
+.boat-hero > picture,
+.boat-hero > picture img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -3349,9 +3500,13 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   .travel-header::after,
   .travel-header.is-top::after { display: none; }
   .travel-header,
+  .travel-header.is-top,
   .travel-header.is-scrolled {
-    top: max(14px, env(safe-area-inset-top));
+    top: 0;
+    transform: translate(-50%, 0);
     width: calc(100% - 28px - env(safe-area-inset-left) - env(safe-area-inset-right));
+    padding-top: env(safe-area-inset-top, 0px);
+    transition: none;
   }
 
   .nav-pill,
@@ -4364,6 +4519,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 #featured-journeys {
   position: relative;
   z-index: 4;
+  min-height: calc(100 * var(--vh));
   margin-top: calc(-4 * var(--vh));
   border-radius: 28px 28px 0 0;
   overflow: hidden;
@@ -4413,6 +4569,19 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 @media (max-width: 768px) {
   :root { --reviews-overlap: calc(9 * var(--vh)); }
 }
+@media (max-width: 1023.98px) {
+  :root { --reviews-overlap: 0px; }
+  #featured-journeys {
+    min-height: calc(88 * var(--svh));
+    margin-top: 0;
+    border-radius: 0;
+  }
+  #google-reviews {
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
 
 /* Match the exposed space behind the homepage's moving sections. */
 .site-shell:has(#featured-journeys) { background: #252428; }
@@ -4432,7 +4601,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 /* boat tour reference hero */
 .boat-page {
   min-height: calc(100 * var(--vh));
-  padding: 0 0 72px;
+  padding: 0;
   color: #172033;
   background: #1f1d1c;
   overflow: visible;
@@ -4452,7 +4621,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   background: #12323a;
 }
 
-.boat-hero > img {
+.boat-hero > img,
+.boat-hero > picture img {
   object-position: center center;
   transform: none;
 }
@@ -4651,7 +4821,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 
 @media (max-width: 700px) {
   .boat-page {
-    padding: 0 0 120px;
+    padding: 0;
     background: #1f1d1c;
   }
 
@@ -5724,6 +5894,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .brand-mark img, .travel-header.is-scrolled .brand-mark img { max-height: 72px; }
   .nav-pill, .travel-header.is-scrolled .nav-pill { column-gap: 10px; padding-inline: 14px; }
   .travel-header.is-top .nav-pill { height: 84px; padding-inline: 16px; }
+  .travel-header.is-scrolled .nav-pill { padding-inline: clamp(24px, 4vw, 56px); }
   .nav-actions, .travel-header.is-scrolled .nav-actions { gap: 8px; }
 }
 /* Phones: the Partner pill does not fit beside EN and Menu, so it moves into the menu. */
@@ -5765,6 +5936,75 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     padding: 0 22px;
     font-size: 22px;
     gap: 14px;
+  }
+
+  .travel-header.is-scrolled {
+    top: 0;
+    left: 50%;
+    width: 100%;
+    transform: translate(-50%, 0);
+  }
+
+  .travel-header.is-scrolled .nav-pill {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0;
+    background: rgba(9, 4, 3, 0.92);
+    box-shadow: none;
+  }
+}
+
+/* Phones: compact header controls, and the scrolled bar paints the safe area black. */
+@media (max-width: 768px) {
+  html[data-header-scrolled] {
+    background: #000;
+  }
+
+  .travel-header.is-scrolled {
+    background: #000;
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .travel-header .nav-pill,
+  .travel-header.is-top .nav-pill,
+  .travel-header.is-scrolled .nav-pill {
+    align-items: center;
+    min-height: 0;
+    padding: 8px 16px;
+  }
+
+  .travel-header.is-scrolled .nav-pill {
+    background: #000;
+    border-bottom: 0;
+  }
+
+  .travel-header .brand-mark,
+  .travel-header.is-scrolled .brand-mark,
+  .travel-header .brand-mark img,
+  .travel-header.is-scrolled .brand-mark img {
+    width: 36px;
+    height: 36px;
+    max-height: 36px;
+  }
+
+  .travel-header .nav-actions,
+  .travel-header.is-scrolled .nav-actions {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .travel-header .language-button,
+  .travel-header.is-scrolled .language-button,
+  .travel-header .menu-trigger,
+  .travel-header.is-scrolled .menu-trigger {
+    min-width: 0;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    gap: 6px;
   }
 }
 
@@ -5869,3 +6109,80 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 .travel-header:has(.dropdown-layer.is-open)::after { opacity: 0; }
 .explore-list,
 .destination-list { background: #14110f; }
+
+.phone-menu { display: none; }
+@media (max-width: 1023px) {
+  .phone-menu { display: block; }
+  .site-menu-legacy,
+  .site-menu-panel > .site-menu-cta { display: none; }
+  .site-menu-panel {
+    background: #141311;
+    background-image: none;
+  }
+  .site-menu-content { padding-top: 0; padding-right: 2px; }
+  .phone-menu-kicker {
+    margin: 0 0 22px;
+    color: rgba(246, 241, 234, 0.62);
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .phone-menu-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 12px;
+    border: 0;
+    background: transparent;
+    color: #f6f1ea;
+    font-family: var(--font-display-serif), Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    font-weight: 450;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  a.phone-menu-title:first-of-type {
+    margin-bottom: 6px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .phone-menu-mark {
+    flex: none;
+    color: rgba(246, 241, 234, 0.9);
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .phone-menu-rows {
+    display: grid;
+    gap: 10px;
+    padding: 4px 0 18px;
+  }
+  .phone-menu-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 64px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 16px;
+    background: #2c2a28;
+    color: #f6f1ea;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .phone-menu-row img {
+    width: 48px;
+    height: 48px;
+    flex: none;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}

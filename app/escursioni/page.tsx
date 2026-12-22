@@ -5,9 +5,10 @@ import { SiteFooter } from "../SiteFooter";
 import { FloatingActions } from "../FloatingActions";
 import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { ESCURSIONI } from "../styled-experiences/data";
+import { KAYAK } from "../styled-experiences/kayak";
 
 export const metadata: Metadata = pageMeta({
-  title: "Escursioni | Sardinia Discovery Travels",
+  title: "Adventure | Sardinia Discovery Travels",
   description: "Trekking of 4 or 8 hours, in the morning or the afternoon.",
   path: "/escursioni",
 });
@@ -19,7 +20,7 @@ export default function EscursioniPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Escursioni", it: "Escursioni" }} photo="/experiences/escursioni.png" cards={ESCURSIONI} />
+            <CategoryListing title={{ en: "Adventure", it: "Adventure" }} photo="/experiences/escursioni.webp" cards={[...ESCURSIONI, ...KAYAK]} />
           </main>
           <SiteFooter />
         </div>

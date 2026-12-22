@@ -229,7 +229,7 @@ export function PackageDrawer({
           )}
         </div>
         <div className="nsp-foot">
-          <a className="button-02" href="/contact"><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+          <a className="button-02" href={`/contact?${new URLSearchParams({ experience: pkg.slug, title: copy.title })}`}><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
           <a className="button-02 button-02--teal" href="/contact"><span className="inner">View availability</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
           <ul className="nsp-checks">
             <li><Line name="check" /> Free cancellation up to 24 hours before</li>
