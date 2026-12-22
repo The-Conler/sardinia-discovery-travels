@@ -64,7 +64,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop),
   .mosaic-reveal .camera > *,
   .north-gallery > *,
   .bz-story > *,
@@ -270,6 +270,26 @@ button {
   inset: 0;
   background: rgba(0, 0, 0, 0.06);
   pointer-events: none;
+}
+
+.header-dropdown-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+  background: rgba(22, 20, 18, 0.34);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-dropdown-backdrop.is-open {
+  opacity: 1;
+}
+
+@media (max-width: 1023.98px) {
+  .header-dropdown-backdrop { display: none; }
 }
 
 .travel-header {

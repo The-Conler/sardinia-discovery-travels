@@ -9,6 +9,7 @@ import { StockMark } from "./stock/StockLabel";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
 import { syncHeaderChrome } from "./headerChrome";
+import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -282,6 +283,7 @@ export function SiteHeader() {
 
   return (
     <>
+      <HeaderDropdownBackdrop open={Boolean(activeDropdown)} />
       <header
         className={`travel-header ${isScrolled ? "is-scrolled" : "is-top"}`}
         onMouseEnter={cancelClose}

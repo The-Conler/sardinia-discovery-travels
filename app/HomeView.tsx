@@ -15,6 +15,7 @@ import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
 import { syncHeaderChrome } from "./headerChrome";
+import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
 import "./plan-your-trip/plan.css";
@@ -627,6 +628,7 @@ export function HomeView() {
 
   return (
     <>
+        <HeaderDropdownBackdrop open={Boolean(activeDropdown)} />
         <header
           className={`travel-header ${isScrolled ? "is-scrolled" : "is-top"}`}
           onMouseEnter={cancelClose}
