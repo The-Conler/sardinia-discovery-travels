@@ -5,9 +5,10 @@
   box-sizing: border-box;
   background: #201e1c;
   color: #f5f2eb;
-  padding: 32px clamp(20px, 3vw, 60px) 48px;
-  max-width: 2100px;
-  margin: auto;
+  padding: 32px clamp(24px, 3.5vw, 56px) 48px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   font-size: 16px;
   line-height: 1.5;
 }

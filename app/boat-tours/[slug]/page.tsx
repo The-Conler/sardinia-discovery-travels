@@ -38,10 +38,10 @@ export default async function BoatExperiencePage({ params }: Props) {
   if (!pageSlugs().includes(slug)) notFound();
   return (
     <>
+      <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main className="xd-page">
-            <SiteHeader />
             <BoatExperienceDetail slug={slug} />
           </main>
           <SiteFooter />

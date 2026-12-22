@@ -5,6 +5,7 @@
 type Any = any;
 type MosaicRoot = HTMLElement & { mosaicRevealCleanup?: () => void };
 import { siteZoom } from "./siteZoom";
+import { lockMobileScrollTrigger, stablePinSpan } from "./scrollTriggerMobile";
 
 export function mosaicRevealScroll(scope: Element | Document = document): () => void {
   const w = window as Any;
@@ -12,6 +13,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
   const ScrollTrigger = w.ScrollTrigger;
   if (!gsap || !ScrollTrigger) return () => {};
   gsap.registerPlugin(ScrollTrigger);
+  lockMobileScrollTrigger();
 
   const roots: MosaicRoot[] = [];
   if (scope instanceof HTMLElement && scope.matches("[data-mosaic-reveal]")) roots.push(scope);
@@ -35,7 +37,10 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
           trigger: root,
           start: "top top",
           // Screen-pixel heights so the pin length is right under the site zoom.
-          end: () => `+=${root.getBoundingClientRect().height - camera.getBoundingClientRect().height}`,
+          end: (() => {
+            const span = stablePinSpan(() => root.getBoundingClientRect().height - camera.getBoundingClientRect().height);
+            return () => `+=${span()}`;
+          })(),
           scrub: 0.6,
           invalidateOnRefresh: true,
           pin: camera,

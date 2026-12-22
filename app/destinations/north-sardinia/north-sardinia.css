@@ -967,7 +967,7 @@
 }
 @media (max-width:860px){
   body:has(.north-page) .travel-header.is-scrolled{top:0;width:100%;transform:translate(-50%,0)}
-  body:has(.north-page) .travel-header.is-scrolled .nav-pill{border:0;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0;background:rgba(22,20,19,.9);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  body:has(.north-page) .travel-header.is-scrolled .nav-pill{border:0;border-bottom:0;border-radius:0;background:#000;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 
 /* Hover flicker fix. The card itself used to lift with a transform, which
@@ -1088,5 +1088,120 @@
 @media (max-width:640px){
   .north-split-card .stock-label{top:44px;left:12px}
   .north-split-list .north-split-card{aspect-ratio:4/4.6}
+}
+
+/* Destination cards: boat-catalogue layout, full width, never shrink for a side panel. */
+.dest-card-grid.north-split-list,
+.north-split-body .dest-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: 16px;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+}
+.dest-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 16px;
+  background: #242220;
+  color: #f8f4ee;
+}
+.dest-card-open { position: absolute; inset: 0; z-index: 1; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.dest-card-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #1a1918; }
+.dest-card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dest-card-photo .north-split-ph { position: absolute; inset: 0; }
+.dest-card-body { display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 16px; }
+.dest-card-top, .dest-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dest-card-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: rgba(17, 182, 187, 0.16); color: #7fd3d6; font-size: 13px;
+}
+.dest-card-badge .north-cat-icon { width: 15px; height: 15px; }
+.dest-card-actions { position: relative; z-index: 2; display: flex; gap: 8px; }
+.dest-card-icon { display: grid; place-items: center; margin: 0; padding: 2px; border: 0; background: none; color: #f8f4ee; cursor: pointer; }
+.dest-card-icon.is-on { color: #7fd3d6; }
+.dest-card-icon.is-on svg { fill: #2c868c; }
+.dest-card h3 { margin: 0 0 6px; color: #f8f4ee; font-size: 20px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; }
+.dest-card-desc { margin: 0; color: rgba(248, 244, 238, 0.62); font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dest-card-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; border-radius: 10px; background: #2a2827; color: rgba(248, 244, 238, 0.82); font-size: 13px; }
+.dest-card-meta span, .dest-card-place { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dest-card-meta svg, .dest-card-place svg { color: #7fd3d6; flex: none; }
+.dest-card-foot { position: relative; z-index: 2; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(248, 244, 238, 0.12); }
+.dest-card-place small { display: block; color: rgba(248, 244, 238, 0.55); font-size: 12px; }
+.dest-card-place strong { display: block; overflow: hidden; color: #f8f4ee; font-size: 14px; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
+.dest-card-go { display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #2c868c; color: #f8f4ee; cursor: pointer; flex: none; }
+.dest-card.is-active { border-color: rgba(17, 182, 187, 0.55); }
+
+.dest-modal {
+  --pu: 1px;
+  --vw: 1vw;
+  --vh: 1vh;
+  --svh: 1svh;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.dest-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(14, 12, 11, 0.72);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+}
+.dest-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 100%);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 22px;
+}
+.dest-modal .nsp {
+  max-height: 88vh;
+  overflow: hidden;
+  border-radius: 22px;
+}
+.dest-modal .nsp-scroll { max-height: 88vh; }
+
+@media (max-width: 1023.98px) {
+  .dest-card-grid.north-split-list,
+  .north-split-body .dest-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dest-modal { padding: 16px; }
+  .dest-modal .nsp-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .dest-card-grid.north-split-list,
+  .north-split-body .dest-card-grid { grid-template-columns: 1fr; }
+}
+@media (min-width: 1024px) {
+  .north-page { --pu: calc(1px / var(--site-zoom, 1)); }
+  .dest-card-grid.north-split-list,
+  .north-split-body .dest-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(16 * var(--pu)); }
+  .dest-card { border-radius: calc(16 * var(--pu)); }
+  .dest-card h3 { font-size: calc(20 * var(--pu)); }
+  .dest-card-desc { font-size: calc(14 * var(--pu)); }
+  .dest-card-body { padding: calc(16 * var(--pu)); gap: calc(14 * var(--pu)); }
+  .dest-card-badge { font-size: calc(13 * var(--pu)); padding: calc(6 * var(--pu)) calc(12 * var(--pu)); }
+  .dest-card-badge .north-cat-icon { width: calc(15 * var(--pu)); height: calc(15 * var(--pu)); }
+  .dest-card-icon svg { width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); }
+  .dest-card-meta { font-size: calc(13 * var(--pu)); padding: calc(10 * var(--pu)) calc(12 * var(--pu)); }
+  .dest-card-place small { font-size: calc(12 * var(--pu)); }
+  .dest-card-place strong { font-size: calc(14 * var(--pu)); }
+  .dest-card-go { width: calc(42 * var(--pu)); height: calc(42 * var(--pu)); }
+  .dest-card-go svg { width: calc(18 * var(--pu)); height: calc(18 * var(--pu)); }
+  .dest-modal-dialog { width: min(1060px, 100%); }
 }
 
