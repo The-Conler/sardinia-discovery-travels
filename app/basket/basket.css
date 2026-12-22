@@ -21,7 +21,7 @@
   transition: transform 180ms ease;
 }
 .xb-fab:hover { transform: scale(1.04); }
-.xb-fab-icon { display: block; width: 27px; height: 27px; }
+.xb-fab-icon { display: block; width: 27px; height: 27px; transform: translateY(0.5px); }
 .xb-fab-count {
   position: absolute;
   top: -6px;
@@ -125,7 +125,16 @@
 .xb-empty p:last-of-type { color: #b9b1a7; }
 
 @media (max-width: 1023px) {
-  .xb-fab { right: 28px; bottom: 28px; }
+  .xb-fab {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  /* Lift the basket only while a sticky request bar is actually on screen. */
+  body:has(.pkd-phone-bar:not(.is-away)) .xb-fab,
+  body:has(.ed-m-bar:not(.is-away)) .xb-fab,
+  body:has(.xd-bar.is-on) .xb-fab {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
   .xb-drawer {
     top: auto;
     right: 0;

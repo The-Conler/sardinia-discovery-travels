@@ -124,7 +124,7 @@ export function BasketCheckout() {
 
   const head = (
     <header className="xb-head">
-      <a className="xb-logo" href="/"><img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" /></a>
+      <a className="xb-logo" href="/"><img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" /></a>
       <a className="xb-back" href={EXPERIENCES_HREF}>{t.browse}</a>
     </header>
   );

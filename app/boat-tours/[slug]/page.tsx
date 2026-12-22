@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { boatExperienceSlugs } from "../../destinations/experienceModel";
 import { importedBoatSlugs, importedExperienceCard } from "../importedTours";
 import { BoatExperienceDetail } from "../BoatExperienceDetail";
@@ -38,16 +37,15 @@ export default async function BoatExperiencePage({ params }: Props) {
   if (!pageSlugs().includes(slug)) notFound();
   return (
     <>
+      <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main className="xd-page">
-            <SiteHeader />
             <BoatExperienceDetail slug={slug} />
           </main>
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }
