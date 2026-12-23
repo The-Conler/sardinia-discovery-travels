@@ -1920,13 +1920,13 @@ body:has(.pk-detail) { background: #161412; }
   transform: translateX(-50%);
 }
 @media (min-width: 1024px) {
-  .pk-drawer .nsp-timeline li { grid-template-columns: max-content calc(1.1 * var(--vw)) minmax(0, 1fr); }
-  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: calc(0.28 * var(--vw)); bottom: calc(-1.2 * var(--vw)); }
+  .pk-drawer .nsp-timeline li { grid-template-columns: 8.8em calc(1.1 * var(--vw)) minmax(0, 1fr); }
+  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: calc(0.28 * var(--vw) + 0.275 * var(--vw)); bottom: calc(-1 * var(--tl-gap, 0.85 * var(--vw)) - 0.555 * var(--vw)); width: 1.5px; }
 }
 @media (max-width: 1023.98px) {
   .pk-drawer { left: 0; right: 0; width: 100%; }
-  .pk-drawer .nsp-timeline li { grid-template-columns: max-content 18px minmax(0, 1fr); }
-  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: 4.5px; bottom: -24px; }
+  .pk-drawer .nsp-timeline li { --tl-gap: 14px; grid-template-columns: 8.8em 18px minmax(0, 1fr); }
+  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: 10.5px; bottom: calc(-1 * var(--tl-gap) - 10.5px); width: 1.5px; }
 }
 
 /* Package detail. The opening fills the first screen. --pu is one visual pixel. */
@@ -2379,10 +2379,11 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 }
 .pkd-board .pkd-journey-meta { margin: calc(10 * var(--pu)) 0 calc(18 * var(--pu)); font-size: calc(15 * var(--pu)); }
 .pkd-board .pkd-days > li {
+  --tl-gap: calc(28 * var(--pu));
   grid-template-columns: calc(118 * var(--pu)) calc(18 * var(--pu)) minmax(0, 1fr) calc(112 * var(--pu));
   gap: calc(8 * var(--pu)) calc(14 * var(--pu));
   padding: calc(14 * var(--pu)) 0;
-  overflow: hidden;
+  overflow: visible;
 }
 .pkd-board .pkd-days .acc-in { overflow: hidden; }
 .pkd-board .pkd-days > li.acc.is-open .acc-a { grid-template-rows: 1fr; }
@@ -2414,9 +2415,9 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
   position: absolute;
   z-index: 0;
   left: 50%;
-  top: calc(5 * var(--pu));
-  bottom: calc(-28 * var(--pu));
-  width: 1px;
+  top: calc(10 * var(--pu));
+  bottom: calc(-1 * var(--tl-gap, 28 * var(--pu)) - 10 * var(--pu));
+  width: 1.5px;
   background: #11b6bb;
   transform: translateX(-50%);
   pointer-events: none;

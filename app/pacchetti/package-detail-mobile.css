@@ -261,10 +261,11 @@
   .pkd-phone-days li {
     position: relative;
     display: grid;
-    grid-template-columns: max-content 12px minmax(0, 1fr);
+    --tl-gap: 10px;
+    grid-template-columns: 4.8em 18px minmax(0, 1fr);
     gap: 10px;
     align-items: start;
-    margin-bottom: 10px;
+    margin-bottom: var(--tl-gap);
   }
 
   .pkd-phone-daymark {
@@ -305,8 +306,8 @@
     z-index: 0;
     left: 50%;
     top: 5px;
-    bottom: -33px;
-    width: 1px;
+    bottom: calc(-1 * var(--tl-gap) - 23px);
+    width: 1.5px;
     background: #11b6bb;
     transform: translateX(-50%);
     pointer-events: none;
