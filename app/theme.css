@@ -121,12 +121,8 @@ html[data-theme="light"] .travel-header.is-top .nav-link-static {
   }
 }
 html[data-theme="light"] .brand-mark img { filter: invert(1); }
-html[data-theme="light"] .travel-header.is-top .brand-mark::before {
-  background: radial-gradient(circle, rgba(250, 250, 248, 0.72) 0%, rgba(250, 250, 248, 0.28) 46%, rgba(250, 250, 248, 0) 74%);
-}
-html[data-theme="light"] .travel-header::before,
-html[data-theme="light"] .travel-header.is-top::before {
-  background: linear-gradient(180deg, rgba(250, 250, 248, 0.62) 0%, rgba(250, 250, 248, 0.22) 58%, rgba(250, 250, 248, 0) 100%);
+html[data-theme="light"] .travel-header::before {
+  background: linear-gradient(180deg, #fafaf8 0%, rgba(250, 250, 248, 0.92) 68%, rgba(250, 250, 248, 0) 100%);
 }
 
 html[data-theme="light"] .ev-head h2,
@@ -200,11 +196,11 @@ html[data-theme="dark"] [data-footer-2] .scene::after {
 }
 html[data-theme="dark"] .hf {
   --hf-bg: #121313;
-  --hf-ink: #f8f4ee;
-  --hf-muted: #d5d0c8;
+  --hf-ink: #ffffff;
+  --hf-muted: #b8bdbe;
   --hf-line: rgba(255, 255, 255, 0.14);
   background: #121313;
-  color: #f8f4ee;
+  color: #ffffff;
 }
 html[data-theme="dark"] .hf-hero-fade {
   background: linear-gradient(
@@ -220,13 +216,18 @@ html[data-theme="dark"] .hf-hero-fade {
 html[data-theme="dark"] .hf-cta {
   background: rgba(18, 19, 19, 0.96);
   border-top-color: rgba(255, 255, 255, 0.12);
-  color: #f8f4ee;
+  color: #ffffff;
 }
-html[data-theme="dark"] .hf-cta b { color: #f8f4ee; }
-html[data-theme="dark"] .hf-cta small { color: #d5d0c8; }
-html[data-theme="light"] .hf-cta,
-html[data-theme="light"] .hf-cta b { color: #161412; }
-html[data-theme="light"] .hf-cta small { color: #3e4446; }
+@media (max-width: 767px) {
+  html[data-theme="dark"] .hf {
+    --hf-ink: #f8f4ee;
+    --hf-muted: #d5d0c8;
+    color: #f8f4ee;
+  }
+  html[data-theme="dark"] .hf-cta { color: #f8f4ee; }
+  html[data-theme="dark"] .hf-cta b { color: #d5d0c8; }
+  html[data-theme="dark"] .hf-cta small { color: #f8f4ee; }
+}
 html[data-theme="dark"] .boatfleets {
   background: var(--page-bg, #121313);
   color: #ffffff;

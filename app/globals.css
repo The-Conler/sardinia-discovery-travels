@@ -398,25 +398,6 @@ button {
   height: clamp(96px, calc(7.8 * var(--vw)), 158px);
 }
 
-.travel-header.is-top .brand-mark {
-  position: relative;
-}
-
-.travel-header.is-top .brand-mark::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  z-index: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(8, 12, 14, 0.58) 0%, rgba(8, 12, 14, 0.24) 46%, rgba(8, 12, 14, 0) 74%);
-}
-
-.travel-header.is-top .brand-mark img {
-  position: relative;
-  z-index: 1;
-}
-
 .brand-mark img {
   display: block;
   width: 100%;
@@ -475,11 +456,6 @@ button {
   text-shadow:
     0 2px 16px rgba(0, 0, 0, 0.5),
     0 0 22px rgba(255, 255, 255, 0.28);
-}
-
-.travel-header.is-top .nav-link,
-.travel-header.is-top .nav-link-static {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .travel-header.is-scrolled .nav-link {
@@ -3541,7 +3517,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     height: calc(100% + 12px);
     transform: translateX(-50%);
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 12, 14, 0.68) 0%, rgba(8, 12, 14, 0.24) 58%, rgba(8, 12, 14, 0) 100%);
+    background: linear-gradient(180deg, #1f1d1c 0%, rgba(31, 29, 28, 0.92) 68%, rgba(31, 29, 28, 0) 100%);
   }
 
   .nav-pill,
@@ -5871,31 +5847,6 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .travel-header.is-top::after {
     bottom: -40px;
   }
-
-  /* Airy top scrim so header type stays readable over bright sky or water. */
-  .travel-header.is-top::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 50%;
-    z-index: -1;
-    width: 100vw;
-    height: 168px;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 12, 14, 0.74) 0%, rgba(8, 12, 14, 0.28) 58%, rgba(8, 12, 14, 0) 100%);
-  }
-
-  .travel-header.is-top .brand-mark img {
-    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75)) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
-  }
-
-  html:not([data-theme="light"]) .travel-header.is-top .partner-pill,
-  html:not([data-theme="light"]) .travel-header.is-top .language-button,
-  html:not([data-theme="light"]) .travel-header.is-top .menu-trigger {
-    background: rgba(8, 12, 14, 0.58);
-    border-color: rgba(248, 244, 238, 0.34);
-  }
 }
 
 /* Menu trigger drawer effects (kept last so they win over the trigger base rules). */
@@ -6151,19 +6102,6 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     height: 36px;
     max-height: 36px;
   }
-  .travel-header.is-top .brand-mark img {
-    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.55));
-  }
-  html[data-theme="light"] .travel-header.is-top .brand-mark img {
-    filter: invert(1) drop-shadow(0 1px 2px rgba(255, 255, 255, 0.7)) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.45));
-  }
-  .travel-header.is-top .partner-pill,
-  .travel-header.is-top .language-button,
-  .travel-header.is-top .menu-trigger {
-    background: rgba(8, 12, 14, 0.68);
-    border-color: rgba(248, 244, 238, 0.32);
-  }
-
   .travel-header .nav-actions,
   .travel-header.is-scrolled .nav-actions {
     align-items: center;
@@ -6220,6 +6158,50 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 }
 @media (min-width: 861px) and (max-height: 820px) {
   .site-menu-links a { font-size: min(clamp(34px, calc(3.2 * var(--vw)), 44px), calc(5.4 * var(--vh))); }
+}
+
+/* Phone openings keep the photo behind a transparent header. Desktop and tablet stay on the original header. */
+@media (max-width: 767px) {
+  .travel-header::before,
+  .travel-header.is-top::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: calc(100% + 12px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(8, 12, 14, 0.68) 0%, rgba(8, 12, 14, 0.24) 58%, rgba(8, 12, 14, 0) 100%);
+  }
+  .travel-header.is-top .brand-mark {
+    position: relative;
+  }
+  .travel-header.is-top .brand-mark::before {
+    content: "";
+    position: absolute;
+    inset: -22%;
+    z-index: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(8, 12, 14, 0.58) 0%, rgba(8, 12, 14, 0.24) 46%, rgba(8, 12, 14, 0) 74%);
+  }
+  .travel-header.is-top .brand-mark img {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.55));
+  }
+  .travel-header.is-top .nav-link,
+  .travel-header.is-top .nav-link-static {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 2px 14px rgba(0, 0, 0, 0.55);
+  }
+  .travel-header.is-top .partner-pill,
+  .travel-header.is-top .language-button,
+  .travel-header.is-top .menu-trigger {
+    background: rgba(8, 12, 14, 0.68);
+    border-color: rgba(248, 244, 238, 0.32);
+  }
 }
 
 /* Social rail stays open on the right edge. No collapse toggle. */
