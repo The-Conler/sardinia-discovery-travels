@@ -54,8 +54,14 @@ html[data-theme="light"] .rc-page .ht-fpill.is-on {
   max-width: none;
 }
 
-.rc-section { scroll-margin-top: calc(210 * var(--hu)); padding-top: calc(12 * var(--hu)); padding-bottom: calc(28 * var(--hu)); }
-.rc-head { margin-bottom: calc(22 * var(--hu)); }
+.rc-section { scroll-margin-top: calc(210 * var(--hu)); }
+/* Hotel chapter padding is 110hu and loads after this file, so the size blocks
+   inherited a full section gap. Keep the Small / Medium / Big stacks close. */
+.rc-page .ht-section.rc-section {
+  padding-top: 20px;
+  padding-bottom: 8px;
+}
+.rc-head { margin-bottom: 16px; }
 .rc-eyebrow {
   margin: 0 0 calc(8 * var(--hu));
   color: rgba(255, 255, 255, 0.46);
@@ -259,4 +265,9 @@ html[data-theme="light"] .rc-page .ht-fpill.is-on {
   .rc-grid { grid-template-columns: 1fr; }
   .rc-heading { font-size: 30px; }
   .rc-card .xp-card-photo img { padding: 48px 22px 200px; }
+  .rc-page .ht-section.rc-section {
+    padding-top: 16px;
+    padding-bottom: 4px;
+  }
+  .rc-head { margin-bottom: 12px; }
 }
