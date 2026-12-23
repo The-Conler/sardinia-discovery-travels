@@ -1,5 +1,5 @@
 :HL["/sardinia-discovery-travels/_next/static/css/index.BFGYpxoc.css","style"     ]
-2:Tcac,(function () {
+2:T1b96,(function () {
   var html = document.documentElement;
   var FRAME_EASE = "cubic-bezier(0.46, 0.03, 0.515, 0.955)";
   var SMALL = "(max-width: 480px)";
@@ -94,7 +94,7 @@
 1f:I["432822c11498",[],"SiteFooter",1]
 :HL["https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@1,400&display=swap","style"     ]
 :HL["https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css","style"     ]
-12:Tbb1,(function () {
+12:Tbf3,(function () {
   var root = document.documentElement;
   var lastWidth = window.innerWidth;
   function setUnits(forceHeight) {
@@ -169,7 +169,7 @@ b:["$","script",null,{"defer":true,"src":"https://cdn.jsdelivr.net/npm/gsap@3.13
 c:["$","script",null,{"defer":true,"src":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"}]
 d:["$","script",null,{"defer":true,"src":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"}]
 e:["$","script",null,{"defer":true,"src":"https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollSmoother.min.js"}]
-17:Td86,
+17:Tf65,
 (function sdtBoot() {
 // The CDN libraries are deferred: wait until they have all run.
 var w = window;
