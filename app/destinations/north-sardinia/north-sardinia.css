@@ -1155,7 +1155,7 @@
 @media (max-width: 1023.98px) {
   .dest-card-grid.north-split-list,
   .north-split-body .dest-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dest-modal { padding: 16px; }
+  .dest-modal { padding: calc(78px + env(safe-area-inset-top, 0px)) 16px 16px; }
   .dest-modal .nsp-top { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {

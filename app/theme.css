@@ -184,7 +184,7 @@ html[data-theme="light"] [data-footer-2] .scene::after {
 html[data-theme="light"] .hf {
   --hf-bg: #fafaf8;
   --hf-ink: #161819;
-  --hf-muted: #4a5053;
+  --hf-muted: #3e4446;
   background: #fafaf8;
   color: #161819;
 }
