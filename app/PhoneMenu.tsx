@@ -183,11 +183,12 @@ export function PhoneMenu({
           </span>
         </a>
 
-        <div className="phone-menu-utility">
-          <a href="/about" onClick={go("/about")}>{it ? "Chi siamo" : "About"}</a>
-          <a href="/contact" onClick={go("/contact")}>{it ? "Contatti" : "Contact"}</a>
-          <a href={partner} onClick={go(partner)}>Partner</a>
-        </div>
+      </div>
+
+      <div className="phone-menu-utility">
+        <a href="/about" onClick={go("/about")}>{it ? "Chi siamo" : "About us"}</a>
+        <a href="/contact" onClick={go("/contact")}>{it ? "Contatti" : "Contact"}</a>
+        <a href={partner} onClick={go(partner)}>Partner</a>
       </div>
 
       <div className="phone-menu-footer">

@@ -3,6 +3,34 @@
   background: #121211;
 }
 
+.rc-page .ht-hero .ht-title,
+.rc-page .ht-hero .ht-kicker,
+.rc-page .ht-hero .ht-hero-lead {
+  color: #ffffff;
+}
+.rc-page .ht-hero .ht-hero-lead { color: rgba(255, 255, 255, 0.88); }
+
+html[data-theme="light"] .rc-page .ht-hero .ht-title,
+html[data-theme="light"] .rc-page .ht-hero .ht-kicker {
+  color: #ffffff;
+}
+html[data-theme="light"] .rc-page .ht-hero .ht-hero-lead {
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-theme="light"] .rc-page .rc-filters {
+  background: linear-gradient(180deg, #fafaf8 70%, rgba(250, 250, 248, 0));
+}
+html[data-theme="light"] .rc-page .ht-fpill {
+  background: #eeeeeb;
+  color: #4a5052;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+html[data-theme="light"] .rc-page .ht-fpill.is-on {
+  background: #2f7f88;
+  border-color: #2f7f88;
+  color: #ffffff;
+}
+
 .rc-filters {
   position: sticky;
   top: calc(88 * var(--hu));
@@ -10,10 +38,20 @@
   display: flex;
   flex-wrap: wrap;
   gap: calc(8 * var(--hu));
-  width: min(100% - (2 * var(--ht-gutter)), calc(1280 * var(--hu)));
-  margin: calc(28 * var(--hu)) auto 0;
-  padding: calc(12 * var(--hu)) 0;
+  width: 100%;
+  max-width: none;
+  margin: calc(28 * var(--hu)) 0 0;
+  padding: calc(12 * var(--hu)) clamp(16px, 3vw, 48px);
   background: linear-gradient(180deg, #121211 70%, rgba(18, 18, 17, 0));
+}
+
+.rc-page .ht-section {
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+.rc-page .ht-inner,
+.rc-page .ht-hero-inner {
+  width: 100%;
+  max-width: none;
 }
 
 .rc-section { scroll-margin-top: calc(210 * var(--hu)); padding-top: calc(12 * var(--hu)); padding-bottom: calc(28 * var(--hu)); }
@@ -199,10 +237,16 @@
     zoom: calc(1 / var(--site-zoom));
     width: 100%;
   }
-  .rc-section .ht-inner { width: min(100% - 48px, 1280px); }
+  .rc-section .ht-inner { width: 100%; max-width: none; }
   .rc-heading { font-size: 42px; }
   .rc-eyebrow { font-size: 12px; }
-  .rc-grid { gap: 16px; }
+  .rc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+@media (min-width: 1280px) {
+  .rc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 1023px) {
