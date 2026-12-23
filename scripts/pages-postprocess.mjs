@@ -35,7 +35,36 @@ for (const f of walk(out)) {
   // Home-page hashes written as "/#section" otherwise resolve at the domain root and 404 on GitHub Pages.
   s = s.replace(/(["'`])\/#([A-Za-z0-9_-]+)/g, `$1${BASE}/#$2`);
   s = s.replaceAll("The specific message is omitted in production builds", "The specific message is hidden in production builds");
+  if (ext === ".html" || ext === ".rsc") s = fixFlightTextLengths(s, ext);
   if (s !== o) { fs.writeFileSync(f, s); n++; }
+}
+
+// Path prefixes change the byte length of flight text chunks. React reads the
+// declared hex length, so a stale length closes the stream on detail pages.
+function fixFlightTextLengths(source, ext) {
+  if (ext === ".html") {
+    return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)(\s*<\/script>\s*<script>\(\(self\[Symbol\.for\("vinext\.navigationRuntime"\)\][\s\S]*?\.rsc\.push\()("(?:\\.|[^"\\])*")\)/g, (full, lenLit, mid, textLit) => {
+      let header;
+      let text;
+      try {
+        header = JSON.parse(lenLit);
+        text = JSON.parse(textLit);
+      } catch {
+        return full;
+      }
+      const match = /^([0-9a-f]+):T([0-9a-f]+),$/.exec(header);
+      if (!match) return full;
+      const next = `${match[1]}:T${Buffer.byteLength(text, "utf8").toString(16)},`;
+      return full.replace(lenLit, JSON.stringify(next));
+    });
+  }
+  return source.replace(/(^|\n)([0-9a-f]+):T([0-9a-f]+),/g, (full, lead, id, hex, offset) => {
+    const start = offset + full.length;
+    const rest = source.slice(start);
+    const next = rest.search(/\n(?:[0-9a-f]+:|:HL)/);
+    const text = next === -1 ? rest : rest.slice(0, next);
+    return `${lead}${id}:T${Buffer.byteLength(text, "utf8").toString(16)},`;
+  });
 }
 console.log("rewrote", n, "files; prefixes:", names.length);
 
