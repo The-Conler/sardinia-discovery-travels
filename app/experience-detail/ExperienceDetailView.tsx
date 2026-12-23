@@ -295,8 +295,8 @@ export function ExperienceDetailView({
       {mounted ? createPortal(
         <div className={`hf-cta${ctaAway ? " is-away" : ""}`}>
           <div>
-            <b>{duration || copy.request}</b>
-            <small>{price}</small>
+            <small>{duration || copy.request}</small>
+            <b>{price}</b>
           </div>
           <div className="hf-cta-actions">
             <button type="button" className="hf-cta-go" onClick={scrollToBook}>{copy.request}</button>

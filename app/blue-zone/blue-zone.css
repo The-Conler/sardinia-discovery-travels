@@ -484,20 +484,21 @@
 }
 
 @media (max-width: 860px) {
-  body:has(.bz-page) .travel-header,
   body:has(.bz-page) .travel-header.is-top,
-  body:has(.bz-page) .travel-header.is-scrolled {
-    background: #161412;
+  body:has(.bz-page) .travel-header.is-top .nav-pill {
+    background: transparent;
+    box-shadow: none;
   }
-  body:has(.bz-page) .travel-header .nav-pill {
+  body:has(.bz-page) .travel-header.is-scrolled,
+  body:has(.bz-page) .travel-header.is-scrolled .nav-pill {
     background: #161412;
   }
   body:has(.bz-page) .travel-header .language-button,
   body:has(.bz-page) .travel-header .menu-trigger {
-    background: #242220;
+    background: rgba(8, 12, 14, 0.68);
     border-color: rgba(248, 244, 238, 0.22);
     color: #f8f4ee;
     text-shadow: none;
   }
-  body:has(.bz-page) .travel-header .brand-mark img { filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45)); }
+  body:has(.bz-page) .travel-header .brand-mark img { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.55)); }
 }
