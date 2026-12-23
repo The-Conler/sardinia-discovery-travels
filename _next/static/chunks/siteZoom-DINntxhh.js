@@ -1,1 +1,0 @@
-function e(){let e=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(`--site-zoom`));return e>0?e:1}export{e as t};
