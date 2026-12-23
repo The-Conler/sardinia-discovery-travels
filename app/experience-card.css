@@ -323,107 +323,82 @@
 .xp-card .go,
 .xp-card .sx-go,
 .xp-card .or-bcard-go {
-  --xp-cta-circle: 48px;
   position: relative;
-  isolation: isolate;
   display: inline-flex;
   flex: 1;
   align-items: center;
-  justify-content: center;
   height: 48px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0;
   border: 0;
-  border-radius: 99px;
+  border-radius: 999px;
   background: transparent;
-  color: #161412;
+  color: #161819;
   font: 700 15px var(--font-geist-sans), Geist, sans-serif;
   text-decoration: none;
   cursor: pointer;
   pointer-events: auto;
-  transition: padding-right 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.xp-card-explore::before,
-.xp-card .dest-card-go::before,
-.xp-card .go::before,
-.xp-card .sx-go::before,
-.xp-card .or-bcard-go::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
+.xp-card-explore .inner,
+.xp-card-explore .circle {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
-  background: #f8f4ee;
-  transition: width 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.2s ease;
+  background-color: #ffffff;
+  color: #161819;
+  text-wrap: nowrap;
+  white-space: nowrap;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.xp-card-explore::after,
-.xp-card .dest-card-go::after,
-.xp-card .go::after,
-.xp-card .sx-go::after,
-.xp-card .or-bcard-go::after {
-  content: "→";
+.xp-card-explore .inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: 16px;
+}
+
+.xp-card-explore .circle {
   position: absolute;
-  top: 0;
   right: 0;
-  display: grid;
-  place-items: center;
-  width: var(--xp-cta-circle);
-  height: var(--xp-cta-circle);
-  border-radius: 50%;
-  background: #f8f4ee;
-  color: #161412;
-  font-size: 18px;
-  line-height: 1;
+  width: 48px;
   scale: 0;
   transform-origin: left center;
-  transition: scale 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.2s ease;
-  pointer-events: none;
+  overflow: hidden;
 }
 
-@media (hover: hover) and (min-width: 1024px) {
-  .xp-card-explore:hover,
-  .xp-card-explore:focus-visible,
-  .xp-card .dest-card-go:hover,
-  .xp-card .dest-card-go:focus-visible,
-  .xp-card .go:hover,
-  .xp-card .go:focus-visible,
-  .xp-card .sx-go:hover,
-  .xp-card .sx-go:focus-visible,
-  .xp-card .or-bcard-go:hover,
-  .xp-card .or-bcard-go:focus-visible {
-    padding-right: calc(var(--xp-cta-circle) + 4px);
+.xp-card-explore .circle span {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  transform: translateX(-100%);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .xp-card-explore:hover .inner,
+  .xp-card-explore:focus-visible .inner {
+    width: calc(100% - 52px);
   }
-  .xp-card-explore:hover::before,
-  .xp-card-explore:focus-visible::before,
-  .xp-card .dest-card-go:hover::before,
-  .xp-card .dest-card-go:focus-visible::before,
-  .xp-card .go:hover::before,
-  .xp-card .go:focus-visible::before,
-  .xp-card .sx-go:hover::before,
-  .xp-card .sx-go:focus-visible::before,
-  .xp-card .or-bcard-go:hover::before,
-  .xp-card .or-bcard-go:focus-visible::before {
-    width: calc(100% - var(--xp-cta-circle) - 4px);
-    background: #fff;
-  }
-  .xp-card-explore:hover::after,
-  .xp-card-explore:focus-visible::after,
-  .xp-card .dest-card-go:hover::after,
-  .xp-card .dest-card-go:focus-visible::after,
-  .xp-card .go:hover::after,
-  .xp-card .go:focus-visible::after,
-  .xp-card .sx-go:hover::after,
-  .xp-card .sx-go:focus-visible::after,
-  .xp-card .or-bcard-go:hover::after,
-  .xp-card .or-bcard-go:focus-visible::after {
+  .xp-card-explore:hover .circle,
+  .xp-card-explore:focus-visible .circle {
     scale: 1;
-    background: #fff;
   }
+  .xp-card-explore:hover .circle span,
+  .xp-card-explore:focus-visible .circle span {
+    transform: translateX(0);
+  }
+}
+
+.xp-card-explore:focus-visible {
+  outline: 2px solid #2f7f88;
+  outline-offset: 3px;
 }
 
 .xp-card-basket {

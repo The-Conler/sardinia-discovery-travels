@@ -13,6 +13,7 @@ import type { SearchSnapshot } from "./HotelRequestForm";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { useSiteLang } from "../siteLang";
+import { CardExploreButton } from "../CardExplore";
 
 const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
 const where = (a: Area) => (a === "Inland" ? "inland" : `in the ${a}`);
@@ -427,9 +428,9 @@ export function HotelsView() {
                     ))}
                   </div>
                   <div className="xp-card-cta">
-                    <button type="button" className="xp-card-explore" onClick={() => scrollToEl(document.getElementById("request"))}>
+                    <CardExploreButton onClick={() => scrollToEl(document.getElementById("request"))}>
                       {lang === "it" ? "Richiedi soggiorno" : "Request stay"}
-                    </button>
+                    </CardExploreButton>
                     <button
                       type="button"
                       className={`xp-card-basket${inBasket.has(`hotel:${s.id}`) ? " is-on" : ""}`}

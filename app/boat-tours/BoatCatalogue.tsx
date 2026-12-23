@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { importedCatalogueCards } from "./importedTours";
 import { toggleBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
+import { CardExploreLink } from "../CardExplore";
 import "./boat-catalogue.css";
 
 const BOAT_OPTIONS = ["Catamaran", "Sailboat", "Monomaran", "RIB", "Motorboat"] as const;
@@ -218,9 +219,9 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
                   </div>
                 ) : null}
                 <div className="xp-card-cta">
-                  <a className="go xp-card-explore" href={card.href}>
+                  <CardExploreLink className="go" href={card.href}>
                     {it ? "Scopri l'esperienza" : "Explore experience"}
-                  </a>
+                  </CardExploreLink>
                   <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? (it ? `Rimuovi ${card.title} dalla selezione` : `Remove ${card.title} from your trip`) : (it ? `Aggiungi ${card.title} al tuo viaggio` : `Add ${card.title} to your trip`)} onClick={() => toggleBasket(card.id)}>
                     {savedBasket ? (
                       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

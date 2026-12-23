@@ -6,6 +6,7 @@ import { useSiteLang } from "../siteLang";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { CARS, GROUPS, type Car, type CarGroup } from "./cars";
+import { CardExploreLink } from "../CardExplore";
 
 function BagIcon() {
   return (
@@ -218,7 +219,7 @@ export function RentView() {
                           <span><PeopleIcon />{it ? car.passengersIt : car.passengers}</span>
                         </div>
                         <div className="xp-card-cta">
-                          <a className="xp-card-explore" href={href}>{it ? "Richiedi questa auto" : "Request this car"}</a>
+                          <CardExploreLink href={href}>{it ? "Richiedi questa auto" : "Request this car"}</CardExploreLink>
                           <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
                             {savedBasket ? <BagCheck /> : <BagIcon />}
                           </button>

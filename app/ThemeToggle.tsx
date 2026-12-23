@@ -1,36 +1,40 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { applyDocumentTheme, isBoatToursPath, readStoredTheme, type ThemeName } from "./themeScope";
 
-type Theme = "light" | "dark";
-
-function readTheme(): Theme {
+function readTheme(): ThemeName {
   if (typeof document === "undefined") return "light";
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-function applyTheme(theme: Theme) {
-  const root = document.documentElement;
-  root.setAttribute("data-theme", theme);
-  root.style.colorScheme = theme;
-  try { localStorage.setItem("sdt-theme", theme); } catch { /* private mode */ }
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute("content", theme === "dark" ? "#121313" : "#FAFAF8");
-  window.dispatchEvent(new Event("sdt-theme"));
-}
-
 export function ThemeToggle({ lang }: { lang: string }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setTheme] = useState<ThemeName>("light");
+
   useEffect(() => {
-    const sync = () => setTheme(readTheme());
+    const sync = () => {
+      const boat = isBoatToursPath();
+      if (boat) {
+        applyDocumentTheme(readStoredTheme(), true);
+        setTheme(readTheme());
+      } else {
+        applyDocumentTheme("dark", false);
+      }
+    };
     sync();
     window.addEventListener("sdt-theme", sync);
-    return () => window.removeEventListener("sdt-theme", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("sdt-theme", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, []);
+
   const next = theme === "light" ? "dark" : "light";
   const label = lang === "it"
     ? (theme === "light" ? "Passa al tema scuro" : "Passa al tema chiaro")
     : (theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+
   return (
     <button
       type="button"
@@ -38,8 +42,10 @@ export function ThemeToggle({ lang }: { lang: string }) {
       aria-label={label}
       aria-pressed={theme === "dark"}
       onClick={() => {
-        applyTheme(next);
+        try { localStorage.setItem("sdt-theme", next); } catch { /* private mode */ }
+        applyDocumentTheme(next, true);
         setTheme(next);
+        window.dispatchEvent(new Event("sdt-theme"));
       }}
     >
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

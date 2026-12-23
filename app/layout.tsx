@@ -58,10 +58,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="light" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#FAFAF8" />
+        <meta name="theme-color" content="#121313" />
         <script dangerouslySetInnerHTML={{ __html: THEME_HEAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `(function(){function fit(){document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){if(!/viewport-fit\\s*=/.test(meta.content))meta.content+=", viewport-fit=cover";});}fit();document.addEventListener("DOMContentLoaded",fit);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();` }} />
         {/* Framed Page Transition: hold the first render until the page markup is parsed. */}

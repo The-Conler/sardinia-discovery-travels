@@ -9,6 +9,7 @@ import { basketCopy } from "../basket/copy";
 import type { StyledCard } from "./data";
 import { KIND_LABEL, KindIcon, kindsFor } from "./kinds";
 import "./styled.css";
+import { CardExploreLink } from "../CardExplore";
 
 function t(copy: { en: string; it: string }, it: boolean) {
   return it ? copy.it : copy.en;
@@ -87,9 +88,9 @@ export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds =
                   </div>
                 ) : null}
                 <div className="xp-card-cta">
-                  <a className="sx-go xp-card-explore" href={href}>
+                  <CardExploreLink className="sx-go" href={href}>
                     {it ? "Scopri l'esperienza" : "Explore experience"}
-                  </a>
+                  </CardExploreLink>
                   <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(id)}>
                     {savedBasket ? <BagCheck /> : <BagIcon />}
                   </button>

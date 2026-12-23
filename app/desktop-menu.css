@@ -21,8 +21,7 @@
     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
   }
 
-  html[data-theme="light"] .site-menu-panel,
-  html:not([data-theme]) .site-menu-panel {
+  html[data-theme="light"] .site-menu-panel {
     color: #161819;
     background: #fafaf8;
     border-color: rgba(0, 0, 0, 0.1);
@@ -50,8 +49,7 @@
     font-size: 26px;
     line-height: 1;
   }
-  html[data-theme="light"] .site-menu-close,
-  html:not([data-theme]) .site-menu-close {
+  html[data-theme="light"] .site-menu-close {
     color: #161819;
     border-color: rgba(0, 0, 0, 0.22);
   }
@@ -78,8 +76,7 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  html[data-theme="light"] .desktop-menu-kicker,
-  html:not([data-theme]) .desktop-menu-kicker {
+  html[data-theme="light"] .desktop-menu-kicker {
     color: #5e6466;
   }
 
@@ -109,8 +106,7 @@
     margin: 18px 0 16px;
     background: rgba(255, 255, 255, 0.14);
   }
-  html[data-theme="light"] .desktop-menu-divider,
-  html:not([data-theme]) .desktop-menu-divider {
+  html[data-theme="light"] .desktop-menu-divider {
     background: rgba(0, 0, 0, 0.1);
   }
 

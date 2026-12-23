@@ -1287,7 +1287,14 @@
   .dest-card.xp-card .xp-card-meta { gap: calc(8 * var(--pu)); margin-top: calc(14 * var(--pu)); }
   .dest-card.xp-card .xp-card-meta span { font-size: calc(12.5 * var(--pu)); padding: calc(7 * var(--pu)) calc(11 * var(--pu)); }
   .dest-card.xp-card .xp-card-cta { gap: calc(10 * var(--pu)); margin-top: calc(16 * var(--pu)); }
-  .dest-card.xp-card .xp-card-explore { --xp-cta-circle: calc(48 * var(--pu)); height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
+  .dest-card.xp-card .xp-card-explore,
+  .dest-card.xp-card .xp-card-explore .inner,
+  .dest-card.xp-card .xp-card-explore .circle { height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
+  .dest-card.xp-card .xp-card-explore .circle { width: calc(48 * var(--pu)); }
+  @media (hover: hover) and (pointer: fine) {
+    .dest-card.xp-card .xp-card-explore:hover .inner,
+    .dest-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(52 * var(--pu))); }
+  }
   .dest-card.xp-card .xp-card-basket { width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); }
   .dest-card.xp-card .xp-card-save { width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); }
   .dest-card.xp-card .xp-card-badge svg,
@@ -1307,9 +1314,9 @@
 
 /* Approved destination hero-fade. Photo stays clear under the header, then
    melts into the page background with the shared multi-stop fade. */
-.north-page:has(.north-discovery--hero) { background: var(--theme-bg, #fafaf8); }
+.north-page:has(.north-discovery--hero) { background: var(--theme-bg, #121313); }
 .north-discovery--hero {
-  background: var(--theme-bg, #fafaf8);
+  background: var(--theme-bg, #121313);
   padding-top: 0;
   overflow: visible;
 }
@@ -1341,17 +1348,6 @@
   z-index: 1;
   height: 58%;
   background: linear-gradient(
-    rgba(250, 250, 248, 0) 0%,
-    rgba(250, 250, 248, 0.06) 18%,
-    rgba(250, 250, 248, 0.20) 34%,
-    rgba(250, 250, 248, 0.45) 50%,
-    rgba(250, 250, 248, 0.72) 66%,
-    rgba(250, 250, 248, 0.92) 82%,
-    #fafaf8 100%
-  );
-}
-html[data-theme="dark"] .north-hero-bg::after {
-  background: linear-gradient(
     rgba(18, 19, 19, 0) 0%,
     rgba(18, 19, 19, 0.06) 18%,
     rgba(18, 19, 19, 0.20) 34%,
@@ -1359,6 +1355,17 @@ html[data-theme="dark"] .north-hero-bg::after {
     rgba(18, 19, 19, 0.72) 66%,
     rgba(18, 19, 19, 0.92) 82%,
     #121313 100%
+  );
+}
+html[data-theme="light"] .north-hero-bg::after {
+  background: linear-gradient(
+    rgba(250, 250, 248, 0) 0%,
+    rgba(250, 250, 248, 0.06) 18%,
+    rgba(250, 250, 248, 0.20) 34%,
+    rgba(250, 250, 248, 0.45) 50%,
+    rgba(250, 250, 248, 0.72) 66%,
+    rgba(250, 250, 248, 0.92) 82%,
+    #fafaf8 100%
   );
 }
 .north-discovery--hero .north-discovery-content {
@@ -1387,40 +1394,40 @@ html[data-theme="dark"] .north-hero-bg::after {
   margin: 0 0 12px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(250, 250, 248, 0.92);
-  color: #2f7f88;
-  border: 1px solid rgba(47, 127, 136, 0.25);
+  background: rgba(47, 127, 136, 0.28);
+  color: #9fd3d8;
+  border: 1px solid rgba(120, 190, 196, 0.35);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
-html[data-theme="dark"] .dest-hero-badge {
-  background: rgba(47, 127, 136, 0.28);
-  color: #9fd3d8;
-  border-color: rgba(120, 190, 196, 0.35);
+html[data-theme="light"] .dest-hero-badge {
+  background: rgba(250, 250, 248, 0.92);
+  color: #2f7f88;
+  border-color: rgba(47, 127, 136, 0.25);
 }
 .north-discovery--hero .north-discovery-heading h1 {
-  color: #161819;
+  color: #ffffff;
   text-shadow: none;
   font-size: clamp(36px, 6vw, 64px);
 }
 .north-discovery--hero .north-discovery-heading > p:last-of-type,
 .north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) {
-  color: #5e6466;
+  color: #b8bdbe;
   text-shadow: none;
 }
-html[data-theme="dark"] .north-discovery--hero .north-discovery-heading h1 { color: #ffffff; }
-html[data-theme="dark"] .north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) { color: #b8bdbe; }
+html[data-theme="light"] .north-discovery--hero .north-discovery-heading h1 { color: #161819; }
+html[data-theme="light"] .north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) { color: #5e6466; }
 .dest-hero-meta {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
   margin-top: 14px;
-  color: #5e6466;
+  color: #b8bdbe;
   font-size: 14px;
 }
-html[data-theme="dark"] .dest-hero-meta { color: #b8bdbe; }
+html[data-theme="light"] .dest-hero-meta { color: #5e6466; }
 .dest-hero-meta span {
   display: inline-flex;
   align-items: center;
@@ -1430,9 +1437,9 @@ html[data-theme="dark"] .dest-hero-meta { color: #b8bdbe; }
 .dest-hero-rule {
   width: 1px;
   height: 14px;
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.14);
 }
-html[data-theme="dark"] .dest-hero-rule { background: rgba(255, 255, 255, 0.14); }
+html[data-theme="light"] .dest-hero-rule { background: rgba(0, 0, 0, 0.12); }
 .north-discovery--hero .dest-capsule {
   display: grid;
   grid-template-columns: repeat(var(--dest-tabs, 3), minmax(0, 1fr));
@@ -1442,38 +1449,103 @@ html[data-theme="dark"] .dest-hero-rule { background: rgba(255, 255, 255, 0.14);
   padding: 4px;
   border-radius: 24px;
   overflow: visible;
-  background: #eeeeeb;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #1e2020;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: none;
 }
-html[data-theme="dark"] .north-discovery--hero .dest-capsule {
-  background: #1e2020;
-  border-color: rgba(255, 255, 255, 0.08);
+html[data-theme="light"] .north-discovery--hero .dest-capsule {
+  background: #eeeeeb;
+  border-color: rgba(0, 0, 0, 0.05);
 }
 .north-discovery--hero .dest-capsule .north-category {
   width: 100%;
   min-width: 0;
   height: 40px;
   padding: 0 10px;
-  color: #4a5052;
+  color: #c9cdce;
   background: transparent;
 }
-html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category { color: #c9cdce; }
+html[data-theme="light"] .north-discovery--hero .dest-capsule .north-category { color: #4a5052; }
 .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
 .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
-  background: #2f7f88;
-  color: #fff;
-  box-shadow: none;
-}
-html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
-html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
   background: #f4f2ec;
   color: #161819;
+  box-shadow: none;
+}
+html[data-theme="light"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
+html[data-theme="light"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
+  background: #2f7f88;
+  color: #fff;
 }
 @media (max-width: 640px) {
   .north-hero-bg { height: min(62vh, 460px); }
   .north-discovery--hero .north-discovery-content { margin-top: -132px; padding: 0 16px 36px; }
   .north-discovery--hero .dest-capsule .north-category { font-size: 13px; padding: 0 6px; }
+}
+
+/* SDT-244: destination hero is edge-to-edge, fades into #121313, and the
+   title stays clear of the floating contact dock. */
+.north-page:has(.north-discovery--hero),
+.north-discovery--hero {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  overflow: visible;
+  background: #121313;
+}
+.north-hero-bg,
+.north-hero-bg picture,
+.north-hero-bg img {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+}
+.north-hero-bg {
+  left: 0;
+  right: 0;
+}
+.north-hero-bg::before {
+  background: linear-gradient(rgba(18, 19, 19, 0.42), rgba(18, 19, 19, 0.12) 58%, transparent);
+}
+.north-hero-bg::after {
+  background: linear-gradient(
+    rgba(18, 19, 19, 0) 0%,
+    rgba(18, 19, 19, 0.08) 16%,
+    rgba(18, 19, 19, 0.28) 36%,
+    rgba(18, 19, 19, 0.58) 56%,
+    rgba(18, 19, 19, 0.84) 76%,
+    #121313 100%
+  );
+}
+.north-discovery--hero .north-discovery-content {
+  padding-inline: 16px;
+}
+.north-discovery--hero .dest-hero-copy,
+.north-discovery--hero .north-discovery-heading h1,
+.north-discovery--hero .dest-hero-copy > p {
+  padding-inline: 20px;
+  text-wrap: balance;
+}
+.north-discovery--hero .north-discovery-heading h1 {
+  font-size: clamp(26px, 7.2vw, 36px);
+  line-height: 1.08;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .north-discovery--hero .north-discovery-heading h1 {
+    font-size: clamp(36px, 5vw, 64px);
+  }
+  .north-discovery--hero .north-discovery-content {
+    padding-inline: clamp(20px, 3vw, 48px);
+  }
+}
+@media (max-width: 640px) {
+  .north-discovery--hero .north-discovery-content {
+    padding-inline: 14px;
+  }
 }
 
 

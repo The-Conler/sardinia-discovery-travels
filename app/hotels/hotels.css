@@ -433,7 +433,14 @@
 .ht-card.xp-card .xp-card-desc { font-size: calc(13.5 * var(--hu)); }
 .ht-card.xp-card .xp-card-badge { font-size: calc(13 * var(--hu)); padding: calc(8 * var(--hu)) calc(13 * var(--hu)); }
 .ht-card.xp-card .xp-card-meta span { font-size: calc(12.5 * var(--hu)); padding: calc(7 * var(--hu)) calc(11 * var(--hu)); }
-.ht-card.xp-card .xp-card-explore { --xp-cta-circle: calc(48 * var(--hu)); height: calc(48 * var(--hu)); font-size: calc(15 * var(--hu)); }
+.ht-card.xp-card .xp-card-explore,
+.ht-card.xp-card .xp-card-explore .inner,
+.ht-card.xp-card .xp-card-explore .circle { height: calc(48 * var(--hu)); font-size: calc(15 * var(--hu)); }
+.ht-card.xp-card .xp-card-explore .circle { width: calc(48 * var(--hu)); }
+@media (hover: hover) and (pointer: fine) {
+  .ht-card.xp-card .xp-card-explore:hover .inner,
+  .ht-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(52 * var(--hu))); }
+}
 .ht-card.xp-card .xp-card-basket { width: calc(48 * var(--hu)); height: calc(48 * var(--hu)); }
 .ht-card.xp-card .xp-card-save { width: calc(36 * var(--hu)); height: calc(36 * var(--hu)); }
 .ht-card.xp-card .xp-card-meta svg,

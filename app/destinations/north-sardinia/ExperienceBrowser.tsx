@@ -9,6 +9,7 @@ import { experienceStock } from "../../stock/slots";
 import { toggleBasket, useBasket } from "../../basket/store";
 import { splitItineraryStop } from "../../itineraryTime";
 import { basketCopy } from "../../basket/copy";
+import { CardExploreButton } from "../../CardExplore";
 
 type Experience = { title: string };
 export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
@@ -236,9 +237,9 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
           </div>
         ) : null}
         <div className="xp-card-cta">
-          <button type="button" className="dest-card-go xp-card-explore" onClick={() => onSelect(h)}>
+          <CardExploreButton className="dest-card-go" onClick={() => onSelect(h)}>
             {it ? "Scopri l'esperienza" : "Explore experience"}
-          </button>
+          </CardExploreButton>
           {h.id ? (
             <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
               {inBasket ? <BagCheck /> : <BagIcon />}

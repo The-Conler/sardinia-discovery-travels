@@ -11,6 +11,7 @@ import { EVENTS, HERO_IMAGE, UI } from "./events";
 import type { IslandEvent, SeasonId } from "./events";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
+import { CardExploreButton } from "../CardExplore";
 
 const SEASONS: SeasonId[] = ["winter", "spring", "summer", "autumn"];
 const PREVIEW_ID = "mamoiada";
@@ -294,9 +295,9 @@ export function EventsView() {
                       <span><Mini kind="pin" />{copy.place}</span>
                     </div>
                     <div className="xp-card-cta">
-                      <button type="button" className="xp-card-explore" onClick={() => setOpenId(event.id)}>
+                      <CardExploreButton onClick={() => setOpenId(event.id)}>
                         {it ? "Scopri l'evento" : "Explore event"}
-                      </button>
+                      </CardExploreButton>
                       <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
                         {savedBasket ? <BagCheck /> : <BagIcon />}
                       </button>

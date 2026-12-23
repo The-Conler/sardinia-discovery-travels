@@ -7,6 +7,7 @@ import { isStockPhoto, packageStock } from "../stock/slots";
 import { StockLabel } from "../stock/StockLabel";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
+import { CardExploreLink } from "../CardExplore";
 
 type Lang = "it" | "en";
 
@@ -130,7 +131,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
                   ))}
                 </div>
                 <div className="xp-card-cta">
-                  <a className="xp-card-explore" href={href}>{it ? "Esplora l'itinerario" : "Explore itinerary"}</a>
+                  <CardExploreLink href={href}>{it ? "Esplora l'itinerario" : "Explore itinerary"}</CardExploreLink>
                   <PackageBasket slug={pkg.slug} title={copy.title} it={it} />
                 </div>
               </div>

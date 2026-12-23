@@ -23,6 +23,7 @@ import { packageStock } from "./stock/slots";
 import { toggleBasket, useBasket } from "./basket/store";
 import { basketCopy } from "./basket/copy";
 import { ThemeToggle } from "./ThemeToggle";
+import { CardExploreLink } from "./CardExplore";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -1208,7 +1209,7 @@ export function HomeView() {
                       {theme ? <span>{it ? theme.it : theme.en}</span> : null}
                     </div>
                     <div className="xp-card-cta">
-                      <a className="xp-card-explore" href={href}>{it ? "Scopri l'itinerario" : "Explore itinerary"}</a>
+                      <CardExploreLink href={href}>{it ? "Scopri l'itinerario" : "Explore itinerary"}</CardExploreLink>
                       <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
                         {savedBasket ? (
                           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

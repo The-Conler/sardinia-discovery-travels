@@ -11,6 +11,7 @@ import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { tourHref } from "./offRoadData";
 import type { Tour } from "./offRoadData";
+import { CardExploreLink } from "../CardExplore";
 
 const SAVED_KEY = "sdt-offroad-saved";
 const SAVED_EVENT = "sdt-offroad-saved";
@@ -93,9 +94,9 @@ export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour
           </div>
         ) : null}
         <div className="xp-card-cta">
-          <a className="or-bcard-go xp-card-explore" href={href}>
+          <CardExploreLink className="or-bcard-go" href={href}>
             {it ? "Scopri l'esperienza" : "Explore experience"}
-          </a>
+          </CardExploreLink>
           <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(t.id)}>
             {inBasket ? (
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>

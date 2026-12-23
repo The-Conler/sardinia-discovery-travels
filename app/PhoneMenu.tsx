@@ -59,7 +59,7 @@ export function PhoneMenu({
   onClose: () => void;
 }) {
   const it = lang === "it";
-  const [open, setOpen] = useState<Record<string, boolean>>({ experiences: true });
+  const [open, setOpen] = useState<Record<string, boolean>>({});
   const drag = useRef({ x: 0, y: 0, dragged: false, active: false });
   const home = it ? "/?lang=it" : "/";
   const packages = it ? "/pacchetti" : "/packages/";
@@ -75,7 +75,7 @@ export function PhoneMenu({
 
   useEffect(() => {
     if (!menuOpen) return;
-    setOpen({ experiences: true });
+    setOpen({});
     const scroller = document.querySelector<HTMLElement>(".phone-menu-scroll");
     if (scroller) scroller.scrollTop = 0;
   }, [menuOpen]);
@@ -168,11 +168,11 @@ export function PhoneMenu({
       <div className="phone-menu-scroll">
         {section(groups[0])}
         {section(groups[1])}
+        {section(groups[2])}
+        {section(groups[3])}
         <a className="phone-menu-title phone-menu-direct" href={packages} onClick={go(packages)}>
           {it ? "Pacchetti" : "Packages"}
         </a>
-        {section(groups[2])}
-        {section(groups[3])}
 
         <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
           <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
