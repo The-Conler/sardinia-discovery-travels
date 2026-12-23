@@ -257,6 +257,18 @@ export function BoatTypes() {
       <div className="boatfleets-progress" aria-hidden="true">
         <i style={{ width: `${((index + 1) / boats.length) * 100}%` }} />
       </div>
+      <div className="boatfleets-dots" role="tablist" aria-label={it ? "Barche" : "Boats"}>
+        {boats.map((boat, i) => (
+          <button
+            key={boat.name}
+            type="button"
+            className={i === index ? "is-on" : ""}
+            aria-label={it && boat.nameIt ? boat.nameIt : boat.name}
+            aria-current={i === index ? "true" : undefined}
+            onClick={() => go(i)}
+          />
+        ))}
+      </div>
       {mounted && open && fleet[open] ? createPortal((() => {
         const card = boats.find((boat) => boat.name === open);
         const title = it && card?.nameIt ? card.nameIt : open;

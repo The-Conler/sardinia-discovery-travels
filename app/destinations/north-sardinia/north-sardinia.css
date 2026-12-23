@@ -1548,4 +1548,113 @@ html[data-theme="light"] .north-discovery--hero .dest-capsule .north-category[ar
   }
 }
 
+/* SDT-253: desktop destination hero is a full-width editorial split. */
+@media (min-width: 768px) {
+  .north-discovery--hero {
+    --pu: calc(1px / var(--site-zoom, 1));
+  }
+  .north-hero-bg {
+    height: calc(510 * var(--pu));
+  }
+  .north-hero-bg::before {
+    height: calc(148 * var(--pu));
+    background: linear-gradient(to bottom, rgba(18, 19, 19, 0.68) 0%, rgba(18, 19, 19, 0.22) 55%, rgba(18, 19, 19, 0) 100%);
+  }
+  .north-hero-bg::after {
+    height: 46%;
+    background: linear-gradient(
+      rgba(18, 19, 19, 0) 0%,
+      rgba(18, 19, 19, 0.18) 28%,
+      rgba(18, 19, 19, 0.55) 62%,
+      rgba(18, 19, 19, 0.88) 84%,
+      #121313 100%
+    );
+  }
+  .north-discovery--hero .north-discovery-content {
+    margin-top: calc(-248 * var(--pu));
+    padding: 0 calc(34 * var(--pu)) calc(28 * var(--pu));
+  }
+  .north-discovery--hero .north-split-top {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: calc(28 * var(--pu));
+    width: 100%;
+    margin: 0;
+    padding: 0 0 calc(22 * var(--pu));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  }
+  .north-discovery--hero .dest-hero-copy,
+  .north-discovery--hero .north-discovery-heading h1,
+  .north-discovery--hero .dest-hero-copy > p {
+    padding-inline: 0;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .north-discovery--hero .dest-hero-copy {
+    max-width: none;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .north-discovery--hero .dest-hero-badge {
+    margin: 0 0 calc(10 * var(--pu));
+    background: rgba(17, 182, 187, 0.18);
+    color: #11b6bb;
+    border-color: rgba(17, 182, 187, 0.35);
+    font-size: calc(13 * var(--pu));
+  }
+  .north-discovery--hero .north-discovery-heading h1 {
+    margin: 0;
+    color: #fff;
+    font-size: calc(74 * var(--pu));
+    font-weight: 700;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+  }
+  .north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) {
+    margin: calc(10 * var(--pu)) 0 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: calc(18 * var(--pu));
+    line-height: 1.35;
+  }
+  .north-discovery--hero .dest-hero-meta {
+    justify-content: flex-start;
+    margin-top: calc(12 * var(--pu));
+    color: rgba(255, 255, 255, 0.78);
+    font-size: calc(15 * var(--pu));
+  }
+  .north-discovery--hero .dest-hero-meta svg {
+    width: calc(15 * var(--pu));
+    height: calc(15 * var(--pu));
+    color: #11b6bb;
+    stroke: #11b6bb;
+  }
+  .north-discovery--hero .dest-capsule {
+    flex: none;
+    width: auto;
+    max-width: min(100%, calc(640 * var(--pu)));
+    margin: 0;
+  }
+  .north-discovery--hero .north-split-body {
+    margin-top: calc(22 * var(--pu));
+  }
+}
+
+@media (max-width: 767px) {
+  .north-discovery--hero .north-discovery-content {
+    margin-top: -168px;
+  }
+  .north-discovery--hero .dest-hero-badge {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 10px;
+  }
+  .north-discovery--hero .north-discovery-heading h1 {
+    position: relative;
+    z-index: 1;
+    margin-top: 0;
+  }
+}
+
 

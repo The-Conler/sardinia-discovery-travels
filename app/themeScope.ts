@@ -11,9 +11,9 @@ export type ThemeName = "light" | "dark";
 
 export function readStoredTheme(): ThemeName {
   try {
-    return localStorage.getItem("sdt-theme") === "dark" ? "dark" : "light";
+    return localStorage.getItem("sdt-theme") === "light" ? "light" : "dark";
   } catch {
-    return "light";
+    return "dark";
   }
 }
 

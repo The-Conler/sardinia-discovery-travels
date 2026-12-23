@@ -14,6 +14,7 @@ import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { useSiteLang } from "../siteLang";
 import { CardExploreButton } from "../CardExplore";
+import { MobileOpening } from "../MobileOpening";
 
 const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
 const where = (a: Area) => (a === "Inland" ? "inland" : `in the ${a}`);
@@ -38,6 +39,8 @@ export function HotelsView() {
   const [children, setChildren] = useState(0);
   const [rooms, setRooms] = useState(1);
   const [applied, setApplied] = useState<{ area: Area | ""; type: StayType | "" }>({ area: "", type: "" });
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const it = lang === "it";
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
   const [guestsOpen, setGuestsOpen] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(() => new Set());
@@ -211,6 +214,53 @@ export function HotelsView() {
     <div className="ht-page">
       {/* 1. Hero with the search panel */}
       <section className="ht-hero" aria-labelledby="ht-hero-title">
+        <MobileOpening
+          photo="/hotels/hero-beach-terrace.webp"
+          photoAlt=""
+          kicker={it ? "Hotel e soggiorni" : "Hotels and stays"}
+          title={it ? "Trova un soggiorno" : "Find a stay"}
+          prompt={it ? "Dove vuoi soggiornare?" : "Where do you want to stay?"}
+          searchLabel={it ? "Cerca soggiorni" : "Search stays"}
+          chipsHeading={it ? "Tipo" : "Type"}
+          chips={STAY_TYPES.map((item) => ({ id: item.id, label: item.id }))}
+          activeChip={type || "all"}
+          onChip={(id) => {
+            const next = type === id ? "" : id as StayType;
+            setType(next);
+            setApplied((prev) => ({ ...prev, type: next }));
+          }}
+          open={sheetOpen}
+          onOpen={() => setSheetOpen(true)}
+          onClose={() => setSheetOpen(false)}
+          sheetLabel={it ? "Cerca" : "Search"}
+          closeLabel={it ? "Chiudi" : "Close"}
+        >
+          <form className="ht-search" role="search" aria-label="Search stays" onSubmit={(event) => { setSheetOpen(false); runSearch(event); }}>
+            <div className="ht-search-fields">
+              <label className="ht-sf">
+                <span className="ht-sf-label">{it ? "Zona" : "Area"}</span>
+                <span className="ht-sf-box">
+                  <HIcon name="pin" size={20} />
+                  <select value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Area">
+                    <option value="">{it ? "Qualsiasi zona" : "Any area"}</option>
+                    {AREAS.map((a) => (
+                      <option key={a.id} value={a.id}>{a.id}</option>
+                    ))}
+                  </select>
+                </span>
+              </label>
+              <div className="ht-sf">
+                <span className="ht-sf-label">{it ? "Check-in e check-out" : "Check in and check out"}</span>
+                <span className="ht-sf-box ht-sf-dates">
+                  <HIcon name="calendar" size={20} />
+                  <input type="date" aria-label="Check in" value={checkIn} min={today || undefined} onChange={(e) => { setCheckIn(e.target.value); if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut(""); }} />
+                  <input type="date" aria-label="Check out" value={checkOut} min={checkIn || today || undefined} onChange={(e) => setCheckOut(e.target.value)} />
+                </span>
+              </div>
+            </div>
+            <button type="submit" className="boat-book-search">{it ? "Cerca" : "Search"}</button>
+          </form>
+        </MobileOpening>
         <div className="ht-hero-media" aria-hidden="true">
           <img src="/hotels/hero-beach-terrace.webp" alt="" decoding="async" fetchPriority="high" />
           <StockMark src="/hotels/hero-beach-terrace.webp" corner="right" />

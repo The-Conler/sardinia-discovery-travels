@@ -13,6 +13,8 @@ import { StockMark } from "../stock/StockLabel";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import type { SearchSnapshot } from "./OffRoadRequestForm";
+import { MobileOpening } from "../MobileOpening";
+import { useSiteLang } from "../siteLang";
 
 function Kicker({ children }: { children: ReactNode }) {
   return <p className="ht-kicker">{children}</p>;
@@ -29,6 +31,8 @@ export function OffRoadView() {
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
   const { saved, toggle: toggleSaved } = useSavedTours();
   const [today, setToday] = useState("");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const it = useSiteLang() === "it";
 
   const toursRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -167,6 +171,56 @@ export function OffRoadView() {
       {/* 1. Hero with the search panel */}
       <section className="ht-hero or-open" aria-label="Off road">
         <h1 id="ht-hero-title" className="sr-only">Off road</h1>
+        <MobileOpening
+          photo="/off-road/hero-supramonte-track.webp"
+          photoAlt=""
+          kicker={it ? "Esplora" : "Explore"}
+          title="Off road"
+          prompt={it ? "Dove vuoi guidare?" : "Where do you want to drive?"}
+          searchLabel={it ? "Cerca tour off road" : "Search off road tours"}
+          chipsHeading={it ? "Tipo" : "Type"}
+          chips={TOUR_KINDS.map((item) => ({ id: item, label: item }))}
+          activeChip={kind || "all"}
+          onChip={(id) => {
+            const next = kind === id ? "" : id as TourKind;
+            setKind(next);
+            setApplied((prev) => ({ ...prev, kind: next }));
+          }}
+          open={sheetOpen}
+          onOpen={() => setSheetOpen(true)}
+          onClose={() => setSheetOpen(false)}
+          sheetLabel={it ? "Cerca" : "Search"}
+          closeLabel={it ? "Chiudi" : "Close"}
+        >
+          <form className="boat-book" aria-label="Search off road tours" onSubmit={(event) => { setSheetOpen(false); runSearch(event); }}>
+            <label className="boat-book-field">
+              <span>
+                <small>{it ? "Località" : "Location"}</small>
+                <select className="boat-book-value" value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Location">
+                  <option value="">{it ? "Tutte le località" : "All locations"}</option>
+                  {AREAS.map((a) => <option key={a.id} value={a.id}>{a.id}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <span>
+                <small>{it ? "Date" : "Dates"}</small>
+                <input className="boat-book-value" type="date" aria-label="Dates" value={date} min={today || undefined} onChange={(e) => setDate(e.target.value)} />
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <span>
+                <small>{it ? "Ospiti" : "Guests"}</small>
+                <select className="boat-book-value" value={String(adults)} onChange={(e) => setAdults(Number(e.target.value))} aria-label="Guests">
+                  {Array.from({ length: 12 }, (_, index) => String(index + 1)).map((value) => (
+                    <option key={value} value={value}>{value}</option>
+                  ))}
+                </select>
+              </span>
+            </label>
+            <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
+          </form>
+        </MobileOpening>
         <div className="ht-hero-media">
           <img src="/off-road/hero-supramonte-track.webp" alt="" decoding="async" fetchPriority="high" />
           <StockMark src="/off-road/hero-supramonte-track.webp" corner="right" />

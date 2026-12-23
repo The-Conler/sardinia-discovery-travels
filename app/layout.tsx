@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Playfair_Display, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import "./theme.css";
+import "./mobile-opening.css";
 import "./experience-card.css";
 import "./stock/stock.css";
 import "../public/accordion.css";

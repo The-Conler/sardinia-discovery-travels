@@ -122,10 +122,19 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   useEffect(() => {
     const onType = (event: Event) => {
       const type = (event as CustomEvent<string>).detail;
+      if (type === "Yacht") setBoat("Motorboat");
       if (type === "Catamaran" || type === "Sailboat" || type === "Monomaran" || type === "RIB" || type === "Motorboat") setBoat(type);
     };
+    const onPlace = (event: Event) => {
+      const placeName = (event as CustomEvent<string>).detail;
+      if (placeName) setPlace(placeName);
+    };
     window.addEventListener("sdt-boat-type", onType);
-    return () => window.removeEventListener("sdt-boat-type", onType);
+    window.addEventListener("sdt-boat-place", onPlace);
+    return () => {
+      window.removeEventListener("sdt-boat-type", onType);
+      window.removeEventListener("sdt-boat-place", onPlace);
+    };
   }, []);
 
   const cards = useMemo(

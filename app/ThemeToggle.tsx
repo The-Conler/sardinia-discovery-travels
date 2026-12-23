@@ -4,12 +4,12 @@ import { useEffect, useState } from "react";
 import { applyDocumentTheme, isBoatToursPath, readStoredTheme, type ThemeName } from "./themeScope";
 
 function readTheme(): ThemeName {
-  if (typeof document === "undefined") return "light";
-  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  if (typeof document === "undefined") return "dark";
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
 }
 
 export function ThemeToggle({ lang }: { lang: string }) {
-  const [theme, setTheme] = useState<ThemeName>("light");
+  const [theme, setTheme] = useState<ThemeName>("dark");
 
   useEffect(() => {
     const sync = () => {
