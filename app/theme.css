@@ -139,6 +139,9 @@ html[data-theme="light"] .travel-header.is-top .nav-link-static {
   }
 }
 html[data-theme="light"] .brand-mark img { filter: invert(1); }
+html[data-theme="light"] .travel-header.is-top .brand-mark::before {
+  background: radial-gradient(circle, rgba(250, 250, 248, 0.72) 0%, rgba(250, 250, 248, 0.28) 46%, rgba(250, 250, 248, 0) 74%);
+}
 html[data-theme="light"] .travel-header::before,
 html[data-theme="light"] .travel-header.is-top::before {
   background: linear-gradient(180deg, rgba(250, 250, 248, 0.62) 0%, rgba(250, 250, 248, 0.22) 58%, rgba(250, 250, 248, 0) 100%);

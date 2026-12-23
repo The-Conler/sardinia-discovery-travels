@@ -398,6 +398,25 @@ button {
   height: clamp(96px, calc(7.8 * var(--vw)), 158px);
 }
 
+.travel-header.is-top .brand-mark {
+  position: relative;
+}
+
+.travel-header.is-top .brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(8, 12, 14, 0.58) 0%, rgba(8, 12, 14, 0.24) 46%, rgba(8, 12, 14, 0) 74%);
+}
+
+.travel-header.is-top .brand-mark img {
+  position: relative;
+  z-index: 1;
+}
+
 .brand-mark img {
   display: block;
   width: 100%;
@@ -5871,7 +5890,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   }
 
   .travel-header.is-top .brand-mark img {
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.72)) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.75)) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
   }
 
   html:not([data-theme="light"]) .travel-header.is-top .partner-pill,
@@ -6137,7 +6156,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     max-height: 36px;
   }
   .travel-header.is-top .brand-mark img {
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.7)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.75)) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.55));
   }
   html[data-theme="light"] .travel-header.is-top .brand-mark img {
     filter: invert(1) drop-shadow(0 1px 2px rgba(255, 255, 255, 0.7)) drop-shadow(0 2px 10px rgba(255, 255, 255, 0.45));
