@@ -3,6 +3,7 @@ import { cardsForRegion, regionIds } from "../destinations/experienceCatalog";
 import { styledCard } from "../destinations/realExperiences";
 import { canonicalBoatSlug, importedExperienceCard } from "../boat-tours/importedTours";
 import type { SiteLang } from "../siteLang";
+import { maxGuestsFrom } from "../experience-detail/guestCap";
 import { packageBySlug, ZONES, type SamplePackage, type ZoneId } from "../pacchetti/packages";
 import { packageStock } from "../stock/slots";
 import { COOKING, ESCURSIONI, type StyledCard } from "../styled-experiences/data";
@@ -156,7 +157,21 @@ export function experienceById(id: string, lang: SiteLang): BasketExperience | n
       image: tour.img,
       gallery: tour.photos?.length ? tour.photos : [tour.img],
       labels: { included: "", excluded: "", itinerary: "", options: "", notes: "", gallery: "" },
-      body: { lead, extra: null, modeLabel: null, mode: null, facts: [], included: [], notIncluded: [], itinerary: [], options: [], notes: [], other: [] },
+      body: {
+        lead,
+        extra: null,
+        modeLabel: null,
+        mode: null,
+        facts: tour.facts
+          .filter((fact) => fact.icon === "users")
+          .map((fact) => ({ icon: "users" as const, label: it ? "Partecipanti" : "Participants", value: fact.label })),
+        included: [],
+        notIncluded: [],
+        itinerary: [],
+        options: [],
+        notes: [],
+        other: [],
+      },
       variants: [],
       region: tour.area === "Gallura" ? "north" : tour.area === "Ogliastra" ? "east" : "interlands",
       page: tourHref(tour),
@@ -217,4 +232,13 @@ export function experienceById(id: string, lang: SiteLang): BasketExperience | n
     });
   }
   return null;
+}
+
+/** Real guest cap for a basket line. Off-road tours without a listed cap stay at 8, matching the detail page. */
+export function maxGuestsFor(id: string, lang: SiteLang) {
+  const tour = TOURS.find((item) => item.id === id);
+  if (tour) return maxGuestsFrom(tour.facts.find((fact) => fact.icon === "users")?.label, 8);
+  const item = experienceById(id, lang);
+  const users = item?.body.facts.find((fact) => fact.icon === "users");
+  return maxGuestsFrom(users?.value || users?.label, 12);
 }
