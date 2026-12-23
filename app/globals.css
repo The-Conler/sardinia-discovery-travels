@@ -5890,7 +5890,8 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     font-size: 20px;
   }
 }
-.partner-pill .pill-short { display: none; }
+.partner-pill .pill-short,
+.partner-pill .pill-mobile { display: none; }
 @media (min-width: 1024px) and (max-width: 1399px) {
   .partner-pill .pill-full { display: none; }
   .partner-pill .pill-short { display: inline; }
@@ -5918,11 +5919,62 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   .travel-header.is-scrolled .nav-pill { padding-inline: clamp(24px, 4vw, 56px); }
   .nav-actions, .travel-header.is-scrolled .nav-actions { gap: 8px; }
 }
-/* Phones: the Partner pill does not fit beside EN and Menu, so it moves into the menu. */
+/* Phones: keep Plan your trip on the header bar with EN and Menu. */
 .site-menu-links a.site-menu-link-partner { display: none; }
-@media (max-width: 640px) {
-  .partner-pill { display: none; }
-  .site-menu-links a.site-menu-link-partner { display: block; }
+@media (max-width: 768px) {
+  .travel-header .partner-pill,
+  .travel-header.is-top .partner-pill,
+  .travel-header.is-scrolled .partner-pill {
+    display: inline-flex;
+    height: 36px;
+    min-width: 0;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .partner-pill .pill-full,
+  .partner-pill .pill-short { display: none; }
+  .partner-pill .pill-mobile { display: inline; }
+  .travel-header .nav-pill,
+  .travel-header.is-top .nav-pill,
+  .travel-header.is-scrolled .nav-pill {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .travel-header .nav-actions,
+  .travel-header.is-scrolled .nav-actions { gap: 6px; }
+  .travel-header .language-button,
+  .travel-header.is-scrolled .language-button,
+  .travel-header .menu-trigger,
+  .travel-header.is-scrolled .menu-trigger {
+    height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .travel-header .brand-mark,
+  .travel-header.is-scrolled .brand-mark,
+  .travel-header .brand-mark img,
+  .travel-header.is-scrolled .brand-mark img {
+    width: 32px;
+    height: 32px;
+    max-height: 32px;
+  }
+}
+@media (max-width: 380px) {
+  .travel-header .partner-pill,
+  .travel-header.is-top .partner-pill,
+  .travel-header.is-scrolled .partner-pill {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+  .travel-header .language-button,
+  .travel-header.is-scrolled .language-button,
+  .travel-header .menu-trigger,
+  .travel-header.is-scrolled .menu-trigger {
+    padding: 0 8px;
+    font-size: 11px;
+  }
 }
 
 /* Below 1024px the inline links move into Menu +. From 1024px up they stay

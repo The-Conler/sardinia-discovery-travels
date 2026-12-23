@@ -5,7 +5,7 @@
 type Any = any;
 type MosaicRoot = HTMLElement & { mosaicRevealCleanup?: () => void };
 import { siteZoom } from "./siteZoom";
-import { lockMobileScrollTrigger, stablePinSpan } from "./scrollTriggerMobile";
+import { lockMobileScrollTrigger } from "./scrollTriggerMobile";
 
 export function mosaicRevealScroll(scope: Element | Document = document): () => void {
   const w = window as Any;
@@ -26,9 +26,33 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
     const lines = root.querySelectorAll<HTMLElement>("[data-mosaic-headline] .line");
     if (!camera || !featured) return () => {};
 
+    const phoneMq = window.matchMedia("(max-width: 768px)");
+    const syncMobileStage = () => {
+      if (!phoneMq.matches) {
+        root.style.height = "";
+        root.style.removeProperty("--mosaic-header");
+        camera.style.removeProperty("height");
+        return;
+      }
+      const header = document.querySelector<HTMLElement>(".travel-header");
+      if (header) {
+        root.style.setProperty("--mosaic-header", `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
+      }
+      // Keep the camera on the live visible viewport. iOS toolbars change dvh
+      // after first paint, and a frozen pixel height leaves a black band or
+      // clips the bottom row.
+      const viewH = Math.round(window.visualViewport?.height || window.innerHeight);
+      // GSAP pin writes an inline height. Replace it with the live viewport so
+      // a toolbar shrink cannot leave the old taller stage clipping the photos.
+      camera.style.setProperty("height", `${viewH}px`, "important");
+      const camH = Math.round(camera.getBoundingClientRect().height) || viewH;
+      if (camH > 0) root.style.height = `${camH * 2}px`;
+    };
+    syncMobileStage();
+
     const context = gsap.context(() => {
       const blur = getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim() || "blur(6px)";
-      const phone = window.matchMedia("(max-width: 767px)").matches;
+      const phone = phoneMq.matches;
       // The site wraps every page in ScrollSmoother, which transforms
       // #smooth-content, so native sticky can't hold the camera. Always hold it
       // with a ScrollTrigger pin over the same interval (section height gives the space).
@@ -38,10 +62,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
           trigger: root,
           start: "top top",
           // Screen-pixel heights so the pin length is right under the site zoom.
-          end: (() => {
-            const span = stablePinSpan(() => root.getBoundingClientRect().height - camera.getBoundingClientRect().height);
-            return () => `+=${span()}`;
-          })(),
+          end: () => `+=${Math.max(0, root.getBoundingClientRect().height - camera.getBoundingClientRect().height)}`,
           scrub: 0.6,
           invalidateOnRefresh: true,
           pin: camera,
@@ -69,8 +90,29 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
       );
     }, root);
 
+    let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    const onViewportChange = () => {
+      if (!phoneMq.matches) return;
+      syncMobileStage();
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        syncMobileStage();
+      }, 80);
+    };
+    window.visualViewport?.addEventListener("resize", onViewportChange);
+    window.addEventListener("resize", onViewportChange);
+    window.addEventListener("orientationchange", onViewportChange);
+
     const cleanup = () => {
+      clearTimeout(refreshTimer);
+      window.visualViewport?.removeEventListener("resize", onViewportChange);
+      window.removeEventListener("resize", onViewportChange);
+      window.removeEventListener("orientationchange", onViewportChange);
       context.revert();
+      root.style.height = "";
+      root.style.removeProperty("--mosaic-header");
+      camera.style.removeProperty("height");
       if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
     };
     root.mosaicRevealCleanup = cleanup;

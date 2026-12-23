@@ -61,6 +61,8 @@ const rating = stars => `<span class="stars" role="img" aria-label="${stars} out
 function reviewLang() {
   const query = new URLSearchParams(location.search).get("lang");
   if (query === "it" || query === "en") return query;
+  const docLang = document.documentElement.lang;
+  if (docLang === "it" || docLang === "en") return docLang;
   try {
     const stored = localStorage.getItem("sdt-site-lang");
     if (stored === "it" || stored === "en") return stored;
@@ -70,8 +72,23 @@ function reviewLang() {
 
 class GoogleReviews extends HTMLElement {
   connectedCallback() {
-    if (this.shadowRoot) return;
-    const root = this.attachShadow({ mode: 'open' });
+    if (this.shadowRoot) {
+      this.renderReviews();
+      return;
+    }
+    this.attachShadow({ mode: "open" });
+    this.renderReviews();
+    this._onLang = () => this.renderReviews();
+    window.addEventListener("sdt-lang", this._onLang);
+  }
+  disconnectedCallback() {
+    window.removeEventListener("sdt-lang", this._onLang);
+    this._unbindOutside?.();
+  }
+  renderReviews() {
+    const root = this.shadowRoot;
+    if (!root) return;
+    this._unbindOutside?.();
     const it = reviewLang() === "it";
     const readLabel = it ? "Leggi recensione" : "Read review";
     const closeLabel = it ? "Chiudi" : "Close";
@@ -79,17 +96,16 @@ class GoogleReviews extends HTMLElement {
       <link rel="stylesheet" href="${new URL('./reviews.css', import.meta.url)}">
       <section aria-labelledby="reviews-heading">
         <!-- Match the experiences section: uppercase eyebrow and large, tight heading. -->
-        <p class="reviews-eyebrow">Guest stories</p>
-        <h2 id="reviews-heading">Loved by those who believe<br> <span>adventure is mandatory.</span></h2>
+        <p class="reviews-eyebrow">${it ? "Storie degli ospiti" : "Guest stories"}</p>
+        <h2 id="reviews-heading">${it ? "Amato da chi crede che<br> <span>l'avventura sia obbligatoria.</span>" : "Loved by those who believe<br> <span>adventure is mandatory.</span>"}</h2>
         <div class="cards">${reviews.map(review => `
-          <a class="card" href="${escapeHTML(GOOGLE_REVIEWS_URL)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeHTML(review.name)}'s ${review.stars}-star Google review (opens in a new tab)">
+          <article class="card" aria-label="${escapeHTML(review.name)}">
             <figure>
               <img class="photo" src="${escapeHTML(review.photo)}" alt="" loading="lazy" width="800" height="1067">
               <!-- Default photo overlay and always-visible Google badge. -->
               <span class="badge">${googleG}</span>
               <figcaption class="quote">${rating(review.stars)}<p>${escapeHTML(review.shortQuote)}</p></figcaption>
               <button class="review-open" type="button">${readLabel}</button>
-              <!-- Whole-card links work with a single native tap; no touch interception. -->
               <div class="panel" tabindex="0" role="region" aria-label="Full review by ${escapeHTML(review.name)}">
                 <button class="review-close" type="button" aria-label="${closeLabel}">×</button>
                 <div class="reviewer">
@@ -98,28 +114,61 @@ class GoogleReviews extends HTMLElement {
                 </div>
                 ${rating(review.stars)}
                 <p class="full-text">${escapeHTML(review.fullText)}</p>
+                <button class="review-close-cta" type="button">${closeLabel}</button>
               </div>
             </figure>
-          </a>`).join('')}</div>
+          </article>`).join('')}</div>
       </section>`;
+    const closeAll = () => root.querySelectorAll(".card.is-open").forEach((card) => card.classList.remove("is-open"));
+    const phone = () => window.matchMedia("(max-width: 768px)").matches;
     root.querySelectorAll(".card").forEach((card) => {
       const open = card.querySelector(".review-open");
       const close = card.querySelector(".review-close");
-      open?.addEventListener("click", (event) => {
+      const closeCta = card.querySelector(".review-close-cta");
+      const openCard = (event) => {
+        if (!phone()) return;
         event.preventDefault();
         event.stopPropagation();
+        closeAll();
         card.classList.add("is-open");
-      });
-      close?.addEventListener("click", (event) => {
+      };
+      const closeCard = (event) => {
         event.preventDefault();
         event.stopPropagation();
         card.classList.remove("is-open");
-      });
-      card.addEventListener("click", (event) => {
-        if (!window.matchMedia("(max-width: 768px)").matches) return;
-        event.preventDefault();
-      });
+      };
+      // pointerup keeps the tap from being lost to the horizontal card scroller.
+      const bindTap = (el, handler) => {
+        if (!el) return;
+        let startX = 0;
+        let startY = 0;
+        let tracking = false;
+        el.addEventListener("pointerdown", (event) => {
+          tracking = true;
+          startX = event.clientX;
+          startY = event.clientY;
+        });
+        el.addEventListener("pointerup", (event) => {
+          if (!tracking) return;
+          tracking = false;
+          if (Math.hypot(event.clientX - startX, event.clientY - startY) > 12) return;
+          handler(event);
+        });
+        el.addEventListener("click", handler);
+      };
+      bindTap(open, openCard);
+      bindTap(close, closeCard);
+      bindTap(closeCta, closeCard);
     });
+    const onOutside = (event) => {
+      if (!phone()) return;
+      const openCard = root.querySelector(".card.is-open");
+      if (!openCard) return;
+      if (event.composedPath().includes(openCard)) return;
+      closeAll();
+    };
+    document.addEventListener("pointerdown", onOutside, true);
+    this._unbindOutside = () => document.removeEventListener("pointerdown", onOutside, true);
   }
 }
 if (!customElements.get('google-reviews')) customElements.define('google-reviews', GoogleReviews);

@@ -25,13 +25,14 @@
   padding: 0;
   background: var(--mosaic-bg);
 }
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   [data-mosaic-reveal] {
     --mosaic-gap: 6px;
-    --mosaic-header: calc(64px + env(safe-area-inset-top, 0px));
-    --mosaic-stage: calc(100 * var(--svh) - var(--mosaic-header) - 10px);
-    --mosaic-end-w: calc(52 * var(--cqw));
-    --mosaic-end-h: calc(42 * var(--svh));
+    --mosaic-inset: 8px;
+    --mosaic-header: calc(56px + env(safe-area-inset-top, 0px));
+    /* Live visible viewport. Frozen --svh/--ivh stay on the rest of the site. */
+    --mosaic-height: 200dvh;
+    height: 200dvh;
   }
 }
 [data-mosaic-reveal] .camera {
@@ -118,24 +119,65 @@
   letter-spacing: -0.01em;
   text-align: center;
 }
-@media (max-width: 767px) {
+@media (max-width: 768px) {
   [data-mosaic-reveal] .headline { font-size: 40px; }
 }
-@media (max-width: 767px) {
-  /* inset:0 is declared above, so the phone inset has to follow it. */
+@media (max-width: 768px) {
+  /* Stage fills the visible phone viewport. Padding clears the fixed header
+     and keeps an 8px inset so rounded photo corners stay on screen. */
+  [data-mosaic-reveal] .camera {
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: var(--mosaic-header) var(--mosaic-inset) var(--mosaic-inset);
+  }
   [data-mosaic-reveal] .collage {
-    top: var(--mosaic-header);
+    position: relative;
+    inset: auto;
+    top: auto;
+    right: auto;
     bottom: auto;
-    height: var(--mosaic-stage);
+    left: auto;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+    justify-content: stretch;
+    justify-items: stretch;
+  }
+  [data-mosaic-reveal] .row,
+  [data-mosaic-reveal] .row.outer,
+  [data-mosaic-reveal] .row:not(.outer) {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--mosaic-gap);
   }
   [data-mosaic-reveal] .row.outer {
-    height: calc((var(--mosaic-stage) - var(--mosaic-end-h)) / 2 - var(--mosaic-gap));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  [data-mosaic-reveal] .row:not(.outer) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  }
+  [data-mosaic-reveal] .tile,
+  [data-mosaic-reveal] .row.outer .tile,
+  [data-mosaic-reveal] .row:not(.outer) .tile:not(.featured),
+  [data-mosaic-reveal] .tile.featured {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
   }
   [data-mosaic-reveal] .stock-label { display: none; }
   [data-mosaic-reveal] .headline {
     top: var(--mosaic-header);
-    height: var(--mosaic-stage);
-    bottom: auto;
+    right: var(--mosaic-inset);
+    bottom: var(--mosaic-inset);
+    left: var(--mosaic-inset);
+    height: auto;
     padding: 0 18px;
     font-size: 32px;
   }
