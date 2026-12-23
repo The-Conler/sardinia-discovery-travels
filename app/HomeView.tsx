@@ -1281,7 +1281,7 @@ export function HomeView() {
 
           <GoogleReviews />
 
-          <MosaicReveal />
+          <MosaicReveal headline={selectedLanguage.code === "it" ? ["Un posto per", "rallentare."] : ["Somewhere to", "slow down."]} />
 
         </main>
         <SiteFooter />

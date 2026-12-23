@@ -108,8 +108,9 @@
   [data-footer-2] .callout h2 { max-width: 28em; font-size: 42px; line-height: 1.12; }
 }
 @media (width <= 767px) {
-  [data-footer-2] .callout { padding-left: 20px; padding-right: 64px; }
-  [data-footer-2] .callout h2 { max-width: 100%; font-size: 17px; line-height: 1.28; }
+  /* Equal side inset keeps the headline and button on the viewport centre and clear of the social dock. */
+  [data-footer-2] .callout { padding-left: 64px; padding-right: 64px; }
+  [data-footer-2] .callout h2 { max-width: 100%; font-size: 14px; line-height: 1.32; }
 }
 [data-footer-2] .cta {
   --size: 52px;

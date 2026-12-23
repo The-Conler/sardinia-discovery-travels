@@ -28,6 +28,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
 
     const context = gsap.context(() => {
       const blur = getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim() || "blur(6px)";
+      const phone = window.matchMedia("(max-width: 767px)").matches;
       // The site wraps every page in ScrollSmoother, which transforms
       // #smooth-content, so native sticky can't hold the camera. Always hold it
       // with a ScrollTrigger pin over the same interval (section height gives the space).
@@ -45,7 +46,8 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
           invalidateOnRefresh: true,
           pin: camera,
           pinSpacing: false,
-          anticipatePin: 1,
+          // Anticipating the pin jumps the collage on a phone.
+          anticipatePin: phone ? 0 : 1,
         },
       });
       // GPU-only shrink: the collage is laid out at its final size and starts

@@ -27,9 +27,11 @@
 }
 @media (max-width: 767px) {
   [data-mosaic-reveal] {
-    --mosaic-gap: 4px;
-    --mosaic-end-w: calc(72 * var(--cqw));
-    --mosaic-end-h: calc(58 * var(--svh));
+    --mosaic-gap: 6px;
+    --mosaic-header: calc(64px + env(safe-area-inset-top, 0px));
+    --mosaic-stage: calc(100 * var(--svh) - var(--mosaic-header) - 10px);
+    --mosaic-end-w: calc(52 * var(--cqw));
+    --mosaic-end-h: calc(42 * var(--svh));
   }
 }
 [data-mosaic-reveal] .camera {
@@ -118,6 +120,25 @@
 }
 @media (max-width: 767px) {
   [data-mosaic-reveal] .headline { font-size: 40px; }
+}
+@media (max-width: 767px) {
+  /* inset:0 is declared above, so the phone inset has to follow it. */
+  [data-mosaic-reveal] .collage {
+    top: var(--mosaic-header);
+    bottom: auto;
+    height: var(--mosaic-stage);
+  }
+  [data-mosaic-reveal] .row.outer {
+    height: calc((var(--mosaic-stage) - var(--mosaic-end-h)) / 2 - var(--mosaic-gap));
+  }
+  [data-mosaic-reveal] .stock-label { display: none; }
+  [data-mosaic-reveal] .headline {
+    top: var(--mosaic-header);
+    height: var(--mosaic-stage);
+    bottom: auto;
+    padding: 0 18px;
+    font-size: 32px;
+  }
 }
 [data-mosaic-reveal] .headline .line {
   display: block;
