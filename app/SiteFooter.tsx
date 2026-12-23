@@ -28,7 +28,7 @@ export function SiteFooter() {
   const plan = it ? "Pianifica il viaggio" : "Plan your trip";
   const line = it
     ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
-    : <>Tailor-made Sardinia<br />journeys, private discoveries, and island moments<br />shaped around your rhythm.</>;
+    : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.";
   const explore = [
     { href: "/", label: it ? "Esplora" : "Explore" },
     { href: "/#experiences", label: it ? "Esperienze" : "Experiences" },
@@ -210,7 +210,7 @@ export function SiteFooter() {
       <div className="stage" data-footer-stage>
         <section className="scene" data-footer-scene aria-label={plan}>
           <div className="film" data-footer-film>
-            <img src={FILM} alt="" loading="lazy" decoding="async" />
+            <img src={FILM} alt="" decoding="async" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="fade" aria-hidden="true" />

@@ -82,7 +82,7 @@ body:has(.pk-page) main { position: relative; }
 @media (min-width: 1024px) {
   .pk-page .north-steps-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto auto auto auto;
     height: auto;
   }
@@ -112,12 +112,12 @@ body:has(.pk-page) main { position: relative; }
   .pk-page .north-step-body { margin-top: calc(8 * var(--pu)); }
   .pk-page .north-step-text { margin-bottom: calc(8 * var(--pu)); }
   .pk-page .north-step-checks { margin: calc(8 * var(--pu)) 0; padding: calc(6 * var(--pu)) 0; }
-  .pk-page .north-step-bridge { align-self: stretch; width: calc(20 * var(--pu)); }
-  .pk-page .north-step-neck { --r: calc(10 * var(--pu)); }
+  .pk-page .north-steps-row { column-gap: calc(18 * var(--pu)); }
+  .pk-page .north-step-bridge { display: none; }
 }
 @media (max-width: 1023.98px) {
-  .pk-page .north-step-bridge { align-self: stretch; height: 20px; }
-  .pk-page .north-step-neck { --r: 10px; }
+  .pk-page .north-steps-row { gap: 16px; }
+  .pk-page .north-step-bridge { display: none; }
 }
 .pk-page .north-step-mock:empty { display: block; }
 .pk-page .north-step-text,
@@ -1906,21 +1906,23 @@ body:has(.pk-detail) { background: #161412; }
 .pk-drawer .nsp-timeline li::before { display: none; }
 .pk-drawer .nsp-timeline .dot { position: relative; }
 .pk-drawer .nsp-timeline .t { white-space: nowrap; }
+.pk-drawer .nsp-timeline li:not(:first-child) .dot::before,
 .pk-drawer .nsp-timeline li:not(:last-child) .dot::after {
   content: "";
   position: absolute;
   left: 50%;
   width: 1px;
-  background: rgba(255, 255, 255, 0.14);
+  background: #11b6bb;
+  transform: translateX(-50%);
 }
 @media (min-width: 1024px) {
   .pk-drawer .nsp-timeline li { grid-template-columns: max-content calc(1.1 * var(--vw)) minmax(0, 1fr); }
-  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: calc(1.05 * var(--vw)); bottom: calc(-0.85 * var(--vw)); }
+  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: calc(0.28 * var(--vw)); bottom: calc(-1.2 * var(--vw)); }
 }
 @media (max-width: 1023.98px) {
   .pk-drawer { left: 0; right: 0; width: 100%; }
   .pk-drawer .nsp-timeline li { grid-template-columns: max-content 18px minmax(0, 1fr); }
-  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: 16px; bottom: -14px; }
+  .pk-drawer .nsp-timeline li:not(:last-child) .dot::after { top: 4.5px; bottom: -24px; }
 }
 
 /* Package detail. The opening fills the first screen. --pu is one visual pixel. */
@@ -2128,7 +2130,7 @@ body:has(.pk-detail) { background: #161412; }
    same colour as the cards above, and the photo is already there, so the
    two sections meet without a grey gap. */
 body:has(.pk-page) [data-footer-2] .scene {
-  background: #161412;
+  background: transparent;
 }
 body:has(.pk-page) [data-footer-2] .fade {
   background: #161412;
@@ -2242,17 +2244,6 @@ body:has(.pk-page) [data-footer-2] .film {
 body:has(.pkd) .pk-nsp-page { padding-bottom: 20px; }
 body:has(.pkd) [data-footer-2] { margin-top: 0; }
 body:has(.pkd) [data-footer-2] .film { opacity: 1; }
-body:has(.pkd) [data-footer-2] .scene::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: min(46vh, 320px);
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(180deg, #161412 0%, rgba(22, 20, 18, 0.78) 34%, rgba(22, 20, 18, 0) 100%);
-}
 .pkd-panel h2 {
   margin: 0;
   max-width: 16em;
@@ -2381,14 +2372,43 @@ body:has(.pkd) [data-footer-2] .scene::after {
 .pkd-board .pkd-days .acc-in { overflow: hidden; }
 .pkd-board .pkd-days > li.acc.is-open .acc-a { grid-template-rows: 1fr; }
 .pkd-board .pkd-days > li.acc.is-open .acc-body { opacity: 1; filter: blur(0); }
-.pkd-board .pkd-days::before {
-  top: calc(24 * var(--pu));
-  bottom: calc(24 * var(--pu));
-  left: calc(140 * var(--pu));
+.pkd-board .pkd-days { overflow: visible; }
+.pkd-board .pkd-days::before { content: none; }
+.pkd-board .pkd-days > li { overflow: visible; }
+.pkd-board .pkd-dot {
+  align-self: stretch;
+  height: auto;
+  background: transparent;
+  box-shadow: none;
+}
+.pkd-board .pkd-dot::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 1;
+  width: calc(10 * var(--pu));
+  height: calc(10 * var(--pu));
+  border-radius: 50%;
+  background: #11b6bb;
+  box-shadow: 0 0 0 calc(4 * var(--pu)) rgba(17, 182, 187, 0.28), 0 0 calc(12 * var(--pu)) rgba(17, 182, 187, 0.55);
+  transform: translateX(-50%);
+}
+.pkd-board .pkd-days > li:not(:last-child) .pkd-dot::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(5 * var(--pu));
+  bottom: calc(-28 * var(--pu));
+  width: 1px;
+  background: #11b6bb;
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 .pkd-board .pkd-daymark span { font-size: calc(13 * var(--pu)); }
 .pkd-board .pkd-daymark small { font-size: calc(13 * var(--pu)); white-space: nowrap; }
-.pkd-board .pkd-dot { width: calc(10 * var(--pu)); height: calc(10 * var(--pu)); margin-top: calc(5 * var(--pu)); }
+.pkd-board .pkd-dot { width: calc(10 * var(--pu)); height: auto; margin-top: calc(5 * var(--pu)); }
 .pkd-board .pkd-daycopy strong,
 .pkd-board .pkd-daytoggle strong {
   margin: 0;

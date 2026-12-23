@@ -34,7 +34,7 @@
   [data-footer-2] { --panel-padding: 28px; --section-gutter: 32px; --section-title-size: 36px; --section-small-title-size: 22px; --detail-size: 18px; }
 }
 @media (width <= 767px) {
-  [data-footer-2] { --panel-margin: 12px; --panel-padding: 20px; --section-gutter: 20px; --section-title-size: 32px; }
+  [data-footer-2] { --panel-margin: 12px; --panel-padding: 20px; --section-gutter: 28px; --section-title-size: 26px; }
 }
 [data-footer-2] .stage { position: relative; display: flex; flex-direction: column; color: #fff; }
 [data-footer-2] .scene {
@@ -63,11 +63,23 @@
 [data-footer-2] .film img { width: 100%; height: 100%; object-fit: cover; }
 [data-footer-2] .shade,
 [data-footer-2] .dim { background: #000; pointer-events: none; }
+[data-footer-2] .shade { opacity: .25; }
 [data-footer-2] .fade {
   height: 0;
   bottom: auto;
   background: transparent;
   pointer-events: none;
+}
+[data-footer-2] .scene::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: min(42vh, 280px);
+  pointer-events: none;
+  background: linear-gradient(180deg, #161412 0%, rgba(22, 20, 18, 0.72) 38%, rgba(22, 20, 18, 0) 100%);
 }
 [data-footer-2] .dim { z-index: 2; opacity: 0; }
 [data-footer-2] .callout {
@@ -83,14 +95,21 @@
   text-align: center;
 }
 [data-footer-2] .callout h2 {
-  max-width: 100%;
+  max-width: 22em;
   margin: 0;
   font-size: min(var(--section-title-size), 48px);
   font-weight: 520;
-  line-height: var(--section-title-line-height);
+  line-height: 1.12;
   letter-spacing: 0;
   text-wrap: wrap;
   transition: color var(--lit-duration) var(--ease-out-quad);
+}
+@media (min-width: 768px) {
+  [data-footer-2] .callout h2 { max-width: 28em; font-size: 42px; line-height: 1.12; }
+}
+@media (width <= 767px) {
+  [data-footer-2] .callout { padding-left: 20px; padding-right: 64px; }
+  [data-footer-2] .callout h2 { max-width: 100%; font-size: 17px; line-height: 1.28; }
 }
 [data-footer-2] .cta {
   --size: 52px;
@@ -282,5 +301,5 @@
 @media (max-width: 768px), (pointer: coarse) {
   /* One cover photo on the footer, including the space under the links and any bar padding. */
   [data-footer-2] .scene { background: transparent; }
-  [data-footer-2] .film { visibility: hidden; }
+  [data-footer-2] .film { visibility: visible; }
 }

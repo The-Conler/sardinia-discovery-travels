@@ -251,7 +251,7 @@
     position: relative;
     z-index: 0;
     isolation: isolate;
-    overflow: hidden;
+    overflow: visible;
     margin: 18px 14px 0;
     padding: 0;
     list-style: none;
@@ -276,9 +276,23 @@
 
   .pkd-phone-daydot {
     position: relative;
+    z-index: 1;
+    align-self: stretch;
+    width: 10px;
+    height: auto;
+    margin-top: 18px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pkd-phone-daydot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
     width: 10px;
     height: 10px;
-    margin-top: 18px;
     border-radius: 50%;
     background: #11b6bb;
     box-shadow: 0 0 0 4px rgba(17, 182, 187, 0.28), 0 0 12px rgba(17, 182, 187, 0.55);
@@ -287,12 +301,14 @@
   .pkd-phone-days li:not(:last-child) .pkd-phone-daydot::after {
     content: "";
     position: absolute;
+    z-index: 0;
     left: 50%;
-    top: 14px;
-    bottom: -28px;
+    top: 5px;
+    bottom: -33px;
     width: 1px;
-    background: rgba(248, 244, 238, 0.18);
+    background: #11b6bb;
     transform: translateX(-50%);
+    pointer-events: none;
   }
 
   .pkd-phone-day {
