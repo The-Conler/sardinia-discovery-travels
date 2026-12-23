@@ -8,9 +8,11 @@ import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
+import { DesktopMenu } from "./DesktopMenu";
 import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
 import { syncHeaderChrome } from "./headerChrome";
 import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
+import { ThemeToggle } from "./ThemeToggle";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -303,6 +305,7 @@ export function SiteHeader() {
             <a className="partner-pill" href="/plan-your-trip">
               <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
             </a>
+            <ThemeToggle lang={selectedLanguage.code} />
             <div
               ref={languageMenu.ref}
               className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
@@ -512,83 +515,10 @@ export function SiteHeader() {
               onClose={closeSiteMenu}
               onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
             />
-            <div className="site-menu-legacy">
-            <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-            {([
-              {
-                kicker: selectedLanguage.code === "it" ? "Esperienze" : "Experiences",
-                items: experienceItems.map((item) => ({
-                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                  href: item.href ?? (item.title === "off road" ? "/off-road" : "/escursioni"),
-                })),
-              },
-              {
-                kicker: selectedLanguage.code === "it" ? "Servizi" : "Services",
-                items: serviceItems.map((item) => ({
-                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                  href: item.href,
-                })),
-              },
-              {
-                kicker: selectedLanguage.code === "it" ? "Esplora" : "Explore",
-                items: exploreItems.map((item) => ({
-                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                  href: item.href,
-                })),
-              },
-              {
-                kicker: selectedLanguage.code === "it" ? "Destinazioni" : "Destinations",
-                items: destinationItems.map((item) => ({
-                  label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                  href: destinationHref(item.title),
-                })),
-              },
-              {
-                kicker: selectedLanguage.code === "it" ? "Pagine" : "Pages",
-                items: [
-                  { label: "Home", href: "/" },
-                  { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
-                  { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
-                  { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
-                  { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                ],
-              },
-            ] as const).map((group) => (
-              <div className="site-menu-group" key={group.kicker}>
-                <p className="site-menu-kicker">{group.kicker}</p>
-                <nav className="site-menu-sublinks" aria-label={group.kicker}>
-                  {group.items.map((item) => (
-                    <a
-                      href={item.href}
-                      key={item.href + item.label}
-                      onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-            ))}
-
-            <div className="site-menu-divider" aria-hidden="true" />
-
-            <div className="site-menu-social">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Instagram</span></span>
-                </a>
-              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Facebook</span></span>
-                </a>
-            </div>
-
-            <div className="site-menu-copy">
-              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
-              <p className="site-menu-sub">
-                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
-              </p>
-            </div>
-            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
-            </div>
+            <DesktopMenu
+              lang={selectedLanguage.code}
+              onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+            />
           </div>
 
           <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>

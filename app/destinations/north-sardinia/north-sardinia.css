@@ -270,7 +270,7 @@
    The layer is capped at the section height (min(..., 100%)), so the fade
    always finishes inside the section instead of being cut by its bottom. */
 .north-hero-bg picture{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 28%,rgba(0,0,0,.9) 40%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.5) 63%,rgba(0,0,0,.3) 73%,rgba(0,0,0,.15) 82%,rgba(0,0,0,.05) 91%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 28%,rgba(0,0,0,.9) 40%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.5) 63%,rgba(0,0,0,.3) 73%,rgba(0,0,0,.15) 82%,rgba(0,0,0,.05) 91%,transparent 100%)}
-.north-hero-bg img{object-fit:cover;object-position:50% 38%}
+.north-hero-bg img{object-fit:cover;object-position:50% 45%}
 /* Darken the left for the headline, then fade to the site dark (#1f1d1c)
    so the photo runs behind the first card row and the hero and cards read as one. */
 .north-hero-bg::after{content:"";position:absolute;inset:0;background:
@@ -1290,7 +1290,190 @@
   .dest-card.xp-card .xp-card-explore { height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
   .dest-card.xp-card .xp-card-basket { width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); }
   .dest-card.xp-card .xp-card-save { width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); }
-  .dest-card.xp-card .stock-label { top: calc(60 * var(--pu)); right: calc(16 * var(--pu)); }
+  .dest-card.xp-card .xp-card-badge svg,
+  .dest-card.xp-card .north-cat-icon { width: calc(15 * var(--pu)) !important; height: calc(15 * var(--pu)) !important; }
+  .dest-card.xp-card .xp-card-save svg,
+  .dest-card.xp-card .north-heart-icon { width: calc(20 * var(--pu)) !important; height: calc(20 * var(--pu)) !important; }
+  .dest-card.xp-card .xp-card-meta svg { width: calc(14 * var(--pu)) !important; height: calc(14 * var(--pu)) !important; }
+  .dest-card.xp-card .xp-card-basket svg { width: calc(18 * var(--pu)) !important; height: calc(18 * var(--pu)) !important; }
+  .dest-card.xp-card .stock-label {
+    top: calc(60 * var(--pu));
+    right: calc(16 * var(--pu));
+    padding: calc(5 * var(--pu)) calc(10 * var(--pu));
+    font-size: calc(12 * var(--pu));
+  }
   .dest-modal-dialog { width: min(1060px, 100%); }
 }
+
+/* Approved destination hero-fade. Photo stays clear under the header, then
+   melts into the page background with the shared multi-stop fade. */
+.north-page:has(.north-discovery--hero) { background: var(--theme-bg, #fafaf8); }
+.north-discovery--hero {
+  background: var(--theme-bg, #fafaf8);
+  padding-top: 0;
+  overflow: visible;
+}
+.north-hero-bg {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  height: min(72vh, 640px);
+  pointer-events: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.north-hero-bg picture {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.north-hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 46%;
+  background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 60%, transparent);
+}
+.north-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 58%;
+  background: linear-gradient(
+    rgba(250, 250, 248, 0) 0%,
+    rgba(250, 250, 248, 0.06) 18%,
+    rgba(250, 250, 248, 0.20) 34%,
+    rgba(250, 250, 248, 0.45) 50%,
+    rgba(250, 250, 248, 0.72) 66%,
+    rgba(250, 250, 248, 0.92) 82%,
+    #fafaf8 100%
+  );
+}
+html[data-theme="dark"] .north-hero-bg::after {
+  background: linear-gradient(
+    rgba(18, 19, 19, 0) 0%,
+    rgba(18, 19, 19, 0.06) 18%,
+    rgba(18, 19, 19, 0.20) 34%,
+    rgba(18, 19, 19, 0.45) 50%,
+    rgba(18, 19, 19, 0.72) 66%,
+    rgba(18, 19, 19, 0.92) 82%,
+    #121313 100%
+  );
+}
+.north-discovery--hero .north-discovery-content {
+  position: relative;
+  z-index: 1;
+  margin-top: -168px;
+  padding: 0 20px 48px;
+}
+.north-discovery--hero .north-split-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+.north-discovery--hero .dest-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0;
+  max-width: 720px;
+}
+.dest-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(250, 250, 248, 0.92);
+  color: #2f7f88;
+  border: 1px solid rgba(47, 127, 136, 0.25);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+html[data-theme="dark"] .dest-hero-badge {
+  background: rgba(47, 127, 136, 0.28);
+  color: #9fd3d8;
+  border-color: rgba(120, 190, 196, 0.35);
+}
+.north-discovery--hero .north-discovery-heading h1 {
+  color: #161819;
+  text-shadow: none;
+  font-size: clamp(36px, 6vw, 64px);
+}
+.north-discovery--hero .north-discovery-heading > p:last-of-type,
+.north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) {
+  color: #5e6466;
+  text-shadow: none;
+}
+html[data-theme="dark"] .north-discovery--hero .north-discovery-heading h1 { color: #ffffff; }
+html[data-theme="dark"] .north-discovery--hero .dest-hero-copy > p:not(.dest-hero-badge) { color: #b8bdbe; }
+.dest-hero-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+  color: #5e6466;
+  font-size: 14px;
+}
+html[data-theme="dark"] .dest-hero-meta { color: #b8bdbe; }
+.dest-hero-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.dest-hero-meta svg { width: 14px; height: 14px; stroke-width: 1.6; }
+.dest-hero-rule {
+  width: 1px;
+  height: 14px;
+  background: rgba(0, 0, 0, 0.12);
+}
+html[data-theme="dark"] .dest-hero-rule { background: rgba(255, 255, 255, 0.14); }
+.north-discovery--hero .dest-capsule {
+  display: grid;
+  grid-template-columns: repeat(var(--dest-tabs, 3), minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 560px);
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 24px;
+  overflow: visible;
+  background: #eeeeeb;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: none;
+}
+html[data-theme="dark"] .north-discovery--hero .dest-capsule {
+  background: #1e2020;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.north-discovery--hero .dest-capsule .north-category {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 10px;
+  color: #4a5052;
+  background: transparent;
+}
+html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category { color: #c9cdce; }
+.north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
+.north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
+  background: #2f7f88;
+  color: #fff;
+  box-shadow: none;
+}
+html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"],
+html[data-theme="dark"] .north-discovery--hero .dest-capsule .north-category[aria-pressed="true"]:hover {
+  background: #f4f2ec;
+  color: #161819;
+}
+@media (max-width: 640px) {
+  .north-hero-bg { height: min(62vh, 460px); }
+  .north-discovery--hero .north-discovery-content { margin-top: -132px; padding: 0 16px 36px; }
+  .north-discovery--hero .dest-capsule .north-category { font-size: 13px; padding: 0 6px; }
+}
+
 

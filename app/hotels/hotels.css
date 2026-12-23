@@ -411,26 +411,36 @@
 .ht-track.is-dragging .ht-card { pointer-events: none; }
 
 .ht-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: calc(520 * var(--hu));
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: calc(26 * var(--hu));
-  background: #2a2725;
   scroll-snap-align: start;
-  isolation: isolate;
 }
-.ht-card-img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ht-ease); -webkit-user-drag: none; }
-.ht-card-shade {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(20, 18, 17, 0.4) 0%, rgba(20, 18, 17, 0) 20%, rgba(20, 18, 17, 0.2) 34%, rgba(20, 18, 17, 0.84) 58%, rgba(20, 18, 17, 0.96) 100%);
+.ht-card.xp-card {
+  height: calc(540 * var(--hu));
+  min-height: calc(540 * var(--hu));
+  border-radius: calc(28 * var(--hu));
 }
-.ht-card-top { position: absolute; top: calc(16 * var(--hu)); left: calc(16 * var(--hu)); right: calc(16 * var(--hu)); display: flex; align-items: center; justify-content: flex-end; }
+.ht-card-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ht-ease); -webkit-user-drag: none; }
+.ht-card .xp-card-badge,
+.ht-card .xp-card-save,
+.ht-card .xp-card-body,
+.ht-card .xp-card-explore,
+.ht-card .xp-card-basket,
+.ht-card .xp-card-meta span {
+  /* Keep the shared card chrome in the hotels --hu scale. */
+}
+.ht-card.xp-card .xp-card-top { top: calc(16 * var(--hu)); left: calc(16 * var(--hu)); right: calc(16 * var(--hu)); }
+.ht-card.xp-card .xp-card-body { padding: calc(22 * var(--hu)); }
+.ht-card.xp-card h3 { font-size: calc(22 * var(--hu)); }
+.ht-card.xp-card .xp-card-desc { font-size: calc(13.5 * var(--hu)); }
+.ht-card.xp-card .xp-card-badge { font-size: calc(13 * var(--hu)); padding: calc(8 * var(--hu)) calc(13 * var(--hu)); }
+.ht-card.xp-card .xp-card-meta span { font-size: calc(12.5 * var(--hu)); padding: calc(7 * var(--hu)) calc(11 * var(--hu)); }
+.ht-card.xp-card .xp-card-explore { height: calc(48 * var(--hu)); font-size: calc(15 * var(--hu)); }
+.ht-card.xp-card .xp-card-basket { width: calc(48 * var(--hu)); height: calc(48 * var(--hu)); }
+.ht-card.xp-card .xp-card-save { width: calc(36 * var(--hu)); height: calc(36 * var(--hu)); }
+.ht-card.xp-card .xp-card-meta svg,
+.ht-card.xp-card .xp-card-badge svg { width: calc(14 * var(--hu)) !important; height: calc(14 * var(--hu)) !important; }
+.ht-card.xp-card .xp-card-save svg { width: calc(20 * var(--hu)) !important; height: calc(20 * var(--hu)) !important; }
+.ht-card.xp-card .xp-card-basket svg { width: calc(18 * var(--hu)) !important; height: calc(18 * var(--hu)) !important; }
+.ht-card-top { justify-content: space-between; }
 .ht-heart {
   display: grid;
   place-items: center;
@@ -731,7 +741,7 @@
   .ht-guests { left: 0; right: 0; width: auto; }
   .ht-areas { grid-auto-columns: 74%; }
   .ht-track { grid-auto-columns: 84%; gap: 12px; }
-  .ht-card { min-height: 500px; }
+  .ht-card.xp-card { height: 520px; min-height: 520px; }
   .ht-form { padding: 20px 16px; border-radius: 22px; }
   .ht-form .ct-row { grid-template-columns: minmax(0, 1fr); }
   .ht-request { padding-bottom: 80px; }

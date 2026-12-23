@@ -1,0 +1,2 @@
+/* Runs in <head> before first paint so the stored theme is on <html> immediately. */
+export const THEME_HEAD_SCRIPT = `(function(){try{var t=localStorage.getItem("sdt-theme");if(t!=="dark"&&t!=="light")t="light";var r=document.documentElement;r.setAttribute("data-theme",t);r.style.colorScheme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",t==="dark"?"#121313":"#FAFAF8");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();`;

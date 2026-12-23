@@ -59,7 +59,25 @@ function daysUntil(iso: string) {
 
 function formatWhen(iso: string, lang: "en" | "it") {
   const [year, month, day] = iso.split("-").map(Number);
-  return new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(year, month - 1, day));
+  return new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" }).format(new Date(year, month - 1, day)).replace(/\./g, "");
+}
+
+function BagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
+function BagCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
 }
 
 function Mini({ kind }: { kind: "pin" | "calendar" | "clock" }) {
@@ -83,14 +101,6 @@ function Mini({ kind }: { kind: "pin" | "calendar" | "clock" }) {
           <path d="M12 8v4.5l2.8 1.8" />
         </>
       ) : null}
-    </svg>
-  );
-}
-
-function Arrow() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
     </svg>
   );
 }
@@ -125,7 +135,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
       <div className="nsp-foot">
         <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
         <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
-          {inBasket ? "✓" : "+"}
+          {inBasket ? <BagCheck /> : <BagIcon />}
         </button>
       </div>
     </aside>
@@ -260,46 +270,38 @@ export function EventsView() {
               const sample = ILLUSTRATIVE[event.id];
               const days = sample ? daysUntil(sample.on) : null;
               const countdown = days !== null && days >= 0 ? (lang === "it" ? `${days} giorni` : days === 1 ? "1 day" : `${days} days`) : null;
+              const when = sample ? formatWhen(sample.on, lang) : copy.month;
               const basketId = `event:${event.id}`;
               const savedBasket = inBasket.has(basketId);
+              const src = event.image || eventStock(event.id);
               return (
-                <article className="ev-card" key={event.id}>
-                  <button type="button" className="ev-card-open" onClick={() => setOpenId(event.id)} aria-label={copy.name}>
-                    <span className="ev-card-photo">
-                      {event.image || eventStock(event.id) ? <img src={event.image || eventStock(event.id) || ""} alt="" /> : null}
-                      {isStockPhoto(event.image || eventStock(event.id)) ? <StockLabel /> : null}
-                    </span>
-                    <span className="ev-card-body">
-                      <span className="ev-card-pill">{categoryOf(event, lang)}</span>
-                      <strong>{copy.name}</strong>
-                      <span className="ev-card-line">{sample ? sample[lang] : lead(copy.description)}</span>
-                      <span className={`ev-card-when${countdown ? "" : " is-single"}`}>
-                        <span>
-                          <Mini kind="calendar" />
-                          <span>
-                            <small>{t.dateLabel}</small>
-                            <b>{sample ? formatWhen(sample.on, lang) : copy.month}</b>
-                          </span>
-                        </span>
-                        {countdown ? (
-                          <span>
-                            <Mini kind="clock" />
-                            <span>
-                              <small>{t.startsIn}</small>
-                              <b>{countdown}</b>
-                            </span>
-                          </span>
-                        ) : null}
-                      </span>
-                      <span className="ev-card-foot">
-                        <span className="ev-card-place"><Mini kind="pin" /> {copy.place}</span>
-                        <span className="ev-card-go" aria-hidden="true"><Arrow /></span>
-                      </span>
-                    </span>
-                  </button>
-                  <button type="button" className={`xp-card-basket ev-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
-                    {savedBasket ? "✓" : "+"}
-                  </button>
+                <article className="ev-card xp-card" key={event.id}>
+                  <button type="button" className="ev-card-open xp-card-open" onClick={() => setOpenId(event.id)} aria-label={copy.name} />
+                  <div className="ev-card-photo xp-card-photo">
+                    {src ? <img src={src} alt="" /> : null}
+                    {isStockPhoto(src) ? <StockLabel /> : null}
+                  </div>
+                  <div className="xp-card-blur" aria-hidden="true" />
+                  <div className="xp-card-shade" aria-hidden="true" />
+                  <div className="xp-card-top">
+                    <span className="xp-card-badge">{categoryOf(event, lang)}</span>
+                  </div>
+                  <div className="xp-card-body">
+                    <h2>{copy.name}</h2>
+                    <p className="xp-card-desc">{sample ? sample[lang] : lead(copy.description)}</p>
+                    <div className="xp-card-meta">
+                      <span><Mini kind="calendar" />{countdown ? `${when} · ${countdown}` : when}</span>
+                      <span><Mini kind="pin" />{copy.place}</span>
+                    </div>
+                    <div className="xp-card-cta">
+                      <button type="button" className="xp-card-explore" onClick={() => setOpenId(event.id)}>
+                        {it ? "Scopri l'evento" : "Explore event"}
+                      </button>
+                      <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
+                        {savedBasket ? <BagCheck /> : <BagIcon />}
+                      </button>
+                    </div>
+                  </div>
                 </article>
               );
             })}

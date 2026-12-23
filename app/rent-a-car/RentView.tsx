@@ -3,10 +3,29 @@
 import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
 import { CARS, GROUPS, type Car, type CarGroup } from "./cars";
 
+function BagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </svg>
+  );
+}
+
+function BagCheck() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
 const FAV_KEY = "sdt-experience-favourites";
-const SAVE_KEY = "sdt-rent-saved";
 
 function writeIds(key: string, ids: string[]) {
   try { window.localStorage.setItem(key, JSON.stringify(ids)); } catch { /* ignore quota */ }
@@ -79,14 +98,6 @@ function HeartIcon() {
   );
 }
 
-function BookmarkIcon() {
-  return (
-    <Icon>
-      <path d="M6 4h12v17l-6-4-6 4z" />
-    </Icon>
-  );
-}
-
 function shortGear(car: Car, it: boolean) {
   const raw = (it ? car.transmissionIt : car.transmission).toLowerCase();
   if (raw.includes("auto")) return it ? "Automatico" : "Automatic";
@@ -94,10 +105,13 @@ function shortGear(car: Car, it: boolean) {
 }
 
 export function RentView() {
-  const it = useSiteLang() === "it";
+  const lang = useSiteLang();
+  const it = lang === "it";
+  const basket = useBasket();
+  const tip = basketCopy(lang);
+  const inBasket = new Set(basket.map((line) => line.id));
   const [filter, setFilter] = useState<CarGroup | "all">("all");
   const favs = useStoredIds(FAV_KEY);
-  const saved = useStoredIds(SAVE_KEY);
   const groups = useMemo(
     () => GROUPS.filter((group) => filter === "all" || group.id === filter),
     [filter],
@@ -171,55 +185,44 @@ export function RentView() {
                   const name = it ? car.nameIt : car.name;
                   const favId = `car:${car.id}`;
                   const loved = favs.includes(favId);
-                  const marked = saved.includes(car.id);
+                  const basketId = `car:${car.id}`;
+                  const savedBasket = inBasket.has(basketId);
+                  const href = `/plan-your-trip?car=${encodeURIComponent(car.name)}`;
                   return (
-                    <article className="rc-card" key={car.id}>
-                      <div className="rc-photo">
-                        <img src={car.image} alt={name} decoding="async" />
+                    <article className="rc-card xp-card" key={car.id}>
+                      <a className="xp-card-open" href={href} aria-label={it ? `Richiedi ${name}` : `Request ${name}`} />
+                      <div className="rc-photo xp-card-photo">
+                        <img src={car.image} alt="" decoding="async" />
                       </div>
-                      <div className="rc-body">
-                        <div className="rc-top">
-                          <p className="rc-badge">
-                            <CarIcon />
-                            <span>{it ? car.bodyIt : car.body}</span>
-                          </p>
-                          <span className="rc-actions">
-                            <button
-                              type="button"
-                              className="rc-plain"
-                              aria-pressed={loved}
-                              aria-label={loved ? (it ? `Rimuovi ${name} dai preferiti` : `Remove ${name} from favourites`) : (it ? `Aggiungi ${name} ai preferiti` : `Save ${name}`)}
-                              onClick={() => toggle(FAV_KEY, favId, favs)}
-                            >
-                              <HeartIcon />
-                            </button>
-                            <button
-                              type="button"
-                              className="rc-plain"
-                              aria-pressed={marked}
-                              aria-label={marked ? (it ? `Rimuovi ${name} dai salvati` : `Remove ${name} from saved cars`) : (it ? `Salva ${name}` : `Save ${name} for later`)}
-                              onClick={() => toggle(SAVE_KEY, car.id, saved)}
-                            >
-                              <BookmarkIcon />
-                            </button>
-                          </span>
+                      <div className="xp-card-blur" aria-hidden="true" />
+                      <div className="xp-card-shade" aria-hidden="true" />
+                      <div className="xp-card-top">
+                        <span className="xp-card-badge"><CarIcon />{it ? car.bodyIt : car.body}</span>
+                        <span className="xp-card-actions">
+                          <button
+                            type="button"
+                            className={`xp-card-save${loved ? " is-on" : ""}`}
+                            aria-pressed={loved}
+                            aria-label={loved ? (it ? `Rimuovi ${name} dai preferiti` : `Remove ${name} from favourites`) : (it ? `Aggiungi ${name} ai preferiti` : `Save ${name}`)}
+                            onClick={() => toggle(FAV_KEY, favId, favs)}
+                          >
+                            <HeartIcon />
+                          </button>
+                        </span>
+                      </div>
+                      <div className="xp-card-body">
+                        <h2>{name}</h2>
+                        <p className="xp-card-desc">{it ? car.blurbIt : car.blurb}</p>
+                        <div className="xp-card-meta">
+                          <span><GearIcon />{shortGear(car, it)}</span>
+                          <span><PeopleIcon />{it ? car.passengersIt : car.passengers}</span>
                         </div>
-                        <h3>{name}</h3>
-                        <p className="rc-blurb">{it ? car.blurbIt : car.blurb}</p>
-                        <div className="rc-bar">
-                          <span>
-                            <GearIcon />
-                            {shortGear(car, it)}
-                          </span>
-                          <span>
-                            <PeopleIcon />
-                            {it ? car.passengersIt : car.passengers}
-                          </span>
+                        <div className="xp-card-cta">
+                          <a className="xp-card-explore" href={href}>{it ? "Richiedi questa auto" : "Request this car"}</a>
+                          <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
+                            {savedBasket ? <BagCheck /> : <BagIcon />}
+                          </button>
                         </div>
-                        <a className="rc-foot" href={`/plan-your-trip?car=${encodeURIComponent(car.name)}`}>
-                          <span>{it ? "Richiedi questa auto" : "Request this car"}</span>
-                          <span className="rc-go" aria-hidden="true">↗</span>
-                        </a>
                       </div>
                     </article>
                   );

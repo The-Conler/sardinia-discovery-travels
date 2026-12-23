@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./theme.css";
 import "./experience-card.css";
 import "./stock/stock.css";
 import "../public/accordion.css";
 import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
+import { THEME_HEAD_SCRIPT } from "./themeHead";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "./seo";
 import { BasketChrome } from "./basket/BasketChrome";
 import { FloatingActions } from "./FloatingActions";
@@ -56,10 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta name="theme-color" content="#1f1d1c" />
+        <meta name="theme-color" content="#FAFAF8" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: `(function(){function fit(){document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){if(!/viewport-fit\\s*=/.test(meta.content))meta.content+=", viewport-fit=cover";});}fit();document.addEventListener("DOMContentLoaded",fit);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();` }} />
         {/* Framed Page Transition: hold the first render until the page markup is parsed. */}
         <link rel="expect" href="#vt-wipe" {...{ blocking: "render" }} />

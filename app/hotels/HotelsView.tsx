@@ -398,45 +398,52 @@ export function HotelsView() {
             onDragStart={(e) => e.preventDefault()}
           >
             {visible.map((s) => (
-              <article className="ht-card" role="listitem" key={s.id} aria-label={s.name}>
-                <img className="ht-card-img" src={s.img} alt="" loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
-                <StockMark src={s.img} />
-                <div className="ht-card-shade" aria-hidden="true" />
-                <div className="ht-card-top">
+              <article className="ht-card xp-card" role="listitem" key={s.id} aria-label={s.name}>
+                <div className="xp-card-photo">
+                  <img className="ht-card-img" src={s.img} alt="" loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
+                  <StockMark src={s.img} />
+                </div>
+                <div className="xp-card-blur" aria-hidden="true" />
+                <div className="xp-card-shade" aria-hidden="true" />
+                <div className="ht-card-top xp-card-top">
+                  <span className="xp-card-badge">{typeOne(s.type)}</span>
                   <button
                     type="button"
-                    className={`ht-heart${saved.has(s.id) ? " is-on" : ""}`}
+                    className={`ht-heart xp-card-save${saved.has(s.id) ? " is-on" : ""}`}
                     aria-pressed={saved.has(s.id)}
                     aria-label={`Save ${s.name}`}
                     onClick={() => toggleSaved(s.id)}
                   >
                     <HIcon name="heart" size={18} />
                   </button>
-                  <button
-                    type="button"
-                    className={`xp-card-basket${inBasket.has(`hotel:${s.id}`) ? " is-on" : ""}`}
-                    aria-pressed={inBasket.has(`hotel:${s.id}`)}
-                    aria-label={inBasket.has(`hotel:${s.id}`) ? tip.addedTip : tip.addTip}
-                    onClick={() => toggleBasket(`hotel:${s.id}`)}
-                  >
-                    {inBasket.has(`hotel:${s.id}`) ? "✓" : "+"}
-                  </button>
                 </div>
-                <div className="ht-card-body">
+                <div className="ht-card-body xp-card-body">
                   <h3 className="ht-card-title">{s.name}</h3>
-                  <p className="ht-card-meta">
-                    <HIcon name="pin" size={16} />
-                    {typeOne(s.type)}, {s.area}
-                  </p>
-                  <p className="ht-card-text">{s.text}</p>
-                  <ul className="ht-amen" aria-label="Amenities">
-                    {s.amenities.map((a) => (
-                      <li key={a}>
-                        <HIcon name={a} size={16} />
-                        {AMENITY_LABEL[a]}
-                      </li>
+                  <p className="ht-card-text xp-card-desc">{s.text}</p>
+                  <div className="xp-card-meta">
+                    <span><HIcon name="pin" size={16} />{typeOne(s.type)}, {s.area}</span>
+                    {s.amenities.slice(0, 2).map((a) => (
+                      <span key={a}><HIcon name={a} size={16} />{AMENITY_LABEL[a]}</span>
                     ))}
-                  </ul>
+                  </div>
+                  <div className="xp-card-cta">
+                    <button type="button" className="xp-card-explore" onClick={() => scrollToEl(document.getElementById("request"))}>
+                      {lang === "it" ? "Richiedi soggiorno" : "Request stay"}
+                    </button>
+                    <button
+                      type="button"
+                      className={`xp-card-basket${inBasket.has(`hotel:${s.id}`) ? " is-on" : ""}`}
+                      aria-pressed={inBasket.has(`hotel:${s.id}`)}
+                      aria-label={inBasket.has(`hotel:${s.id}`) ? tip.addedTip : tip.addTip}
+                      onClick={() => toggleBasket(`hotel:${s.id}`)}
+                    >
+                      {inBasket.has(`hotel:${s.id}`) ? (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                      ) : (
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                      )}
+                    </button>
+                  </div>
                 </div>
               </article>
             ))}

@@ -13,12 +13,16 @@ import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
+import { DesktopMenu } from "./DesktopMenu";
 import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
 import { syncHeaderChrome } from "./headerChrome";
 import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
 import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
 import { packageStock } from "./stock/slots";
+import { toggleBasket, useBasket } from "./basket/store";
+import { basketCopy } from "./basket/copy";
+import { ThemeToggle } from "./ThemeToggle";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -167,6 +171,8 @@ export function HomeView() {
   const [activeExplore, setActiveExplore] = useState(0);
   const [activeDestination, setActiveDestination] = useState(0);
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  const basket = useBasket();
+  const basketIds = new Set(basket.map((line) => line.id));
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
   useEffect(() => {
@@ -664,6 +670,7 @@ export function HomeView() {
               <a className="partner-pill" href="/plan-your-trip">
                 <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
               </a>
+              <ThemeToggle lang={selectedLanguage.code} />
               <div
                 ref={languageMenu.ref}
                 className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
@@ -901,79 +908,10 @@ export function HomeView() {
                 onClose={closeSiteMenu}
                 onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
               />
-              <div className="site-menu-legacy">
-              <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-              {([
-                {
-                  kicker: selectedLanguage.code === "it" ? "Esperienze" : "Experiences",
-                  items: experienceItems.map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: item.href ?? (item.title === "off road" ? "/off-road" : "/escursioni"),
-                  })),
-                },
-                {
-                  kicker: selectedLanguage.code === "it" ? "Servizi" : "Services",
-                  items: serviceItems.map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: item.href,
-                  })),
-                },
-                {
-                  kicker: selectedLanguage.code === "it" ? "Esplora" : "Explore",
-                  items: exploreItems.map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: item.href,
-                  })),
-                },
-                {
-                  kicker: selectedLanguage.code === "it" ? "Destinazioni" : "Destinations",
-                  items: destinationItems.map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: destinationHref(item.title),
-                  })),
-                },
-                {
-                  kicker: selectedLanguage.code === "it" ? "Pagine" : "Pages",
-                  items: [
-                    { label: "Home", href: "/" },
-                    { label: selectedLanguage.code === "it" ? "Pacchetti" : "Packages", href: "/pacchetti" },
-                    { label: selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip", href: "/plan-your-trip" },
-                    { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
-                    { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                  ],
-                },
-              ] as const).map((group) => (
-                <div className="site-menu-group" key={group.kicker}>
-                  <p className="site-menu-kicker">{group.kicker}</p>
-                  <nav className="site-menu-sublinks" aria-label={group.kicker}>
-                    {group.items.map((item) => (
-                      <a href={item.href} key={item.href + item.label} onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}>
-                        {item.label}
-                      </a>
-                    ))}
-                  </nav>
-                </div>
-              ))}
-
-              <div className="site-menu-divider" aria-hidden="true" />
-
-              <div className="site-menu-social">
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Instagram</span></span>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Facebook</span></span>
-                </a>
-              </div>
-
-            <div className="site-menu-copy">
-              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
-              <p className="site-menu-sub">
-                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
-              </p>
-            </div>
-            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
-              </div>
+              <DesktopMenu
+                lang={selectedLanguage.code}
+                onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+              />
             </div>
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
@@ -1246,25 +1184,41 @@ export function HomeView() {
               const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
               const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
               const photo = pkg.images[0] || packageStock(pkg.slug) || "";
+              const basketId = `pkg:${pkg.slug}`;
+              const savedBasket = basketIds.has(basketId);
+              const tip = basketCopy(it ? "it" : "en");
               return (
-                <a className="home-package-card" href={href} key={pkg.slug}>
-                  <div className="home-package-photo">
+                <article className="home-package-card xp-card" key={pkg.slug}>
+                  <a className="xp-card-open" href={href} aria-label={copy.title} />
+                  <div className="xp-card-photo">
                     {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
-                    <span className="home-package-duration">{duration}</span>
                   </div>
-                  <div className="home-package-body">
-                    <div className="home-package-pills">
-                      <span>{duration}</span>
+                  <div className="xp-card-blur" aria-hidden="true" />
+                  <div className="xp-card-shade" aria-hidden="true" />
+                  <div className="xp-card-top">
+                    <span className="xp-card-badge">{duration}</span>
+                  </div>
+                  <div className="xp-card-body">
+                    <h2>{copy.title}</h2>
+                    <p className="xp-card-desc">{shortIntro(copy.intro)}</p>
+                    <div className="xp-card-meta">
                       <span>{zone ? (it ? zone.it : zone.en) : (it ? "Sardegna" : "Sardinia")}</span>
                       <span>{group ? (it ? "Piccolo gruppo" : "Small group") : (it ? "Su misura" : "Tailor-made")}</span>
                       {theme ? <span>{it ? theme.it : theme.en}</span> : null}
                     </div>
-                    <h3>{copy.title}</h3>
-                    <p>{shortIntro(copy.intro)}</p>
-                    <span className="home-package-link">{it ? "Scopri l'itinerario →" : "Explore itinerary →"}</span>
+                    <div className="xp-card-cta">
+                      <a className="xp-card-explore" href={href}>{it ? "Scopri l'itinerario" : "Explore itinerary"}</a>
+                      <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
+                        {savedBasket ? (
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </a>
+                </article>
               );
             })}
             <a className="home-packages-all" href={selectedLanguage.code === "it" ? "/pacchetti/" : "/packages/"}>

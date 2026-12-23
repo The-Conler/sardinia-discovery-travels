@@ -65,6 +65,8 @@
   left: auto;
   z-index: 4;
   max-width: calc(100% - 32px);
+  padding: 5px 10px;
+  font-size: 12px;
 }
 
 .xp-card-blur {
@@ -194,6 +196,15 @@
 .xp-card .plain[aria-pressed="true"] svg,
 .xp-card .or-bcard-heart.is-on svg {
   fill: #11b6bb;
+}
+
+.xp-card-save svg,
+.xp-card .dest-card-icon svg,
+.xp-card .plain svg,
+.xp-card .or-bcard-heart svg,
+.xp-card .north-heart-icon {
+  width: 20px !important;
+  height: 20px !important;
 }
 
 .xp-card-body,

@@ -72,12 +72,8 @@
     color: #1f1d1c;
   }
 
-  .pk-mobile-card {
+  .pk-mobile-card.xp-card {
     margin: 0 0 16px;
-    overflow: hidden;
-    border: 1px solid rgba(248, 244, 238, 0.10);
-    border-radius: 24px;
-    background: #2a2827;
   }
 
   .pk-mobile-photo {

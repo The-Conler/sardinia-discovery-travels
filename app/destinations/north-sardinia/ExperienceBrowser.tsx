@@ -498,7 +498,7 @@ export function ExperienceBrowser({ experiences, highlights, heading }: { experi
   return <div className="north-browser north-split" id="north-experiences">
     <div className="north-split-top">
       {heading}
-      <div className="north-categories dest-capsule" role="group" aria-label={lang === "it" ? "Categorie di esperienze" : "Experience categories"}>
+      <div className="north-categories dest-capsule" role="group" aria-label={lang === "it" ? "Categorie di esperienze" : "Experience categories"} style={{ ["--dest-tabs" as string]: String(experiences.length + 1) }}>
         <button type="button" className="north-category north-category-highlight" aria-pressed={isHighlights} onClick={() => pickCategory("Highlights")}>
           <span className="north-category-label"><span>{lang === "it" ? "In evidenza" : "Highlights"}</span></span>
         </button>

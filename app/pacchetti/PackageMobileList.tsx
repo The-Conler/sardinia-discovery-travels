@@ -65,7 +65,11 @@ function PackageBasket({ slug, title, it }: { slug: string; title: string; it: b
   const tip = basketCopy(it ? "it" : "en");
   return (
     <button type="button" className={`xp-card-basket${on ? " is-on" : ""}`} aria-pressed={on} aria-label={on ? `${tip.addedTip}: ${title}` : `${tip.addTip}: ${title}`} onClick={() => toggleBasket(id)}>
-      {on ? "✓" : "+"}
+      {on ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+      )}
     </button>
   );
 }
@@ -105,24 +109,28 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
           const photo = photoOf(pkg);
           const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
           return (
-            <article className="pk-mobile-card" key={pkg.slug}>
-              <div className="pk-mobile-photo">
+            <article className="pk-mobile-card xp-card" key={pkg.slug}>
+              <a className="xp-card-open" href={href} aria-label={copy.title} />
+              <div className="pk-mobile-photo xp-card-photo">
                 {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : null}
                 {photo && isStockPhoto(photo) ? <StockLabel /> : null}
-                <span className="pk-mobile-days"><Icon name="clock" />{durationLabel(pkg, lang)}</span>
-                {pkg.priceFrom != null ? <span className="pk-mobile-price">{priceLabel(pkg.priceFrom, lang)}</span> : null}
               </div>
-              <div className="pk-mobile-body">
+              <div className="xp-card-blur" aria-hidden="true" />
+              <div className="xp-card-shade" aria-hidden="true" />
+              <div className="xp-card-top">
+                <span className="xp-card-badge">{durationLabel(pkg, lang)}</span>
+                {pkg.priceFrom != null ? <span className="xp-card-badge">{priceLabel(pkg.priceFrom, lang)}</span> : null}
+              </div>
+              <div className="xp-card-body">
                 <h2>{copy.title}</h2>
-                <ul className="pk-mobile-tags">
+                <p className="xp-card-desc">{shortIntro(copy.intro)}</p>
+                <div className="xp-card-meta">
                   {tagsOf(pkg, lang).map((tag) => (
-                    <li key={tag.text}><Icon name={tag.icon} />{tag.text}</li>
+                    <span key={tag.text}><Icon name={tag.icon} />{tag.text}</span>
                   ))}
-                </ul>
-                <p>{shortIntro(copy.intro)}</p>
-                <span className="pk-mobile-rule" aria-hidden="true" />
-                <div className="pk-mobile-actions">
-                  <a className="pk-mobile-cta" href={href}>{it ? "Esplora l'itinerario →" : "Explore itinerary →"}</a>
+                </div>
+                <div className="xp-card-cta">
+                  <a className="xp-card-explore" href={href}>{it ? "Esplora l'itinerario" : "Explore itinerary"}</a>
                   <PackageBasket slug={pkg.slug} title={copy.title} it={it} />
                 </div>
               </div>

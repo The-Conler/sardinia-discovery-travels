@@ -85,6 +85,8 @@ for (const file of ["partner.html", "partner/index.html"]) {
   if (!fs.existsSync(target)) continue;
   let html = fs.readFileSync(target, "utf8");
   if (html.includes("sdt-site-lang")) continue;
+  const themeSync = `<script>(function(){try{var t=localStorage.getItem("sdt-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>`;
+  if (!html.includes("sdt-theme") && html.includes("<head>")) html = html.replace("<head>", `<head>${themeSync}`);
   html = html.includes("</body>") ? html.replace("</body>", `${langSync}</body>`) : html + langSync;
   fs.writeFileSync(target, html);
 }
