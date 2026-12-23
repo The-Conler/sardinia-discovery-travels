@@ -5043,9 +5043,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 }
 
 /* Boat tours — boat experiences story carousel (biograph style) */
-.boatfleets { --bf-h: min(640px, calc(72 * var(--vh))); --bf-w: min(calc(36 * var(--vw)), 520px); --bf-gap: 8px; background: #1f1d1c; color: #f8f4ee; padding: 88px 0 140px; overflow: hidden; }
-.boatfleets-label { margin: 0 0 22px; text-align: center; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: rgba(248,244,238,.65); }
-.boatfleets h2 { margin: 0 auto 80px; text-align: center; font-size: clamp(2.8rem, calc(5.6 * var(--vw)), 6rem); line-height: 1.02; font-weight: 500; letter-spacing: -.02em; color: #f8f4ee; }
+.boatfleets { --bf-h: min(640px, calc(72 * var(--vh))); --bf-w: min(calc(36 * var(--vw)), 520px); --bf-gap: 8px; background: var(--page-bg, #fafaf8); color: var(--theme-ink, #161819); padding: 88px 0 140px; overflow: hidden; }
+.boatfleets-label { margin: 0 0 22px; text-align: center; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #5e6466; }
+.boatfleets h2 { margin: 0 auto 80px; text-align: center; font-size: clamp(2.8rem, calc(5.6 * var(--vw)), 6rem); line-height: 1.02; font-weight: 500; letter-spacing: -.02em; color: #2f7f88; }
 .boatfleets h2 span { display: block; }
 .boatfleets-stage { position: relative; }
 .boatfleets-viewport { overflow: hidden; padding-left: max(calc(5 * var(--vw)), calc((calc(100 * var(--vw)) - 1400px) / 2)); outline: none; cursor: grab; touch-action: pan-y; user-select: none; }
@@ -5112,8 +5112,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleets-prev { left: calc(4 * var(--vw)); }
 .boatfleets-next:hover, .boatfleets-prev:hover { transform: translateY(-50%) scale(1.06); }
 .boatfleets-next[disabled], .boatfleets-prev[disabled] { opacity: 0; pointer-events: none; }
-.boatfleets-progress { margin: 56px auto 0; width: min(1400px, calc(90 * var(--vw))); height: 2px; background: rgba(248,244,238,.18); position: relative; }
-.boatfleets-progress i { position: absolute; left: 0; top: 0; bottom: 0; background: #f8f4ee; transition: width .8s cubic-bezier(.22,.8,.2,1); }
+.boatfleets-progress { margin: 56px auto 0; width: min(1400px, calc(90 * var(--vw))); height: 2px; background: rgba(0,0,0,.12); position: relative; }
+.boatfleets-progress i { position: absolute; left: 0; top: 0; bottom: 0; background: #2f7f88; transition: width .8s cubic-bezier(.22,.8,.2,1); }
 @media (max-width: 760px) {
   .boatfleets { --bf-w: calc(84 * var(--vw)); --bf-h: auto; padding: 220px 0 100px; }
   .boatfleets h2 { margin-bottom: 48px; }

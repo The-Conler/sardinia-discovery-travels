@@ -10,6 +10,7 @@ html:not([data-theme]) {
   --foreground: #161819;
   --muted: #5e6466;
   --theme-bg: #fafaf8;
+  --page-bg: #fafaf8;
   --theme-ink: #161819;
   --theme-muted: #5e6466;
   --theme-line: rgba(0, 0, 0, 0.12);
@@ -23,6 +24,7 @@ html[data-theme="dark"] {
   --foreground: #f4f2ec;
   --muted: #b8bdbe;
   --theme-bg: #121313;
+  --page-bg: #121313;
   --theme-ink: #ffffff;
   --theme-muted: #b8bdbe;
   --theme-line: rgba(255, 255, 255, 0.14);
@@ -231,6 +233,25 @@ html[data-theme="dark"] .hf-cta {
   background: rgba(18, 19, 19, 0.96);
   border-top-color: rgba(255, 255, 255, 0.12);
   color: #ffffff;
+}
+html[data-theme="dark"] .boatfleets {
+  background: var(--page-bg, #121313);
+  color: #ffffff;
+}
+html[data-theme="dark"] .boatfleets-label { color: #b8bdbe; }
+html[data-theme="dark"] .boatfleets h2 { color: #11b6bb; }
+html[data-theme="dark"] .boatfleets-progress { background: rgba(255, 255, 255, 0.16); }
+html[data-theme="dark"] .boatfleets-progress i { background: #11b6bb; }
+html[data-theme="light"] .boatfleets,
+html:not([data-theme]) .boatfleets {
+  background: var(--page-bg, #fafaf8);
+}
+html[data-theme="light"] .bc-catalogue,
+html:not([data-theme]) .bc-catalogue {
+  background: var(--page-bg, #fafaf8);
+}
+html[data-theme="dark"] .bc-catalogue {
+  background: var(--page-bg, #121313);
 }
 
 @media (max-width: 768px) {

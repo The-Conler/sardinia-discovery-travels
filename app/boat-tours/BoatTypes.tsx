@@ -206,7 +206,7 @@ export function BoatTypes() {
 
   return (
     <section className="boatfleets" aria-labelledby="boatfleets-title">
-      <p className="boatfleets-label">Boat experiences</p>
+      <p className="boatfleets-label">{it ? "Esperienze in barca" : "Boat experiences"}</p>
       <h2 id="boatfleets-title">{it ? "Cinque barche. Una costa." : "Five boats. One coastline."}</h2>
 
       <div className="boatfleets-stage">
