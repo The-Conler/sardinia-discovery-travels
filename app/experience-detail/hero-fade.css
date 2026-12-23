@@ -571,10 +571,26 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-light-side.is-next { right: 18px; }
 
 @media (max-width: 1023px) {
+  .hf {
+    padding-top: calc(52px + env(safe-area-inset-top, 0px));
+  }
   body:has(.hf) .travel-header,
   body:has(.hf) .travel-header.is-top,
   body:has(.hf) .travel-header.is-scrolled {
-    display: none;
+    background: #121313;
+  }
+  body:has(.hf) .travel-header::before {
+    background: #121313;
+    height: 100%;
+  }
+  html[data-theme="light"] body:has(.hf) .travel-header,
+  html[data-theme="light"] body:has(.hf) .travel-header.is-top,
+  html[data-theme="light"] body:has(.hf) .travel-header.is-scrolled {
+    background: #fafaf8;
+  }
+  html[data-theme="light"] body:has(.hf) .travel-header::before {
+    background: #fafaf8;
+    height: 100%;
   }
   .hf-hero {
     height: calc(46 * var(--svh));
@@ -585,7 +601,7 @@ body:has(.hf) [data-footer-2] .scene::after {
   .hf-hero-fade { height: 156px; }
   .hf-hero .stock-label { bottom: 78px; }
   .hf-bar {
-    top: calc(10px + env(safe-area-inset-top, 0px));
+    top: 10px;
     left: 12px;
     right: 12px;
   }
