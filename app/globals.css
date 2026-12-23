@@ -6185,20 +6185,91 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 
 .phone-menu { display: none; }
 @media (max-width: 1023px) {
-  .phone-menu { display: block; }
+  .site-menu-overlay.is-open { z-index: 80; }
+  .site-menu-backdrop {
+    background: rgba(16, 18, 19, 0.84);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+  }
+  .site-menu-panel {
+    top: 0;
+    right: 0;
+    left: 0;
+    width: 100%;
+    height: 100dvh;
+    padding: max(20px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 0;
+    background: rgba(16, 18, 19, 0.84);
+    background-image: none;
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
+    box-shadow: none;
+    -webkit-clip-path: none;
+    clip-path: none;
+  }
+  .site-menu-panel > .site-menu-close,
   .site-menu-legacy,
   .site-menu-panel > .site-menu-cta { display: none; }
-  .site-menu-panel {
-    background: #141311;
-    background-image: none;
+  .site-menu-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
   }
-  .site-menu-content { padding-top: 0; padding-right: 2px; }
-  .phone-menu-kicker {
-    margin: 0 0 22px;
-    color: rgba(246, 241, 234, 0.62);
-    font-size: 15px;
-    font-weight: 500;
+  .phone-menu {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    color: #fff;
   }
+  .phone-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .phone-menu-logo {
+    display: flex;
+    align-items: center;
+  }
+  .phone-menu-logo img {
+    display: block;
+    width: auto;
+    height: 56px;
+  }
+  .phone-menu-close {
+    position: static;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    margin: 0;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    font-size: 26px;
+    line-height: 1;
+    opacity: 1;
+    transform: none;
+  }
+  .phone-menu-scroll {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .phone-menu-group { overflow: hidden; }
   .phone-menu-title {
     display: flex;
     align-items: center;
@@ -6206,58 +6277,113 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     gap: 12px;
     width: 100%;
     margin: 0;
-    padding: 10px 0 12px;
+    padding: 17px 0;
     border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     background: transparent;
-    color: #f6f1ea;
-    font-family: var(--font-display-serif), Georgia, "Times New Roman", serif;
-    font-size: 34px;
-    font-weight: 450;
-    line-height: 1.05;
+    color: #fff;
+    font-family: var(--font-display-serif), "Playfair Display", Georgia, serif;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     text-align: left;
     text-decoration: none;
     cursor: pointer;
   }
-  a.phone-menu-title:first-of-type {
-    margin-bottom: 6px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  .phone-menu-mark {
+  .phone-menu-group.acc > .acc-q,
+  .phone-menu-group.acc.is-open > .acc-q { padding-bottom: 17px; }
+  .phone-menu-plus {
+    display: grid;
     flex: none;
-    color: rgba(246, 241, 234, 0.9);
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
-    font-size: 28px;
-    font-weight: 400;
-    line-height: 1;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    color: #fff;
   }
   .phone-menu-rows {
     display: grid;
-    gap: 10px;
-    padding: 4px 0 18px;
+    gap: 8px;
+    padding: 10px 0 14px;
   }
   .phone-menu-row {
     display: flex;
     align-items: center;
-    gap: 14px;
-    min-height: 64px;
-    padding: 8px 14px 8px 8px;
-    border-radius: 16px;
-    background: #2c2a28;
-    color: #f6f1ea;
-    font-size: 17px;
+    gap: 12px;
+    min-height: 52px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 16px;
     font-weight: 500;
     line-height: 1.2;
     text-decoration: none;
   }
   .phone-menu-row img {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     flex: none;
-    border-radius: 12px;
+    border-radius: 10px;
     object-fit: cover;
   }
+  .phone-menu-utility {
+    display: flex;
+    gap: 22px;
+    margin-top: 22px;
+    font-size: 13px;
+  }
+  .phone-menu-utility a {
+    color: rgba(255, 255, 255, 0.62);
+    text-decoration: none;
+  }
+  .phone-menu-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: auto;
+    padding-top: 16px;
+    background: linear-gradient(180deg, rgba(16, 18, 19, 0), rgba(16, 18, 19, 0.94) 36%);
+  }
+  .phone-menu-cta {
+    display: block;
+    width: 100%;
+    padding: 17px;
+    border-radius: 999px;
+    background: #fff;
+    color: #161819;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .phone-menu-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+  }
+  .phone-menu-meta p { margin: 0; min-width: 0; }
+  .phone-menu-meta a { color: inherit; text-decoration: none; }
+  .phone-menu-lang {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .phone-menu-lang button {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    opacity: 0.6;
+  }
+  .phone-menu-lang button.is-active { opacity: 1; }
 }
 
 /* Keep the right-edge social dock from covering search fields, + buttons, and card actions. */

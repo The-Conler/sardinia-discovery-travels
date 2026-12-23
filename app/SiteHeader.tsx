@@ -516,6 +516,7 @@ export function SiteHeader() {
           <div className="site-menu-content">
             <PhoneMenu
               lang={selectedLanguage.code === "it" ? "it" : "en"}
+              onClose={closeSiteMenu}
               onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
             />
             <div className="site-menu-legacy">

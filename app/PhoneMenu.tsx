@@ -2,6 +2,7 @@
 
 import { useState, type MouseEvent } from "react";
 import { menuThumb } from "./menuThumbs";
+import { writeSiteLang } from "./siteLang";
 
 type NavEvent = {
   preventDefault: () => void;
@@ -43,6 +44,8 @@ const DESTINATIONS: Row[] = [
   { en: "Islands", it: "Isole", href: "/destinations/islands", image: "/destinations/islands.webp" },
 ];
 
+const WHATSAPP_HREF = "https://wa.me/393000000000";
+
 function label(row: Row, it: boolean) {
   return it ? row.it : row.en;
 }
@@ -50,24 +53,23 @@ function label(row: Row, it: boolean) {
 export function PhoneMenu({
   lang,
   onNavigate,
+  onClose,
 }: {
   lang: "en" | "it";
   onNavigate: (event: NavEvent, href: string) => void;
+  onClose: () => void;
 }) {
   const it = lang === "it";
-  const [open, setOpen] = useState<Record<string, boolean>>({ experiences: true });
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const home = it ? "/?lang=it" : "/";
+  const packages = it ? "/pacchetti" : "/packages/";
+  const plan = it ? "/plan-your-trip?lang=it" : "/plan-your-trip";
   const partner = `/partner?lang=${it ? "it" : "en"}`;
-  const tail = [
-    { en: "About", it: "Chi siamo", href: "/about" },
-    { en: "Contact", it: "Contatti", href: "/contact" },
-    { en: "Partner", it: "Partner", href: partner },
-    { en: "Plan your trip", it: "Pianifica il viaggio", href: "/plan-your-trip" },
-  ];
   const groups = [
     { id: "experiences", en: "Experiences", it: "Esperienze", rows: EXPERIENCES },
     { id: "services", en: "Services", it: "Servizi", rows: SERVICES },
-    { id: "explore", en: "Explore", it: "Esplora", rows: EXPLORE },
     { id: "destinations", en: "Destinations", it: "Destinazioni", rows: DESTINATIONS },
+    { id: "explore", en: "Explore", it: "Esplora", rows: EXPLORE },
   ];
 
   const go = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => onNavigate(event, href);
@@ -83,7 +85,9 @@ export function PhoneMenu({
           onClick={() => setOpen((current) => ({ ...current, [group.id]: !current[group.id] }))}
         >
           <span>{it ? group.it : group.en}</span>
-          <i className="acc-icon is-plus" aria-hidden="true" />
+          <span className="phone-menu-plus" aria-hidden="true">
+            <i className="acc-icon is-plus" />
+          </span>
         </button>
         <div className="acc-a">
           <div className="acc-in">
@@ -103,18 +107,48 @@ export function PhoneMenu({
 
   return (
     <div className="phone-menu">
-      <p className="phone-menu-kicker">{it ? "Navigazione" : "Navigation"}</p>
-      <a className="phone-menu-title" href="/" onClick={go("/")}>Home</a>
-      {section(groups[0])}
-      {section(groups[1])}
-      <a className="phone-menu-title" href="/pacchetti" onClick={go("/pacchetti")}>{it ? "Pacchetti" : "Packages"}</a>
-      {section(groups[2])}
-      {section(groups[3])}
-      {tail.map((item) => (
-        <a className="phone-menu-title" href={item.href} key={item.href} onClick={go(item.href)}>
-          {it ? item.it : item.en}
+      <div className="phone-menu-top">
+        <a className="phone-menu-logo" href={home} onClick={go(home)} aria-label="Sardinia Discovery Travels home">
+          <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
         </a>
-      ))}
+        <button className="site-menu-close phone-menu-close" type="button" aria-label={it ? "Chiudi" : "Close"} onClick={onClose}>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <div className="phone-menu-scroll">
+        {section(groups[0])}
+        {section(groups[1])}
+        <a className="phone-menu-title phone-menu-direct" href={packages} onClick={go(packages)}>
+          {it ? "Pacchetti" : "Packages"}
+        </a>
+        {section(groups[2])}
+        {section(groups[3])}
+
+        <div className="phone-menu-utility">
+          <a href="/about" onClick={go("/about")}>{it ? "Chi siamo" : "About"}</a>
+          <a href="/contact" onClick={go("/contact")}>{it ? "Contatti" : "Contact"}</a>
+          <a href={partner} onClick={go(partner)}>Partner</a>
+        </div>
+      </div>
+
+      <div className="phone-menu-footer">
+        <a className="phone-menu-cta" href={plan} onClick={go(plan)}>
+          {it ? "Pianifica il viaggio" : "Plan your trip"}
+        </a>
+        <div className="phone-menu-meta">
+          <p>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer noopener">WhatsApp</a>
+            <span aria-hidden="true"> / </span>
+            <a href="mailto:info@sardiniadiscoverytravels.com">info@sardiniadiscoverytravels.com</a>
+          </p>
+          <div className="phone-menu-lang" role="group" aria-label={it ? "Lingua" : "Language"}>
+            <button type="button" className={it ? "is-active" : ""} aria-pressed={it} onClick={() => writeSiteLang("it")}>IT</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" className={!it ? "is-active" : ""} aria-pressed={!it} onClick={() => writeSiteLang("en")}>EN</button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
