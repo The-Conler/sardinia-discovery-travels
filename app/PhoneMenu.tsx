@@ -2,6 +2,44 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { menuThumb } from "./menuThumbs";
+import { MAIL_HREF, TEL_HREF, WHATSAPP_URL } from "./contactInfo";
+
+const INSTAGRAM = "https://www.instagram.com/";
+
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
+      <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.889-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.892 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.892-11.893A11.821 11.821 0 0 0 20.463 3.488" />
+    </svg>
+  );
+}
+
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.2" y="5.4" width="17.6" height="13.2" rx="2" />
+      <path d="m4.2 7.2 7.8 5.4 7.8-5.4" />
+    </svg>
+  );
+}
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7.2 3.8h2.4l1.2 3.2-1.6 1.2a12.4 12.4 0 0 0 6.6 6.6l1.2-1.6 3.2 1.2v2.4c0 .8-.6 1.6-1.5 1.7A15.6 15.6 0 0 1 3.5 5.3c.1-.9.9-1.5 1.7-1.5Z" />
+    </svg>
+  );
+}
 
 type NavEvent = {
   preventDefault: () => void;
@@ -182,10 +220,42 @@ export function PhoneMenu({
             <small>{it ? "3–10 Feb 2027, 8 giorni" : "3–10 Feb 2027, 8 days"}</small>
           </span>
         </a>
+      </div>
 
+      <div className="phone-menu-dock">
         <div className="phone-menu-utility">
-          <a href={contact} onClick={go(contact)}>{it ? "Contatti" : "Contact"}</a>
-          <a href={partner} onClick={go(partner)}>{it ? "Partner" : "Partners"}</a>
+          <div className="phone-menu-links">
+            <a href={contact} onClick={go(contact)}>{it ? "Contatti" : "Contact"}</a>
+            <a href={partner} onClick={go(partner)}>{it ? "Partner" : "Partners"}</a>
+          </div>
+          <div className="phone-menu-icons">
+            <a href={INSTAGRAM} target="_blank" rel="noreferrer noopener" aria-label={it ? "Seguici su Instagram" : "Follow us on Instagram"}>
+              <InstagramIcon />
+            </a>
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={it ? "Scrivici su WhatsApp" : "Message us on WhatsApp"}
+              onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}
+            >
+              <WhatsAppIcon />
+            </a>
+            <a
+              href={MAIL_HREF}
+              aria-label={it ? "Scrivici via email" : "Email us"}
+              onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}
+            >
+              <MailIcon />
+            </a>
+            <a
+              href={TEL_HREF}
+              aria-label={it ? "Chiamaci" : "Call us"}
+              onClick={() => { void import("./analytics").then((mod) => mod.trackPhoneClick()); }}
+            >
+              <PhoneIcon />
+            </a>
+          </div>
         </div>
 
         <div className="phone-menu-footer">
