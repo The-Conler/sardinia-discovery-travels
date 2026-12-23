@@ -110,16 +110,73 @@ export function SiteFooter() {
       if (phone.matches) {
         scene.classList.add("is-lit");
         panel.dataset.arrive = "done";
+        const viewH = () => Math.round(window.visualViewport?.height || window.innerHeight);
+        const mosaicCover = () => {
+          const main = root.previousElementSibling;
+          const mosaic = main?.querySelector("[data-mosaic-reveal]");
+          const last = main?.lastElementChild;
+          return Boolean(mosaic && last && (last === mosaic || mosaic.contains(last) || last.contains(mosaic)));
+        };
+        const syncScene = () => {
+          scene.style.height = `${viewH()}px`;
+          scene.style.maxHeight = `${viewH()}px`;
+          if (mosaicCover()) {
+            root.classList.add("mosaic-cover");
+            root.style.marginTop = `-${viewH()}px`;
+          } else {
+            root.classList.remove("mosaic-cover");
+            root.style.marginTop = "";
+          }
+        };
+        const placeCallout = () => {
+          const rect = scene.getBoundingClientRect();
+          const headerBottom = document.querySelector<HTMLElement>(".travel-header")?.getBoundingClientRect().bottom ?? 0;
+          const visTop = Math.max(rect.top, headerBottom + 8);
+          const visBot = Math.min(rect.bottom, viewH());
+          const visH = visBot - visTop;
+          if (visH < 140) {
+            callout.style.transform = "";
+            return;
+          }
+          // Keep the headline and pill in the visible slice of the scene while
+          // the coastal banner is entering, including after an iOS toolbar shrink.
+          const dy = (visTop + visBot) / 2 - (rect.top + rect.height / 2);
+          callout.style.transform = `translateY(${dy}px)`;
+        };
+        syncScene();
+        placeCallout();
+        const calloutTrigger = ScrollTrigger.create({
+          trigger: scene,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: placeCallout,
+          onRefresh: placeCallout,
+        });
+        const onViewport = () => {
+          syncScene();
+          placeCallout();
+        };
+        window.visualViewport?.addEventListener("resize", onViewport);
+        window.visualViewport?.addEventListener("scroll", placeCallout);
         let lastWidth = window.innerWidth;
         const onResize = () => {
+          onViewport();
           if (isVerticalOnlyResize(lastWidth)) return;
           lastWidth = window.innerWidth;
           place();
         };
         window.addEventListener("resize", onResize);
         cleanups.push(() => {
+          calloutTrigger.kill();
+          window.visualViewport?.removeEventListener("resize", onViewport);
+          window.visualViewport?.removeEventListener("scroll", placeCallout);
           window.removeEventListener("resize", onResize);
           panel.style.marginTop = "";
+          scene.style.height = "";
+          scene.style.maxHeight = "";
+          callout.style.transform = "";
+          root.style.marginTop = "";
+          root.classList.remove("mosaic-cover");
           root.classList.remove("is-smoothed");
         });
         return;

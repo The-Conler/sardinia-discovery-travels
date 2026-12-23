@@ -3508,6 +3508,20 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     padding-top: env(safe-area-inset-top, 0px);
     transition: none;
   }
+  /* Full-width scrim so mosaic tiles cannot peek through the gaps around the
+     floating phone header while the collage scrolls away. */
+  .travel-header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    height: calc(100% + 12px);
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(180deg, #1f1d1c 0%, rgba(31, 29, 28, 0.92) 68%, rgba(31, 29, 28, 0) 100%);
+  }
 
   .nav-pill,
   .travel-header.is-scrolled .nav-pill {
@@ -6464,14 +6478,17 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     background: linear-gradient(180deg, rgba(16, 18, 19, 0), rgba(16, 18, 19, 0.94) 36%);
   }
   .phone-menu-cta {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    padding: 17px;
+    height: 44px;
+    padding: 0 17px;
     border-radius: 999px;
     background: #2F7F88;
     color: #fff;
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 14px;
+    font-weight: 500;
     text-align: center;
     text-decoration: none;
   }

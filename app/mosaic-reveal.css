@@ -33,6 +33,11 @@
     /* Live visible viewport. Frozen --svh/--ivh stay on the rest of the site. */
     --mosaic-height: 200dvh;
     height: 200dvh;
+    overflow: clip;
+  }
+  main:has(> [data-mosaic-reveal]:last-child) [data-mosaic-reveal] {
+    --mosaic-height: 300dvh;
+    height: 300dvh;
   }
 }
 [data-mosaic-reveal] .camera {
@@ -127,8 +132,11 @@
      and keeps an 8px inset so rounded photo corners stay on screen. */
   [data-mosaic-reveal] .camera {
     height: 100dvh;
+    max-height: 100dvh;
     box-sizing: border-box;
     padding: var(--mosaic-header) var(--mosaic-inset) var(--mosaic-inset);
+    overflow: clip;
+    z-index: 1;
   }
   [data-mosaic-reveal] .collage {
     position: relative;

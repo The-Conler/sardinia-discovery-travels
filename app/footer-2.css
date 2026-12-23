@@ -50,6 +50,18 @@
 @media (max-width: 1023px) {
   [data-footer-2] .scene { height: calc(100 * var(--svh, 1svh)); }
 }
+@media (max-width: 768px), (pointer: coarse) {
+  /* Match the live iOS viewport. Frozen --svh stays on the first paint height,
+     so a toolbar shrink leaves the callout centred below the visible screen. */
+  [data-footer-2] .scene {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  main:has(> [data-mosaic-reveal]:last-child) + [data-footer-2] {
+    margin-top: -100dvh;
+    z-index: 4;
+  }
+}
 [data-footer-2].is-smoothed .scene { position: relative; }
 [data-footer-2] .film,
 [data-footer-2] .shade,
@@ -166,6 +178,17 @@
   [data-footer-2] .film,
   [data-footer-2] .panel { will-change: auto; }
   [data-footer-2] .scene { position: relative; }
+  [data-footer-2] .callout { will-change: transform; z-index: 3; }
+  [data-footer-2] .callout h2 { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+  [data-footer-2].mosaic-cover {
+    z-index: 4;
+    position: relative;
+  }
+  /* The tall dark cap reads as an empty gap while the coastal banner covers the mosaic. */
+  [data-footer-2] .scene::after {
+    height: 56px;
+    background: linear-gradient(180deg, rgba(22, 20, 18, 0.42) 0%, rgba(22, 20, 18, 0) 100%);
+  }
 }
 [data-footer-2] .scene.is-lit .shade { opacity: .25; }
 [data-footer-2] .scene.is-lit .callout h2 { color: #fff; }
