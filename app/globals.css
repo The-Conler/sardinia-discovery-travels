@@ -6288,13 +6288,14 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     pointer-events: auto;
     visibility: visible;
     transition-delay: 0s;
+    background: #121313;
   }
   .site-menu-overlay:not(.is-open) {
     pointer-events: none;
     visibility: hidden;
   }
   .site-menu-backdrop {
-    background: rgba(18, 19, 19, 0.78);
+    background: #121313;
     -webkit-backdrop-filter: blur(28px) saturate(1.05);
     backdrop-filter: blur(28px) saturate(1.05);
     opacity: 0;
@@ -6309,10 +6310,11 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     left: 0;
     width: 100%;
     height: 100dvh;
-    padding: max(12px, env(safe-area-inset-top)) 20px max(12px, env(safe-area-inset-bottom));
+    min-height: 100svh;
+    padding: max(12px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
     border: 0;
     border-radius: 0;
-    background: transparent;
+    background: #121313;
     background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -6374,15 +6376,15 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-close {
     position: static;
     display: grid;
-    width: 40px;
-    height: 40px;
+    width: 42px;
+    height: 42px;
     place-items: center;
     margin: 0;
     color: #f8f4ee;
     background: transparent;
     border: 1px solid rgba(248, 244, 238, 0.22);
     border-radius: 50%;
-    font-size: 26px;
+    font-size: 28px;
     line-height: 1;
     opacity: 1;
     transform: none;
@@ -6390,6 +6392,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-scroll {
     position: relative;
     z-index: 1;
+    display: flex;
+    flex-direction: column;
     flex: 1;
     min-height: 0;
     overflow-x: hidden;
@@ -6408,12 +6412,12 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     gap: 12px;
     width: 100%;
     margin: 0;
-    padding: 14px 0;
+    padding: 16px 0;
     border: 0;
     background: transparent;
     color: #f8f4ee;
     font-family: var(--font-display-serif), "Playfair Display", Georgia, serif;
-    font-size: 25px;
+    font-size: 30px;
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -6426,8 +6430,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-plus {
     display: grid;
     flex: none;
-    width: 34px;
-    height: 34px;
+    width: 37px;
+    height: 37px;
     place-items: center;
     border: 1px solid rgba(248, 244, 238, 0.2);
     border-radius: 50%;
@@ -6500,7 +6504,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     display: flex;
     gap: 14px;
     align-items: center;
-    margin-top: 16px;
+    margin-top: auto;
     padding: 10px;
     border: 1px solid rgba(248, 244, 238, 0.14);
     border-radius: 16px;
@@ -6561,12 +6565,12 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 52px;
+    height: 56px;
     padding: 0 17px;
     border-radius: 999px;
     background: #2F7F88;
     color: #fff;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 700;
     text-align: center;
     text-decoration: none;
@@ -6578,15 +6582,15 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   }
   .phone-menu-top { margin-bottom: 2px; }
   .phone-menu-logo img { height: 32px; }
-  .phone-menu-close { width: 40px; height: 40px; font-size: 24px; }
-  .phone-menu-title { padding: 10px 0; font-size: 24px; }
+  .phone-menu-close { width: 42px; height: 42px; font-size: 26px; }
+  .phone-menu-title { padding: 12px 0; font-size: 28px; }
   .phone-menu-group.acc > .acc-q,
   .phone-menu-group.acc.is-open > .acc-q { padding-bottom: 8px; }
   .phone-menu-featured { margin-top: 10px; padding: 8px; }
   .phone-menu-featured img { width: 52px; height: 52px; }
   .phone-menu-featured strong { font-size: 16px; }
   .phone-menu-utility { padding: 8px 0; }
-  .phone-menu-cta { height: 48px; }
+  .phone-menu-cta { height: 52px; }
 }
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
   .site-menu-overlay,

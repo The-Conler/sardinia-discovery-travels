@@ -25,8 +25,6 @@ import { toggleBasket, useBasket } from "./basket/store";
 import { basketCopy } from "./basket/copy";
 import { ThemeToggle } from "./ThemeToggle";
 import { CardExploreLink } from "./CardExplore";
-import { MobileOpening } from "./MobileOpening";
-import { OpeningIcon } from "./openingIcons";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -189,7 +187,6 @@ export function HomeView() {
   }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [tripKind, setTripKind] = useState("");
-  const [sheetOpen, setSheetOpen] = useState(false);
   const [whenOpen, setWhenOpen] = useState(false);
   const [whenStart, setWhenStart] = useState("");
   const [whenEnd, setWhenEnd] = useState("");
@@ -938,52 +935,6 @@ export function HomeView() {
           }`}
         >
           <section className="hero-section">
-        <MobileOpening
-          photo="/opening-picture.webp"
-          photoAlt=""
-          kicker={selectedLanguage.code === "it" ? "Esplora" : "Explore"}
-          title={selectedLanguage.code === "it" ? "La Sardegna" : "Sardinia"}
-          prompt={selectedLanguage.code === "it" ? "Dove vuoi andare?" : "Where do you want to go?"}
-          searchLabel={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
-          chipsHeading={selectedLanguage.code === "it" ? "Tipo" : "Type"}
-          chips={PLAN_KINDS.map((item) => ({ id: item.id, label: selectedLanguage.code === "it" ? item.shortIt : item.shortEn, icon: <OpeningIcon id={item.id} /> }))}
-          activeChip={tripKind || "all"}
-          onChip={(id) => setTripKind(id)}
-          open={sheetOpen}
-          onOpen={() => setSheetOpen(true)}
-          onClose={() => setSheetOpen(false)}
-          sheetLabel={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
-          closeLabel={selectedLanguage.code === "it" ? "Chiudi" : "Close"}
-        >
-          <form
-            className="trip-finder trip-plan"
-            aria-label={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
-            onSubmit={(event) => {
-              event.preventDefault();
-              const data = new FormData(event.currentTarget);
-              const params = new URLSearchParams();
-              for (const key of ["kind", "when", "people", "budget"] as const) {
-                const value = String(data.get(key) || "").trim();
-                if (value) params.set(key, value);
-              }
-              if (tripKind) params.set("kind", tripKind);
-              window.location.href = params.size ? "/plan-your-trip?" + params.toString() : "/plan-your-trip";
-            }}
-          >
-            <input type="hidden" name="kind" value={tripKind} />
-            <label className="trip-field">
-              <span className="trip-field-label">{selectedLanguage.code === "it" ? "Persone" : "People"}</span>
-              <input name="people" type="number" min={1} inputMode="numeric" placeholder={selectedLanguage.code === "it" ? "Numero" : "Number"} />
-            </label>
-            <label className="trip-field">
-              <span className="trip-field-label">{selectedLanguage.code === "it" ? "Budget (EUR)" : "Budget (EUR)"}</span>
-              <input name="budget" inputMode="decimal" autoComplete="off" placeholder={selectedLanguage.code === "it" ? "Importo" : "Amount"} />
-            </label>
-            <button className="trip-search-button" type="submit">
-              <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
-            </button>
-          </form>
-        </MobileOpening>
         <StockMark src="/opening-picture.webp" corner="right" />
         <div className="hero-vignette" />
 

@@ -368,21 +368,12 @@
   .ht-hero:has(.mo-open) > .ht-hero-media,
   .ht-hero:has(.mo-open) > .ht-hero-inner,
   .ht-hero:has(.mo-open) > .boat-book,
-  .ht-hero:has(.mo-open) > h1,
-  .hero-section:has(.mo-open) > .hero-content,
-  .hero-section:has(.mo-open) > .hero-vignette,
-  .hero-section:has(.mo-open) > .stock-label {
+  .ht-hero:has(.mo-open) > h1 {
     display: none !important;
   }
 
   .boat-page:has(.mo-open) {
     padding: 0;
-  }
-
-  .hero-section:has(.mo-open) {
-    min-height: 0;
-    background-image: none;
-    background-color: #121313;
   }
 
   body:has(.mo-open) .travel-header::before {
@@ -396,8 +387,6 @@
     box-shadow: none;
     border-color: transparent;
   }
-
-  .hero-section:has(.mo-open)::before { display: none; }
 
   .sx-hero-open:has(.mo-open),
   .ht-hero:has(.mo-open),
