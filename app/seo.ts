@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const SITE_URL = "https://sardiniadiscoverytravels.com";
 export const SITE_NAME = "Sardinia Discovery Travels";
 export const SHARE_IMAGE = {
-  url: "/og-image.webp",
+  url: "/og-image.jpg",
   width: 1200,
   height: 630,
   alt: "A motor yacht crossing clear turquoise water off the coast of Sardinia",
@@ -20,15 +20,19 @@ export function pageMeta({
   description: string;
   path: string;
 }): Metadata {
+  const canonical = path === "/pacchetti" || path.startsWith("/pacchetti/")
+    ? path.replace(/^\/pacchetti/, "/packages")
+    : path;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: "en_US",
-      url: path,
+      url: canonical,
       title,
       description,
       images: [SHARE_IMAGE],

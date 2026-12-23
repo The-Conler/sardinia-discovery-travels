@@ -132,7 +132,7 @@ export function MobileOpening({
           <div className="mo-dests">
             {destinations.map((item) => (
               <button key={item.id} type="button" className="mo-dest" onClick={() => onDestination?.(item.id)}>
-                <img src={item.img} alt="" />
+                <img src={item.img} alt="Sardinia travel photo" />
                 <span className="mo-dest-scrim" aria-hidden="true" />
                 <span className="mo-dest-name">{item.name}</span>
                 <span className="mo-dest-go" aria-hidden="true">→</span>

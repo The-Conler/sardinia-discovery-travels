@@ -102,7 +102,7 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
     <div className="north-lightbox" role="dialog" aria-modal="true" onClick={onClose}>
       <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
       <button type="button" className="north-lightbox-nav prev" onClick={e => { e.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
-      <img className="north-lightbox-img" src={images[index]} alt="" onClick={e => e.stopPropagation()} />
+      <img className="north-lightbox-img" src={images[index]} alt="Sardinia travel photo" onClick={e => e.stopPropagation()} />
       {isStockPhoto(images[index]) ? <StockLabel corner="right" /> : null}
       <button type="button" className="north-lightbox-nav next" onClick={e => { e.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
@@ -215,7 +215,7 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
     <article data-flip={h.title} className={`dest-card xp-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
       <button type="button" className="dest-card-open xp-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
       <div className="dest-card-photo xp-card-photo">
-        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
+        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt={h.title} loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
         {isStockPhoto(src) ? <StockLabel /> : null}
       </div>
       <div className="xp-card-blur" aria-hidden="true" />
@@ -339,9 +339,9 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         <div className="nsp-carousel">
           {slides.length ? (
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`Open photo ${slide + 1} of ${slides.length}`}>
-              {slides.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+              {slides.map((src, i) => <img key={src + i} src={src} alt="Sardinia travel photo" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
               {isStockPhoto(slides[slide]) ? <StockLabel /> : null}
-              {ghost && <img src={ghost} alt="" className="nsp-ghost" />}
+              {ghost && <img src={ghost} alt="Sardinia travel photo" className="nsp-ghost" />}
             </button>
           ) : (
             <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>
@@ -379,7 +379,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {active === "notes" && <BulletList items={h.body.notes} />}
               {active === "gallery" && n > 0 && (
                 <div className="nsp-gallery">
-                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
+                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="Sardinia travel photo" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
                 </div>
               )}
             </div>

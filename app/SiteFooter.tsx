@@ -256,13 +256,13 @@ export function SiteFooter() {
       <div className="stage" data-footer-stage>
         <section className="scene" data-footer-scene aria-label={plan}>
           <div className="film" data-footer-film>
-            <img src={FILM} alt="" decoding="async" />
+            <img src={FILM} alt="Sardinia travel photo" decoding="async" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="fade" aria-hidden="true" />
           <div className="callout" data-footer-callout>
             <h2>{line}</h2>
-            <a className="cta button-02" href="/plan-your-trip">
+            <a className="cta button-02" href="/plan-your-trip" onClick={() => { void import("./analytics").then((mod) => mod.trackBeginTripPlan("footer")); }}>
               <span className="inner">{plan}</span>
               <span className="circle" aria-hidden="true"><span>→</span></span>
             </a>
@@ -303,9 +303,14 @@ export function SiteFooter() {
             </a>
             <div className="fine">
               <p>© 2026 Sardinia Discovery Travels</p>
-              <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
-              <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
+              <p>REVO Specialty Liability Travel Agencies N. OX00052607 | Allianz Enterprise RC N. 506336849</p>
+              <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod. Fisc. LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
+              <p><a href="mailto:info@sardiniadiscoverytravels.com" onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}>info@sardiniadiscoverytravels.com</a></p>
+              <p><a href="tel:+393758474768" onClick={() => { void import("./analytics").then((mod) => mod.trackPhoneClick()); }}>+39 375 847 4768</a></p>
+              <p><a href="https://wa.me/393758474768" target="_blank" rel="noreferrer noopener" onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}>WhatsApp</a></p>
               <p><a href="/termini-e-condizioni/">{it ? "Termini e condizioni" : "Terms and conditions"}</a></p>
+              <p><a href="/privacy-policy/">{it ? "Informativa sulla privacy" : "Privacy Policy"}</a></p>
+              <p><a href="/cookie-policy/">{it ? "Informativa sui cookie" : "Cookie Policy"}</a></p>
               <p><a href="/termini-partner/">Termini e condizioni per i partner</a></p>
             </div>
             <a className="top" href="#top" data-footer-top>

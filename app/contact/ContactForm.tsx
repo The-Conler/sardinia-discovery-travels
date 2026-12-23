@@ -113,7 +113,7 @@ const LEGAL = [
   "Cod. Fisc. LSACLD95H16L093P",
   "Via Giovanni XXIII 2/a, 07029 Tempio Pausania (SS)",
   "Bacino SUAP Tempio Pausania N. Protocollo 4894",
-  "REVO Speciality Liability – Travel Agencies N. OX00052607",
+  "REVO Specialty Liability Travel Agencies N. OX00052607",
   "Allianz Enterprise RC N. 506336849",
 ];
 
@@ -210,7 +210,7 @@ export function ContactForm() {
       </header>
 
       <div className="cf-layout">
-        <form className="cf-card" onSubmit={(event) => event.preventDefault()}>
+        <form className="cf-card" onSubmit={(event) => { event.preventDefault(); void import("../analytics").then((mod) => mod.trackGenerateLead("contact")); }}>
           {ask ? (
             <div className="cf-ask">
               <p className="cf-kicker">{t.about}</p>

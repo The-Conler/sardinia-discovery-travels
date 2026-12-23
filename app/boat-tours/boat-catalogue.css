@@ -32,10 +32,13 @@
 .bc-catalogue .xp-card-save { color: #f8f4ee; }
 .bc-catalogue .empty { color: #b7b3ac; padding: 40px 0; }
 @keyframes bc-appear { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1250px) {
+@media (max-width: 1279px) {
+  .bc-catalogue .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
   .bc-catalogue .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 650px) {
+@media (max-width: 767px) {
   .bc-catalogue .grid { grid-template-columns: 1fr; }
   .bc-catalogue .filters { justify-content: stretch; }
   .bc-catalogue .filter { width: 50%; }

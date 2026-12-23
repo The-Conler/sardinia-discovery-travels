@@ -12,6 +12,8 @@ import { isStockPhoto, packageStock } from "../stock/slots";
 import { PackageDetailMobile } from "./PackageDetailMobile";
 import { toggleBasket, useBasket } from "../basket/store";
 import "./package-detail-mobile.css";
+import { JsonLd } from "../JsonLd";
+import { trackViewPackage } from "../analytics";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -85,6 +87,9 @@ function peopleFact(note: string, lang: "it" | "en") {
 
 export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const lang = useSiteLang();
+  useEffect(() => {
+    trackViewPackage(pkg.en.title, typeof window === "undefined" ? "" : window.location.pathname);
+  }, [pkg.en.title, pkg.slug]);
   const t = PK[lang];
   const copy = pkg[lang];
   const photos = pkg.images.filter(Boolean);
@@ -149,10 +154,17 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
 
   return (
     <div className="pk-detail pk-nsp-page pkd">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        name: copy.title,
+        description: copy.intro,
+        provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
+      }} />
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
-            <img key={src} src={src} alt="" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+            <img key={src} src={src} alt="Sardinia travel photo" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
@@ -227,7 +239,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   </div>
                   {thumb ? (
                     <figure className="pkd-dayphoto">
-                      <img src={thumb} alt="" />
+                      <img src={thumb} alt="Sardinia travel photo" />
                       {isStockPhoto(thumb) ? <StockLabel /> : null}
                     </figure>
                   ) : <span />}

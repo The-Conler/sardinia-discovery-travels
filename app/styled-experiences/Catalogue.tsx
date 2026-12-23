@@ -59,7 +59,7 @@ export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds =
             <article className="sx-card xp-card" key={`${card.group}-${card.slug}`}>
               <a className="sx-open xp-card-open" href={href} aria-label={t(card.title, it)} />
               <div className="sx-photo xp-card-photo">
-                <img src={card.image} alt="" />
+                <img src={card.image} alt={t(card.title, it)} />
                 <StockMark src={card.image} />
               </div>
               <div className="xp-card-blur" aria-hidden="true" />

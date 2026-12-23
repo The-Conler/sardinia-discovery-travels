@@ -89,7 +89,8 @@
     text-transform: uppercase;
   }
 
-  .pkd-phone-copy h1 {
+  .pkd-phone-copy h1,
+  .pkd-phone-copy h2 {
     margin: 0;
     color: #f8f4ee;
     font-size: 32px;
@@ -218,7 +219,7 @@
     grid-template-columns: repeat(3, 1fr);
     margin-top: 18px;
     background: #161412;
-    border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+    border-bottom: 0;
   }
 
   .pkd-phone-tabs button {
@@ -411,8 +412,8 @@
     display: flex;
     gap: 10px;
     align-items: flex-start;
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(248, 244, 238, 0.12);
+    padding: 12px 0;
+    border-bottom: 0;
     color: rgba(248, 244, 238, 0.86);
     font-size: 15px;
     line-height: 1.4;
@@ -430,7 +431,7 @@
     border: 0;
     border-radius: 0;
     background: transparent;
-    border-bottom: 1px solid rgba(248, 244, 238, 0.08);
+    border-bottom: 0;
   }
 
   .pkd-phone-info li:last-child { border-bottom: 0; }

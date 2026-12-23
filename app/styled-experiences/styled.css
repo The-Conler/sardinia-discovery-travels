@@ -47,6 +47,7 @@
   margin: 0 0 28px;
 }
 .sx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+@media (max-width: 1279px) { .sx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sx-card * { box-sizing: border-box; }
 .sx-top { flex-wrap: wrap; }
 .sx-kinds { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; color: #a4c9c8; flex: none; }
@@ -128,7 +129,8 @@
 .xd-gallery.sx-solo { grid-template-columns: 1fr; grid-template-rows: auto; aspect-ratio: 16 / 9; }
 .xd-gallery.sx-solo .xd-shot-main { grid-row: auto; min-height: 280px; }
 .xd-bar > a { display: inline-flex; align-items: center; gap: .45em; border: 0; background: #2c7882; color: #f5f2eb; padding: 13px 23px; border-radius: 50px; font: inherit; font-weight: 600; white-space: nowrap; text-decoration: none; }
-@media (max-width: 1100px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023px) { .sx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .sx-grid { grid-template-columns: 1fr; } }
 @media (max-width: 650px) {
   .sx-hero { min-height: 72dvh; padding: 120px 20px 32px; }
   .sx-hero-open:has(.boat-book) { flex-direction: column; min-height: 0; height: auto; }

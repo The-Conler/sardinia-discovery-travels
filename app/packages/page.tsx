@@ -7,7 +7,7 @@ import "../pacchetti/pacchetti.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Packages | Sardinia Discovery Travels",
-  description: "Ready-made trips in Sardinia. Sample prices and plans, to be replaced with real trips.",
+  description: "Browse ready made Sardinia packages with sample plans, daily rhythm and prices, then ask the local team to shape the trip around you.",
   path: "/packages",
 });
 

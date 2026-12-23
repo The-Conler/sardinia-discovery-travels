@@ -11,8 +11,18 @@ body:has(.hf) .xb-fab {
 body:has(.hf) .travel-header {
   z-index: 60;
 }
+body:has(.hf) .travel-header.is-top,
+body:has(.hf) .travel-header.is-top .nav-pill {
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+body:has(.hf) .travel-header.is-scrolled .nav-pill {
+  background: rgba(18, 19, 19, 0.72);
+  border-bottom: 0;
+}
 .hf {
-  padding-top: calc(86px + env(safe-area-inset-top, 0px));
+  padding-top: 0;
 }
 body:has(.hf) [data-footer-2] {
   padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
@@ -38,9 +48,9 @@ body:has(.hf) [data-footer-2] .scene::after {
 
 .hf-hero {
   position: relative;
-  height: 520px;
+  height: 620px;
   overflow: hidden;
-  background: #d9dbd8;
+  background: #121313;
 }
 .hf-hero img {
   display: block;
@@ -60,8 +70,8 @@ body:has(.hf) [data-footer-2] .scene::after {
   position: absolute;
   inset: 0 0 auto;
   z-index: 2;
-  height: 130px;
-  background: linear-gradient(rgba(0, 0, 0, 0.38), rgba(0, 0, 0, 0.12) 55%, transparent);
+  height: 190px;
+  background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.28) 48%, transparent);
   pointer-events: none;
 }
 .hf-hero-fade {
@@ -82,9 +92,9 @@ body:has(.hf) [data-footer-2] .scene::after {
 }
 .hf-bar {
   position: absolute;
-  top: calc(12px + env(safe-area-inset-top, 0px));
-  left: 12px;
-  right: 12px;
+  top: calc(96px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  right: 16px;
   z-index: 3;
   display: flex;
   align-items: center;
@@ -125,10 +135,10 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-intro {
   position: relative;
   z-index: 3;
-  width: min(100% - 32px, 720px);
-  margin: -118px auto 0;
-  padding: 0 4px 8px;
-  text-align: center;
+  width: 100%;
+  margin: -118px 0 0;
+  padding: 0 clamp(20px, 3vw, 40px) 8px;
+  text-align: left;
 }
 .hf-badge {
   display: inline-flex;
@@ -155,7 +165,7 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-meta {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 12px;
   margin: 14px 0 0;
@@ -191,14 +201,20 @@ body:has(.hf) [data-footer-2] .scene::after {
 }
 
 .hf-body {
-  width: min(100% - 32px, 760px);
-  margin: 0 auto;
-  padding: 28px 0 calc(108px + env(safe-area-inset-bottom, 0px));
+  width: 100%;
+  margin: 0;
+  padding: 28px clamp(20px, 3vw, 40px) calc(108px + env(safe-area-inset-bottom, 0px));
 }
 .hf-feats {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 16px;
+}
+@media (min-width: 768px) {
+  .hf-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .hf-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .hf-feat {
   display: flex;
@@ -236,9 +252,9 @@ body:has(.hf) [data-footer-2] .scene::after {
 }
 
 .hf-sec {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--hf-line);
+  margin-top: 40px;
+  padding-top: 0;
+  border-top: 0;
 }
 .hf-sec h2 {
   margin: 0 0 12px;
@@ -311,7 +327,7 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-gallery {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 12px;
 }
 .hf-gallery button {
   display: block;
@@ -326,7 +342,7 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-gallery img {
   display: block;
   width: 100%;
-  height: 120px;
+  height: 180px;
   object-fit: cover;
 }
 .hf-inc li {
@@ -338,7 +354,8 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-inc span { color: #2f7f88; flex: none; }
 .hf-inc .is-out span { color: #b42318; }
 .hf-acc {
-  border-top: 1px solid var(--hf-line);
+  border-top: 0;
+  margin-top: 8px;
 }
 .hf-acc button {
   display: flex;
@@ -367,7 +384,7 @@ body:has(.hf) [data-footer-2] .scene::after {
   justify-content: space-between;
   gap: 12px;
   padding: 9px 0;
-  border-bottom: 1px solid var(--hf-line);
+  border-bottom: 0;
 }
 .hf-cancel dd { margin: 0; font-weight: 650; text-align: right; color: #ffffff; }
 .hf-more {
@@ -522,13 +539,14 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-light-side.is-next { right: 18px; }
 
 @media (min-width: 768px) {
-  .hf-hero { height: 620px; }
-  .hf-intro { width: min(100% - 64px, 820px); margin-top: -132px; }
+  .hf-hero { height: 720px; }
+  .hf-bar { top: 118px; }
+  .hf-intro { width: 100%; margin-top: -132px; padding-inline: clamp(32px, 3vw, 40px); }
   .hf-intro h1 { font-size: 40px; }
-  .hf-lead { font-size: 17px; }
-  .hf-body { width: min(100% - 64px, 880px); padding-top: 36px; }
-  .hf-gallery { grid-template-columns: repeat(3, 1fr); }
-  .hf-gallery img { height: 160px; }
+  .hf-lead { font-size: 17px; max-width: 62ch; }
+  .hf-body { width: 100%; padding: 36px clamp(32px, 3vw, 40px) calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .hf-gallery { grid-template-columns: repeat(4, 1fr); }
+  .hf-gallery img { height: 220px; }
   .hf-cta {
     left: 50%;
     right: auto;
@@ -542,10 +560,11 @@ body:has(.hf) [data-footer-2] .scene::after {
 }
 
 @media (min-width: 768px) {
-  .hf { padding-top: 118px; }
+  .hf { padding-top: 0; }
 }
 @media (min-width: 1024px) {
-  .hf { zoom: calc(1 / var(--site-zoom)); padding-top: 132px; }
+  .hf { zoom: calc(1 / var(--site-zoom)); padding-top: 0; }
+  .hf-bar { top: 128px; }
 }
 
 /* Light sheet, only while boat tours is in light mode. */

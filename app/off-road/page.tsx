@@ -10,7 +10,7 @@ import "./offroad.css";
 export const metadata: Metadata = pageMeta({
   title: "4x4 off road tours in Sardinia | Sardinia Discovery Travels",
   description:
-    "Half day and full day quad tours. Choose a date and we check it with the guide.",
+    "Book half day and full day quad, buggy and 4x4 tours in Sardinia. Choose a date and we check availability with the local guide first.",
   path: "/off-road",
 });
 

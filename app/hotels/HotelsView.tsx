@@ -1,8 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { FormEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
-import { galleryArrow, modalGalleryOpen } from "../galleryKey";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { FormEvent, ReactNode } from "react";
 import { HIcon } from "./icons";
 import { Stepper, scrollToEl } from "./ui";
 import { AREAS, AMENITY_LABEL, STAY_TYPES, STAYS } from "./hotelsData";
@@ -48,7 +47,6 @@ export function HotelsView() {
 
   const guestsRef = useRef<HTMLDivElement>(null);
   const staysRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const d = new Date();
@@ -79,16 +77,11 @@ export function HotelsView() {
     [applied],
   );
 
-  const resetTrack = () => {
-    if (trackRef.current) trackRef.current.scrollLeft = 0;
-  };
-
   const runSearch = (e?: FormEvent) => {
     e?.preventDefault();
     setGuestsOpen(false);
     setApplied({ area, type });
     setSnapshot({ area, type, checkIn, checkOut, adults, children, rooms, at: Date.now() });
-    resetTrack();
     requestAnimationFrame(() => scrollToEl(staysRef.current));
   };
 
@@ -97,7 +90,6 @@ export function HotelsView() {
     setArea(next);
     setApplied((p) => ({ ...p, area: next }));
     setSnapshot({ area: next, type, checkIn, checkOut, adults, children, rooms, at: Date.now() });
-    resetTrack();
     if (next) requestAnimationFrame(() => scrollToEl(staysRef.current));
   };
 
@@ -105,7 +97,6 @@ export function HotelsView() {
     setArea("");
     setType("");
     setApplied({ area: "", type: "" });
-    resetTrack();
   };
 
   const staysTitle = applied.type
@@ -115,92 +106,6 @@ export function HotelsView() {
     : applied.area
       ? `Stays ${where(applied.area)}`
       : "Places to stay";
-
-  /* ---------- carousel: arrows, mouse drag, touch swipe (native) ---------- */
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-  const updateArrows = useCallback(() => {
-    const t = trackRef.current;
-    if (!t) return;
-    setCanPrev(t.scrollLeft > 4);
-    setCanNext(t.scrollLeft + t.clientWidth < t.scrollWidth - 4);
-  }, []);
-  useEffect(() => {
-    // New filter results start at the first card (Chromium would otherwise
-    // re-snap to the card that was showing before the list changed).
-    const t = trackRef.current;
-    if (t) requestAnimationFrame(() => (t.scrollLeft = 0));
-    updateArrows();
-    window.addEventListener("resize", updateArrows);
-    return () => window.removeEventListener("resize", updateArrows);
-  }, [updateArrows, visible]);
-
-  // One card per click. Snapping is paused during the smooth scroll, because
-  // older Safari otherwise snaps one card too far.
-  const snapTimer = useRef<number | undefined>(undefined);
-  const step = (dir: 1 | -1) => {
-    const t = trackRef.current;
-    if (!t) return;
-    const card = t.querySelector<HTMLElement>(".ht-card");
-    const gap = parseFloat(getComputedStyle(t).columnGap) || 0;
-    const size = card ? card.offsetWidth + gap : t.clientWidth * 0.8;
-    const max = t.scrollWidth - t.clientWidth;
-    const target = Math.max(0, Math.min(max, (Math.round(t.scrollLeft / size) + dir) * size));
-    t.style.scrollSnapType = "none";
-    t.scrollTo({ left: target, behavior: "smooth" });
-    window.clearTimeout(snapTimer.current);
-    snapTimer.current = window.setTimeout(() => {
-      t.style.scrollSnapType = "";
-    }, 700);
-  };
-  const stepRef = useRef(step);
-  stepRef.current = step;
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      const dir = galleryArrow(event);
-      if (!dir || modalGalleryOpen()) return;
-      event.preventDefault();
-      stepRef.current(dir);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
-  // `k` converts screen pixels to the track's own pixels (2 inside the 0.5 site zoom).
-  const drag = useRef<{ x: number; left: number; moved: boolean; id: number; k: number } | null>(null);
-  const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== "mouse" || e.button !== 0) return;
-    const t = trackRef.current;
-    if (!t) return;
-    const w = t.getBoundingClientRect().width;
-    drag.current = { x: e.clientX, left: t.scrollLeft, moved: false, id: e.pointerId, k: w > 0 ? t.clientWidth / w : 1 };
-  };
-  const onPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    const t = trackRef.current;
-    if (!d || !t) return;
-    const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) > 5) {
-      d.moved = true;
-      t.classList.add("is-dragging");
-      t.setPointerCapture(d.id);
-    }
-    if (d.moved) t.scrollLeft = d.left - dx * d.k;
-  };
-  const endDrag = () => {
-    const d = drag.current;
-    const t = trackRef.current;
-    drag.current = null;
-    if (!d || !t || !d.moved) return;
-    t.classList.remove("is-dragging");
-    // Swallow the click that ends a drag so a button under the cursor is not pressed.
-    const stop = (ev: MouseEvent) => {
-      ev.stopPropagation();
-      ev.preventDefault();
-    };
-    t.addEventListener("click", stop, { capture: true, once: true });
-    setTimeout(() => t.removeEventListener("click", stop, { capture: true }), 0);
-  };
 
   const toggleSaved = (id: string) =>
     setSaved((prev) => {
@@ -262,7 +167,7 @@ export function HotelsView() {
           </form>
         </MobileOpening>
         <div className="ht-hero-media" aria-hidden="true">
-          <img src="/hotels/hero-beach-terrace.webp" alt="" decoding="async" fetchPriority="high" />
+          <img src="/hotels/hero-beach-terrace.webp" alt="Beach terrace above the sea in Sardinia" decoding="async" fetchPriority="high" />
           <StockMark src="/hotels/hero-beach-terrace.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
@@ -388,7 +293,7 @@ export function HotelsView() {
                   aria-pressed={applied.area === a.id}
                   onClick={() => pickArea(a.id)}
                 >
-                  <img className="ht-area-img" src={a.img} alt="" loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
+                  <img className="ht-area-img" src={a.img} alt={`${a.id} Sardinia`} loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
                   <StockMark src={a.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">
@@ -408,50 +313,27 @@ export function HotelsView() {
         </div>
       </section>
 
-      {/* 3. Stays carousel (example content, see hotelsData.ts) */}
+      {/* 3. Stays grid (example content, see hotelsData.ts) */}
       <section className="ht-section ht-stays" id="stays" ref={staysRef} aria-labelledby="ht-stays-title">
         <div className="ht-inner">
           <div className="ht-head ht-head--stays">
             <div>
               <h2 id="ht-stays-title" className="ht-title">{staysTitle}</h2>
             </div>
-            <div className="ht-stays-side">
-              <div className="ht-stays-tools">
-                {(applied.area || applied.type) && (
-                  <button type="button" className="ht-clear" onClick={clearFilters}>
-                    Clear filters
-                  </button>
-                )}
-                <div className="ht-arrows">
-                  <button type="button" className="ht-arrow" aria-label="Previous stays" disabled={!canPrev || !visible.length} onClick={() => step(-1)}>
-                    <HIcon name="arrowLeft" size={20} />
-                  </button>
-                  <button type="button" className="ht-arrow" aria-label="Next stays" disabled={!canNext || !visible.length} onClick={() => step(1)}>
-                    <HIcon name="arrowRight" size={20} />
-                  </button>
-                </div>
-              </div>
-            </div>
+            {(applied.area || applied.type) && (
+              <button type="button" className="ht-clear" onClick={clearFilters}>
+                Clear filters
+              </button>
+            )}
           </div>
         </div>
 
         {visible.length ? (
-          <div
-            className="ht-track"
-            ref={trackRef}
-            role="list"
-            aria-label={staysTitle}
-            onScroll={updateArrows}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={endDrag}
-            onPointerCancel={endDrag}
-            onDragStart={(e) => e.preventDefault()}
-          >
+          <div className="ht-stay-grid" role="list" aria-label={staysTitle}>
             {visible.map((s) => (
               <article className="ht-card xp-card" role="listitem" key={s.id} aria-label={s.name}>
                 <div className="xp-card-photo">
-                  <img className="ht-card-img" src={s.img} alt="" loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
+                  <img className="ht-card-img" src={s.img} alt={s.name} loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
                   <StockMark src={s.img} />
                 </div>
                 <div className="xp-card-blur" aria-hidden="true" />

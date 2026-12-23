@@ -136,7 +136,7 @@ export function RentView() {
     <div className="ht-page rc-page">
       <section className="ht-hero" aria-labelledby="rc-hero-title">
         <div className="ht-hero-media" aria-hidden="true">
-          <img src="/explore/car-rental.webp" alt="" decoding="async" fetchPriority="high" />
+          <img src="/explore/car-rental.webp" alt="Car rental" decoding="async" fetchPriority="high" />
           <StockMark src="/explore/car-rental.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
@@ -193,7 +193,7 @@ export function RentView() {
                     <article className="rc-card xp-card" key={car.id}>
                       <a className="xp-card-open" href={href} aria-label={it ? `Richiedi ${name}` : `Request ${name}`} />
                       <div className="rc-photo xp-card-photo">
-                        <img src={car.image} alt="" decoding="async" />
+                        <img src={car.image} alt={name} decoding="async" />
                       </div>
                       <div className="xp-card-blur" aria-hidden="true" />
                       <div className="xp-card-shade" aria-hidden="true" />

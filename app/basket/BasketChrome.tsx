@@ -183,7 +183,7 @@ export function BasketChrome() {
                 const src = item ? (item.image || experienceStock(item.title)) : "";
                 return (
                   <article key={line.id} className="xb-row">
-                    {src ? <img src={src} alt="" /> : <span className="xb-row-ph" />}
+                    {src ? <img src={src} alt="Sardinia travel photo" /> : <span className="xb-row-ph" />}
                     <div>
                       <strong>{item?.title || t.unavailable}</strong>
                       {item && <span>{[item.category, item.location].filter(Boolean).join(" · ")}</span>}

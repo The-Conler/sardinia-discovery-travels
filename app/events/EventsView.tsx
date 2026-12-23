@@ -121,7 +121,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
       <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}>×</button>
       <div className="nsp-scroll">
         <div className={`nsp-carousel${src ? "" : " is-empty"}`}>
-          {src ? <img src={src} alt="" /> : null}
+          {src ? <img src={src} alt="Sardinia travel photo" /> : null}
           {isStockPhoto(src) ? <StockLabel /> : null}
         </div>
         <h3 className="nsp-title">{copy.name}</h3>
@@ -177,7 +177,7 @@ export function EventsView() {
     mark: (["calendar", "doc", "pin"] as const)[index],
     mock: index === 0 && preview?.image && previewCopy ? (
       <div className="north-mock ev-step-preview">
-        <img src={preview.image} alt="" />
+        <img src={preview.image} alt="Sardinia travel photo" />
         {isStockPhoto(preview.image) ? <StockLabel /> : null}
         <div>
           <strong>{previewCopy.name}</strong>
@@ -223,7 +223,7 @@ export function EventsView() {
     <div className="ev-page">
       <section className="ev-hero" aria-label={`${t.title[0]} ${t.title[1]}`}>
         <div className="ev-hero-media" aria-hidden="true">
-          <img src={HERO_IMAGE} alt="" />
+          <img src={HERO_IMAGE} alt="Sardinia travel photo" />
           {isStockPhoto(HERO_IMAGE) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="ev-hero-shade" aria-hidden="true" />
@@ -279,7 +279,7 @@ export function EventsView() {
                 <article className="ev-card xp-card" key={event.id}>
                   <button type="button" className="ev-card-open xp-card-open" onClick={() => setOpenId(event.id)} aria-label={copy.name} />
                   <div className="ev-card-photo xp-card-photo">
-                    {src ? <img src={src} alt="" /> : null}
+                    {src ? <img src={src} alt={copy.name} /> : null}
                     {isStockPhoto(src) ? <StockLabel /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />

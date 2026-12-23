@@ -141,7 +141,8 @@ export function FloatingActions() {
       <a
         className="floating-action"
         tabIndex={linkTab}
-        href="https://wa.me/393000000000"
+        href="https://wa.me/393758474768"
+        onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}
         target="_blank"
         rel="noreferrer noopener"
         aria-label="Message us on WhatsApp"

@@ -151,13 +151,13 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="pkd-phone">
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} alt="" /> : null}
+        {photo ? <img src={photo} alt="Sardinia travel photo" /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
         <div className="pkd-phone-copy">
           {theme ? <p>{theme}</p> : null}
-          <h1>{copy.title}</h1>
+          <h2>{copy.title}</h2>
           <div className={`pkd-phone-intro acc${openIntro ? " is-open" : ""}`}>
             <div className="acc-a">
               <div className="acc-in"><p className="acc-body">{copy.intro}</p></div>
@@ -226,7 +226,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        <figure><img src={thumb} alt="" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        <figure><img src={thumb} alt="Sardinia travel photo" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
                       </div>
                     </div>
                   </div>

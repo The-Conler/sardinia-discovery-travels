@@ -1583,7 +1583,7 @@ html[data-theme="light"] .north-discovery--hero .dest-capsule .north-category[ar
     width: 100%;
     margin: 0;
     padding: 0 0 calc(22 * var(--pu));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    border-bottom: 0;
   }
   .north-discovery--hero .dest-hero-copy,
   .north-discovery--hero .north-discovery-heading h1,

@@ -1,0 +1,73 @@
+.sdt-top {
+  position: fixed;
+  z-index: 46;
+  right: 28px;
+  bottom: 28px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(18, 19, 19, 0.72);
+  color: #fff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.86);
+  cursor: pointer;
+  transition: opacity 220ms ease, transform 220ms ease, background-color 180ms ease;
+}
+.sdt-top.is-on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+.sdt-top:focus-visible {
+  outline: 2px solid #11b6bb;
+  outline-offset: 3px;
+}
+body:has(.xb-fab) .sdt-top {
+  bottom: 98px;
+}
+html[data-theme="light"] .sdt-top {
+  border-color: rgba(22, 24, 25, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  color: #161819;
+  box-shadow: 0 10px 24px rgba(22, 24, 25, 0.12);
+}
+
+@media (max-width: 1023px) {
+  .sdt-top {
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.xb-fab) .sdt-top {
+    bottom: calc(18px + 58px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.pkd-phone-bar:not(.is-away)) .sdt-top,
+  body:has(.ed-m-bar:not(.is-away)) .sdt-top,
+  body:has(.xd-bar.is-on) .sdt-top {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  body:has(.xb-fab):has(.pkd-phone-bar:not(.is-away)) .sdt-top,
+  body:has(.xb-fab):has(.ed-m-bar:not(.is-away)) .sdt-top,
+  body:has(.xb-fab):has(.xd-bar.is-on) .sdt-top {
+    bottom: calc(84px + 58px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Destination phones park the social dock above the cart. Keep the button above that dock. */
+@media (max-width: 640px) {
+  body:has(.north-discovery--hero) .sdt-top {
+    bottom: calc(88px + 148px + 12px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sdt-top { transition: none; }
+}

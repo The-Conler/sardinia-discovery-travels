@@ -276,7 +276,7 @@ export function BlueZoneView() {
       <section className="bz-story" id="bz-story" ref={storyRef} aria-label={`${t.discoverLeft} ${t.discoverRight}`}>
         <div className="bz-discover">
           <div className="bz-discover-photo" ref={photoRef}>
-            <img src={PHOTOS.territory} alt="" />
+            <img src={PHOTOS.territory} alt="Sardinia travel photo" />
             <StockLabel />
           </div>
           <div className="bz-discover-title">
@@ -320,7 +320,7 @@ export function BlueZoneView() {
 
       <section className="bz-close" aria-labelledby="bz-close-title">
         <div className="bz-close-media" aria-hidden="true">
-          <img src={PHOTOS.close} alt="" />
+          <img src={PHOTOS.close} alt="Sardinia travel photo" />
         </div>
         <StockLabel />
         <div className="bz-close-copy">

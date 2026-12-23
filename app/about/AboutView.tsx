@@ -192,7 +192,7 @@ export function AboutView() {
           <div className="ab-open-media" aria-hidden="true">
             <picture>
               <source media="(max-width: 700px)" srcSet="/about/hero-m.webp" />
-              <img src="/about/hero.webp" alt="" decoding="async" fetchPriority="high" />
+              <img src="/about/hero.webp" alt="Hero" decoding="async" fetchPriority="high" />
             </picture>
             <div className="ab-open-shade" />
           </div>
@@ -263,7 +263,7 @@ export function AboutView() {
             <article className="ab-work-card" data-ab-reveal key={item.title} style={{ ["--ab-delay" as string]: `${index * 0.2}s` }}>
               <span className="ab-work-badge">{item.icon}</span>
               <div className="ab-work-media">
-                <img src={item.img} alt="" loading="lazy" decoding="async" />
+                <img src={item.img} alt="Sardinia travel photo" loading="lazy" decoding="async" />
               </div>
               <div className="ab-work-copy">
                 <p>{it ? item.itTitle : item.title}</p>

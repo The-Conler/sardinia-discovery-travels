@@ -9,7 +9,7 @@ import "./rent.css";
 export const metadata: Metadata = pageMeta({
   title: "Rent a car in Sardinia | Sardinia Discovery Travels",
   description:
-    "Small, medium and big cars for Sardinia. Choose a size and request the car for your trip.",
+    "Rent a small, medium or large car for your Sardinia trip. Choose the size you need and send a request for your travel dates and pickup.",
   path: "/rent-a-car",
 });
 

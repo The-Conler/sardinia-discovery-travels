@@ -12,7 +12,7 @@ type NavEvent = {
 };
 
 const INSTAGRAM = "https://www.instagram.com/";
-const WHATSAPP = "https://wa.me/393000000000";
+const WHATSAPP = "https://wa.me/393758474768";
 const EMAIL = "info@sardiniadiscoverytravels.com";
 
 export function DesktopMenu({
@@ -46,20 +46,23 @@ export function DesktopMenu({
 
       <div className="desktop-menu-contact">
         <p className="desktop-menu-kicker">{it ? "Contatto diretto" : "Direct contact"}</p>
-        <a className="desktop-menu-email" href={`mailto:${EMAIL}`}>
+        <a className="desktop-menu-email" href={`mailto:${EMAIL}`} onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}>
           {EMAIL}
+        </a>
+        <a className="desktop-menu-email" href="tel:+393758474768" onClick={() => { void import("./analytics").then((mod) => mod.trackPhoneClick()); }}>
+          +39 375 847 4768
         </a>
         <div className="desktop-menu-social">
           <a href={INSTAGRAM} target="_blank" rel="noreferrer noopener">
             Instagram
           </a>
-          <a href={WHATSAPP} target="_blank" rel="noreferrer noopener">
+          <a href={WHATSAPP} target="_blank" rel="noreferrer noopener" onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}>
             WhatsApp
           </a>
         </div>
       </div>
 
-      <a className="desktop-menu-cta" href={plan} onClick={(event) => onNavigate(event, plan)}>
+      <a className="desktop-menu-cta" href={plan} onClick={(event) => { void import("./analytics").then((mod) => mod.trackBeginTripPlan("menu")); onNavigate(event, plan); }}>
         {it ? "Pianifica viaggio" : "Plan your trip"}
       </a>
     </div>

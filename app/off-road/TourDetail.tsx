@@ -9,7 +9,6 @@ import { BookingCard } from "../experience-detail/BookingCard";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
 import { detailCopy, publicText } from "../experience-detail/copy";
 import type { DetailModel } from "../experience-detail/model";
-import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import "../boat-tours/boat-experience.css";
 
@@ -78,11 +77,9 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
     shareLabel: copied ? copy.copied : copy.share,
   };
 
-  const scrollToAsk = () => {
-    const el = document.getElementById("ask");
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (node: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (el && smoother) smoother.scrollTo(el, true, "top 120px");
-    else el?.scrollIntoView({ behavior: "smooth", block: "start" });
+  const requestTour = () => {
+    if (!inBasket) toggleBasket(t.id);
+    window.location.href = "/plan-your-trip";
   };
 
   return (
@@ -95,7 +92,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
           <BookingCard
             it={it}
             priceLine={t.price}
-            onCheck={scrollToAsk}
+            onCheck={requestTour}
             onBasket={() => toggleBasket(t.id)}
             basketOn={inBasket}
           >
@@ -104,7 +101,6 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
         )}
       />
       <div className="ht-page or-page ort-rest">
-        <OffRoadRequestForm snapshot={null} today="" lockTour={t} sectionId="ask" />
         {others.length ? (
           <section className="ht-section" aria-labelledby="ort-more">
             <div className="ht-inner">

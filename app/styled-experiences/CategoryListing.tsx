@@ -152,7 +152,7 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           </form>
         </MobileOpening>
         <div className="sx-hero-media">
-          <img src={photo} alt="" decoding="async" fetchPriority="high" />
+          <img src={photo} alt="Sardinia travel photo" decoding="async" fetchPriority="high" />
           <StockMark src={photo} corner="right" />
           <div className="sx-hero-shade" />
         </div>

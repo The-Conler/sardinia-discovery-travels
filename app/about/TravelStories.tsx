@@ -559,7 +559,7 @@ export function TravelStories() {
             return (
               <div className="ab-story-slot" style={{ ["--stories-slot" as string]: physical }} aria-hidden={duplicate || undefined} key={`${copy}-${story.title}`}>
                 <article className="ab-story-card" data-copy={duplicate ? "true" : "false"} data-focused={physical === LEADING ? "true" : "false"}>
-                  <img className="ab-story-photo" src={story.img} alt="" draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
+                  <img className="ab-story-photo" src={story.img} alt="Sardinia travel photo" draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
                   <StockMark src={story.img} />
                   <div className="ab-story-shade" aria-hidden="true" />
                   <button type="button" className="ab-story-hit" tabIndex={-1} data-story-slot={physical} aria-label={title} />

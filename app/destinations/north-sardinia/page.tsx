@@ -35,7 +35,7 @@ export default function NorthSardiniaPage() {
           <div className="north-hero-bg" aria-hidden="true">
             <picture>
               <source media="(max-width: 640px)" srcSet="/destinations/north/ns-hero-phone.webp" />
-              <img src="/destinations/north/ns-hero.webp" alt="" fetchPriority="high" decoding="async" />
+              <img src="/destinations/north/ns-hero.webp" alt="Ns hero" fetchPriority="high" decoding="async" />
             </picture>
           </div>
           <div className="north-discovery-content">

@@ -184,7 +184,7 @@ export function BasketCheckout() {
                   return (
                     <article key={line.id} className="xb-exp">
                       <div className="xb-exp-main">
-                      {src ? <img src={src} alt="" /> : <span className="xb-exp-ph" />}
+                      {src ? <img src={src} alt="Sardinia travel photo" /> : <span className="xb-exp-ph" />}
                       <div>
                         <div className="xb-exp-top">
                           <div>

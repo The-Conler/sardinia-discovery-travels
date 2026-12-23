@@ -72,7 +72,7 @@ export function TourCard({ tour: t, saved, onToggle, role = "listitem" }: { tour
     <article className="or-bcard xp-card" role={role} aria-label={name}>
       <a className="or-bcard-open xp-card-open" href={href} aria-label={`Open ${name}`} />
       <div className="or-bcard-photo xp-card-photo">
-        <img src={t.img} alt="" loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
+        <img src={t.img} alt={name} loading="lazy" decoding="async" draggable={false} style={t.pos ? { objectPosition: t.pos } : undefined} />
         <StockMark src={t.img} />
       </div>
       <div className="xp-card-blur" aria-hidden="true" />

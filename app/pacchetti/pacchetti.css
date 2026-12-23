@@ -1931,6 +1931,7 @@ body:has(.pk-detail) { background: #161412; }
 
 /* Package detail. The opening fills the first screen. --pu is one visual pixel. */
 .pkd.pk-nsp-page { padding-top: 0; }
+body:has(.pkd) .travel-header.is-top .nav-pill { background: transparent; }
 .pkd-open { position: relative; margin-left: calc(var(--pk-gutter) * -1); margin-right: calc(var(--pk-gutter) * -1); min-height: calc(100 * var(--svh)); color: #f6f1ea; background: #1a1816; }
 .pkd-open-media { position: absolute; inset: 0; overflow: hidden; }
 .pkd-open-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
@@ -2009,11 +2010,11 @@ body:has(.pk-detail) { background: #161412; }
 .pkd-tab { flex: none; height: auto; padding: calc(12 * var(--pu)) calc(2 * var(--pu)); border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: transparent; color: rgba(248, 244, 238, 0.58); font: inherit; font-size: calc(16 * var(--pu)); font-weight: 500; cursor: pointer; white-space: nowrap; }
 .pkd-tab.is-on { background: transparent; border-bottom-color: #11b6bb; color: #f8f4ee; }
 .pkd-tabrule { display: none; }
-.pkd-tabbar { border-bottom: 1px solid rgba(248, 244, 238, 0.12); }
+.pkd-tabbar { border-bottom: 0; }
 .pkd-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.9fr); gap: calc(40 * var(--pu)); align-items: start; margin-top: calc(36 * var(--pu)); }
 .pkd-split.is-full { grid-template-columns: minmax(0, 1fr); }
 .pkd-days { position: relative; margin: 0; padding: 0; list-style: none; }
-.pkd-days > li { position: relative; display: grid; grid-template-columns: calc(140 * var(--pu)) calc(18 * var(--pu)) minmax(0, 1fr) calc(42 * var(--pu)); gap: calc(14 * var(--pu)); align-items: start; padding: calc(18 * var(--pu)) 0; border-bottom: 1px solid rgba(246, 241, 234, 0.12); }
+.pkd-days > li { position: relative; display: grid; grid-template-columns: calc(140 * var(--pu)) calc(18 * var(--pu)) minmax(0, 1fr) calc(42 * var(--pu)); gap: calc(14 * var(--pu)); align-items: start; padding: calc(22 * var(--pu)) 0; border-bottom: 0; }
 .pkd-days > li::before { content: ""; position: absolute; top: 0; bottom: 0; left: calc(140 * var(--pu) + 8 * var(--pu)); width: 1px; background: rgba(246, 241, 234, 0.2); }
 .pkd-daymark { display: flex; flex-direction: column; gap: calc(4 * var(--pu)); }
 .pkd-daymark span { color: #11b6bb; font-size: calc(13 * var(--pu)); font-weight: 700; letter-spacing: 0.04em; text-transform: none; }

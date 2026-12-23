@@ -26,7 +26,7 @@ export function RegionPage({
         <main className="north-page">
           <section className="north-discovery north-discovery--hero" aria-labelledby={titleId}>
             <div className="north-hero-bg" aria-hidden="true">
-              <img src={image} alt="" fetchPriority="high" decoding="async" />
+              <img src={image} alt="Sardinia travel photo" fetchPriority="high" decoding="async" />
             </div>
             <div className="north-discovery-content">
               <RegionHighlights region={region} titleId={titleId} />

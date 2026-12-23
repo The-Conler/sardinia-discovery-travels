@@ -4,7 +4,7 @@ import { RegionPage } from "../RegionPage";
 
 export const metadata: Metadata = pageMeta({
   title: "West Sardinia | Sardinia Discovery Travels",
-  description: "Wild cliffs, surf horizons, and untouched shores.",
+  description: "Plan west Sardinia with a local team: wild cliffs, surf shores, boat days and villages, arranged around your dates and your group.",
   path: "/destinations/west-sardinia",
 });
 

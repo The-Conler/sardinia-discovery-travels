@@ -8,6 +8,8 @@ import { splitItineraryStop } from "../itineraryTime";
 import type { DetailModel } from "./model";
 import "./experience-detail.css";
 import "./hero-fade.css";
+import { JsonLd } from "../JsonLd";
+import { trackViewExperience } from "../analytics";
 
 function fact(model: DetailModel, test: RegExp) {
   return [...model.about, ...model.meta].find((item) => test.test(item.label))?.value || "";
@@ -102,6 +104,10 @@ export function ExperienceDetailView({
     return () => window.removeEventListener("keydown", onKey);
   }, [light, photos.length]);
 
+  useEffect(() => {
+    trackViewExperience(model.title, typeof window === "undefined" ? "" : window.location.pathname);
+  }, [model.title]);
+
   const scrollToBook = () => {
     const el = document.getElementById("hf-book");
     const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (node: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
@@ -111,6 +117,14 @@ export function ExperienceDetailView({
 
   return (
     <div className="ed hf">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "TouristTrip",
+        name: model.title,
+        description: model.lead || model.overview[0] || model.title,
+        touristType: model.badges.filter(Boolean)[0] || "Traveler",
+        provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
+      }} />
       <div className="hf-hero">
         {photos[0] ? (
           <button type="button" onClick={() => setLight(0)} style={{ display: "block", width: "100%", height: "100%", padding: 0, border: 0, background: "transparent", cursor: "pointer" }}>

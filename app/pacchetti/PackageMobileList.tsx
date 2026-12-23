@@ -85,7 +85,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
     <div className="pk-mobile">
       <header className="pk-mobile-hero">
         <p className="pk-mobile-eyebrow">{it ? "Sardegna, a modo tuo" : "Sardinia, your way"}</p>
-        <h1>{it ? "Viaggi pensati intorno all'isola." : "Journeys shaped around the island."}</h1>
+        <h2>{it ? "Viaggi pensati intorno all'isola." : "Journeys shaped around the island."}</h2>
         <p className="pk-mobile-lead">
           {it
             ? "Scegli un itinerario e aprilo giorno per giorno. Date, ritmo e dettagli si definiscono nella richiesta."
@@ -113,7 +113,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
             <article className="pk-mobile-card xp-card" key={pkg.slug}>
               <a className="xp-card-open" href={href} aria-label={copy.title} />
               <div className="pk-mobile-photo xp-card-photo">
-                {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : null}
+                {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
                 {photo && isStockPhoto(photo) ? <StockLabel /> : null}
               </div>
               <div className="xp-card-blur" aria-hidden="true" />

@@ -659,7 +659,7 @@ export function PlanView() {
             const photo = item.id === "holiday" ? "/destinations/north/ns-pelosa.webp" : item.id === "break" ? "/locations/castelsardo.webp" : "/images/stock/experiences/kayak.webp";
             return (
               <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch(item.id === plan.kind ? { kind: item.id } : { kind: item.id, arrival: "", departure: "", preferred: "", month: "", flex: "", flexWindow: "", nights: "" })}>
-                <img src={photo} alt="" />
+                <img src={photo} alt="Sardinia travel photo" />
                 <span className="py-kind-shade" aria-hidden="true" />
                 <LineIcon name={item.icon} />
                 <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>

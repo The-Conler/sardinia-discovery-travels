@@ -8,7 +8,7 @@ import { KAYAK } from "../styled-experiences/kayak";
 
 export const metadata: Metadata = pageMeta({
   title: "Adventure | Sardinia Discovery Travels",
-  description: "Trekking of 4 or 8 hours, in the morning or the afternoon.",
+  description: "Book adventure days in Sardinia, from morning and afternoon treks to kayak trips, with local guides and clear plans for your dates.",
   path: "/escursioni",
 });
 

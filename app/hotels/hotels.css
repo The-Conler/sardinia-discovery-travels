@@ -792,8 +792,24 @@
 .ht-star.is-on { color: #f8f4ee; border-color: #2f7f88; background: rgba(47, 127, 136, 0.2); }
 .ht-star.is-on .ht-icon { fill: currentColor; }
 
-/* The carousel runs edge to edge; its first card lines up with the content. */
-.ht-section.ht-stays { padding-left: 0; padding-right: 0; }
-.ht-stays > .ht-inner { box-sizing: border-box; max-width: calc(1280 * var(--hu) + 2 * var(--ht-gutter)); padding-inline: var(--ht-gutter); }
+/* Listing grids use the full page width and line up with the heading. */
+.ht-section.ht-stays { padding-left: var(--ht-gutter); padding-right: var(--ht-gutter); }
+.ht-stays > .ht-inner { box-sizing: border-box; max-width: none; padding-inline: 0; }
+.ht-stay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+  margin-top: calc(28 * var(--hu));
+}
+@media (min-width: 768px) {
+  .ht-stay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .ht-stay-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .ht-stay-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 #areas .ht-lead { max-width: 40ch; }

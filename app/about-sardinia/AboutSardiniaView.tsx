@@ -70,7 +70,7 @@ function TipIcon({ name }: { name: string }) {
 function Slot({ src, className }: { src: string | null; className?: string }) {
   return (
     <div className={`as-slot${src ? "" : " is-empty"}${className ? ` ${className}` : ""}`}>
-      {src ? <img src={src} alt="" /> : null}
+      {src ? <img src={src} alt="Sardinia travel photo" /> : null}
     </div>
   );
 }

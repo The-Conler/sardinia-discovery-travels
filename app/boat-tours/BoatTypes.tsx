@@ -308,7 +308,7 @@ export function BoatTypes() {
                 {list.map((item, itemIndex) => (
                   <li key={item.name}>
                     <button type="button" className={itemIndex === boatAt ? "is-on" : ""} onClick={() => pick(itemIndex)}>
-                      <img src={item.photos[0]} alt="" />
+                      <img src={item.photos[0]} alt="Sardinia travel photo" />
                       <span>{item.name}</span>
                       <i aria-hidden="true" />
                     </button>
@@ -323,7 +323,7 @@ export function BoatTypes() {
                   <span>{photos.length ? `${shot + 1} / ${photos.length}` : ""}</span>
                 </header>
                 <div className={expanded ? "bf-frame is-full" : "bf-frame"}>
-                  {photos[shot] ? <img src={photos[shot]} alt="" /> : null}
+                  {photos[shot] ? <img src={photos[shot]} alt="Sardinia travel photo" /> : null}
                   {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}>‹</button> : null}
                   {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}>›</button> : null}
                   <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}>↗</button>
@@ -331,7 +331,7 @@ export function BoatTypes() {
                 <div className="bf-thumbs">
                   {photos.map((src, photoIndex) => (
                     <button type="button" key={src} className={photoIndex === shot ? "is-on" : ""} aria-label={`${photoIndex + 1} / ${photos.length}`} onClick={() => { setShotAt(photoIndex); setExpanded(false); }}>
-                      <img src={src} alt="" />
+                      <img src={src} alt="Sardinia travel photo" />
                     </button>
                   ))}
                 </div>

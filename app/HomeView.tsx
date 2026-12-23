@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
+import { FaqSection } from "./FaqSection";
 import { MosaicReveal } from "./MosaicReveal";
 import { GoogleReviews } from "./GoogleReviews";
 import { CinematicHero } from "./CinematicHero";
@@ -1192,7 +1193,7 @@ export function HomeView() {
               >
                 {experienceItems.map((item) => (
                   <a className="home-exp-card" href={item.href} key={item.href}>
-                    <img src={item.image} alt="" loading="lazy" decoding="async" />
+                    <img src={item.image} alt={selectedLanguage.code === "it" ? item.titleIt : item.title} loading="lazy" decoding="async" />
                     <StockMark src={item.image} />
                     <div className="home-exp-copy">
                       <p>{selectedLanguage.code === "it" ? "Esperienza" : "Experience"}</p>
@@ -1240,7 +1241,7 @@ export function HomeView() {
                 <article className="home-package-card xp-card" key={pkg.slug}>
                   <a className="xp-card-open" href={href} aria-label={copy.title} />
                   <div className="xp-card-photo">
-                    {photo ? <img src={photo} alt="" loading="lazy" decoding="async" /> : null}
+                    {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />
@@ -1279,6 +1280,8 @@ export function HomeView() {
           <GoogleReviews />
 
           <MosaicReveal headline={selectedLanguage.code === "it" ? ["Un posto per", "rallentare."] : ["Somewhere to", "slow down."]} />
+
+          <FaqSection />
 
         </main>
         <SiteFooter />

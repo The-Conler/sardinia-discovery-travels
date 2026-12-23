@@ -108,7 +108,7 @@ export function FoodWineView() {
     <>
       <section className="sx-hero sx-hero-open fw-open" aria-label={label}>
         <div className="sx-hero-media">
-          <img src={HERO} alt="" decoding="async" fetchPriority="high" />
+          <img src={HERO} alt="Sardinia travel photo" decoding="async" fetchPriority="high" />
           <StockMark src={HERO} corner="right" />
           <div className="sx-hero-shade" />
         </div>

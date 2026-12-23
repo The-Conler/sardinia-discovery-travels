@@ -223,7 +223,7 @@ export function PackageHero({
           return (
             <div key={pkg.slug} className={`pk-slidehero-bg${on ? " is-on" : ""}${on && reveal ? " is-reveal" : ""}${leave ? " is-leaving" : ""}`}>
               <div className="pk-slidehero-photo">
-                <img src={src} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                <img src={src} alt="Sardinia travel photo" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
                 {on ? <StockMark src={src} corner="right" /> : null}
               </div>
             </div>
@@ -284,7 +284,7 @@ export function PackageHero({
                 onClick={() => go(i, true)}
               >
                 <span className="pk-slidehero-num" aria-hidden="true">{pad(i + 1)}</span>
-                <img src={realPhoto(pkg) ?? ""} alt="" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                <img src={realPhoto(pkg) ?? ""} alt="Sardinia travel photo" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
               </button>
             ))}
           </div>

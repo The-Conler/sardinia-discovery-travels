@@ -136,7 +136,7 @@ export function PhoneMenu({
               <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`} {...stripPointer}>
                 {group.rows.map((row) => (
                   <a className="phone-menu-card" href={row.href} key={row.href} onClick={go(row.href)}>
-                    <img src={menuThumb(row.image)} alt="" />
+                    <img src={menuThumb(row.image)} alt="Sardinia travel photo" />
                     <span>{label(row, it)}</span>
                   </a>
                 ))}
@@ -175,7 +175,7 @@ export function PhoneMenu({
         </a>
 
         <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
-          <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
+          <img src="/pacchetti/carnevale-mamoiada.webp" alt="Carnevale mamoiada" />
           <span>
             <em>{it ? "In evidenza" : "Featured"}</em>
             <strong>{it ? "Pacchetto Carnevale" : "Carnival Package"}</strong>

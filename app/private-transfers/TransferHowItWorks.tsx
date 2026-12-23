@@ -41,7 +41,7 @@ export function TransferHowItWorks() {
                       <div className="north-step-mock">
                         <div className="pt-step-pack">
                           <span className="pt-step-shot">
-                            <img src="/transfers/opening.webp" alt="" />
+                            <img src="/transfers/opening.webp" alt="Opening" />
                           </span>
                           <span className="pt-step-pack-copy">
                             <strong>{t.previewTitle}</strong>

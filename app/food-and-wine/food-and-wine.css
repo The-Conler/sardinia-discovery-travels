@@ -153,175 +153,110 @@
 .fw-open-primary:hover { background: #fff; }
 .fw-open-secondary:hover { background: rgba(20, 20, 22, 0.82); }
 
-.fw-show { background: #141414; color: #f8f4ee; }
-.fw-show-list { display: none; }
-.fw-show-pin {
-  display: block;
-  height: calc(100 * var(--svh));
-  overflow: hidden;
-  background: #141414;
-  padding-bottom: calc(12 * var(--pu));
-}
-.fw-show-stage {
-  position: relative;
+.fw-icons {
+  --pu: calc(1px / var(--site-zoom, 1));
+  display: grid;
+  grid-template-columns: minmax(0, 34%) minmax(0, 66%);
+  align-items: stretch;
+  gap: calc(28 * var(--pu));
+  box-sizing: border-box;
   width: 100%;
-  height: 100%;
+  padding: calc(72 * var(--pu)) calc(36 * var(--pu));
+  background: #121313;
+  color: #f8f4ee;
+  font-family: var(--font-geist-sans), Geist, sans-serif;
+}
+.fw-icons-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: calc(400 * var(--pu));
+}
+.fw-icons-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  margin: 0 0 calc(14 * var(--pu));
+  padding: calc(6 * var(--pu)) calc(12 * var(--pu));
+  border: 1px solid rgba(17, 182, 187, 0.35);
+  border-radius: 999px;
+  background: rgba(17, 182, 187, 0.18);
+  color: #11b6bb;
+  font-size: calc(13 * var(--pu));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.fw-icons h2 {
+  margin: 0;
+  max-width: 11ch;
+  color: #fff;
+  font-family: var(--font-geist-sans), Geist, sans-serif;
+  font-size: calc(44 * var(--pu));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.fw-icons-lead {
+  margin: calc(14 * var(--pu)) 0 0;
+  max-width: 28ch;
+  color: rgba(248, 244, 238, 0.68);
+  font-size: calc(16 * var(--pu));
+  line-height: 1.45;
+}
+.fw-icons-nav {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--pu));
+  margin-top: calc(28 * var(--pu));
+}
+.fw-icons-btn {
+  display: grid;
+  place-items: center;
+  width: calc(44 * var(--pu));
+  height: calc(44 * var(--pu));
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.fw-icons-btn:disabled { opacity: 0.35; cursor: default; }
+.fw-icons-btn:focus-visible { outline: 2px solid #11b6bb; outline-offset: 3px; }
+.fw-icons-count {
+  margin: 0 0 0 calc(6 * var(--pu));
+  color: rgba(248, 244, 238, 0.78);
+  font-size: calc(14 * var(--pu));
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.fw-icons-stage {
   min-width: 0;
   overflow: hidden;
 }
-.fw-show-track {
+.fw-icons-track {
   display: flex;
-  align-items: center;
-  gap: calc(28 * var(--pu));
-  height: 100%;
-  padding: 0;
+  gap: calc(16 * var(--pu));
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
 }
-.fw-spec-tile {
-  position: relative;
-  flex: 0 0 auto;
-  width: calc(350 * var(--pu));
-  height: min(calc(500 * var(--pu)), calc(70 * var(--svh)));
-  aspect-ratio: 350 / 500;
-  padding: 0;
-  border: 0;
-  background: #1f1d1c;
-  overflow: hidden;
+.fw-icon-card.xp-card {
+  flex: 0 0 calc((100% - 32 * var(--pu)) / 3);
+  width: calc((100% - 32 * var(--pu)) / 3);
+  height: calc(400 * var(--pu));
+  border-radius: calc(28 * var(--pu));
+  box-shadow: none;
 }
-.fw-spec-hit {
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
+.fw-icon-card .xp-card-body h3 {
+  font-size: calc(22 * var(--pu));
+  -webkit-line-clamp: 2;
 }
-.fw-spec-tile img,
-.fw-spec-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform-origin: center center;
-}
-.fw-spec-tile img {
-  transform: scale(1.25);
-  will-change: transform;
-}
-.fw-spec-tile.is-open img,
-.fw-spec-card.is-open img {
-  filter: blur(4px);
-}
-.fw-spec-reveal {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: flex-end;
-  padding: calc(28 * var(--pu)) calc(26 * var(--pu)) calc(32 * var(--pu));
-  background: rgba(16, 15, 14, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  cursor: pointer;
-}
-.fw-spec-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.72;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.96 0 0 0 0 0.9 0 0 0 1.15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  background-size: 180px 180px;
-}
-.fw-spec-close {
-  position: absolute;
-  top: calc(14 * var(--pu));
-  right: calc(14 * var(--pu));
-  z-index: 2;
-  width: calc(36 * var(--pu));
-  height: calc(36 * var(--pu));
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #fff;
-  font-size: calc(28 * var(--pu));
-  font-weight: 300;
-  line-height: 1;
-  cursor: pointer;
-}
-.fw-spec-reveal-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 100%;
-  pointer-events: none;
-}
-.fw-show.is-open .fw-show-cross { opacity: 0; }
-.fw-show-cross {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  color: #fff;
-  font-size: calc(28 * var(--pu));
-  font-weight: 300;
-  line-height: 1;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
-}
-.fw-show-count {
-  position: absolute;
-  left: 50%;
-  bottom: calc(42 * var(--pu));
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.35em;
-  height: 1.2em;
-  margin: 0;
-  color: #fff;
-  font-size: calc(15 * var(--pu));
-  letter-spacing: 0.04em;
-  line-height: 1.2em;
-  white-space: nowrap;
-  transform: translateX(-50%);
-}
-.fw-show-roll {
-  display: block;
-  min-width: 0.8em;
-  height: 1.2em;
-  overflow: hidden;
-}
-.fw-show-num {
-  display: block;
-  animation: fw-roll 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.fw-show-total { display: block; }
-@keyframes fw-roll {
-  from { transform: translateY(70%); opacity: 0.2; }
-  to { transform: translateY(0); opacity: 1; }
-}
-.fw-show-type {
-  margin: 0 0 calc(10 * var(--pu));
-  color: rgba(248, 244, 238, 0.72);
-  font-size: calc(14 * var(--pu));
-  font-weight: 500;
-}
-.fw-spec-reveal-copy h2 {
-  margin: 0 0 calc(12 * var(--pu));
-  color: #fff;
-  font-family: var(--font-display-serif), Georgia, "Times New Roman", serif;
-  font-size: calc(32 * var(--pu));
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-.fw-spec-reveal-copy > p:last-child {
-  margin: 0;
-  color: rgba(248, 244, 238, 0.9);
-  font-size: calc(15 * var(--pu));
-  line-height: 1.45;
+.fw-icon-card .xp-card-desc {
+  -webkit-line-clamp: 1;
+  font-size: calc(13.5 * var(--pu));
 }
 
 .fw-search {
@@ -368,35 +303,21 @@
   .fw-page .fw-search .boat-book { width: calc(100% - 28px); padding-right: 58px; }
 }
 
-@media (max-width: 768px) {
-  .fw-show { height: auto; }
-  .fw-show-pin { display: none; }
-  .fw-show-list {
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
-    padding: 48px 20px 24px;
+@media (max-width: 767px) {
+  .fw-icons {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 48px 0 36px;
   }
-  .fw-spec-card { min-width: 0; }
-  .fw-spec-photo {
-    position: relative;
-    width: min(100%, 350px);
-    aspect-ratio: 350 / 500;
-    margin: 0 auto 12px;
-    overflow: hidden;
-    background: #1f1d1c;
+  .fw-icons-copy { min-height: 0; padding: 0 20px; }
+  .fw-icons h2 { max-width: none; font-size: 34px; }
+  .fw-icons-lead { max-width: 36ch; font-size: 15px; }
+  .fw-icons-stage { padding-left: 20px; }
+  .fw-icon-card.xp-card {
+    flex-basis: min(78vw, 300px);
+    width: min(78vw, 300px);
+    height: 400px;
   }
-  .fw-spec-card .fw-show-count {
-    position: static;
-    transform: none;
-    justify-content: center;
-    margin: 0;
-  }
-  .fw-spec-reveal { padding: 28px 22px 26px; }
-  .fw-spec-close { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 28px; }
-  .fw-spec-reveal-copy h2 { font-size: 30px; }
-  .fw-spec-reveal-copy > p:last-child { font-size: 15px; }
-  .fw-show-type { font-size: 14px; }
 }
 
 @media (max-width: 700px) {

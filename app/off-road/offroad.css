@@ -56,23 +56,36 @@
   body:has(.or-page) .travel-header.is-scrolled .nav-pill { border: 0; border-bottom: 0; border-radius: 0; background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* ---------- Quad cards, in the boat-catalogue card design ---------- */
-.or-btrack { align-items: stretch; }
-.or-bcard { scroll-snap-align: start; }
+/* ---------- Quad cards, full-width vertical grid ---------- */
 .or-bcard * { box-sizing: border-box; }
-.ht-track.is-dragging .or-bcard { pointer-events: none; }
-.or-bgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 16px; }
-.ort-rest { padding-bottom: 120px; }
+.or-page .ht-section.or-tours { padding-left: var(--ht-gutter); padding-right: var(--ht-gutter); }
+.or-page .or-tours > .ht-inner {
+  max-width: none;
+  padding-inline: 0;
+}
+.or-tour-grid,
+.or-bgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+.or-page .or-tour-grid { margin-top: calc(28 * var(--hu)); }
+.ort-rest {
+  padding: 48px clamp(20px, 3vw, 40px) 120px;
+  background: #121313;
+}
+.ort-rest .ht-inner { max-width: none; padding: 0; }
 #ask { scroll-margin-top: 120px; }
-@media (max-width: 640px) {
-  .or-bgrid { grid-template-columns: 1fr; }
+@media (min-width: 768px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .or-page .or-btrack, .or-tour .or-bgrid {
-    zoom: calc(1 / var(--site-zoom));
-    width: 100%;
-  }
-  .or-page .or-btrack { grid-auto-columns: 340px; gap: 16px; }
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ort-rest { zoom: calc(1 / var(--site-zoom)); }
+}
+@media (min-width: 1280px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
 }

@@ -3087,7 +3087,7 @@ function mareOpRef(e, n){
 }
 function mapsLink(p, latP, lngP){
   const extra = `${latP ? ` data-lat="${latP}"` : ''}${lngP ? ` data-lng="${lngP}"` : ''}`;
-  return `<p class="bt-maps"><a href="#" data-action="maps" data-kind="google" data-p="${p}"${extra}>${esc(t('bt_maps'))}</a><a href="#" data-action="maps" data-kind="apple" data-p="${p}"${extra}>${esc(t('bt_apple'))}</a></p>`;
+  return `<p class="bt-maps"><a href="https://www.google.com/maps" data-action="maps" data-kind="google" data-p="${p}"${extra}>${esc(t('bt_maps'))}</a><a href="https://maps.apple.com/" data-action="maps" data-kind="apple" data-p="${p}"${extra}>${esc(t('bt_apple'))}</a></p>`;
 }
 function boatWire(boat){
   const type = typeof boat === 'string' ? boat : boat?.type;

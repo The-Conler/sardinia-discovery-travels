@@ -142,7 +142,7 @@
   align-items: start;
 }
 .ed-lead { margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
-.ed-main section { padding: 28px 0; border-top: 1px solid rgba(248, 244, 238, 0.1); }
+.ed-main section { padding: 36px 0 0; border-top: 0; }
 .ed h2 { margin-bottom: 16px; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
 .ed-about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
 .ed-about-item { display: flex; align-items: flex-start; gap: 14px; }

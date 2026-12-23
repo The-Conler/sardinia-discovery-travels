@@ -325,4 +325,4 @@ export function galleryFor(t: Tour): GalleryItem[] {
 }
 
 /** Other tours row: the same group first, then the rest. */
-export const otherTours = (t: Tour, n = 3) => [...TOURS.filter((o) => o.id !== t.id && o.group === t.group), ...TOURS.filter((o) => o.group !== t.group)].slice(0, n);
+export const otherTours = (t: Tour, n = 4) => [...TOURS.filter((o) => o.id !== t.id && o.group === t.group), ...TOURS.filter((o) => o.group !== t.group)].slice(0, n);
