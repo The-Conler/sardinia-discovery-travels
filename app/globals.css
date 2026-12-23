@@ -460,7 +460,7 @@ button {
 
 .travel-header.is-top .nav-link,
 .travel-header.is-top .nav-link-static {
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55), 0 2px 18px rgba(0, 0, 0, 0.4);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 2px 14px rgba(0, 0, 0, 0.55);
 }
 
 .travel-header.is-scrolled .nav-link {
@@ -3522,7 +3522,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
     height: calc(100% + 12px);
     transform: translateX(-50%);
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 12, 14, 0.56) 0%, rgba(8, 12, 14, 0.18) 58%, rgba(8, 12, 14, 0) 100%);
+    background: linear-gradient(180deg, rgba(8, 12, 14, 0.68) 0%, rgba(8, 12, 14, 0.24) 58%, rgba(8, 12, 14, 0) 100%);
   }
 
   .nav-pill,
@@ -5867,7 +5867,19 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
     height: 168px;
     transform: translateX(-50%);
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(8, 12, 14, 0.62) 0%, rgba(8, 12, 14, 0.22) 58%, rgba(8, 12, 14, 0) 100%);
+    background: linear-gradient(180deg, rgba(8, 12, 14, 0.74) 0%, rgba(8, 12, 14, 0.28) 58%, rgba(8, 12, 14, 0) 100%);
+  }
+
+  .travel-header.is-top .brand-mark img {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.72)) drop-shadow(0 3px 14px rgba(0, 0, 0, 0.55));
+  }
+
+  html:not([data-theme="light"]) .travel-header.is-top .partner-pill,
+  html:not([data-theme="light"]) .travel-header.is-top .language-button,
+  html:not([data-theme="light"]) .travel-header.is-top .menu-trigger,
+  html:not([data-theme="light"]) .travel-header.is-top .theme-toggle {
+    background: rgba(8, 12, 14, 0.58);
+    border-color: rgba(248, 244, 238, 0.34);
   }
 }
 
