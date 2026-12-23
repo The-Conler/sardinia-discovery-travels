@@ -8,6 +8,7 @@ import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
 import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
 import { PhoneMenu } from "./PhoneMenu";
+import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
 import { syncHeaderChrome } from "./headerChrome";
 import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 
@@ -204,26 +205,17 @@ export function SiteHeader() {
 
     window.addEventListener("keydown", onKeyDown);
 
-    const w = window as unknown as {
-      ScrollSmoother?: { get?: () => { paused: (v: boolean) => void } | undefined };
-    };
-    const smoother = w.ScrollSmoother?.get?.();
-    smoother?.paused(true);
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    lockMenuScroll();
 
     window.requestAnimationFrame(() => {
-      const closeBtn = panel?.querySelector<HTMLElement>(".site-menu-close");
-      (closeBtn || focusables()[0])?.focus();
+      const closeBtn = panel?.querySelector<HTMLElement>(".phone-menu-close, .site-menu-close");
+      (closeBtn || focusables()[0])?.focus({ preventScroll: true });
     });
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      smoother?.paused(false);
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      const mobile = window.matchMedia("(max-width: 1023px)").matches;
+      unlockMenuScroll(mobile ? 320 : 0);
       (menuButtonRef.current ?? previouslyFocused)?.focus?.({ preventScroll: true });
     };
   }, [isMenuOpen]);

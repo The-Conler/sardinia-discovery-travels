@@ -1282,7 +1282,18 @@
     gap: 18px;
     margin-bottom: 28px;
   }
-  .north-discovery--hero .dest-capsule { max-width: 100%; }
+  .north-discovery--hero .dest-capsule {
+    width: 100%;
+    max-width: 100%;
+    justify-content: stretch;
+    padding: 5px;
+  }
+  .north-discovery--hero .dest-capsule .north-category {
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 8px;
+  }
 }
 @media (max-width: 640px) {
   .north-hero-bg { height: min(338px, 100%); }

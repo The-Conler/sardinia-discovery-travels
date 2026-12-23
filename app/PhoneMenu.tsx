@@ -63,6 +63,7 @@ export function PhoneMenu({
   const [open, setOpen] = useState<Record<string, boolean>>({});
   const home = it ? "/?lang=it" : "/";
   const packages = it ? "/pacchetti" : "/packages/";
+  const carnival = it ? "/pacchetti/pacchetto-carnevale" : "/packages/pacchetto-carnevale";
   const plan = it ? "/plan-your-trip?lang=it" : "/plan-your-trip";
   const partner = `/partner?lang=${it ? "it" : "en"}`;
   const groups = [
@@ -91,14 +92,22 @@ export function PhoneMenu({
         </button>
         <div className="acc-a">
           <div className="acc-in">
-            <div className="phone-menu-rows acc-body">
-              {group.rows.map((row) => (
-                <a className="phone-menu-row" href={row.href} key={row.href} onClick={go(row.href)}>
-                  <img src={menuThumb(row.image)} alt="" />
-                  <span>{label(row, it)}</span>
-                </a>
-              ))}
-            </div>
+            {group.rows.every((row) => row.image) ? (
+              <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`}>
+                {group.rows.map((row) => (
+                  <a className="phone-menu-card" href={row.href} key={row.href} onClick={go(row.href)}>
+                    <img src={menuThumb(row.image)} alt="" />
+                    <span>{label(row, it)}</span>
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <div className="phone-menu-fallback acc-body">
+                {group.rows.map((row) => (
+                  <a href={row.href} key={row.href} onClick={go(row.href)}>{label(row, it)}</a>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -124,6 +133,15 @@ export function PhoneMenu({
         </a>
         {section(groups[2])}
         {section(groups[3])}
+
+        <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
+          <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
+          <span>
+            <em>{it ? "In evidenza" : "Featured"}</em>
+            <strong>{it ? "Pacchetto Carnevale" : "Carnival Package"}</strong>
+            <small>{it ? "3–10 Feb 2027, 8 giorni" : "3–10 Feb 2027, 8 days"}</small>
+          </span>
+        </a>
 
         <div className="phone-menu-utility">
           <a href="/about" onClick={go("/about")}>{it ? "Chi siamo" : "About"}</a>
