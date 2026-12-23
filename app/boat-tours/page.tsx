@@ -10,6 +10,7 @@ import { BoatTypes } from "./BoatTypes";
 import { BoatMosaic } from "./BoatMosaic";
 import { BoatReviews } from "./BoatReviews";
 import { MobileOpening } from "../MobileOpening";
+import { OpeningIcon } from "../openingIcons";
 
 const PORTS = ["Palau", "Cannigione", "Olbia", "Santa Teresa", "Golfo Aranci", "San Teodoro", "La Maddalena", "Porto Rafael", "Poltu Quatu"];
 const DESTINATIONS = [
@@ -157,11 +158,11 @@ export default function BoatToursPage() {
                 searchLabel={it ? "Cerca esperienze in barca" : "Search boat experiences"}
                 chipsHeading={it ? "Tipo" : "Type"}
                 chips={[
-                  { id: "Catamaran", label: it ? "Catamarano" : "Catamaran" },
-                  { id: "Sailboat", label: it ? "Barca a vela" : "Sailboat" },
-                  { id: "Monomaran", label: it ? "Monomarano" : "Monomaran" },
-                  { id: "RIB", label: it ? "Gommone" : "RIB" },
-                  { id: "Yacht", label: "Yacht" },
+                  { id: "Catamaran", label: it ? "Catamarano" : "Catamaran", icon: <OpeningIcon id="Catamaran" /> },
+                  { id: "Sailboat", label: it ? "Barca a vela" : "Sailboat", icon: <OpeningIcon id="Sailboat" /> },
+                  { id: "Monomaran", label: it ? "Monomarano" : "Monomaran", icon: <OpeningIcon id="Monomaran" /> },
+                  { id: "RIB", label: it ? "Gommone" : "RIB", icon: <OpeningIcon id="RIB" /> },
+                  { id: "Yacht", label: "Yacht", icon: <OpeningIcon id="Yacht" /> },
                 ]}
                 activeChip={typeChip}
                 onChip={(id) => {

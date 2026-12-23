@@ -12,7 +12,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-const PHONE = "(max-width: 640px)";
+const PHONE = "(max-width: 767px)";
 // Areas the bar must not cover on phones.
 const AVOID = "form, .ht-request, [data-floating-avoid]";
 
@@ -43,9 +43,41 @@ function ContactIcon() {
 }
 
 export function FloatingActions() {
-  // The dock stays visible on every page and follows the scroll. It is not tucked away.
+  // Phones keep a single contact toggle so the dock never covers search, chips, or card arrows.
   const [tucked, setTucked] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [phone, setPhone] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const manual = useRef<{ y: number } | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const restBox = useRef<DOMRect | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia(PHONE);
+    const sync = () => {
+      setPhone(mq.matches);
+      if (!mq.matches) setOpen(false);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: PointerEvent) => {
+      if (root.current && !root.current.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointer);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   useEffect(() => {
     const mq = window.matchMedia(PHONE);
@@ -126,10 +158,41 @@ export function FloatingActions() {
     setTucked(false);
   };
 
-  const linkTab = tucked ? -1 : undefined;
+  useEffect(() => {
+    if (!phone) {
+      setBlocked(false);
+      return;
+    }
+    const hits = () => {
+      const el = root.current;
+      if (!el || open) {
+        setBlocked(false);
+        return;
+      }
+      const live = el.getBoundingClientRect();
+      if (!el.classList.contains("is-blocked")) restBox.current = live;
+      const box = restBox.current ?? live;
+      const nodes = document.querySelectorAll(".mo-search, .mo-chip, .mo-dest, .boatfleets-next, .boatfleets-prev, .boatfleet-view");
+      const overlap = [...nodes].some((node) => {
+        const other = node.getBoundingClientRect();
+        return other.width > 0 && other.height > 0 && !(box.right < other.left || box.left > other.right || box.bottom < other.top || box.top > other.bottom);
+      });
+      setBlocked(overlap);
+    };
+    hits();
+    window.addEventListener("scroll", hits, { passive: true });
+    window.addEventListener("resize", hits);
+    return () => {
+      window.removeEventListener("scroll", hits);
+      window.removeEventListener("resize", hits);
+    };
+  }, [phone, open]);
+
+  const collapsed = phone && !open;
+  const linkTab = tucked || collapsed ? -1 : undefined;
 
   return (
-    <div className={`floating-actions${tucked ? " is-tucked" : ""}`} aria-label="Contact and social">
+    <div ref={root} className={`floating-actions${tucked ? " is-tucked" : ""}${phone ? " is-phone" : ""}${open ? " is-open" : ""}${blocked ? " is-blocked" : ""}`} aria-label="Contact and social">
       <button
         className="floating-actions-tab"
         type="button"
@@ -138,6 +201,15 @@ export function FloatingActions() {
         aria-hidden={!tucked}
         onClick={reveal}
       />
+      <button
+        className="floating-actions-toggle"
+        type="button"
+        aria-label={open ? "Hide contact options" : "Show contact options"}
+        aria-expanded={open}
+        onClick={() => setOpen((value) => (blocked ? true : !value))}
+      >
+        <ContactIcon />
+      </button>
       <a
         className="floating-action"
         tabIndex={linkTab}

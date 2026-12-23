@@ -13,6 +13,7 @@ import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import type { SearchSnapshot } from "./OffRoadRequestForm";
 import { MobileOpening } from "../MobileOpening";
+import { OpeningIcon } from "../openingIcons";
 import { useSiteLang } from "../siteLang";
 
 function Kicker({ children }: { children: ReactNode }) {
@@ -90,7 +91,7 @@ export function OffRoadView() {
           prompt={it ? "Dove vuoi guidare?" : "Where do you want to drive?"}
           searchLabel={it ? "Cerca tour off road" : "Search off road tours"}
           chipsHeading={it ? "Tipo" : "Type"}
-          chips={TOUR_KINDS.map((item) => ({ id: item, label: item }))}
+          chips={TOUR_KINDS.map((item) => ({ id: item, label: item, icon: <OpeningIcon id={item} /> }))}
           activeChip={kind || "all"}
           onChip={(id) => {
             const next = kind === id ? "" : id as TourKind;

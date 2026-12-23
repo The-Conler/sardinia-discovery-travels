@@ -18,28 +18,32 @@ const EXPERIENCES: Row[] = [
   { en: "Boat Tours", it: "Tour in barca", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
   { en: "Off-Road", it: "Off-Road", href: "/off-road", image: "/experiences/off-road.webp" },
   { en: "Food & Wine", it: "Enogastronomia", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
-  { en: "Adventure", it: "Avventura", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { en: "Excursions", it: "Escursioni", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { en: "Kayak", it: "Kayak", href: "/kayak", image: "/kayak/tepilora-1.webp" },
+  { en: "Shepherd experiences", it: "Esperienze dai pastori", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.webp" },
   { en: "Workshop", it: "Laboratorio", href: "/workshop", image: "/workshop/loom.webp" },
+  { en: "Cooking classes", it: "Corsi di cucina", href: "/cooking-class", image: "/experiences/cooking-class.webp" },
 ];
 
 const SERVICES: Row[] = [
-  { en: "Hotel", it: "Hotel", href: "/hotels", image: "/experiences/hotel.webp" },
-  { en: "Private transfer", it: "Trasferimento privato", href: "/private-transfers", image: "/explore/private-transfer.webp" },
-  { en: "Rent a car", it: "Noleggio", href: "/rent-a-car", image: "/explore/car-rental.webp" },
+  { en: "Private transfers", it: "Transfer privati", href: "/private-transfers", image: "/explore/private-transfer.webp" },
+  { en: "Rent a car", it: "Noleggio auto", href: "/rent-a-car", image: "/explore/car-rental.webp" },
+  { en: "Hotels & stays", it: "Hotel & soggiorni", href: "/hotels", image: "/experiences/hotel.webp" },
 ];
 
 const EXPLORE: Row[] = [
-  { en: "About Sardinia", it: "Scopri la Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
-  { en: "The Blue Zone", it: "La Blue Zone", href: "/blue-zone", image: "/explore/blue-zone.webp" },
-  { en: "Top Events", it: "Top Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
+  { en: "About us", it: "Chi siamo", href: "/about", image: "/about/hero.webp" },
+  { en: "About Sardinia", it: "La Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
+  { en: "Events", it: "Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
+  { en: "Guides", it: "Guide", href: "/blue-zone", image: "/explore/blue-zone.webp" },
 ];
 
 const DESTINATIONS: Row[] = [
-  { en: "North", it: "Nord della Sardegna", href: "/destinations/north-sardinia", image: "/destinations/north-sardinia.webp" },
-  { en: "South", it: "Sud della Sardegna", href: "/destinations/south-sardinia", image: "/destinations/south-sardinia.webp" },
-  { en: "West", it: "Ovest della Sardegna", href: "/destinations/west-sardinia", image: "/destinations/west-sardinia.webp" },
-  { en: "East", it: "Est della Sardegna", href: "/destinations/east-sardinia", image: "/destinations/east-sardinia.webp" },
-  { en: "Interlands", it: "Entroterra", href: "/destinations/interlands", image: "/destinations/interlands.webp" },
+  { en: "North", it: "Nord", href: "/destinations/north-sardinia", image: "/destinations/north-sardinia.webp" },
+  { en: "East", it: "Est", href: "/destinations/east-sardinia", image: "/destinations/east-sardinia.webp" },
+  { en: "South", it: "Sud", href: "/destinations/south-sardinia", image: "/destinations/south-sardinia.webp" },
+  { en: "West", it: "Ovest", href: "/destinations/west-sardinia", image: "/destinations/west-sardinia.webp" },
+  { en: "Inland", it: "Centro", href: "/destinations/interlands", image: "/destinations/interlands.webp" },
   { en: "Islands", it: "Isole", href: "/destinations/islands", image: "/destinations/islands.webp" },
 ];
 
@@ -65,6 +69,8 @@ export function PhoneMenu({
   const packages = it ? "/pacchetti" : "/packages/";
   const carnival = it ? "/pacchetti/pacchetto-carnevale" : "/packages/pacchetto-carnevale";
   const plan = it ? "/plan-your-trip?lang=it" : "/plan-your-trip";
+  const about = it ? "/about?lang=it" : "/about";
+  const contact = it ? "/contact?lang=it" : "/contact";
   const partner = `/partner?lang=${it ? "it" : "en"}`;
   const groups = [
     { id: "experiences", en: "Experiences", it: "Esperienze", rows: EXPERIENCES },
@@ -74,8 +80,8 @@ export function PhoneMenu({
   ];
 
   useEffect(() => {
-    if (!menuOpen) return;
     setOpen({});
+    if (!menuOpen) return;
     const scroller = document.querySelector<HTMLElement>(".phone-menu-scroll");
     if (scroller) scroller.scrollTop = 0;
   }, [menuOpen]);
@@ -132,22 +138,14 @@ export function PhoneMenu({
         </button>
         <div className="acc-a">
           <div className="acc-in">
-            {group.rows.every((row) => row.image) ? (
-              <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`} {...stripPointer}>
-                {group.rows.map((row) => (
-                  <a className="phone-menu-card" href={row.href} key={row.href} onClick={go(row.href)}>
-                    <img src={menuThumb(row.image)} alt="Sardinia travel photo" />
-                    <span>{label(row, it)}</span>
-                  </a>
-                ))}
-              </div>
-            ) : (
-              <div className="phone-menu-fallback acc-body">
-                {group.rows.map((row) => (
-                  <a href={row.href} key={row.href} onClick={go(row.href)}>{label(row, it)}</a>
-                ))}
-              </div>
-            )}
+            <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`} {...stripPointer}>
+              {group.rows.map((row) => (
+                <a className="phone-menu-card" href={row.href} key={row.href} onClick={go(row.href)}>
+                  <img src={menuThumb(row.image)} alt="" />
+                  <span>{label(row, it)}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -168,27 +166,26 @@ export function PhoneMenu({
       <div className="phone-menu-scroll">
         {section(groups[0])}
         {section(groups[1])}
-        {section(groups[2])}
-        {section(groups[3])}
         <a className="phone-menu-title phone-menu-direct" href={packages} onClick={go(packages)}>
           {it ? "Pacchetti" : "Packages"}
         </a>
+        {section(groups[2])}
+        {section(groups[3])}
 
         <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
-          <img src="/pacchetti/carnevale-mamoiada.webp" alt="Carnevale mamoiada" />
+          <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
           <span>
             <em>{it ? "In evidenza" : "Featured"}</em>
             <strong>{it ? "Pacchetto Carnevale" : "Carnival Package"}</strong>
             <small>{it ? "3–10 Feb 2027, 8 giorni" : "3–10 Feb 2027, 8 days"}</small>
           </span>
         </a>
-
       </div>
 
       <div className="phone-menu-utility">
-        <a href="/about" onClick={go("/about")}>{it ? "Chi siamo" : "About us"}</a>
-        <a href="/contact" onClick={go("/contact")}>{it ? "Contatti" : "Contact"}</a>
-        <a href={partner} onClick={go(partner)}>Partner</a>
+        <a href={about} onClick={go(about)}>{it ? "Chi siamo" : "About us"}</a>
+        <a href={contact} onClick={go(contact)}>{it ? "Contatti" : "Contact"}</a>
+        <a href={partner} onClick={go(partner)}>{it ? "Partner" : "Partners"}</a>
       </div>
 
       <div className="phone-menu-footer">

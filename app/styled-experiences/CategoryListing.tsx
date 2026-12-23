@@ -7,6 +7,7 @@ import type { StyledCard } from "./data";
 import { Catalogue } from "./Catalogue";
 import { KIND_LABEL, KindIcon, TREK_KINDS, type TrekKind, kindsFor } from "./kinds";
 import { MobileOpening } from "../MobileOpening";
+import { OpeningIcon } from "../openingIcons";
 import "./styled.css";
 
 const MONTHS = [
@@ -93,8 +94,8 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           searchLabel={it ? `Cerca ${label}` : `Search ${label}`}
           chipsHeading={hasKinds ? (it ? "Tipo" : "Type") : (places.length ? (it ? "Località" : "Location") : undefined)}
           chips={hasKinds
-            ? usedKinds.map((item) => ({ id: item, label: it ? KIND_LABEL[item].it : KIND_LABEL[item].en }))
-            : places.map((name) => ({ id: name, label: name }))}
+            ? usedKinds.map((item) => ({ id: item, label: it ? KIND_LABEL[item].it : KIND_LABEL[item].en, icon: <KindIcon kind={item} /> }))
+            : places.map((name) => ({ id: name, label: name, icon: <OpeningIcon id="pin" /> }))}
           activeChip={hasKinds ? kind : place}
           onChip={(id) => {
             if (hasKinds) setKind(id as TrekKind);

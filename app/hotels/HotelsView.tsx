@@ -14,6 +14,7 @@ import { basketCopy } from "../basket/copy";
 import { useSiteLang } from "../siteLang";
 import { CardExploreButton } from "../CardExplore";
 import { MobileOpening } from "../MobileOpening";
+import { OpeningIcon } from "../openingIcons";
 
 const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
 const where = (a: Area) => (a === "Inland" ? "inland" : `in the ${a}`);
@@ -127,7 +128,7 @@ export function HotelsView() {
           prompt={it ? "Dove vuoi soggiornare?" : "Where do you want to stay?"}
           searchLabel={it ? "Cerca soggiorni" : "Search stays"}
           chipsHeading={it ? "Tipo" : "Type"}
-          chips={STAY_TYPES.map((item) => ({ id: item.id, label: item.id }))}
+          chips={STAY_TYPES.map((item) => ({ id: item.id, label: item.id, icon: <OpeningIcon id={item.id} /> }))}
           activeChip={type || "all"}
           onChip={(id) => {
             const next = type === id ? "" : id as StayType;

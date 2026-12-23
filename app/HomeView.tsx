@@ -26,6 +26,7 @@ import { basketCopy } from "./basket/copy";
 import { ThemeToggle } from "./ThemeToggle";
 import { CardExploreLink } from "./CardExplore";
 import { MobileOpening } from "./MobileOpening";
+import { OpeningIcon } from "./openingIcons";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -945,7 +946,7 @@ export function HomeView() {
           prompt={selectedLanguage.code === "it" ? "Dove vuoi andare?" : "Where do you want to go?"}
           searchLabel={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
           chipsHeading={selectedLanguage.code === "it" ? "Tipo" : "Type"}
-          chips={PLAN_KINDS.map((item) => ({ id: item.id, label: selectedLanguage.code === "it" ? item.shortIt : item.shortEn }))}
+          chips={PLAN_KINDS.map((item) => ({ id: item.id, label: selectedLanguage.code === "it" ? item.shortIt : item.shortEn, icon: <OpeningIcon id={item.id} /> }))}
           activeChip={tripKind || "all"}
           onChip={(id) => setTripKind(id)}
           open={sheetOpen}
