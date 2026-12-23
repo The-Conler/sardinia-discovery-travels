@@ -5895,8 +5895,7 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
 
   html:not([data-theme="light"]) .travel-header.is-top .partner-pill,
   html:not([data-theme="light"]) .travel-header.is-top .language-button,
-  html:not([data-theme="light"]) .travel-header.is-top .menu-trigger,
-  html:not([data-theme="light"]) .travel-header.is-top .theme-toggle {
+  html:not([data-theme="light"]) .travel-header.is-top .menu-trigger {
     background: rgba(8, 12, 14, 0.58);
     border-color: rgba(248, 244, 238, 0.34);
   }

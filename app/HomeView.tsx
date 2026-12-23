@@ -23,7 +23,6 @@ import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
 import { packageStock } from "./stock/slots";
 import { toggleBasket, useBasket } from "./basket/store";
 import { basketCopy } from "./basket/copy";
-import { ThemeToggle } from "./ThemeToggle";
 import { CardExploreLink } from "./CardExplore";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
@@ -672,7 +671,6 @@ export function HomeView() {
               <a className="partner-pill" href="/plan-your-trip">
                 <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
               </a>
-              <ThemeToggle lang={selectedLanguage.code} />
               <div
                 ref={languageMenu.ref}
                 className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}

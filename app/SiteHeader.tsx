@@ -12,7 +12,6 @@ import { DesktopMenu } from "./DesktopMenu";
 import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
 import { syncHeaderChrome } from "./headerChrome";
 import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
-import { ThemeToggle } from "./ThemeToggle";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -305,7 +304,6 @@ export function SiteHeader() {
             <a className="partner-pill" href="/plan-your-trip">
               <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
             </a>
-            <ThemeToggle lang={selectedLanguage.code} />
             <div
               ref={languageMenu.ref}
               className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
