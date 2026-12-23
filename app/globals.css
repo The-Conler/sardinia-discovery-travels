@@ -6354,7 +6354,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-strip {
     display: flex;
     gap: 10px;
-    padding-bottom: 12px;
+    padding-top: 14px;
+    padding-bottom: 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     touch-action: pan-x pan-y;
     -webkit-overflow-scrolling: touch;
@@ -6395,7 +6396,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-fallback {
     display: grid;
     gap: 8px;
-    padding-bottom: 16px;
+    padding-top: 14px;
+    padding-bottom: 14px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
   .phone-menu-fallback a {
