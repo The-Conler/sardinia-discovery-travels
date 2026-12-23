@@ -32,7 +32,6 @@ const SERVICES: Row[] = [
 ];
 
 const EXPLORE: Row[] = [
-  { en: "About us", it: "Chi siamo", href: "/about", image: "/about/hero.webp" },
   { en: "About Sardinia", it: "La Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
   { en: "Events", it: "Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
   { en: "Guides", it: "Guide", href: "/blue-zone", image: "/explore/blue-zone.webp" },
@@ -171,6 +170,9 @@ export function PhoneMenu({
         </a>
         {section(groups[2])}
         {section(groups[3])}
+        <a className="phone-menu-title phone-menu-direct" href={about} onClick={go(about)}>
+          {it ? "Chi siamo" : "About us"}
+        </a>
 
         <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
           <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
@@ -180,18 +182,17 @@ export function PhoneMenu({
             <small>{it ? "3–10 Feb 2027, 8 giorni" : "3–10 Feb 2027, 8 days"}</small>
           </span>
         </a>
-      </div>
 
-      <div className="phone-menu-utility">
-        <a href={about} onClick={go(about)}>{it ? "Chi siamo" : "About us"}</a>
-        <a href={contact} onClick={go(contact)}>{it ? "Contatti" : "Contact"}</a>
-        <a href={partner} onClick={go(partner)}>{it ? "Partner" : "Partners"}</a>
-      </div>
+        <div className="phone-menu-utility">
+          <a href={contact} onClick={go(contact)}>{it ? "Contatti" : "Contact"}</a>
+          <a href={partner} onClick={go(partner)}>{it ? "Partner" : "Partners"}</a>
+        </div>
 
-      <div className="phone-menu-footer">
-        <a className="phone-menu-cta" href={plan} onClick={go(plan)}>
-          {it ? "Pianifica il viaggio" : "Plan your trip"}
-        </a>
+        <div className="phone-menu-footer">
+          <a className="phone-menu-cta" href={plan} onClick={go(plan)}>
+            {it ? "Pianifica il viaggio" : "Plan your trip"}
+          </a>
+        </div>
       </div>
     </div>
   );

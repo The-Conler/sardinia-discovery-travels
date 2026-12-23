@@ -6288,16 +6288,15 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     pointer-events: auto;
     visibility: visible;
     transition-delay: 0s;
-    background: #121313;
   }
   .site-menu-overlay:not(.is-open) {
     pointer-events: none;
     visibility: hidden;
   }
   .site-menu-backdrop {
-    background: #121313;
-    -webkit-backdrop-filter: blur(28px) saturate(1.05);
-    backdrop-filter: blur(28px) saturate(1.05);
+    background: rgba(16, 18, 19, 0.84);
+    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(22px);
     opacity: 0;
     transform: translateZ(0);
     transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -6314,7 +6313,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     padding: max(12px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom));
     border: 0;
     border-radius: 0;
-    background: #121313;
+    background: transparent;
     background-image: none;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
@@ -6371,7 +6370,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-logo img {
     display: block;
     width: auto;
-    height: 36px;
+    height: 44px;
   }
   .phone-menu-close {
     position: static;
@@ -6392,8 +6391,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .phone-menu-scroll {
     position: relative;
     z-index: 1;
-    display: flex;
-    flex-direction: column;
+    display: block;
     flex: 1;
     min-height: 0;
     overflow-x: hidden;
@@ -6414,6 +6412,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     margin: 0;
     padding: 16px 0;
     border: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     background: transparent;
     color: #f8f4ee;
     font-family: var(--font-display-serif), "Playfair Display", Georgia, serif;
@@ -6504,7 +6503,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     display: flex;
     gap: 14px;
     align-items: center;
-    margin-top: auto;
+    margin-top: 18px;
     padding: 10px;
     border: 1px solid rgba(248, 244, 238, 0.14);
     border-radius: 16px;
@@ -6544,8 +6543,8 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     display: flex;
     flex: none;
     gap: 20px;
-    margin-top: 4px;
-    padding: 12px 0 10px;
+    margin-top: 14px;
+    padding: 4px 0 12px;
     font-size: 14px;
     font-weight: 500;
   }
@@ -6581,12 +6580,12 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     padding: max(8px, env(safe-area-inset-top)) 18px max(8px, env(safe-area-inset-bottom));
   }
   .phone-menu-top { margin-bottom: 2px; }
-  .phone-menu-logo img { height: 32px; }
+  .phone-menu-logo img { height: 40px; }
   .phone-menu-close { width: 42px; height: 42px; font-size: 26px; }
   .phone-menu-title { padding: 12px 0; font-size: 28px; }
   .phone-menu-group.acc > .acc-q,
   .phone-menu-group.acc.is-open > .acc-q { padding-bottom: 8px; }
-  .phone-menu-featured { margin-top: 10px; padding: 8px; }
+  .phone-menu-featured { margin-top: 14px; padding: 8px; }
   .phone-menu-featured img { width: 52px; height: 52px; }
   .phone-menu-featured strong { font-size: 16px; }
   .phone-menu-utility { padding: 8px 0; }
