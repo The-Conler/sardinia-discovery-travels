@@ -1,8 +1,7 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { menuThumb } from "./menuThumbs";
-import { writeSiteLang } from "./siteLang";
 
 type NavEvent = {
   preventDefault: () => void;
@@ -16,11 +15,11 @@ type NavEvent = {
 type Row = { en: string; it: string; href: string; image: string };
 
 const EXPERIENCES: Row[] = [
-  { en: "Off-Road", it: "Fuoristrada", href: "/off-road", image: "/experiences/off-road.webp" },
-  { en: "Adventure", it: "Adventure", href: "/escursioni", image: "/experiences/escursioni.webp" },
-  { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
-  { en: "Workshop", it: "Laboratorio", href: "/workshop", image: "/workshop/loom.webp" },
   { en: "Boat Tours", it: "Tour in barca", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
+  { en: "Off-Road", it: "Off-Road", href: "/off-road", image: "/experiences/off-road.webp" },
+  { en: "Food & Wine", it: "Enogastronomia", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
+  { en: "Adventure", it: "Avventura", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { en: "Workshop", it: "Laboratorio", href: "/workshop", image: "/workshop/loom.webp" },
 ];
 
 const SERVICES: Row[] = [
@@ -44,23 +43,24 @@ const DESTINATIONS: Row[] = [
   { en: "Islands", it: "Isole", href: "/destinations/islands", image: "/destinations/islands.webp" },
 ];
 
-const WHATSAPP_HREF = "https://wa.me/393000000000";
-
 function label(row: Row, it: boolean) {
   return it ? row.it : row.en;
 }
 
 export function PhoneMenu({
   lang,
+  menuOpen,
   onNavigate,
   onClose,
 }: {
   lang: "en" | "it";
+  menuOpen: boolean;
   onNavigate: (event: NavEvent, href: string) => void;
   onClose: () => void;
 }) {
   const it = lang === "it";
-  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [open, setOpen] = useState<Record<string, boolean>>({ experiences: true });
+  const drag = useRef({ x: 0, y: 0, dragged: false, active: false });
   const home = it ? "/?lang=it" : "/";
   const packages = it ? "/pacchetti" : "/packages/";
   const carnival = it ? "/pacchetti/pacchetto-carnevale" : "/packages/pacchetto-carnevale";
@@ -73,7 +73,47 @@ export function PhoneMenu({
     { id: "explore", en: "Explore", it: "Esplora", rows: EXPLORE },
   ];
 
-  const go = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => onNavigate(event, href);
+  useEffect(() => {
+    if (!menuOpen) return;
+    setOpen({ experiences: true });
+    const scroller = document.querySelector<HTMLElement>(".phone-menu-scroll");
+    if (scroller) scroller.scrollTop = 0;
+  }, [menuOpen]);
+
+  const markStart = (x: number, y: number) => {
+    drag.current = { x, y, dragged: false, active: true };
+  };
+  const markMove = (x: number, y: number) => {
+    if (!drag.current.active) return;
+    if (Math.abs(x - drag.current.x) > 8 || Math.abs(y - drag.current.y) > 8) drag.current.dragged = true;
+  };
+  const markEnd = () => {
+    drag.current.active = false;
+  };
+  const stripPointer = {
+    onPointerDown: (event: PointerEvent<HTMLDivElement>) => markStart(event.clientX, event.clientY),
+    onPointerMove: (event: PointerEvent<HTMLDivElement>) => markMove(event.clientX, event.clientY),
+    onPointerUp: markEnd,
+    onPointerCancel: markEnd,
+    onTouchStart: (event: TouchEvent<HTMLDivElement>) => {
+      const touch = event.touches[0];
+      if (touch) markStart(touch.clientX, touch.clientY);
+    },
+    onTouchMove: (event: TouchEvent<HTMLDivElement>) => {
+      const touch = event.touches[0];
+      if (touch) markMove(touch.clientX, touch.clientY);
+    },
+    onTouchEnd: markEnd,
+  };
+
+  const go = (href: string) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (drag.current.dragged) {
+      event.preventDefault();
+      drag.current.dragged = false;
+      return;
+    }
+    onNavigate(event, href);
+  };
 
   const section = (group: (typeof groups)[number]) => {
     const isOpen = Boolean(open[group.id]);
@@ -93,7 +133,7 @@ export function PhoneMenu({
         <div className="acc-a">
           <div className="acc-in">
             {group.rows.every((row) => row.image) ? (
-              <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`}>
+              <div className={`phone-menu-strip acc-body${group.rows.length > 3 ? " is-scroll" : ""}`} {...stripPointer}>
                 {group.rows.map((row) => (
                   <a className="phone-menu-card" href={row.href} key={row.href} onClick={go(row.href)}>
                     <img src={menuThumb(row.image)} alt="" />
@@ -154,18 +194,6 @@ export function PhoneMenu({
         <a className="phone-menu-cta" href={plan} onClick={go(plan)}>
           {it ? "Pianifica il viaggio" : "Plan your trip"}
         </a>
-        <div className="phone-menu-meta">
-          <p>
-            <a href={WHATSAPP_HREF} target="_blank" rel="noreferrer noopener">WhatsApp</a>
-            <span aria-hidden="true"> / </span>
-            <a href="mailto:info@sardiniadiscoverytravels.com">info@sardiniadiscoverytravels.com</a>
-          </p>
-          <div className="phone-menu-lang" role="group" aria-label={it ? "Lingua" : "Language"}>
-            <button type="button" className={it ? "is-active" : ""} aria-pressed={it} onClick={() => writeSiteLang("it")}>IT</button>
-            <span aria-hidden="true">/</span>
-            <button type="button" className={!it ? "is-active" : ""} aria-pressed={!it} onClick={() => writeSiteLang("en")}>EN</button>
-          </div>
-        </div>
       </div>
     </div>
   );

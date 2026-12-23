@@ -897,6 +897,7 @@ export function HomeView() {
             <div className="site-menu-content">
               <PhoneMenu
                 lang={selectedLanguage.code === "it" ? "it" : "en"}
+                menuOpen={isMenuOpen}
                 onClose={closeSiteMenu}
                 onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
               />
