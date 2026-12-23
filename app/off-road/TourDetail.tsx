@@ -4,9 +4,10 @@ import { useState } from "react";
 import { detailsFor, galleryFor, otherTours } from "./offRoadData";
 import type { Tour } from "./offRoadData";
 import { useSiteLang } from "../siteLang";
-import { toggleBasket, useBasket } from "../basket/store";
+import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { BookingCard } from "../experience-detail/BookingCard";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
+import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { detailCopy, publicText } from "../experience-detail/copy";
 import type { DetailModel } from "../experience-detail/model";
 import { TourCard, useSavedTours } from "./TourCard";
@@ -24,8 +25,11 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   const basket = useBasket();
   const [copied, setCopied] = useState(false);
   const [date, setDate] = useState("");
+  const [guestCount, setGuestCount] = useState(2);
   const copy = detailCopy(it);
   const inBasket = basket.some((line) => line.id === t.id);
+  const maxGuests = maxGuestsFrom(t.facts.find((fact) => fact.icon === "users")?.label, 8);
+  const people = Math.min(maxGuests, Math.max(1, guestCount));
 
   const share = async () => {
     const url = window.location.href;
@@ -77,8 +81,14 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
     shareLabel: copied ? copy.copied : copy.share,
   };
 
+  const saveGuests = () => {
+    const adding = !inBasket;
+    toggleBasket(t.id);
+    if (adding) updateBasket(t.id, { date, people });
+  };
   const requestTour = () => {
     if (!inBasket) toggleBasket(t.id);
+    updateBasket(t.id, { date, people });
     window.location.href = "/plan-your-trip";
   };
 
@@ -87,16 +97,17 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
       <ExperienceDetailView
         model={model}
         basketOn={inBasket}
-        onBasket={() => toggleBasket(t.id)}
+        onBasket={saveGuests}
         booking={(
           <BookingCard
             it={it}
             priceLine={t.price}
             onCheck={requestTour}
-            onBasket={() => toggleBasket(t.id)}
+            onBasket={saveGuests}
             basketOn={inBasket}
           >
             <label>{it ? "Data" : "Date"}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
+            <GuestSelect it={it} value={guestCount} max={maxGuests} onChange={setGuestCount} />
           </BookingCard>
         )}
       />

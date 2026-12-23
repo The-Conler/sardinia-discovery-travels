@@ -34,6 +34,9 @@
 body:has(.xb-fab) .sdt-top {
   bottom: 98px;
 }
+body:has(.hf-cta:not(.is-away)) .sdt-top {
+  bottom: 96px;
+}
 html[data-theme="light"] .sdt-top {
   border-color: rgba(22, 24, 25, 0.12);
   background: rgba(255, 255, 255, 0.88);
@@ -51,7 +54,8 @@ html[data-theme="light"] .sdt-top {
   }
   body:has(.pkd-phone-bar:not(.is-away)) .sdt-top,
   body:has(.ed-m-bar:not(.is-away)) .sdt-top,
-  body:has(.xd-bar.is-on) .sdt-top {
+  body:has(.xd-bar.is-on) .sdt-top,
+  body:has(.hf-cta:not(.is-away)) .sdt-top {
     bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
   body:has(.xb-fab):has(.pkd-phone-bar:not(.is-away)) .sdt-top,

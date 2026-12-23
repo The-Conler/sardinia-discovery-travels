@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { askHref } from "../contact/ask";
-import { toggleBasket, useBasket } from "../basket/store";
+import { toggleBasket, updateBasket, useBasket } from "../basket/store";
+import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { useSiteLang } from "../siteLang";
 import { BookingCard } from "../experience-detail/BookingCard";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
@@ -33,6 +34,13 @@ export function Detail({ card }: { card: StyledCard }) {
   const id = `${card.group}:${card.slug}`;
   const saved = favs.includes(id);
   const inBasket = basket.some((line) => line.id === id);
+  const maxGuests = maxGuestsFrom(card.people ? (it ? card.people.it : card.people.en) : "", 12);
+  const guests = Math.min(maxGuests, Math.max(1, people));
+  const saveGuests = () => {
+    const adding = !inBasket;
+    toggleBasket(id);
+    if (adding) updateBasket(id, { date, people: guests });
+  };
 
   const title = it ? card.title.it : card.title.en;
   const share = async () => {
@@ -68,19 +76,21 @@ export function Detail({ card }: { card: StyledCard }) {
     <ExperienceDetailView
       model={model}
       basketOn={inBasket}
-      onBasket={() => toggleBasket(id)}
+      onBasket={saveGuests}
       booking={(
         <BookingCard
           it={it}
           onCheck={() => {
-            const bits = [title, date, people ? `${people} ${it ? "partecipanti" : "participants"}` : ""].filter(Boolean);
+            if (!inBasket) toggleBasket(id);
+            updateBasket(id, { date, people: guests });
+            const bits = [title, date, guests ? `${guests} ${it ? "persone" : "guests"}` : ""].filter(Boolean);
             window.location.href = askHref(card.slug, bits.join(" · "));
           }}
-          onBasket={() => toggleBasket(id)}
+          onBasket={saveGuests}
           basketOn={inBasket}
         >
           <label>{it ? "Data" : "Date"}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
-          <label>{it ? "Partecipanti" : "Participants"}<input type="number" min={1} max={30} value={people} onChange={(event) => setPeople(Number(event.target.value))} /></label>
+          <GuestSelect it={it} value={people} max={maxGuests} onChange={setPeople} />
         </BookingCard>
       )}
     />

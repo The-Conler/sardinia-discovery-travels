@@ -9,6 +9,7 @@ import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { BookingCard } from "../experience-detail/BookingCard";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
+import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { publicText } from "../experience-detail/copy";
 import type { DetailModel } from "../experience-detail/model";
 
@@ -365,7 +366,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [reduced, setReduced] = useState(0);
   const [children, setChildren] = useState(0);
   const [exclusive, setExclusive] = useState(false);
-  const [language, setLanguage] = useState("");
+  const [guestCount, setGuestCount] = useState(2);
   const [needDate, setNeedDate] = useState(false);
   const departure = departureChoice || detail?.departures?.[0] || "";
 
@@ -437,12 +438,13 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
 
   const inclusions = detail?.inclusions?.filter((item) => item.label) || card.body.included.map((label) => ({ icon: "anchor", label }));
   const guestMax = detail?.participants?.match(/\d+/g)?.at(-1);
+  const maxGuests = maxGuestsFrom(detail?.participants, 12);
   const boatFacts = boatPresentation(detail?.boatText || "", it, guestMax);
   const lunchStep = detail?.programme?.find((step) => /aperitif|aperitivo|lunch|pranzo|tasting|degustazione/i.test(step.title || ""));
   const lunch = detail?.tasteText ? lunchPresentation(detail.tasteText, detail.tasteDiet || "", detail.includedLong || "", it) : null;
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
-  const languagePills = languages.split(/[|/·,]/).map((item) => item.trim()).filter(Boolean);
   const goodToKnow = (detail?.useful ?? []).filter((row) => !/language|lingue/i.test(row.label || "") && /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
+  const people = Math.min(maxGuests, Math.max(1, perPerson ? guests || guestCount : guestCount));
   const meetingRaw = detail?.meetingAddress || factValue(card, /meeting|incontro/i);
   const meeting = meetingRaw ? splitMeeting(meetingRaw) : null;
   const clock = detail?.meetingTime ? clockText(detail.meetingTime) : "";
@@ -466,13 +468,14 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   };
   const submit = () => {
     if (!id || !date || !estimate || (perPerson && guests < 1)) return;
+    const booked = perPerson ? guests : people;
     if (!basket.some((line) => line.id === id)) toggleBasket(id);
     const labels = it
       ? { departure: "Partenza", adults: "Adulti", reduced: "Ridotti", children: "Bambini", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
       : { departure: "Departure", adults: "Adults", reduced: "Reduced", children: "Children", exclusive: "Exclusive", estimate: "Estimate", note: "Note" };
     updateBasket(id, {
       date,
-      people: guests,
+      people: booked,
       answers: {
         ...(choice ? { [it ? "Barca" : "Boat"]: choice.label } : {}),
         [labels.departure]: departure,
@@ -482,7 +485,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         [labels.exclusive]: exclusiveOn ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
         [labels.estimate]: euro(estimate, lang),
         [labels.note]: detail?.confirmNote || "",
-        ...(language ? { [it ? "Lingua" : "Language"]: language } : {}),
       },
     });
     router.push("/experience-basket");
@@ -553,21 +555,31 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     <ExperienceDetailView
       model={model}
       basketOn={savedBasket}
-      onBasket={() => id && toggleBasket(id)}
+      onBasket={() => {
+        if (!id) return;
+        const adding = !basket.some((line) => line.id === id);
+        toggleBasket(id);
+        if (adding) updateBasket(id, { date, people });
+      }}
       booking={(
         <BookingCard
           it={it}
           priceLine={model.priceLine}
           note={detail?.confirmNote}
           basketOn={savedBasket}
-          onBasket={() => id && toggleBasket(id)}
+          onBasket={() => {
+            if (!id) return;
+            const adding = !basket.some((line) => line.id === id);
+            toggleBasket(id);
+            if (adding) updateBasket(id, { date, people });
+          }}
           onCheck={() => {
             if (!date) { setNeedDate(true); return; }
             setNeedDate(false);
             if (detail?.rates?.length) submit();
             else {
               if (id && !basket.some((line) => line.id === id)) toggleBasket(id);
-              if (id) updateBasket(id, { date, people: Math.max(1, guests || 2), answers: departure ? { [it ? "Partenza" : "Departure"]: departure } : {} });
+              if (id) updateBasket(id, { date, people, answers: departure ? { [it ? "Partenza" : "Departure"]: departure } : {} });
               router.push("/experience-basket");
             }
           }}
@@ -599,13 +611,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               </div>
             </>
           ) : null}
-          {languagePills.length ? (
-            <label>{t.languages}
-              <select value={language || languagePills[0]} onChange={(event) => setLanguage(event.target.value)}>
-                {languagePills.map((item) => <option key={item}>{item}</option>)}
-              </select>
-            </label>
-          ) : null}
+          <GuestSelect it={it} value={guestCount} max={maxGuests} onChange={setGuestCount} />
           {date && detail?.rates?.length && !rate ? <p>{t.noRate}</p> : null}
           {estimate != null ? <p>{exclusiveOn ? t.privateBoat : t.estimate}: {euro(estimate, lang)}</p> : null}
         </BookingCard>

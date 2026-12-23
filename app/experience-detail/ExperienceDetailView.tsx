@@ -66,6 +66,7 @@ export function ExperienceDetailView({
   const [light, setLight] = useState<number | null>(null);
   const [more, setMore] = useState(false);
   const [openFaq, setOpenFaq] = useState<string | null>(null);
+  const [ctaAway, setCtaAway] = useState(false);
   const duration = fact(model, /durat|hour|ore/i);
   const group = fact(model, /group|guest|people|partecip|ospit|grupp/i);
   const place = fact(model, /depart|partenz|place|luogo|location|meet|incontro|zona|area/i) || model.departure || "";
@@ -107,6 +108,24 @@ export function ExperienceDetailView({
   useEffect(() => {
     trackViewExperience(model.title, typeof window === "undefined" ? "" : window.location.pathname);
   }, [model.title]);
+
+  useEffect(() => {
+    const book = document.getElementById("hf-book");
+    const footer = document.querySelector("[data-footer-2]");
+    if (!book && !footer) return;
+    const seen = new Set<Element>();
+    const sync = () => setCtaAway(seen.size > 0);
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) seen.add(entry.target);
+        else seen.delete(entry.target);
+      }
+      sync();
+    }, { threshold: 0.08, rootMargin: "0px 0px -12% 0px" });
+    if (book) observer.observe(book);
+    if (footer) observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const scrollToBook = () => {
     const el = document.getElementById("hf-book");
@@ -274,7 +293,7 @@ export function ExperienceDetailView({
       </div>
 
       {mounted ? createPortal(
-        <div className="hf-cta">
+        <div className={`hf-cta${ctaAway ? " is-away" : ""}`}>
           <div>
             <b>{duration || copy.request}</b>
             <small>{price}</small>
