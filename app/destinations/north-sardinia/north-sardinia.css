@@ -1287,7 +1287,7 @@
   .dest-card.xp-card .xp-card-meta { gap: calc(8 * var(--pu)); margin-top: calc(14 * var(--pu)); }
   .dest-card.xp-card .xp-card-meta span { font-size: calc(12.5 * var(--pu)); padding: calc(7 * var(--pu)) calc(11 * var(--pu)); }
   .dest-card.xp-card .xp-card-cta { gap: calc(10 * var(--pu)); margin-top: calc(16 * var(--pu)); }
-  .dest-card.xp-card .xp-card-explore { height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
+  .dest-card.xp-card .xp-card-explore { --xp-cta-circle: calc(48 * var(--pu)); height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
   .dest-card.xp-card .xp-card-basket { width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); }
   .dest-card.xp-card .xp-card-save { width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); }
   .dest-card.xp-card .xp-card-badge svg,
