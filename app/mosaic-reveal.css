@@ -136,11 +136,11 @@
     inset: auto;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-auto-rows: minmax(118px, 32vw);
+    grid-auto-rows: auto;
     align-items: stretch;
     justify-content: stretch;
     justify-items: stretch;
-    gap: var(--mosaic-gap);
+    gap: 10px;
     width: 100%;
     height: auto;
     transform: none !important;
@@ -155,22 +155,31 @@
   [data-mosaic-reveal] .row.outer .tile,
   [data-mosaic-reveal] .row:not(.outer) .tile:not(.featured) {
     width: 100%;
-    height: 100%;
+    height: auto;
     min-width: 0;
     min-height: 0;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
     border-radius: 18px;
+  }
+  [data-mosaic-reveal] .tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   [data-mosaic-reveal] .tile.featured {
     order: -1;
     grid-column: 1 / -1;
     width: 100%;
-    height: var(--mosaic-hero);
-    min-height: var(--mosaic-hero);
-    border-radius: 22px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 18px;
   }
   [data-mosaic-reveal] .tile.featured::after {
     opacity: 1;
-    background: linear-gradient(180deg, rgba(12, 10, 9, 0.08) 18%, rgba(12, 10, 9, 0.28) 48%, rgba(12, 10, 9, 0.72) 100%);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.12) 55%, transparent);
   }
   [data-mosaic-reveal] .stock-label { display: none; }
   [data-mosaic-reveal] .headline {
@@ -178,21 +187,13 @@
     right: var(--mosaic-inset);
     bottom: auto;
     left: var(--mosaic-inset);
-    height: var(--mosaic-hero);
+    height: auto;
+    aspect-ratio: 4 / 3;
     padding: 22px 18px 26px;
     justify-content: flex-end;
     font-size: clamp(30px, 8.4vw, 36px);
     line-height: 1.08;
-    color: #fffdfa;
-  }
-  [data-mosaic-reveal] .headline .line {
-    background-image: none;
-    background-clip: unset;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: #fffdfa;
-    color: #fffdfa;
-    filter: none;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
   }
 }
 [data-mosaic-reveal] .headline .line {
@@ -214,14 +215,19 @@
   color: transparent;
   filter: var(--mosaic-sweep-blur);
 }
+/* Phone headline: never clip a gradient into the glyphs. iOS Safari paints
+   that gradient as a solid block when background-clip:text fails. */
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .headline .line {
-    background-image: none;
-    background-clip: unset;
-    -webkit-background-clip: unset;
-    -webkit-text-fill-color: #fffdfa;
-    color: #fffdfa;
-    filter: none;
-    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  [data-mosaic-reveal] .headline .line,
+  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    filter: none !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 22px rgba(0, 0, 0, 0.4);
   }
 }

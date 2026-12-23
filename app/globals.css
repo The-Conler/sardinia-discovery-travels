@@ -5148,12 +5148,15 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boat-mosaic [data-mosaic-reveal] .camera .headline .line { background-image: none !important; color: #fffdfa !important; -webkit-text-fill-color: #fffdfa !important; filter: none !important; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
 .boat-mosaic [data-mosaic-reveal] .camera .collage .row .tile.featured::after { opacity: max(.3, var(--mosaic-shade, 0)); }
 .boatfleets { padding-bottom: 48px; }
-/* boat-tours mosaic: visible text + colour sweep on scroll */
-.boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-  background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #ffe0b8 40%, #f3bf91 45%, #e7a278 50%, #d5886b 55%, #bd7270 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
-  color: transparent !important;
-  -webkit-text-fill-color: transparent !important;
-  text-shadow: none;
+/* boat-tours mosaic: colour sweep stays on desktop only. On phones the
+   mobile collage rules paint solid white type over the photo. */
+@media (min-width: 768px) {
+  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
+    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #ffe0b8 40%, #f3bf91 45%, #e7a278 50%, #d5886b 55%, #bd7270 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none;
+  }
 }
 
 /* Boat tours — guest reviews masonry */
@@ -5248,9 +5251,11 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .button-02:hover .circle { scale: 1; }
 .button-02:hover .circle span { transform: translateX(0); }
 .button-02:focus-visible { outline: 2px solid #2f7f88; outline-offset: 3px; border-radius: 999px; }
-/* boat-tours mosaic: brand teal sweep */
-.boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-  background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #bfeef0 40%, #6fd3d6 45%, #11b6bb 50%, #2f9ea4 55%, #2f7f88 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
+/* boat-tours mosaic: brand teal sweep, desktop only */
+@media (min-width: 768px) {
+  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
+    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #bfeef0 40%, #6fd3d6 45%, #11b6bb 50%, #2f9ea4 55%, #2f7f88 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
+  }
 }
 .button-02--teal { color: #f8f4ee; }
 .button-02--teal .inner, .button-02--teal .circle { background-color: #2b7780; /* AA for the cream label (was #2f7f88) */ }
