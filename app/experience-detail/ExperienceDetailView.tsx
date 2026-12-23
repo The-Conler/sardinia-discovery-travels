@@ -110,6 +110,7 @@ export function ExperienceDetailView({
   }, [model.title]);
 
   useEffect(() => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
     const book = document.getElementById("hf-book");
     const footer = document.querySelector("[data-footer-2]");
     if (!book && !footer) return;
@@ -295,8 +296,8 @@ export function ExperienceDetailView({
       {mounted ? createPortal(
         <div className={`hf-cta${ctaAway ? " is-away" : ""}`}>
           <div>
-            <small>{duration || copy.request}</small>
-            <b>{price}</b>
+            <b>{duration || copy.request}</b>
+            <small>{price}</small>
           </div>
           <div className="hf-cta-actions">
             <button type="button" className="hf-cta-go" onClick={scrollToBook}>{copy.request}</button>

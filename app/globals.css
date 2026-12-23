@@ -5124,33 +5124,26 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleet-photo, .boatfleet-text { flex: none; width: var(--bf-w); height: var(--bf-h); border-radius: 18px; overflow: hidden; }
 .boatfleet-photo { position: relative; }
 .boatfleet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
-.boatfleets .boatfleet-photo::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 35%;
-  background: linear-gradient(180deg, rgba(47, 127, 136, 0) 0%, #2f7f88 100%);
-}
-@media (min-width: 768px) {
+@media (max-width: 767px) {
   .boatfleets .boatfleet-photo::after {
-    top: 0;
-    left: auto;
-    width: 35%;
-    height: auto;
-    background: linear-gradient(90deg, rgba(47, 127, 136, 0) 0%, #2f7f88 100%);
+    content: "";
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 35%;
+    background: linear-gradient(180deg, rgba(47, 127, 136, 0) 0%, #2f7f88 100%);
   }
-}
-.boatfleets .boatfleet-photo .stock-label,
-.boatfleets .boatfleet-photo .stock-label.is-right {
-  top: auto;
-  right: auto;
-  bottom: calc(35% + 8px);
-  left: 12px;
-  z-index: 4;
+  .boatfleets .boatfleet-photo .stock-label,
+  .boatfleets .boatfleet-photo .stock-label.is-right {
+    top: auto;
+    right: auto;
+    bottom: calc(35% + 8px);
+    left: 12px;
+    z-index: 4;
+  }
 }
 .boatfleet-text { background: #2b2724; padding: clamp(28px, calc(3 * var(--vw)), 48px); display: flex; flex-direction: column; justify-content: space-between; }
 .boatfleet-text p.boatfleet-kicker { margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: rgba(248,244,238,.6); }
@@ -5177,8 +5170,12 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 @media (min-width: 761px) {
   .boatfleets h2#boatfleets-title { white-space: nowrap; }
 }
-.boatfleet-places { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.boatfleet-places li { padding: 4px 10px; border-radius: 999px; background: rgba(248,244,238,.08); border: 1px solid rgba(248,244,238,.16); color: #f8f4ee; font-size: 11.5px; line-height: 1.2; letter-spacing: .01em; }
+.boatfleet-places { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.boatfleet-places li { padding: 9px 16px; border-radius: 999px; background: rgba(248,244,238,.08); border: 1px solid rgba(248,244,238,.16); color: #f8f4ee; font-size: 14px; line-height: 1; letter-spacing: .01em; }
+@media (max-width: 767px) {
+  .boatfleet-places { gap: 6px; }
+  .boatfleet-places li { padding: 4px 10px; font-size: 11.5px; line-height: 1.2; }
+}
 /* trial: brand teal text cards */
 .boatfleets .boatfleet-text { background: #2f7f88; }
 .boatfleets .boatfleet-kicker { color: rgba(248,244,238,.75); }

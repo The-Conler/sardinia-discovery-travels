@@ -2,12 +2,12 @@
    Boat-tour details switch to the light sheet when that section is in light mode. */
 body:has(.hf) {
   --hf-bg: #121313;
-  --hf-ink: #f8f4ee;
-  --hf-muted: #d5d0c8;
+  --hf-ink: #ffffff;
+  --hf-muted: #b8bdbe;
   --hf-line: rgba(255, 255, 255, 0.14);
   --hf-teal: #11b6bb;
   background: #121313;
-  color: #f8f4ee;
+  color: #ffffff;
 }
 body:has(.hf) .floating-actions,
 body:has(.hf) .floating-actions-tab,
@@ -31,7 +31,7 @@ body:has(.hf) .travel-header.is-scrolled .nav-pill {
   padding-top: 0;
 }
 body:has(.hf) [data-footer-2] {
-  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
 }
 body:has(.hf) [data-footer-2] .scene::after {
   background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.82) 34%, rgba(18, 19, 19, 0.28) 68%, rgba(18, 19, 19, 0) 100%);
@@ -39,8 +39,8 @@ body:has(.hf) [data-footer-2] .scene::after {
 
 .hf {
   --hf-bg: #121313;
-  --hf-ink: #f8f4ee;
-  --hf-muted: #d5d0c8;
+  --hf-ink: #ffffff;
+  --hf-muted: #b8bdbe;
   --hf-line: rgba(255, 255, 255, 0.14);
   --hf-teal: #11b6bb;
   background: var(--hf-bg);
@@ -68,7 +68,7 @@ body:has(.hf) [data-footer-2] .scene::after {
 .hf-hero .stock-label {
   top: auto;
   right: 12px;
-  bottom: 92px;
+  bottom: 258px;
   left: auto;
   z-index: 4;
 }
@@ -487,26 +487,27 @@ body:has(.hf) [data-footer-2] .scene::after {
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(18, 19, 19, 0.96);
-  color: #f8f4ee;
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
 .hf-cta > div { min-width: 0; }
 .hf-cta b {
   display: block;
-  color: #f8f4ee;
+  overflow: hidden;
+  color: #11b6bb;
   font-size: 14px;
   font-weight: 650;
-  line-height: 1.2;
-  white-space: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .hf-cta small {
   display: block;
-  margin-bottom: 2px;
-  color: #d5d0c8;
+  margin-top: 2px;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.82);
   font-size: 12px;
-  line-height: 1.2;
-  white-space: normal;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .hf-cta-actions,
 .hf-cta > .hf-cta-actions {
@@ -584,6 +585,19 @@ body:has(.hf) [data-footer-2] .scene::after {
 
 @media (max-width: 767px) {
   .hf { padding-top: 0; }
+  body:has(.hf) {
+    --hf-ink: #f8f4ee;
+    --hf-muted: #d5d0c8;
+    color: #f8f4ee;
+  }
+  .hf {
+    --hf-ink: #f8f4ee;
+    --hf-muted: #d5d0c8;
+    color: #f8f4ee;
+  }
+  body:has(.hf) [data-footer-2] {
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  }
   body:has(.hf) .travel-header,
   body:has(.hf) .travel-header.is-top,
   body:has(.hf) .travel-header.is-scrolled {
@@ -712,9 +726,25 @@ body:has(.hf) [data-footer-2] .scene::after {
     border-top: 0;
     background: rgba(18, 19, 19, 0.92);
     box-shadow: 0 -16px 32px rgba(0, 0, 0, 0.28);
+    color: #f8f4ee;
   }
   .hf-cta > div { flex: 1; min-width: 0; }
   .hf-cta > .hf-cta-actions { flex: none; }
+  .hf-cta b {
+    color: #d5d0c8;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .hf-cta small {
+    margin-top: 2px;
+    color: #f8f4ee;
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 430px) {
@@ -736,97 +766,17 @@ body:has(.hf) [data-footer-2] .scene::after {
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hf {
-    padding-top: calc(52px + env(safe-area-inset-top, 0px));
-  }
-  body:has(.hf) .travel-header,
-  body:has(.hf) .travel-header.is-top,
-  body:has(.hf) .travel-header.is-scrolled {
-    background: #121313;
-  }
-  body:has(.hf) .travel-header::before {
-    background: #121313;
-    height: 100%;
-  }
-  html[data-theme="light"] body:has(.hf) .travel-header,
-  html[data-theme="light"] body:has(.hf) .travel-header.is-top,
-  html[data-theme="light"] body:has(.hf) .travel-header.is-scrolled {
-    background: #fafaf8;
-  }
-  html[data-theme="light"] body:has(.hf) .travel-header::before {
-    background: #fafaf8;
-    height: 100%;
-  }
-  .hf-hero {
-    height: calc(46 * var(--svh));
-    min-height: 340px;
-    max-height: 420px;
-  }
-  .hf-hero-top { height: 112px; }
-  .hf-hero-fade { height: 156px; }
-  .hf-hero .stock-label { bottom: 78px; }
-  .hf-bar {
-    top: 10px;
-    left: 12px;
-    right: 12px;
-  }
-  .hf-actions { display: none; }
-  .hf-iconbtn {
-    background: rgba(18, 19, 19, 0.42);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-  }
-  .hf-intro {
-    margin-top: -86px;
-    padding: 0 20px 4px;
-    text-align: center;
-  }
-  .hf-badge { margin-bottom: 10px; }
-  .hf.ed h1,
-  .hf-intro h1 { font-size: 26px; }
-  .hf-meta {
-    justify-content: center;
-    margin-top: 12px;
-  }
-  .hf-lead {
-    margin-top: 12px;
-    font-size: 14.5px;
-    line-height: 1.55;
-  }
-  .hf-body {
-    padding: 18px 20px calc(96px + env(safe-area-inset-bottom, 0px));
-  }
-  .hf-sec { margin-top: 28px; }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  .hf-hero {
-    height: calc(48 * var(--svh));
-    min-height: 380px;
-    max-height: 480px;
-  }
-  .hf-intro { padding-inline: 32px; }
-  .hf.ed h1,
-  .hf-intro h1 { font-size: 32px; }
-}
-
 @media (min-width: 768px) {
-  .hf-gallery { grid-template-columns: repeat(4, 1fr); }
-  .hf-gallery img { height: 220px; }
-}
-
-@media (min-width: 1024px) {
-  .hf { zoom: calc(1 / var(--site-zoom)); padding-top: 0; }
-  .hf-hero { height: 560px; }
-  .hf-hero-fade { height: 220px; }
-  .hf-hero .stock-label { bottom: 228px; }
+  .hf-hero { height: 720px; }
   .hf-bar { top: 118px; }
-  .hf-intro { width: 100%; margin-top: -118px; padding-inline: clamp(32px, 3vw, 40px); }
+  .hf-intro { width: 100%; margin-top: -132px; padding-inline: clamp(32px, 3vw, 40px); text-align: left; }
   .hf.ed h1,
   .hf-intro h1 { font-size: 40px; }
-  .hf-lead { font-size: 17px; max-width: 62ch; }
+  .hf-meta { justify-content: flex-start; }
+  .hf-lead { font-size: 17px; max-width: 62ch; margin-left: 0; margin-right: 0; }
   .hf-body { width: 100%; padding: 36px clamp(32px, 3vw, 40px) calc(108px + env(safe-area-inset-bottom, 0px)); }
+  .hf-gallery { grid-template-columns: repeat(4, 1fr); }
+  .hf-gallery img { height: 220px; }
   .hf-cta {
     left: 50%;
     right: auto;
@@ -838,8 +788,26 @@ body:has(.hf) [data-footer-2] .scene::after {
     padding: 8px 8px 8px 22px;
   }
   .hf-cta.is-away {
-    transform: translateX(-50%) translateY(16px);
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%);
   }
+  html[data-theme="dark"] .hf-cta b,
+  html:not([data-theme="light"]) .hf-cta b {
+    color: #11b6bb;
+  }
+  html[data-theme="dark"] .hf-cta small,
+  html:not([data-theme="light"]) .hf-cta small {
+    color: rgba(255, 255, 255, 0.82);
+  }
+}
+
+@media (min-width: 768px) {
+  .hf { padding-top: 0; }
+}
+@media (min-width: 1024px) {
+  .hf { zoom: calc(1 / var(--site-zoom)); padding-top: 0; }
+  .hf-bar { top: 128px; }
 }
 
 /* Light sheet, only while boat tours is in light mode. */
@@ -1042,5 +1010,34 @@ html:not([data-theme="light"]) .hf-cta {
   html[data-theme="light"] .hf-cta {
     background: rgba(18, 19, 19, 0.92);
     border-top-color: transparent;
+  }
+  html[data-theme="dark"] .hf-cta b,
+  html:not([data-theme="light"]) .hf-cta b,
+  html[data-theme="light"] .hf-cta b {
+    color: #d5d0c8;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  html[data-theme="dark"] .hf-cta small,
+  html:not([data-theme="light"]) .hf-cta small,
+  html[data-theme="light"] .hf-cta small {
+    color: #f8f4ee;
+    font-size: 14px;
+    font-weight: 650;
+  }
+}
+
+@media (min-width: 768px) {
+  html[data-theme="dark"] .hf-cta b,
+  html:not([data-theme="light"]) .hf-cta b {
+    color: #11b6bb;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  html[data-theme="dark"] .hf-cta small,
+  html:not([data-theme="light"]) .hf-cta small {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 12px;
+    font-weight: 400;
   }
 }
