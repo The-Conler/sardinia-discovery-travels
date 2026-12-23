@@ -80,12 +80,14 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const inBasket = basket.some((line) => line.id === basketId);
   const [openIntro, setOpenIntro] = useState(false);
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
+  const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
   const [barOn, setBarOn] = useState(false);
   const [barAway, setBarAway] = useState(false);
   const requestRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     setOpenIntro(false);
+    setTab("itinerary");
     setOpenDays(new Set([0]));
   }, [pkg.slug]);
 
@@ -109,6 +111,12 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       window.removeEventListener("resize", onScroll);
     };
   }, [pkg.slug]);
+
+  const tabs = [
+    ["itinerary", it ? "Itinerario" : "Itinerary"],
+    ["included", it ? "Incluso" : "Included"],
+    ["info", "Info"],
+  ] as const;
 
   const bar = barOn ? (
     <div className={`pkd-phone-bar${barAway ? " is-away" : ""}`}>
@@ -154,7 +162,13 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         </button>
       </div>
 
-      <h2 className="pkd-phone-journey">{it ? "Il viaggio, giorno per giorno." : "Your journey, day by day."}</h2>
+      <div className="pkd-phone-tabs" role="tablist">
+        {tabs.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? "is-on" : ""} onClick={() => setTab(id)}>{label}</button>
+        ))}
+      </div>
+
+      {tab === "itinerary" ? (
         <ol className="pkd-phone-days">
           {copy.days.map((day, index) => {
             const parts = splitDay(day.title);
@@ -198,7 +212,9 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             );
           })}
         </ol>
+      ) : null}
 
+      {tab === "included" ? (
         <div className="pkd-phone-lists">
           {copy.included.length ? (
             <section>
@@ -212,11 +228,16 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
               <ul>{copy.excluded.map((item) => <li key={item} className="is-out"><Icon name="cross" />{item}</li>)}</ul>
             </section>
           ) : null}
-          <section>
-            <h2>{t.tabInfo}</h2>
-            <ul>{facts.map((fact) => <li key={fact.label}><Icon name={fact.icon} />{fact.label}: {fact.text}</li>)}</ul>
-          </section>
         </div>
+      ) : null}
+
+      {tab === "info" ? (
+        <ul className="pkd-phone-info">
+          {facts.map((fact) => (
+            <li key={fact.label}><Icon name={fact.icon} /><span><small>{fact.label}</small><strong>{fact.text}</strong></span></li>
+          ))}
+        </ul>
+      ) : null}
 
       {typeof document !== "undefined" && bar ? createPortal(bar, document.body) : null}
     </div>
