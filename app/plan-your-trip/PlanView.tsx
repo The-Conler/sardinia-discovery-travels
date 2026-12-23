@@ -8,6 +8,8 @@ import { packageBySlug } from "../pacchetti/packages";
 import { howQuestionIds, submitPlan, type HowId, type PlanState } from "./submit";
 import { ArrivalStep, BudgetStep, ChauffeurStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep, stepKicker } from "./steps";
 import { nightsBetween } from "./configurator";
+import { readBasket, useBasket } from "../basket/store";
+import { experienceById } from "../basket/lookup";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -287,6 +289,7 @@ function readDraft(): { plan: PlanState; step: StepId } | null {
 export function PlanView() {
   const lang = useSiteLang();
   const t = COPY[lang];
+  const basket = useBasket();
   const wizardRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<PlanState>(empty);
   const [step, setStep] = useState<StepId>("kind");
@@ -409,6 +412,7 @@ export function PlanView() {
     const budget = (q.get("budget") || "").trim();
     const packageSlug = (q.get("package") || "").trim();
     const carName = (q.get("car") || "").trim();
+    const fromBasket = q.get("from") === "basket";
     const known = kind === "holiday" || kind === "break" || kind === "experience";
     const dated = DATE.test(whenStart);
     const dates = dated
@@ -422,12 +426,22 @@ export function PlanView() {
       : when
         ? { month: when }
         : {};
+    const basketLines = readBasket();
+    const basketDates = basketLines.map((line) => line.date).filter(Boolean).sort();
+    const basketPeriod = basketLines.map((line) => line.period).find(Boolean) || "";
+    const basketPeople = basketLines.reduce((max, line) => Math.max(max, line.people || 0), 0);
+    const carryDates = (fromBasket || !draft) && !dated && !when && basketDates.length
+      ? { preferred: basketDates[0], arrival: basketDates[0], departure: basketDates[basketDates.length - 1], flex: "fixed" as const }
+      : (fromBasket || !draft) && !dated && !when && basketPeriod
+        ? { month: basketPeriod }
+        : {};
     const next = {
       ...(draft?.plan ?? empty()),
       packageSlug: packageBySlug(packageSlug) ? packageSlug : (draft?.plan.packageSlug ?? ""),
-      kind: known ? kind : (draft?.plan.kind ?? ""),
+      kind: known ? kind : (draft?.plan.kind ?? (basketLines.length ? "holiday" : "")),
       ...dates,
-      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (draft?.plan.adults ?? 2),
+      ...carryDates,
+      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (basketPeople || draft?.plan.adults || 2),
       budget: budget || draft?.plan.budget || "",
       notes: draft?.plan.notes || (carName ? `${localStorage.getItem("sdt-site-lang") === "it" ? "Auto richiesta" : "Requested car"}: ${carName}` : ""),
     };
@@ -709,6 +723,17 @@ export function PlanView() {
       <div className="ct-wizard" ref={wizardRef}>
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
           <div className="ct-split-body">
+            {basket.length > 0 ? (
+              <div className="py-basket-chips" aria-label={lang === "it" ? "Esperienze selezionate" : "Selected experiences"}>
+                <p>{lang === "it" ? "Dalla tua selezione" : "From your trip selection"}</p>
+                <div>
+                  {basket.map((line) => {
+                    const item = experienceById(line.id, lang);
+                    return <span key={line.id}>{item?.title || line.id}</span>;
+                  })}
+                </div>
+              </div>
+            ) : null}
             {body}
             {error && <p className="ct-error" role="alert">{error}</p>}
           </div>

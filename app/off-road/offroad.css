@@ -58,51 +58,14 @@
 
 /* ---------- Quad cards, in the boat-catalogue card design ---------- */
 .or-btrack { align-items: stretch; }
-.or-bcard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  scroll-snap-align: start;
-  border: 1px solid #494643;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #292724;
-  color: #f5f2eb;
-  font-size: 16px;
-  line-height: 1.5;
-}
+.or-bcard { scroll-snap-align: start; }
 .or-bcard * { box-sizing: border-box; }
-.or-bcard-open { position: absolute; inset: 0; z-index: 1; }
-.or-bcard-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.or-bcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.or-bcard:hover .or-bcard-photo img { transform: scale(1.035); }
-.or-bcard-content { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-.or-bcard-top, .or-bcard-meta, .or-bcard-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.or-bcard-badge { display: flex; align-items: center; gap: 6px; border-radius: 30px; background: #2d5356; color: #cce4e5; padding: 6px 12px; font-size: 13px; }
-.or-bcard svg { width: 18px !important; height: 18px !important; }
-.or-bcard-badge svg { width: 16px !important; height: 16px !important; }
-.or-bcard-heart { position: relative; z-index: 2; background: none; border: 0; padding: 2px; display: grid; place-items: center; color: inherit; cursor: pointer; }
-.or-bcard-heart.is-on { color: #a4c9c8; }
-.or-bcard-heart.is-on svg { fill: #2c7882; }
-.or-bcard h3 { font-size: clamp(20px, 1.35vw, 25px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 6px; font-weight: 650; color: #f5f2eb; }
-.or-bcard-desc { margin: 0; color: #b7b3ac; font-size: 15px; line-height: 1.5; min-height: 45px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.or-bcard-meta { background: #34312e; padding: 12px; border-radius: 9px; font-size: 14px; }
-.or-bcard-meta span, .or-bcard-level { display: flex; align-items: center; gap: 8px; }
-.or-bcard-meta svg, .or-bcard-level svg { color: #a4c9c8; flex: none; }
-.or-bcard-footer { position: relative; z-index: 2; margin-top: auto; border-top: 1px solid #494643; padding-top: 16px; }
-.or-bcard-level small { display: block; color: #b7b3ac; font-size: 13px; }
-.or-bcard-level strong { font-size: 15px; font-weight: 550; }
-.or-bcard-go { position: relative; z-index: 2; background: #2c7882; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: inherit; text-decoration: none; }
-.or-bcard-go:hover { background: #3b9099; }
-.or-bcard-go svg { width: 18px; height: 18px; }
 .ht-track.is-dragging .or-bcard { pointer-events: none; }
 .or-bgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 16px; }
 .ort-rest { padding-bottom: 120px; }
 #ask { scroll-margin-top: 120px; }
 @media (max-width: 640px) {
   .or-bgrid { grid-template-columns: 1fr; }
-  .or-bcard-content { padding: 20px; }
 }
 @media (min-width: 1024px) {
   .or-page .or-btrack, .or-tour .or-bgrid {
@@ -112,7 +75,6 @@
   .or-page .or-btrack { grid-auto-columns: 340px; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .or-bcard-photo img { transition: none; }
 }
 
 /* ---------- Tour cards (shared by the carousel and the tour pages) ---------- */

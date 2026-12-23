@@ -7,7 +7,7 @@ import { useSiteLang } from "../siteLang";
 import { experienceStock } from "../stock/slots";
 import { EXPERIENCES_HREF, basketCopy } from "./copy";
 import { experienceById } from "./lookup";
-import { removeFromBasket, useBasket } from "./store";
+import { BASKET_CHANGE, BASKET_OPEN, clearBasket, openBasketDrawer, removeFromBasket, useBasket, type BasketChange, type BasketLine } from "./store";
 import "./basket.css";
 
 function BagIcon() {
@@ -34,18 +34,74 @@ function BasketIcon() {
   );
 }
 
+function showDate(iso: string, lang: "en" | "it") {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+}
+
+function showPeriod(period: string, lang: "en" | "it") {
+  return period.split(",").map((part) => part.trim()).filter(Boolean).map((key) => {
+    const [y, m] = key.split("-").map(Number);
+    if (!y || !m) return key;
+    return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString(lang === "it" ? "it-IT" : "en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+  }).join(", ");
+}
+
+export function tripSummary(lines: BasketLine[], lang: "en" | "it") {
+  const dates = lines.map((line) => line.date).filter(Boolean).sort();
+  const periods = [...new Set(lines.map((line) => line.period).filter(Boolean))];
+  const areas = [...new Set(lines.map((line) => experienceById(line.id, lang)?.location).filter(Boolean))];
+  const dateRange = dates.length
+    ? (dates[0] === dates[dates.length - 1] ? showDate(dates[0], lang) : `${showDate(dates[0], lang)} – ${showDate(dates[dates.length - 1], lang)}`)
+    : periods.map((period) => showPeriod(period, lang)).join(", ");
+  return { count: lines.length, dateRange, areas };
+}
+
 export function BasketChrome() {
   const path = usePathname() || "";
-  const hidden = path.includes("plan-your-trip") || path.includes("experience-basket");
+  const hidden = path.includes("experience-basket");
   const lang = useSiteLang();
   const t = basketCopy(lang);
   const lines = useBasket();
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [toast, setToast] = useState<{ text: string; view: boolean } | null>(null);
+  const [pop, setPop] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
+  const prevCount = useRef(0);
+  const toastTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => setReady(true), []);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    const onChange = (event: Event) => {
+      const detail = (event as CustomEvent<BasketChange>).detail;
+      if (!detail || detail.cleared) return;
+      setToast({ text: detail.added ? t.addedToast : t.removedToast, view: detail.added });
+      window.clearTimeout(toastTimer.current);
+      toastTimer.current = window.setTimeout(() => setToast(null), 3200);
+    };
+    window.addEventListener(BASKET_OPEN, onOpen);
+    window.addEventListener(BASKET_CHANGE, onChange);
+    return () => {
+      window.removeEventListener(BASKET_OPEN, onOpen);
+      window.removeEventListener(BASKET_CHANGE, onChange);
+      window.clearTimeout(toastTimer.current);
+    };
+  }, [t.addedToast, t.removedToast]);
+
+  useEffect(() => {
+    if (!ready) return;
+    if (prevCount.current !== lines.length) {
+      setPop(true);
+      const timer = window.setTimeout(() => setPop(false), 420);
+      prevCount.current = lines.length;
+      return () => window.clearTimeout(timer);
+    }
+  }, [lines.length, ready]);
 
   useEffect(() => {
     if (!open) return;
@@ -75,17 +131,25 @@ export function BasketChrome() {
     };
   }, [open]);
 
-  if (!ready || hidden || (!open && lines.length === 0)) return null;
+  if (!ready || hidden) return null;
 
   const close = () => setOpen(false);
+  const summary = tripSummary(lines, lang === "it" ? "it" : "en");
+  const showFab = lines.length > 0 || open;
 
   return createPortal(
     <>
-      {(lines.length > 0 || open) && (
-        <button ref={fabRef} type="button" className="xb-fab" aria-label={t.open} onClick={() => setOpen(true)}>
+      {showFab && (
+        <button ref={fabRef} type="button" className={`xb-fab${pop ? " is-pop" : ""}`} aria-label={t.open} onClick={() => setOpen(true)}>
           <BasketIcon />
           {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
         </button>
+      )}
+      {toast && (
+        <div className="xb-toast" role="status" aria-live="polite">
+          <span>{toast.text}</span>
+          {toast.view ? <button type="button" onClick={() => { setToast(null); openBasketDrawer(); }}>{t.viewTrip}</button> : null}
+        </div>
       )}
       {open && (
         <>
@@ -99,6 +163,13 @@ export function BasketChrome() {
               </div>
               <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}>×</button>
             </header>
+            {lines.length > 0 && (
+              <div className="xb-summary" aria-label={t.summary}>
+                <span><small>{t.selected}</small><strong>{summary.count}</strong></span>
+                {summary.dateRange ? <span><small>{t.dates}</small><strong>{summary.dateRange}</strong></span> : null}
+                {summary.areas.length ? <span><small>{t.areas}</small><strong>{summary.areas.join(" · ")}</strong></span> : null}
+              </div>
+            )}
             <div className="xb-drawer-list">
               {lines.length === 0 && (
                 <div className="xb-empty">
@@ -127,8 +198,9 @@ export function BasketChrome() {
             {lines.length > 0 && (
               <footer className="xb-drawer-foot">
                 <p>{t.note}</p>
-                <div>
-                  <button type="button" className="xb-text" onClick={close}>{t.browse}</button>
+                <div className="xb-drawer-actions">
+                  <button type="button" className="xb-text" onClick={() => clearBasket()}>{t.clearAll}</button>
+                  <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
                   <a className="xb-primary" href="/experience-basket">{t.checkout} →</a>
                 </div>
               </footer>

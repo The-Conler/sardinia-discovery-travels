@@ -96,8 +96,8 @@ export function detailCopy(it: boolean) {
     check: it ? "Verifica disponibilità →" : "Check availability →",
     barCheck: it ? "Disponibilità →" : "Check availability →",
     barSub: it ? "Su misura" : "Tailored quote",
-    basket: it ? "Aggiungi al basket del viaggio" : "Add to my trip basket",
-    basketOn: it ? "Nel basket del viaggio" : "In my trip basket",
+    basket: it ? "Aggiungi al tuo viaggio" : "Add to my trip",
+    basketOn: it ? "Nella tua selezione" : "In my trip selection",
     trust: it
       ? ["La richiesta non è una prenotazione confermata.", "Ti rispondiamo con disponibilità e dettagli.", "Nessun pagamento in questa pagina."]
       : ["This request is not a confirmed booking.", "We reply with availability and the details.", "No payment is taken on this page."],

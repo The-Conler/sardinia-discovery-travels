@@ -8,6 +8,8 @@ import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
 
 const THEME_ICON = {
   mare: "waves",
@@ -58,6 +60,17 @@ function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },
     price ?? (group ? { icon: "users", label: t.factGroup, value: group } : null),
   ].filter((row): row is { icon: string; label: string; value: string } => !!row);
+}
+
+function PackageStoryBasket({ slug }: { slug: string }) {
+  const basket = useBasket();
+  const id = `pkg:${slug}`;
+  const on = basket.some((line) => line.id === id);
+  return (
+    <button type="button" className={`xp-card-basket${on ? " is-on" : ""}`} aria-pressed={on} aria-label={on ? "Remove from your trip" : "Add to your trip"} onClick={(event) => { event.stopPropagation(); toggleBasket(id); }}>
+      {on ? "✓" : "+"}
+    </button>
+  );
 }
 
 export function PackageExamples({ lang }: { lang: "it" | "en" }) {
@@ -514,10 +527,13 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                         </div>
                       ))}
                     </dl>
-                    <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
-                      <div className="inner">{t.discover}</div>
-                      <div className="circle" aria-hidden="true"><span>→</span></div>
-                    </a>
+                    <div className="pk-story-actions">
+                      <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
+                        <div className="inner">{t.discover}</div>
+                        <div className="circle" aria-hidden="true"><span>→</span></div>
+                      </a>
+                      <PackageStoryBasket slug={pkg.slug} />
+                    </div>
                   </div>
                 </article>
               );

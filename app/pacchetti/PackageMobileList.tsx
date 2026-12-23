@@ -5,6 +5,8 @@ import { PACKAGES, THEMES, ZONES } from "./packages";
 import type { SamplePackage, ThemeId } from "./packages";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { StockLabel } from "../stock/StockLabel";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
 
 type Lang = "it" | "en";
 
@@ -54,6 +56,18 @@ function Icon({ name }: { name: string }) {
   if (name === "enogastronomia") return <svg {...common}><path d="M8 3h8l-1 7a3 3 0 0 1-6 0L8 3Z" /><path d="M12 13v6M9 21h6" /></svg>;
   if (name === "clock") return <svg {...common}><circle cx="12" cy="12" r="8" /><path d="M12 8v4.5l3 1.5" /></svg>;
   return <svg {...common}><path d="M4 19 12 5l8 14" /><path d="M8 19h8" /></svg>;
+}
+
+function PackageBasket({ slug, title, it }: { slug: string; title: string; it: boolean }) {
+  const basket = useBasket();
+  const id = `pkg:${slug}`;
+  const on = basket.some((line) => line.id === id);
+  const tip = basketCopy(it ? "it" : "en");
+  return (
+    <button type="button" className={`xp-card-basket${on ? " is-on" : ""}`} aria-pressed={on} aria-label={on ? `${tip.addedTip}: ${title}` : `${tip.addTip}: ${title}`} onClick={() => toggleBasket(id)}>
+      {on ? "✓" : "+"}
+    </button>
+  );
 }
 
 export function PackageMobileList({ lang }: { lang: Lang }) {
@@ -107,7 +121,10 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
                 </ul>
                 <p>{shortIntro(copy.intro)}</p>
                 <span className="pk-mobile-rule" aria-hidden="true" />
-                <a className="pk-mobile-cta" href={href}>{it ? "Esplora l'itinerario →" : "Explore itinerary →"}</a>
+                <div className="pk-mobile-actions">
+                  <a className="pk-mobile-cta" href={href}>{it ? "Esplora l'itinerario →" : "Explore itinerary →"}</a>
+                  <PackageBasket slug={pkg.slug} title={copy.title} it={it} />
+                </div>
               </div>
             </article>
           );

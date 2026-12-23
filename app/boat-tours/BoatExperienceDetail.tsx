@@ -420,7 +420,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     privateBoat: it ? "Barca privata" : "Private boat",
     noRate: detail?.rates?.some((rate) => rate.start) ? (it ? "Per questa data non c'è una tariffa nel listino pubblicato." : "This date has no rate in the published table.") : (it ? "Per questa data non c'è una tariffa in tabella. La stagione indicata è aprile–ottobre." : "This date has no rate in the table. The listed season is April–October."),
     add: it ? "Aggiungi alla richiesta" : "Add to your request",
-    basketNote: it ? "La richiesta viene aggiunta al basket delle esperienze. Non è una prenotazione confermata." : "The request is added to your experience basket. It is not a confirmed booking.",
+    basketNote: it ? "La richiesta viene aggiunta alla tua selezione di viaggio. Non è una prenotazione confermata." : "The request is added to your trip selection. It is not a confirmed booking.",
     onboard: it ? "A BORDO" : "ON BOARD",
     lunch: it ? "Pranzo preparato al momento" : "Freshly prepared lunch",
     wine: it ? "Vino e rinfreschi" : "Wine & refreshments",
@@ -431,8 +431,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     guests: it ? "Ospiti max." : "Max. guests",
     favOn: it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`,
     favOff: it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`,
-    markOn: it ? `Rimuovi ${card.title} dal basket` : `Remove ${card.title} from the basket`,
-    markOff: it ? `Salva ${card.title} nel basket` : `Save ${card.title} to the basket`,
+    markOn: it ? `Rimuovi ${card.title} dalla selezione` : `Remove ${card.title} from your trip`,
+    markOff: it ? `Aggiungi ${card.title} al tuo viaggio` : `Add ${card.title} to your trip`,
   };
 
   const inclusions = detail?.inclusions?.filter((item) => item.label) || card.body.included.map((label) => ({ icon: "anchor", label }));
@@ -552,6 +552,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   return (
     <ExperienceDetailView
       model={model}
+      basketOn={savedBasket}
+      onBasket={() => id && toggleBasket(id)}
       booking={(
         <BookingCard
           it={it}

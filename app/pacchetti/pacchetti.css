@@ -2133,7 +2133,7 @@ body:has(.pk-page) [data-footer-2] .scene {
   background: transparent;
 }
 body:has(.pk-page) [data-footer-2] .fade {
-  background: #161412;
+  background: transparent;
 }
 body:has(.pk-page) [data-footer-2] .film {
   opacity: 1;

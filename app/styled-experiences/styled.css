@@ -47,26 +47,7 @@
   margin: 0 0 28px;
 }
 .sx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-.sx-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1px solid #494643;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #292724;
-  color: #f5f2eb;
-  font-size: 16px;
-  line-height: 1.5;
-}
 .sx-card * { box-sizing: border-box; }
-.sx-open { position: absolute; inset: 0; z-index: 1; }
-.sx-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.sx-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.sx-card:hover .sx-photo img { transform: scale(1.035); transition: transform .5s ease; }
-.sx-content { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-.sx-top, .sx-meta, .sx-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sx-top { flex-wrap: wrap; }
 .sx-kinds { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; list-style: none; color: #a4c9c8; flex: none; }
 .sx-kinds li { display: flex; }
@@ -92,19 +73,6 @@
   .sx-hero-open + #category-list .sx-page--cards:has(.sx-kindbar) { padding-top: 28px; }
 }
 .sx-match-none { margin: 0; color: #d5d1ca; font-size: 16px; }
-.sx-badge { display: flex; align-items: center; gap: 6px; border-radius: 30px; background: #2d5356; color: #cce4e5; padding: 6px 12px; font-size: 13px; }
-.sx-card h2 { font-size: clamp(20px, 1.35vw, 25px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 6px; font-weight: 650; }
-.sx-desc { margin: 0; color: #b7b3ac; font-size: 15px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.sx-meta { background: #34312e; padding: 12px; border-radius: 9px; font-size: 14px; flex-wrap: wrap; }
-.sx-meta span, .sx-foot { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.sx-meta svg, .sx-foot svg { color: #a4c9c8; width: 18px; height: 18px; flex: none; }
-.sx-card svg { width: 18px !important; height: 18px !important; }
-.sx-badge svg { width: 16px !important; height: 16px !important; }
-.sx-footer { position: relative; z-index: 2; margin-top: auto; border-top: 1px solid #494643; padding-top: 16px; }
-.sx-foot small { display: block; color: #b7b3ac; font-size: 13px; }
-.sx-foot strong { font-size: 15px; font-weight: 550; }
-.sx-go { position: relative; z-index: 2; background: #2c7882; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: inherit; text-decoration: none; }
-.sx-go:hover { background: #3b9099; }
 .sx-more {
   position: absolute;
   inset: 0;

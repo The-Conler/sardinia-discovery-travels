@@ -179,7 +179,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         ) : <span />}
         <div className="pkd-actions">
           <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} →</a>
-          <button type="button" className={`pkd-cart${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? (lang === "it" ? "Nel basket del viaggio" : "In my trip basket") : (lang === "it" ? "Aggiungi al basket del viaggio" : "Add to my trip basket")} onClick={() => toggleBasket(basketId)}>
+          <button type="button" className={`pkd-cart${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? (lang === "it" ? "Rimuovi dalla selezione" : "Remove from your trip") : (lang === "it" ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
             <Icon name="basket" />
           </button>
         </div>

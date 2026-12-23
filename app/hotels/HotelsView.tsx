@@ -10,6 +10,9 @@ import type { Area, StayType } from "./hotelsData";
 import { StockMark } from "../stock/StockLabel";
 import { HotelRequestForm } from "./HotelRequestForm";
 import type { SearchSnapshot } from "./HotelRequestForm";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
+import { useSiteLang } from "../siteLang";
 
 const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
 const where = (a: Area) => (a === "Inland" ? "inland" : `in the ${a}`);
@@ -22,6 +25,10 @@ function Kicker({ children }: { children: ReactNode }) {
 
 export function HotelsView() {
   // Search panel (draft) and the filters applied to the stay cards.
+  const lang = useSiteLang();
+  const basket = useBasket();
+  const tip = basketCopy(lang);
+  const inBasket = new Set(basket.map((line) => line.id));
   const [area, setArea] = useState<Area | "">("");
   const [type, setType] = useState<StayType | "">("");
   const [checkIn, setCheckIn] = useState("");
@@ -404,6 +411,15 @@ export function HotelsView() {
                     onClick={() => toggleSaved(s.id)}
                   >
                     <HIcon name="heart" size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    className={`xp-card-basket${inBasket.has(`hotel:${s.id}`) ? " is-on" : ""}`}
+                    aria-pressed={inBasket.has(`hotel:${s.id}`)}
+                    aria-label={inBasket.has(`hotel:${s.id}`) ? tip.addedTip : tip.addTip}
+                    onClick={() => toggleBasket(`hotel:${s.id}`)}
+                  >
+                    {inBasket.has(`hotel:${s.id}`) ? "✓" : "+"}
                   </button>
                 </div>
                 <div className="ht-card-body">

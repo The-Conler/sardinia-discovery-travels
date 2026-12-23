@@ -3,6 +3,8 @@ import { submitContactRequest } from "../contact/submit";
 import { EVENTS } from "../events/events";
 import { packageLabel } from "../pacchetti/packages";
 import { CATEGORIES, textOf, type Lng } from "./options";
+import { readBasket } from "../basket/store";
+import { experienceById } from "../basket/lookup";
 
 export function needsPhysicalLevel(plan: { categories: string[]; specs: string[] }) {
   return plan.categories.includes("natura")
@@ -100,6 +102,14 @@ export function planSummary(p: PlanState): string {
   };
   row("Planning", en(p.kind));
   row("Package", packageLabel(p.packageSlug));
+  if (typeof window !== "undefined") {
+    const selected = readBasket().map((line) => {
+      const item = experienceById(line.id, "en");
+      const when = [line.date, line.period, line.people ? `${line.people} people` : ""].filter(Boolean).join(", ");
+      return item ? `${item.title}${when ? ` (${when})` : ""}` : "";
+    }).filter(Boolean);
+    row("Selected experiences", selected.join("; "));
+  }
   row("Arrival date", p.arrival);
   row("Departure date", p.departure);
   row("Preferred date", p.preferred);

@@ -180,7 +180,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
 
       <div className="pkd-phone-actions">
         <a className="pkd-phone-request" href={requestHref} ref={requestRef}>{it ? "Richiedi questo viaggio →" : "Request this trip →"}</a>
-        <button type="button" className={inBasket ? "is-on" : ""} aria-pressed={inBasket} aria-label={inBasket ? (it ? "Nel basket del viaggio" : "In my trip basket") : (it ? "Aggiungi al basket del viaggio" : "Add to my trip basket")} onClick={() => toggleBasket(basketId)}>
+        <button type="button" className={inBasket ? "is-on" : ""} aria-pressed={inBasket} aria-label={inBasket ? (it ? "Rimuovi dalla selezione" : "Remove from your trip") : (it ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
           <Icon name="basket" />
         </button>
       </div>

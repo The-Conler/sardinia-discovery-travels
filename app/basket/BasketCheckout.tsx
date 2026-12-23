@@ -161,6 +161,11 @@ export function BasketCheckout() {
       <div className="xb-wrap">
         <h1>{t.title}</h1>
         <p className="xb-intro">{t.intro}</p>
+        {lines.length > 0 ? (
+          <div className="xb-plan-handoff">
+            <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
+          </div>
+        ) : null}
         {lines.length === 0 ? (
           <div className="xb-empty xb-empty-page">
             <p>{t.emptyTitle}</p>

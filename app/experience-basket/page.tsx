@@ -5,7 +5,7 @@ import { BasketCheckout } from "../basket/BasketCheckout";
 import "../basket/basket.css";
 
 export const metadata: Metadata = {
-  title: "Your experience basket | Sardinia Discovery Travels",
+  title: "Your trip selection | Sardinia Discovery Travels",
   description: "Review your selected experiences, add your details and send us your request.",
 };
 

@@ -89,6 +89,8 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
     <>
       <ExperienceDetailView
         model={model}
+        basketOn={inBasket}
+        onBasket={() => toggleBasket(t.id)}
         booking={(
           <BookingCard
             it={it}

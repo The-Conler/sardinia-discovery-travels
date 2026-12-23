@@ -23,7 +23,7 @@ const bottom: Img[] = [
 
 const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, bottom };
 
-const Tile = ({ img, eager }: { img: Img; eager?: boolean }) => (
+const Tile = ({ img }: { img: Img }) => (
   <div className="tile">
     <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="eager" decoding="async" />
     <StockMark src={img.src} />
@@ -35,6 +35,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!ref.current) return;
+    const phoneMq = window.matchMedia("(max-width: 767px)");
     let cleanup = () => {};
     let raf = 0;
     let tries = 0;
@@ -44,18 +45,33 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
       ScrollTrigger?: { refresh: () => void };
       ScrollSmoother?: { get?: () => unknown };
     };
-    // The CDN gsap scripts and the ScrollSmoother.create() call in layout.tsx
-    // (afterInteractive) can run after this effect, so wait for the smoother
-    // to exist before creating the pin (max ~3s, then go anyway).
-    const start = () => {
-      if (cancelled || !ref.current) return;
+    const stopScroll = () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      cleanup();
+      cleanup = () => {};
+    };
+    // Phones use a normal-flow Bento collage. The desktop scroll-zoom pin
+    // stays on viewports 768px and wider.
+    const startDesktop = () => {
+      if (cancelled || !ref.current || phoneMq.matches) return;
       const ready = w.gsap && w.ScrollTrigger && (w.ScrollSmoother?.get?.() || !document.getElementById("smooth-wrapper"));
-      if (!ready && tries++ < 180) { raf = requestAnimationFrame(start); return; }
+      if (!ready && tries++ < 180) { raf = requestAnimationFrame(startDesktop); return; }
       if (!w.gsap || !w.ScrollTrigger) return;
       cleanup = mosaicRevealScroll(ref.current);
       w.ScrollTrigger.refresh();
     };
-    start();
+    const boot = () => {
+      cancelled = false;
+      tries = 0;
+      cleanup();
+      cleanup = () => {};
+      if (phoneMq.matches) return;
+      startDesktop();
+    };
+    boot();
+    const onBreakpoint = () => boot();
+    phoneMq.addEventListener("change", onBreakpoint);
     // Content above (images, lazy sections) keeps changing height after mount,
     // which leaves the trigger's start stale. Refresh (debounced) when the page
     // content height actually changes.
@@ -65,6 +81,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     let t: ReturnType<typeof setTimeout> | undefined;
     const content = document.getElementById("smooth-content") ?? document.body;
     const ro = new ResizeObserver(() => {
+      if (phoneMq.matches) return;
       const h = content.offsetHeight;
       const widthChanged = window.innerWidth !== lastW;
       const viewHeightChanged = window.innerHeight !== lastViewH;
@@ -83,9 +100,15 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
       t = setTimeout(() => w.ScrollTrigger?.refresh(), 200);
     });
     ro.observe(content);
-    const onLoad = () => w.ScrollTrigger?.refresh();
+    const onLoad = () => { if (!phoneMq.matches) w.ScrollTrigger?.refresh(); };
     window.addEventListener("load", onLoad);
-    return () => { cancelled = true; cancelAnimationFrame(raf); ro.disconnect(); clearTimeout(t); window.removeEventListener("load", onLoad); cleanup(); };
+    return () => {
+      stopScroll();
+      phoneMq.removeEventListener("change", onBreakpoint);
+      ro.disconnect();
+      clearTimeout(t);
+      window.removeEventListener("load", onLoad);
+    };
   }, []);
 
   return (

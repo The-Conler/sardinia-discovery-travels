@@ -111,22 +111,11 @@ export function SiteFooter() {
         scene.classList.add("is-lit");
         panel.dataset.arrive = "done";
         const viewH = () => Math.round(window.visualViewport?.height || window.innerHeight);
-        const mosaicCover = () => {
-          const main = root.previousElementSibling;
-          const mosaic = main?.querySelector("[data-mosaic-reveal]");
-          const last = main?.lastElementChild;
-          return Boolean(mosaic && last && (last === mosaic || mosaic.contains(last) || last.contains(mosaic)));
-        };
         const syncScene = () => {
           scene.style.height = `${viewH()}px`;
           scene.style.maxHeight = `${viewH()}px`;
-          if (mosaicCover()) {
-            root.classList.add("mosaic-cover");
-            root.style.marginTop = `-${viewH()}px`;
-          } else {
-            root.classList.remove("mosaic-cover");
-            root.style.marginTop = "";
-          }
+          root.classList.remove("mosaic-cover");
+          root.style.marginTop = "";
         };
         const placeCallout = () => {
           const rect = scene.getBoundingClientRect();

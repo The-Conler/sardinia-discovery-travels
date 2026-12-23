@@ -180,14 +180,6 @@ function cardOverlay(h: ExperienceCard) {
   return { description, meta };
 }
 
-function BookmarkIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={18} height={18} fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 4h12v17l-6-4-6 4z" />
-    </svg>
-  );
-}
-
 function cardSrcSet(src: string) {
   const match = src.match(/^(.*)-(\d+)\.webp$/);
   if (!match || Number(match[2]) <= 900) return undefined;
@@ -205,55 +197,53 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
   const standIn = h.image ? null : experienceStock(h.title);
   const src = h.image || standIn;
   const overlay = cardOverlay(h);
-  const duration = factValue(h, /durat/i);
-  const hours = factValue(h, /hour|ore/i);
-  const group = factValue(h, /participant|grupp|group size|persone|guest/i);
-  const place = h.body?.facts.find((fact) => fact.icon === "pin")?.value.trim() || "";
-  const boat = /boat|barca/i.test(h.category);
+  const pill = (value: string, max = 28) => {
+    const text = value.replace(/\s+/g, " ").trim();
+    if (!text) return "";
+    return text.length > max ? `${text.slice(0, max - 1).trim()}…` : text;
+  };
+  const duration = pill(factValue(h, /durat/i));
+  const group = pill(factValue(h, /participant|grupp|group size|persone|guest/i));
+  const place = pill(h.body?.facts.find((fact) => fact.icon === "pin")?.value.trim() || "");
   const meta = [
     duration ? { icon: "clock" as const, text: duration } : null,
-    hours && hours !== duration ? { icon: "timer" as const, text: hours } : null,
+    place ? { icon: "pin" as const, text: place } : null,
     group ? { icon: "users" as const, text: group } : null,
-  ].filter((item): item is { icon: "clock" | "timer" | "users"; text: string } => !!item);
+  ].filter((item): item is { icon: "clock" | "pin" | "users"; text: string } => !!item);
   return (
-    <article data-flip={h.title} className={`dest-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
-      <button type="button" className="dest-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
-      <div className="dest-card-photo">
+    <article data-flip={h.title} className={`dest-card xp-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
+      <button type="button" className="dest-card-open xp-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
+      <div className="dest-card-photo xp-card-photo">
         {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt="" loading="lazy" decoding="async" /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
         {isStockPhoto(src) ? <StockLabel /> : null}
       </div>
-      <div className="dest-card-body">
-        <div className="dest-card-top">
-          <span className="dest-card-badge"><CatIcon name={h.category} /> {h.category}</span>
-          <span className="dest-card-actions">
-            <button type="button" className={`dest-card-icon${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={(e) => { e.stopPropagation(); onToggleSave(h.title); }}>
-              <HeartIcon />
-            </button>
-            <button type="button" className={`dest-card-icon${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
-              {inBasket ? <BagCheck /> : <BookmarkIcon />}
-            </button>
-          </span>
-        </div>
-        <div>
-          <h3>{h.title}</h3>
-          {overlay.description ? <p className="dest-card-desc">{overlay.description}</p> : null}
-        </div>
+      <div className="xp-card-blur" aria-hidden="true" />
+      <div className="xp-card-shade" aria-hidden="true" />
+      <div className="dest-card-top xp-card-top">
+        <span className="dest-card-badge xp-card-badge"><CatIcon name={h.category} /> {h.category}</span>
+        <span className="dest-card-actions xp-card-actions">
+          <button type="button" className={`dest-card-icon xp-card-save${saved ? " is-on" : ""}`} aria-pressed={saved} aria-label={saved ? `Remove ${h.title} from saved` : `Save ${h.title}`} onClick={(e) => { e.stopPropagation(); onToggleSave(h.title); }}>
+            <HeartIcon />
+          </button>
+        </span>
+      </div>
+      <div className="dest-card-body xp-card-body">
+        <h3>{h.title}</h3>
+        {overlay.description ? <p className="dest-card-desc xp-card-desc">{overlay.description}</p> : null}
         {meta.length ? (
-          <div className="dest-card-meta">
+          <div className="dest-card-meta xp-card-meta">
             {meta.map((item) => <span key={item.icon}><Line name={item.icon} />{item.text}</span>)}
           </div>
         ) : null}
-        <div className="dest-card-foot">
-          <div className="dest-card-place">
-            <Line name="pin" />
-            <div>
-              <small>{boat ? (it ? "Partenza da" : "Departure from") : (it ? "Luogo" : "Location")}</small>
-              {place ? <strong>{place}</strong> : null}
-            </div>
-          </div>
-          <button type="button" className="dest-card-go" aria-label={`${h.title}, show details`} onClick={() => onSelect(h)}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg>
+        <div className="xp-card-cta">
+          <button type="button" className="dest-card-go xp-card-explore" onClick={() => onSelect(h)}>
+            {it ? "Scopri l'esperienza" : "Explore experience"}
           </button>
+          {h.id ? (
+            <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={(e) => { e.stopPropagation(); onToggleBasket(); }}>
+              {inBasket ? <BagCheck /> : <BagIcon />}
+            </button>
+          ) : null}
         </div>
       </div>
     </article>

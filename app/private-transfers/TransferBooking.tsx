@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { TRANSFER_COPY, type TransferChip, type TransferMode } from "./copy";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
 
 export type Place = { label: string; lat: number; lng: number };
 
@@ -56,6 +58,18 @@ function ensureLeaflet() {
 
 function shortPlace(label: string) {
   return label.split("·")[0].split("(")[0].trim();
+}
+
+function TransferBasketButton() {
+  const lang = useSiteLang();
+  const tip = basketCopy(lang);
+  const basket = useBasket();
+  const inBasket = basket.some((line) => line.id === "transfer:private");
+  return (
+    <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket("transfer:private")}>
+      {inBasket ? "✓" : "+"}
+    </button>
+  );
 }
 
 export function TransferBooking() {
@@ -405,6 +419,7 @@ export function TransferBooking() {
             <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
               {t.quote} <span aria-hidden="true">→</span>
             </button>
+            <TransferBasketButton />
           </div>
 
           {notice && !contactOpen ? <p className="pt-notice">{notice}</p> : null}

@@ -380,7 +380,11 @@
   .ed-m-trust p, .ed-m-feat p { color: rgba(248, 244, 238, 0.7); font-size: 14px; }
   .ed-m-feats { margin-top: 18px; display: flex; flex-direction: column; gap: 18px; }
   .ed-m-feat { display: flex; gap: 14px; }
-  .ed-m-ico { width: 44px; height: 44px; border-radius: 10px; background: rgba(63, 210, 214, 0.12); color: #3fd2d6; display: grid; place-items: center; flex-shrink: 0; }
+  .ed-m-ico { width: 44px; height: 44px; border-radius: 10px; background: rgba(17, 182, 187, 0.12); color: #11b6bb; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .ed-m-ico svg { display: block; width: 22px; height: 22px; }
+  .ed-mob, .ed-m-body, .ed-m-feat, .ed-m-feat > div, .ed-m-sec, .ed-m-bullets, .ed-m-bullets li { min-width: 0; max-width: 100%; }
+  .ed-m-feat p, .ed-m-bullets li, .ed-m-lead { overflow-wrap: anywhere; }
+  .ed-mob { overflow-x: clip; }
   .ed-m-sec { padding: 24px 0; border-top: 1px solid rgba(248, 244, 238, 0.12); margin-top: 8px; }
   .ed-m-sec h2, .ed-m-book h2 { font-size: 20px; font-weight: 700; margin-bottom: 12px; }
   .ed-m-bullets, .ed-m-inc, .ed-m-acc ul { margin: 0; padding: 0; list-style: none; }

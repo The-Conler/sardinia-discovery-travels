@@ -21,6 +21,67 @@
   transition: transform 180ms ease;
 }
 .xb-fab:hover { transform: scale(1.04); }
+.xb-fab.is-pop { animation: xb-pop 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+.xb-fab.is-pop .xb-fab-count { animation: xb-pop 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes xb-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.14); }
+  100% { transform: scale(1); }
+}
+.xb-toast {
+  position: fixed;
+  z-index: 80;
+  left: 50%;
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 14px 12px 16px;
+  border: 1px solid rgba(248, 244, 238, 0.14);
+  border-radius: 16px;
+  background: rgba(22, 20, 18, 0.92);
+  color: #f8f4ee;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  transform: translateX(-50%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.xb-toast button {
+  border: 0;
+  border-radius: 999px;
+  background: #11b6bb;
+  color: #fff;
+  padding: 8px 12px;
+  font: 600 13px var(--font-geist-sans), Geist, sans-serif;
+  cursor: pointer;
+}
+.xb-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 20px 8px;
+  padding: 12px;
+  border: 1px solid rgba(248, 244, 238, 0.12);
+  border-radius: 14px;
+  background: #242220;
+}
+.xb-summary span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.xb-summary small { color: rgba(248, 244, 238, 0.58); font-size: 11px; }
+.xb-summary strong { color: #f8f4ee; font-size: 13px; font-weight: 600; }
+.xb-drawer-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; }
+.xb-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid rgba(248, 244, 238, 0.18);
+  border-radius: 999px;
+  color: #f8f4ee;
+  font-weight: 600;
+  text-decoration: none;
+}
+.xb-plan-handoff { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 0; }
 .xb-fab-icon { display: block; width: 27px; height: 27px; transform: translateY(0.5px); }
 .xb-fab-count {
   position: absolute;
@@ -129,6 +190,7 @@
     right: 16px;
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
   }
+  .xb-toast { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
   /* Lift the basket only while a sticky request bar is actually on screen. */
   body:has(.pkd-phone-bar:not(.is-away)) .xb-fab,
   body:has(.ed-m-bar:not(.is-away)) .xb-fab,

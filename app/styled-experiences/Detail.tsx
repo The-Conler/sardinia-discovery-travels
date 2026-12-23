@@ -67,6 +67,8 @@ export function Detail({ card }: { card: StyledCard }) {
   return (
     <ExperienceDetailView
       model={model}
+      basketOn={inBasket}
+      onBasket={() => toggleBasket(id)}
       booking={(
         <BookingCard
           it={it}
