@@ -3,8 +3,8 @@ export function sitePath(pathname = typeof window === "undefined" ? "/" : window
 }
 
 export function isBoatToursPath(pathname?: string) {
-  const path = sitePath(pathname);
-  return path === "/boat-tours" || path.startsWith("/boat-tours/");
+  const path = pathname ?? (typeof window === "undefined" ? "/" : window.location.pathname);
+  return /(^|\/)boat-tours(\/|$)/.test(path);
 }
 
 export type ThemeName = "light" | "dark";
