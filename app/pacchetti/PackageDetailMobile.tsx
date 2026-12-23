@@ -84,6 +84,29 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const [barOn, setBarOn] = useState(false);
   const [barAway, setBarAway] = useState(false);
   const requestRef = useRef<HTMLAnchorElement>(null);
+  const backRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const place = () => {
+      const back = backRef.current;
+      const header = document.querySelector<HTMLElement>(".travel-header");
+      const hero = back?.closest(".pkd-phone-hero");
+      if (!back || !header || !hero) return;
+      if (!window.matchMedia("(max-width: 768px)").matches) {
+        back.style.top = "";
+        return;
+      }
+      const top = Math.max(84, Math.round(header.getBoundingClientRect().height + 12));
+      back.style.top = `${top}px`;
+    };
+    place();
+    const frame = window.requestAnimationFrame(place);
+    window.addEventListener("resize", place);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", place);
+    };
+  }, [pkg.slug]);
 
   useEffect(() => {
     setOpenIntro(false);
@@ -131,7 +154,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         {photo ? <img src={photo} alt="" /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
-        <a className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
+        <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
         <div className="pkd-phone-copy">
           {theme ? <p>{theme}</p> : null}
           <h1>{copy.title}</h1>
