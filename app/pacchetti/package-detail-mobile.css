@@ -36,6 +36,7 @@
   .pkd-phone-hero > img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
   .pkd-phone-hero > img[src*="seulo-cheese.webp"] { object-position: center; }
   .pkd-phone-hero > img[src*="tempio-carnival.webp"] { object-position: center 25%; }
+  .pkd-phone-hero > img[src*="cabras-giganti.webp"] { object-position: center; }
 
   .pkd-phone-shade {
     position: absolute;
@@ -388,6 +389,7 @@
   .pkd-phone-days img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
   .pkd-phone-days img[src*="seulo-cheese.webp"] { object-position: center; }
   .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center 25%; }
+  .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
 
   .pkd-phone-lists {
     margin: 16px 14px;
