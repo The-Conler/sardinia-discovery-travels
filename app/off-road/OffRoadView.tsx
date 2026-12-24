@@ -12,7 +12,7 @@ import { StockMark } from "../stock/StockLabel";
 import { OffRoadRequestForm } from "./OffRoadRequestForm";
 import { TourCard, useSavedTours } from "./TourCard";
 import type { SearchSnapshot } from "./OffRoadRequestForm";
-import { MobileOpening } from "../MobileOpening";
+import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
 import { useSiteLang } from "../siteLang";
 
@@ -32,6 +32,7 @@ export function OffRoadView() {
   const { saved, toggle: toggleSaved } = useSavedTours();
   const [today, setToday] = useState("");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const it = useSiteLang() === "it";
 
   const toursRef = useRef<HTMLElement>(null);
@@ -42,8 +43,8 @@ export function OffRoadView() {
   }, []);
 
   const visible = useMemo(
-    () => TOURS.filter((t) => (!group || t.group === group) && (!applied.area || t.area === applied.area) && (!applied.kind || t.kind === applied.kind)),
-    [applied, group],
+    () => TOURS.filter((t) => (!group || t.group === group) && (!applied.area || t.area === applied.area) && (!applied.kind || t.kind === applied.kind) && openingMatches(`${t.name} ${t.nameIt ?? ""} ${t.area} ${t.group} ${t.kind} ${t.text}`, query)),
+    [applied, group, query],
   );
 
   const runSearch = (e?: FormEvent) => {
@@ -103,6 +104,22 @@ export function OffRoadView() {
           onClose={() => setSheetOpen(false)}
           sheetLabel={it ? "Cerca" : "Search"}
           closeLabel={it ? "Chiudi" : "Close"}
+          results={TOURS.map((tour) => ({
+            id: tour.id,
+            title: it && tour.nameIt ? tour.nameIt : tour.name,
+            detail: [tour.area, tour.kind].filter(Boolean).join(" · "),
+            href: `/off-road/${tour.id}`,
+            haystack: `${tour.name} ${tour.group} ${tour.text}`,
+          }))}
+          resultsTarget="tours"
+          query={query}
+          onQuery={setQuery}
+          it={it}
+          status={{
+            count: visible.length,
+            active: Boolean(query.trim()) || Boolean(applied.area || applied.kind || group),
+            onReset: () => { setQuery(""); clearFilters(); },
+          }}
         >
           <form className="boat-book" aria-label="Search off road tours" onSubmit={(event) => { setSheetOpen(false); runSearch(event); }}>
             <label className="boat-book-field">
@@ -222,6 +239,7 @@ export function OffRoadView() {
       </section>
 
       {/* Tours grid */}
+      <OpeningStatusBar it={it} count={visible.length} active={Boolean(query.trim()) || Boolean(applied.area || applied.kind || group)} onReset={() => { setQuery(""); clearFilters(); }} />
       <section className="ht-section ht-stays or-tours" id="tours" ref={toursRef} aria-labelledby="ht-stays-title">
         <div className="ht-inner">
           <div className="ht-head ht-head--stays">

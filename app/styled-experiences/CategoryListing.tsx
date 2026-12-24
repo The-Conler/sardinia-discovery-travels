@@ -6,7 +6,7 @@ import { useSiteLang } from "../siteLang";
 import type { StyledCard } from "./data";
 import { Catalogue } from "./Catalogue";
 import { KIND_LABEL, KindIcon, TREK_KINDS, type TrekKind, kindsFor } from "./kinds";
-import { MobileOpening } from "../MobileOpening";
+import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
 import "./styled.css";
 
@@ -64,6 +64,7 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const label = it ? title.it : title.en;
   const places = useMemo(() => {
     const names = cards.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
@@ -75,7 +76,8 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
   const shown = cards.filter((card) => {
     const placeOk = place === "all" || Boolean(card.place && (it ? card.place.it : card.place.en) === place);
     const kindOk = kind === "all" || cardKinds(card).includes(kind);
-    return placeOk && kindOk;
+    const blob = `${it ? card.title.it : card.title.en} ${it ? card.text.it : card.text.en} ${card.place ? (it ? card.place.it : card.place.en) : ""} ${card.badge ? (it ? card.badge.it : card.badge.en) : ""}`;
+    return placeOk && kindOk && openingMatches(blob, query);
   });
   const emptyLabel = kind !== "all"
     ? (it ? "Nessuna esperienza in questa categoria." : "No experiences in this category.")
@@ -107,6 +109,22 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           onClose={() => setSheetOpen(false)}
           sheetLabel={it ? "Cerca" : "Search"}
           closeLabel={it ? "Chiudi" : "Close"}
+          results={cards.map((card) => ({
+            id: card.slug,
+            title: it ? card.title.it : card.title.en,
+            detail: card.place ? (it ? card.place.it : card.place.en) : undefined,
+            href: card.href || `/${card.group}/${card.slug}`,
+            haystack: `${it ? card.text.it : card.text.en} ${card.badge ? (it ? card.badge.it : card.badge.en) : ""}`,
+          }))}
+          resultsTarget="category-list"
+          query={query}
+          onQuery={setQuery}
+          it={it}
+          status={{
+            count: shown.length,
+            active: Boolean(query.trim()) || place !== "all" || kind !== "all",
+            onReset: () => { setQuery(""); setPlace("all"); setKind("all"); },
+          }}
         >
           <form className="boat-book" aria-label={it ? `Cerca ${label}` : `Search ${label}`} onSubmit={(event) => { event.preventDefault(); setSheetOpen(false); scrollToList(); }}>
             <label className="boat-book-field">
@@ -201,6 +219,7 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
         </form>
       </section>
+      <OpeningStatusBar it={it} count={shown.length} active={Boolean(query.trim()) || place !== "all" || kind !== "all"} onReset={() => { setQuery(""); setPlace("all"); setKind("all"); }} />
       <div id="category-list">
         {hasKinds || shown.length ? (
           <Catalogue

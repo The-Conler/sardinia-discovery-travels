@@ -13,7 +13,7 @@ import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { useSiteLang } from "../siteLang";
 import { CardExploreButton } from "../CardExplore";
-import { MobileOpening } from "../MobileOpening";
+import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
 
 const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
@@ -40,6 +40,7 @@ export function HotelsView() {
   const [rooms, setRooms] = useState(1);
   const [applied, setApplied] = useState<{ area: Area | ""; type: StayType | "" }>({ area: "", type: "" });
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const it = lang === "it";
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
   const [guestsOpen, setGuestsOpen] = useState(false);
@@ -74,8 +75,8 @@ export function HotelsView() {
   const guestsSummary = `${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}, ${rooms} ${rooms === 1 ? "room" : "rooms"}`;
 
   const visible = useMemo(
-    () => STAYS.filter((s) => (!applied.area || s.area === applied.area) && (!applied.type || s.type === applied.type)),
-    [applied],
+    () => STAYS.filter((s) => (!applied.area || s.area === applied.area) && (!applied.type || s.type === applied.type) && openingMatches(`${s.name} ${s.area} ${s.type} ${s.text}`, query)),
+    [applied, query],
   );
 
   const runSearch = (e?: FormEvent) => {
@@ -140,6 +141,21 @@ export function HotelsView() {
           onClose={() => setSheetOpen(false)}
           sheetLabel={it ? "Cerca" : "Search"}
           closeLabel={it ? "Chiudi" : "Close"}
+          results={STAYS.map((stay) => ({
+            id: stay.id,
+            title: stay.name,
+            detail: `${stay.type} · ${stay.area}`,
+            haystack: `${stay.text} ${stay.area} ${stay.type}`,
+          }))}
+          resultsTarget="stays"
+          query={query}
+          onQuery={setQuery}
+          it={it}
+          status={{
+            count: visible.length,
+            active: Boolean(query.trim()) || Boolean(applied.area || applied.type),
+            onReset: () => { setQuery(""); clearFilters(); },
+          }}
         >
           <form className="ht-search" role="search" aria-label="Search stays" onSubmit={(event) => { setSheetOpen(false); runSearch(event); }}>
             <div className="ht-search-fields">
@@ -315,6 +331,7 @@ export function HotelsView() {
       </section>
 
       {/* 3. Stays grid (example content, see hotelsData.ts) */}
+      <OpeningStatusBar it={it} count={visible.length} active={Boolean(query.trim()) || Boolean(applied.area || applied.type)} onReset={() => { setQuery(""); clearFilters(); }} />
       <section className="ht-section ht-stays" id="stays" ref={staysRef} aria-labelledby="ht-stays-title">
         <div className="ht-inner">
           <div className="ht-head ht-head--stays">

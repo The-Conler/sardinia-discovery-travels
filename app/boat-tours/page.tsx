@@ -6,10 +6,11 @@ import { SiteFooter } from "../SiteFooter";
 import { SiteHeader } from "../SiteHeader";
 import { useSiteLang } from "../siteLang";
 import { BoatCatalogue, type BoatSearch } from "./BoatCatalogue";
+import { importedCatalogueCards } from "./importedTours";
 import { BoatTypes } from "./BoatTypes";
 import { BoatMosaic } from "./BoatMosaic";
 import { BoatReviews } from "./BoatReviews";
-import { MobileOpening } from "../MobileOpening";
+import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
 
 const PORTS = ["Palau", "Cannigione", "Olbia", "Santa Teresa", "Golfo Aranci", "San Teodoro", "La Maddalena", "Porto Rafael", "Poltu Quatu"];
@@ -138,6 +139,14 @@ export default function BoatToursPage() {
   const [search, setSearch] = useState<BoatSearch | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [typeChip, setTypeChip] = useState("all");
+  const [query, setQuery] = useState("");
+  const boatResults = importedCatalogueCards(it ? "it" : "en").map((card) => ({
+    id: card.id,
+    title: card.title,
+    detail: [card.departure, card.duration].filter(Boolean).join(" · "),
+    href: card.href,
+    haystack: `${card.description} ${card.locations.join(" ")} ${card.boats.join(" ")}`,
+  }));
 
   return (
     <>
@@ -189,6 +198,22 @@ export default function BoatToursPage() {
                 onClose={() => setSheetOpen(false)}
                 sheetLabel={it ? "Cerca" : "Search"}
                 closeLabel={it ? "Chiudi" : "Close"}
+                results={boatResults}
+                resultsTarget="catalogue"
+                query={query}
+                onQuery={setQuery}
+                it={it}
+                status={{
+                  count: boatResults.filter((item) => openingMatches(`${item.title} ${item.detail ?? ""} ${item.haystack ?? ""}`, query)).length,
+                  active: Boolean(query.trim()) || typeChip !== "all",
+                  onReset: () => {
+                    setQuery("");
+                    setTypeChip("all");
+                    setSearch(null);
+                    window.dispatchEvent(new CustomEvent("sdt-boat-type", { detail: "all" }));
+                    window.dispatchEvent(new CustomEvent("sdt-boat-place", { detail: "all" }));
+                  },
+                }}
               >
                 <BoatSearchForm
                   it={it}
@@ -240,7 +265,19 @@ export default function BoatToursPage() {
 
             <BoatTypes />
 
-            <BoatCatalogue search={search} />
+            <OpeningStatusBar
+              it={it}
+              count={boatResults.filter((item) => openingMatches(`${item.title} ${item.detail ?? ""} ${item.haystack ?? ""}`, query)).length}
+              active={Boolean(query.trim()) || typeChip !== "all"}
+              onReset={() => {
+                setQuery("");
+                setTypeChip("all");
+                setSearch(null);
+                window.dispatchEvent(new CustomEvent("sdt-boat-type", { detail: "all" }));
+                window.dispatchEvent(new CustomEvent("sdt-boat-place", { detail: "all" }));
+              }}
+            />
+            <BoatCatalogue search={search} query={query} />
 
             <BoatMosaic />
 

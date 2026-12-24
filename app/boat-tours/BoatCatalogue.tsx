@@ -103,7 +103,7 @@ function matchesPort(card: CatalogueCard, port: string) {
   return [card.departure, ...card.locations].some((name) => name.toLowerCase().includes(needle));
 }
 
-export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
+export function BoatCatalogue({ search, query = "" }: { search?: BoatSearch | null; query?: string }) {
   const lang = useSiteLang();
   const it = lang === "it";
   const basket = useBasket();
@@ -122,6 +122,7 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   useEffect(() => {
     const onType = (event: Event) => {
       const type = (event as CustomEvent<string>).detail;
+      if (type === "all") setBoat("all");
       if (type === "Yacht") setBoat("Motorboat");
       if (type === "Catamaran" || type === "Sailboat" || type === "Monomaran" || type === "RIB" || type === "Motorboat") setBoat(type);
     };
@@ -154,7 +155,9 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   const visible = cards.filter((card) => {
     const boatOk = boat === "all" || card.boats.includes(boat);
     const placeOk = place === "all" || card.locations.some((name) => name.toLowerCase() === place.toLowerCase() || name.toLowerCase().includes(place.toLowerCase()));
-    return boatOk && placeOk && covers(card, destination);
+    const blob = `${card.title} ${card.description} ${card.departure} ${card.locations.join(" ")} ${card.boats.join(" ")}`;
+    const queryOk = !query.trim() || blob.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(query.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, ""));
+    return boatOk && placeOk && covers(card, destination) && queryOk;
   });
 
   const toggleFav = (id: string) => {
