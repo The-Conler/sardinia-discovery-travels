@@ -448,6 +448,32 @@ body:has(.hf) [data-footer-2] .scene::after {
   box-shadow: none;
   color: #ffffff;
 }
+@media (min-width: 768px) {
+  .hf .ed-booking > small { display: none; }
+  .hf .ed-booking h2 { margin-top: 0; }
+  .hf .ed-book-pair {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+    align-items: end;
+  }
+}
+@media (max-width: 767px) {
+  .hf .ed-booking { display: flex; flex-direction: column; }
+  .hf .ed-book-pair { display: contents; }
+  .hf .ed-booking > small,
+  .hf .ed-booking > h2,
+  .hf .ed-booking > p:first-of-type { order: 1; }
+  .hf .ed-book-date { order: 2; }
+  .hf .ed-booking > .ed-alert { order: 3; }
+  .hf .ed-booking > label:not(.ed-book-date):not(.ed-book-guests) { order: 4; }
+  .hf .ed-book-guests { order: 5; }
+  .hf .ed-options,
+  .hf .ed-booking > p:not(:first-of-type):not(.ed-alert) { order: 6; }
+  .hf .ed-booking > .ed-primary,
+  .hf .ed-booking > .ed-secondary,
+  .hf .ed-booking > ul { order: 7; }
+}
 .hf .ed-booking small { color: #9fd3d8; }
 .hf .ed-booking h2 { color: #ffffff; }
 .hf .ed-booking p,

@@ -567,7 +567,10 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
             }
           }}
         >
-          <label>{t.date}<input type="date" value={date} onChange={(event) => { setDate(event.target.value); setNeedDate(false); }} /></label>
+          <div className="ed-book-pair">
+            <label className="ed-book-date">{t.date}<input type="date" value={date} onChange={(event) => { setDate(event.target.value); setNeedDate(false); }} /></label>
+            <GuestSelect className="ed-book-guests" it={it} value={people} max={maxGuests} onChange={setGuestCount} />
+          </div>
           {needDate ? <p className="ed-alert">{it ? "Scegli una data per verificare la disponibilità." : "Choose a date to check availability."}</p> : null}
           {choices.length > 1 ? (
             <label>{it ? "Barca" : "Boat"}
@@ -583,7 +586,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               </select>
             </label>
           ) : null}
-          <GuestSelect it={it} value={people} max={maxGuests} onChange={setGuestCount} />
           {perPerson ? (
             <div className="ed-options" role="radiogroup" aria-label={t.tourType}>
               <p className="ed-options-label">{t.tourType}</p>

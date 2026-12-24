@@ -198,6 +198,33 @@
   max-width: 100%;
   align-self: start;
 }
+.ed-book-pair { display: flex; flex-direction: column; }
+@media (min-width: 768px) {
+  .ed-book {
+    top: 84px;
+    max-height: calc(100dvh - 104px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(248, 244, 238, 0.28) transparent;
+  }
+  .ed-book::-webkit-scrollbar { width: 6px; }
+  .ed-book::-webkit-scrollbar-thumb {
+    background: rgba(248, 244, 238, 0.28);
+    border-radius: 99px;
+  }
+  .ed-book .ed-booking { padding: 22px; }
+  .ed-book .ed-booking > small { display: none; }
+  .ed-book .ed-booking h2 { margin-top: 0; }
+  .ed-book-pair {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 12px;
+    align-items: end;
+  }
+  .ed-book-pair label { margin-top: 12px; }
+}
 
 .ed-low { margin-top: 28px; }
 .ed-row {

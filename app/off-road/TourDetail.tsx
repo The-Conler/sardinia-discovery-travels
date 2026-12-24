@@ -106,8 +106,10 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
             onBasket={saveGuests}
             basketOn={inBasket}
           >
-            <label>{it ? "Data" : "Date"}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
-            <GuestSelect it={it} value={guestCount} max={maxGuests} onChange={setGuestCount} />
+            <div className="ed-book-pair">
+              <label className="ed-book-date">{it ? "Data" : "Date"}<input type="date" value={date} onChange={(event) => setDate(event.target.value)} /></label>
+              <GuestSelect className="ed-book-guests" it={it} value={guestCount} max={maxGuests} onChange={setGuestCount} />
+            </div>
           </BookingCard>
         )}
       />

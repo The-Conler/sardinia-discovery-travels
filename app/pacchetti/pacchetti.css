@@ -2450,7 +2450,19 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 .pkd-board .pkd-daycopy p { margin-top: calc(8 * var(--pu)); font-size: calc(15 * var(--pu)); line-height: 1.45; }
 .pkd-board .pkd-dayphoto { height: calc(76 * var(--pu)); border-radius: calc(12 * var(--pu)); }
 .pkd-board .pkd-dayphoto .stock-label { font-size: calc(9 * var(--pu)); padding: calc(2 * var(--pu)) calc(5 * var(--pu)); max-width: calc(100% - 8 * var(--pu)); }
-.pkd-board-side { display: flex; flex-direction: column; gap: calc(14 * var(--pu)); position: sticky; top: calc(108 * var(--pu)); }
+.pkd-board-side {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--pu));
+  position: sticky;
+  top: calc(108 * var(--pu));
+  max-height: calc(100dvh - 104px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(248, 244, 238, 0.28) transparent;
+}
 .pkd-side-card {
   padding: calc(20 * var(--pu)) calc(20 * var(--pu)) calc(16 * var(--pu));
   border: 1px solid rgba(248, 244, 238, 0.12);
