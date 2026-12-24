@@ -390,7 +390,7 @@
   .pkd-phone-days img[src*="sartiglia.webp"] { object-position: center 18%; }
   .pkd-phone-days img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
   .pkd-phone-days img[src*="seulo-cheese.webp"] { object-position: center; }
-  .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center top; }
+  .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center top; object-fit: contain; background: #d9d6d1; aspect-ratio: 646 / 984; }
   .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-days img[src*="tharros.webp"] { object-position: center; }
   .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; object-fit: contain; background: #071018; aspect-ratio: 742 / 310; }

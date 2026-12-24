@@ -2310,6 +2310,8 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 .pkd-open-media img[src*="seulo-cheese.webp"] { object-position: center; }
 .pkd-dayphoto img[src*="tempio-carnival.webp"],
 .pkd-open-media img[src*="tempio-carnival.webp"] { object-position: center top; }
+.pkd-dayphoto:has(img[src*="tempio-carnival.webp"]) { background: #d9d6d1; }
+.pkd-dayphoto img[src*="tempio-carnival.webp"] { object-fit: contain; background: #d9d6d1; }
 .pkd-dayphoto img[src*="cabras-giganti.webp"],
 .pkd-open-media img[src*="cabras-giganti.webp"] { object-position: center; }
 .pkd-dayphoto img[src*="tharros.webp"],
