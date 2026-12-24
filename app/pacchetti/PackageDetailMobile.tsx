@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { THEMES } from "./packages";
+import { THEMES, carnivalDayPhoto, carnivalPhotoFocus } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
@@ -151,7 +151,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="pkd-phone">
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} alt="Sardinia travel photo" /> : null}
+        {photo ? <img src={photo} alt="Sardinia travel photo" style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -205,7 +205,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const hike = parseDayHike(day.text);
             const chunks = hike ? splitAtDistanceLine(day.text) : null;
             const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
-            const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
+            const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
             const open = openDays.has(index);
             return (
               <li key={`${day.title}-${index}`}>
@@ -226,7 +226,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        <figure><img src={thumb} alt="Sardinia travel photo" />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        <figure><img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
                       </div>
                     </div>
                   </div>

@@ -30,7 +30,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 42%;
+  object-position: center 30%;
 }
 
 .ev-hero-shade {
@@ -319,6 +319,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+.ev-detail .nsp-carousel img[src*="sartiglia.webp"],
+.ev-sheet .nsp-carousel img[src*="sartiglia.webp"],
+.ev-card-photo img[src*="sartiglia.webp"] {
+  object-position: center 18%;
+}
+.ev-detail .nsp-carousel img[src*="carnevale-barbaricino.webp"],
+.ev-sheet .nsp-carousel img[src*="carnevale-barbaricino.webp"],
+.ev-card-photo img[src*="carnevale-barbaricino.webp"],
+.ev-hero-media img[src*="carnevale-barbaricino.webp"],
+.ev-step-preview img[src*="carnevale-barbaricino.webp"] {
+  object-position: center 30%;
 }
 
 .ev-detail .nsp-title {

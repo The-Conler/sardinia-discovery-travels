@@ -16,7 +16,7 @@ const EXPERIENCE: Record<string, string> = {
   "Castelsardo": "castelsardo.webp",
   "The Cork Route": "cork.webp",
   "La Prijona + Coddu Ecchju Giants' Tomb": "giants-tomb.webp",
-  "Sartiglia / Tempio Carnival": "carnival-horse.webp",
+  "Sartiglia / Tempio Carnival": "/pacchetti/sartiglia.webp",
   "Candelieri in Sassari": "candelieri.webp",
   "Horse Riding": "horse.webp",
   "4x4 Tour": "four-by-four.webp",
@@ -62,7 +62,8 @@ const PLAN: Record<string, string> = {
 
 export function experienceStock(title: string): string | null {
   const file = EXPERIENCE[title];
-  return file ? `/images/stock/experiences/${file}` : null;
+  if (!file) return null;
+  return file.startsWith("/") ? file : `/images/stock/experiences/${file}`;
 }
 
 export function eventStock(id: string): string | null {
@@ -90,7 +91,9 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/quad-red-sands.webp",
   "/off-road/quad-villa-ginestra.webp",
   "/about/claudio-alias.webp",
-  "/pacchetti/carnevale-mamoiada.webp",
+  "/pacchetti/carnevale-barbaricino.webp",
+  "/pacchetti/sartiglia.webp",
+  "/pacchetti/seulo-cheese.webp",
   "/escursioni/gorropu-1.webp",
   "/escursioni/gorropu-2.webp",
   "/escursioni/gorropu-3.webp",

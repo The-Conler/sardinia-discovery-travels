@@ -32,6 +32,10 @@
     object-fit: cover;
   }
 
+  .pkd-phone-hero > img[src*="sartiglia.webp"] { object-position: center 18%; }
+  .pkd-phone-hero > img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
+  .pkd-phone-hero > img[src*="seulo-cheese.webp"] { object-position: center; }
+
   .pkd-phone-shade {
     position: absolute;
     inset: 0;
@@ -378,6 +382,10 @@
     aspect-ratio: 4 / 3;
     object-fit: cover;
   }
+
+  .pkd-phone-days img[src*="sartiglia.webp"] { object-position: center 18%; }
+  .pkd-phone-days img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
+  .pkd-phone-days img[src*="seulo-cheese.webp"] { object-position: center; }
 
   .pkd-phone-lists {
     margin: 16px 14px;

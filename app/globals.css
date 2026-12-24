@@ -6488,6 +6488,7 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
     flex-shrink: 0;
     border-radius: 10px;
     object-fit: cover;
+    object-position: center 30%;
   }
   .phone-menu-featured em {
     display: block;

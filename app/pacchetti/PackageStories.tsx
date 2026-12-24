@@ -23,7 +23,7 @@ const FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
+  "pacchetto-carnevale": "center 30%",
 };
 
 /** Sample trips that were shown as placeholder cards. They stay out of the collection carousel. */

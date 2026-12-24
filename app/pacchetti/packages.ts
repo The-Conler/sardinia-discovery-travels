@@ -258,10 +258,11 @@ export const PACKAGES: SamplePackage[] = [
     days: 8,
     nights: 7,
     priceFrom: 1190,
-    // Mamuthones and an Issohadore, Mamoiada. Photo by alice.grussu,
-    // Wikimedia Commons, CC BY-SA 4.0. Resized copy stays under that licence.
-    // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.webp
-    images: ["/pacchetti/carnevale-mamoiada.webp"],
+    images: [
+      "/pacchetti/carnevale-barbaricino.webp",
+      "/pacchetti/sartiglia.webp",
+      "/pacchetti/seulo-cheese.webp",
+    ],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
     ],
@@ -748,8 +749,26 @@ export const HERO_FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
+  "pacchetto-carnevale": "center 30%",
 };
+
+/** Crop for the Carnival Package photos Valentina supplied. */
+export function carnivalPhotoFocus(src: string | null | undefined): string | undefined {
+  if (!src) return undefined;
+  if (src.includes("sartiglia.webp")) return "center 18%";
+  if (src.includes("carnevale-barbaricino.webp")) return "center 30%";
+  if (src.includes("seulo-cheese.webp")) return "center";
+  return undefined;
+}
+
+/** Itinerary photo for a Carnival Package day, when Valentina supplied one. */
+export function carnivalDayPhoto(slug: string, day: { title: string; text: string }): string | null {
+  if (slug !== "pacchetto-carnevale") return null;
+  if (/Sartiglia/i.test(day.title)) return "/pacchetti/sartiglia.webp";
+  if (/Barbaricino/i.test(day.title)) return "/pacchetti/carnevale-barbaricino.webp";
+  if (/Seulo/i.test(day.title) || /Seulo/i.test(day.text)) return "/pacchetti/seulo-cheese.webp";
+  return null;
+}
 
 export function packageBySlug(slug: string) {
   return PACKAGES.find((p) => p.slug === slug);

@@ -213,7 +213,7 @@ export function PhoneMenu({
         </a>
 
         <a className="phone-menu-featured" href={carnival} onClick={go(carnival)}>
-          <img src="/pacchetti/carnevale-mamoiada.webp" alt="" />
+          <img src="/pacchetti/carnevale-barbaricino.webp" alt="" />
           <span>
             <em>{it ? "In evidenza" : "Featured"}</em>
             <strong>{it ? "Pacchetto Carnevale" : "Carnival Package"}</strong>

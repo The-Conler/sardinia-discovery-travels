@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { HERO_FOCUS, THEMES, spareNotes } from "./packages";
+import { HERO_FOCUS, THEMES, carnivalDayPhoto, carnivalPhotoFocus, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
@@ -164,7 +164,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
-            <img key={src} src={src} alt="Sardinia travel photo" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+            <img key={src} src={src} alt="Sardinia travel photo" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: carnivalPhotoFocus(src) ?? HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
@@ -208,7 +208,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               const parts = splitDay(day.title);
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
-              const thumb = DAY_PHOTOS[index % DAY_PHOTOS.length];
+              const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
               const open = openDays.has(index);
               const heading = dayHeading(pkg.slug, parts, lang) || parts.date || day.title;
               return (
@@ -239,7 +239,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   </div>
                   {thumb ? (
                     <figure className="pkd-dayphoto">
-                      <img src={thumb} alt="Sardinia travel photo" />
+                      <img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />
                       {isStockPhoto(thumb) ? <StockLabel /> : null}
                     </figure>
                   ) : <span />}

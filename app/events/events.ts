@@ -24,7 +24,7 @@ export const EVENTS: IslandEvent[] = [
     months: [2],
     season: "winter",
     featured: true,
-    image: null,
+    image: "/pacchetti/sartiglia.webp",
     en: {
       name: "Sa Sartiglia",
       place: "Oristano",
@@ -68,7 +68,7 @@ export const EVENTS: IslandEvent[] = [
     months: [1, 2],
     season: "winter",
     featured: false,
-    image: "/pacchetti/carnevale-mamoiada.webp",
+    image: "/pacchetti/carnevale-barbaricino.webp",
     en: {
       name: "Carnival of Mamoiada",
       place: "Mamoiada",
@@ -240,7 +240,7 @@ export const EVENTS: IslandEvent[] = [
   },
 ];
 
-export const HERO_IMAGE = "/pacchetti/carnevale-mamoiada.webp";
+export const HERO_IMAGE = "/pacchetti/carnevale-barbaricino.webp";
 
 export const UI: Record<SiteLang, {
   metaTitle: string;

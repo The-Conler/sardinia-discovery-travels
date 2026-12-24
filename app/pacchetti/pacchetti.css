@@ -155,6 +155,7 @@ body:has(.pk-page) main { position: relative; }
   object-fit: cover;
   border-radius: 10px;
 }
+.pk-step-shot img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
 .pk-step-shot .stock-label {
   top: 2px;
   left: 2px;
@@ -2301,6 +2302,12 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 .pkd-daycopy p { margin: 0; color: rgba(246, 241, 234, 0.78); font-size: calc(16 * var(--pu)); line-height: 1.55; display: block; -webkit-line-clamp: unset; max-height: none; overflow: visible; }
 .pkd-dayphoto { position: relative; margin: 0; height: calc(156 * var(--pu)); border-radius: calc(16 * var(--pu)); overflow: hidden; }
 .pkd-dayphoto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pkd-dayphoto img[src*="sartiglia.webp"],
+.pkd-open-media img[src*="sartiglia.webp"] { object-position: center 18%; }
+.pkd-dayphoto img[src*="carnevale-barbaricino.webp"],
+.pkd-open-media img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
+.pkd-dayphoto img[src*="seulo-cheese.webp"],
+.pkd-open-media img[src*="seulo-cheese.webp"] { object-position: center; }
 .pkd-openlist { display: grid; gap: calc(22 * var(--pu)); margin: calc(28 * var(--pu)) 0 0; padding: 0; list-style: none; }
 .pkd-openlist li { display: flex; align-items: flex-start; gap: calc(14 * var(--pu)); color: rgba(246, 241, 234, 0.86); font-size: calc(17 * var(--pu)); line-height: 1.5; }
 .pkd-openlist svg { flex: none; margin-top: calc(2 * var(--pu)); color: #2f7f88; }
