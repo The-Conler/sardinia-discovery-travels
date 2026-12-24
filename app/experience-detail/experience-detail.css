@@ -85,9 +85,10 @@
   gap: 10px;
   height: 452px;
   margin-bottom: 36px;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgba(248, 244, 238, 0.1);
+  overflow: visible;
+  border-radius: 0;
+  border: 0;
+  background: transparent;
 }
 .ed-bento.n1 { grid-template-columns: 1fr; }
 .ed-side-shots {
@@ -116,11 +117,12 @@
   padding: 0;
   border: 0;
   overflow: hidden;
+  border-radius: 18px;
   background: #141312;
   cursor: pointer;
   touch-action: pan-x pan-y;
 }
-.ed-hero img, .ed-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ed-hero img, .ed-tile img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 18px; }
 .ed-more {
   position: absolute;
   right: 16px;
@@ -139,9 +141,24 @@
 
 .ed-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 400px);
   gap: 32px;
   align-items: start;
+}
+/* ScrollSmoother pins #smooth-wrapper and moves #smooth-content with a transform.
+   That stops position:sticky, so the desktop detail page scrolls natively. */
+@media (min-width: 768px) {
+  body:has(.ed-desk) #smooth-wrapper {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  body:has(.ed-desk) #smooth-content {
+    transform: none !important;
+  }
 }
 .ed-main { min-width: 0; }
 .ed-lead { margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
@@ -176,19 +193,21 @@
 }
 .ed-book {
   position: sticky;
-  top: 108px;
+  top: 96px;
   min-width: 0;
   max-width: 100%;
+  align-self: start;
 }
 
 .ed-low { margin-top: 28px; }
 .ed-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: start;
   margin-bottom: 24px;
 }
+.ed-main .ed-card { width: 100%; }
 .ed-card, .ed-stack, .ed-specs div, .ed-meet div, .ed-inc > div { min-width: 0; }
 .ed-card {
   display: flex;
@@ -316,21 +335,44 @@
   font: inherit;
 }
 .ed-options { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.ed-options-label {
+  margin: 0;
+  color: rgba(248, 244, 238, 0.72);
+  font-size: 13px;
+}
 .ed-option {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  justify-content: flex-start;
   gap: 12px;
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid #494643;
-  background: #1f1d1c;
-  color: #f8f4ee;
+  border: 1.5px solid #494643;
+  background: #1a1918;
+  color: rgba(248, 244, 238, 0.78);
   text-align: left;
   font: inherit;
   cursor: pointer;
 }
-.ed-option.is-on { border-color: #2c7882; background: rgba(44, 120, 130, 0.18); }
+.ed-option-mark {
+  box-sizing: border-box;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid rgba(248, 244, 238, 0.35);
+  background: transparent;
+}
+.ed-option.is-on {
+  border-color: #11b6bb;
+  background: rgba(17, 182, 187, 0.16);
+  color: #f8f4ee;
+}
+.ed-option.is-on .ed-option-mark {
+  border-color: #11b6bb;
+  background: radial-gradient(circle, #11b6bb 0 5px, transparent 5.5px);
+}
 .ed-booking .ed-primary, .ed-booking .ed-secondary {
   width: 100%;
   height: 46px;
@@ -499,13 +541,10 @@
     white-space: nowrap;
   }
 }
-@media (max-width: 1279px) and (min-width: 1024px) {
-  .ed-main .ed-row,
-  .ed-main .ed-specs,
-  .ed-main .ed-meet,
-  .ed-main .ed-two { grid-template-columns: 1fr; }
+@media (max-width: 1099px) and (min-width: 768px) {
+  .ed-split { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); gap: 28px; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 767px) {
   .ed-wrap { padding: 108px 20px 64px; }
   .ed-split, .ed-row, .ed-about, .ed-specs, .ed-meet, .ed-two { grid-template-columns: 1fr; }
   .ed-book { position: static; }

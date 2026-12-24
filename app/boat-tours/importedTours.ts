@@ -321,6 +321,7 @@ function shotsOf(tour: Tour, title: string) {
   return (tour.photos || []).flatMap((photo) => {
     const src = photo.largestWebp || "";
     if (!src || (tour.slug === GOLFO_ARANCI && isDolphinPhoto(photo))) return [];
+    if (tour.slug === "catamarano-luxury-olbia-tavolara-delfini" && /\/03-/.test(src)) return [];
     return [{ src, srcSet: photo.srcset || undefined, alt: title, stock: false }];
   });
 }

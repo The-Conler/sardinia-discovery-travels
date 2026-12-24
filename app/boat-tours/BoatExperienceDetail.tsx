@@ -364,9 +364,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const [copied, setCopied] = useState(false);
   const [date, setDate] = useState("");
   const [departureChoice, setDepartureChoice] = useState("");
-  const [adults, setAdults] = useState(2);
-  const [reduced, setReduced] = useState(0);
-  const [children, setChildren] = useState(0);
   const [exclusive, setExclusive] = useState(false);
   const [guestCount, setGuestCount] = useState(2);
   const [needDate, setNeedDate] = useState(false);
@@ -383,10 +380,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const saved = favs.includes(id);
   const savedBasket = basket.some((line) => line.id === id);
   const rate = date && detail?.rates ? rateFor(date, detail.rates) : undefined;
-  const guests = Math.max(0, adults) + Math.max(0, reduced) + Math.max(0, children);
   const perPerson = !!detail?.rates?.some((row) => row.adult != null || row.reduced != null || row.child != null);
   const exclusiveOn = exclusive || !perPerson;
-  const estimate = !rate ? null : exclusiveOn ? (rate.private ?? null) : (rate.adult ?? 0) * adults + (rate.reduced ?? 0) * reduced + (rate.child ?? 0) * children;
 
   if (!card) return null;
   const t = {
@@ -415,10 +410,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     prev: it ? "Foto precedente" : "Previous photograph",
     next: it ? "Foto successiva" : "Next photograph",
     date: it ? "Data" : "Date",
-    adults: it ? "Adulti" : "Adults",
-    reduced: it ? "Ridotti" : "Reduced",
-    children: it ? "Bambini" : "Children",
     exclusive: it ? "Uscita esclusiva / privata" : "Exclusive / private booking",
+    tourType: it ? "Tipo di uscita" : "Tour type",
     estimate: it ? "Stima" : "Estimate",
     privateBoat: it ? "Barca privata" : "Private boat",
     noRate: detail?.rates?.some((rate) => rate.start) ? (it ? "Per questa data non c'è una tariffa nel listino pubblicato." : "This date has no rate in the published table.") : (it ? "Per questa data non c'è una tariffa in tabella. La stagione indicata è aprile–ottobre." : "This date has no rate in the table. The listed season is April–October."),
@@ -446,7 +439,8 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
   const lunch = detail?.tasteText ? lunchPresentation(detail.tasteText, detail.tasteDiet || "", detail.includedLong || "", it) : null;
   const languages = detail?.useful?.find((row) => /language|lingue/i.test(row.label || ""))?.value || "";
   const goodToKnow = (detail?.useful ?? []).filter((row) => !/language|lingue/i.test(row.label || "") && /difficulty|season|participant|pets|recommended|reduced|difficolt|stagion|partecipant|animal|consigliat|riduz|et[aà]|age/i.test(row.label || ""));
-  const people = Math.min(maxGuests, Math.max(1, perPerson ? guests || guestCount : guestCount));
+  const people = Math.min(maxGuests, Math.max(1, guestCount));
+  const estimate = !rate ? null : exclusiveOn ? (rate.private ?? null) : (rate.adult ?? 0) * people;
   const meetingRaw = detail?.meetingAddress || factValue(card, /meeting|incontro/i);
   const meeting = meetingRaw ? splitMeeting(meetingRaw) : null;
   const clock = detail?.meetingTime ? clockText(detail.meetingTime) : "";
@@ -469,21 +463,18 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     });
   };
   const submit = () => {
-    if (!id || !date || !estimate || (perPerson && guests < 1)) return;
-    const booked = perPerson ? guests : people;
+    if (!id || !date || !estimate || people < 1) return;
     if (!basket.some((line) => line.id === id)) toggleBasket(id);
     const labels = it
-      ? { departure: "Partenza", adults: "Adulti", reduced: "Ridotti", children: "Bambini", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
-      : { departure: "Departure", adults: "Adults", reduced: "Reduced", children: "Children", exclusive: "Exclusive", estimate: "Estimate", note: "Note" };
+      ? { departure: "Partenza", guests: "Persone", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
+      : { departure: "Departure", guests: "Guests", exclusive: "Exclusive", estimate: "Estimate", note: "Note" };
     updateBasket(id, {
       date,
-      people: booked,
+      people,
       answers: {
         ...(choice ? { [it ? "Barca" : "Boat"]: choice.label } : {}),
         [labels.departure]: departure,
-        [labels.adults]: String(adults),
-        [labels.reduced]: String(reduced),
-        [labels.children]: String(children),
+        [labels.guests]: String(people),
         [labels.exclusive]: exclusiveOn ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
         [labels.estimate]: euro(estimate, lang),
         [labels.note]: detail?.confirmNote || "",
@@ -592,18 +583,20 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
               </select>
             </label>
           ) : null}
+          <GuestSelect it={it} value={people} max={maxGuests} onChange={setGuestCount} />
           {perPerson ? (
-            <>
-              <label>{t.adults}<input type="number" min={0} max={30} value={adults} onChange={(event) => setAdults(Number(event.target.value))} /></label>
-              <label>{t.reduced}<input type="number" min={0} max={30} value={reduced} onChange={(event) => setReduced(Number(event.target.value))} /></label>
-              <label>{t.children}<input type="number" min={0} max={30} value={children} onChange={(event) => setChildren(Number(event.target.value))} /></label>
-              <div className="ed-options">
-                <button type="button" className={`ed-option${exclusive ? "" : " is-on"}`} onClick={() => setExclusive(false)}>{it ? "Tour condiviso" : "Shared tour"}</button>
-                <button type="button" className={`ed-option${exclusive ? " is-on" : ""}`} onClick={() => setExclusive(true)}>{t.exclusive}</button>
-              </div>
-            </>
+            <div className="ed-options" role="radiogroup" aria-label={t.tourType}>
+              <p className="ed-options-label">{t.tourType}</p>
+              <button type="button" role="radio" aria-checked={!exclusive} className={`ed-option${exclusive ? "" : " is-on"}`} onClick={() => setExclusive(false)}>
+                <span className="ed-option-mark" aria-hidden="true" />
+                {it ? "Tour condiviso" : "Shared tour"}
+              </button>
+              <button type="button" role="radio" aria-checked={exclusive} className={`ed-option${exclusive ? " is-on" : ""}`} onClick={() => setExclusive(true)}>
+                <span className="ed-option-mark" aria-hidden="true" />
+                {t.exclusive}
+              </button>
+            </div>
           ) : null}
-          <GuestSelect it={it} value={guestCount} max={maxGuests} onChange={setGuestCount} />
           {date && detail?.rates?.length && !rate ? <p>{t.noRate}</p> : null}
           {estimate != null ? <p>{exclusiveOn ? t.privateBoat : t.estimate}: {euro(estimate, lang)}</p> : null}
         </BookingCard>

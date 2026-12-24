@@ -302,16 +302,13 @@ export function SiteFooter() {
               <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
             <div className="fine">
-              <p>© 2026 Sardinia Discovery Travels</p>
-              <p>REVO Specialty Liability Travel Agencies N. OX00052607 | Allianz Enterprise RC N. 506336849</p>
-              <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod. Fisc. LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
               <p><a href="mailto:info@sardiniadiscoverytravels.com" onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}>info@sardiniadiscoverytravels.com</a></p>
               <p><a href="tel:+393758474768" onClick={() => { void import("./analytics").then((mod) => mod.trackPhoneClick()); }}>+39 375 847 4768</a></p>
               <p><a href="https://wa.me/393758474768" target="_blank" rel="noreferrer noopener" onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}>WhatsApp</a></p>
               <p><a href="/termini-e-condizioni/">{it ? "Termini e condizioni" : "Terms and conditions"}</a></p>
               <p><a href="/privacy-policy/">{it ? "Informativa sulla privacy" : "Privacy Policy"}</a></p>
               <p><a href="/cookie-policy/">{it ? "Informativa sui cookie" : "Cookie Policy"}</a></p>
-              <p><a href="/termini-partner/">Termini e condizioni per i partner</a></p>
+              <p><a href="/termini-partner/">{it ? "Termini e condizioni per i partner" : "Partner terms and conditions"}</a></p>
             </div>
             <a className="top" href="#top" data-footer-top>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -320,6 +317,11 @@ export function SiteFooter() {
               </svg>
               {it ? "Torna su" : "Back to top"}
             </a>
+          </div>
+          <div className="legal-lines label">
+            <p>© 2026 Sardinia Discovery Travels</p>
+            <p>REVO Specialty Liability Travel Agencies N. OX00052607 | Allianz Enterprise RC N. 506336849</p>
+            <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod. Fisc. LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
           </div>
         </footer>
         <div className="py-foot-gap" aria-hidden="true" />

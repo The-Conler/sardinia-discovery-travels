@@ -518,8 +518,8 @@
 .nsp-list li{display:flex;align-items:flex-start;color:#f8f4ee}
 .nsp-list svg{flex:none;color:#11b6bb}
 .nsp-gallery{display:grid}
-.nsp-gallery button{margin:0;padding:0;border:0;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:#1a1918}
-.nsp-gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease-luxury)}
+.nsp-gallery button{margin:0;padding:0;border:0;overflow:hidden;border-radius:12px;aspect-ratio:4/3;cursor:zoom-in;background:#1a1918}
+.nsp-gallery img{width:100%;height:100%;object-fit:cover;display:block;border-radius:12px;transition:transform .6s var(--ease-luxury)}
 .nsp-gallery button:hover img{transform:scale(1.05)}
 .nsp-notes h4{margin:0;font-weight:600;color:#fff}
 .nsp-notes dl{margin:0;display:grid}

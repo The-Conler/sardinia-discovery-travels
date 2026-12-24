@@ -378,6 +378,7 @@ body:has(.hf) [data-footer-2] .scene::after {
   width: 100%;
   height: 180px;
   object-fit: cover;
+  border-radius: 14px;
 }
 .hf-inc li {
   display: flex;
@@ -458,14 +459,21 @@ body:has(.hf) [data-footer-2] .scene::after {
   background: #121313;
   color: #ffffff;
 }
+.hf .ed-options-label { color: #b8bdbe; }
 .hf .ed-option {
   border-color: rgba(255, 255, 255, 0.16);
   background: #121313;
+  color: rgba(255, 255, 255, 0.78);
+}
+.hf .ed-option-mark { border-color: rgba(255, 255, 255, 0.35); }
+.hf .ed-option.is-on {
+  border-color: #11b6bb;
+  background: rgba(17, 182, 187, 0.16);
   color: #ffffff;
 }
-.hf .ed-option.is-on {
-  border-color: #2f7f88;
-  background: rgba(47, 127, 136, 0.10);
+.hf .ed-option.is-on .ed-option-mark {
+  border-color: #11b6bb;
+  background: radial-gradient(circle, #11b6bb 0 5px, transparent 5.5px);
 }
 .hf .ed-booking .ed-primary { background: #2f7f88; color: #fff; }
 .hf .ed-booking .ed-secondary {
