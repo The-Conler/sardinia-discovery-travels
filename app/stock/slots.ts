@@ -96,6 +96,7 @@ const CLIENT_PHOTOS = new Set([
   "/pacchetti/seulo-cheese.webp",
   "/pacchetti/tempio-carnival.webp",
   "/pacchetti/cabras-giganti.webp",
+  "/pacchetti/tharros.webp",
   "/escursioni/gorropu-1.webp",
   "/escursioni/gorropu-2.webp",
   "/escursioni/gorropu-3.webp",

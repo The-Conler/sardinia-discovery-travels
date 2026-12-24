@@ -264,6 +264,7 @@ export const PACKAGES: SamplePackage[] = [
       "/pacchetti/seulo-cheese.webp",
       "/pacchetti/tempio-carnival.webp",
       "/pacchetti/cabras-giganti.webp",
+      "/pacchetti/tharros.webp",
     ],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
@@ -762,11 +763,13 @@ export function carnivalPhotoFocus(src: string | null | undefined): string | und
   if (src.includes("seulo-cheese.webp")) return "center";
   if (src.includes("tempio-carnival.webp")) return "center 25%";
   if (src.includes("cabras-giganti.webp")) return "center";
+  if (src.includes("tharros.webp")) return "center";
   return undefined;
 }
 
 /** Itinerary photo for a Carnival Package day, when Valentina supplied one. */
 export function carnivalDayPhoto(slug: string, day: { title: string; text: string }): string | null {
+  if (/Tharros/i.test(day.title) || /Tharros/i.test(day.text)) return "/pacchetti/tharros.webp";
   if (slug !== "pacchetto-carnevale") return null;
   if (/Sartiglia/i.test(day.title)) return "/pacchetti/sartiglia.webp";
   if (/Barbaricino/i.test(day.title)) return "/pacchetti/carnevale-barbaricino.webp";

@@ -72,6 +72,10 @@
 .xp-card .dest-card-photo img[src*="cabras-giganti.webp"] {
   object-position: center;
 }
+.xp-card-photo img[src*="tharros.webp"],
+.xp-card .dest-card-photo img[src*="tharros.webp"] {
+  object-position: center;
+}
 
 .xp-card-photo .north-split-ph,
 .xp-card .north-split-ph {
