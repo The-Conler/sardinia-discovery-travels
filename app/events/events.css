@@ -332,6 +332,11 @@
 .ev-step-preview img[src*="carnevale-barbaricino.webp"] {
   object-position: center 30%;
 }
+.ev-detail .nsp-carousel img[src*="tempio-carnival.webp"],
+.ev-sheet .nsp-carousel img[src*="tempio-carnival.webp"],
+.ev-card-photo img[src*="tempio-carnival.webp"] {
+  object-position: center 25%;
+}
 
 .ev-detail .nsp-title {
   margin: 0 36px 6px 0;

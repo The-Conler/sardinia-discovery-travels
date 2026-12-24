@@ -2308,6 +2308,8 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 .pkd-open-media img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
 .pkd-dayphoto img[src*="seulo-cheese.webp"],
 .pkd-open-media img[src*="seulo-cheese.webp"] { object-position: center; }
+.pkd-dayphoto img[src*="tempio-carnival.webp"],
+.pkd-open-media img[src*="tempio-carnival.webp"] { object-position: center 25%; }
 .pkd-openlist { display: grid; gap: calc(22 * var(--pu)); margin: calc(28 * var(--pu)) 0 0; padding: 0; list-style: none; }
 .pkd-openlist li { display: flex; align-items: flex-start; gap: calc(14 * var(--pu)); color: rgba(246, 241, 234, 0.86); font-size: calc(17 * var(--pu)); line-height: 1.5; }
 .pkd-openlist svg { flex: none; margin-top: calc(2 * var(--pu)); color: #2f7f88; }

@@ -262,6 +262,7 @@ export const PACKAGES: SamplePackage[] = [
       "/pacchetti/carnevale-barbaricino.webp",
       "/pacchetti/sartiglia.webp",
       "/pacchetti/seulo-cheese.webp",
+      "/pacchetti/tempio-carnival.webp",
     ],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
@@ -758,6 +759,7 @@ export function carnivalPhotoFocus(src: string | null | undefined): string | und
   if (src.includes("sartiglia.webp")) return "center 18%";
   if (src.includes("carnevale-barbaricino.webp")) return "center 30%";
   if (src.includes("seulo-cheese.webp")) return "center";
+  if (src.includes("tempio-carnival.webp")) return "center 25%";
   return undefined;
 }
 
@@ -767,6 +769,7 @@ export function carnivalDayPhoto(slug: string, day: { title: string; text: strin
   if (/Sartiglia/i.test(day.title)) return "/pacchetti/sartiglia.webp";
   if (/Barbaricino/i.test(day.title)) return "/pacchetti/carnevale-barbaricino.webp";
   if (/Seulo/i.test(day.title) || /Seulo/i.test(day.text)) return "/pacchetti/seulo-cheese.webp";
+  if (/Tempio/i.test(day.title)) return "/pacchetti/tempio-carnival.webp";
   return null;
 }
 

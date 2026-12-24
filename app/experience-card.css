@@ -64,6 +64,10 @@
 .xp-card .dest-card-photo img[src*="seulo-cheese.webp"] {
   object-position: center;
 }
+.xp-card-photo img[src*="tempio-carnival.webp"],
+.xp-card .dest-card-photo img[src*="tempio-carnival.webp"] {
+  object-position: center 25%;
+}
 
 .xp-card-photo .north-split-ph,
 .xp-card .north-split-ph {

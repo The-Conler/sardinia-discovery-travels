@@ -156,7 +156,7 @@ export const EVENTS: IslandEvent[] = [
     months: [2],
     season: "winter",
     featured: false,
-    image: null,
+    image: "/pacchetti/tempio-carnival.webp",
     en: {
       name: "Carnival of Tempio",
       place: "Tempio Pausania",
