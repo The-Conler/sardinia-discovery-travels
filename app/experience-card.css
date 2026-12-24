@@ -66,7 +66,7 @@
 }
 .xp-card-photo img[src*="tempio-carnival.webp"],
 .xp-card .dest-card-photo img[src*="tempio-carnival.webp"] {
-  object-position: center 25%;
+  object-position: center top;
 }
 .xp-card-photo img[src*="cabras-giganti.webp"],
 .xp-card .dest-card-photo img[src*="cabras-giganti.webp"] {

@@ -215,7 +215,7 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
     <article data-flip={h.title} className={`dest-card xp-card${active ? " is-active" : ""}${standIn ? " has-stock" : ""}`}>
       <button type="button" className="dest-card-open xp-card-open" aria-pressed={active} aria-label={`${h.title}, show details`} onClick={() => onSelect(h)} />
       <div className="dest-card-photo xp-card-photo">
-        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt={h.title} loading="lazy" decoding="async" style={src.includes("sartiglia.webp") ? { objectPosition: "center 18%" } : src.includes("carnevale-barbaricino.webp") ? { objectPosition: "center 30%" } : src.includes("tempio-carnival.webp") ? { objectPosition: "center 25%" } : undefined} /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
+        {src ? <img src={src} srcSet={cardSrcSet(src)} sizes={cardSrcSet(src) ? "(min-width: 1024px) 25vw, 92vw" : undefined} alt={h.title} loading="lazy" decoding="async" style={src.includes("sartiglia.webp") ? { objectPosition: "center 18%" } : src.includes("carnevale-barbaricino.webp") ? { objectPosition: "center 30%" } : src.includes("tempio-carnival.webp") ? { objectPosition: "center top" } : undefined} /> : <p className="north-split-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>}
         {isStockPhoto(src) ? <StockLabel /> : null}
       </div>
       <div className="xp-card-blur" aria-hidden="true" />

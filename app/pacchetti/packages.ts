@@ -762,7 +762,7 @@ export function carnivalPhotoFocus(src: string | null | undefined): string | und
   if (src.includes("sartiglia.webp")) return "center 18%";
   if (src.includes("carnevale-barbaricino.webp")) return "center 30%";
   if (src.includes("seulo-cheese.webp")) return "center";
-  if (src.includes("tempio-carnival.webp")) return "center 25%";
+  if (src.includes("tempio-carnival.webp")) return "center top";
   if (src.includes("cabras-giganti.webp")) return "center";
   if (src.includes("tharros.webp")) return "center";
   if (src.includes("olbia-airport.webp")) return "center";

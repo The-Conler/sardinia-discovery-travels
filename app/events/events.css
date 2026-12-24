@@ -335,7 +335,7 @@
 .ev-detail .nsp-carousel img[src*="tempio-carnival.webp"],
 .ev-sheet .nsp-carousel img[src*="tempio-carnival.webp"],
 .ev-card-photo img[src*="tempio-carnival.webp"] {
-  object-position: center 25%;
+  object-position: center top;
 }
 
 .ev-detail .nsp-title {

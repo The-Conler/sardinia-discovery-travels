@@ -35,7 +35,7 @@
   .pkd-phone-hero > img[src*="sartiglia.webp"] { object-position: center 18%; }
   .pkd-phone-hero > img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
   .pkd-phone-hero > img[src*="seulo-cheese.webp"] { object-position: center; }
-  .pkd-phone-hero > img[src*="tempio-carnival.webp"] { object-position: center 25%; }
+  .pkd-phone-hero > img[src*="tempio-carnival.webp"] { object-position: center top; }
   .pkd-phone-hero > img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-hero > img[src*="tharros.webp"] { object-position: center; }
   .pkd-phone-hero > img[src*="olbia-airport.webp"] { object-position: center; }
@@ -390,10 +390,10 @@
   .pkd-phone-days img[src*="sartiglia.webp"] { object-position: center 18%; }
   .pkd-phone-days img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
   .pkd-phone-days img[src*="seulo-cheese.webp"] { object-position: center; }
-  .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center 25%; }
+  .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center top; }
   .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-days img[src*="tharros.webp"] { object-position: center; }
-  .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; }
+  .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; object-fit: contain; background: #071018; aspect-ratio: 742 / 310; }
 
   .pkd-phone-lists {
     margin: 16px 14px;
