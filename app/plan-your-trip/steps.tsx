@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { EVENTS } from "../events/events";
 import {
   ACCESS, AREAS, ARRIVALS, BANDS, CATEGORIES, CHANNELS, CUISINE, DIETS, FLEX_SPAN, GROUPS, INCLUDES,
   LANGS, LEVELS, MODES, OCCASIONS, PACE, STAYS, TRANSFERS, WISHES, label, type Lng,
 } from "./options";
 import { needsPhysicalLevel, type PlanState } from "./submit";
+import { useStoredLang } from "../siteLang";
 import { Calendar, Chip, ChoiceCard, Counter, GroupLabel, MonthPicker, PhotoCard, Split, Summary, formatDay, formatMonths, nightsBetween } from "./configurator";
-import { isStockPhoto, planStock } from "../stock/slots";
 
 type Patch = (partial: Partial<PlanState>) => void;
 type Toggle = (key: "access" | "wishes" | "diets" | "cuisine" | "bands" | "langs" | "areas" | "includes" | "events" | "specs", id: string) => void;
@@ -33,6 +32,7 @@ const KICKERS = {
   dates: { en: "Travel dates", it: "Date di viaggio" },
   travellers: { en: "Your group", it: "Il tuo gruppo" },
   arrival: { en: "Arrival & transfers", it: "Arrivo e transfer" },
+  chauffeur: { en: "Chauffeur hire", it: "Noleggio con conducente" },
   stay: { en: "Accommodation", it: "Alloggio" },
   do: { en: "Your interests", it: "I tuoi interessi" },
   how: { en: "Travel preferences", it: "Preferenze di viaggio" },
@@ -95,16 +95,18 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
           </div>}
           <div className="py-when-lower">
             <div className="py-when-cal">
-              {plan.flex === "idea"
-                ? <MonthPicker lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
+              {!plan.flex ? null : plan.flex === "idea"
+                ? <MonthPicker key="months" lang={lang} value={plan.month} onChange={(month) => patch({ month })} />
                 : plan.flex === "fixed" && !single
-                  ? <Calendar lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
-                  : <Calendar lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
+                  ? <Calendar key="range" lang={lang} mode="range" start={plan.arrival} end={plan.departure} onChange={(arrival, departure) => patch({ arrival, departure, nights: nightsBetween(arrival, departure) })} />
+                  : <Calendar key="single" lang={lang} mode="single" start={plan.preferred} end="" onChange={(preferred) => patch({ preferred })} />}
               {plan.flex === "fixed" && !single && duration ? <p className="py-phone-range">{duration}</p> : null}
             </div>
             <div className="py-date-panel">
               <h2>{it ? "Seleziona le date" : "Select your dates"}</h2>
-              <div className="py-date-fields">
+              {!plan.flex ? (
+                <p className="py-date-note">{it ? "Scegli date fisse, date flessibili oppure solo un'idea." : "Choose fixed dates, flexible dates, or just an idea."}</p>
+              ) : <div className="py-date-fields">
                 {plan.flex === "fixed" && !single ? <>
                   <div>
                     <span>{it ? "Da" : "From"}</span>
@@ -125,17 +127,19 @@ export function DatesStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; p
                     <strong>{formatDay(plan.preferred, lang) || none}</strong>
                   </div>
                 )}
-              </div>
-              <p className="py-date-label">{plan.flex === "fixed" && !single ? (it ? "Durata" : "Duration") : plan.flex === "idea" ? (it ? "Periodo" : "Period") : (it ? "Data scelta" : "Chosen date")}</p>
-              <p className={`py-date-pill${(plan.flex === "fixed" && !single ? duration : plan.flex === "idea" ? formatMonths(plan.month, lang) : formatDay(plan.preferred, lang)) ? " is-on" : ""}`}>
-                {plan.flex === "fixed" && !single
-                  ? (duration || (it ? "Scegli le date" : "Choose your dates"))
-                  : plan.flex === "idea"
-                    ? (formatMonths(plan.month, lang) || (it ? "Scegli un mese" : "Choose a month"))
-                    : (formatDay(plan.preferred, lang) || (it ? "Scegli una data" : "Choose a date"))}
-              </p>
-              {plan.flex === "flex" && plan.flexWindow ? <p className="py-date-period">{label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang)}</p> : null}
-              <p className="py-date-note">{it ? "Useremo questo periodo per proporti un'esperienza adatta." : "We'll use this to suggest an experience that suits your preferred period."}</p>
+              </div>}
+              {plan.flex ? <>
+                <p className="py-date-label">{plan.flex === "fixed" && !single ? (it ? "Durata" : "Duration") : plan.flex === "idea" ? (it ? "Periodo" : "Period") : (it ? "Data scelta" : "Chosen date")}</p>
+                <p className={`py-date-pill${(plan.flex === "fixed" && !single ? duration : plan.flex === "idea" ? formatMonths(plan.month, lang) : formatDay(plan.preferred, lang)) ? " is-on" : ""}`}>
+                  {plan.flex === "fixed" && !single
+                    ? (duration || (it ? "Scegli le date" : "Choose your dates"))
+                    : plan.flex === "idea"
+                      ? (formatMonths(plan.month, lang) || (it ? "Scegli un mese" : "Choose a month"))
+                      : (formatDay(plan.preferred, lang) || (it ? "Scegli una data" : "Choose a date"))}
+                </p>
+                {plan.flex === "flex" && plan.flexWindow ? <p className="py-date-period">{label(FLEX_SPAN.find((item) => item.id === plan.flexWindow)!, lang)}</p> : null}
+                <p className="py-date-note">{it ? "Useremo questo periodo per proporti un'esperienza adatta." : "We'll use this to suggest an experience that suits your preferred period."}</p>
+              </> : null}
             </div>
           </div>
         </div>
@@ -322,6 +326,169 @@ export function ArrivalStep({ lang, plan, patch }: { lang: Lng; plan: PlanState;
   );
 }
 
+/** Airports and ferry ports from the private-transfer booking. */
+const CHAUFFEUR_AIRPORTS = [
+  "Olbia Costa Smeralda Airport (OLB)",
+  "Alghero-Fertilia Airport (AHO)",
+  "Cagliari Elmas Airport (CAG)",
+  "Olbia Isola Bianca (ferry port)",
+  "Golfo Aranci (ferry port)",
+  "Porto Torres (ferry port)",
+  "Cagliari (ferry port)",
+  "Santa Teresa Gallura (ferry port)",
+  "Arbatax / Tortolì (ferry port)",
+];
+
+const DRIVE = {
+  en: {
+    title: "Ride details",
+    sub: "A private driver at your disposal for flexible travel around the island.",
+    trip: "Trip",
+    oneway: "One-way",
+    return: "Return",
+    pickupType: "Pickup type",
+    airport: "Airport",
+    hotel: "Hotel",
+    other: "Other",
+    pickupDate: "Pickup date",
+    pickupTime: "Pickup time",
+    returnDate: "Return date",
+    returnTime: "Return time",
+    airportPickup: "Airport / ferry port pickup",
+    hotelPickup: "Hotel pickup",
+    pickup: "Pickup location",
+    dropoff: "Drop-off location",
+    airportPh: "Select airport or ferry port…",
+    hotelPh: "Search your hotel or resort…",
+    addressPh: "Search any address in Sardinia…",
+    adults: "Adults",
+    children: "Children",
+    extras: "Extras",
+    seatInfant: "Child seat (0–1 yr)",
+    seatToddler: "Child seat (3+ yr)",
+    booster: "Booster seat",
+    bike: "Bike box",
+    summary: "Your chauffeur hire.",
+  },
+  it: {
+    title: "Dettagli della corsa",
+    sub: "Un autista privato a disposizione per muoversi sull'isola.",
+    trip: "Tratta",
+    oneway: "Solo andata",
+    return: "Andata e ritorno",
+    pickupType: "Tipo di pickup",
+    airport: "Aeroporto",
+    hotel: "Hotel",
+    other: "Altro",
+    pickupDate: "Data di pickup",
+    pickupTime: "Ora di pickup",
+    returnDate: "Data di ritorno",
+    returnTime: "Ora di ritorno",
+    airportPickup: "Pickup aeroporto / porto traghetti",
+    hotelPickup: "Pickup hotel",
+    pickup: "Luogo di pickup",
+    dropoff: "Luogo di destinazione",
+    airportPh: "Seleziona aeroporto o porto traghetti…",
+    hotelPh: "Cerca il tuo hotel o resort…",
+    addressPh: "Cerca un indirizzo in Sardegna…",
+    adults: "Adulti",
+    children: "Bambini",
+    extras: "Extra",
+    seatInfant: "Seggiolino (0–1 anno)",
+    seatToddler: "Seggiolino (3+ anni)",
+    booster: "Rialzo",
+    bike: "Box per bici",
+    summary: "Il tuo noleggio con conducente.",
+  },
+} as const;
+
+export function ChauffeurStep({ lang, plan, patch }: { lang: Lng; plan: PlanState; patch: Patch }) {
+  const copy = DRIVE[lang];
+  const it = lang === "it";
+  const ret = plan.chauffeurTrip === "return";
+  const pickupLabel = plan.chauffeurPickup === "airport" ? copy.airportPickup : plan.chauffeurPickup === "hotel" ? copy.hotelPickup : copy.pickup;
+  const pickupPh = plan.chauffeurPickup === "airport" ? copy.airportPh : plan.chauffeurPickup === "hotel" ? copy.hotelPh : copy.addressPh;
+  const setPickup = (id: "airport" | "hotel" | "other") => patch({ chauffeurPickup: id, chauffeurFrom: "" });
+  const extras = [
+    [plan.chauffeurSeatInfant, copy.seatInfant],
+    [plan.chauffeurSeatToddler, copy.seatToddler],
+    [plan.chauffeurBooster, copy.booster],
+    [plan.chauffeurBike, copy.bike],
+  ].filter(([n]) => Number(n) > 0).map(([n, name]) => `${name} × ${n}`);
+  const tripLabel = plan.chauffeurTrip === "return" ? copy.return : plan.chauffeurTrip === "oneway" ? copy.oneway : blank;
+  const typeLabel = plan.chauffeurPickup === "airport" ? copy.airport : plan.chauffeurPickup === "hotel" ? copy.hotel : plan.chauffeurPickup === "other" ? copy.other : blank;
+  return (
+    <Split
+      main={<div className="py-drive">
+        <Head kicker={stepKicker("chauffeur", lang)} title={copy.title} sub={copy.sub} />
+        <div className="py-drive-cols">
+          <div className="py-drive-col">
+            <GroupLabel>{copy.trip}</GroupLabel>
+            <div className="py-cards py-drive-picks" role="radiogroup" aria-label={copy.trip}>
+              <ChoiceCard icon={<ArriveIcon name="bus" />} title={copy.oneway} selected={plan.chauffeurTrip === "oneway"} onClick={() => patch({ chauffeurTrip: "oneway" })} />
+              <ChoiceCard icon={<ArriveIcon name="return" />} title={copy.return} selected={plan.chauffeurTrip === "return"} onClick={() => patch({ chauffeurTrip: "return" })} />
+            </div>
+            <GroupLabel>{copy.pickupType}</GroupLabel>
+            <div className="py-cards py-drive-picks is-3" role="radiogroup" aria-label={copy.pickupType}>
+              <ChoiceCard icon={<ArriveIcon name="plane" />} title={copy.airport} selected={plan.chauffeurPickup === "airport"} onClick={() => setPickup("airport")} />
+              <ChoiceCard icon={<StayIcon id="st_hotel" />} title={copy.hotel} selected={plan.chauffeurPickup === "hotel"} onClick={() => setPickup("hotel")} />
+              <ChoiceCard icon={<ArriveIcon name="pin" />} title={copy.other} selected={plan.chauffeurPickup === "other"} onClick={() => setPickup("other")} />
+            </div>
+            <div className="py-fields">
+              <label className="py-field"><span>{copy.pickupDate}</span><span className="py-field-box"><input type="date" value={plan.chauffeurDate} onChange={(e) => patch({ chauffeurDate: e.target.value })} /></span></label>
+              <label className="py-field"><span>{copy.pickupTime}</span><span className="py-field-box"><input type="time" value={plan.chauffeurTime} onChange={(e) => patch({ chauffeurTime: e.target.value })} /></span></label>
+              {ret && <>
+                <label className="py-field"><span>{copy.returnDate}</span><span className="py-field-box"><input type="date" value={plan.chauffeurReturnDate} onChange={(e) => patch({ chauffeurReturnDate: e.target.value })} /></span></label>
+                <label className="py-field"><span>{copy.returnTime}</span><span className="py-field-box"><input type="time" value={plan.chauffeurReturnTime} onChange={(e) => patch({ chauffeurReturnTime: e.target.value })} /></span></label>
+              </>}
+            </div>
+            <label className="py-field"><span>{pickupLabel}</span><span className="py-field-box">
+              {plan.chauffeurPickup === "airport" ? (
+                <select value={plan.chauffeurFrom} onChange={(e) => patch({ chauffeurFrom: e.target.value })}>
+                  <option value="">{copy.airportPh}</option>
+                  {CHAUFFEUR_AIRPORTS.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              ) : (
+                <input value={plan.chauffeurFrom} placeholder={pickupPh} autoComplete="off" onChange={(e) => patch({ chauffeurFrom: e.target.value })} />
+              )}
+            </span></label>
+            <label className="py-field"><span>{copy.dropoff}</span><span className="py-field-box"><input value={plan.chauffeurTo} placeholder={copy.addressPh} autoComplete="off" onChange={(e) => patch({ chauffeurTo: e.target.value })} /></span></label>
+            <div className="py-drive-counts is-pair">
+              <div className="py-count"><Counter label={copy.adults} value={plan.chauffeurAdults} min={1} max={30} onChange={(n) => patch({ chauffeurAdults: n })} /></div>
+              <div className="py-count"><Counter label={copy.children} value={plan.chauffeurChildren} min={0} max={30} onChange={(n) => patch({ chauffeurChildren: n })} /></div>
+            </div>
+          </div>
+          <div className="py-drive-col">
+            <GroupLabel>{copy.extras}</GroupLabel>
+            <div className="py-drive-counts">
+              <div className="py-count"><Counter label={copy.seatInfant} value={plan.chauffeurSeatInfant} min={0} max={30} onChange={(n) => patch({ chauffeurSeatInfant: n })} /></div>
+              <div className="py-count"><Counter label={copy.seatToddler} value={plan.chauffeurSeatToddler} min={0} max={30} onChange={(n) => patch({ chauffeurSeatToddler: n })} /></div>
+              <div className="py-count"><Counter label={copy.booster} value={plan.chauffeurBooster} min={0} max={30} onChange={(n) => patch({ chauffeurBooster: n })} /></div>
+              <div className="py-count"><Counter label={copy.bike} value={plan.chauffeurBike} min={0} max={30} onChange={(n) => patch({ chauffeurBike: n })} /></div>
+            </div>
+            <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={copy.summary} rows={[
+              { label: copy.trip, value: tripLabel },
+              { label: copy.pickupType, value: typeLabel },
+              { label: copy.pickupDate, value: plan.chauffeurDate ? formatDay(plan.chauffeurDate, lang) : blank },
+              { label: copy.pickupTime, value: plan.chauffeurTime || blank },
+              ...(ret ? [
+                { label: copy.returnDate, value: plan.chauffeurReturnDate ? formatDay(plan.chauffeurReturnDate, lang) : blank },
+                { label: copy.returnTime, value: plan.chauffeurReturnTime || blank },
+              ] : []),
+              { label: copy.pickup, value: plan.chauffeurFrom.trim() || blank },
+              { label: copy.dropoff, value: plan.chauffeurTo.trim() || blank },
+              { label: copy.adults, value: String(plan.chauffeurAdults) },
+              { label: copy.children, value: String(plan.chauffeurChildren) },
+              { label: copy.extras, value: extras.length ? extras.join(", ") : blank },
+            ]} />
+          </div>
+        </div>
+      </div>}
+      side={null}
+    />
+  );
+}
+
 function StayIcon({ id }: { id: string }) {
   const p = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
   if (id === "none") return <svg {...p}><circle cx="12" cy="12" r="7" /><path d="m8 8 8 8" /></svg>;
@@ -354,154 +521,90 @@ export function StayStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanS
     <Split
       main={<div className="py-stay">
         <Head kicker={stepKicker("stay", lang)} title={it ? "Alloggio" : "Stay"} sub={it ? "Che tipo di soggiorno preferisci." : "What kind of stay you prefer."} />
-        <div className="py-stay-cols">
-          <div className="py-stay-col">
+        <div className={`py-stay-board${needsRooms ? " has-rooms" : ""}`}>
+          <div className="py-stay-head">
             <GroupLabel>{it ? "Tipo di alloggio" : "Accommodation type"}</GroupLabel>
-            <div className="py-cards py-stay-types">
-              {types.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => chooseStay(item.id)} />)}
-            </div>
-            <div className="py-stay-none">
-              <ChoiceCard icon={<StayIcon id="none" />} title={label(none, lang)} selected={plan.stay === "none"} onClick={() => chooseStay("none")} />
-            </div>
           </div>
-          <div className="py-stay-col">
+          <div className="py-stay-head py-stay-rooms-head">
             {needsRooms && <>
               <GroupLabel>{it ? "Camere" : "Rooms"}</GroupLabel>
               <div className="py-count">
                 <Counter icon={<StayIcon id="rooms" />} label={it ? "Camere necessarie" : "Rooms needed"} value={Number(plan.rooms) || 1} min={1} max={20} onChange={(n) => patch({ rooms: String(n) })} />
               </div>
               <GroupLabel>{it ? "Preferenze di alloggio" : "Accommodation preferences"}</GroupLabel>
-              <div className="py-cards py-stay-prefs">
-                {WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
-              </div>
             </>}
-            {plan.stay ? <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
-              { label: it ? "Tipo" : "Type", value: label(STAYS.find((item) => item.id === plan.stay)!, lang) },
-              { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
-              { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
-            ]} /> : null}
+          </div>
+          <div className="py-cards py-stay-types" role="radiogroup" aria-label={it ? "Tipo di alloggio" : "Accommodation type"}>
+            {types.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.stay === item.id} onClick={() => chooseStay(item.id)} />)}
+            <div className="py-stay-none">
+              <ChoiceCard icon={<StayIcon id="none" />} title={label(none, lang)} selected={plan.stay === "none"} onClick={() => chooseStay("none")} />
+            </div>
+          </div>
+          <div className="py-cards py-stay-prefs" role="group" aria-label={it ? "Preferenze di alloggio" : "Accommodation preferences"}>
+            {needsRooms && WISHES.map((item) => <ChoiceCard key={item.id} icon={<StayIcon id={item.id} />} title={label(item, lang)} selected={plan.wishes.includes(item.id)} multi onClick={() => toggle("wishes", item.id)} />)}
           </div>
         </div>
+        {plan.stay ? <Summary className="is-fit" kicker={it ? "RIEPILOGO" : "SUMMARY"} title={it ? "Il tuo alloggio." : "Your stay."} rows={[
+          { label: it ? "Tipo" : "Type", value: label(STAYS.find((item) => item.id === plan.stay)!, lang) },
+          { label: it ? "Camere" : "Rooms", value: needsRooms ? (plan.rooms || "1") : blank },
+          { label: it ? "Preferenze" : "Preferences", value: needsRooms ? joinLabels(plan.wishes, WISHES, lang, blank) : blank },
+        ]} /> : null}
       </div>}
       side={null}
     />
   );
 }
 
-const DO_CARDS = [
-  { id: "artigianato", image: "/about/gruppo-folk.webp" },
-  { id: "enogastronomia", image: "/destinations/north/ns-wine.webp" },
-  { id: "cultura", image: "/about/tile-culture-traditions.webp" },
-  { id: "natura", image: "/off-road/area-supramonte.webp" },
-  { id: "mare", image: "/experiences/boat-maddalena-1.webp" },
-  { id: "benessere", image: "" },
-  { id: "blue", image: "/explore/blue-zone.png" },
-  { id: "guide", image: "" },
-  { id: "trasporti", image: "/destinations/north/ns-transfer.webp" },
-  { id: "sport", image: "/destinations/north/ns-quad.webp" },
-  { id: "events", image: "/pacchetti/carnevale-mamoiada.webp" },
-];
-
-function doName(id: string, lang: Lng) {
-  if (id === "blue") return lang === "it" ? "La Blue Zone" : "The Blue Zone";
-  if (id === "events") return lang === "it" ? "Top Eventi" : "Top Events";
-  const cat = CATEGORIES.find((item) => item.id === id);
-  return cat ? label(cat, lang) : "";
-}
-
-function doOptions(id: string) {
-  if (id === "events") return EVENTS.map((event) => ({ id: event.id, en: event.en.name, it: event.it.name }));
-  if (id === "blue") return [];
-  return CATEGORIES.find((item) => item.id === id)?.items ?? [];
-}
-
-export function DoStep({ lang, plan, patch, toggle, toggleCategory, eventsGate }: {
-  lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle; toggleCategory: (id: string) => void;
-  eventsGate?: (open: boolean) => void;
-}) {
+export function DoStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
-  const [eventsOpen, setEventsOpen] = useState(plan.events.length > 0);
-  const [open, setOpen] = useState("");
-  const personalRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { eventsGate?.(eventsOpen); }, [eventsGate, eventsOpen]);
-  useEffect(() => {
-    if (!open) return;
-    const node = personalRef.current;
-    const scroller = node?.closest(".ct-wizard");
-    if (!node || !scroller) return;
-    const top = node.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
-    scroller.scrollTo({ top: Math.max(0, top - 12) });
-  }, [open]);
-  const selected = (id: string) => id === "blue" ? plan.blueZone : id === "events" ? eventsOpen || plan.events.length > 0 : plan.categories.includes(id);
-  const onCard = (id: string) => {
-    if (selected(id)) {
-      if (id === "blue") patch({ blueZone: false });
-      else if (id === "events") { setEventsOpen(false); patch({ events: [] }); }
-      else toggleCategory(id);
-      if (open === id) setOpen("");
-      return;
-    }
-    if (id === "blue") patch({ blueZone: true });
-    else if (id === "events") setEventsOpen(true);
-    else toggleCategory(id);
-    if (doOptions(id).length) setOpen(id);
+  const onSpec = (catId: string, itemId: string) => {
+    const cat = CATEGORIES.find((item) => item.id === catId);
+    const ids = new Set(cat?.items.map((item) => item.id) ?? []);
+    const specs = plan.specs.includes(itemId) ? plan.specs.filter((id) => id !== itemId) : [...plan.specs, itemId];
+    const still = specs.some((id) => ids.has(id));
+    const categories = still
+      ? (plan.categories.includes(catId) ? plan.categories : [...plan.categories, catId])
+      : plan.categories.filter((id) => id !== catId);
+    patch({ specs, categories });
   };
-  const countFor = (id: string) => {
-    if (id === "events") return plan.events.length;
-    const ids = new Set(doOptions(id).map((item) => item.id));
-    return plan.specs.filter((item) => ids.has(item)).length;
-  };
-  const openOptions = open ? doOptions(open) : [];
-  const openCount = open ? countFor(open) : 0;
-  const optionOn = (id: string) => open === "events" ? plan.events.includes(id) : plan.specs.includes(id);
-  const overlay = open && openOptions.length > 12 ? (
-    <div className="py-do-overlay" role="dialog" aria-modal="true" aria-label={doName(open, lang)}>
-      <div className="py-do-sheet">
-        <div className="py-do-sheet-head">
-          <div>
-            <h2>{doName(open, lang)}</h2>
-            <p>{it ? "Personalizza la tua esperienza." : "Personalise your experience."}</p>
-          </div>
-          <button type="button" className="py-do-x" onClick={() => setOpen("")}>{it ? "Chiudi" : "Close"}</button>
-        </div>
-        {openOptions.length > 0 && (
-          <div className="py-do-opts">
-            {openOptions.map((item) => (
-              <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(open === "events" ? "events" : "specs", item.id)} />
-            ))}
-          </div>
-        )}
-        <div className="py-do-sheet-foot">
-          <span>{openCount}</span>
-          <button type="button" className="py-do-done" onClick={() => setOpen("")}>{it ? "Fatto" : "Done"}</button>
-        </div>
-      </div>
-    </div>
-  ) : null;
   return (
     <Split
       main={<div className="py-do">
         <Head kicker={stepKicker("do", lang)} title={it ? "Cosa vuoi fare?" : "What do you want to do?"} sub={it ? "Scopri le esperienze che ti interessano." : "Discover the experiences that interest you."} />
-        <div className="py-photos">
-          {DO_CARDS.map((card) => {
-            const standIn = card.image ? "" : planStock(card.id) ?? "";
-            return <PhotoCard key={card.id} className={card.id === "events" ? "is-span" : undefined} title={doName(card.id, lang)} image={card.image || standIn} stock={isStockPhoto(card.image || standIn)} selected={selected(card.id)} onClick={() => onCard(card.id)} />;
-          })}
-        </div>
-        <div ref={personalRef} className={`py-do-personal${open && openOptions.length > 0 && openOptions.length <= 12 ? " is-open" : ""}`}>
-          {open && openOptions.length > 0 && openOptions.length <= 12 && <>
-            <GroupLabel>{doName(open, lang)}</GroupLabel>
-            <p className="py-food-hint">{it ? "Scegli le esperienze che ti interessano." : "Choose the experiences that interest you."}</p>
-            <div className="py-do-inline">
-              {openOptions.map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={optionOn(item.id)} multi onClick={() => toggle(open === "events" ? "events" : "specs", item.id)} />)}
+        <div className="py-do-cats">
+          {CATEGORIES.map((cat) => (
+            <section key={cat.id} className="py-do-cat" aria-label={label(cat, lang)}>
+              <GroupLabel>{label(cat, lang)}</GroupLabel>
+              <div className="py-do-across">
+                {cat.items.map((item) => (
+                  <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.specs.includes(item.id)} multi onClick={() => onSpec(cat.id, item.id)} />
+                ))}
+              </div>
+            </section>
+          ))}
+          <section className="py-do-cat" aria-label={it ? "La Blue Zone" : "The Blue Zone"}>
+            <GroupLabel>{it ? "La Blue Zone" : "The Blue Zone"}</GroupLabel>
+            <div className="py-do-across">
+              <ChoiceCard title={it ? "La Blue Zone" : "The Blue Zone"} selected={plan.blueZone} onClick={() => patch({ blueZone: !plan.blueZone })} />
             </div>
-          </>}
-          <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
-          <div className="py-do-areas">
-            {AREAS.filter((item) => item.id !== "none").map((item) => <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />)}
-          </div>
+          </section>
+          <section className="py-do-cat" aria-label={it ? "Top Eventi" : "Top Events"}>
+            <GroupLabel>{it ? "Top Eventi" : "Top Events"}</GroupLabel>
+            <div className="py-do-across">
+              {EVENTS.map((event) => (
+                <ChoiceCard key={event.id} title={event[lang].name} selected={plan.events.includes(event.id)} multi onClick={() => toggle("events", event.id)} />
+              ))}
+            </div>
+          </section>
+          <section className="py-do-cat" aria-label={it ? "Zone della Sardegna" : "Areas of Sardinia"}>
+            <GroupLabel>{it ? "Zone della Sardegna" : "Areas of Sardinia"}</GroupLabel>
+            <div className="py-do-across">
+              {AREAS.filter((item) => item.id !== "none").map((item) => (
+                <ChoiceCard key={item.id} title={label(item, lang)} selected={plan.areas.includes(item.id)} multi onClick={() => toggle("areas", item.id)} />
+              ))}
+            </div>
+          </section>
         </div>
-        {overlay && typeof document !== "undefined" ? createPortal(overlay, document.body) : null}
       </div>}
       side={null}
     />
@@ -719,8 +822,15 @@ const SLIDER_MIN = 250;
 const SLIDER_MAX = 30000;
 const SLIDER_STEP = 50;
 
+const CONSENT = {
+  en: "I agree to the processing of my personal data to answer this request.",
+  it: "Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.",
+  nl: "Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.",
+} as const;
+
 export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: PlanState; patch: Patch; toggle: Toggle }) {
   const it = lang === "it";
+  const stored = useStoredLang();
   const [entry, setEntry] = useState<"slider" | "type">("slider");
   const [draft, setDraft] = useState<string | null>(null);
   useEffect(() => {
@@ -821,10 +931,8 @@ export function BudgetStep({ lang, plan, patch, toggle }: { lang: Lng; plan: Pla
               {CHANNELS.map((item) => <ChoiceCard key={item.id} icon={<BudgetIcon id={item.id} />} title={label(item, lang)} selected={plan.channel === item.id} onClick={() => patch({ channel: item.id })} />)}
             </div>
             <label className="py-check">
-              <input type="checkbox" checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
-              <span>{it
-                ? <>Ho letto l'<em>informativa privacy</em> e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).</>
-                : <>I have read the <em>privacy notice</em> and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).</>}</span>
+              <input type="checkbox" required checked={plan.privacy} onChange={(e) => patch({ privacy: e.target.checked })} />
+              <span>{CONSENT[stored]}</span>
             </label>
             <Summary className="is-band" kicker={it ? "RIEPILOGO" : "SUMMARY"} title="" rows={[
               { label: totalLabel, value: money(String(shown), lang) },

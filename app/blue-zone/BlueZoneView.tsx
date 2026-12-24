@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef } from "react";
 import { useSiteLang } from "../siteLang";
-import { LifeRow } from "../LifeRow";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
+import { isVerticalOnlyResize, lockMobileScrollTrigger, stablePinSpan } from "../scrollTriggerMobile";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
-  hero: "/images/blue-zone/stock/hero.webp",
-  longevity: "/images/blue-zone/stock/longevity.webp",
   territory: "/images/blue-zone/stock/territory.webp",
   close: "/images/blue-zone/stock/close.webp",
 };
@@ -35,6 +33,8 @@ const COPY = {
     sardinia: "In the heart of Sardinia, among mountains and small villages, longevity tells a story of traditions, strong social bonds and everyday habits.",
     experiencesTitle: "Experiences in the Blue Zone, and close by.",
     experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
+    discoverLeft: "Discover",
+    discoverRight: "the Blue Zone",
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
@@ -71,6 +71,8 @@ const COPY = {
     sardinia: "Nel cuore della Sardegna, tra montagne e piccoli borghi, la longevità racconta una storia di tradizioni, legami sociali forti e abitudini quotidiane.",
     experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
     experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
+    discoverLeft: "Scopri",
+    discoverRight: "la Blue Zone",
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
@@ -141,190 +143,173 @@ function CircleLink({ href, label, large, onClick }: { href: string; label: stri
   );
 }
 
-const FILM = [PHOTOS.hero, PHOTOS.longevity, PHOTOS.territory, PHOTOS.close];
-
 export function BlueZoneView() {
   const lang = useSiteLang();
   const t = COPY[lang];
   const storyRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const leftRef = useRef<HTMLParagraphElement>(null);
+  const rightRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     const story = storyRef.current;
-    const track = trackRef.current;
+    const photo = photoRef.current;
+    const slot = slotRef.current;
+    const left = leftRef.current;
+    const right = rightRef.current;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const desktop = window.matchMedia("(min-width: 1024px)");
     let cancel = () => {};
     let frame = 0;
 
+    const curve = (t: number) => {
+      const p1x = 0.645;
+      const p1y = 0.045;
+      const p2x = 0.355;
+      const p2y = 1;
+      const cx = 3 * p1x;
+      const bx = 3 * (p2x - p1x) - cx;
+      const ax = 1 - cx - bx;
+      const cy = 3 * p1y;
+      const by = 3 * (p2y - p1y) - cy;
+      const ay = 1 - cy - by;
+      const sampleX = (u: number) => ((ax * u + bx) * u + cx) * u;
+      const sampleY = (u: number) => ((ay * u + by) * u + cy) * u;
+      const slope = (u: number) => (3 * ax * u + 2 * bx) * u + cx;
+      let u = t;
+      for (let i = 0; i < 6; i += 1) {
+        const dx = slope(u);
+        if (Math.abs(dx) < 1e-6) break;
+        u -= (sampleX(u) - t) / dx;
+      }
+      return sampleY(Math.min(1, Math.max(0, u)));
+    };
+
+    const paint = (amount: number) => {
+      if (!photo || !slot || !left || !right) return;
+      const clip = curve(amount);
+      const photoBox = photo.getBoundingClientRect();
+      const slotBox = slot.getBoundingClientRect();
+      const top = Math.max(0, slotBox.top - photoBox.top) * clip;
+      const rightInset = Math.max(0, photoBox.right - slotBox.right) * clip;
+      const bottom = Math.max(0, photoBox.bottom - slotBox.bottom) * clip;
+      const leftInset = Math.max(0, slotBox.left - photoBox.left) * clip;
+      photo.style.clipPath = `inset(${top}px ${rightInset}px ${bottom}px ${leftInset}px round ${18 * clip}px)`;
+      const image = photo.querySelector("img");
+      if (image) image.style.transform = `scale(${1 - 0.2 * clip})`;
+      const label = photo.querySelector<HTMLElement>(".stock-label");
+      if (label) {
+        label.style.left = `${leftInset + 12}px`;
+        label.style.top = `${Math.max(12, photoBox.height - bottom - 36)}px`;
+        label.style.right = "auto";
+        label.style.bottom = "auto";
+      }
+      const leftBox = left.getBoundingClientRect();
+      const rightBox = right.getBoundingClientRect();
+      const stacked = rightBox.top > leftBox.top + 40;
+      const travel = stacked ? 0 : (1 - clip) * Math.min(240, Math.max(120, slotBox.width * 0.34));
+      const mix = (from: number, to: number) => Math.round(from + (to - from) * clip);
+      const shadow = clip > 0.9 ? "none" : `0 2px 16px rgba(0,0,0,${(0.45 * (1 - clip)).toFixed(3)})`;
+      left.style.opacity = "1";
+      right.style.opacity = "1";
+      left.style.color = "#fff";
+      right.style.color = `rgb(${mix(255, 7)},${mix(255, 154)},${mix(255, 152)})`;
+      left.style.textShadow = shadow;
+      right.style.textShadow = shadow;
+      left.style.transform = `translate3d(${travel}px,0,0)`;
+      right.style.transform = `translate3d(${-travel}px,0,0)`;
+    };
+
+    const pinSpan = stablePinSpan(() => window.innerHeight);
     const build = () => {
       cancel();
-      const gsap = (window as unknown as { gsap?: { to: (...args: unknown[]) => { scrollTrigger?: { kill: () => void }; kill: () => void }; set: (...args: unknown[]) => void } }).gsap;
-      const ScrollTrigger = (window as unknown as { ScrollTrigger?: { refresh: () => void } }).ScrollTrigger;
-      if (!story || !track || reduced || !desktop.matches || !gsap || !ScrollTrigger) {
-        if (story) {
-          story.style.height = "";
-          story.style.width = "";
-          story.style.maxWidth = "";
-        }
-        track?.querySelectorAll<HTMLElement>(".bz-panel").forEach((panel) => {
-          panel.style.width = "";
-          panel.style.flex = "";
-        });
-        if (gsap && track) gsap.set(track, { clearProps: "transform" });
+      lockMobileScrollTrigger();
+      const gsap = (window as unknown as {
+        gsap?: { context: (fn: () => void, scope?: unknown) => { revert: () => void } };
+      }).gsap;
+      const ScrollTrigger = (window as unknown as { ScrollTrigger?: { refresh: () => void; create: (vars: Record<string, unknown>) => { kill: () => void } } }).ScrollTrigger;
+      if (!story || !photo || reduced || !gsap || !ScrollTrigger) {
+        story?.classList.add("is-settled");
+        paint(1);
         return;
       }
-      const panels = () => track.querySelectorAll<HTMLElement>(".bz-panel");
-      const fit = () => {
-        const width = window.innerWidth;
-        const height = window.innerHeight;
-        story.style.width = `${width}px`;
-        story.style.maxWidth = "none";
-        story.style.height = `${height}px`;
-        panels().forEach((panel) => {
-          panel.style.width = `${width}px`;
-          panel.style.height = "100%";
-          panel.style.flex = "none";
-          panel.style.boxSizing = "border-box";
-        });
-      };
-      fit();
-      const distance = () => {
-        fit();
-        return Math.max(0, track.scrollWidth - story.clientWidth);
-      };
-      const tween = gsap.to(track, {
-        x: () => -distance(),
-        ease: "none",
-        scrollTrigger: {
+      story.classList.remove("is-settled");
+      paint(0);
+      const ctx = gsap.context(() => {
+        ScrollTrigger.create({
           trigger: story,
-          start: "top 96px",
-          end: () => "+=" + distance(),
+          start: "top top",
+          end: () => "+=" + pinSpan() * 1.45,
           pin: true,
-          scrub: true,
-          invalidateOnRefresh: true,
           anticipatePin: 1,
-        },
-      });
+          invalidateOnRefresh: true,
+          onUpdate: (self: { progress: number }) => paint(self.progress),
+        });
+      }, story);
       ScrollTrigger.refresh();
-      cancel = () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-        gsap.set(track, { clearProps: "transform" });
-      };
+      cancel = () => ctx.revert();
     };
 
     const boot = () => {
-      if ((window as unknown as { gsap?: unknown; ScrollTrigger?: unknown }).gsap) build();
+      const w = window as unknown as { gsap?: unknown; ScrollTrigger?: unknown; ScrollSmoother?: { get?: () => unknown } };
+      const smootherReady = !document.getElementById("smooth-wrapper") || w.ScrollSmoother?.get?.();
+      if (w.gsap && w.ScrollTrigger && smootherReady) build();
       else frame = window.requestAnimationFrame(boot);
     };
     boot();
-    desktop.addEventListener("change", build);
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (isVerticalOnlyResize(lastWidth)) return;
+      lastWidth = window.innerWidth;
+      build();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       cancel();
-      desktop.removeEventListener("change", build);
+      window.removeEventListener("resize", onResize);
       window.cancelAnimationFrame(frame);
     };
   }, []);
 
-  const scrollNext = (event: MouseEvent<HTMLAnchorElement>) => {
-    const story = storyRef.current;
-    const target = document.getElementById("bz-longevity");
-    if (!story || !target) return;
-    event.preventDefault();
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTop: () => number; scrollTo: (value: number | Element, smooth?: boolean, pos?: string) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      if (smoother) smoother.scrollTo(target, true, "top 24px");
-      else target.scrollIntoView({ behavior: "smooth", block: "start" });
-      return;
-    }
-    const top = story.getBoundingClientRect().top + (smoother ? smoother.scrollTop() : window.scrollY);
-    const next = top + story.clientHeight;
-    if (smoother) smoother.scrollTo(next, true);
-    else window.scrollTo({ top: next, behavior: "smooth" });
-  };
-
   return (
     <div className="bz-page">
-      <section className="bz-panel bz-panel-open" aria-label={t.title}>
-            <div className="bz-film">
-              <div className="bz-film-track">
-                {FILM.map((src) => (
-                  <figure className="bz-film-card" key={src}>
-                    <img src={src} alt="" />
-                    <StockLabel />
-                  </figure>
-                ))}
-              </div>
-            </div>
-            <div className="bz-open-copy">
-              <p className="bz-kicker">{t.eyebrow}</p>
-              <h1>{t.title}</h1>
-              <p className="bz-lead">{t.description}</p>
-              <a className="button-02 bz-scroll" href="#bz-longevity" onClick={scrollNext}>
-                <span className="inner">{t.cta}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
-              </a>
-            </div>
-      </section>
-
-      <section className="bz-panel bz-panel-long" id="bz-longevity" aria-labelledby="bz-value-title">
-            <figure className="bz-long-photo">
-              <img src={PHOTOS.longevity} alt="" />
-              <StockLabel />
-            </figure>
-            <div className="bz-long-copy">
-              <p className="bz-kicker">{t.culture}</p>
-              <h2 id="bz-value-title">
-                {t.valueLine}
-                <br />
-                <span className="bz-accent">{t.valueAccent}</span>
-              </h2>
-              <p>{t.value}</p>
-              <ul className="bz-zones">
-                {t.zones.map((zone) => <li key={zone}>{zone}</li>)}
-              </ul>
-              <p>{t.sardinia}</p>
-            </div>
-      </section>
-
-      <section className="bz-story" ref={storyRef} aria-label={t.lifeTitle}>
-        <div className="bz-story-track" ref={trackRef}>
-          <article className="bz-panel bz-panel-life" aria-labelledby="bz-life-title">
-            <div className="bz-life-intro">
-              <h2 id="bz-life-title">{t.lifeTitle}</h2>
-              <p>{t.life}</p>
-              <div className="bz-life-tiles">
-                {t.habits.map((habit) => (
-                  <span className="bz-life-tile" key={habit.id}><Icon name={habit.icon} /></span>
-                ))}
-              </div>
-            </div>
-            <div className="bz-life-cards">
-              {t.habits.map((habit) => (
-                <div key={habit.id} className="bz-life-card">
-                  <div className="bz-life-static">
-                    <LifeRow icon={<Icon name={habit.icon} />} title={habit.label} line={habit.line} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </article>
-
-          <article className="bz-panel bz-panel-territory" aria-labelledby="bz-zone-title">
-            <div className="bz-territory-media" aria-hidden="true">
-              <img src={PHOTOS.territory} alt="" />
-            </div>
-            <div className="bz-territory-shade" aria-hidden="true" />
+      <section className="bz-story" id="bz-story" ref={storyRef} aria-label={`${t.discoverLeft} ${t.discoverRight}`}>
+        <div className="bz-discover">
+          <div className="bz-discover-photo" ref={photoRef}>
+            <img src={PHOTOS.territory} alt="Sardinia travel photo" />
             <StockLabel />
-            <div className="bz-territory-copy">
-              <p className="bz-kicker">{t.territory}</p>
-              <h2 id="bz-zone-title">{t.zone}</h2>
-              <p>{t.zoneText}</p>
-            </div>
-            <CircleLink href="/about-sardinia" label={t.about} />
-          </article>
+          </div>
+          <div className="bz-discover-title">
+            <p className="bz-discover-word is-left" ref={leftRef}>{t.discoverLeft}</p>
+            <div className="bz-discover-slot" ref={slotRef} />
+            <p className="bz-discover-word is-right" ref={rightRef}>{t.discoverRight}</p>
+          </div>
         </div>
+      </section>
+
+      <section className="bz-place" aria-labelledby="bz-zone-title">
+        <div className="bz-place-copy">
+          <p className="bz-kicker">{t.territory}</p>
+          <h2 id="bz-zone-title">{t.zone}</h2>
+          <p>{t.zoneText}</p>
+        </div>
+        <CircleLink href="/about-sardinia" label={t.about} />
+      </section>
+
+      <section className="bz-life" aria-labelledby="bz-life-title">
+        <div className="bz-life-intro">
+          <h2 id="bz-life-title">{t.lifeTitle}</h2>
+          <p>{t.life}</p>
+        </div>
+        <ul className="bz-life-habits">
+          {t.habits.map((habit) => (
+            <li key={habit.id}>
+              <span className="bz-life-icon" aria-hidden="true"><Icon name={habit.icon} /></span>
+              <strong>{habit.label}</strong>
+              <span>{habit.line}</span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="bz-experiences" aria-labelledby="bz-experiences-title">
@@ -335,7 +320,7 @@ export function BlueZoneView() {
 
       <section className="bz-close" aria-labelledby="bz-close-title">
         <div className="bz-close-media" aria-hidden="true">
-          <img src={PHOTOS.close} alt="" />
+          <img src={PHOTOS.close} alt="Sardinia travel photo" />
         </div>
         <StockLabel />
         <div className="bz-close-copy">

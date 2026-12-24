@@ -13,12 +13,13 @@ const IT_TITLES: Record<string, string> = {
   "/": "Sardinia Discovery Travels",
   "/about": "Chi siamo | Sardinia Discovery Travels",
   "/boat-tours": "Tour in barca | Sardinia Discovery Travels",
-  "/escursioni": "Escursioni | Sardinia Discovery Travels",
+  "/escursioni": "Adventure | Sardinia Discovery Travels",
   "/cooking-class": "Corso di cucina | Sardinia Discovery Travels",
   "/kayak": "Kayak | Sardinia Discovery Travels",
   "/off-road": "Fuoristrada | Sardinia Discovery Travels",
   "/hotels": "Hotel | Sardinia Discovery Travels",
   "/private-transfers": "Transfer privati | Sardinia Discovery Travels",
+  "/rent-a-car": "Noleggio | Sardinia Discovery Travels",
   "/workshop": "Laboratorio | Sardinia Discovery Travels",
   "/shepherd-experiences": "Esperienze del pastore | Sardinia Discovery Travels",
   "/blue-zone": "La Blue Zone | Sardinia Discovery Travels",
@@ -28,6 +29,7 @@ const IT_TITLES: Record<string, string> = {
   "/events": "Top Eventi | Sardinia Discovery Travels",
   "/about-sardinia": "Scopri la Sardegna | Sardinia Discovery Travels",
   "/pacchetti": "Pacchetti | Sardinia Discovery Travels",
+  "/termini-partner": "Termini e condizioni per i partner | Sardinia Discovery Travels",
 };
 
 const englishTitles = new Map<string, string>();
@@ -42,10 +44,18 @@ export function pagePath() {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
 
+function routeLang(path = pagePath()): SiteLang | null {
+  if (path === "/pacchetti" || path.startsWith("/pacchetti/") || path === "/termini-partner") return "it";
+  if (path === "/packages" || path.startsWith("/packages/")) return "en";
+  return null;
+}
+
 export function readSiteLang(): SiteLang {
   if (typeof window === "undefined") return "en";
   const q = new URLSearchParams(window.location.search).get("lang");
   if (isSiteLang(q)) return q;
+  const forced = routeLang();
+  if (forced) return forced;
   try {
     const saved = window.localStorage.getItem(SITE_LANG_KEY);
     if (isSiteLang(saved)) return saved;
@@ -79,7 +89,8 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   if (english && document.title !== english) document.title = english;
 }
 
-export function useSiteLang(): SiteLang {
+/** Stored choice, including Dutch. Page copy uses English when Dutch text does not exist. */
+export function useStoredLang(): SiteLang {
   const pathname = usePathname();
   const [lang, setLang] = useState<SiteLang>("en");
   useEffect(() => {
@@ -92,4 +103,9 @@ export function useSiteLang(): SiteLang {
     applyDocumentLang(lang);
   }, [lang, pathname]);
   return lang;
+}
+
+export function useSiteLang(): "en" | "it" {
+  const stored = useStoredLang();
+  return stored === "it" ? "it" : "en";
 }

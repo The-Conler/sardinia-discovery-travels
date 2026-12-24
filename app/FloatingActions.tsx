@@ -4,17 +4,9 @@
 // Matches the header pill glass style. Placed outside #smooth-content so the
 // ScrollSmoother transform doesn't break `position: fixed`.
 //
-// Phones (max-width 640px): the bar tucks into the right edge so it never sits
-// over content you are using: while you scroll down, while a form is in the
-// middle of the screen, and while a field has focus (keyboard open). It comes
-// back when you scroll up or reach the top, and a small glass tab on the edge
-// brings it back at any time with one tap.
+import { useEffect, useState } from "react";
 
-import { useEffect, useRef, useState } from "react";
-
-const PHONE = "(max-width: 640px)";
-// Areas the bar must not cover on phones.
-const AVOID = "form, .ht-request, [data-floating-avoid]";
+const PHONE = "(max-width: 767px)";
 
 function WhatsAppIcon() {
   return (
@@ -43,111 +35,22 @@ function ContactIcon() {
 }
 
 export function FloatingActions() {
-  const [tucked, setTucked] = useState(false);
-  const manual = useRef<{ y: number } | null>(null);
+  const [phone, setPhone] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia(PHONE);
-    let lastY = window.scrollY;
-    let scrollTuck = false;
-    let formInView = false;
-    let fieldFocused = false;
-    let raf = 0;
-
-    const isField = (el: Element | null) =>
-      !!el && el.matches("input:not([type=checkbox]):not([type=radio]):not([type=button]):not([type=submit]), textarea, select, [contenteditable=true]");
-
-    const apply = () => {
-      if (!mq.matches) { setTucked(false); return; }
-      // On a phone the bar stays in the edge until someone pulls it out, so it
-      // does not sit on top of text or thumbnails. A tap keeps it open until
-      // the next scroll.
-      if (manual.current && !fieldFocused && Math.abs(window.scrollY - manual.current.y) < 160) { setTucked(false); return; }
-      manual.current = null;
-      setTucked(true);
-    };
-    if (mq.matches) setTucked(true);
-
-    const onScroll = () => {
-      if (raf) return;
-      raf = window.requestAnimationFrame(() => {
-        raf = 0;
-        const y = window.scrollY;
-        const dy = y - lastY;
-        if (y < 80) scrollTuck = false;
-        else if (dy > 6) scrollTuck = true;
-        else if (dy < -6) scrollTuck = false;
-        if (Math.abs(dy) > 6) lastY = y;
-        apply();
-      });
-    };
-
-    // A form counts as "in view" when it crosses the middle band of the screen,
-    // where the bar sits.
-    const visible = new Set<Element>();
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-        formInView = visible.size > 0;
-        apply();
-      },
-      { rootMargin: "-22% 0px -22% 0px" },
-    );
-    const watched = new Set<Element>();
-    const watch = () => {
-      document.querySelectorAll(AVOID).forEach((el) => {
-        if (el.closest(".site-header, .travel-header, #site-menu-panel") || watched.has(el)) return;
-        // Only watch the outermost avoid area.
-        if (el.parentElement?.closest(AVOID)) return;
-        watched.add(el);
-        io.observe(el);
-      });
-    };
-    watch();
-    const mo = new MutationObserver(watch);
-    mo.observe(document.body, { childList: true, subtree: true });
-
-    const onFocusIn = (e: FocusEvent) => { fieldFocused = isField(e.target as Element); apply(); };
-    const onFocusOut = () => {
-      window.setTimeout(() => { fieldFocused = isField(document.activeElement); apply(); }, 0);
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    document.addEventListener("focusin", onFocusIn);
-    document.addEventListener("focusout", onFocusOut);
-    mq.addEventListener("change", apply);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("focusin", onFocusIn);
-      document.removeEventListener("focusout", onFocusOut);
-      mq.removeEventListener("change", apply);
-      io.disconnect();
-      mo.disconnect();
-      if (raf) window.cancelAnimationFrame(raf);
-    };
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
-  const reveal = () => {
-    manual.current = { y: window.scrollY };
-    setTucked(false);
-  };
-
-  const linkTab = tucked ? -1 : undefined;
-
   return (
-    <div className={`floating-actions${tucked ? " is-tucked" : ""}`} aria-label="Contact and social">
-      <button
-        className="floating-actions-tab"
-        type="button"
-        aria-label="Show contact options"
-        tabIndex={tucked ? 0 : -1}
-        aria-hidden={!tucked}
-        onClick={reveal}
-      />
+    <div className={`floating-actions${phone ? " is-phone" : ""}`} aria-label="Contact and social">
       <a
         className="floating-action"
-        tabIndex={linkTab}
-        href="https://wa.me/393000000000"
+        href="https://wa.me/393758474768"
+        onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}
         target="_blank"
         rel="noreferrer noopener"
         aria-label="Message us on WhatsApp"
@@ -157,7 +60,6 @@ export function FloatingActions() {
       </a>
       <a
         className="floating-action"
-        tabIndex={linkTab}
         href="https://www.instagram.com/"
         target="_blank"
         rel="noreferrer noopener"
@@ -166,7 +68,7 @@ export function FloatingActions() {
         <InstagramIcon />
         <span className="sr-only">Instagram</span>
       </a>
-      <a className="floating-action" href="/contact" aria-label="Contact us" tabIndex={linkTab}>
+      <a className="floating-action" href="/contact" aria-label="Contact us">
         <ContactIcon />
         <span className="sr-only">Contact us</span>
       </a>

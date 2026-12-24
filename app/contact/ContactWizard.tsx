@@ -70,7 +70,7 @@ function OptionCard({ opt, on, multi, onToggle }: { opt: Opt; on: boolean; multi
 function ImageCard({ opt, on, onToggle }: { opt: Opt; on: boolean; onToggle: () => void }) {
   return (
     <button type="button" role="checkbox" aria-checked={on} className={`ct-photo${on ? " is-on" : ""}`} onClick={onToggle}>
-      {opt.image && <img className="ct-photo-img" src={opt.image} alt="" loading="lazy" decoding="async" />}
+      {opt.image && <img className="ct-photo-img" src={opt.image} alt="Sardinia travel photo" loading="lazy" decoding="async" />}
       {opt.image ? <StockMark src={opt.image} /> : null}
       <span className="ct-photo-shade" aria-hidden="true" />
       <span className="ct-photo-check" aria-hidden="true"><Icon name="check" size={14} strokeWidth={2.4} /></span>
@@ -432,7 +432,7 @@ export function ContactWizard() {
               src="/contact/sunset-hero.webp"
               srcSet="/contact/sunset-hero-1200.webp 1200w, /contact/sunset-hero.webp 2400w"
               sizes="100vw"
-              alt=""
+              alt="Sunset hero"
               decoding="async"
               fetchPriority="high"
             />
@@ -465,7 +465,7 @@ export function ContactWizard() {
               ["send", "coast", "Review and send", "Check your answers, then send."],
             ].map(([icon, img, t, s]) => (
               <li key={t}>
-                <img className="ct-intro-thumb" src={`/contact/thumb-${img}.webp`} alt="" width={64} height={64} loading="lazy" decoding="async" />
+                <img className="ct-intro-thumb" src={`/contact/thumb-${img}.webp`} alt="Sardinia travel photo" width={64} height={64} loading="lazy" decoding="async" />
                 <StockMark src={`/contact/thumb-${img}.webp`} />
                 <span className="ct-intro-text"><strong>{t}</strong><span>{s}</span></span>
                 <span className="ct-intro-icon"><Icon name={icon} size={24} /></span>
@@ -821,7 +821,7 @@ export function ContactWizard() {
       body = (
         <div className="ct-thanks" ref={thanksRef}>
           <div className="ct-thanks-bg" aria-hidden="true">
-            <img src="/contact/sunset-hero.webp" srcSet="/contact/sunset-hero-1200.webp 1200w, /contact/sunset-hero.webp 2400w" sizes="100vw" alt="" decoding="async" />
+            <img src="/contact/sunset-hero.webp" srcSet="/contact/sunset-hero-1200.webp 1200w, /contact/sunset-hero.webp 2400w" sizes="100vw" alt="Sunset hero" decoding="async" />
             <StockMark src="/contact/sunset-hero.webp" corner="right" />
           </div>
           <div className="ct-thanks-top">
@@ -910,7 +910,7 @@ export function ContactWizard() {
     <div className={`ct-wizard${ready ? " is-ready" : ""}${step === "intro" ? " is-intro" : ""}${step === "thanks" ? " is-thanks" : ""}${step === "interests" || step === "quick" ? " has-bg" : ""}`} onKeyDown={onKeyDown}>
       {(step === "interests" || step === "quick") && (
         <div className={`ct-bg ct-bg--${step}`} aria-hidden="true">
-          <img src={step === "interests" ? "/experiences/mosaic/tr-mariolu-cliffs.webp" : "/contact/sunset-hero-1200.webp"} alt="" decoding="async" />
+          <img src={step === "interests" ? "/experiences/mosaic/tr-mariolu-cliffs.webp" : "/contact/sunset-hero-1200.webp"} alt="Sardinia travel photo" decoding="async" />
           <StockMark src={step === "interests" ? "/experiences/mosaic/tr-mariolu-cliffs.webp" : "/contact/sunset-hero-1200.webp"} corner="right" />
         </div>
       )}

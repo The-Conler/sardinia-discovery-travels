@@ -9,12 +9,14 @@ const EXPERIENCE: Record<string, string> = {
   "A Day as a Beekeeper": "beekeeper.webp",
   "Oil Tasting": "oil.webp",
   "Cheese Tasting": "cheese.webp",
+  "Cheese Tasting in Porto Rotondo": "cheese.webp",
+  "Cheese Tasting in Gergei": "cheese.webp",
   "Mirto Tasting": "mirto.webp",
   "San Pantaleo & Costa Smeralda": "san-pantaleo.webp",
   "Castelsardo": "castelsardo.webp",
   "The Cork Route": "cork.webp",
   "La Prijona + Coddu Ecchju Giants' Tomb": "giants-tomb.webp",
-  "Sartiglia / Tempio Carnival": "carnival-horse.webp",
+  "Sartiglia / Tempio Carnival": "/pacchetti/sartiglia.webp",
   "Candelieri in Sassari": "candelieri.webp",
   "Horse Riding": "horse.webp",
   "4x4 Tour": "four-by-four.webp",
@@ -60,7 +62,8 @@ const PLAN: Record<string, string> = {
 
 export function experienceStock(title: string): string | null {
   const file = EXPERIENCE[title];
-  return file ? `/images/stock/experiences/${file}` : null;
+  if (!file) return null;
+  return file.startsWith("/") ? file : `/images/stock/experiences/${file}`;
 }
 
 export function eventStock(id: string): string | null {
@@ -88,7 +91,14 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/quad-red-sands.webp",
   "/off-road/quad-villa-ginestra.webp",
   "/about/claudio-alias.webp",
-  "/pacchetti/carnevale-mamoiada.webp",
+  "/pacchetti/carnevale-barbaricino.webp",
+  "/pacchetti/sartiglia.webp",
+  "/pacchetti/seulo-cheese.webp",
+  "/pacchetti/tempio-carnival.webp",
+  "/pacchetti/cabras-giganti.webp",
+  "/pacchetti/tharros.webp",
+  "/pacchetti/olbia-airport.webp",
+  "/pacchetti/olbia-arrival.webp",
   "/escursioni/gorropu-1.webp",
   "/escursioni/gorropu-2.webp",
   "/escursioni/gorropu-3.webp",
@@ -200,6 +210,7 @@ const CLIENT_PHOTOS = new Set([
   "/shepherd-experiences/nelca-picnic-2.webp",
   "/shepherd-experiences/nelca-lunch.webp",
   "/escursioni/railway-trekking.webp",
+  "/footer/closing-coast.webp",
 ]);
 
 export function isStockPhoto(src: string | null | undefined): boolean {
@@ -218,6 +229,9 @@ export function isStockPhoto(src: string | null | undefined): boolean {
   const pages = "/sardinia-discovery-travels";
   const stripped = path.startsWith(`${pages}/`) ? path.slice(pages.length) : path;
   if (stripped.startsWith("/experiences/boat-fleet/")) return false;
+  // Match the folder name without a leading slash. The Pages build prefixes
+  // string literals that start with a route, which would miss these photos.
+  if (stripped.includes("escursioni/nadir/") || stripped.includes("escursioni/exploring/") || stripped.includes("escursioni/slow/") || stripped.includes("off-road/exploring/") || stripped.includes("cooking-class/sestu/") || stripped.includes("food-and-wine/porto-rotondo/") || stripped.includes("food-and-wine/gergei/") || stripped.includes("boat-tours/partners/")) return false;
   const file = stripped.split("/").pop() ?? "";
   if (/\.svg$/i.test(file) || file.startsWith("sardinia-logo")) return false;
   // The pages build rewrites these paths, so a client photo can be stored with or without the prefix.

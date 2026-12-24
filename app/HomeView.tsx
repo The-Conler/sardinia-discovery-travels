@@ -6,14 +6,26 @@ import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
+import { FaqSection } from "./FaqSection";
 import { MosaicReveal } from "./MosaicReveal";
 import { GoogleReviews } from "./GoogleReviews";
 import { CinematicHero } from "./CinematicHero";
-import { FloatingActions } from "./FloatingActions";
 import { textReveal02 } from "./textReveal02";
 import { SITE_LANG_EVENT, readSiteLang, writeSiteLang } from "./siteLang";
+import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
+import { PhoneMenu } from "./PhoneMenu";
+import { DesktopMenu } from "./DesktopMenu";
+import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
+import { syncHeaderChrome } from "./headerChrome";
+import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 import { Calendar, formatDay } from "./plan-your-trip/configurator";
+import { PACKAGES, THEMES, ZONES } from "./pacchetti/packages";
+import { packageStock } from "./stock/slots";
+import { toggleBasket, useBasket } from "./basket/store";
+import { basketCopy } from "./basket/copy";
+import { CardExploreLink } from "./CardExplore";
 import "./plan-your-trip/plan.css";
+import "./home-mobile.css";
 
 declare global {
   interface Window {
@@ -50,24 +62,23 @@ function followMenuLink(event: { preventDefault: () => void; metaKey: boolean; c
 
 const exploreItems = [
   { title: "About Sardinia", titleIt: "Scopri la Sardegna", description: "", descriptionIt: "", href: "/about-sardinia", image: "/about/hero.webp" },
-  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.png" },
+  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.webp" },
   { title: "Top Events", titleIt: "Top Eventi", description: "", descriptionIt: "", href: "/events", image: "/about/gruppo-folk.webp" },
-  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
 ];
 
 const experienceItems = [
-  { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
-  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", href: "/cooking-class", image: "/experiences/cooking-class.png" },
-  { title: "Kayak", titleIt: "Kayak", description: "Kayak in Sardinia, naturally spectacular.", descriptionIt: "Kayak in Sardegna, naturalmente spettacolare.", href: "/kayak", image: "/kayak/tepilora-1.webp" },
-  { title: "Shepherd experiences", titleIt: "Esperienze del pastore", description: "Close your eyes and open your mind.", descriptionIt: "Chiudi gli occhi e apri la mente.", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.webp" },
+  { title: "Off-Road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", href: "/off-road", image: "/experiences/off-road.webp" },
+  { title: "Adventure", titleIt: "Adventure", description: "Guided discoveries across coast, peaks, trails, and kayak.", descriptionIt: "Percorsi guidati tra costa, cime, sentieri e kayak.", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Tastings, cooking classes, and shepherd visits.", descriptionIt: "Degustazioni, corsi di cucina e visite dal pastore.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.webp" },
-  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
+  { title: "Boat Tours", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const serviceItems = [
-  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.png" },
-  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.png" },
+  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.webp" },
+  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.webp" },
+  { title: "Rent a car", titleIt: "Noleggio", description: "Your own car, for the roads you choose.", descriptionIt: "La tua auto, per le strade che scegli.", href: "/rent-a-car", image: "/explore/car-rental.webp" },
 ];
 
 function destinationHref(title: string) {
@@ -83,12 +94,12 @@ function destinationHref(title: string) {
 }
 
 const destinationItems = [
-  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.png" },
-  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.png" },
-  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.png" },
-  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.png" },
-  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.png" },
-  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.png" },
+  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.webp" },
+  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.webp" },
+  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.webp" },
+  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.webp" },
+  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.webp" },
+  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.webp" },
 ];
 
 const serviceCards = [
@@ -102,31 +113,31 @@ const serviceCards = [
     eyebrow: "Local Table",
     title: "Cooking Classes",
     description: "Hands-on recipes, island ingredients, and family traditions.",
-    image: "/experiences/cooking-class.png",
+    image: "/experiences/cooking-class.webp",
   },
   {
     eyebrow: "Wild Roads",
     title: "4x4 Off Road",
     description: "Rugged routes through Sardinia’s untamed landscapes.",
-    image: "/experiences/off-road.png",
+    image: "/experiences/off-road.webp",
   },
   {
     eyebrow: "Guided Days",
-    title: "Escursioni",
+    title: "Adventure",
     description: "Coastlines, viewpoints, and trails shaped around your pace.",
-    image: "/experiences/escursioni.png",
+    image: "/experiences/escursioni.webp",
   },
   {
     eyebrow: "Curated Stays",
     title: "Hotel",
     description: "Character stays with quiet comfort and island charm.",
-    image: "/experiences/hotel.png",
+    image: "/experiences/hotel.webp",
   },
   {
     eyebrow: "Smooth Arrival",
     title: "Private Transfers",
     description: "Seamless private rides from airport to coast, town, or retreat.",
-    image: "/explore/private-transfer.png",
+    image: "/explore/private-transfer.webp",
   },
 ];
 
@@ -139,10 +150,19 @@ const languages = [
 ];
 
 const PLAN_KINDS = [
-  { id: "holiday", en: "Full holiday", it: "Vacanza completa" },
-  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni" },
-  { id: "experience", en: "Single experience", it: "Una singola esperienza" },
+  { id: "holiday", en: "Full holiday", it: "Vacanza completa", shortEn: "Full holiday", shortIt: "Vacanza" },
+  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
+  { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
+
+const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "living-better-blue-zone"]
+  .map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
+  .filter((pkg): pkg is (typeof PACKAGES)[number] => Boolean(pkg));
+
+function shortIntro(text: string) {
+  const sentence = text.split(/(?<=\.)\s/)[0] || text;
+  return sentence.length > 160 ? `${sentence.slice(0, 157).trim()}…` : sentence;
+}
 
 export function HomeView() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -152,8 +172,18 @@ export function HomeView() {
   const [activeExplore, setActiveExplore] = useState(0);
   const [activeDestination, setActiveDestination] = useState(0);
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
+  const basket = useBasket();
+  const basketIds = new Set(basket.map((line) => line.id));
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
+  useEffect(() => {
+    preloadMenuThumbs([
+      ...exploreItems.map((item) => item.image),
+      ...experienceItems.map((item) => item.image),
+      ...serviceItems.map((item) => item.image),
+      ...destinationItems.map((item) => item.image),
+    ]);
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [tripKind, setTripKind] = useState("");
   const [whenOpen, setWhenOpen] = useState(false);
@@ -166,6 +196,8 @@ export function HomeView() {
   const switchTimer = useRef<number | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const serviceRailRef = useRef<HTMLDivElement | null>(null);
+  const homeExpRailRef = useRef<HTMLDivElement | null>(null);
+  const [homeExpIndex, setHomeExpIndex] = useState(0);
   const serviceRailReturnTimer = useRef<number | null>(null);
   const isServiceRailHeld = useRef(false);
 
@@ -204,7 +236,9 @@ export function HomeView() {
     window.scrollTo({ top: 0, left: 0 });
 
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 120);
+      const scrolled = window.scrollY > 120;
+      setIsScrolled(scrolled);
+      syncHeaderChrome(scrolled);
       setActiveDropdown(null);
     };
 
@@ -221,6 +255,10 @@ export function HomeView() {
     }
 
     const centerRail = () => {
+      if (!window.matchMedia("(min-width: 1024px)").matches) {
+        rail.scrollLeft = 0;
+        return;
+      }
       // Force an instant jump to the exact midpoint. scroll-behavior smooth
       // animates via rAF (can stall on load), and scroll-snap would nudge us
       // off-center — disable both for the jump, then restore for swiping.
@@ -252,6 +290,7 @@ export function HomeView() {
   }, []);
 
   const returnServiceRailToMiddle = (delay = 480) => {
+    if (!window.matchMedia("(min-width: 1024px)").matches) return;
     if (serviceRailReturnTimer.current) {
       window.clearTimeout(serviceRailReturnTimer.current);
     }
@@ -364,26 +403,17 @@ export function HomeView() {
 
     window.addEventListener("keydown", onKeyDown);
 
-    const w = window as unknown as {
-      ScrollSmoother?: { get?: () => { paused: (v: boolean) => void } | undefined };
-    };
-    const smoother = w.ScrollSmoother?.get?.();
-    smoother?.paused(true);
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    lockMenuScroll();
 
     window.requestAnimationFrame(() => {
-      const closeBtn = panel?.querySelector<HTMLElement>(".site-menu-close");
-      (closeBtn || focusables()[0])?.focus();
+      const closeBtn = panel?.querySelector<HTMLElement>(".phone-menu-close, .site-menu-close");
+      (closeBtn || focusables()[0])?.focus({ preventScroll: true });
     });
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      smoother?.paused(false);
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      const mobile = window.matchMedia("(max-width: 1023px)").matches;
+      unlockMenuScroll(mobile ? 320 : 0);
       (menuButtonRef.current ?? previouslyFocused)?.focus?.({ preventScroll: true });
     };
   }, [isMenuOpen]);
@@ -405,7 +435,7 @@ export function HomeView() {
       const text = document.querySelector<HTMLElement>("#home_about .info");
       if (!gsap || !ScrollTrigger || !cards) return;
 
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(max-width: 768px)").matches) {
         cleanup = () => {};
         return;
       }
@@ -597,17 +627,7 @@ export function HomeView() {
 
   return (
     <>
-    <div id="smooth-wrapper">
-      <div id="smooth-content">
-        <main
-          className={`site-shell ${isMenuOpen ? "menu-open" : ""} ${
-            isScrolled ? "is-scrolled" : "is-top"
-          }`}
-        >
-          <section className="hero-section">
-        <StockMark src="/opening-picture.png" corner="right" />
-        <div className="hero-vignette" />
-
+        <HeaderDropdownBackdrop open={Boolean(activeDropdown)} />
         <header
           className={`travel-header ${isScrolled ? "is-scrolled" : "is-top"}`}
           onMouseEnter={cancelClose}
@@ -615,7 +635,7 @@ export function HomeView() {
         >
           <nav className="nav-pill" aria-label="Primary navigation">
             <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-              <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
+              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
 
             <div className="nav-links">
@@ -649,12 +669,11 @@ export function HomeView() {
 
             <div className="nav-actions">
               <a className="partner-pill" href="/plan-your-trip">
-                <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span></span></span>
+                <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
               </a>
               <div
                 ref={languageMenu.ref}
-              className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-                onMouseLeave={() => setIsLanguageOpen(false)}
+                className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
               >
                 <button
                   className="language-button"
@@ -756,7 +775,7 @@ export function HomeView() {
                         activeExplore === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
@@ -780,7 +799,7 @@ export function HomeView() {
                   >
                     <span
                       className="experience-card-image"
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} />
                     </span>
@@ -800,7 +819,7 @@ export function HomeView() {
                   const description = it && item.descriptionIt ? item.descriptionIt : item.description;
                   return (
                   <a className="experience-card" href={item.href} key={item.title}>
-                    <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                    <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                       <StockMark src={item.image} />
                     </span>
                     <span className="experience-card-title">{title}</span>
@@ -840,7 +859,7 @@ export function HomeView() {
                         activeDestination === index ? "is-visible" : ""
                       }`}
                       key={item.image}
-                      style={{ backgroundImage: `url(${item.image})` }}
+                      style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                     >
                       <StockMark src={item.image} corner="right" />
                     </div>
@@ -883,49 +902,16 @@ export function HomeView() {
             </button>
 
             <div className="site-menu-content">
-              <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-              <nav className="site-menu-links" aria-label="Expanded navigation">
-                {(
-                  [
-                    { label: "Home", href: "/" },
-                    ...exploreItems.filter((item) => item.href !== "/food-and-wine").map((item) => ({
-                      label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                      href: item.href,
-                    })),
-                    { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
-                    { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                  ]
-                ).map((item, index) => (
-                  <a
-                    href={item.href}
-                    key={item.label}
-                    data-drawer-item=""
-                    style={{ "--item-index": index } as CSSProperties}
-                    onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
-                  >
-                    <span className="item-reveal"><span className="item-label">{item.label}</span></span>
-                  </a>
-                ))}
-              </nav>
-
-              <div className="site-menu-divider" aria-hidden="true" />
-
-              <div className="site-menu-social">
-                <a href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Instagram</span></span>
-                </a>
-                <a href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Facebook</span></span>
-                </a>
-              </div>
-
-            <div className="site-menu-copy">
-              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
-              <p className="site-menu-sub">
-                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
-              </p>
-            </div>
-            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
+              <PhoneMenu
+                lang={selectedLanguage.code === "it" ? "it" : "en"}
+                menuOpen={isMenuOpen}
+                onClose={closeSiteMenu}
+                onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+              />
+              <DesktopMenu
+                lang={selectedLanguage.code}
+                onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+              />
             </div>
 
             <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>
@@ -939,6 +925,17 @@ export function HomeView() {
           </aside>
         </div>
         , document.body)}
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
+        <main
+          className={`site-shell ${isMenuOpen ? "menu-open" : ""} ${
+            isScrolled ? "is-scrolled" : "is-top"
+          }`}
+        >
+          <section className="hero-section">
+        <StockMark src="/opening-picture.webp" corner="right" />
+        <div className="hero-vignette" />
+
 
         <div className="hero-content">
           <p className="hero-eyebrow">{selectedLanguage.code === "it" ? "La Sardegna, pensata per te" : "Sardinia, designed for you"}</p>
@@ -970,7 +967,8 @@ export function HomeView() {
                     setTripKind(item.id);
                     if (item.id === "experience") setWhenEnd("");
                   }} />
-                  <span>{selectedLanguage.code === "it" ? item.it : item.en}</span>
+                  <span className="trip-kind-full">{selectedLanguage.code === "it" ? item.it : item.en}</span>
+                  <span className="trip-kind-short">{selectedLanguage.code === "it" ? item.shortIt : item.shortEn}</span>
                 </label>
               ))}
             </div>
@@ -999,6 +997,7 @@ export function HomeView() {
               </label>
               <button className="trip-search-button" type="submit">
                 <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
+                <span className="trip-cta-arrow" aria-hidden="true"> →</span>
               </button>
             </div>
           </form>
@@ -1011,16 +1010,17 @@ export function HomeView() {
                 <img
                   width="1280"
                   height="1920"
-                  src="images/la-pelosa.png"
+                  src="/images/la-pelosa.webp"
                   className="home-about-img"
-                  alt=""
+                  alt="The perfect Sardinia experience"
                   loading="lazy"
                   decoding="async"
                   fetchPriority="low"
                 />
-                <StockMark src="images/la-pelosa.png" />
+                <StockMark src="/images/la-pelosa.webp" />
               </div>
               <div className="info">
+                <p className="home-about-eyebrow">{selectedLanguage.code === "it" ? "L'isola, con calma" : "The island, slowly"}</p>
                 <div className="title">
                   <h2 data-reveal-02="words" data-scroll="scrub">
                     Struggling to Find{" "}
@@ -1028,7 +1028,18 @@ export function HomeView() {
                       the Perfect Sardinia Experience?
                     </span>
                   </h2>
+                  <h2 className="home-about-title-mobile">
+                    {selectedLanguage.code === "it" ? "Fai fatica a trovare " : "Struggling to Find "}
+                    <span className="home-about-title-accent">
+                      {selectedLanguage.code === "it" ? "l'esperienza perfetta in Sardegna?" : "the Perfect Sardinia Experience?"}
+                    </span>
+                  </h2>
                 </div>
+                <p className="home-about-lead">
+                  {selectedLanguage.code === "it"
+                    ? "Organizzare un viaggio in Sardegna può sembrare troppo: tante scelte e poco tempo. Noi costruiamo itinerari su misura, così ogni dettaglio è già pensato."
+                    : "Planning a trip to Sardinia can feel overwhelming—too many choices, too little time. We craft tailor-made itineraries where every detail is taken care of."}
+                </p>
                 <div className="text">
                   <p data-reveal-02="words" data-scroll="scrub">
                     <strong>OVERWHELMED BY CHOICES?</strong>
@@ -1042,6 +1053,14 @@ export function HomeView() {
                   </p>
                 </div>
               </div>
+              <aside className="home-insight">
+                <strong>{selectedLanguage.code === "it" ? "TROPPE SCELTE?" : "OVERWHELMED BY CHOICES?"}</strong>
+                <p>
+                  {selectedLanguage.code === "it"
+                    ? "Evita le trappole per turisti e vivi il carattere autentico dell'isola, con un viaggio chiaro dall'inizio alla fine."
+                    : "Skip the tourist traps and settle into the island’s own rhythm, with a clear plan from the first day to the last."}
+                </p>
+              </aside>
             </div>
           </section>
 
@@ -1053,6 +1072,8 @@ export function HomeView() {
                 <br />
                 the island your way.
               </h2>
+              <p className="home-exp-kicker">{selectedLanguage.code === "it" ? "Esperienze in Sardegna" : "Curated experiences"}</p>
+              <h2 className="home-exp-title">{selectedLanguage.code === "it" ? "Cinque modi per scoprire l'isola." : "Five ways to discover the island."}</h2>
             </div>
 
             <div
@@ -1080,9 +1101,9 @@ export function HomeView() {
               }}
             >
               {serviceCards.map((card) =>
-                card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Escursioni" || card.title === "Cooking Classes" ? (
-                  <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Escursioni" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                card.title === "Boat Tours" || card.title === "Hotel" || card.title === "4x4 Off Road" || card.title === "Adventure" || card.title === "Cooking Classes" ? (
+                  <a className="service-story-card" href={card.title === "Hotel" ? "/hotels" : card.title === "4x4 Off Road" ? "/off-road" : card.title === "Adventure" ? "/escursioni" : card.title === "Cooking Classes" ? "/cooking-class" : "/boat-tours"} key={card.title}>
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
@@ -1093,7 +1114,7 @@ export function HomeView() {
                   </a>
                 ) : (
                   <article className="service-story-card" key={card.title}>
-                    <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    <img src={card.image} alt={card.title} loading="lazy" decoding="async" />
                     <StockMark src={card.image} />
                     <div className="service-card-overlay" />
                     <div className="service-card-copy">
@@ -1105,19 +1126,117 @@ export function HomeView() {
                 ),
               )}
             </div>
+
+            <div className="home-exp-mobile">
+              <div
+                ref={homeExpRailRef}
+                className="home-exp-rail"
+                aria-label={selectedLanguage.code === "it" ? "Esperienze" : "Experiences"}
+                onScroll={() => {
+                  const rail = homeExpRailRef.current;
+                  if (!rail) return;
+                  const card = rail.querySelector<HTMLElement>(".home-exp-card");
+                  if (!card) return;
+                  const step = card.offsetWidth + 12;
+                  setHomeExpIndex(Math.round(rail.scrollLeft / step));
+                }}
+              >
+                {experienceItems.map((item) => (
+                  <a className="home-exp-card" href={item.href} key={item.href}>
+                    <img src={item.image} alt={selectedLanguage.code === "it" ? item.titleIt : item.title} loading="lazy" decoding="async" />
+                    <StockMark src={item.image} />
+                    <div className="home-exp-copy">
+                      <p>{selectedLanguage.code === "it" ? "Esperienza" : "Experience"}</p>
+                      <h3>{selectedLanguage.code === "it" ? item.titleIt : item.title}</h3>
+                      <span>{selectedLanguage.code === "it" ? item.descriptionIt : item.description}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+              <div className="home-exp-dots" aria-hidden="true">
+                {experienceItems.map((item, index) => (
+                  <button
+                    key={item.href}
+                    type="button"
+                    className={index === homeExpIndex ? "is-active" : ""}
+                    tabIndex={-1}
+                    onClick={() => {
+                      const rail = homeExpRailRef.current;
+                      const card = rail?.querySelectorAll<HTMLElement>(".home-exp-card")[index];
+                      card?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
           </section>
 
-          <CinematicHero />
+          <CinematicHero>
+          <section className="home-packages" aria-label={selectedLanguage.code === "it" ? "Pacchetti in evidenza" : "Featured packages"}>
+            <p className="home-packages-kicker">{selectedLanguage.code === "it" ? "Pacchetti" : "Packages"}</p>
+            <h2>{selectedLanguage.code === "it" ? "Viaggi da cui partire." : "Journeys to start from."}</h2>
+            {HOME_PACKAGES.map((pkg) => {
+              const it = selectedLanguage.code === "it";
+              const copy = it ? pkg.it : pkg.en;
+              const zone = ZONES.find((item) => item.id === pkg.zone);
+              const theme = THEMES.find((item) => item.id === pkg.theme);
+              const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
+              const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
+              const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
+              const photo = pkg.images[0] || packageStock(pkg.slug) || "";
+              const basketId = `pkg:${pkg.slug}`;
+              const savedBasket = basketIds.has(basketId);
+              const tip = basketCopy(it ? "it" : "en");
+              return (
+                <article className="home-package-card xp-card" key={pkg.slug}>
+                  <a className="xp-card-open" href={href} aria-label={copy.title} />
+                  <div className="xp-card-photo">
+                    {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                    {photo ? <StockMark src={photo} /> : null}
+                  </div>
+                  <div className="xp-card-blur" aria-hidden="true" />
+                  <div className="xp-card-shade" aria-hidden="true" />
+                  <div className="xp-card-top">
+                    <span className="xp-card-badge">{duration}</span>
+                  </div>
+                  <div className="xp-card-body">
+                    <h2>{copy.title}</h2>
+                    <p className="xp-card-desc">{shortIntro(copy.intro)}</p>
+                    <div className="xp-card-meta">
+                      <span>{zone ? (it ? zone.it : zone.en) : (it ? "Sardegna" : "Sardinia")}</span>
+                      <span>{group ? (it ? "Piccolo gruppo" : "Small group") : (it ? "Su misura" : "Tailor-made")}</span>
+                      {theme ? <span>{it ? theme.it : theme.en}</span> : null}
+                    </div>
+                    <div className="xp-card-cta">
+                      <CardExploreLink href={href}>{it ? "Scopri l'itinerario" : "Explore itinerary"}</CardExploreLink>
+                      <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
+                        {savedBasket ? (
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                        ) : (
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+            <a className="home-packages-all" href={selectedLanguage.code === "it" ? "/pacchetti/" : "/packages/"}>
+              {selectedLanguage.code === "it" ? "Tutti i pacchetti →" : "View all packages →"}
+            </a>
+          </section>
+          </CinematicHero>
 
           <GoogleReviews />
 
-          <MosaicReveal />
+          <MosaicReveal headline={selectedLanguage.code === "it" ? ["Un posto per", "rallentare."] : ["Somewhere to", "slow down."]} />
+
+          <FaqSection />
 
         </main>
         <SiteFooter />
       </div>
     </div>
-    <FloatingActions />
     </>
   );
 }

@@ -15,14 +15,24 @@
  *    return scaled values are detected and left untouched. */
 export const SITE_ZOOM_HEAD_SCRIPT = `(function () {
   var root = document.documentElement;
-  function setUnits() {
-    root.style.setProperty('--ivw', (window.innerWidth / 100) + 'px');
-    root.style.setProperty('--ivh', (window.innerHeight / 100) + 'px');
+  var lastWidth = window.innerWidth;
+  function setUnits(forceHeight) {
+    var width = window.innerWidth;
+    root.style.setProperty('--ivw', (width / 100) + 'px');
     root.style.setProperty('--icw', (root.clientWidth / 100) + 'px');
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    var phone = width < 1024;
+    // iOS Safari fires resize when the URL bar collapses. A height-only change
+    // must not rewrite --ivh, or every section sized with --vh jumps mid-scroll.
+    if (forceHeight || !root.style.getPropertyValue('--ivh') || (!touch && !phone) || width !== lastWidth) {
+      root.style.setProperty('--ivh', (window.innerHeight / 100) + 'px');
+    }
+    lastWidth = width;
   }
-  setUnits();
-  window.addEventListener('resize', setUnits);
-  document.addEventListener('DOMContentLoaded', setUnits);
+  setUnits(true);
+  window.addEventListener('resize', function () { setUnits(false); });
+  window.addEventListener('orientationchange', function () { setUnits(true); });
+  document.addEventListener('DOMContentLoaded', function () { setUnits(false); });
 
   try {
     var probe = document.createElement('div');

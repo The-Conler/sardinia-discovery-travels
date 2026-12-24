@@ -1,0 +1,2 @@
+/* Runs in <head> before first paint. The site stays on the dark #121313 theme. */
+export const THEME_HEAD_SCRIPT = `(function(){try{localStorage.removeItem("sdt-theme");var r=document.documentElement;r.setAttribute("data-theme","dark");r.style.colorScheme="dark";r.removeAttribute("data-boat-theme");var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#121313");}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();`;

@@ -1,16 +1,16 @@
 // Replace questions and answers here; each accordion item opens independently.
 const items = [
-  { question: 'What makes a project a good fit?', answer: 'Projects with a clear goal, a focused scope, and room for thoughtful creative decisions tend to produce the strongest results.' },
-  { question: 'How does the process work?', answer: 'We begin with a conversation about your goals, explore the possibilities, and agree on a clear plan. From there, we develop the work in stages, with time for your feedback along the way.' },
-  { question: 'What do you need to get started?', answer: 'A short outline of your idea, your priorities, and any timing or budget considerations is a great starting point. References and existing materials help us understand what you have in mind.' },
-  { question: 'When can we begin?', answer: 'Once we have discussed the scope and confirmed availability, we will agree on a start date together. Share your ideal timeline and we can outline the next steps.' }
+  { question: 'How do I plan a trip with Sardinia Discovery Travels?', answer: 'Send your dates, group size and the kind of days you want. We reply with availability, a clear plan and the next step. A request is not a confirmed booking.' },
+  { question: 'Can I book boat tours, stays and transfers together?', answer: 'Yes. You can add experiences to your trip selection and ask us to arrange boat tours, hotels, private transfers and day trips around the same dates.' },
+  { question: 'Do I pay on the website?', answer: 'No payment is taken on this website. We confirm availability and the details with you before anything is booked.' },
+  { question: 'How can I contact the team?', answer: 'Write to info@sardiniadiscoverytravels.com, call +39 375 847 4768, or send a WhatsApp message to the same number.' }
 ];
 // Right-column timeline; edit the four steps here.
 const steps = [
-  { title: 'Inquiry', description: 'Tell us about your project, goals, and timeline.' },
-  { title: 'Scope', description: 'We align on scope, budget, and the creative direction.' },
-  { title: 'Build', description: 'We design and produce the work, with room for feedback.' },
-  { title: 'Launch', description: 'We deliver the final assets and help you go live.' }
+  { title: 'Request', description: 'Tell us your dates, group and the days you want.' },
+  { title: 'Plan', description: 'We check availability and send a clear proposal.' },
+  { title: 'Confirm', description: 'You confirm the details before anything is booked.' },
+  { title: 'Travel', description: 'We stay available while you are on the island.' }
 ];
 let faqInstance = 0;
 class FaqSection extends HTMLElement {

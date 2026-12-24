@@ -116,7 +116,7 @@ export function PhotoCard({ title, text, image, stock, selected, active = false,
 }) {
   return (
     <button type="button" role="checkbox" aria-checked={selected} className={`py-photo${selected ? " is-on" : ""}${active ? " is-active" : ""}${className ? ` ${className}` : ""}`} onClick={onClick}>
-      {image ? <img src={image} alt="" /> : <span className="py-photo-empty" />}
+      {image ? <img src={image} alt="Sardinia travel photo" /> : <span className="py-photo-empty" />}
       {stock && image ? <StockLabel /> : null}
       <span className="py-photo-shade" aria-hidden="true" />
       <span className="py-photo-title">{icon ? <span className="py-photo-ico" aria-hidden="true">{icon}</span> : null}{title}{text ? <small>{text}</small> : null}</span>
@@ -196,7 +196,7 @@ export function Calendar({ lang, mode, start, end, onChange }: {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const seed = parseIso(start) || today;
-  const [cursor, setCursor] = useState({ y: seed.getFullYear(), m: seed.getMonth() });
+  const [cursor, setCursor] = useState(() => ({ y: seed.getFullYear(), m: seed.getMonth() }));
   const [hover, setHover] = useState("");
   const label = new Intl.DateTimeFormat(lang === "it" ? "it-IT" : "en-GB", { month: "long", year: "numeric" }).format(new Date(cursor.y, cursor.m, 1));
   const week = lang === "it" ? ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"] : ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -230,14 +230,17 @@ export function Calendar({ lang, mode, start, end, onChange }: {
           if (!date) return <span key={`e${index}`} />;
           const value = iso(date);
           const past = date < today;
-          const selected = value === start || (mode === "range" && value === end);
+          const startOn = value === start;
+          const endOn = mode === "range" && !!end && value === end;
+          const selected = startOn || endOn;
           const inside = mode === "range" && !!start && !!rangeEnd && value > start && value < rangeEnd;
+          const ranged = mode === "range" && !!start && !!end;
           return (
             <button
               key={value}
               type="button"
               disabled={past}
-              className={`${selected ? "is-on" : ""}${inside ? " is-in" : ""}`}
+              className={`${selected ? "is-on" : ""}${inside ? " is-in" : ""}${ranged && startOn ? " is-start" : ""}${ranged && endOn ? " is-end" : ""}`}
               onMouseEnter={() => setHover(value)}
               onMouseLeave={() => setHover("")}
               onClick={() => pick(value)}

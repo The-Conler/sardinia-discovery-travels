@@ -8,6 +8,8 @@ import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
+import { toggleBasket, useBasket } from "../basket/store";
+import { basketCopy } from "../basket/copy";
 
 const THEME_ICON = {
   mare: "waves",
@@ -21,36 +23,16 @@ const FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
+  "pacchetto-carnevale": "center 30%",
 };
 
-/** These four sample cards only. Photos and the visible copy become placeholders. */
+/** Sample trips that were shown as placeholder cards. They stay out of the collection carousel. */
 const PLACEHOLDER_SLUGS = new Set([
   "esempio-costa-smeralda",
   "esempio-supramonte",
   "esempio-tavola-gallura",
   "esempio-nuraghi",
 ]);
-
-/** Placeholder cards only. Same sentences in both languages, each one a full line. */
-const PLACEHOLDER_COPY = [
-  {
-    title: "Lorem ipsum dolor",
-    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-  },
-  {
-    title: "Lorem ipsum sit amet",
-    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.",
-  },
-  {
-    title: "Lorem ipsum consectetur",
-    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim.",
-  },
-  {
-    title: "Lorem ipsum adipiscing",
-    intro: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad.",
-  },
-];
 
 type Gsap = {
   to: (target: object, vars: object) => { kill: () => void };
@@ -71,20 +53,36 @@ function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
   const theme = THEMES.find((th) => th.id === pkg.theme)?.[lang] ?? "";
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
   const price = pkg.priceFrom == null
-    ? null
+    ? { icon: "wallet", label: t.factPrice, value: t.quote }
     : { icon: "wallet", label: t.factPrice, value: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` };
   return [
     { icon: "calendar", label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },
-    group ? { icon: "users", label: t.factGroup, value: group } : price,
+    price ?? (group ? { icon: "users", label: t.factGroup, value: group } : null),
   ].filter((row): row is { icon: string; label: string; value: string } => !!row);
+}
+
+function PackageStoryBasket({ slug }: { slug: string }) {
+  const basket = useBasket();
+  const id = `pkg:${slug}`;
+  const on = basket.some((line) => line.id === id);
+  return (
+    <button type="button" className={`xp-card-basket${on ? " is-on" : ""}`} aria-pressed={on} aria-label={on ? "Remove from your trip" : "Add to your trip"} onClick={(event) => { event.stopPropagation(); toggleBasket(id); }}>
+      {on ? (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+      )}
+    </button>
+  );
 }
 
 export function PackageExamples({ lang }: { lang: "it" | "en" }) {
   const t = PK[lang];
   const root = useRef<HTMLElement>(null);
   const [engine, setEngine] = useState(false);
-  const packages = [...PACKAGES.filter((p) => p.slug === "pacchetto-carnevale"), ...PACKAGES.filter((p) => p.slug !== "pacchetto-carnevale")];
+  const published = PACKAGES.filter((p) => !PLACEHOLDER_SLUGS.has(p.slug));
+  const packages = [...published.filter((p) => p.slug === "pacchetto-carnevale"), ...published.filter((p) => p.slug !== "pacchetto-carnevale")];
 
   useEffect(() => {
     if (gsapOf()) {
@@ -496,19 +494,17 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
           <div className="pk-stories-track">
             {packages.map((pkg) => {
               const copy = pkg[lang];
-              const plain = PLACEHOLDER_SLUGS.has(pkg.slug);
-              const slot = PLACEHOLDER_COPY[Math.max(0, [...PLACEHOLDER_SLUGS].indexOf(pkg.slug))] ?? PLACEHOLDER_COPY[0];
-              const title = plain ? slot.title : copy.title;
-              const intro = plain ? slot.intro : copy.intro;
-              const durationText = plain ? "Lorem ipsum" : t.nights(pkg.days, pkg.nights);
-              const facts = rowsOf(pkg, lang).map((row) => (plain ? { ...row, value: "Lorem ipsum" } : row));
+              const title = copy.title;
+              const intro = copy.intro;
+              const durationText = t.nights(pkg.days, pkg.nights);
+              const facts = rowsOf(pkg, lang);
               const theme = THEMES.find((item) => item.id === pkg.theme);
-              const standIn = plain || pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
-              const photo = plain ? "" : pkg.images[0] || standIn;
+              const standIn = pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";
+              const photo = pkg.images[0] || standIn;
               return (
                 <article key={pkg.slug} className="pk-story" aria-label={title}>
-                  <div className={`pk-story-media${plain ? " is-neutral" : photo ? "" : " is-plain"}`}>
-                    {photo ? <img className="pk-story-photo" src={photo} alt="" draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
+                  <div className={`pk-story-media${photo ? "" : " is-plain"}`}>
+                    {photo ? <img className="pk-story-photo" src={photo} alt={title} draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
                     {photo ? <div className="pk-story-shade" aria-hidden="true" /> : null}
                     {isStockPhoto(photo || standIn) ? <StockLabel /> : null}
                     <p className="pk-story-chip">
@@ -535,10 +531,13 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                         </div>
                       ))}
                     </dl>
-                    <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
-                      <div className="inner">{t.discover}</div>
-                      <div className="circle" aria-hidden="true"><span>→</span></div>
-                    </a>
+                    <div className="pk-story-actions">
+                      <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
+                        <div className="inner">{t.discover}</div>
+                        <div className="circle" aria-hidden="true"><span>→</span></div>
+                      </a>
+                      <PackageStoryBasket slug={pkg.slug} />
+                    </div>
                   </div>
                 </article>
               );

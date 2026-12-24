@@ -3,9 +3,10 @@
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
+import { isVerticalOnlyResize, lockMobileScrollTrigger, stablePinSpan } from "./scrollTriggerMobile";
 import "./footer-2.css";
 
-const FILM = "https://images.unsplash.com/photo-1609503888208-3cea9d5877c2?auto=format&fit=crop&w=2560&q=85";
+const FILM = "/footer/closing-coast.webp";
 
 type GsapWindow = Window & {
   gsap?: {
@@ -27,7 +28,7 @@ export function SiteFooter() {
   const plan = it ? "Pianifica il viaggio" : "Plan your trip";
   const line = it
     ? "Viaggi su misura in Sardegna, scoperte private e momenti sull'isola, al tuo ritmo."
-    : <>Tailor-made Sardinia<br />journeys, private discoveries, and island moments<br />shaped around your rhythm.</>;
+    : "Tailor-made Sardinia journeys, private discoveries, and island moments shaped around your rhythm.";
   const explore = [
     { href: "/", label: it ? "Esplora" : "Explore" },
     { href: "/#experiences", label: it ? "Esperienze" : "Experiences" },
@@ -86,6 +87,7 @@ export function SiteFooter() {
         return;
       }
       window.clearTimeout(fallback);
+      lockMobileScrollTrigger();
       const gsap = w.gsap;
       const ScrollTrigger = w.ScrollTrigger;
       const triggers: { kill: () => void }[] = [];
@@ -96,12 +98,78 @@ export function SiteFooter() {
       const smoothed = Boolean(root.closest("#smooth-wrapper"));
       if (smoothed) root.classList.add("is-smoothed");
 
-      const phone = window.matchMedia("(max-width: 767px)");
-      const pinTravel = () => panel.offsetHeight;
+      const phone = window.matchMedia("(max-width: 768px), (pointer: coarse)");
+      const pinTravel = stablePinSpan(() => panel.offsetHeight);
       const place = () => {
-        panel.style.marginTop = smoothed ? `-${panel.offsetHeight}px` : "";
+        // On a phone the panel follows the closing scene in normal flow.
+        // A negative margin plus a GSAP pin is what jumps under the iOS toolbar.
+        panel.style.marginTop = smoothed && !phone.matches ? `-${panel.offsetHeight}px` : "";
       };
       place();
+
+      if (phone.matches) {
+        scene.classList.add("is-lit");
+        panel.dataset.arrive = "done";
+        const viewH = () => Math.round(window.visualViewport?.height || window.innerHeight);
+        const syncScene = () => {
+          scene.style.height = `${viewH()}px`;
+          scene.style.maxHeight = `${viewH()}px`;
+          root.classList.remove("mosaic-cover");
+          root.style.marginTop = "";
+        };
+        const placeCallout = () => {
+          const rect = scene.getBoundingClientRect();
+          const headerBottom = document.querySelector<HTMLElement>(".travel-header")?.getBoundingClientRect().bottom ?? 0;
+          const visTop = Math.max(rect.top, headerBottom + 8);
+          const visBot = Math.min(rect.bottom, viewH());
+          const visH = visBot - visTop;
+          if (visH < 140) {
+            callout.style.transform = "";
+            return;
+          }
+          // Keep the headline and pill in the visible slice of the scene while
+          // the coastal banner is entering, including after an iOS toolbar shrink.
+          const dy = (visTop + visBot) / 2 - (rect.top + rect.height / 2);
+          callout.style.transform = `translateY(${dy}px)`;
+        };
+        syncScene();
+        placeCallout();
+        const calloutTrigger = ScrollTrigger.create({
+          trigger: scene,
+          start: "top bottom",
+          end: "bottom top",
+          onUpdate: placeCallout,
+          onRefresh: placeCallout,
+        });
+        const onViewport = () => {
+          syncScene();
+          placeCallout();
+        };
+        window.visualViewport?.addEventListener("resize", onViewport);
+        window.visualViewport?.addEventListener("scroll", placeCallout);
+        let lastWidth = window.innerWidth;
+        const onResize = () => {
+          onViewport();
+          if (isVerticalOnlyResize(lastWidth)) return;
+          lastWidth = window.innerWidth;
+          place();
+        };
+        window.addEventListener("resize", onResize);
+        cleanups.push(() => {
+          calloutTrigger.kill();
+          window.visualViewport?.removeEventListener("resize", onViewport);
+          window.visualViewport?.removeEventListener("scroll", placeCallout);
+          window.removeEventListener("resize", onResize);
+          panel.style.marginTop = "";
+          scene.style.height = "";
+          scene.style.maxHeight = "";
+          callout.style.transform = "";
+          root.style.marginTop = "";
+          root.classList.remove("mosaic-cover");
+          root.classList.remove("is-smoothed");
+        });
+        return;
+      }
 
       if (smoothed) {
         track(ScrollTrigger.create({
@@ -158,7 +226,13 @@ export function SiteFooter() {
         onEnter: () => { panel.dataset.arrive = "done"; },
       }));
 
-      const onResize = () => { place(); ScrollTrigger.refresh(); };
+      let lastWidth = window.innerWidth;
+      const onResize = () => {
+        if (isVerticalOnlyResize(lastWidth)) return;
+        lastWidth = window.innerWidth;
+        place();
+        ScrollTrigger.refresh();
+      };
       window.addEventListener("resize", onResize);
       ScrollTrigger.refresh();
       cleanups.push(() => {
@@ -182,13 +256,13 @@ export function SiteFooter() {
       <div className="stage" data-footer-stage>
         <section className="scene" data-footer-scene aria-label={plan}>
           <div className="film" data-footer-film>
-            <img src={FILM} alt="" />
+            <img src={FILM} alt="Sardinia travel photo" decoding="async" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="fade" aria-hidden="true" />
           <div className="callout" data-footer-callout>
             <h2>{line}</h2>
-            <a className="cta button-02" href="/plan-your-trip">
+            <a className="cta button-02" href="/plan-your-trip" onClick={() => { void import("./analytics").then((mod) => mod.trackBeginTripPlan("footer")); }}>
               <span className="inner">{plan}</span>
               <span className="circle" aria-hidden="true"><span>→</span></span>
             </a>
@@ -225,12 +299,16 @@ export function SiteFooter() {
           </nav>
           <div className="legal label">
             <a className="mark" href="/" aria-label="Sardinia Discovery Travels">
-              <img src="/sardinia-logo.png" alt="" />
+              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
             </a>
             <div className="fine">
-              <p>© 2026 Sardinia Discovery Travels</p>
-              <p>REVO Speciality LiabilityXTravel Agencies N.OX00052607 | Allianz Enterprise RC N.506336849</p>
-              <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod.Fisc LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
+              <p><a href="mailto:info@sardiniadiscoverytravels.com" onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}>info@sardiniadiscoverytravels.com</a></p>
+              <p><a href="tel:+393758474768" onClick={() => { void import("./analytics").then((mod) => mod.trackPhoneClick()); }}>+39 375 847 4768</a></p>
+              <p><a href="https://wa.me/393758474768" target="_blank" rel="noreferrer noopener" onClick={() => { void import("./analytics").then((mod) => mod.trackWhatsAppClick()); }}>WhatsApp</a></p>
+              <p><a href="/termini-e-condizioni/">{it ? "Termini e condizioni" : "Terms and conditions"}</a></p>
+              <p><a href="/privacy-policy/">{it ? "Informativa sulla privacy" : "Privacy Policy"}</a></p>
+              <p><a href="/cookie-policy/">{it ? "Informativa sui cookie" : "Cookie Policy"}</a></p>
+              <p><a href="/termini-partner/">{it ? "Termini e condizioni per i partner" : "Partner terms and conditions"}</a></p>
             </div>
             <a className="top" href="#top" data-footer-top>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -239,6 +317,11 @@ export function SiteFooter() {
               </svg>
               {it ? "Torna su" : "Back to top"}
             </a>
+          </div>
+          <div className="legal-lines label">
+            <p>© 2026 Sardinia Discovery Travels</p>
+            <p>REVO Specialty Liability Travel Agencies N. OX00052607 | Allianz Enterprise RC N. 506336849</p>
+            <p>Sardinia Discovery Travels di Claudio Alias | P.IVA 03012880906 | Cod. Fisc. LSACLD95H16L093P | Bacino SUAP Tempio Pausania N. Protocollo 4894</p>
           </div>
         </footer>
         <div className="py-foot-gap" aria-hidden="true" />

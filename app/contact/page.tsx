@@ -8,7 +8,7 @@ import { ContactForm } from "./ContactForm";
 export const metadata: Metadata = pageMeta({
   title: "Contact | Sardinia Discovery Travels",
   description:
-    "Book an appointment or send a note to Sardinia Discovery Travels.",
+    "Contact Sardinia Discovery Travels in Tempio Pausania to plan boat tours, stays, transfers and day trips around your dates and group.",
   path: "/contact",
 });
 

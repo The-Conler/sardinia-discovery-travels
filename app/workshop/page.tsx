@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { WORKSHOP } from "../styled-experiences/workshop";
 
@@ -24,7 +23,6 @@ export default function WorkshopPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

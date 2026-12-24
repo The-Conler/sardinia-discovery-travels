@@ -1,0 +1,519 @@
+.pkd-phone { display: none; }
+
+@media (max-width: 768px) {
+  .pkd.pk-nsp-page { padding-left: 0; padding-right: 0; }
+  .pkd > .pkd-open,
+  .pkd > .pkd-band,
+  .pkd > .pkd-tabslot,
+  .pkd > .pkd-panel,
+  .pkd > .pkd-board,
+  .pkd-tabbar.is-stuck {
+    display: none !important;
+  }
+
+  .pkd-phone {
+    display: block;
+    background: #161412;
+    color: #f8f4ee;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pkd-phone-hero {
+    position: relative;
+    height: 500px;
+    overflow: hidden;
+    background: #1f1d1c;
+  }
+
+  .pkd-phone-hero > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .pkd-phone-hero > img[src*="sartiglia.webp"] { object-position: center 18%; }
+  .pkd-phone-hero > img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
+  .pkd-phone-hero > img[src*="seulo-cheese.webp"] { object-position: center; }
+  .pkd-phone-hero > img[src*="tempio-carnival.webp"] { object-position: center top; }
+  .pkd-phone-hero > img[src*="cabras-giganti.webp"] { object-position: center; }
+  .pkd-phone-hero > img[src*="tharros.webp"] { object-position: center; }
+  .pkd-phone-hero > img[src*="olbia-airport.webp"] { object-position: center; }
+
+  .pkd-phone-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(22, 20, 18, 0.18) 0%, rgba(22, 20, 18, 0.05) 34%, rgba(22, 20, 18, 0.55) 68%, #161412 100%);
+  }
+
+  .pkd-phone-hero .stock-label {
+    top: auto;
+    right: 14px;
+    bottom: 16px;
+    left: auto;
+    z-index: 2;
+  }
+
+  .pkd-phone-back {
+    position: absolute;
+    top: max(84px, calc(env(safe-area-inset-top, 0px) + 68px));
+    left: 16px;
+    z-index: 6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--hk, #11b6bb);
+    color: #f8f4ee;
+    line-height: 0;
+    text-decoration: none;
+  }
+
+  .pkd-phone-back svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    stroke: #f8f4ee;
+  }
+
+  .pkd-phone-copy {
+    position: absolute;
+    right: 16px;
+    bottom: 18px;
+    left: 16px;
+    z-index: 2;
+  }
+
+  .pkd-phone-copy > p:first-child {
+    margin: 0 0 8px;
+    color: #11b6bb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .pkd-phone-copy h1,
+  .pkd-phone-copy h2 {
+    margin: 0;
+    color: #f8f4ee;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .pkd-phone-intro {
+    margin: 10px 0 0;
+    color: rgba(248, 244, 238, 0.68);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .pkd-phone-intro > .acc-a {
+    grid-template-rows: 4.35em;
+  }
+
+  .pkd-phone-intro.is-open > .acc-a {
+    grid-template-rows: 1fr;
+  }
+
+  .pkd-phone-intro .acc-body,
+  .pkd-phone-intro.is-open .acc-body {
+    opacity: 1;
+    filter: none;
+  }
+
+  .pkd-phone-copy button {
+    margin-top: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #11b6bb;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .pkd-phone-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+    padding: 16px 14px 0;
+    list-style: none;
+  }
+
+  .pkd-phone-facts li {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    height: 100%;
+    padding: 14px 16px;
+    border: 1px solid rgba(248, 244, 238, 0.14);
+    border-radius: 16px;
+    background: #2a2827;
+  }
+
+  .pkd-phone-fact-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(248, 244, 238, 0.58);
+    font-size: 12px;
+  }
+
+  .pkd-phone-facts strong {
+    color: #f8f4ee;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .pkd-phone-actions {
+    display: flex;
+    gap: 10px;
+    padding: 14px 14px 0;
+  }
+
+  .pkd-phone-request {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    border-radius: 999px;
+    background: #f8f4ee;
+    color: #1f1d1c;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .pkd-phone-actions button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid rgba(248, 244, 238, 0.16);
+    border-radius: 50%;
+    background: #2a2827;
+    line-height: 0;
+  }
+
+  .pkd-phone-actions button svg {
+    display: block;
+    /* The cart handle sits on the left, so the glyph reads a little right and high. */
+    transform: translate(-1px, 0.5px);
+  }
+
+  .pkd-phone-actions button.is-on {
+    background: rgba(17, 182, 187, 0.18);
+  }
+
+  .pkd-phone-tabs {
+    position: relative;
+    z-index: 24;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 18px;
+    background: #161412;
+    border-bottom: 0;
+  }
+
+  .pkd-phone-tabs button {
+    min-height: 44px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: none;
+    color: rgba(248, 244, 238, 0.58);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .pkd-phone-tabs button.is-on {
+    border-bottom-color: #11b6bb;
+    color: #f8f4ee;
+    font-weight: 600;
+  }
+
+  .pkd-phone-journey {
+    margin: 22px 14px 0;
+    color: #f8f4ee;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .pkd-phone-days {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    overflow: visible;
+    margin: 18px 14px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pkd-phone-days li {
+    position: relative;
+    display: grid;
+    --tl-gap: 10px;
+    grid-template-columns: 4.8em 18px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    margin-bottom: var(--tl-gap);
+  }
+
+  .pkd-phone-daymark {
+    margin-top: 14px;
+    color: #11b6bb;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pkd-phone-daydot {
+    position: relative;
+    z-index: 1;
+    align-self: stretch;
+    width: 10px;
+    height: auto;
+    margin-top: 18px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .pkd-phone-daydot::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #11b6bb;
+    box-shadow: 0 0 0 4px rgba(17, 182, 187, 0.28), 0 0 12px rgba(17, 182, 187, 0.55);
+  }
+
+  .pkd-phone-days li:not(:last-child) .pkd-phone-daydot::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 5px;
+    bottom: calc(-1 * var(--tl-gap) - 23px);
+    width: 1.5px;
+    background: #11b6bb;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .pkd-phone-day {
+    border: 1px solid rgba(248, 244, 238, 0.14);
+    border-radius: 18px;
+    background: #2a2827;
+  }
+
+  .pkd-phone-days button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    padding: 14px 14px 16px 16px;
+    border: 0;
+    border-radius: 18px 18px 0 0;
+    background: transparent;
+    color: #f8f4ee;
+    text-align: left;
+  }
+
+  .pkd-phone-days button span {
+    grid-column: 1;
+    color: #11b6bb;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .pkd-phone-days button strong {
+    grid-column: 1;
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  .pkd-phone-days button i {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-style: normal;
+  }
+
+  .pkd-phone-days .acc-body {
+    padding: 0 14px 14px 16px;
+  }
+
+  .pkd-phone-days p {
+    margin: 8px 0 0;
+    color: rgba(248, 244, 238, 0.68);
+    font-size: 15px;
+    line-height: 1.5;
+    white-space: pre-line;
+  }
+
+  .pkd-phone-days figure {
+    position: relative;
+    margin: 12px 0 0;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+
+  .pkd-phone-days img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .pkd-phone-days img[src*="sartiglia.webp"] { object-position: center 18%; }
+  .pkd-phone-days img[src*="carnevale-barbaricino.webp"] { object-position: center 30%; }
+  .pkd-phone-days img[src*="seulo-cheese.webp"] { object-position: center; }
+  .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center top; object-fit: contain; background: #d9d6d1; aspect-ratio: 646 / 984; }
+  .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
+  .pkd-phone-days img[src*="tharros.webp"] { object-position: center; }
+  .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; object-fit: contain; background: #071018; aspect-ratio: 742 / 310; }
+  .pkd-phone-days img[src*="olbia-arrival.webp"] { object-position: center; }
+
+  .pkd-phone-lists {
+    margin: 16px 14px;
+  }
+
+  .pkd-phone-info {
+    margin: 16px 14px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid rgba(248, 244, 238, 0.1);
+    border-radius: 16px;
+    background: #2a2827;
+    list-style: none;
+  }
+
+  .pkd-phone-lists section {
+    padding: 8px 14px 14px;
+    border: 1px solid rgba(248, 244, 238, 0.14);
+    border-radius: 18px;
+    background: #2a2827;
+  }
+
+  .pkd-phone-lists section + section { margin-top: 12px; }
+
+  .pkd-phone-lists h2 {
+    margin: 10px 0 4px;
+    font-size: 16px;
+  }
+
+  .pkd-phone-lists ul { margin: 0; padding: 0; list-style: none; }
+
+  .pkd-phone-lists li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 0;
+    color: rgba(248, 244, 238, 0.86);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .pkd-phone-lists li:last-child { border-bottom: 0; }
+
+  .pkd-phone-info li {
+    display: grid;
+    grid-template-columns: 24px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    margin: 0;
+    padding: 16px 18px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    border-bottom: 0;
+  }
+
+  .pkd-phone-info li:last-child { border-bottom: 0; }
+
+  .pkd-phone-info svg { justify-self: center; }
+
+  .pkd-phone-info small {
+    display: block;
+    color: rgba(248, 244, 238, 0.58);
+    font-size: 12px;
+  }
+
+  .pkd-phone-info strong {
+    display: block;
+    margin-top: 2px;
+    color: #f8f4ee;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .pkd-phone-bar {
+    position: fixed;
+    right: 14px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    left: 14px;
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0 auto;
+    padding: 8px 8px 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(9, 4, 3, 0.78);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(14px);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .pkd-phone-bar.is-away {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  .pkd-phone-bar b {
+    min-width: 0;
+    overflow: hidden;
+    color: #f8f4ee;
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .pkd-phone-bar a {
+    flex: none;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: #f8f4ee;
+    color: #1f1d1c;
+    font-size: 14px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+}

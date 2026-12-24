@@ -11,6 +11,7 @@
 .or-page .or-open .ht-hero-media { z-index: 0; border-radius: 0 0 28px 28px; }
 .or-page .or-open .ht-hero-shade { background: linear-gradient(180deg, rgba(7, 18, 28, 0.28), transparent 22%, rgba(7, 18, 28, 0.12)); }
 .or-page .or-open + .ht-section { padding-top: 88px; }
+.or-page .or-open .boat-book { z-index: 3; }
 .or-page .boat-book-field svg { width: 22px; height: 22px; }
 
 /* Tour type chips under the tours title */
@@ -18,14 +19,29 @@
 
 /* Photo credits */
 .or-credits { padding: 0 0 calc(56 * var(--hu)); color: var(--ht-muted); font-size: calc(13 * var(--hu)); }
-.or-credits summary { cursor: pointer; width: max-content; color: var(--ht-muted); }
-.or-credits summary:hover { color: var(--ht-cream); }
+.or-credits .acc-q { cursor: pointer; width: max-content; color: var(--ht-muted); }
+.or-credits .acc-q:hover { color: var(--ht-cream); }
 .or-credits ul { margin: calc(12 * var(--hu)) 0 0; padding: 0; list-style: none; display: grid; gap: calc(6 * var(--hu)); }
 .or-credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .or-credits a:hover { color: var(--ht-cream); }
 
 @media (max-width: 640px) {
   .or-credits { font-size: 13px; padding-bottom: 40px; }
+}
+@media (max-width: 700px) {
+  .or-page .ht-hero.or-open { flex-direction: column; min-height: 0; height: auto; }
+  .or-page .or-open .ht-hero-media { position: relative; inset: auto; width: 100%; height: 38dvh; min-height: 220px; }
+  .or-page .or-open .boat-book {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    width: calc(100% - 28px);
+    margin: -28px 14px 12px;
+    padding: 8px 58px 8px 8px;
+  }
+  .or-page .or-open + .ht-section { padding-top: 28px; }
 }
 
 /* Header pinned to the very top as a full-width bar, the same as on the
@@ -37,66 +53,41 @@
 }
 @media (max-width: 860px) {
   body:has(.or-page) .travel-header { top: 0; width: 100%; transform: translate(-50%, 0); }
-  body:has(.or-page) .travel-header.is-scrolled .nav-pill { border: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); border-radius: 0; background: rgba(22, 20, 19, 0.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  body:has(.or-page) .travel-header.is-scrolled .nav-pill { border: 0; border-bottom: 0; border-radius: 0; background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
-/* ---------- Quad cards, in the boat-catalogue card design ---------- */
-.or-btrack { align-items: stretch; }
-.or-bcard {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  scroll-snap-align: start;
-  border: 1px solid #494643;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #292724;
-  color: #f5f2eb;
-  font-size: 16px;
-  line-height: 1.5;
-}
+/* ---------- Quad cards, full-width vertical grid ---------- */
 .or-bcard * { box-sizing: border-box; }
-.or-bcard-open { position: absolute; inset: 0; z-index: 1; }
-.or-bcard-photo { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.or-bcard-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
-.or-bcard:hover .or-bcard-photo img { transform: scale(1.035); }
-.or-bcard-content { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
-.or-bcard-top, .or-bcard-meta, .or-bcard-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.or-bcard-badge { display: flex; align-items: center; gap: 6px; border-radius: 30px; background: #2d5356; color: #cce4e5; padding: 6px 12px; font-size: 13px; }
-.or-bcard svg { width: 18px !important; height: 18px !important; }
-.or-bcard-badge svg { width: 16px !important; height: 16px !important; }
-.or-bcard-heart { position: relative; z-index: 2; background: none; border: 0; padding: 2px; display: grid; place-items: center; color: inherit; cursor: pointer; }
-.or-bcard-heart.is-on { color: #a4c9c8; }
-.or-bcard-heart.is-on svg { fill: #2c7882; }
-.or-bcard h3 { font-size: clamp(20px, 1.35vw, 25px); line-height: 1.18; letter-spacing: -.035em; margin: 0 0 6px; font-weight: 650; color: #f5f2eb; }
-.or-bcard-desc { margin: 0; color: #b7b3ac; font-size: 15px; line-height: 1.5; min-height: 45px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.or-bcard-meta { background: #34312e; padding: 12px; border-radius: 9px; font-size: 14px; }
-.or-bcard-meta span, .or-bcard-level { display: flex; align-items: center; gap: 8px; }
-.or-bcard-meta svg, .or-bcard-level svg { color: #a4c9c8; flex: none; }
-.or-bcard-footer { position: relative; z-index: 2; margin-top: auto; border-top: 1px solid #494643; padding-top: 16px; }
-.or-bcard-level small { display: block; color: #b7b3ac; font-size: 13px; }
-.or-bcard-level strong { font-size: 15px; font-weight: 550; }
-.or-bcard-go { position: relative; z-index: 2; background: #2c7882; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; flex: none; color: inherit; text-decoration: none; }
-.or-bcard-go:hover { background: #3b9099; }
-.or-bcard-go svg { width: 18px; height: 18px; }
-.ht-track.is-dragging .or-bcard { pointer-events: none; }
-.or-bgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: 16px; }
-.ort-rest { padding-bottom: 120px; }
+.or-page .ht-section.or-tours { padding-left: var(--ht-gutter); padding-right: var(--ht-gutter); }
+.or-page .or-tours > .ht-inner {
+  max-width: none;
+  padding-inline: 0;
+}
+.or-tour-grid,
+.or-bgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  width: 100%;
+}
+.or-page .or-tour-grid { margin-top: calc(28 * var(--hu)); }
+.ort-rest {
+  padding: 48px clamp(20px, 3vw, 40px) 120px;
+  background: #121313;
+}
+.ort-rest .ht-inner { max-width: none; padding: 0; }
 #ask { scroll-margin-top: 120px; }
-@media (max-width: 640px) {
-  .or-bgrid { grid-template-columns: 1fr; }
-  .or-bcard-content { padding: 20px; }
+@media (min-width: 768px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
-  .or-page .or-btrack, .or-tour .or-bgrid {
-    zoom: calc(1 / var(--site-zoom));
-    width: 100%;
-  }
-  .or-page .or-btrack { grid-auto-columns: 340px; gap: 16px; }
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ort-rest { zoom: calc(1 / var(--site-zoom)); }
+}
+@media (min-width: 1280px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .or-bcard-photo img { transition: none; }
 }
 
 /* ---------- Tour cards (shared by the carousel and the tour pages) ---------- */
@@ -231,7 +222,7 @@
 .ort-hero-media { position: absolute; inset: 0; z-index: -1; }
 .ort-hero-img { width: 100%; height: 100%; object-fit: cover; }
 .ort-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 16, 14, 0.55) 0%, rgba(18, 16, 14, 0.1) 30%, rgba(18, 16, 14, 0.45) 60%, rgba(18, 16, 14, 0.94) 100%), linear-gradient(90deg, rgba(18, 16, 14, 0.5) 0%, rgba(18, 16, 14, 0) 60%); }
-.ort-hero-inner { width: 100%; max-width: calc(1280 * var(--hu)); margin: 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--hu)); }
+.ort-hero-inner { width: 100%; max-width: none; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: calc(16 * var(--hu)); }
 .ort-back { display: inline-flex; align-items: center; gap: calc(8 * var(--hu)); margin-bottom: calc(8 * var(--hu)); color: rgba(248, 244, 238, 0.85); font-size: calc(15 * var(--hu)); text-decoration: none; }
 .ort-back:hover { color: #fff; }
 .ort-type { font-size: calc(17 * var(--hu)); }

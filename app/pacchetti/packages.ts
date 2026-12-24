@@ -130,7 +130,7 @@ export const PACKAGES: SamplePackage[] = [
     images: [
       "/off-road/hero-supramonte-track.webp",
       "/off-road/area-supramonte.webp",
-      "/cinematic-hero/photos/coastal-hike.png",
+      "/cinematic-hero/photos/coastal-hike.webp",
       "/about/perda-e-liana.webp",
     ],
     dates: [
@@ -173,7 +173,7 @@ export const PACKAGES: SamplePackage[] = [
     images: [
       "/destinations/north/ns-wine.webp",
       "/destinations/north/ns-cooking.webp",
-      "/explore/food-expierences.png",
+      "/explore/food-expierences.webp",
       "/about/tile-food-lovers.webp",
     ],
     dates: [
@@ -212,7 +212,7 @@ export const PACKAGES: SamplePackage[] = [
     nights: 5,
     priceFrom: 1480,
     images: [
-      "/destinations/interlands.png",
+      "/destinations/interlands.webp",
       "/about/tile-culture-traditions.webp",
       "/destinations/north/nd-castelsardo.webp",
       "/about/gruppo-folk.webp",
@@ -257,11 +257,16 @@ export const PACKAGES: SamplePackage[] = [
     zone: null,
     days: 8,
     nights: 7,
-    priceFrom: null,
-    // Mamuthones and an Issohadore, Mamoiada. Photo by alice.grussu,
-    // Wikimedia Commons, CC BY-SA 4.0. Resized copy stays under that licence.
-    // https://commons.wikimedia.org/wiki/File:Mamuthones_e_Issohadores.webp
-    images: ["/pacchetti/carnevale-mamoiada.webp"],
+    priceFrom: 1190,
+    images: [
+      "/pacchetti/carnevale-barbaricino.webp",
+      "/pacchetti/sartiglia.webp",
+      "/pacchetti/seulo-cheese.webp",
+      "/pacchetti/tempio-carnival.webp",
+      "/pacchetti/cabras-giganti.webp",
+      "/pacchetti/tharros.webp",
+      "/pacchetti/olbia-airport.webp",
+    ],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
     ],
@@ -581,6 +586,165 @@ export const PACKAGES: SamplePackage[] = [
       excluded: [],
     },
   },
+  {
+    example: false,
+    slug: "coastal-explorer-west-coast-cycling",
+    theme: "mare",
+    zone: "ovest",
+    days: 9,
+    nights: 8,
+    priceFrom: null,
+    images: [
+      "/images/stock/experiences/alghero.webp",
+      "/images/stock/experiences/bosa.webp",
+      "/images/stock/experiences/porto-flavia.webp",
+      "/images/stock/packages/sardinia-hiking.webp",
+    ],
+    dates: [],
+    it: {
+      title: "Coastal Explorer: ciclismo sulla costa ovest",
+      intro: "Nove giorni da Alghero a Chia, con sette tappe in bicicletta lungo la costa ovest. Si pedala su strade costiere asfaltate, per 351 km e 3.756 m di dislivello, in un piccolo gruppo privato di 6–7 ciclisti. Il viaggio è curato e guidato dalle guide ciclistiche e ambientali certificate di Sardinia Discovery Travels.",
+      notes: [
+        "9 giorni / 8 notti, 7 giorni in sella",
+        "Gruppo privato di 6–7 ciclisti",
+        "351 km e 3.756 m di dislivello",
+        "Strade costiere asfaltate, adatte a e-bike ibride e trekking",
+      ],
+      days: [
+        { title: "Giorno 1 – Arrivo a Cagliari e trasferimento ad Alghero", text: "Incontro con le guide all’aeroporto di Cagliari Elmas e trasferimento privato ad Alghero. Check-in in un hotel sul mare, regolazione della bicicletta, briefing di sicurezza e passeggiata al tramonto sui bastioni catalani. Degustazione in cantina facoltativa nel tardo pomeriggio, secondo l’orario del volo.\nPernottamento in hotel 4 stelle ad Alghero." },
+        { title: "Giorno 2 – Alghero–Bosa", text: "Distanza: 42 km. Dislivello: 660 m.\nSi pedala sulla SP105, tra falesie vulcaniche e mare, con vista su Capo Caccia, poi si scende nella valle del Temo fino a Bosa. Picnic leggero verso il km 24 a Torre Argentina e Capo Marrargiu, con formaggi sardi, pane carasau e frutta. All’arrivo, pausa sulla spiaggia di Bosa Marina. Degustazione facoltativa di Malvasia di Bosa.\nPernottamento in hotel 3 stelle a Bosa." },
+        { title: "Giorno 3 – Bosa–Putzu Idu", text: "Distanza: 59 km. Dislivello: 580 m.\nSalita dolce nell’entroterra tra gli ulivi della Planargia verso Cuglieri, poi ritorno al mare passando l’arco di calcare di S’Archittu fino alla riva di Putzu Idu. Pausa caffè a Cuglieri e pranzo sul mare a S’Archittu.\nPernottamento in hotel 3 stelle direttamente sulla spiaggia di Putzu Idu, di fronte all’isola di Mal di Ventre." },
+        { title: "Giorno 4 – Putzu Idu–Torre dei Corsari", text: "Distanza: 63 km. Dislivello: 136 m.\nLa tappa più pianeggiante passa le lagune dei fenicotteri, le rovine fenicie di Tharros, le spiagge di quarzo di Is Arutas e la piana di Oristano, fino alle dune della Costa Verde. Caffè a Torre Grande e pranzo di pesce a Marceddì.\nPernottamento in hotel 3 stelle a Torre dei Corsari." },
+        { title: "Giorno 5 – Torre dei Corsari–Fluminimaggiore", text: "Distanza: 45 km. Dislivello: 780 m.\nSi entra nella Costa Verde accanto alle dune di Piscinas, con tempo per la spiaggia. Nel pomeriggio una sterrata di circa 5 km attraversa la valle mineraria di Ingurtosu, poi la strada torna asfaltata fino a un agriturismo di montagna. Pranzo leggero e bagno a Piscinas.\nPernottamento in agriturismo, con cena sarda disponibile in loco." },
+        { title: "Giorno 6 – Fluminimaggiore–Carloforte", text: "Distanza: 50 km. Dislivello: 690 m.\nDiscesa verso Buggerru e strada a picco sul mare, davanti al Pan di Zucchero e alle miniere di Nebida. Traghetto da Portovesme all’isola di San Pietro. Arrivo a Carloforte, tra case sul porto, vicoli e la tradizione del tonno.\nPernottamento in hotel 4 stelle a Carloforte." },
+        { title: "Giorno 7 – Carloforte–Porto Pino", text: "Distanza: 52 km. Dislivello: 360 m.\nTraghetto del mattino da Carloforte a Calasetta, sull’isola di Sant’Antioco. Si segue la costa nord, si attraversa l’istmo e le saline dei fenicotteri, poi la campagna del Sulcis e i vigneti di Carignano fino alle dune e alla pineta di Porto Pino. Degustazione facoltativa di Carignano. Pranzo a Tratalias.\nPernottamento in suite e ville a Porto Pino." },
+        { title: "Giorno 8 – Porto Pino–Chia", text: "Distanza: 40 km. Dislivello: 550 m.\nUltima tappa sulla SP71 della Costa del Sud, tra torri spagnole, cale turchesi e promontori di granito, fino a Tuerredda e Chia. Pranzo in spiaggia a Tuerredda e brindisi all’arrivo a Chia.\nPernottamento in hotel 4 stelle a Chia, vicino alla spiaggia di Su Giudeu." },
+        { title: "Giorno 9 – Trasferimento a Cagliari e partenza", text: "Colazione in hotel, carico delle biciclette e trasferimento privato in van all’aeroporto di Cagliari Elmas, circa 50 minuti, per il volo di ritorno." },
+      ],
+      included: [
+        "Due guide ciclistiche certificate, con primo soccorso outdoor, per 9 giorni",
+        "Van di supporto privato e carrello per le biciclette, con trasferimento bagagli e assistenza meccanica",
+        "Trasferimenti di gruppo da e per l’aeroporto di Cagliari",
+        "Biglietti del traghetto tra Portovesme, Carloforte e Calasetta",
+      ],
+      excluded: [
+        "Voli",
+        "Pernottamenti e pasti, confermati nel preventivo su misura",
+        "Noleggio bicicletta, se richiesto, confermato nel preventivo",
+        "Degustazioni e attività facoltative",
+      ],
+    },
+    en: {
+      title: "Coastal Explorer: West Coast cycling holiday",
+      intro: "Nine days from Alghero to Chia, with seven riding days along the west coast. The route follows paved coastal roads for 351 km and 3,756 m of climbing, in a small private group of 6–7 riders. The journey is curated and guided by Sardinia Discovery Travels’ local certified cycling and environmental guides.",
+      notes: [
+        "9 days / 8 nights, 7 riding days",
+        "Private group of 6–7 riders",
+        "351 km and 3,756 m of elevation gain",
+        "Paved coastal roads, suited to E-hybrid and trekking bikes",
+      ],
+      days: [
+        { title: "Day 1 – Arrival in Cagliari and transfer to Alghero", text: "Meet the guides at Cagliari Elmas Airport and take a private transfer to Alghero. Check in at a seaside hotel, then bike fitting, a safety briefing, and a sunset walk on the Catalan ramparts. An optional winery tasting is possible in the late afternoon, depending on the flight.\nOvernight in a 4-star hotel in Alghero." },
+        { title: "Day 2 – Alghero to Bosa", text: "Distance: 42 km. Elevation gain: 660 m.\nRide the SP105 coastal road between volcanic cliffs and the sea, with views of Capo Caccia, then descend the Temo valley into Bosa. A light picnic around km 24 at Torre Argentina and Capo Marrargiu, with Sardinian cheeses, pane carasau, and fruit. On arrival, time on Bosa Marina beach. Optional Malvasia di Bosa tasting.\nOvernight in a 3-star hotel in Bosa." },
+        { title: "Day 3 – Bosa to Putzu Idu", text: "Distance: 59 km. Elevation gain: 580 m.\nClimb gently inland through the olive groves of Planargia toward Cuglieri, then return to the sea past the limestone arch of S’Archittu and on to the shore at Putzu Idu. Coffee in Cuglieri and a waterfront lunch in S’Archittu.\nOvernight in a 3-star beachfront hotel at Putzu Idu, facing Mal di Ventre island." },
+        { title: "Day 4 – Putzu Idu to Torre dei Corsari", text: "Distance: 63 km. Elevation gain: 136 m.\nThe flattest stage passes flamingo lagoons, the Phoenician ruins of Tharros, the quartz beaches of Is Arutas, and the Oristano plain, then reaches the dunes of the Costa Verde. Coffee in Torre Grande and a seafood lunch in Marceddì.\nOvernight in a 3-star hotel in Torre dei Corsari." },
+        { title: "Day 5 – Torre dei Corsari to Fluminimaggiore", text: "Distance: 45 km. Elevation gain: 780 m.\nRide into the Costa Verde beside the Piscinas dunes, with time on the beach. In the afternoon a dirt road of about 5 km crosses the mining valley of Ingurtosu, then paved roads climb to a mountain farmstead. A light lunch and a swim at Piscinas.\nOvernight at a farm stay, with a Sardinian dinner available on site." },
+        { title: "Day 6 – Fluminimaggiore to Carloforte", text: "Distance: 50 km. Elevation gain: 690 m.\nDescend toward Buggerru and ride the cliff road past the Pan di Zucchero sea stack and the mines of Nebida. Ferry from Portovesme to San Pietro island, then into Carloforte, with its harbour houses, lanes, and bluefin tuna tradition.\nOvernight in a 4-star hotel in Carloforte." },
+        { title: "Day 7 – Carloforte to Porto Pino", text: "Distance: 52 km. Elevation gain: 360 m.\nMorning ferry from Carloforte to Calasetta on Sant’Antioco. Follow the north coast, cross the causeway past the flamingo salt flats, then ride the Sulcis countryside and Carignano vineyards to the dunes and pine forest of Porto Pino. Optional Carignano tasting. Lunch in Tratalias.\nOvernight in suites and villas at Porto Pino." },
+        { title: "Day 8 – Porto Pino to Chia", text: "Distance: 40 km. Elevation gain: 550 m.\nA final stage on the SP71 Costa del Sud, past Spanish watchtowers, turquoise coves, and granite headlands to Tuerredda and Chia. Beach lunch at Tuerredda and a toast on arrival in Chia.\nOvernight in a 4-star hotel in Chia, near Su Giudeu beach." },
+        { title: "Day 9 – Transfer to Cagliari and departure", text: "Breakfast at the hotel, bike loading, and a private van transfer to Cagliari Elmas Airport, about 50 minutes, for the flight home." },
+      ],
+      included: [
+        "Two certified cycling guides, with outdoor first aid, for 9 days",
+        "Private support van and bike trailer, with luggage transfers and mechanical help",
+        "Group transfers to and from Cagliari airport",
+        "Ferry tickets between Portovesme, Carloforte, and Calasetta",
+      ],
+      excluded: [
+        "Flights",
+        "Accommodation and meals, confirmed in the tailored quote",
+        "Bike hire, if requested, confirmed in the quote",
+        "Optional tastings and extra activities",
+      ],
+    },
+  },
+  {
+    example: false,
+    slug: "living-better-blue-zone",
+    theme: "natura",
+    zone: "interno",
+    days: 8,
+    nights: 7,
+    priceFrom: null,
+    images: [
+      "/images/stock/experiences/barbagia.webp",
+      "/images/stock/experiences/trekking.webp",
+      "/images/stock/experiences/shepherd.webp",
+      "/images/stock/experiences/cooking.webp",
+      "/images/stock/experiences/cheese.webp",
+    ],
+    dates: [],
+    it: {
+      title: "Vivere meglio: 8 giorni nel cuore della Blue Zone",
+      intro: "Otto giorni tra Ogliastra e Barbagia, con base prima a Villagrande Strisaili e poi ad Aritzo. Camminate facili, incontri con pastori e anziani, pane, culurgiones e un ricercatore sulla longevità, insieme a una guida escursionistica e ambientale locale. Arrivo e partenza dall’aeroporto di Cagliari Elmas, con minibus privato.",
+      notes: [
+        "8 giorni / 7 notti",
+        "Trasferimenti privati in minibus da e per Cagliari Elmas",
+        "Guida locale e ricercatore sulla longevità",
+      ],
+      days: [
+        { title: "Giorno 1 – Arrivo e boschi di Villagrande", text: "Accoglienza all’aeroporto di Cagliari Elmas e trasferimento privato in Alta Ogliastra, circa 2 ore. Check-in in un hotel 4 stelle con spa, immerso nella foresta di Santa Barbara a Villagrande Strisaili. In serata aperitivo di benvenuto e briefing del ricercatore sui quattro pilastri della Blue Zone, poi cena tradizionale in hotel." },
+        { title: "Giorno 2 – Sentieri di Santa Barbara e civiltà nuragica", text: "Camminata facile ad anello nei boschi intorno all’hotel, sui sentieri pianeggianti del parco di Santa Barbara, circa 5–6 km e 120 m di dislivello. Nel pomeriggio trasferimento breve, circa 20 minuti, per la visita guidata al complesso nuragico di S’Arcu ’e Is Forros. Cena in hotel e conversazione con il ricercatore." },
+        { title: "Giorno 3 – Contadini, pastori e culurgiones", text: "Al mattino trasferimento in campagna per incontrare piccoli agricoltori e pastori, visitare un orto e un allevamento, e vedere come si fanno i formaggi di pecora. Nel pomeriggio cooking class in hotel per preparare i culurgiones ogliastrini con gli ingredienti raccolti al mattino." },
+        { title: "Giorno 4 – Pane pistoccu, assaggi e ritmo lento", text: "Laboratorio di panificazione nei forni antichi dell’hotel, per impastare e cuocere il pane pistoccu, con il ricercatore sul ruolo della fermentazione. Pomeriggio libero nel bosco o in spa. Nel tardo pomeriggio degustazione di prosciutto di Villagrande, formaggi, miele e Cannonau, con un intervento su convivialità e riposo." },
+        { title: "Giorno 5 – Bosco Seleni e arrivo in Barbagia", text: "Check-out e trasferimento a Lanusei, circa 25 minuti. Camminata facile di circa 2 km sull’Anello Andala Segura nel parco archeologico di Bosco Seleni, tra lecci, tombe dei giganti e nuraghi, con vista sulla costa ogliastrina. Poi trasferimento panoramico ad Aritzo, circa 1 ora e 30 minuti, e check-in in un hotel 4 stelle di montagna con centro benessere. Cena barbaricina in hotel." },
+        { title: "Giorno 6 – Su Texile e le voci degli anziani di Aritzo", text: "Trasferimento breve al sentiero del monumento naturale di Su Texile: circa 1,5 km a tratta e 100 m di dislivello, tra castagni e noccioli, fino alla base della roccia calcarea. Nel pomeriggio passeggiata nel centro di Aritzo, museo etnografico e neviere, poi un dialogo con gli anziani del paese, moderato dal ricercatore e dalla guida." },
+        { title: "Giorno 7 – Seulo, vita pastorale e laboratorio finale", text: "Trasferimento a Seulo, circa 35 minuti. Camminata facile lungo un tratto pianeggiante dell’alto Flumendosa, tra sorgenti e flora di fiume, su sentieri comodi. Pranzo conviviale in un ovile o agriturismo della campagna di Seulo, con dimostrazione casearia. Rientro ad Aritzo per il laboratorio finale con il ricercatore, un piano personale da portare a casa, e cena di saluto." },
+        { title: "Giorno 8 – Colazione lenta e partenza", text: "Colazione in hotel e trasferimento privato in minibus all’aeroporto di Cagliari Elmas, circa 1 ora e 45 minuti." },
+      ],
+      included: [
+        "7 notti: 4 in un hotel 4 stelle con spa nella foresta di Villagrande Strisaili, 3 in un hotel 4 stelle di montagna con centro benessere ad Aritzo",
+        "Minibus privato per tutta la durata del viaggio",
+        "Guida escursionistica e ambientale locale, con un ricercatore sulla longevità",
+        "Le camminate, le visite e i laboratori indicati nel programma",
+      ],
+      excluded: [
+        "Voli",
+        "Pasti non indicati nel programma",
+        "Attività extra su richiesta",
+      ],
+    },
+    en: {
+      title: "Living Better: 8 days in the Sardinian Blue Zone",
+      intro: "Eight days between Ogliastra and Barbagia, based first in Villagrande Strisaili and then in Aritzo. Easy walks, meetings with shepherds and village elders, bread, culurgiones, and a longevity researcher, alongside a local hiking and environmental guide. Arrival and departure at Cagliari Elmas Airport, with a private minibus.",
+      notes: [
+        "8 days / 7 nights",
+        "Private minibus transfers to and from Cagliari Elmas",
+        "Local guide and longevity researcher",
+      ],
+      days: [
+        { title: "Day 1 – Arrival and the forests of Villagrande", text: "Meet the group at Cagliari Elmas Airport and transfer privately to Alta Ogliastra, about 2 hours. Check in at a 4-star forest hotel with a spa, in the Santa Barbara forest of Villagrande Strisaili. In the evening, a welcome aperitif and a briefing by the researcher on the four pillars of the Blue Zone, then a traditional dinner at the hotel." },
+        { title: "Day 2 – Santa Barbara trails and Nuragic civilisation", text: "An easy loop walk in the woods around the hotel, on the flat forest tracks of Santa Barbara park, about 5–6 km and 120 m of climbing. In the afternoon, a short transfer of about 20 minutes for a guided visit to the Nuragic complex of S’Arcu ’e Is Forros. Dinner at the hotel and a conversation with the researcher." },
+        { title: "Day 3 – Farmers, shepherds, and culurgiones", text: "In the morning, a short transfer into the countryside to meet small farmers and shepherds, visit a vegetable garden and a pastoral farm, and see how sheep’s cheese is made. In the afternoon, a cooking class at the hotel to make Ogliastra culurgiones with the morning’s ingredients." },
+        { title: "Day 4 – Pistoccu bread, tastings, and a slow pace", text: "A bread workshop in the hotel’s old ovens, kneading and baking pane pistoccu, with the researcher on fermentation. Free time in the forest or the spa. In the late afternoon, a tasting of Villagrande ham, cheeses, honey, and Cannonau, with a talk on conviviality and rest." },
+        { title: "Day 5 – Bosco Seleni and arrival in Barbagia", text: "Check out and transfer to Lanusei, about 25 minutes. An easy walk of about 2 km on the Andala Segura loop in Bosco Seleni archaeological park, among holm oaks, Giants’ Tombs, and nuraghi, with views of the Ogliastra coast. Then a scenic transfer to Aritzo, about 1 hour 30 minutes, and check-in at a 4-star mountain hotel with a wellness centre. Traditional Barbagia dinner at the hotel." },
+        { title: "Day 6 – Su Texile and the elders of Aritzo", text: "A short transfer to the Su Texile natural monument: about 1.5 km each way and 100 m of climbing, through chestnut and hazel woods to the limestone rock. In the afternoon, a walk in Aritzo, the ethnographic museum and the old snow houses, then a conversation with village elders, moderated by the researcher and the guide." },
+        { title: "Day 7 – Seulo, pastoral life, and the closing workshop", text: "Transfer to Seulo, about 35 minutes. An easy walk on a flat stretch of the upper Flumendosa, among springs and river plants, on comfortable paths. A shared lunch at a shepherd’s farm in the Seulo countryside, with a cheesemaking demonstration. Return to Aritzo for the final workshop with the researcher, a personal plan to take home, and a farewell dinner." },
+        { title: "Day 8 – Slow breakfast and departure", text: "Breakfast at the hotel and a private minibus transfer to Cagliari Elmas Airport, about 1 hour 45 minutes." },
+      ],
+      included: [
+        "7 nights: 4 in a 4-star forest hotel with spa in Villagrande Strisaili, 3 in a 4-star mountain hotel with wellness centre in Aritzo",
+        "Private minibus throughout the trip",
+        "A local hiking and environmental guide, with a longevity researcher",
+        "The walks, visits, and workshops named in the programme",
+      ],
+      excluded: [
+        "Flights",
+        "Meals not named in the programme",
+        "Extra activities on request",
+      ],
+    },
+  },
 ];
 
 /** Crop shared by the home hero and the package opening, so the photo does not jump. */
@@ -589,8 +753,36 @@ export const HERO_FOCUS: Record<string, string> = {
   "esempio-supramonte": "center 40%",
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
-  "pacchetto-carnevale": "center 42%",
+  "pacchetto-carnevale": "center 30%",
 };
+
+/** Crop for the Carnival Package photos Valentina supplied. */
+export function carnivalPhotoFocus(src: string | null | undefined): string | undefined {
+  if (!src) return undefined;
+  if (src.includes("sartiglia.webp")) return "center 18%";
+  if (src.includes("carnevale-barbaricino.webp")) return "center 30%";
+  if (src.includes("seulo-cheese.webp")) return "center";
+  if (src.includes("tempio-carnival.webp")) return "center top";
+  if (src.includes("cabras-giganti.webp")) return "center";
+  if (src.includes("tharros.webp")) return "center";
+  if (src.includes("olbia-airport.webp")) return "center";
+  if (src.includes("olbia-arrival.webp")) return "center";
+  return undefined;
+}
+
+/** Itinerary photo for a Carnival Package day, when Valentina supplied one. */
+export function carnivalDayPhoto(slug: string, day: { title: string; text: string }): string | null {
+  if (/Tharros/i.test(day.title) || /Tharros/i.test(day.text)) return "/pacchetti/tharros.webp";
+  if (slug !== "pacchetto-carnevale") return null;
+  if (/Sartiglia/i.test(day.title)) return "/pacchetti/sartiglia.webp";
+  if (/Barbaricino/i.test(day.title)) return "/pacchetti/carnevale-barbaricino.webp";
+  if (/Seulo/i.test(day.title) || /Seulo/i.test(day.text)) return "/pacchetti/seulo-cheese.webp";
+  if (/Tempio/i.test(day.title)) return "/pacchetti/tempio-carnival.webp";
+  if (/Cabras/i.test(day.text) || /Mont['’]e Prama/i.test(day.text) || /Giganti|Giants/i.test(day.text)) return "/pacchetti/cabras-giganti.webp";
+  if (/^10 febbraio$|^10 February$/i.test(day.title) || /volo di rientro|flight home/i.test(day.text)) return "/pacchetti/olbia-airport.webp";
+  if (/^3 febbraio$|^3 February$/i.test(day.title) || /aeroporto di Olbia|Olbia airport/i.test(day.text)) return "/pacchetti/olbia-arrival.webp";
+  return null;
+}
 
 export function packageBySlug(slug: string) {
   return PACKAGES.find((p) => p.slug === slug);
