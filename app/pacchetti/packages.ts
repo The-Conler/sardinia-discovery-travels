@@ -766,6 +766,7 @@ export function carnivalPhotoFocus(src: string | null | undefined): string | und
   if (src.includes("cabras-giganti.webp")) return "center";
   if (src.includes("tharros.webp")) return "center";
   if (src.includes("olbia-airport.webp")) return "center";
+  if (src.includes("olbia-arrival.webp")) return "center";
   return undefined;
 }
 
@@ -779,6 +780,7 @@ export function carnivalDayPhoto(slug: string, day: { title: string; text: strin
   if (/Tempio/i.test(day.title)) return "/pacchetti/tempio-carnival.webp";
   if (/Cabras/i.test(day.text) || /Mont['’]e Prama/i.test(day.text) || /Giganti|Giants/i.test(day.text)) return "/pacchetti/cabras-giganti.webp";
   if (/^10 febbraio$|^10 February$/i.test(day.title) || /volo di rientro|flight home/i.test(day.text)) return "/pacchetti/olbia-airport.webp";
+  if (/^3 febbraio$|^3 February$/i.test(day.title) || /aeroporto di Olbia|Olbia airport/i.test(day.text)) return "/pacchetti/olbia-arrival.webp";
   return null;
 }
 

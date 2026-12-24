@@ -6210,10 +6210,10 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 @media (max-width: 767px) {
   .floating-actions,
   .floating-actions.is-phone {
-    top: auto;
+    top: 50%;
     right: 0;
-    bottom: calc(86px + env(safe-area-inset-bottom, 0px));
-    transform: none;
+    bottom: auto;
+    transform: translateY(-50%);
     gap: 2px;
     padding: 8px 6px;
     border-right: 0;
@@ -6228,9 +6228,9 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .floating-actions .floating-action svg { width: 20px; height: 20px; }
   body:has(.xb-fab) .floating-actions,
   body:has(.xb-fab) .floating-actions.is-phone {
-    top: auto;
-    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
-    transform: none;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
   }
 }
 @media (max-width: 640px) and (prefers-reduced-motion: reduce) {

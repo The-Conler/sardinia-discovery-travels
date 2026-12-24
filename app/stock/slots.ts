@@ -98,6 +98,7 @@ const CLIENT_PHOTOS = new Set([
   "/pacchetti/cabras-giganti.webp",
   "/pacchetti/tharros.webp",
   "/pacchetti/olbia-airport.webp",
+  "/pacchetti/olbia-arrival.webp",
   "/escursioni/gorropu-1.webp",
   "/escursioni/gorropu-2.webp",
   "/escursioni/gorropu-3.webp",

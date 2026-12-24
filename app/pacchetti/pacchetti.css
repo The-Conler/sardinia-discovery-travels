@@ -2318,6 +2318,8 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
 .pkd-open-media img[src*="tharros.webp"] { object-position: center; }
 .pkd-dayphoto img[src*="olbia-airport.webp"],
 .pkd-open-media img[src*="olbia-airport.webp"] { object-position: center; }
+.pkd-dayphoto img[src*="olbia-arrival.webp"],
+.pkd-open-media img[src*="olbia-arrival.webp"] { object-position: center; }
 .pkd-dayphoto:has(img[src*="olbia-airport.webp"]) { background: #071018; }
 .pkd-dayphoto img[src*="olbia-airport.webp"] { object-fit: contain; background: #071018; }
 .pkd-openlist { display: grid; gap: calc(22 * var(--pu)); margin: calc(28 * var(--pu)) 0 0; padding: 0; list-style: none; }

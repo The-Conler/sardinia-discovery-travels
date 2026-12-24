@@ -394,6 +394,7 @@
   .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-days img[src*="tharros.webp"] { object-position: center; }
   .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; object-fit: contain; background: #071018; aspect-ratio: 742 / 310; }
+  .pkd-phone-days img[src*="olbia-arrival.webp"] { object-position: center; }
 
   .pkd-phone-lists {
     margin: 16px 14px;
