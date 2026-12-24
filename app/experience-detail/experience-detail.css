@@ -142,7 +142,7 @@
   align-items: start;
 }
 .ed-lead { margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
-.ed-main section { padding: 36px 0 0; border-top: 0; }
+.ed-main section { padding: 28px 0; border-top: 1px solid rgba(248, 244, 238, 0.1); }
 .ed h2 { margin-bottom: 16px; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
 .ed-about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
 .ed-about-item { display: flex; align-items: flex-start; gap: 14px; }
@@ -228,27 +228,44 @@
 .ed-check { color: #3fd2d6; flex-shrink: 0; }
 .ed-cross { color: rgba(248, 244, 238, 0.42); flex-shrink: 0; }
 .ed-inc li.is-out { color: rgba(248, 244, 238, 0.62); }
-.ed-steps { position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
-.ed-steps li { position: relative; display: grid; grid-template-columns: max-content 12px minmax(0, 1fr); gap: 12px; align-items: start; }
+.ed-steps { position: relative; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0; }
+.ed-steps li { --tl-gap: 18px; position: relative; display: grid; grid-template-columns: 72px 18px minmax(0, 1fr); column-gap: 12px; align-items: start; padding-bottom: var(--tl-gap); }
+.ed-steps li:last-child { padding-bottom: 0; }
 .ed-steps li > span {
   position: relative;
   z-index: 1;
+  align-self: stretch;
+  justify-self: center;
+  width: 10px;
+  height: auto;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ed-steps li > span::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  z-index: 1;
   width: 10px;
   height: 10px;
-  margin-top: 5px;
   border-radius: 50%;
   background: #11b6bb;
   box-shadow: 0 0 0 4px rgba(17, 182, 187, 0.28), 0 0 12px rgba(17, 182, 187, 0.55);
+  transform: translateX(-50%);
 }
 .ed-steps li:not(:last-child) > span::after {
   content: "";
   position: absolute;
+  z-index: 0;
   left: 50%;
-  top: 14px;
-  bottom: -22px;
-  width: 1px;
+  top: 9px;
+  bottom: calc(-1 * var(--tl-gap) - 9px);
+  width: 1.5px;
   background: rgba(248, 244, 238, 0.18);
   transform: translateX(-50%);
+  pointer-events: none;
 }
 .ed-steps small {
   color: #11b6bb;

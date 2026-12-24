@@ -9,9 +9,11 @@ import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { BookingCard } from "../experience-detail/BookingCard";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
+import { HeroFadeDetailView } from "../experience-detail/HeroFadeDetailView";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { publicText } from "../experience-detail/copy";
 import type { DetailModel } from "../experience-detail/model";
+import type { ReactNode } from "react";
 
 const FAV_KEY = "sdt-experience-favourites";
 
@@ -528,7 +530,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     title,
     lead,
     meta: about.slice(0, 4),
-    photos: lightShots.map((shot) => ({ src: shot.src, srcSet: shot.srcSet, alt: shot.alt || title })),
+    photos: lightShots.map((shot) => ({ src: shot.src, srcSet: "srcSet" in shot ? shot.srcSet : undefined, alt: shot.alt || title })),
     about: about.slice(0, 6),
     highlights: (detail?.programme || []).map((step) => publicText(step.text || step.title || "")).filter(Boolean).slice(0, 6),
     overview: [publicText(descriptionSource)].filter(Boolean),
@@ -551,17 +553,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     shareLabel: copied ? t.copied : t.share,
   };
 
-  return (
-    <ExperienceDetailView
-      model={model}
-      basketOn={savedBasket}
-      onBasket={() => {
-        if (!id) return;
-        const adding = !basket.some((line) => line.id === id);
-        toggleBasket(id);
-        if (adding) updateBasket(id, { date, people });
-      }}
-      booking={(
+  const booking = (
         <BookingCard
           it={it}
           priceLine={model.priceLine}
@@ -615,7 +607,44 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           {date && detail?.rates?.length && !rate ? <p>{t.noRate}</p> : null}
           {estimate != null ? <p>{exclusiveOn ? t.privateBoat : t.estimate}: {euro(estimate, lang)}</p> : null}
         </BookingCard>
-      )}
+  );
+
+  return (
+    <BoatDetailSwitch
+      model={model}
+      basketOn={savedBasket}
+      onBasket={() => {
+        if (!id) return;
+        const adding = !basket.some((line) => line.id === id);
+        toggleBasket(id);
+        if (adding) updateBasket(id, { date, people });
+      }}
+      booking={booking}
     />
   );
+}
+
+function BoatDetailSwitch({
+  model,
+  booking,
+  basketOn,
+  onBasket,
+}: {
+  model: DetailModel;
+  booking: ReactNode;
+  basketOn: boolean;
+  onBasket: () => void;
+}) {
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+  if (phone) {
+    return <HeroFadeDetailView model={model} booking={booking} basketOn={basketOn} onBasket={onBasket} />;
+  }
+  return <ExperienceDetailView model={model} booking={booking} />;
 }
