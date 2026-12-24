@@ -265,6 +265,7 @@ export const PACKAGES: SamplePackage[] = [
       "/pacchetti/tempio-carnival.webp",
       "/pacchetti/cabras-giganti.webp",
       "/pacchetti/tharros.webp",
+      "/pacchetti/olbia-airport.webp",
     ],
     dates: [
       { it: "Dal 3 al 10 febbraio 2027", en: "From 3 to 10 February 2027" },
@@ -764,6 +765,7 @@ export function carnivalPhotoFocus(src: string | null | undefined): string | und
   if (src.includes("tempio-carnival.webp")) return "center 25%";
   if (src.includes("cabras-giganti.webp")) return "center";
   if (src.includes("tharros.webp")) return "center";
+  if (src.includes("olbia-airport.webp")) return "center";
   return undefined;
 }
 
@@ -776,6 +778,7 @@ export function carnivalDayPhoto(slug: string, day: { title: string; text: strin
   if (/Seulo/i.test(day.title) || /Seulo/i.test(day.text)) return "/pacchetti/seulo-cheese.webp";
   if (/Tempio/i.test(day.title)) return "/pacchetti/tempio-carnival.webp";
   if (/Cabras/i.test(day.text) || /Mont['’]e Prama/i.test(day.text) || /Giganti|Giants/i.test(day.text)) return "/pacchetti/cabras-giganti.webp";
+  if (/^10 febbraio$|^10 February$/i.test(day.title) || /volo di rientro|flight home/i.test(day.text)) return "/pacchetti/olbia-airport.webp";
   return null;
 }
 

@@ -76,6 +76,10 @@
 .xp-card .dest-card-photo img[src*="tharros.webp"] {
   object-position: center;
 }
+.xp-card-photo img[src*="olbia-airport.webp"],
+.xp-card .dest-card-photo img[src*="olbia-airport.webp"] {
+  object-position: center;
+}
 
 .xp-card-photo .north-split-ph,
 .xp-card .north-split-ph {

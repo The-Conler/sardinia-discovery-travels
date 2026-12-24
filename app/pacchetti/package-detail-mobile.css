@@ -38,6 +38,7 @@
   .pkd-phone-hero > img[src*="tempio-carnival.webp"] { object-position: center 25%; }
   .pkd-phone-hero > img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-hero > img[src*="tharros.webp"] { object-position: center; }
+  .pkd-phone-hero > img[src*="olbia-airport.webp"] { object-position: center; }
 
   .pkd-phone-shade {
     position: absolute;
@@ -392,6 +393,7 @@
   .pkd-phone-days img[src*="tempio-carnival.webp"] { object-position: center 25%; }
   .pkd-phone-days img[src*="cabras-giganti.webp"] { object-position: center; }
   .pkd-phone-days img[src*="tharros.webp"] { object-position: center; }
+  .pkd-phone-days img[src*="olbia-airport.webp"] { object-position: center; }
 
   .pkd-phone-lists {
     margin: 16px 14px;
