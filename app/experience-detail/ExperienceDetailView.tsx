@@ -464,11 +464,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 </ul>
               </section>
             ) : null}
-          </div>
-          <aside className="ed-book">{booking}</aside>
-        </div>
-
-        <div className="ed-low">
+            <div className="ed-low">
           <div className="ed-row">
             <article className="ed-card">
               <h2>{model.overviewTitle || copy.overview}</h2>
@@ -588,7 +584,10 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
               </ul>
               <a className="ed-link" href="/termini-e-condizioni">{copy.terms}</a>
             </article>
+            </div>
+            </div>
           </div>
+          <aside className="ed-book">{booking}</aside>
         </div>
       </div>
 

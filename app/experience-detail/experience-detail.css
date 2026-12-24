@@ -5,10 +5,12 @@
   line-height: 1.55;
 }
 .ed-wrap {
+  box-sizing: border-box;
   width: 100%;
   max-width: none;
   margin: 0;
   padding: 118px clamp(24px, 3.5vw, 56px) 80px;
+  overflow-x: clip;
 }
 .ed h1, .ed h2, .ed h3, .ed p { margin: 0; }
 .ed-crumb-row, .ed-meta, .ed-meta-actions, .ed-badges, .ed-crumbs {
@@ -137,10 +139,11 @@
 
 .ed-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 392px;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 32px;
   align-items: start;
 }
+.ed-main { min-width: 0; }
 .ed-lead { margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
 .ed-main section { padding: 28px 0; border-top: 1px solid rgba(248, 244, 238, 0.1); }
 .ed h2 { margin-bottom: 16px; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
@@ -171,9 +174,14 @@
   border-radius: 50%;
   background: #3fd2d6;
 }
-.ed-book { position: sticky; top: 108px; }
+.ed-book {
+  position: sticky;
+  top: 108px;
+  min-width: 0;
+  max-width: 100%;
+}
 
-.ed-low { margin-top: 48px; }
+.ed-low { margin-top: 28px; }
 .ed-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -283,6 +291,9 @@
 .ed-cancel dd { margin: 0; text-align: right; }
 
 .ed-booking {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   padding: 26px;
   border: 1px solid #494643;
   border-radius: 20px;
@@ -293,6 +304,9 @@
 .ed-booking h2 { margin: 4px 0 6px; font-size: 24px; }
 .ed-booking label { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 13px; color: rgba(248, 244, 238, 0.72); }
 .ed-booking input, .ed-booking select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
   height: 42px;
   padding: 0 12px;
   border-radius: 10px;
@@ -362,6 +376,7 @@
 
 @media (min-width: 1024px) {
   .ed { zoom: calc(1 / var(--site-zoom)); }
+  .ed-wrap { padding-right: max(72px, clamp(24px, 3.5vw, 56px)); }
 }
 
 @media (max-width: 767px) {
@@ -483,6 +498,12 @@
     font-weight: 600;
     white-space: nowrap;
   }
+}
+@media (max-width: 1279px) and (min-width: 1024px) {
+  .ed-main .ed-row,
+  .ed-main .ed-specs,
+  .ed-main .ed-meet,
+  .ed-main .ed-two { grid-template-columns: 1fr; }
 }
 @media (max-width: 1023px) {
   .ed-wrap { padding: 108px 20px 64px; }
