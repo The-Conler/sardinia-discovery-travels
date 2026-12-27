@@ -8,6 +8,7 @@ import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
   hero: "/images/blue-zone/stock/territory.webp",
+  territory: "/images/blue-zone/stock/territory.webp",
   close: "/images/blue-zone/stock/close.webp",
 };
 
@@ -126,30 +127,42 @@ export function BlueZoneView() {
         </div>
       </section>
 
-      <section className="bz-place" id="bz-place" aria-labelledby="bz-zone-title">
-        <div className="bz-place-copy">
-          <p className="bz-kicker">{t.territory}</p>
-          <h2 id="bz-zone-title">{t.zone}</h2>
-          <p>{t.zoneText}</p>
-          <PillLink href="/about-sardinia" label={t.about} />
+      <div className="bz-combo">
+        <div className="sp-card">
+          <figure className="sp-photo">
+            <img src={PHOTOS.territory} alt="" />
+          </figure>
+          <section className="bz-place" id="bz-place" aria-labelledby="bz-zone-title">
+            <div className="bz-place-copy">
+              <p className="bz-kicker">{t.territory}</p>
+              <h2 id="bz-zone-title">{t.zone}</h2>
+              <p>{t.zoneText}</p>
+              <PillLink href="/about-sardinia" label={t.about} />
+            </div>
+          </section>
         </div>
-      </section>
 
-      <section className="bz-life" aria-labelledby="bz-life-title">
-        <div className="bz-life-intro">
-          <h2 id="bz-life-title">{t.lifeTitle}</h2>
-          <p>{t.life}</p>
+        <div className="sp-card sp-card--life">
+          <section className="bz-life" aria-labelledby="bz-life-title">
+            <div className="bz-life-intro">
+              <h2 id="bz-life-title">{t.lifeTitle}</h2>
+              <p>{t.life}</p>
+            </div>
+            <ul className="bz-life-habits">
+              {t.habits.map((habit) => (
+                <li key={habit.id}>
+                  <span className="bz-life-icon" aria-hidden="true"><Icon name={habit.icon} /></span>
+                  <strong>{habit.label}</strong>
+                  <span>{habit.line}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+          <figure className="sp-photo">
+            <img src={PHOTOS.close} alt="" />
+          </figure>
         </div>
-        <ul className="bz-life-habits">
-          {t.habits.map((habit) => (
-            <li key={habit.id}>
-              <span className="bz-life-icon" aria-hidden="true"><Icon name={habit.icon} /></span>
-              <strong>{habit.label}</strong>
-              <span>{habit.line}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      </div>
 
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
         <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
