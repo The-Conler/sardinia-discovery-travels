@@ -6,7 +6,6 @@ import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
-import { FaqSection } from "./FaqSection";
 import { MosaicReveal } from "./MosaicReveal";
 import { GoogleReviews } from "./GoogleReviews";
 import { CinematicHero } from "./CinematicHero";
@@ -1230,8 +1229,6 @@ export function HomeView() {
           <GoogleReviews />
 
           <MosaicReveal headline={selectedLanguage.code === "it" ? ["Un posto per", "rallentare."] : ["Somewhere to", "slow down."]} />
-
-          <FaqSection />
 
         </main>
         <SiteFooter />

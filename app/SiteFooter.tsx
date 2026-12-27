@@ -41,7 +41,6 @@ export function SiteFooter() {
     { href: "/off-road", label: "4x4 Off Road" },
     { href: "/private-transfers", label: it ? "Trasferimenti privati" : "Private Transfers" },
     { href: "/hotels", label: it ? "Hotel" : "Hotels" },
-    { href: "/#faq", label: "FAQ" },
   ];
 
   useEffect(() => {
