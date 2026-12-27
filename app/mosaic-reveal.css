@@ -220,23 +220,22 @@
     -webkit-text-fill-color: #ffffff !important;
     color: #ffffff !important;
     filter: none !important;
-    /* At the end of the zoom the title sits on the pale side photos.
-       A dark halo keeps every letter readable without shrinking the type. */
+    /* At full zoom-out the first and last letters sit on the side photos.
+       The left homepage photo is pale sand, so a shadow alone disappears
+       there and the word reads as if the centre card clipped it. */
     text-shadow:
-      0 0 1px rgba(0, 0, 0, 0.95),
-      0 1px 2px rgba(0, 0, 0, 0.88),
-      0 0 10px rgba(0, 0, 0, 0.72),
-      0 2px 16px rgba(0, 0, 0, 0.5) !important;
+      0 1px 1px rgba(0, 0, 0, 0.9),
+      0 0 8px rgba(0, 0, 0, 0.7) !important;
   }
   [data-mosaic-reveal] .headline::before {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
-    width: min(86%, 300px);
-    height: 108px;
+    width: min(94%, 340px);
+    height: 120px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(10, 12, 12, 0.48) 0%, rgba(10, 12, 12, 0.22) 48%, transparent 72%);
+    background: radial-gradient(ellipse at center, rgba(8, 10, 10, 0.84) 0%, rgba(8, 10, 10, 0.7) 44%, rgba(8, 10, 10, 0.32) 68%, transparent 84%);
     pointer-events: none;
     z-index: -1;
   }
