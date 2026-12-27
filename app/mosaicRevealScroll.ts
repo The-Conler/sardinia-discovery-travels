@@ -11,6 +11,45 @@ function liveViewHeight() {
   return Math.round(window.visualViewport?.height || window.innerHeight);
 }
 
+/** Layout offset of `el` inside `ancestor`, ignoring transforms. */
+function layoutOffset(el: HTMLElement, ancestor: HTMLElement) {
+  let left = 0;
+  let top = 0;
+  let node: HTMLElement | null = el;
+  while (node && node !== ancestor) {
+    left += node.offsetLeft;
+    top += node.offsetTop;
+    node = node.offsetParent as HTMLElement | null;
+  }
+  return { left, top };
+}
+
+/** Start scale that lets the featured photo cover the camera.
+ *  On a phone the collage sits in the padded area under the header, so its
+ *  centre is below the camera centre. Matching the camera height alone leaves
+ *  a strip of the other photos and the dark gap above the main photo. */
+function mosaicStartScale(
+  camera: HTMLElement,
+  featured: HTMLElement,
+  phone: boolean,
+) {
+  const z = siteZoom();
+  const featW = featured.offsetWidth * z;
+  const featH = featured.offsetHeight * z;
+  if (!phone || featW <= 0 || featH <= 0) {
+    return Math.max(camera.clientWidth / featW, camera.clientHeight / featH);
+  }
+  const pos = layoutOffset(featured, camera);
+  const cx = pos.left + featured.offsetWidth / 2;
+  const cy = pos.top + featured.offsetHeight / 2;
+  const camW = camera.clientWidth;
+  const camH = camera.clientHeight;
+  // Two pixels of bleed so subpixel rounding cannot reopen the strip.
+  const coverW = 2 * Math.max(cx, camW - cx) + 2;
+  const coverH = 2 * Math.max(cy, camH - cy) + 2;
+  return Math.max(coverW / featW, coverH / featH);
+}
+
 /** Phone stage height stays locked while the iOS toolbar opens or closes. */
 function lockPhoneStageHeight() {
   let width = window.innerWidth;
@@ -113,7 +152,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
       tl.fromTo(
         collage,
         // The camera is kept unzoomed and the collage inside it is zoomed (see SITE ZOOM in globals.css).
-        { scale: () => { const z = siteZoom(); return Math.max(camera.clientWidth / (featured.offsetWidth * z), camera.clientHeight / (featured.offsetHeight * z)); } },
+        { scale: () => mosaicStartScale(camera, featured, phoneMq.matches) },
         { scale: 1, duration: 1, ease: "power1.inOut" },
         0,
       );
