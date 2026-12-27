@@ -163,7 +163,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   [data-mosaic-reveal] .row:not(.outer) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    /* Wide enough that the full title, at the existing phone size, sits
+       inside the centre photo once the collage has zoomed out. */
+    grid-template-columns: minmax(40px, 0.62fr) minmax(min(100%, 15.25rem), 2.7fr) minmax(40px, 0.62fr);
   }
   [data-mosaic-reveal] .tile,
   [data-mosaic-reveal] .row.outer .tile,
@@ -220,24 +222,13 @@
     -webkit-text-fill-color: #ffffff !important;
     color: #ffffff !important;
     filter: none !important;
-    /* At the end of the zoom the title sits on the pale side photos.
-       A dark halo keeps every letter readable without shrinking the type. */
+    /* The centre photo is wide enough for the whole line, so the type can
+       sit on that photo with a light shadow and no separate backing. */
     text-shadow:
-      0 0 1px rgba(0, 0, 0, 0.95),
-      0 1px 2px rgba(0, 0, 0, 0.88),
-      0 0 10px rgba(0, 0, 0, 0.72),
-      0 2px 16px rgba(0, 0, 0, 0.5) !important;
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 0 14px rgba(0, 0, 0, 0.35) !important;
   }
   [data-mosaic-reveal] .headline::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(86%, 300px);
-    height: 108px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(10, 12, 12, 0.48) 0%, rgba(10, 12, 12, 0.22) 48%, transparent 72%);
-    pointer-events: none;
-    z-index: -1;
+    content: none;
   }
 }
