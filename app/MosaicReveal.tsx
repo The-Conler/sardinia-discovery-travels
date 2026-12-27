@@ -51,12 +51,10 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
       cleanup();
       cleanup = () => {};
     };
-    // Phones use a normal-flow Bento collage. The desktop scroll-zoom pin
-    // stays on viewports 768px and wider.
-    const startDesktop = () => {
-      if (cancelled || !ref.current || phoneMq.matches) return;
+    const startScroll = () => {
+      if (cancelled || !ref.current) return;
       const ready = w.gsap && w.ScrollTrigger && (w.ScrollSmoother?.get?.() || !document.getElementById("smooth-wrapper"));
-      if (!ready && tries++ < 180) { raf = requestAnimationFrame(startDesktop); return; }
+      if (!ready && tries++ < 180) { raf = requestAnimationFrame(startScroll); return; }
       if (!w.gsap || !w.ScrollTrigger) return;
       cleanup = mosaicRevealScroll(ref.current);
       w.ScrollTrigger.refresh();
@@ -66,8 +64,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
       tries = 0;
       cleanup();
       cleanup = () => {};
-      if (phoneMq.matches) return;
-      startDesktop();
+      startScroll();
     };
     boot();
     const onBreakpoint = () => boot();
@@ -81,7 +78,6 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     let t: ReturnType<typeof setTimeout> | undefined;
     const content = document.getElementById("smooth-content") ?? document.body;
     const ro = new ResizeObserver(() => {
-      if (phoneMq.matches) return;
       const h = content.offsetHeight;
       const widthChanged = window.innerWidth !== lastW;
       const viewHeightChanged = window.innerHeight !== lastViewH;
@@ -100,7 +96,7 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
       t = setTimeout(() => w.ScrollTrigger?.refresh(), 200);
     });
     ro.observe(content);
-    const onLoad = () => { if (!phoneMq.matches) w.ScrollTrigger?.refresh(); };
+    const onLoad = () => { w.ScrollTrigger?.refresh(); };
     window.addEventListener("load", onLoad);
     return () => {
       stopScroll();

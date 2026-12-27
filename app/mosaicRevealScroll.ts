@@ -11,12 +11,24 @@ function liveViewHeight() {
   return Math.round(window.visualViewport?.height || window.innerHeight);
 }
 
-function footerCoversMosaic(root: HTMLElement) {
-  const main = root.closest("main");
-  const footer = root.ownerDocument.querySelector("[data-footer-2]");
-  if (!main || !footer || main.nextElementSibling !== footer) return false;
-  const last = main.lastElementChild;
-  return last === root || Boolean(last?.contains(root));
+/** Phone stage height stays locked while the iOS toolbar opens or closes. */
+function lockPhoneStageHeight() {
+  let width = window.innerWidth;
+  let height = liveViewHeight();
+  return {
+    read() {
+      if (window.innerWidth !== width) {
+        width = window.innerWidth;
+        height = liveViewHeight();
+      }
+      return height;
+    },
+    relock() {
+      width = window.innerWidth;
+      height = liveViewHeight();
+      return height;
+    },
+  };
 }
 
 export function mosaicRevealScroll(scope: Element | Document = document): () => void {
@@ -38,7 +50,8 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
     const lines = root.querySelectorAll<HTMLElement>("[data-mosaic-headline] .line");
     if (!camera || !featured) return () => {};
 
-    const phoneMq = window.matchMedia("(max-width: 768px)");
+    const phoneMq = window.matchMedia("(max-width: 767px)");
+    const stage = lockPhoneStageHeight();
     const syncMobileStage = () => {
       if (!phoneMq.matches) {
         root.style.height = "";
@@ -51,23 +64,21 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
       if (header) {
         root.style.setProperty("--mosaic-header", `${Math.ceil(header.getBoundingClientRect().bottom)}px`);
       }
-      // One live visible height for the camera, the pin travel, and the
-      // section. iOS toolbars change dvh after first paint; a leftover GSAP
-      // max-height from the previous viewport leaves slivers and a dark gap.
-      const viewH = liveViewHeight();
+      // Lock one visible height for the camera, the pin travel, and the
+      // section. iOS toolbars change the live viewport after first paint;
+      // chasing that height mid-scroll clips tiles and leaves a dark gap.
+      const viewH = stage.read();
       camera.style.setProperty("height", `${viewH}px`, "important");
       camera.style.setProperty("max-height", `${viewH}px`, "important");
-      // Homepage mosaic is followed by the closing banner. An extra viewport
-      // keeps the collage pinned while that banner covers it, so tiles never
-      // scroll under the fixed header as thin slivers.
-      root.style.height = `${viewH * (footerCoversMosaic(root) ? 3 : 2)}px`;
+      // One extra viewport is the zoom travel. The next section follows
+      // immediately after the pin, with no blank runway.
+      root.style.height = `${viewH * 2}px`;
     };
     syncMobileStage();
 
     const context = gsap.context(() => {
       const blur = getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim() || "blur(6px)";
       const phone = phoneMq.matches;
-      const cover = phone && footerCoversMosaic(root);
       // The site wraps every page in ScrollSmoother, which transforms
       // #smooth-content, so native sticky can't hold the camera. Always hold it
       // with a ScrollTrigger pin over the same interval (section height gives the space).
@@ -81,7 +92,7 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
           // The homepage hold adds a second viewport so the banner can cover
           // the finished collage instead of letting it scroll away.
           end: () => {
-            if (phoneMq.matches) return `+=${liveViewHeight() * (footerCoversMosaic(root) ? 2 : 1)}`;
+            if (phoneMq.matches) return `+=${stage.read()}`;
             return `+=${Math.max(0, root.getBoundingClientRect().height - camera.getBoundingClientRect().height)}`;
           },
           scrub: 0.6,
@@ -91,9 +102,6 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
           // Anticipating the pin jumps the collage on a phone.
           anticipatePin: phone ? 0 : 1,
           onRefresh: () => syncMobileStage(),
-          onLeave: () => {
-            if (phoneMq.matches && footerCoversMosaic(root)) camera.style.visibility = "hidden";
-          },
           onEnterBack: () => {
             camera.style.visibility = "";
           },
@@ -102,27 +110,46 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
       // GPU-only shrink: the collage is laid out at its final size and starts
       // scaled up around the centre so the featured photo fills the camera.
       const collage = root.querySelector<HTMLElement>("[data-collage]");
-      const zoomSpan = cover ? 0.5 : 1;
       tl.fromTo(
         collage,
         // The camera is kept unzoomed and the collage inside it is zoomed (see SITE ZOOM in globals.css).
         { scale: () => { const z = siteZoom(); return Math.max(camera.clientWidth / (featured.offsetWidth * z), camera.clientHeight / (featured.offsetHeight * z)); } },
-        { scale: 1, duration: zoomSpan, ease: "power1.inOut" },
+        { scale: 1, duration: 1, ease: "power1.inOut" },
         0,
       );
-      tl.fromTo(featured, { "--mosaic-shade": 0 }, { "--mosaic-shade": 0.3, duration: cover ? 0.13 : 0.26 }, cover ? 0.09 : 0.18);
-      tl.fromTo(
-        lines,
-        { backgroundPosition: "100% 0%", filter: blur },
-        { backgroundPosition: "0% 0%", filter: "blur(0px)", duration: cover ? 0.16 : 0.32, stagger: cover ? 0.05 : 0.1 },
-        cover ? 0.09 : 0.18,
-      );
-      if (cover) tl.to({}, { duration: 0.5 });
+      tl.fromTo(featured, { "--mosaic-shade": 0 }, { "--mosaic-shade": 0.3, duration: 0.26 }, 0.18);
+      // Phone titles stay solid white. The colour sweep and blur cropped or
+      // smeared the glyphs on iOS Safari while the collage was zooming.
+      if (!phone) {
+        tl.fromTo(
+          lines,
+          { backgroundPosition: "100% 0%", filter: blur },
+          { backgroundPosition: "0% 0%", filter: "blur(0px)", duration: 0.32, stagger: 0.1 },
+          0.18,
+        );
+      }
     }, root);
 
     let refreshTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastWidth = window.innerWidth;
     const onViewportChange = () => {
       if (!phoneMq.matches) return;
+      // Toolbar show/hide changes height only. Relocking then would resize
+      // the pinned camera and jump the zoom.
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      stage.relock();
+      syncMobileStage();
+      clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        ScrollTrigger.refresh();
+        syncMobileStage();
+      }, 80);
+    };
+    const onOrientation = () => {
+      if (!phoneMq.matches) return;
+      lastWidth = window.innerWidth;
+      stage.relock();
       syncMobileStage();
       clearTimeout(refreshTimer);
       refreshTimer = setTimeout(() => {
@@ -132,13 +159,13 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
     };
     window.visualViewport?.addEventListener("resize", onViewportChange);
     window.addEventListener("resize", onViewportChange);
-    window.addEventListener("orientationchange", onViewportChange);
+    window.addEventListener("orientationchange", onOrientation);
 
     const cleanup = () => {
       clearTimeout(refreshTimer);
       window.visualViewport?.removeEventListener("resize", onViewportChange);
       window.removeEventListener("resize", onViewportChange);
-      window.removeEventListener("orientationchange", onViewportChange);
+      window.removeEventListener("orientationchange", onOrientation);
       context.revert();
       root.style.height = "";
       root.style.removeProperty("--mosaic-header");
