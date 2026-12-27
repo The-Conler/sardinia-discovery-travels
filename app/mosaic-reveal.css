@@ -221,21 +221,23 @@
     color: #ffffff !important;
     filter: none !important;
     /* At full zoom-out the first and last letters sit on the side photos.
-       The left homepage photo is pale sand, so a shadow alone disappears
-       there and the word reads as if the centre card clipped it. */
+       The homepage left photo is pale sand, and the centre card edge cuts
+       through that letter, so the word reads as if the S were clipped.
+       The backing has to stay dark across the whole line, including the
+       letters that sit outside the centre card. */
     text-shadow:
-      0 1px 1px rgba(0, 0, 0, 0.9),
-      0 0 8px rgba(0, 0, 0, 0.7) !important;
+      0 1px 1px rgba(0, 0, 0, 0.85),
+      0 0 10px rgba(0, 0, 0, 0.55) !important;
   }
   [data-mosaic-reveal] .headline::before {
     content: "";
     position: absolute;
     left: 50%;
     top: 50%;
-    width: min(94%, 340px);
-    height: 120px;
+    width: min(96%, 360px);
+    height: 132px;
     transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse at center, rgba(8, 10, 10, 0.84) 0%, rgba(8, 10, 10, 0.7) 44%, rgba(8, 10, 10, 0.32) 68%, transparent 84%);
+    background: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(6, 8, 8, 0.88) 0%, rgba(6, 8, 8, 0.82) 58%, rgba(6, 8, 8, 0.45) 78%, transparent 100%);
     pointer-events: none;
     z-index: -1;
   }
