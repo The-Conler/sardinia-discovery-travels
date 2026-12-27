@@ -40,11 +40,11 @@ function blockLines(card: StyledCard, lang: Lang, test: RegExp) {
 function styledCategory(card: StyledCard, lang: Lang) {
   const it = lang === "it";
   if (card.slug.includes("cowbell") || card.group === "workshop") return it ? "Artigianato" : "Artisan crafts";
-  if (card.group === "cooking-class") return it ? "Cibo e vino" : "Food & Wine";
+  if (card.group === "cooking-class" || card.group === "food-and-wine") return it ? "Cibo e vino" : "Food & Wine";
   return it ? "Avventura" : "Adventure";
 }
 
-function styledCard(card: StyledCard, lang: Lang): ExperienceCard {
+export function styledCard(card: StyledCard, lang: Lang): ExperienceCard {
   const it = lang === "it";
   const facts: FactRow[] = [];
   const duration = say(card.duration, lang);

@@ -35,7 +35,36 @@ for (const f of walk(out)) {
   // Home-page hashes written as "/#section" otherwise resolve at the domain root and 404 on GitHub Pages.
   s = s.replace(/(["'`])\/#([A-Za-z0-9_-]+)/g, `$1${BASE}/#$2`);
   s = s.replaceAll("The specific message is omitted in production builds", "The specific message is hidden in production builds");
+  if (ext === ".html" || ext === ".rsc") s = fixFlightTextLengths(s, ext);
   if (s !== o) { fs.writeFileSync(f, s); n++; }
+}
+
+// Path prefixes change the byte length of flight text chunks. React reads the
+// declared hex length, so a stale length closes the stream on detail pages.
+function fixFlightTextLengths(source, ext) {
+  if (ext === ".html") {
+    return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)(\s*<\/script>\s*<script>\(\(self\[Symbol\.for\("vinext\.navigationRuntime"\)\][\s\S]*?\.rsc\.push\()("(?:\\.|[^"\\])*")\)/g, (full, lenLit, mid, textLit) => {
+      let header;
+      let text;
+      try {
+        header = JSON.parse(lenLit);
+        text = JSON.parse(textLit);
+      } catch {
+        return full;
+      }
+      const match = /^([0-9a-f]+):T([0-9a-f]+),$/.exec(header);
+      if (!match) return full;
+      const next = `${match[1]}:T${Buffer.byteLength(text, "utf8").toString(16)},`;
+      return full.replace(lenLit, JSON.stringify(next));
+    });
+  }
+  return source.replace(/(^|\n)([0-9a-f]+):T([0-9a-f]+),/g, (full, lead, id, hex, offset) => {
+    const start = offset + full.length;
+    const rest = source.slice(start);
+    const next = rest.search(/\n(?:[0-9a-f]+:|:HL)/);
+    const text = next === -1 ? rest : rest.slice(0, next);
+    return `${lead}${id}:T${Buffer.byteLength(text, "utf8").toString(16)},`;
+  });
 }
 console.log("rewrote", n, "files; prefixes:", names.length);
 
@@ -46,4 +75,18 @@ for (const f of walk(out)) {
   if (fs.existsSync(path.join(dir, "index.html"))) continue;
   fs.mkdirSync(dir, { recursive: true });
   fs.copyFileSync(f, path.join(dir, "index.html"));
+}
+
+// The frozen partner page is server HTML, so its language button stays on EN
+// until this reads the same choice the rest of the site stores.
+const langSync = `<script>(function(){function apply(){try{var q=new URLSearchParams(location.search).get("lang");var lang=(q==="it"||q==="nl"||q==="en")?q:localStorage.getItem("sdt-site-lang");if(lang!=="it"&&lang!=="nl"&&lang!=="en")return;document.documentElement.lang=lang;var short={en:"EN",it:"IT",nl:"NL"}[lang];document.querySelectorAll(".language-button").forEach(function(btn){var span=btn.querySelector("span");if(span)span.textContent=short;});document.querySelectorAll(".language-option").forEach(function(opt){var text=opt.textContent||"";var on=(lang==="en"&&text.indexOf("English")>=0)||(lang==="it"&&text.indexOf("Italian")>=0)||(lang==="nl"&&text.indexOf("Dutch")>=0);opt.classList.toggle("is-selected",on);});}catch(e){}}apply();document.addEventListener("DOMContentLoaded",apply);setTimeout(apply,400);setTimeout(apply,1200);})();</script>`;
+for (const file of ["partner.html", "partner/index.html"]) {
+  const target = path.join(out, file);
+  if (!fs.existsSync(target)) continue;
+  let html = fs.readFileSync(target, "utf8");
+  if (html.includes("sdt-site-lang")) continue;
+  const themeSync = `<script>(function(){try{var t=localStorage.getItem("sdt-theme");if(t!=="dark"&&t!=="light")t="light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>`;
+  if (!html.includes("sdt-theme") && html.includes("<head>")) html = html.replace("<head>", `<head>${themeSync}`);
+  html = html.includes("</body>") ? html.replace("</body>", `${langSync}</body>`) : html + langSync;
+  fs.writeFileSync(target, html);
 }

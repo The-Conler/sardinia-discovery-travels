@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 // Site adapter only: the section itself is a standalone vanilla web component.
-export function CinematicHero() {
+export function CinematicHero({ children }: { children?: ReactNode }) {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!document.querySelector('script[data-cinematic-hero]')) {
@@ -17,5 +17,5 @@ export function CinematicHero() {
     host.current?.append(section);
     return () => section.remove();
   }, []);
-  return <><link rel="stylesheet" href="/cinematic-hero/theme.css" /><div id="featured-journeys" ref={host} style={{ minHeight: 'calc(100 * var(--vh))' }} /></>;
+  return <><link rel="stylesheet" href="/cinematic-hero/theme.css" /><div id="featured-journeys"><div ref={host} />{children}</div></>;
 }

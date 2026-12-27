@@ -76,3 +76,132 @@ svg { display: block; width: 100%; height: 100%; }
 
 /* Modest spacing into the matching-gray FAQ section below. */
 section { padding-bottom: 2rem; }
+
+/* Phone and tablet: heading on the 20px grid, cards in a native snap row. */
+@media (max-width: 1023.98px) {
+  section { padding: 32px 0 28px; }
+  .reviews-eyebrow,
+  h2 {
+    margin-right: 0;
+    margin-left: 0;
+    padding-inline: 20px;
+    text-align: left;
+  }
+  h2 {
+    max-width: none;
+    font-size: clamp(1.7rem, 7.2vw, 2.15rem);
+    letter-spacing: -0.04em;
+  }
+  .cards {
+    display: flex;
+    grid-template-columns: none;
+    max-width: none;
+    gap: 12px;
+    margin: 0;
+    padding: 0 0 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar { display: none; }
+  .card:first-child { margin-left: 20px; }
+  .card:last-child { margin-right: 20px; }
+  .card {
+    flex: 0 0 calc((100% - 20px) / 1.45);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  figure {
+    aspect-ratio: 3 / 4;
+    min-height: 0;
+  }
+  .panel {
+    position: absolute;
+    inset: auto 0 0;
+    max-height: 72%;
+    margin-top: 0;
+    overflow-y: auto;
+    transform: translateY(100%);
+  }
+  .quote { display: block; }
+  .photo { top: 0; height: 100%; }
+}
+
+.review-open,
+.review-close,
+.review-close-cta { display: none; }
+
+@media (max-width: 768px) {
+  .card:hover .panel,
+  .card:focus-within .panel { transform: translateY(100%); }
+  .card:hover .quote,
+  .card:focus-within .quote { opacity: 1; }
+  .review-open {
+    display: inline-flex;
+    position: absolute;
+    z-index: 5;
+    left: 16px;
+    bottom: 16px;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #1b1a18;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    touch-action: manipulation;
+    pointer-events: auto;
+  }
+  .quote { bottom: 62px; }
+  .card.is-open .panel {
+    inset: 0;
+    max-height: none;
+    padding: 52px 18px 18px;
+    overflow-y: auto;
+    border-radius: inherit;
+    transform: none;
+  }
+  .card.is-open .quote,
+  .card.is-open .review-open,
+  .card.is-open .badge { opacity: 0; pointer-events: none; }
+  .review-close {
+    display: grid;
+    position: absolute;
+    z-index: 6;
+    top: 12px;
+    right: 12px;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #f3f0ea;
+    color: #1b1a18;
+    font-size: 22px;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+  .review-close-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 14px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 999px;
+    background: #1b1a18;
+    color: #f7f4ee;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1;
+    touch-action: manipulation;
+  }
+}

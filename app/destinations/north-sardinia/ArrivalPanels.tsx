@@ -27,7 +27,7 @@ export function ArrivalPanels({ items }: { items: Panel[] }) {
     <div className="north-panels">
       {items.map((it) => (
         <article className="north-panel" key={it.title} aria-label={it.title}>
-          <img src={it.image} alt="" loading="lazy" decoding="async" />
+          <img src={it.image} alt="Sardinia travel photo" loading="lazy" decoding="async" />
           <StockMark src={it.image} />
           <div className="north-panel-overlay" />
           <div className="north-panel-copy">

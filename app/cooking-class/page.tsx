@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { COOKING } from "../styled-experiences/data";
 
@@ -19,12 +18,11 @@ export default function CookingClassPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <CategoryListing title={{ en: "Cooking class", it: "Corso di cucina" }} photo="/experiences/cooking-class.png" cards={COOKING} />
+            <CategoryListing title={{ en: "Cooking class", it: "Corso di cucina" }} photo="/experiences/cooking-class.webp" cards={COOKING} />
           </main>
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

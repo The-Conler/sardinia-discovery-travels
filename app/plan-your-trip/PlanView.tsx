@@ -6,8 +6,10 @@ import { useSiteLang } from "../siteLang";
 import { CATEGORIES } from "./options";
 import { packageBySlug } from "../pacchetti/packages";
 import { howQuestionIds, submitPlan, type HowId, type PlanState } from "./submit";
-import { ArrivalStep, BudgetStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep, stepKicker } from "./steps";
+import { ArrivalStep, BudgetStep, ChauffeurStep, DatesStep, DoStep, FoodStep, HowStep, StayStep, TravellersStep, stepKicker } from "./steps";
 import { nightsBetween } from "./configurator";
+import { readBasket, useBasket } from "../basket/store";
+import { experienceById } from "../basket/lookup";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -65,7 +67,7 @@ const COPY = {
     includes: "What it includes", occasion: "Occasion", notes: "Anything else",
     name: "Name", email: "Email", phone: "Phone / WhatsApp", country: "Country",
     channel: "Preferred contact", language: "Language",
-    privacy: "I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).",
+    privacy: "I agree to the processing of my personal data to answer this request.",
     needKind: "Choose what you are planning.",
     needDates: "Add dates, or a month.",
     needDateMode: "Choose fixed dates, flexible dates, or just an idea.",
@@ -77,6 +79,14 @@ const COPY = {
     needNeeds: "Choose at least one travel need.",
     needArrival: "Choose where you arrive.",
     needTransfer: "Choose a transfer.",
+    needChauffeurTrip: "Choose one-way or return.",
+    needChauffeurPickup: "Choose a pickup type.",
+    needChauffeurDate: "Add the pickup date.",
+    needChauffeurTime: "Add the pickup time.",
+    needChauffeurReturnDate: "Add the return date.",
+    needChauffeurReturnTime: "Add the return time.",
+    needChauffeurFrom: "Add the pickup location.",
+    needChauffeurTo: "Add the drop-off location.",
     needStay: "Choose a type of accommodation.",
     needRooms: "Choose how many rooms you need.",
     needWishes: "Choose at least one accommodation preference.",
@@ -158,7 +168,7 @@ const COPY = {
     includes: "Cosa comprende", occasion: "Occasione", notes: "Altro",
     name: "Nome", email: "Email", phone: "Telefono / WhatsApp", country: "Paese",
     channel: "Contatto preferito", language: "Lingua",
-    privacy: "Ho letto l'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).",
+    privacy: "Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.",
     needKind: "Scegli cosa stai organizzando.",
     needDates: "Aggiungi le date, oppure un mese.",
     needDateMode: "Scegli date fisse, date flessibili oppure solo un'idea.",
@@ -170,6 +180,14 @@ const COPY = {
     needNeeds: "Scegli almeno un'esigenza di viaggio.",
     needArrival: "Scegli dove arrivi.",
     needTransfer: "Scegli un transfer.",
+    needChauffeurTrip: "Scegli solo andata o andata e ritorno.",
+    needChauffeurPickup: "Scegli il tipo di pickup.",
+    needChauffeurDate: "Aggiungi la data di pickup.",
+    needChauffeurTime: "Aggiungi l'ora di pickup.",
+    needChauffeurReturnDate: "Aggiungi la data di ritorno.",
+    needChauffeurReturnTime: "Aggiungi l'ora di ritorno.",
+    needChauffeurFrom: "Aggiungi il luogo di pickup.",
+    needChauffeurTo: "Aggiungi il luogo di destinazione.",
     needStay: "Scegli un tipo di alloggio.",
     needRooms: "Indica quante camere ti servono.",
     needWishes: "Scegli almeno una preferenza di alloggio.",
@@ -201,7 +219,7 @@ const COPY = {
   },
 } as const;
 
-type StepId = "kind" | "dates" | "travellers" | "arrival" | "stay" | "food" | "do" | "how" | "budget";
+type StepId = "kind" | "dates" | "travellers" | "arrival" | "chauffeur" | "stay" | "food" | "do" | "how" | "budget";
 
 /** Arrival and Stay belong only to a full holiday or a weekend. Drop either id here to remove that step. */
 const EXTRA: StepId[] = ["arrival", "stay"];
@@ -211,7 +229,11 @@ const SINGLE: StepId[] = ["kind", "dates", "travellers", "do", "how", "food", "b
 const empty = (): PlanState => ({
   kind: "", arrival: "", departure: "", preferred: "", month: "", flex: "", flexWindow: "", nights: "",
   adults: 2, children: 0, childAges: [], older: 0, group: "", access: [],
-  arrivalPoint: "", transfer: "", stay: "", rooms: "", wishes: [],
+  arrivalPoint: "", transfer: "",
+  chauffeurTrip: "", chauffeurPickup: "", chauffeurDate: "", chauffeurTime: "12:00",
+  chauffeurReturnDate: "", chauffeurReturnTime: "12:00", chauffeurFrom: "", chauffeurTo: "",
+  chauffeurAdults: 2, chauffeurChildren: 0, chauffeurSeatInfant: 0, chauffeurSeatToddler: 0, chauffeurBooster: 0, chauffeurBike: 0,
+  stay: "", rooms: "", wishes: [],
   diets: [], allergies: "", cuisine: [],
   categories: [], specs: [], events: [], blueZone: false, areas: [], places: "",
   mode: "", bands: [], level: "", langs: [], pace: "",
@@ -220,9 +242,14 @@ const empty = (): PlanState => ({
   name: "", email: "", phone: "", country: "", channel: "", language: "", privacy: false,
 });
 
-function stepsFor(plan: Pick<PlanState, "kind" | "categories">): StepId[] {
+function stepsFor(plan: Pick<PlanState, "kind" | "categories" | "transfer">): StepId[] {
   const base = plan.kind === "experience" ? SINGLE : FULL;
-  return plan.categories.includes("enogastronomia") ? base : base.filter((id) => id !== "food");
+  const steps = (plan.categories.includes("enogastronomia") ? base : base.filter((id) => id !== "food")).slice();
+  if (plan.transfer === "noleggio_conducente") {
+    const at = steps.indexOf("arrival");
+    if (at >= 0) steps.splice(at + 1, 0, "chauffeur");
+  }
+  return steps;
 }
 
 const DRAFT_KEY = "sdt-plan-draft";
@@ -239,7 +266,20 @@ function readDraft(): { plan: PlanState; step: StepId } | null {
     for (const key of LIST_KEYS) if (!Array.isArray(plan[key])) plan[key] = base[key];
     if (typeof plan.privacy !== "boolean") plan.privacy = false;
     if (typeof plan.adults !== "number" || plan.adults < 1) plan.adults = base.adults;
-    const step = data.step && (FULL.includes(data.step) || SINGLE.includes(data.step)) ? data.step : "kind";
+    const count = (value: unknown, fallback: number, min: number) => {
+      const n = typeof value === "number" ? value : Number(value);
+      return Number.isFinite(n) ? Math.max(min, Math.round(n)) : fallback;
+    };
+    plan.chauffeurAdults = count(plan.chauffeurAdults, base.chauffeurAdults, 1);
+    plan.chauffeurChildren = count(plan.chauffeurChildren, base.chauffeurChildren, 0);
+    plan.chauffeurSeatInfant = count(plan.chauffeurSeatInfant, 0, 0);
+    plan.chauffeurSeatToddler = count(plan.chauffeurSeatToddler, 0, 0);
+    plan.chauffeurBooster = count(plan.chauffeurBooster, 0, 0);
+    plan.chauffeurBike = count(plan.chauffeurBike, 0, 0);
+    if (plan.chauffeurTrip !== "oneway" && plan.chauffeurTrip !== "return") plan.chauffeurTrip = "";
+    if (plan.chauffeurPickup !== "airport" && plan.chauffeurPickup !== "hotel" && plan.chauffeurPickup !== "other") plan.chauffeurPickup = "";
+    const known = new Set<string>([...FULL, ...SINGLE, "chauffeur"]);
+    const step = data.step && known.has(data.step) ? data.step : "kind";
     return { plan, step };
   } catch {
     return null;
@@ -249,12 +289,12 @@ function readDraft(): { plan: PlanState; step: StepId } | null {
 export function PlanView() {
   const lang = useSiteLang();
   const t = COPY[lang];
+  const basket = useBasket();
   const wizardRef = useRef<HTMLDivElement>(null);
   const [plan, setPlan] = useState<PlanState>(empty);
   const [step, setStep] = useState<StepId>("kind");
   const [howState, setHowState] = useState({ key: "", index: 0 });
   const [hydrated, setHydrated] = useState(false);
-  const eventsOpenRef = useRef(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
@@ -371,6 +411,8 @@ export function PlanView() {
     const people = Number(q.get("people"));
     const budget = (q.get("budget") || "").trim();
     const packageSlug = (q.get("package") || "").trim();
+    const carName = (q.get("car") || "").trim();
+    const fromBasket = q.get("from") === "basket";
     const known = kind === "holiday" || kind === "break" || kind === "experience";
     const dated = DATE.test(whenStart);
     const dates = dated
@@ -384,13 +426,24 @@ export function PlanView() {
       : when
         ? { month: when }
         : {};
+    const basketLines = readBasket();
+    const basketDates = basketLines.map((line) => line.date).filter(Boolean).sort();
+    const basketPeriod = basketLines.map((line) => line.period).find(Boolean) || "";
+    const basketPeople = basketLines.reduce((max, line) => Math.max(max, line.people || 0), 0);
+    const carryDates = (fromBasket || !draft) && !dated && !when && basketDates.length
+      ? { preferred: basketDates[0], arrival: basketDates[0], departure: basketDates[basketDates.length - 1], flex: "fixed" as const }
+      : (fromBasket || !draft) && !dated && !when && basketPeriod
+        ? { month: basketPeriod }
+        : {};
     const next = {
       ...(draft?.plan ?? empty()),
       packageSlug: packageBySlug(packageSlug) ? packageSlug : (draft?.plan.packageSlug ?? ""),
-      kind: known ? kind : (draft?.plan.kind ?? ""),
+      kind: known ? kind : (draft?.plan.kind ?? (basketLines.length ? "holiday" : "")),
       ...dates,
-      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (draft?.plan.adults ?? 2),
+      ...carryDates,
+      adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (basketPeople || draft?.plan.adults || 2),
       budget: budget || draft?.plan.budget || "",
+      notes: draft?.plan.notes || (carName ? `${localStorage.getItem("sdt-site-lang") === "it" ? "Auto richiesta" : "Requested car"}: ${carName}` : ""),
     };
     setPlan(next);
     const saved = draft?.step;
@@ -418,8 +471,9 @@ export function PlanView() {
   const setHowIndex = (index: number) => setHowState({ key: howKey, index });
 
   useEffect(() => {
-    if (!flow.includes(step)) setStep(flow.includes("budget") ? "budget" : flow[0] ?? "kind");
-  }, [plan.kind, plan.categories, step, flow]);
+    if (flow.includes(step)) return;
+    setStep(step === "chauffeur" && flow.includes("stay") ? "stay" : flow.includes("budget") ? "budget" : flow[0] ?? "kind");
+  }, [plan.kind, plan.categories, plan.transfer, step, flow]);
 
   const patch = (partial: Partial<PlanState>) => setPlan((current) => ({ ...current, ...partial }));
 
@@ -427,19 +481,6 @@ export function PlanView() {
     setPlan((current) => {
       const list = current[key];
       return { ...current, [key]: list.includes(id) ? list.filter((item) => item !== id) : [...list, id] };
-    });
-  };
-
-  const toggleCategory = (id: string) => {
-    setPlan((current) => {
-      const on = current.categories.includes(id);
-      const cat = CATEGORIES.find((item) => item.id === id);
-      const drop = new Set(cat?.items.map((item) => item.id) ?? []);
-      return {
-        ...current,
-        categories: on ? current.categories.filter((item) => item !== id) : [...current.categories, id],
-        specs: on ? current.specs.filter((item) => !drop.has(item)) : current.specs,
-      };
     });
   };
 
@@ -465,6 +506,16 @@ export function PlanView() {
       if (!plan.arrivalPoint) return t.needArrival;
       if (!plan.transfer) return t.needTransfer;
     }
+    if (step === "chauffeur") {
+      if (plan.chauffeurTrip !== "oneway" && plan.chauffeurTrip !== "return") return t.needChauffeurTrip;
+      if (plan.chauffeurPickup !== "airport" && plan.chauffeurPickup !== "hotel" && plan.chauffeurPickup !== "other") return t.needChauffeurPickup;
+      if (!plan.chauffeurDate) return t.needChauffeurDate;
+      if (!plan.chauffeurTime) return t.needChauffeurTime;
+      if (plan.chauffeurTrip === "return" && !plan.chauffeurReturnDate) return t.needChauffeurReturnDate;
+      if (plan.chauffeurTrip === "return" && !plan.chauffeurReturnTime) return t.needChauffeurReturnTime;
+      if (!plan.chauffeurFrom.trim()) return t.needChauffeurFrom;
+      if (!plan.chauffeurTo.trim()) return t.needChauffeurTo;
+    }
     if (step === "stay") {
       if (!plan.stay) return t.needStay;
       if (plan.stay !== "none") {
@@ -473,7 +524,6 @@ export function PlanView() {
       }
     }
     if (step === "do") {
-      if (eventsOpenRef.current && plan.events.length === 0) return t.needEvents;
       for (const id of plan.categories) {
         const items = CATEGORIES.find((item) => item.id === id)?.items ?? [];
         if (items.length && !items.some((item) => plan.specs.includes(item.id))) return t.needInterestOption;
@@ -609,7 +659,7 @@ export function PlanView() {
             const photo = item.id === "holiday" ? "/destinations/north/ns-pelosa.webp" : item.id === "break" ? "/locations/castelsardo.webp" : "/images/stock/experiences/kayak.webp";
             return (
               <button key={item.id} type="button" role="radio" aria-checked={on} className={`py-kind-card${on ? " is-on" : ""}`} onClick={() => patch(item.id === plan.kind ? { kind: item.id } : { kind: item.id, arrival: "", departure: "", preferred: "", month: "", flex: "", flexWindow: "", nights: "" })}>
-                <img src={photo} alt="" />
+                <img src={photo} alt="Sardinia travel photo" />
                 <span className="py-kind-shade" aria-hidden="true" />
                 <LineIcon name={item.icon} />
                 <span className="py-mark" aria-hidden="true">{on ? <LineIcon name="check" /> : null}</span>
@@ -629,10 +679,12 @@ export function PlanView() {
     body = <TravellersStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "arrival") {
     body = <ArrivalStep lang={lang} plan={plan} patch={patch} />;
+  } else if (step === "chauffeur") {
+    body = <ChauffeurStep lang={lang} plan={plan} patch={patch} />;
   } else if (step === "stay") {
     body = <StayStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "do") {
-    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} toggleCategory={toggleCategory} eventsGate={(open) => { eventsOpenRef.current = open; }} />;
+    body = <DoStep lang={lang} plan={plan} patch={patch} toggle={toggle} />;
   } else if (step === "how") {
     body = <HowStep lang={lang} plan={plan} patch={patch} toggle={toggle} howIndex={howIndex} onHowIndex={(index) => { setError(""); setHowIndex(index); }} />;
   } else if (step === "food") {
@@ -671,6 +723,17 @@ export function PlanView() {
       <div className="ct-wizard" ref={wizardRef}>
         <div key={step} className={`ct-stage py-enter${dir < 0 ? " is-back" : ""}${step === "kind" ? " is-kind" : ""}`}>
           <div className="ct-split-body">
+            {basket.length > 0 ? (
+              <div className="py-basket-chips" aria-label={lang === "it" ? "Esperienze selezionate" : "Selected experiences"}>
+                <p>{lang === "it" ? "Dalla tua selezione" : "From your trip selection"}</p>
+                <div>
+                  {basket.map((line) => {
+                    const item = experienceById(line.id, lang);
+                    return <span key={line.id}>{item?.title || line.id}</span>;
+                  })}
+                </div>
+              </div>
+            ) : null}
             {body}
             {error && <p className="ct-error" role="alert">{error}</p>}
           </div>

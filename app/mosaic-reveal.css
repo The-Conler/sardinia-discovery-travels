@@ -27,9 +27,13 @@
 }
 @media (max-width: 767px) {
   [data-mosaic-reveal] {
-    --mosaic-gap: 4px;
-    --mosaic-end-w: calc(72 * var(--cqw));
-    --mosaic-end-h: calc(58 * var(--svh));
+    --mosaic-gap: 6px;
+    --mosaic-inset: 8px;
+    --mosaic-header: calc(56px + env(safe-area-inset-top, 0px));
+    --mosaic-height: 200svh;
+    height: 200svh;
+    overflow: clip;
+    background: #121313;
   }
 }
 [data-mosaic-reveal] .camera {
@@ -117,7 +121,74 @@
   text-align: center;
 }
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .headline { font-size: 40px; }
+  /* Pinned zoom-out stage. Height is locked in JS to the visible viewport
+     so the iOS toolbar cannot clip the collage or open a blank runway. */
+  [data-mosaic-reveal] .camera {
+    height: 100svh;
+    max-height: 100svh;
+    box-sizing: border-box;
+    padding: var(--mosaic-header) var(--mosaic-inset) var(--mosaic-inset);
+    overflow: clip;
+    z-index: 1;
+    background: #121313;
+  }
+  [data-mosaic-reveal] .collage {
+    position: relative;
+    inset: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: stretch;
+    justify-content: stretch;
+    justify-items: stretch;
+    gap: var(--mosaic-gap);
+  }
+  [data-mosaic-reveal] .row,
+  [data-mosaic-reveal] .row.outer,
+  [data-mosaic-reveal] .row:not(.outer) {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    gap: var(--mosaic-gap);
+  }
+  [data-mosaic-reveal] .row.outer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  [data-mosaic-reveal] .row:not(.outer) {
+    /* Wide enough that the full title, at the existing phone size, sits
+       inside the centre photo once the collage has zoomed out. */
+    grid-template-columns: minmax(40px, 0.62fr) minmax(min(100%, 15.25rem), 2.7fr) minmax(40px, 0.62fr);
+  }
+  [data-mosaic-reveal] .tile,
+  [data-mosaic-reveal] .row.outer .tile,
+  [data-mosaic-reveal] .row:not(.outer) .tile:not(.featured),
+  [data-mosaic-reveal] .tile.featured {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 14px;
+  }
+  [data-mosaic-reveal] .stock-label { display: none; }
+  [data-mosaic-reveal] .headline {
+    top: var(--mosaic-header);
+    right: var(--mosaic-inset);
+    bottom: var(--mosaic-inset);
+    left: var(--mosaic-inset);
+    height: auto;
+    padding: 0 18px;
+    font-size: clamp(28px, 8vw, 34px);
+    line-height: 1.08;
+    color: #ffffff;
+  }
 }
 [data-mosaic-reveal] .headline .line {
   display: block;
@@ -137,4 +208,27 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   filter: var(--mosaic-sweep-blur);
+}
+/* Phone headline: never clip a gradient into the glyphs. iOS Safari paints
+   that gradient as a solid block when background-clip:text fails. */
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .headline .line,
+  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
+    background: none !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #ffffff !important;
+    color: #ffffff !important;
+    filter: none !important;
+    /* The centre photo is wide enough for the whole line, so the type can
+       sit on that photo with a light shadow and no separate backing. */
+    text-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 0 14px rgba(0, 0, 0, 0.35) !important;
+  }
+  [data-mosaic-reveal] .headline::before {
+    content: none;
+  }
 }

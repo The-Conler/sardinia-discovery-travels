@@ -13,7 +13,7 @@ const stories = [
       "We anchored in a cove near Baunei with no one else in sight — swam straight off the deck, ate slowly, and completely lost track of time.",
     name: "Sofia & Marco",
     role: "Milan · Maddalena route",
-    image: "/destinations/east-sardinia.png",
+    image: "/destinations/east-sardinia.webp",
   },
   {
     quote:
@@ -27,14 +27,14 @@ const stories = [
       "Sunset aperitivo on the water off Alghero — quietly the most beautiful evening of our whole trip to Sardinia.",
     name: "Anke van Dijk",
     role: "Amsterdam · Alghero route",
-    image: "/destinations/west-sardinia.png",
+    image: "/destinations/west-sardinia.webp",
   },
   {
     quote:
       "Everything was handled — the route, the timing, the food. We just stepped on board and let the day unfold.",
     name: "James & Olivia",
     role: "Dublin · Cagliari route",
-    image: "/destinations/islands.png",
+    image: "/destinations/islands.webp",
   },
 ];
 

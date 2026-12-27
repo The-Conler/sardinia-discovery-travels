@@ -20,15 +20,19 @@ export function pageMeta({
   description: string;
   path: string;
 }): Metadata {
+  const canonical = path === "/pacchetti" || path.startsWith("/pacchetti/")
+    ? path.replace(/^\/pacchetti/, "/packages")
+    : path;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: "en_US",
-      url: path,
+      url: canonical,
       title,
       description,
       images: [SHARE_IMAGE],

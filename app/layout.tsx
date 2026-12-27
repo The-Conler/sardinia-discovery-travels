@@ -2,12 +2,20 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Playfair_Display, Caveat } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./theme.css";
+import "./mobile-opening.css";
+import "./back-to-top.css";
+import "./experience-card.css";
 import "./stock/stock.css";
 import "../public/accordion.css";
 import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
+import { THEME_HEAD_SCRIPT } from "./themeHead";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "./seo";
+import { JsonLd, agencyJsonLd } from "./JsonLd";
 import { BasketChrome } from "./basket/BasketChrome";
+import { FloatingActions } from "./FloatingActions";
+import { BackToTop } from "./BackToTop";
 
 // Marks keyboard use on <html> so text fields only show the focus ring after a
 // key press (buttons and links already use :focus-visible). See globals.css.
@@ -43,8 +51,12 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", images: [SHARE_IMAGE] },
   twitter: { card: "summary_large_image", images: [SHARE_IMAGE.url] },
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
   },
 };
 
@@ -54,8 +66,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#121313" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_HEAD_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var p=location.pathname.replace(/^\\/sardinia-discovery-travels(?=\\/|$)/,"")||"/";var lang=(q==="it"||q==="en"||q==="nl")?q:((p==="/pacchetti"||p.indexOf("/pacchetti/")===0||p==="/termini-partner")?"it":(localStorage.getItem("sdt-site-lang")||"en"));if(lang==="it"||lang==="en"||lang==="nl")document.documentElement.lang=lang;}catch(e){}})();` }} />
+        <JsonLd data={agencyJsonLd} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){function fit(){document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){if(!/viewport-fit\\s*=/.test(meta.content))meta.content+=", viewport-fit=cover";});}fit();document.addEventListener("DOMContentLoaded",fit);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();` }} />
         {/* Framed Page Transition: hold the first render until the page markup is parsed. */}
         <link rel="expect" href="#vt-wipe" {...{ blocking: "render" }} />
         <script dangerouslySetInnerHTML={{ __html: FRAMED_TRANSITION_SCRIPT }} />
@@ -85,6 +103,8 @@ export default function RootLayout({
       >
         {children}
         <BasketChrome />
+        <FloatingActions />
+        <BackToTop />
         <div className="vt-backdrop" aria-hidden="true" />
         <div className="vt-wipe" id="vt-wipe" aria-hidden="true" />
         <Script id="home-about-animations" strategy="afterInteractive">
@@ -128,6 +148,7 @@ AOS.init({
 });
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 var smoothContent = document.getElementById('smooth-content');
 var smoother = document.getElementById('smooth-wrapper') && smoothContent
@@ -135,7 +156,7 @@ var smoother = document.getElementById('smooth-wrapper') && smoothContent
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
       smooth: 1.2,
-      smoothTouch: 0.1,
+      smoothTouch: 0,
       effects: true
     })
   : null;

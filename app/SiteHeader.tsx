@@ -6,6 +6,12 @@ import { SITE_LANG_EVENT, isSiteLang, readSiteLang, writeSiteLang } from "./site
 import { createPortal } from "react-dom";
 import type { CSSProperties } from "react";
 import { StockMark } from "./stock/StockLabel";
+import { menuThumb, preloadMenuThumbs } from "./menuThumbs";
+import { PhoneMenu } from "./PhoneMenu";
+import { DesktopMenu } from "./DesktopMenu";
+import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
+import { syncHeaderChrome } from "./headerChrome";
+import { HeaderDropdownBackdrop } from "./HeaderDropdownBackdrop";
 
 // Shared site header: the same nav pill + dropdowns + slide-in menu as the
 // homepage, self-contained so any page can render it. Links point to /#… so
@@ -19,24 +25,23 @@ function followMenuLink(event: { preventDefault: () => void; metaKey: boolean; c
 
 const exploreItems = [
   { title: "About Sardinia", titleIt: "Scopri la Sardegna", description: "", descriptionIt: "", href: "/about-sardinia", image: "/about/hero.webp" },
-  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.png" },
+  { title: "The Blue Zone", titleIt: "La Blue Zone", description: "Culture, longevity, and authentic local living.", descriptionIt: "Cultura, longevità e vita locale autentica.", href: "/blue-zone", image: "/explore/blue-zone.webp" },
   { title: "Top Events", titleIt: "Top Eventi", description: "", descriptionIt: "", href: "/events", image: "/about/gruppo-folk.webp" },
-  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.png" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Traditional flavors, shared tables, and local stories.", descriptionIt: "Sapori tradizionali, tavole condivise e storie locali.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
 ];
 
 const experienceItems = [
-  { title: "off road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", image: "/experiences/off-road.png" },
-  { title: "Escursioni", titleIt: "Escursioni", description: "Guided discoveries across coast, peaks, and trails.", descriptionIt: "Percorsi guidati tra costa, cime e sentieri.", href: "/escursioni", image: "/experiences/escursioni.png" },
-  { title: "Cooking class", titleIt: "Corso di cucina", description: "Hands-on local flavors, recipes, and table rituals.", descriptionIt: "Sapori locali, ricette e rituali della tavola, da fare insieme.", href: "/cooking-class", image: "/experiences/cooking-class.png" },
-  { title: "Kayak", titleIt: "Kayak", description: "Kayak in Sardinia, naturally spectacular.", descriptionIt: "Kayak in Sardegna, naturalmente spettacolare.", href: "/kayak", image: "/kayak/tepilora-1.webp" },
-  { title: "Shepherd experiences", titleIt: "Esperienze del pastore", description: "Close your eyes and open your mind.", descriptionIt: "Chiudi gli occhi e apri la mente.", href: "/shepherd-experiences", image: "/shepherd-experiences/goats.webp" },
+  { title: "Off-Road", titleIt: "Fuoristrada", description: "Rugged routes through wild Sardinian landscapes.", descriptionIt: "Percorsi impegnativi nei paesaggi selvaggi della Sardegna.", href: "/off-road", image: "/experiences/off-road.webp" },
+  { title: "Adventure", titleIt: "Adventure", description: "Guided discoveries across coast, peaks, trails, and kayak.", descriptionIt: "Percorsi guidati tra costa, cime, sentieri e kayak.", href: "/escursioni", image: "/experiences/escursioni.webp" },
+  { title: "Food & Wine", titleIt: "Cibo e vino", description: "Tastings, cooking classes, and shepherd visits.", descriptionIt: "Degustazioni, corsi di cucina e visite dal pastore.", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
   { title: "Workshop", titleIt: "Laboratorio", description: "Traditional Sardinian weaving in Seulo.", descriptionIt: "Tessitura tradizionale sarda a Seulo.", href: "/workshop", image: "/workshop/loom.webp" },
-  { title: "boat tour", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
+  { title: "Boat Tours", titleIt: "Tour in barca", description: "Clear-water routes, hidden coves, and sea caves.", descriptionIt: "Rotte in acqua limpida, cale nascoste e grotte.", href: "/boat-tours", image: "/experiences/boat-tour.webp" },
 ];
 
 const serviceItems = [
-  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.png" },
-  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.png" },
+  { title: "hotel", titleIt: "Hotel", description: "Character stays, quiet comfort, and island charm.", descriptionIt: "Soggiorni con carattere, comfort tranquillo e atmosfera dell'isola.", href: "/hotels", image: "/experiences/hotel.webp" },
+  { title: "Private transfer", titleIt: "Trasferimento privato", description: "Smooth private rides across the island.", descriptionIt: "Spostamenti privati e comodi in tutta l'isola.", href: "/private-transfers", image: "/explore/private-transfer.webp" },
+  { title: "Rent a car", titleIt: "Noleggio", description: "Your own car, for the roads you choose.", descriptionIt: "La tua auto, per le strade che scegli.", href: "/rent-a-car", image: "/explore/car-rental.webp" },
 ];
 
 function destinationHref(title: string) {
@@ -52,12 +57,12 @@ function destinationHref(title: string) {
 }
 
 const destinationItems = [
-  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.png" },
-  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.png" },
-  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.png" },
-  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.png" },
-  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.png" },
-  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.png" },
+  { title: "North Sardinia", titleIt: "Nord della Sardegna", description: "Granite coastlines, refined towns, and luminous bays.", descriptionIt: "Coste di granito, paesi curati e baie luminose.", image: "/destinations/north-sardinia.webp" },
+  { title: "South Sardinia", titleIt: "Sud della Sardegna", description: "Soft beaches, ancient routes, and sun-warmed villages.", descriptionIt: "Spiagge morbide, strade antiche e paesi assolati.", image: "/destinations/south-sardinia.webp" },
+  { title: "West Sardinia", titleIt: "Ovest della Sardegna", description: "Wild cliffs, surf horizons, and untouched shores.", descriptionIt: "Scogliere selvagge, orizzonti da surf e coste intatte.", image: "/destinations/west-sardinia.webp" },
+  { title: "East Sardinia", titleIt: "Est della Sardegna", description: "Blue coves, mountain trails, and dramatic sea roads.", descriptionIt: "Cale blu, sentieri di montagna e strade sul mare.", image: "/destinations/east-sardinia.webp" },
+  { title: "Interlands", titleIt: "Entroterra", description: "Mountain villages, vineyards, and slow inland rituals.", descriptionIt: "Paesi di montagna, vigne e ritmi lenti dell'interno.", image: "/destinations/interlands.webp" },
+  { title: "Islands", titleIt: "Isole", description: "Boat days, quiet archipelagos, and crystalline water.", descriptionIt: "Giornate in barca, arcipelaghi quieti e acqua cristallina.", image: "/destinations/islands.webp" },
 ];
 
 const languages = [
@@ -93,6 +98,14 @@ export function SiteHeader() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0]);
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
   const languageMenu = useLanguageMenu(isLanguageOpen, setIsLanguageOpen);
+  useEffect(() => {
+    preloadMenuThumbs([
+      ...exploreItems.map((item) => item.image),
+      ...experienceItems.map((item) => item.image),
+      ...serviceItems.map((item) => item.image),
+      ...destinationItems.map((item) => item.image),
+    ]);
+  }, []);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuOrigin, setMenuOrigin] = useState<CSSProperties>({});
@@ -115,12 +128,20 @@ export function SiteHeader() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 120);
+      const wrapper = document.getElementById("smooth-wrapper");
+      const scrolled = Math.max(window.scrollY, wrapper?.scrollTop ?? 0) > 120;
+      setIsScrolled(scrolled);
+      syncHeaderChrome(scrolled);
       setActiveDropdown(null);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const wrapper = document.getElementById("smooth-wrapper");
+    wrapper?.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      wrapper?.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -185,26 +206,17 @@ export function SiteHeader() {
 
     window.addEventListener("keydown", onKeyDown);
 
-    const w = window as unknown as {
-      ScrollSmoother?: { get?: () => { paused: (v: boolean) => void } | undefined };
-    };
-    const smoother = w.ScrollSmoother?.get?.();
-    smoother?.paused(true);
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevBodyOverflow = document.body.style.overflow;
-    document.documentElement.style.overflow = "hidden";
-    document.body.style.overflow = "hidden";
+    lockMenuScroll();
 
     window.requestAnimationFrame(() => {
-      const closeBtn = panel?.querySelector<HTMLElement>(".site-menu-close");
-      (closeBtn || focusables()[0])?.focus();
+      const closeBtn = panel?.querySelector<HTMLElement>(".phone-menu-close, .site-menu-close");
+      (closeBtn || focusables()[0])?.focus({ preventScroll: true });
     });
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      smoother?.paused(false);
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
+      const mobile = window.matchMedia("(max-width: 1023px)").matches;
+      unlockMenuScroll(mobile ? 320 : 0);
       (menuButtonRef.current ?? previouslyFocused)?.focus?.({ preventScroll: true });
     };
   }, [isMenuOpen]);
@@ -264,6 +276,7 @@ export function SiteHeader() {
 
   return (
     <>
+      <HeaderDropdownBackdrop open={Boolean(activeDropdown)} />
       <header
         className={`travel-header ${isScrolled ? "is-scrolled" : "is-top"}`}
         onMouseEnter={cancelClose}
@@ -271,7 +284,7 @@ export function SiteHeader() {
       >
         <nav className="nav-pill" aria-label="Primary navigation">
           <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-            <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
+            <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
           </a>
 
           <div className="nav-links">
@@ -289,12 +302,11 @@ export function SiteHeader() {
 
           <div className="nav-actions">
             <a className="partner-pill" href="/plan-your-trip">
-              <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span></span></span></span>
+              <span className="menu-trigger-label"><span className="menu-trigger-roll"><span><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span><span aria-hidden="true"><span className="pill-full">{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span><span className="pill-short">{selectedLanguage.code === "it" ? "Pianifica" : "Plan"}</span><span className="pill-mobile">{selectedLanguage.code === "it" ? "Pianifica viaggio" : "Plan your trip"}</span></span></span></span>
             </a>
             <div
               ref={languageMenu.ref}
               className={`language-switcher ${isLanguageOpen ? "is-open" : ""}`}
-              onMouseLeave={() => setIsLanguageOpen(false)}
             >
               <button
                 className="language-button"
@@ -391,7 +403,7 @@ export function SiteHeader() {
                   <div
                     className={`explore-image-layer ${activeExplore === index ? "is-visible" : ""}`}
                     key={item.image}
-                    style={{ backgroundImage: `url(${item.image})` }}
+                    style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                   >
                     <StockMark src={item.image} corner="right" />
                   </div>
@@ -409,7 +421,7 @@ export function SiteHeader() {
                 const href = "href" in item && item.href ? item.href : item.title === "hotel" ? "/hotels" : item.title === "off road" ? "/off-road" : "/#experiences";
                 return (
                 <a className="experience-card" href={href} key={item.title}>
-                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                  <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                     <StockMark src={item.image} />
                   </span>
                   <span className="experience-card-title">{title}</span>
@@ -428,7 +440,7 @@ export function SiteHeader() {
                 const description = it && item.descriptionIt ? item.descriptionIt : item.description;
                 return (
                 <a className="experience-card" href={item.href} key={item.title}>
-                  <span className="experience-card-image" style={{ backgroundImage: `url(${item.image})` }}>
+                  <span className="experience-card-image" style={{ backgroundImage: `url(${menuThumb(item.image)})` }}>
                     <StockMark src={item.image} />
                   </span>
                   <span className="experience-card-title">{title}</span>
@@ -464,7 +476,7 @@ export function SiteHeader() {
                   <div
                     className={`destination-image-layer ${activeDestination === index ? "is-visible" : ""}`}
                     key={item.image}
-                    style={{ backgroundImage: `url(${item.image})` }}
+                    style={{ backgroundImage: `url(${menuThumb(item.image)})` }}
                   >
                     <StockMark src={item.image} corner="right" />
                   </div>
@@ -495,49 +507,16 @@ export function SiteHeader() {
           </button>
 
           <div className="site-menu-content">
-            <p className="site-menu-kicker"><span className="item-reveal">{selectedLanguage.code === "it" ? "Navigazione" : "Navigation"}</span></p>
-            <nav className="site-menu-links" aria-label="Expanded navigation">
-              {(
-                [
-                  { label: "Home", href: "/" },
-                  ...exploreItems.filter((item) => item.href !== "/food-and-wine").map((item) => ({
-                    label: selectedLanguage.code === "it" && item.titleIt ? item.titleIt : item.title,
-                    href: item.href,
-                  })),
-                  { label: selectedLanguage.code === "it" ? "Contatti" : "Contact", href: "/contact" },
-                  { label: "Partner", href: `/partner?lang=${selectedLanguage.code === "it" ? "it" : "en"}` },
-                ]
-              ).map((item, index) => (
-                <a
-                  href={item.href}
-                  key={item.label}
-                  data-drawer-item=""
-                    style={{ "--item-index": index } as CSSProperties}
-                  onClick={(event) => { closeSiteMenu(); followMenuLink(event, item.href); }}
-                >
-                    <span className="item-reveal"><span className="item-label">{item.label}</span></span>
-                </a>
-              ))}
-            </nav>
-
-            <div className="site-menu-divider" aria-hidden="true" />
-
-            <div className="site-menu-social">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Instagram</span></span>
-                </a>
-              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer noopener" data-drawer-item="" style={{ "--item-index": 8 } as CSSProperties}>
-                  <span className="item-reveal"><span className="item-label">Facebook</span></span>
-                </a>
-            </div>
-
-            <div className="site-menu-copy">
-              <p className="site-menu-tagline">{selectedLanguage.code === "it" ? "Scopri la Sardegna, oltre l'ordinario." : "Discover Sardinia, beyond the ordinary."}</p>
-              <p className="site-menu-sub">
-                {selectedLanguage.code === "it" ? "Esperienze autentiche, persone del posto e luoghi ancora intatti." : "Authentic experiences, local people and untouched places."}
-              </p>
-            </div>
-            <div className="site-menu-photo-note"><StockMark src="/menu/cliffs-dusk.webp" /></div>
+            <PhoneMenu
+              lang={selectedLanguage.code === "it" ? "it" : "en"}
+              menuOpen={isMenuOpen}
+              onClose={closeSiteMenu}
+              onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+            />
+            <DesktopMenu
+              lang={selectedLanguage.code}
+              onNavigate={(event, href) => { closeSiteMenu(); followMenuLink(event, href); }}
+            />
           </div>
 
           <a className="site-menu-cta" href="/contact" onClick={closeSiteMenu}>

@@ -79,17 +79,21 @@ const fleet: Record<string, { name: string; photos: string[] }[]> = {
 };
 
 const boats: Boat[] = [
-  { name: "Catamaran", perks: [["sun","Sun & shade"],["waves","Swimming stops"],["fish","Snorkelling"]], places: ["Santa Teresa","Stintino","Olbia","Palau","Alghero","Cagliari"], img: P + "catamaran.webp", alt: "White sailing catamaran on bright turquoise water",
-    body: "A wide, stable deck with room to spread out in the sun or the shade. The day runs at an easy pace, with stops in sheltered bays for swimming and snorkelling. Departures from Santa Teresa, Stintino, Olbia, Palau, Alghero and Cagliari." },
-  { name: "Sailboat", perks: [["sailboat","Under sail"],["anchor","Clear anchorages"],["wind","Quiet coast"]], places: ["Santa Teresa","Porto Torres","Golfo Aranci","Arbatax","Alghero","Cagliari"], img: P + "sailboat.webp", alt: "Aerial view of a sailboat on clear turquoise sea",
-    body: "Engine off, sails up. A quieter way to follow the coast, moving with the wind and dropping anchor where the water is clearest. Departures from Santa Teresa, Porto Torres, Golfo Aranci, Arbatax, Alghero and Cagliari." },
+  { name: "Catamaran", nameIt: "Catamarano", perks: [["sun","Sun & shade","Sole e ombra"],["waves","Swimming stops","Soste bagno"],["fish","Snorkelling","Snorkeling"]], places: ["Santa Teresa","Stintino","Olbia","Palau","Alghero","Cagliari"], img: P + "catamaran.webp", alt: "White sailing catamaran on bright turquoise water", altIt: "Catamarano a vela bianco su acqua turchese",
+    body: "A wide, stable deck with room to spread out in the sun or the shade. The day runs at an easy pace, with stops in sheltered bays for swimming and snorkelling. Departures from Santa Teresa, Stintino, Olbia, Palau, Alghero and Cagliari.",
+    bodyIt: "Un ponte ampio e stabile, con spazio per stare al sole o all'ombra. La giornata scorre con calma, con soste in baie riparate per il bagno e lo snorkeling. Partenze da Santa Teresa, Stintino, Olbia, Palau, Alghero e Cagliari." },
+  { name: "Sailboat", nameIt: "Barca a vela", perks: [["sailboat","Under sail","Sotto vela"],["anchor","Clear anchorages","Ancoraggi limpidi"],["wind","Quiet coast","Costa tranquilla"]], places: ["Santa Teresa","Porto Torres","Golfo Aranci","Arbatax","Alghero","Cagliari"], img: P + "sailboat.webp", alt: "Aerial view of a sailboat on clear turquoise sea", altIt: "Vista aerea di una barca a vela su mare turchese",
+    body: "Engine off, sails up. A quieter way to follow the coast, moving with the wind and dropping anchor where the water is clearest. Departures from Santa Teresa, Porto Torres, Golfo Aranci, Arbatax, Alghero and Cagliari.",
+    bodyIt: "Motore spento, vele alzate. Un modo più quieto di seguire la costa, muovendosi con il vento e gettando l'ancora dove l'acqua è più limpida. Partenze da Santa Teresa, Porto Torres, Golfo Aranci, Arbatax, Alghero e Cagliari." },
   { name: "Monomaran", nameIt: "Monomarano", perks: [["sailboat","Under sail","Sotto vela"],["waves","Swimming stops","Soste bagno"],["fish","Snorkelling","Snorkeling"]], places: ["Palau","La Maddalena"], img: "/experiences/boat-tours/tour-vela-arcipelago-la-maddalena-da-palau/01-1920.webp", alt: "16-metre sailing monomaran anchored in turquoise water", altIt: "Monomarano a vela di 16 metri all'ancora in acqua turchese", stock: false,
     body: "A 16-metre sailing monomaran, agile like a traditional sailboat and stable and spacious like a catamaran. Swimming and snorkelling stops, with an aperitif and lunch served on board. Departures from Palau and La Maddalena.",
     bodyIt: "Un monomarano a vela di 16 metri, agile come una barca a vela tradizionale, stabile e spazioso come un catamarano. Soste per il bagno e lo snorkeling, con aperitivo e pranzo serviti a bordo. Partenze da Palau e La Maddalena." },
-  { name: "RIB", perks: [["zap","Fast & light"],["mountain","Coves & caves"],["users","Small group"]], places: ["La Maddalena","Alghero","Cala Gonone","Cagliari"], img: P + "rib.webp", alt: "Aerial view of a speedboat cutting through turquoise water",
-    body: "Fast, light and close to the water. A small group, a nimble boat and the freedom to reach coves and caves that larger boats pass by. Areas include La Maddalena, Alghero, Cala Gonone and Cagliari." },
-  { name: "Yacht", perks: [["key","Private day"],["armchair","Comfort on deck"],["anchor","Calm anchorages"]], places: ["Santa Maria Navarrese","Baunei coast"], img: P + "yacht.webp", alt: "Motor yacht anchored in calm blue water below green hills",
-    body: "A private day aboard, shaped around your group. Comfort on deck, calm anchorages and time to take in the coastline at your own rhythm. Departing from Santa Maria Navarrese along the Baunei coast." },
+  { name: "RIB", nameIt: "Gommone", perks: [["zap","Fast & light","Veloce e leggero"],["mountain","Coves & caves","Cale e grotte"],["users","Small group","Piccolo gruppo"]], places: ["La Maddalena","Alghero","Cala Gonone","Cagliari"], img: P + "rib.webp", alt: "Aerial view of a speedboat cutting through turquoise water", altIt: "Vista aerea di un gommone sull'acqua turchese",
+    body: "Fast, light and close to the water. A small group, a nimble boat and the freedom to reach coves and caves that larger boats pass by. Areas include La Maddalena, Alghero, Cala Gonone and Cagliari.",
+    bodyIt: "Veloce, leggero e vicino all'acqua. Un piccolo gruppo, una barca agile e la libertà di raggiungere cale e grotte che le barche più grandi oltrepassano. Le zone includono La Maddalena, Alghero, Cala Gonone e Cagliari." },
+  { name: "Yacht", nameIt: "Yacht", perks: [["key","Private day","Giornata privata"],["armchair","Comfort on deck","Comfort a bordo"],["anchor","Calm anchorages","Ancoraggi calmi"]], places: ["Santa Maria Navarrese","Baunei coast"], img: P + "yacht.webp", alt: "Motor yacht anchored in calm blue water below green hills", altIt: "Yacht a motore all'ancora in acqua blu sotto colline verdi",
+    body: "A private day aboard, shaped around your group. Comfort on deck, calm anchorages and time to take in the coastline at your own rhythm. Departing from Santa Maria Navarrese along the Baunei coast.",
+    bodyIt: "Una giornata privata a bordo, pensata intorno al vostro gruppo. Comfort in coperta, ancoraggi calmi e tempo per guardare la costa al vostro ritmo. Partenza da Santa Maria Navarrese lungo la costa di Baunei." },
 ];
 
 export function BoatTypes() {
@@ -206,7 +210,7 @@ export function BoatTypes() {
 
   return (
     <section className="boatfleets" aria-labelledby="boatfleets-title">
-      <p className="boatfleets-label">Boat experiences</p>
+      <p className="boatfleets-label">{it ? "Esperienze in barca" : "Boat experiences"}</p>
       <h2 id="boatfleets-title">{it ? "Cinque barche. Una costa." : "Five boats. One coastline."}</h2>
 
       <div className="boatfleets-stage">
@@ -233,11 +237,11 @@ export function BoatTypes() {
                 <button type="button" className="boatfleet-open" tabIndex={i === index ? 0 : -1} aria-label={it ? `Apri le barche ${name}` : `Open the ${name} boats`} onClick={() => { if (moved.current) return; setOpen(b.name); }} />
                 <div className="boatfleet-photo">
                   <img src={b.img} alt={it && b.altIt ? b.altIt : b.alt} draggable={false} loading="lazy" />
-                  {b.stock === false ? null : <StockMark src={b.img} />}
+                  {b.stock === false ? null : <StockMark src={b.img} corner="right" />}
                 </div>
                 <article className="boatfleet-text">
                   <p className="boatfleet-kicker">{name}</p>
-                  <ul className="boatfleet-places">{b.places.map((p) => <li key={p}>{p}</li>)}</ul>
+                  <ul className="boatfleet-places">{b.places.map((p) => <li key={p}>{it && p === "Baunei coast" ? "Costa di Baunei" : p}</li>)}</ul>
                   <ul className="boatfleet-perks">{b.perks.map(([icon, en, italian]) => <li key={en}><span aria-hidden="true"><Icon name={icon} /></span>{it && italian ? italian : en}</li>)}</ul>
                   <div>
                     <h3>{name}</h3>
@@ -250,12 +254,24 @@ export function BoatTypes() {
             })}
           </div>
         </div>
-        <button className="boatfleets-prev" type="button" aria-label="Previous boat" disabled={index === 0} onClick={() => go(index - 1)}>←</button>
-        <button className="boatfleets-next" type="button" aria-label="Next boat" disabled={index === boats.length - 1 || index * step >= maxShift} onClick={() => go(index + 1)}>→</button>
+        <button className="boatfleets-prev" type="button" aria-label={it ? "Barca precedente" : "Previous boat"} disabled={index === 0} onClick={() => go(index - 1)}>←</button>
+        <button className="boatfleets-next" type="button" aria-label={it ? "Barca successiva" : "Next boat"} disabled={index === boats.length - 1 || index * step >= maxShift} onClick={() => go(index + 1)}>→</button>
       </div>
 
       <div className="boatfleets-progress" aria-hidden="true">
         <i style={{ width: `${((index + 1) / boats.length) * 100}%` }} />
+      </div>
+      <div className="boatfleets-dots" role="tablist" aria-label={it ? "Barche" : "Boats"}>
+        {boats.map((boat, i) => (
+          <button
+            key={boat.name}
+            type="button"
+            className={i === index ? "is-on" : ""}
+            aria-label={it && boat.nameIt ? boat.nameIt : boat.name}
+            aria-current={i === index ? "true" : undefined}
+            onClick={() => go(i)}
+          />
+        ))}
       </div>
       {mounted && open && fleet[open] ? createPortal((() => {
         const card = boats.find((boat) => boat.name === open);
@@ -296,7 +312,7 @@ export function BoatTypes() {
                 {list.map((item, itemIndex) => (
                   <li key={item.name}>
                     <button type="button" className={itemIndex === boatAt ? "is-on" : ""} onClick={() => pick(itemIndex)}>
-                      <img src={item.photos[0]} alt="" />
+                      <img src={item.photos[0]} alt="Sardinia travel photo" />
                       <span>{item.name}</span>
                       <i aria-hidden="true" />
                     </button>
@@ -311,7 +327,7 @@ export function BoatTypes() {
                   <span>{photos.length ? `${shot + 1} / ${photos.length}` : ""}</span>
                 </header>
                 <div className={expanded ? "bf-frame is-full" : "bf-frame"}>
-                  {photos[shot] ? <img src={photos[shot]} alt="" /> : null}
+                  {photos[shot] ? <img src={photos[shot]} alt="Sardinia travel photo" /> : null}
                   {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}>‹</button> : null}
                   {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}>›</button> : null}
                   <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}>↗</button>
@@ -319,7 +335,7 @@ export function BoatTypes() {
                 <div className="bf-thumbs">
                   {photos.map((src, photoIndex) => (
                     <button type="button" key={src} className={photoIndex === shot ? "is-on" : ""} aria-label={`${photoIndex + 1} / ${photos.length}`} onClick={() => { setShotAt(photoIndex); setExpanded(false); }}>
-                      <img src={src} alt="" />
+                      <img src={src} alt="Sardinia travel photo" />
                     </button>
                   ))}
                 </div>

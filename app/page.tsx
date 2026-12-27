@@ -12,5 +12,10 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function Home() {
-  return <HomeView />;
+  return (
+    <>
+      <link rel="preload" as="image" href="/opening-picture.webp" />
+      <HomeView />
+    </>
+  );
 }

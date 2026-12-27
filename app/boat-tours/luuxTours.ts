@@ -226,6 +226,7 @@ export function luuxExperienceCard(slug: string, lang: Lang): ExperienceCard | n
       inclusions,
       meetingAddress: t(port, lang),
       meetingTime: t(tour.meetingTime, lang),
+      meetingQuery: tour.slug === "costa-di-baunei-tour" ? t(port, lang) : undefined,
     },
   };
 }

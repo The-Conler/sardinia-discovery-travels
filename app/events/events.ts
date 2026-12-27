@@ -24,7 +24,7 @@ export const EVENTS: IslandEvent[] = [
     months: [2],
     season: "winter",
     featured: true,
-    image: null,
+    image: "/pacchetti/sartiglia.webp",
     en: {
       name: "Sa Sartiglia",
       place: "Oristano",
@@ -68,7 +68,7 @@ export const EVENTS: IslandEvent[] = [
     months: [1, 2],
     season: "winter",
     featured: false,
-    image: "/pacchetti/carnevale-mamoiada.webp",
+    image: "/pacchetti/carnevale-barbaricino.webp",
     en: {
       name: "Carnival of Mamoiada",
       place: "Mamoiada",
@@ -156,7 +156,7 @@ export const EVENTS: IslandEvent[] = [
     months: [2],
     season: "winter",
     featured: false,
-    image: null,
+    image: "/pacchetti/tempio-carnival.webp",
     en: {
       name: "Carnival of Tempio",
       place: "Tempio Pausania",
@@ -240,7 +240,7 @@ export const EVENTS: IslandEvent[] = [
   },
 ];
 
-export const HERO_IMAGE = "/pacchetti/carnevale-mamoiada.webp";
+export const HERO_IMAGE = "/pacchetti/carnevale-barbaricino.webp";
 
 export const UI: Record<SiteLang, {
   metaTitle: string;
@@ -254,6 +254,9 @@ export const UI: Record<SiteLang, {
   all: string;
   seasons: Record<SeasonId, string>;
   empty: string;
+  dateLabel: string;
+  startsIn: string;
+  illustrative: string;
   location: string;
   month: string;
   season: string;
@@ -276,6 +279,9 @@ export const UI: Record<SiteLang, {
     all: "All events",
     seasons: { winter: "Winter", spring: "Spring", summer: "Summer", autumn: "Autumn" },
     empty: "No events match this selection.",
+    dateLabel: "Event date",
+    startsIn: "Starts in",
+    illustrative: "Dates and countdowns are illustrative.",
     location: "Location",
     month: "Month",
     season: "Season",
@@ -302,6 +308,9 @@ export const UI: Record<SiteLang, {
     all: "Tutti gli eventi",
     seasons: { winter: "Inverno", spring: "Primavera", summer: "Estate", autumn: "Autunno" },
     empty: "Nessun evento corrisponde a questa selezione.",
+    dateLabel: "Data",
+    startsIn: "Mancano",
+    illustrative: "Date e conti alla rovescia sono illustrativi.",
     location: "Luogo",
     month: "Mese",
     season: "Stagione",

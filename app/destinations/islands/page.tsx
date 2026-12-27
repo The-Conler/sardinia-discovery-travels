@@ -13,7 +13,7 @@ export default function IslandsPage() {
     <RegionPage
       title="Islands"
       description="Boat days, quiet archipelagos, and crystalline water."
-      image="/destinations/islands.png"
+      image="/destinations/islands.webp"
       region="islands"
       titleId="islands-title"
     />
