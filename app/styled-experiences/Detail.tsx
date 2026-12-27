@@ -6,7 +6,7 @@ import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { useSiteLang } from "../siteLang";
 import { BookingCard } from "../experience-detail/BookingCard";
-import { HeroFadeDetailView } from "../experience-detail/HeroFadeDetailView";
+import { BoatStyleDetail } from "../experience-detail/BoatStyleDetail";
 import { detailCopy } from "../experience-detail/copy";
 import { styledModel } from "../experience-detail/fromStyled";
 import type { StyledCard } from "./data";
@@ -73,7 +73,7 @@ export function Detail({ card }: { card: StyledCard }) {
   );
 
   return (
-    <HeroFadeDetailView
+    <BoatStyleDetail
       model={model}
       basketOn={inBasket}
       onBasket={saveGuests}
