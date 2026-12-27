@@ -17,7 +17,7 @@ export default function BlueZonePage() {
       <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <main>
+          <main className="bz-page">
             <BlueZoneView />
           </main>
           <SiteFooter />
