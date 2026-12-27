@@ -163,7 +163,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   [data-mosaic-reveal] .row:not(.outer) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr) minmax(0, 1fr);
+    /* Wide enough that the full title, at the existing phone size, sits
+       inside the centre photo once the collage has zoomed out. */
+    grid-template-columns: minmax(40px, 0.62fr) minmax(min(100%, 15.25rem), 2.7fr) minmax(40px, 0.62fr);
   }
   [data-mosaic-reveal] .tile,
   [data-mosaic-reveal] .row.outer .tile,
@@ -220,25 +222,13 @@
     -webkit-text-fill-color: #ffffff !important;
     color: #ffffff !important;
     filter: none !important;
-    /* At full zoom-out the first and last letters sit on the side photos.
-       The homepage left photo is pale sand, and the centre card edge cuts
-       through that letter, so the word reads as if the S were clipped.
-       The backing has to stay dark across the whole line, including the
-       letters that sit outside the centre card. */
+    /* The centre photo is wide enough for the whole line, so the type can
+       sit on that photo with a light shadow and no separate backing. */
     text-shadow:
-      0 1px 1px rgba(0, 0, 0, 0.85),
-      0 0 10px rgba(0, 0, 0, 0.55) !important;
+      0 1px 2px rgba(0, 0, 0, 0.55),
+      0 0 14px rgba(0, 0, 0, 0.35) !important;
   }
   [data-mosaic-reveal] .headline::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: min(96%, 360px);
-    height: 132px;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(ellipse 72% 68% at 50% 50%, rgba(6, 8, 8, 0.88) 0%, rgba(6, 8, 8, 0.82) 58%, rgba(6, 8, 8, 0.45) 78%, transparent 100%);
-    pointer-events: none;
-    z-index: -1;
+    content: none;
   }
 }
