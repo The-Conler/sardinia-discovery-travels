@@ -18,7 +18,11 @@ import {
 function go(id: string) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const target = document.getElementById(id);
+    if (!target) return;
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (el: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (smoother) smoother.scrollTo(target, true, "top 120px");
+    else target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 }
 
@@ -30,11 +34,12 @@ function Arrow() {
   );
 }
 
-function ArrowNE() {
+function CardPill({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 17 17 7" /><path d="M9 7h8v8" />
-    </svg>
+    <span className="button-02 as-pill">
+      <span className="inner">{label}</span>
+      <span className="circle" aria-hidden="true"><span>→</span></span>
+    </span>
   );
 }
 
@@ -226,7 +231,9 @@ export function AboutSardiniaView() {
           <button type="button" role="tab" aria-selected={mode === "ferry"} onClick={() => pickMode("ferry")}>{t.ferry}</button>
         </div>
         <div className="as-here-grid">
-          <Map places={places} active={hover ?? openPlaces[openPlaces.length - 1] ?? null} />
+          <div className="as-map-panel">
+            <Map places={places} active={hover ?? openPlaces[openPlaces.length - 1] ?? null} />
+          </div>
           <Rows places={places} open={openPlaces} setOpen={togglePlace} hover={hover} setHover={setHover} />
         </div>
       </section>
@@ -240,10 +247,9 @@ export function AboutSardiniaView() {
               <span className="as-card-shade" aria-hidden="true" />
               <StockLabel />
               <span className="as-card-copy">
-                <strong>{item.title[lang]}</strong>
                 <span>{item.line[lang]}</span>
+                <CardPill label={item.title[lang]} />
               </span>
-              <span className="as-go" aria-hidden="true"><Arrow /></span>
             </button>
           ))}
         </div>
@@ -273,17 +279,16 @@ export function AboutSardiniaView() {
       <section className="as-islands as-reveal" id="islands">
         <h2>{t.islandsTitle}</h2>
         <p className="as-sub">{t.islandsLead}</p>
-        <div className="as-rail">
+        <div className="as-island-grid">
           {ISLANDS.map((item, index) => (
             <button type="button" key={item.id} className={`as-island${island === item.id ? " is-on" : ""}`} aria-expanded={island === item.id} onClick={() => setIsland(island === item.id ? null : item.id)}>
               <Slot src={PHOTOS.islands[index]} />
               <span className="as-card-shade" aria-hidden="true" />
               <StockLabel />
               <span className="as-card-copy">
-                <strong>{item.name}</strong>
                 <span>{item.access[lang]}</span>
+                <CardPill label={item.name} />
               </span>
-              <span className="as-go" aria-hidden="true"><Arrow /></span>
             </button>
           ))}
         </div>
@@ -333,15 +338,24 @@ export function AboutSardiniaView() {
         </div>
       </section>
 
-      <a className="as-cta as-reveal" href="/plan-your-trip">
-        <span>
-          <span className="as-cta-title">{t.ctaA}</span>
-          <span className="as-cta-accent">{t.ctaB}</span>
-          <span className="as-cta-note">{t.ctaNote}</span>
-        </span>
-        <span className="as-cta-go" aria-hidden="true"><ArrowNE /></span>
-        <span className="sr-only">{t.ctaLabel}</span>
-      </a>
+      <section className="as-cta as-reveal" aria-labelledby="as-cta-title">
+        <div className="as-cta-media" aria-hidden="true">
+          <img src={PHOTOS.hero ?? ""} alt="" />
+        </div>
+        <StockLabel />
+        <div className="as-cta-shade" aria-hidden="true" />
+        <div className="as-cta-copy">
+          <h2 id="as-cta-title">
+            {t.ctaA}{" "}
+            <span className="as-cta-accent">{t.ctaB}</span>
+          </h2>
+          <p>{t.ctaNote}</p>
+          <a className="button-02 as-pill" href="/plan-your-trip">
+            <span className="inner">{t.ctaLabel}</span>
+            <span className="circle" aria-hidden="true"><span>→</span></span>
+          </a>
+        </div>
+      </section>
     </div>
   );
 }
