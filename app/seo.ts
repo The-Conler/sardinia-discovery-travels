@@ -15,10 +15,12 @@ export function pageMeta({
   title,
   description,
   path,
+  images,
 }: {
   title: string;
   description: string;
   path: string;
+  images?: { url: string; width: number; height: number; alt: string }[];
 }): Metadata {
   const canonical = path === "/pacchetti" || path.startsWith("/pacchetti/")
     ? path.replace(/^\/pacchetti/, "/packages")
@@ -35,13 +37,13 @@ export function pageMeta({
       url: canonical,
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: images?.length ? images : [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SHARE_IMAGE.url],
+      images: images?.length ? images.map((image) => image.url) : [SHARE_IMAGE.url],
     },
   };
 }

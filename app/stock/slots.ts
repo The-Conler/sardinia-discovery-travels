@@ -91,6 +91,8 @@ const CLIENT_PHOTOS = new Set([
   "/off-road/quad-red-sands.webp",
   "/off-road/quad-villa-ginestra.webp",
   "/about/claudio-alias.webp",
+  "/images/blue-zone/sardinia-blue-zone-elder-woman-mural.webp",
+  "/images/blue-zone/sardinia-blue-zone-elder-man-mural.webp",
   "/pacchetti/carnevale-barbaricino.webp",
   "/pacchetti/sartiglia.webp",
   "/pacchetti/seulo-cheese.webp",

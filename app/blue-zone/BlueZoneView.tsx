@@ -1,8 +1,10 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
+import { MannaOpening } from "../MannaOpening";
 import { BlueZoneGrid } from "./BlueZoneGrid";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 
@@ -16,6 +18,8 @@ const PHOTOS = {
   pace: "/images/stock/experiences/barbagia.webp",
   longevity: "/images/blue-zone/stock/longevity.webp",
   close: "/images/blue-zone/stock/close.webp",
+  womanMural: "/images/blue-zone/sardinia-blue-zone-elder-woman-mural.webp",
+  manMural: "/images/blue-zone/sardinia-blue-zone-elder-man-mural.webp",
 };
 
 const COPY = {
@@ -24,6 +28,9 @@ const COPY = {
     title: "Discover the Blue Zone",
     description: "In the heart of Sardinia, one of the world's Blue Zones reveals the secrets of a longer, healthier life.",
     cta: "Plan your trip",
+    explore: "Explore experiences",
+    line1: "Discover the",
+    line2: "Blue Zone",
     experiencesTitle: "Experiences in the Blue Zone, and close by.",
     experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
     lifeTitle: "A way of life.",
@@ -52,6 +59,9 @@ const COPY = {
     title: "Scopri la Blue Zone",
     description: "Nel cuore della Sardegna, una delle Blue Zone del mondo rivela i segreti di una vita più lunga e più sana.",
     cta: "Pianifica il viaggio",
+    explore: "Esplora le esperienze",
+    line1: "Scopri la",
+    line2: "Blue Zone",
     experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
     experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
     lifeTitle: "Uno stile di vita.",
@@ -86,25 +96,99 @@ function PillLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+function scrollToExperiences() {
+  const el = document.getElementById("bz-experiences");
+  if (!el) return;
+  const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+  if (smoother) smoother.scrollTo(el, true, "top 120px");
+  else el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 export function BlueZoneView() {
   const lang = useSiteLang();
+  const it = lang === "it";
   const t = COPY[lang];
+  const [place, setPlace] = useState("all");
+  const places = useMemo(() => {
+    const names = BLUE_ZONE_EXPERIENCES.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
+    return [...new Set(names)];
+  }, [it]);
+  const shown = place === "all" ? BLUE_ZONE_EXPERIENCES : BLUE_ZONE_EXPERIENCES.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
+  const strip = [
+    {
+      image: PHOTOS.womanMural,
+      pill: it ? "Longevità" : "Longevity",
+      title: it ? "Donna centenaria" : "Centenarian woman",
+      place: it ? "Murale della Blue Zone" : "Blue Zone mural",
+      alt: it
+        ? "Murale della Blue Zone in Sardegna con ritratto di donna anziana con fazzoletto tradizionale e motivi floreali blu"
+        : "Sardinian Blue Zone mural portrait of a centenarian woman in traditional headscarf with blue floral motifs",
+      width: 1254,
+      height: 1254,
+    },
+    {
+      image: PHOTOS.manMural,
+      pill: it ? "Longevità" : "Longevity",
+      title: it ? "Uomo anziano" : "Elderly man",
+      place: it ? "Murale della Blue Zone" : "Blue Zone mural",
+      alt: it
+        ? "Murale della Blue Zone in Sardegna con ritratto di uomo anziano con coppola tradizionale e motivi geometrici sardi"
+        : "Sardinian Blue Zone mural portrait of an elderly man in traditional flat cap against warm mountain patterns",
+      width: 1254,
+      height: 1254,
+    },
+    { image: PHOTOS.territory, pill: t.villages, title: t.villages, place: it ? "Nuoro, Ogliastra, Barbagia" : "Nuoro, Ogliastra, Barbagia" },
+    { image: PHOTOS.food, pill: t.habits[0].label, title: t.habits[0].label, place: t.habits[0].line },
+    { image: PHOTOS.movement, pill: t.habits[1].label, title: t.habits[1].label, place: t.habits[1].line },
+    { image: PHOTOS.community, pill: t.habits[2].label, title: t.habits[2].label, place: t.habits[2].line },
+    { image: PHOTOS.pace, pill: t.habits[3].label, title: t.habits[3].label, place: t.habits[3].line },
+    { image: PHOTOS.longevity, pill: t.longevityCard, title: t.longevityCard, place: t.longevityText },
+    ...BLUE_ZONE_EXPERIENCES.slice(0, 2).map((card) => ({
+      image: card.image,
+      pill: it ? card.badge.it : card.badge.en,
+      title: it ? card.title.it : card.title.en,
+      place: card.place ? (it ? card.place.it : card.place.en) : "",
+    })),
+  ];
 
   return (
     <div className="bz-page">
-      <section className="bz-hero" aria-labelledby="bz-hero-title">
-        <div className="bz-hero-media" aria-hidden="true">
-          <img src={PHOTOS.hero} alt="" fetchPriority="high" decoding="async" />
-        </div>
-        <StockLabel />
-        <div className="bz-hero-shade" aria-hidden="true" />
-        <div className="bz-hero-copy">
-          <p className="bz-kicker">{t.eyebrow}</p>
-          <h1 id="bz-hero-title">{t.title}</h1>
-          <p>{t.description}</p>
-          <PillLink href="/plan-your-trip" label={t.cta} />
-        </div>
-      </section>
+      <MannaOpening
+        hero={PHOTOS.hero}
+        heroAlt=""
+        pill="Blue Zone"
+        line1={t.line1}
+        line2={t.line2}
+        explore={t.explore}
+        plan={t.plan}
+        onExplore={scrollToExperiences}
+        stripLabel={it ? "Foto della Blue Zone" : "Blue Zone photographs"}
+        pauseLabel={it ? "Metti in pausa la striscia" : "Pause the photo strip"}
+        playLabel={it ? "Riprendi la striscia" : "Play the photo strip"}
+        cards={strip}
+        search={(
+          <form className="boat-book" aria-label={it ? "Cerca nella Blue Zone" : "Search the Blue Zone"} onSubmit={(event) => { event.preventDefault(); scrollToExperiences(); }}>
+            <label className="boat-book-field">
+              <span>
+                <small>{it ? "Località" : "Location"}</small>
+                <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
+                  <option value="all">{it ? "Tutte le località" : "All locations"}</option>
+                  {places.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <span>
+                <small>{it ? "Esperienza" : "Experience"}</small>
+                <select className="boat-book-value" defaultValue="blue-zone" aria-label={it ? "Esperienza" : "Experience"}>
+                  <option value="blue-zone">Blue Zone</option>
+                </select>
+              </span>
+            </label>
+            <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
+          </form>
+        )}
+      />
 
       <section className="bz-life-section" id="bz-place" aria-labelledby="bz-zone-title">
         <div className="bz-life-intro">
@@ -129,7 +213,7 @@ export function BlueZoneView() {
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
         <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
         <p>{t.experiencesLead}</p>
-        <Catalogue title={{ en: "Experiences", it: "Esperienze" }} cards={BLUE_ZONE_EXPERIENCES} showTitle={false} />
+        <Catalogue title={{ en: "Experiences", it: "Esperienze" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
       </section>
 
       <section className="bz-close" aria-labelledby="bz-close-title">

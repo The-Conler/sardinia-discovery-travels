@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { CloseCta } from "../CloseCta";
-import { StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { COOKING } from "../styled-experiences/data";
 import { SHEPHERD } from "../styled-experiences/shepherd";
 import { nadirWine } from "../styled-experiences/nadir";
 import { slowFood } from "../styled-experiences/slow";
 import { cheeseTastings } from "../styled-experiences/cheeseTastings";
-import { SpecialtyShowcase } from "./SpecialtyShowcase";
+import { MannaOpening } from "../MannaOpening";
+import { SPECIALTIES } from "./specialties";
 import "../styled-experiences/styled.css";
 import "../close-cta.css";
 
@@ -68,8 +68,6 @@ const COPY = {
     classes: "Food & Wine experiences",
     line1: "Taste Sardinia,",
     line2: "like a local",
-    sub1: "Vineyards, village tables,",
-    sub2: "and the people who cook.",
     explore: "Explore experiences",
     plan: "Plan your trip",
     end1: "Don't just taste Sardinia.",
@@ -80,8 +78,6 @@ const COPY = {
     classes: "Esperienze di cibo e vino",
     line1: "Assapora la Sardegna,",
     line2: "come un locale",
-    sub1: "Vigne, tavole di paese",
-    sub2: "e chi cucina.",
     explore: "Esplora le esperienze",
     plan: "Organizza il viaggio",
     end1: "Non limitarti ad assaggiare la Sardegna.",
@@ -109,74 +105,72 @@ export function FoodWineView() {
   const shown = place === "all" ? foodCards : foodCards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
   return (
     <>
-      <section className="sx-hero sx-hero-open fw-open" aria-label={label}>
-        <div className="sx-hero-media">
-          <img src={HERO} alt="Sardinia travel photo" decoding="async" fetchPriority="high" />
-          <StockMark src={HERO} corner="right" />
-          <div className="sx-hero-shade" />
-        </div>
-        <div className="fw-open-copy">
-          <h1>
-            <span>{t.line1}</span>
-            <em>{t.line2}</em>
-          </h1>
-          <p>{t.sub1}<br />{t.sub2}</p>
-          <div className="fw-open-actions">
-            <button type="button" className="fw-open-primary" onClick={scrollToList}>{t.explore}</button>
-            <a className="fw-open-secondary" href="/plan-your-trip">{t.plan}</a>
-          </div>
-        </div>
-      </section>
+      <MannaOpening
+        hero={HERO}
+        heroAlt="Sardinia travel photo"
+        pill={label}
+        line1={t.line1}
+        line2={t.line2}
+        explore={t.explore}
+        plan={t.plan}
+        onExplore={scrollToList}
+        stripLabel={it ? "Icone della tavola sarda" : "Icons of the Sardinian table"}
+        pauseLabel={it ? "Metti in pausa la striscia" : "Pause the photo strip"}
+        playLabel={it ? "Riprendi la striscia" : "Play the photo strip"}
+        cards={SPECIALTIES.map((spec) => ({
+          image: spec.image,
+          pill: it ? spec.type.it : spec.type.en,
+          title: spec.title,
+          place: it ? spec.origin.it : spec.origin.en,
+        }))}
+        search={(
+          <form className="boat-book" aria-label={it ? `Cerca ${label}` : `Search ${label}`} onSubmit={(event) => { event.preventDefault(); scrollToList(); }}>
+            <label className="boat-book-field">
+              <PinIcon />
+              <span>
+                <small>{it ? "Località" : "Location"}</small>
+                <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
+                  <option value="all">{it ? "Tutte le località" : "All locations"}</option>
+                  {places.map((name) => <option key={name} value={name}>{name}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <PinIcon />
+              <span>
+                <small>{it ? "Esperienza" : "Experience"}</small>
+                <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
+                  <option value={label}>{label}</option>
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <CalendarIcon />
+              <span>
+                <small>{it ? "Date" : "Dates"}</small>
+                <select className="boat-book-value" value={month} onChange={(event) => setMonth(event.target.value)} aria-label={it ? "Date" : "Dates"}>
+                  <option value="">{it ? "Scegli date" : "Select dates"}</option>
+                  {MONTHS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <GuestsIcon />
+              <span>
+                <small>{it ? "Ospiti" : "Guests"}</small>
+                <select className="boat-book-value" value={guests} onChange={(event) => setGuests(event.target.value)} aria-label={it ? "Ospiti" : "Guests"}>
+                  {Array.from({ length: 11 }, (_, index) => String(index + 1)).concat("12+").map((value) => (
+                    <option key={value} value={value}>{value === "12+" ? (it ? "12+ ospiti" : "12+ guests") : value === "1" ? (it ? "1 ospite" : "1 guest") : (it ? `${value} ospiti` : `${value} guests`)}</option>
+                  ))}
+                </select>
+              </span>
+            </label>
+            <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
+          </form>
+        )}
+      />
 
-      <SpecialtyShowcase it={it} />
-
-      <section className="fw-search" id="fw-list">
-        <form className="boat-book" aria-label={it ? `Cerca ${label}` : `Search ${label}`} onSubmit={(event) => { event.preventDefault(); scrollToList(); }}>
-          <label className="boat-book-field">
-            <PinIcon />
-            <span>
-              <small>{it ? "Località" : "Location"}</small>
-              <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
-                <option value="all">{it ? "Tutte le località" : "All locations"}</option>
-                {places.map((name) => <option key={name} value={name}>{name}</option>)}
-              </select>
-            </span>
-          </label>
-          <label className="boat-book-field">
-            <PinIcon />
-            <span>
-              <small>{it ? "Esperienza" : "Experience"}</small>
-              <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
-                <option value={label}>{label}</option>
-              </select>
-            </span>
-          </label>
-          <label className="boat-book-field">
-            <CalendarIcon />
-            <span>
-              <small>{it ? "Date" : "Dates"}</small>
-              <select className="boat-book-value" value={month} onChange={(event) => setMonth(event.target.value)} aria-label={it ? "Date" : "Dates"}>
-                <option value="">{it ? "Scegli date" : "Select dates"}</option>
-                {MONTHS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
-              </select>
-            </span>
-          </label>
-          <label className="boat-book-field">
-            <GuestsIcon />
-            <span>
-              <small>{it ? "Ospiti" : "Guests"}</small>
-              <select className="boat-book-value" value={guests} onChange={(event) => setGuests(event.target.value)} aria-label={it ? "Ospiti" : "Guests"}>
-                {Array.from({ length: 11 }, (_, index) => String(index + 1)).concat("12+").map((value) => (
-                  <option key={value} value={value}>{value === "12+" ? (it ? "12+ ospiti" : "12+ guests") : value === "1" ? (it ? "1 ospite" : "1 guest") : (it ? `${value} ospiti` : `${value} guests`)}</option>
-                ))}
-              </select>
-            </span>
-          </label>
-          <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
-        </form>
-      </section>
-
-      <section className="fw-block" aria-labelledby="fw-classes">
+      <section className="fw-block" id="fw-list" aria-labelledby="fw-classes">
         <h2 id="fw-classes">{t.classes}</h2>
         <Catalogue title={{ en: "Food & Wine experiences", it: "Esperienze di cibo e vino" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
       </section>
