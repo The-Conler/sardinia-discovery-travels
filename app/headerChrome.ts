@@ -7,5 +7,6 @@ export function syncHeaderChrome(scrolled: boolean) {
     meta.setAttribute("name", "theme-color");
     document.head.appendChild(meta);
   }
+  if (document.documentElement.classList.contains("hs-sheet-open")) return;
   meta.setAttribute("content", color);
 }
