@@ -35,17 +35,30 @@ const COPY = {
     line2: "Blue Zone",
     experiencesTitle: "Experiences in the Blue Zone, and close by.",
     experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
+    aboutEyebrow: "The Blue Zone",
+    aboutTitle: "Where longevity is a way of life.",
+    aboutWhat: "What is a Blue Zone",
+    aboutWhatTitle: "A place where people live longer.",
     aboutLead: "A Blue Zone is a geographical region where an unusually high proportion of people live to an advanced age, often reaching 100 years or more. This exceptional longevity is associated with traditional diets, daily physical activity, strong family and community ties, and environmental and genetic factors.",
+    aboutPills: ["Traditional diet", "Daily movement", "Community ties", "Nature & genetics"],
+    aboutBegan: "How it began",
+    aboutBeganTitle: "Where it all started.",
     aboutOrigin: "The concept originated in Sardinia, Italy, where researchers Michel Poulain and Gianni Pes marked areas of exceptional longevity with blue circles on a map. It was later popularized worldwide by author Dan Buettner.",
+    aboutWorld: "Around the world",
     aboutZonesLead: "The five original Blue Zones are:",
+    aboutOriginTag: "Origin",
     aboutZones: [
-      { name: "Sardinia, Italy", home: true },
-      { name: "Okinawa, Japan", home: false },
-      { name: "Ikaria, Greece", home: false },
-      { name: "Nicoya Peninsula, Costa Rica", home: false },
-      { name: "Loma Linda, California, USA", home: false },
+      { name: "Sardinia, Italy", home: true, flag: "it" },
+      { name: "Okinawa, Japan", home: false, flag: "jp" },
+      { name: "Ikaria, Greece", home: false, flag: "gr" },
+      { name: "Nicoya Peninsula, Costa Rica", home: false, flag: "cr" },
+      { name: "Loma Linda, California, USA", home: false, flag: "us" },
     ],
+    aboutSeuloKicker: "Seulo spotlight",
+    aboutSeuloTitle: "A symbol of Sardinian longevity.",
     aboutSeulo: "Seulo, a small mountain village in the heart of Sardinia, is particularly renowned for its remarkable number of centenarians relative to its population. Its traditional way of life, close-knit community and deep connection to nature make it a symbol of Sardinian longevity.",
+    aboutSeuloFoot: "Seulo · Sardinia",
+    aboutMuralAlt: "Sardinian Blue Zone mural portrait of a centenarian woman in traditional headscarf with blue floral motifs",
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
@@ -77,17 +90,30 @@ const COPY = {
     line2: "Blue Zone",
     experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
     experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
+    aboutEyebrow: "La Blue Zone",
+    aboutTitle: "Dove la longevità è uno stile di vita.",
+    aboutWhat: "Che cos'è una Blue Zone",
+    aboutWhatTitle: "Un luogo dove si vive più a lungo.",
     aboutLead: "Una Blue Zone è una regione geografica in cui una percentuale insolitamente alta di persone raggiunge un'età molto avanzata, arrivando spesso a 100 anni o più. Questa longevità eccezionale è legata all'alimentazione tradizionale, all'attività fisica quotidiana, ai forti legami familiari e comunitari e a fattori ambientali e genetici.",
+    aboutPills: ["Alimentazione tradizionale", "Movimento quotidiano", "Legami di comunità", "Natura e genetica"],
+    aboutBegan: "Come è iniziato",
+    aboutBeganTitle: "Dove tutto è iniziato.",
     aboutOrigin: "Il concetto è nato in Sardegna, in Italia, dove i ricercatori Michel Poulain e Gianni Pes hanno tracciato dei cerchi blu su una mappa per indicare le aree di longevità eccezionale. In seguito è stato reso celebre in tutto il mondo dallo scrittore Dan Buettner.",
+    aboutWorld: "Nel mondo",
     aboutZonesLead: "Le cinque Blue Zone originali sono:",
+    aboutOriginTag: "Origine",
     aboutZones: [
-      { name: "Sardegna, Italia", home: true },
-      { name: "Okinawa, Giappone", home: false },
-      { name: "Ikaria, Grecia", home: false },
-      { name: "Penisola di Nicoya, Costa Rica", home: false },
-      { name: "Loma Linda, California, Stati Uniti", home: false },
+      { name: "Sardegna, Italia", home: true, flag: "it" },
+      { name: "Okinawa, Giappone", home: false, flag: "jp" },
+      { name: "Ikaria, Grecia", home: false, flag: "gr" },
+      { name: "Penisola di Nicoya, Costa Rica", home: false, flag: "cr" },
+      { name: "Loma Linda, California, Stati Uniti", home: false, flag: "us" },
     ],
+    aboutSeuloKicker: "In primo piano: Seulo",
+    aboutSeuloTitle: "Un simbolo della longevità sarda.",
     aboutSeulo: "Seulo, un piccolo paese di montagna nel cuore della Sardegna, è particolarmente noto per lo straordinario numero di centenari in rapporto alla sua popolazione. Il suo stile di vita tradizionale, la comunità molto unita e il profondo legame con la natura lo rendono un simbolo della longevità sarda.",
+    aboutSeuloFoot: "Seulo · Sardegna",
+    aboutMuralAlt: "Murale della Blue Zone in Sardegna con ritratto di donna anziana con fazzoletto tradizionale e motivi floreali blu",
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
@@ -148,6 +174,86 @@ function GuestsIcon() {
       <path d="M13.2 14.6c1.5-.3 3.2.5 4 2.9" />
     </svg>
   );
+}
+
+function ZoneFlag({ id }: { id: "it" | "jp" | "gr" | "cr" | "us" }) {
+  return (
+    <svg className="bz-flag" viewBox="0 0 22 15" width="22" height="15" aria-hidden="true">
+      {id === "it" ? (
+        <>
+          <rect width="22" height="15" fill="#fff" />
+          <rect width="7.34" height="15" fill="#009246" />
+          <rect x="14.66" width="7.34" height="15" fill="#ce2b37" />
+        </>
+      ) : null}
+      {id === "jp" ? (
+        <>
+          <rect width="22" height="15" fill="#fff" />
+          <circle cx="11" cy="7.5" r="4.2" fill="#bc002d" />
+        </>
+      ) : null}
+      {id === "gr" ? (
+        <>
+          <rect width="22" height="15" fill="#0d5eaf" />
+          <rect y="1.67" width="22" height="1.67" fill="#fff" />
+          <rect y="5" width="22" height="1.67" fill="#fff" />
+          <rect y="8.33" width="22" height="1.67" fill="#fff" />
+          <rect y="11.67" width="22" height="1.67" fill="#fff" />
+          <rect width="8.4" height="8.35" fill="#0d5eaf" />
+          <rect x="3.45" width="1.5" height="8.35" fill="#fff" />
+          <rect y="3.42" width="8.4" height="1.5" fill="#fff" />
+        </>
+      ) : null}
+      {id === "cr" ? (
+        <>
+          <rect width="22" height="15" fill="#002b7f" />
+          <rect y="2.5" width="22" height="2.5" fill="#fff" />
+          <rect y="5" width="22" height="5" fill="#ce1126" />
+          <rect y="10" width="22" height="2.5" fill="#fff" />
+        </>
+      ) : null}
+      {id === "us" ? (
+        <>
+          <rect width="22" height="15" fill="#fff" />
+          <rect width="22" height="1.15" fill="#b22234" />
+          <rect y="2.3" width="22" height="1.15" fill="#b22234" />
+          <rect y="4.6" width="22" height="1.15" fill="#b22234" />
+          <rect y="6.9" width="22" height="1.15" fill="#b22234" />
+          <rect y="9.2" width="22" height="1.15" fill="#b22234" />
+          <rect y="11.5" width="22" height="1.15" fill="#b22234" />
+          <rect y="13.8" width="22" height="1.2" fill="#b22234" />
+          <rect width="9.2" height="8.05" fill="#3c3b6e" />
+          <circle cx="1.8" cy="1.6" r="0.45" fill="#fff" />
+          <circle cx="3.6" cy="1.6" r="0.45" fill="#fff" />
+          <circle cx="5.4" cy="1.6" r="0.45" fill="#fff" />
+          <circle cx="7.2" cy="1.6" r="0.45" fill="#fff" />
+          <circle cx="2.7" cy="3.2" r="0.45" fill="#fff" />
+          <circle cx="4.5" cy="3.2" r="0.45" fill="#fff" />
+          <circle cx="6.3" cy="3.2" r="0.45" fill="#fff" />
+          <circle cx="1.8" cy="4.8" r="0.45" fill="#fff" />
+          <circle cx="3.6" cy="4.8" r="0.45" fill="#fff" />
+          <circle cx="5.4" cy="4.8" r="0.45" fill="#fff" />
+          <circle cx="7.2" cy="4.8" r="0.45" fill="#fff" />
+          <circle cx="2.7" cy="6.4" r="0.45" fill="#fff" />
+          <circle cx="4.5" cy="6.4" r="0.45" fill="#fff" />
+          <circle cx="6.3" cy="6.4" r="0.45" fill="#fff" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
+
+function PillIcon({ id }: { id: 0 | 1 | 2 | 3 }) {
+  if (id === 0) {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z" /><path d="M5 19c3-4 6-7 10-9" /></svg>;
+  }
+  if (id === 1) {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8" /><path d="M9 21l2.2-5.2-2-2.3.8-4.6 3.2 1.6 2 2.6 2.3.6" /><path d="M10 8.9 7.2 11l-.7 2.6" /><path d="m13.4 15.8 2 5.2" /></svg>;
+  }
+  if (id === 2) {
+    return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3" /><path d="M3.5 19.5c.6-3.2 2.7-5 5.5-5s4.9 1.8 5.5 5" /><circle cx="16.8" cy="9" r="2.3" /><path d="M16 14.6c2.4.1 4 1.8 4.5 4.4" /></svg>;
+  }
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 19 6.5-11 3.6 5.8 2-3 5.9 8.2Z" /><path d="m7.6 11.3 1.9 1.6 1.6-1.4" /></svg>;
 }
 
 function scrollToExperiences() {
@@ -272,20 +378,57 @@ export function BlueZoneView() {
         )}
       />
 
-      <section className="bz-about" aria-label={it ? "Che cos'è una Blue Zone" : "What a Blue Zone is"}>
-        <div className="bz-about-grid">
-          <div className="bz-about-copy">
-            <p className="bz-about-lead">{t.aboutLead}</p>
-            <p>{t.aboutOrigin}</p>
+      <section className="bz-about" aria-labelledby="bz-about-title">
+        <div className="bz-about-head">
+          <p className="bz-about-eyebrow">{t.aboutEyebrow}</p>
+          <h2 id="bz-about-title">{t.aboutTitle}</h2>
+        </div>
+        <div className="bz-bento">
+          <div className="bz-bento-row bz-bento-row-1">
+            <article className="bz-bento-card bz-bento-what">
+              <p className="bz-bento-lbl">{t.aboutWhat}</p>
+              <h3>{t.aboutWhatTitle}</h3>
+              <p>{t.aboutLead}</p>
+              <ul className="bz-bento-pills">
+                {t.aboutPills.map((label, index) => (
+                  <li key={label}>
+                    <PillIcon id={index as 0 | 1 | 2 | 3} />
+                    {label}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="bz-bento-card bz-bento-began">
+              <p className="bz-bento-lbl">{t.aboutBegan}</p>
+              <h3>{t.aboutBeganTitle}</h3>
+              <p>{t.aboutOrigin}</p>
+            </article>
           </div>
-          <div className="bz-about-zones">
-            <p className="bz-about-zones-label">{t.aboutZonesLead}</p>
-            <ul className="bz-about-list">
-              {t.aboutZones.map((zone) => (
-                <li key={zone.name} className={zone.home ? "is-home" : undefined}>{zone.name}</li>
-              ))}
-            </ul>
-            <p className="bz-about-seulo">{t.aboutSeulo}</p>
+          <div className="bz-bento-row bz-bento-row-2">
+            <article className="bz-bento-card bz-bento-zones">
+              <p className="bz-bento-lbl">{t.aboutWorld}</p>
+              <h3>{t.aboutZonesLead}</h3>
+              <ul className="bz-bento-zlist">
+                {t.aboutZones.map((zone) => (
+                  <li key={zone.name} className={zone.home ? "is-home" : undefined}>
+                    <ZoneFlag id={zone.flag} />
+                    <span>{zone.name}</span>
+                    {zone.home ? <em>{t.aboutOriginTag}</em> : null}
+                  </li>
+                ))}
+              </ul>
+            </article>
+            <article className="bz-bento-card bz-bento-seulo">
+              <div className="bz-bento-seulo-copy">
+                <p className="bz-bento-lbl">{t.aboutSeuloKicker}</p>
+                <h3>{t.aboutSeuloTitle}</h3>
+                <p>{t.aboutSeulo}</p>
+                <p className="bz-bento-seulo-foot"><i aria-hidden="true" />{t.aboutSeuloFoot}</p>
+              </div>
+              <div className="bz-bento-seulo-photo">
+                <img src={PHOTOS.womanMural} alt={t.aboutMuralAlt} width={1254} height={1254} />
+              </div>
+            </article>
           </div>
         </div>
       </section>
