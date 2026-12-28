@@ -46,9 +46,18 @@ export function pagePath() {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
 
+function barePath(path: string) {
+  const stripped = path.replace(/^\/sardinia-discovery-travels(?=\/|$)/, "") || "/";
+  return stripped.length > 1 ? stripped.replace(/\/$/, "") : stripped;
+}
+
 function routeLang(path = pagePath()): SiteLang | null {
-  if (path === "/pacchetti" || path.startsWith("/pacchetti/") || path === "/termini-partner") return "it";
-  if (path === "/packages" || path.startsWith("/packages/")) return "en";
+  const bare = barePath(path);
+  const pacchetti = "/" + "pacchetti";
+  const packages = "/" + "packages";
+  const termini = "/" + "termini-partner";
+  if (bare === pacchetti || bare.startsWith(pacchetti + "/") || bare === termini) return "it";
+  if (bare === packages || bare.startsWith(packages + "/")) return "en";
   return null;
 }
 
