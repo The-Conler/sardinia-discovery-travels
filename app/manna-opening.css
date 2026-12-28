@@ -438,7 +438,6 @@
   .manna-actions .button-02 .circle { width: 52px; }
   .manna-actions .button-02 .inner { padding-inline: 51px; font-size: 15px; }
   .manna-actions .button-02:hover .inner { margin-right: 58px; padding-inline: 22px; }
-  .manna-wrap { padding-right: 72px; }
   .manna-band .stock-label { top: 108px; right: 16px; }
   .manna-search .boat-book {
     grid-template-columns: 1fr;
