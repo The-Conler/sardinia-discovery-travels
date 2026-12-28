@@ -98,11 +98,14 @@ export function FoodWineView() {
   const [place, setPlace] = useState("all");
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
+  const foodCards = useMemo(
+    () => [...nadirWine ? [nadirWine] : [], ...slowFood, ...cheeseTastings, ...COOKING, ...SHEPHERD].filter((card) => card.slug !== "cowbell-making-tonara" && card.slug !== "shared"),
+    [],
+  );
   const places = useMemo(() => {
-    const names = [...COOKING, ...SHEPHERD, nadirWine, ...slowFood, ...cheeseTastings].map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
+    const names = foodCards.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
     return [...new Set(names)];
-  }, [it]);
-  const foodCards = [...nadirWine ? [nadirWine] : [], ...slowFood, ...cheeseTastings, ...COOKING, ...SHEPHERD];
+  }, [foodCards, it]);
   const shown = place === "all" ? foodCards : foodCards.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
   return (
     <>
