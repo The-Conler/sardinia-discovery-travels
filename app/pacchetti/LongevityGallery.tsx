@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LONGEVITY_PHOTOS, longevitySrc, type LongevityPhoto } from "./longevityPhotos";
 import "./longevity-gallery.css";
 
-export function LongevityGallery({ it }: { it: boolean }) {
+export function LongevityGallery({ it, headingId = "lg-gallery-title" }: { it: boolean; headingId?: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const photo = open == null ? null : LONGEVITY_PHOTOS[open];
 
@@ -20,8 +20,8 @@ export function LongevityGallery({ it }: { it: boolean }) {
   }, [open]);
 
   return (
-    <section className="lg-gallery" aria-labelledby="lg-gallery-title">
-      <h2 id="lg-gallery-title">{it ? "Galleria" : "Gallery"}</h2>
+    <section className="lg-gallery" aria-labelledby={headingId}>
+      <h2 id={headingId}>{it ? "Galleria" : "Gallery"}</h2>
       <p>{it ? "Le fotografie del viaggio nella Blue Zone, dal bosco di Santa Barbara ai laboratori e agli incontri." : "Photographs from the Blue Zone journey, from the Santa Barbara forest to the workshops and local encounters."}</p>
       <div className="lg-gallery-grid">
         {LONGEVITY_PHOTOS.map((item, index) => (
