@@ -18,6 +18,7 @@ import { trackViewPackage } from "../analytics";
 import { LongevityGallery } from "./LongevityGallery";
 import { LongevitySeo } from "./LongevitySeo";
 import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
+import { LongevityOpening } from "./LongevityOpening";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -169,10 +170,12 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         description: copy.intro,
         provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
       }} />}
+      {longevity ? <LongevityOpening pkg={pkg} /> : (
+      <>
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
-            <img key={src} src={src} alt={longevity ? (lang === "it" ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en) : "Sardinia travel photo"} width={longevity ? LONGEVITY_HERO.width : undefined} height={longevity ? LONGEVITY_HERO.height : undefined} className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: carnivalPhotoFocus(src) ?? HERO_FOCUS[pkg.slug] ?? "center" }} />
+            <img key={src} src={src} alt="Sardinia travel photo" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: carnivalPhotoFocus(src) ?? HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
@@ -207,6 +210,8 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </button>
         </div>
       </section>
+      </>
+      )}
 
       {copy.themes || copy.quote ? (
         <section className="pkd-editorial" aria-label={copy.themes ?? copy.title}>
