@@ -12,7 +12,7 @@
 .ev-pill .circle { height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
 .ev-pill .inner { padding-inline: calc(48 * var(--pu)); }
 .ev-pill .circle { width: calc(48 * var(--pu)); }
-.ev-pill:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.ev-pill:hover .inner { width: max-content; margin-right: calc(52 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 
 .ev-hero {
   position: relative;
@@ -426,7 +426,7 @@
   .ev-pill { font-size: 15px; }
   .ev-pill .circle { width: 44px; }
   .ev-pill .inner { padding-inline: 46px; }
-  .ev-pill:hover .inner { width: calc(100% - 48px); padding-inline: 22px; }
+  .ev-pill:hover .inner { width: max-content; margin-right: 48px; padding-inline: 22px; }
   .ev-hero-count { position: static; align-self: flex-start; max-width: 100%; margin: 4px 0 0; font-size: 14px; }
   .ev-collection { padding: 36px 20px 12px; }
   .ev-head { align-items: flex-start; }

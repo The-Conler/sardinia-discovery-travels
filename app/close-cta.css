@@ -36,7 +36,7 @@
 .close-cta-pill .circle { height: calc(56 * var(--pu)); font-size: calc(17 * var(--pu)); }
 .close-cta-pill .inner { padding-inline: calc(52 * var(--pu)); }
 .close-cta-pill .circle { width: calc(56 * var(--pu)); }
-.close-cta-pill:hover .inner { width: calc(100% - calc(60 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.close-cta-pill:hover .inner { width: max-content; margin-right: calc(60 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 
 @media (min-width: 1024px) {
   .close-cta h2 { white-space: nowrap; }
@@ -61,5 +61,5 @@
   .close-cta-pill { min-width: 0; font-size: 16px; }
   .close-cta-pill .inner { padding-inline: 50px; }
   .close-cta-pill .circle { width: 52px; }
-  .close-cta-pill:hover .inner { width: calc(100% - 56px); padding-inline: 22px; }
+  .close-cta-pill:hover .inner { width: max-content; margin-right: 56px; padding-inline: 22px; }
 }

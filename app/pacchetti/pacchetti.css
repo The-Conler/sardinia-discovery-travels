@@ -855,7 +855,7 @@ body:has(.pk-detail) { background: #161412; }
   transform: translateX(-100%);
   transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1) 0.1s;
 }
-.pk-stories .pk-story-cta.button-02:hover .inner { width: calc(100% - calc(44 * var(--px, 1px))); padding-inline: calc(20 * var(--px, 1px)); }
+.pk-stories .pk-story-cta.button-02:hover .inner { width: max-content; margin-right: calc(44 * var(--px, 1px)); padding-inline: calc(20 * var(--px, 1px)); }
 .pk-stories .pk-story-cta.button-02:hover .circle { scale: 1; }
 .pk-stories .pk-story-cta.button-02:hover .circle span { transform: translateX(0); }
 .pk-stories-foot {
@@ -1249,7 +1249,7 @@ body:has(.pk-detail) { background: #161412; }
 .pk-page .button-02 .circle,
 .pk-detail .button-02 .circle { width: calc(48 * var(--pu)); }
 .pk-page .button-02:hover .inner,
-.pk-detail .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.pk-detail .button-02:hover .inner { width: max-content; margin-right: calc(52 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 /* The request pill's label is centred. Shrinking the inner clips the first and last letters. Keep the full label and leave room for the arrow circle. */
 .pk-detail .pkd-actions .button-02 { overflow: visible; color: #1f1d1c; }
 .pk-detail .pkd-actions .button-02 .inner,
@@ -1262,6 +1262,7 @@ body:has(.pk-detail) { background: #161412; }
 }
 .pk-detail .pkd-actions .button-02:hover .inner {
   width: auto;
+  margin-right: 0;
   padding-right: calc(62 * var(--pu));
 }
 .pk-deal .arrow_link,

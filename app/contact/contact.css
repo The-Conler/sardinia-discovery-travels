@@ -336,7 +336,7 @@
 .button-02--teal.ct-btn .inner,.button-02--teal.ct-btn .circle{color:var(--ct-cream)}
 .button-02.ct-btn:disabled{cursor:not-allowed}
 .button-02.ct-btn:disabled .inner{background-color:rgba(255,255,255,.1);color:rgba(248,244,238,.4)}
-.button-02.ct-btn:disabled:hover .inner{width:100%}
+.button-02.ct-btn:disabled:hover .inner{width:100%;margin-right:0}
 .button-02.ct-btn:disabled:hover .circle{scale:0}
 .ct-back{display:inline-flex;align-items:center;height:48px;padding:0 32px;border-radius:999px;border:1.5px solid rgba(248,244,238,.28);background:transparent;color:var(--ct-cream);font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:border-color .2s var(--ct-ease)}
 .ct-back:hover{border-color:var(--ct-cream)}

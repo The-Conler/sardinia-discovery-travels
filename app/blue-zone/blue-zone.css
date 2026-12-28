@@ -38,7 +38,7 @@
 .bz-pill .circle { height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
 .bz-pill .inner { padding-inline: calc(48 * var(--pu)); }
 .bz-pill .circle { width: calc(48 * var(--pu)); }
-.bz-pill:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.bz-pill:hover .inner { width: max-content; margin-right: calc(52 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 
 .bz-hero {
   position: relative;
@@ -518,7 +518,7 @@
 
 .bz-xp-banner-cta .inner { padding-inline: calc(52 * var(--pu)); }
 .bz-xp-banner-cta .circle { width: calc(56 * var(--pu)); }
-.bz-xp-banner-cta:hover .inner { width: calc(100% - calc(60 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.bz-xp-banner-cta:hover .inner { width: max-content; margin-right: calc(60 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 
 .bz-experiences .sx-page,
 .bz-experiences .sx-page--cards {
@@ -833,7 +833,7 @@ body:has(.bz-close) [data-footer-2] .scene::after {
   .bz-xp-banner-cta { min-width: 0; font-size: 16px; }
   .bz-xp-banner-cta .inner { padding-inline: 50px; }
   .bz-xp-banner-cta .circle { width: 52px; }
-  .bz-xp-banner-cta:hover .inner { width: calc(100% - 56px); padding-inline: 22px; }
+  .bz-xp-banner-cta:hover .inner { width: max-content; margin-right: 56px; padding-inline: 22px; }
   .bz-life-habits { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
   .bz-life-habits li { padding: 20px; }
   .bz-life-habits strong { font-size: 22px; }

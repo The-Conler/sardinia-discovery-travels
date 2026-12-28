@@ -103,51 +103,52 @@
   }
   .manna-bottom {
     flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: flex-end;
-    gap: calc(16 * var(--pu)) calc(18 * var(--pu));
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: calc(12 * var(--pu));
   }
-  .manna-search { flex: 1 1 calc(720 * var(--pu)); min-width: min(100%, calc(640 * var(--pu))); }
-  .manna-actions { flex: none; margin-left: auto; }
+  .manna-search { flex: 1 1 auto; min-width: 0; }
+  .manna-actions { flex: none; margin-left: 0; }
 }
 
 .manna-actions {
   display: flex;
   flex: none;
-  gap: calc(12 * var(--pu));
-  align-items: flex-end;
+  gap: calc(10 * var(--pu));
+  align-items: center;
 }
 
 .manna-actions .button-02 {
   display: inline-flex;
   flex: none;
-  height: calc(48 * var(--pu));
-  color: #1f1d1c;
+  height: calc(58 * var(--pu));
+  color: #1c1a18;
 }
 
 .manna-actions .button-02 .inner,
 .manna-actions .button-02 .circle {
-  height: calc(48 * var(--pu));
-  background-color: #f8f4ee;
-  color: #1f1d1c;
-  font-size: calc(16 * var(--pu));
-  font-weight: 600;
+  height: calc(58 * var(--pu));
+  border-radius: calc(18 * var(--pu));
+  background-color: #f6f2eb;
+  color: #1c1a18;
+  font-size: calc(15 * var(--pu));
+  font-weight: 650;
 }
 
-.manna-actions .button-02 .inner { padding-inline: calc(48 * var(--pu)); }
+.manna-actions .button-02 .inner { padding-inline: calc(54 * var(--pu)); }
 
-.manna-actions .button-02 .circle { width: calc(48 * var(--pu)); }
+.manna-actions .button-02 .circle { width: calc(58 * var(--pu)); }
 
-.manna-actions .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
+.manna-actions .button-02:hover .inner { width: max-content; margin-right: calc(64 * var(--pu)); padding-inline: calc(22 * var(--pu)); }
 
 .manna-actions .button-02.is-dark { color: #f8f4ee; }
 
 .manna-actions .button-02.is-dark .inner,
 .manna-actions .button-02.is-dark .circle {
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(27, 29, 29, 0.78);
-  color: #f8f4ee;
+  background: rgba(18, 19, 19, 0.55);
+  color: #fff;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
@@ -162,14 +163,74 @@
   transform: none;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.85fr) auto;
+  align-items: center;
   width: 100%;
   max-width: none;
+  height: calc(58 * var(--pu));
   margin: 0;
-  border-radius: 28px;
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  padding: calc(6 * var(--pu));
+  border-radius: calc(18 * var(--pu));
+  background: #f6f2eb;
+  box-shadow: none;
 }
 
-.manna-search .boat-book-search { justify-self: end; }
+.manna-search .boat-book-field {
+  gap: calc(10 * var(--pu));
+  height: 100%;
+  padding: 0 calc(14 * var(--pu));
+}
+
+.manna-search .boat-book-field + .boat-book-field { border-left: 1px solid rgba(28, 26, 24, 0.12); }
+
+.manna-search .boat-book-field svg {
+  width: calc(18 * var(--pu));
+  height: calc(18 * var(--pu));
+  stroke: #2a2724;
+  stroke-width: 1.7;
+}
+
+.manna-search .boat-book-field small {
+  color: #6f6962;
+  font-size: calc(11 * var(--pu));
+  font-weight: 550;
+  line-height: 1.1;
+}
+
+.manna-search .boat-book-value {
+  color: #1c1a18;
+  font-size: calc(14 * var(--pu));
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.manna-search .boat-book-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(8 * var(--pu));
+  justify-self: end;
+  height: calc(46 * var(--pu));
+  margin: 0;
+  padding: 0 calc(16 * var(--pu));
+  border-radius: calc(12 * var(--pu));
+  background: #147a7e;
+  color: #fff;
+  font-size: calc(14 * var(--pu));
+  font-weight: 650;
+}
+
+.manna-search .boat-book-search svg {
+  width: calc(16 * var(--pu));
+  height: calc(16 * var(--pu));
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.manna-search .boat-book-search:hover,
+.manna-search .boat-book-search:focus-visible { background: #11686c; }
 
 .manna-pause {
   position: absolute;
@@ -336,24 +397,37 @@
     line-height: 0.98;
   }
   .manna-actions { width: 100%; flex-wrap: wrap; }
-  .manna-actions .button-02 .inner { padding-inline: 48px; font-size: 15px; }
-  .manna-actions .button-02:hover .inner { padding-inline: 22px; }
+  .manna-actions .button-02,
+  .manna-actions .button-02 .inner,
+  .manna-actions .button-02 .circle { height: 52px; }
+  .manna-actions .button-02 .inner,
+  .manna-actions .button-02 .circle { border-radius: 16px; }
+  .manna-actions .button-02 .circle { width: 52px; }
+  .manna-actions .button-02 .inner { padding-inline: 51px; font-size: 15px; }
+  .manna-actions .button-02:hover .inner { margin-right: 58px; padding-inline: 22px; }
   .manna-wrap { padding-right: 72px; }
   .manna-band .stock-label { top: 108px; right: 16px; }
   .manna-search .boat-book {
     grid-template-columns: 1fr;
     width: 100%;
+    height: auto;
     margin: 0;
     padding: 8px;
-    border-radius: 22px;
+    border-radius: 18px;
     transform: none;
+  }
+  .manna-search .boat-book-field {
+    min-height: 52px;
+    padding: 8px 12px;
   }
   .manna-search .boat-book-field + .boat-book-field,
   .manna-search .boat-book-field:nth-child(even) { border-left: 0; }
   .manna-search .boat-book-search {
     grid-column: 1 / -1;
-    width: calc(100% - 12px);
-    margin: 8px auto 10px;
+    width: 100%;
+    height: 46px;
+    margin: 6px 0 2px;
+    border-radius: 12px;
   }
   .manna-card {
     flex-basis: 66.667vw;

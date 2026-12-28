@@ -13,6 +13,20 @@ export type MannaCard = {
 };
 
 const SPEED = 24;
+const EDGE = 0.24;
+const EDGE_BOOST = 3.2;
+
+function edgeTarget(ratio: number, ambient: number) {
+  if (ratio <= EDGE) {
+    const t = (EDGE - ratio) / EDGE;
+    return -ambient * (1 + t * (EDGE_BOOST - 1));
+  }
+  if (ratio >= 1 - EDGE) {
+    const t = (ratio - (1 - EDGE)) / EDGE;
+    return ambient * (1 + t * (EDGE_BOOST - 1));
+  }
+  return ambient;
+}
 
 export function MannaStrip({
   cards,
@@ -29,11 +43,14 @@ export function MannaStrip({
   const loopRef = useRef(0);
   const pausedRef = useRef(paused);
   const hoverRef = useRef(false);
+  const steerRef = useRef({ active: false, ratio: 0.5 });
+  const velocityRef = useRef(0);
+  const fineRef = useRef(false);
   const dragRef = useRef<{ x: number; start: number; lastX: number; lastT: number; vx: number } | null>(null);
   const flingRef = useRef(0);
   const [loopCards, setLoopCards] = useState(() => [...cards, ...cards, ...cards]);
 
-  pausedRef.current = paused;
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -60,6 +77,10 @@ export function MannaStrip({
     const track = trackRef.current;
     if (!track) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const fine = window.matchMedia("(pointer: fine) and (hover: hover)");
+    const syncFine = () => { fineRef.current = fine.matches; };
+    syncFine();
+    fine.addEventListener("change", syncFine);
     let frame = 0;
     let last = performance.now();
 
@@ -79,11 +100,20 @@ export function MannaStrip({
         if (Math.abs(flingRef.current) > 8) {
           offsetRef.current = wrap(offsetRef.current + flingRef.current * dt);
           flingRef.current *= Math.pow(0.92, dt * 60);
+          velocityRef.current = flingRef.current;
         } else {
           flingRef.current = 0;
           const zoom = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--site-zoom")) || 1;
-          const moving = !pausedRef.current && !hoverRef.current && !reduce.matches;
-          if (moving) offsetRef.current = wrap(offsetRef.current + (SPEED / zoom) * dt);
+          const ambient = SPEED / zoom;
+          let target = 0;
+          if (!pausedRef.current && !reduce.matches) {
+            if (fineRef.current && steerRef.current.active) target = edgeTarget(steerRef.current.ratio, ambient);
+            else if (!hoverRef.current || fineRef.current) target = ambient;
+          }
+          const blend = 1 - Math.exp(-dt / 0.16);
+          velocityRef.current += (target - velocityRef.current) * blend;
+          if (Math.abs(velocityRef.current) < 0.02 && target === 0) velocityRef.current = 0;
+          offsetRef.current = wrap(offsetRef.current + velocityRef.current * dt);
         }
       }
       track.style.transform = `translate3d(${-offsetRef.current}px, 0, 0)`;
@@ -91,7 +121,10 @@ export function MannaStrip({
     };
 
     frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(frame);
+      fine.removeEventListener("change", syncFine);
+    };
   }, []);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -140,7 +173,17 @@ export function MannaStrip({
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onMouseEnter={() => { hoverRef.current = true; }}
-      onMouseLeave={() => { hoverRef.current = false; }}
+      onMouseMove={(event) => {
+        if (!fineRef.current || dragRef.current) return;
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        steerRef.current = { active: true, ratio };
+      }}
+      onMouseLeave={() => {
+        hoverRef.current = false;
+        steerRef.current = { active: false, ratio: 0.5 };
+      }}
     >
       <div className="manna-track" ref={trackRef}>
         {loopCards.map((card, index) => (

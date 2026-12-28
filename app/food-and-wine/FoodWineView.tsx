@@ -53,6 +53,27 @@ function GuestsIcon() {
   );
 }
 
+function BinocularsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="7" cy="14.2" r="3.6" />
+      <circle cx="17" cy="14.2" r="3.6" />
+      <path d="M10.6 14.2h2.8" />
+      <path d="M4.2 11.2 6.1 5.6h3.1L10.4 11" />
+      <path d="M19.8 11.2 17.9 5.6h-3.1L13.6 11" />
+    </svg>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.2" />
+      <path d="m16 16 4.2 4.2" />
+    </svg>
+  );
+}
+
 function scrollToList() {
   const el = document.getElementById("fw-list");
   if (!el) return;
@@ -136,7 +157,7 @@ export function FoodWineView() {
               </span>
             </label>
             <label className="boat-book-field">
-              <PinIcon />
+              <BinocularsIcon />
               <span>
                 <small>{it ? "Esperienza" : "Experience"}</small>
                 <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
@@ -165,7 +186,7 @@ export function FoodWineView() {
                 </select>
               </span>
             </label>
-            <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
+            <button className="boat-book-search" type="submit"><SearchIcon />{it ? "Cerca" : "Search"}</button>
           </form>
         )}
       />
