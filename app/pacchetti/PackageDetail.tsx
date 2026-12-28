@@ -106,7 +106,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     dates.length ? { icon: "calendar" as const, label: lang === "it" ? "Date" : "Dates", text: dates.join(" · ") } : null,
     pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
     people,
-    { icon: "euro" as const, label: lang === "it" ? "Prezzo da" : "Price from", text: priceText },
+    { icon: "euro" as const, label: pkg.slug === "pacchetto-carnevale" ? (lang === "it" ? "Prezzo" : "Price") : (lang === "it" ? "Prezzo da" : "Price from"), text: priceText },
   ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [

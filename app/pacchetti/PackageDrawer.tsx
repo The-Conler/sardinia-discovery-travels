@@ -91,7 +91,7 @@ export function PackageDrawer({
     { icon: "timer" as const, label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     pkg.dates.length ? { icon: "calendar" as const, label: t.factDates, value: pkg.dates.map((d) => d[lang]).join(" · ") } : null,
     group ? { icon: "users" as const, label: t.factGroup, value: group } : null,
-    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
+    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${price} ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
   ].filter((row): row is { icon: "timer" | "calendar" | "users" | "euro"; label: string; value: string } => !!row);
   const know = [
     stay ? { label: t.factStay, value: stay } : null,
