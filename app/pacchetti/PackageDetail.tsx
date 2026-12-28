@@ -17,7 +17,7 @@ import { JsonLd } from "../JsonLd";
 import { trackViewPackage } from "../analytics";
 import { LongevityGallery } from "./LongevityGallery";
 import { LongevitySeo } from "./LongevitySeo";
-import { LONGEVITY_HERO, longevityAltForSrc, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
+import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 

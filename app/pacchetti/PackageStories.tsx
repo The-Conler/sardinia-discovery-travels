@@ -10,7 +10,6 @@ import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
-import { longevityAltForSrc } from "./longevityPhotos";
 
 const THEME_ICON = {
   mare: "waves",
@@ -508,7 +507,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
               return (
                 <article key={pkg.slug} className="pk-story" aria-label={title}>
                   <div className={`pk-story-media${photo ? "" : " is-plain"}`}>
-                    {photo ? <img className="pk-story-photo" src={photo} alt={longevityAltForSrc(photo, lang === "it") || title} draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
+                    {photo ? <img className="pk-story-photo" src={photo} alt={title} draggable={false} style={{ objectPosition: FOCUS[pkg.slug] ?? "center" }} /> : null}
                     {photo ? <div className="pk-story-shade" aria-hidden="true" /> : null}
                     {isStockPhoto(photo || standIn) ? <StockLabel /> : null}
                     <p className="pk-story-chip">

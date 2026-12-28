@@ -47,13 +47,6 @@
   object-fit: cover;
 }
 
-.lg-gallery-grid figcaption {
-  padding: 10px 12px 14px;
-  color: #d8d0c6;
-  font-size: 13px;
-  line-height: 1.4;
-}
-
 .lg-lightbox {
   position: fixed;
   inset: 0;
@@ -78,14 +71,6 @@
   border-radius: 16px;
   background: #1b1c1c;
 }
-
-.lg-lightbox figcaption {
-  display: grid;
-  gap: 6px;
-  margin-top: 12px;
-}
-
-.lg-lightbox figcaption span { color: #d8d0c6; line-height: 1.45; }
 
 .lg-lightbox-close,
 .lg-lightbox-nav {
@@ -121,5 +106,4 @@
   .lg-gallery { padding: 32px 16px 48px; }
   .lg-gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .lg-gallery-grid img { height: 140px; }
-  .lg-gallery-grid figcaption { font-size: 12px; }
 }
