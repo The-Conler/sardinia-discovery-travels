@@ -224,18 +224,16 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
               <img src={longevitySrc(mosaic[1].filename)} alt={it ? mosaic[1].alt_it : mosaic[1].alt_en} width={mosaic[1].width} height={mosaic[1].height} />
             </button>
             <div className="ed-side-bottom">
-              {mosaic.slice(2).map((item, index) => (
-                <div key={item.filename} className="lg-d-tile">
-                  <button type="button" className="ed-tile" onClick={() => openPhoto(item.filename)}>
-                    <img src={longevitySrc(item.filename)} alt={it ? item.alt_it : item.alt_en} width={item.width} height={item.height} />
-                  </button>
-                  {index === mosaic.slice(2).length - 1 && extra > 0 ? (
-                    <button type="button" className="ed-more lg-d-more" onClick={() => setLight(0)}>+{extra} {detail.photos}</button>
-                  ) : null}
-                </div>
+              {mosaic.slice(2).map((item) => (
+                <button type="button" key={item.filename} className="ed-tile" onClick={() => openPhoto(item.filename)}>
+                  <img src={longevitySrc(item.filename)} alt={it ? item.alt_it : item.alt_en} width={item.width} height={item.height} />
+                </button>
               ))}
             </div>
           </div>
+          {extra > 0 ? (
+            <button type="button" className="ed-more" onClick={() => setLight(0)}>+{extra} {detail.photos}</button>
+          ) : null}
         </div>
 
         <div className="ed-split">
