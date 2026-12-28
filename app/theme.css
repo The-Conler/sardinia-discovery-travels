@@ -246,7 +246,35 @@ html[data-theme="dark"] .bc-catalogue {
   background: var(--page-bg, #121313);
 }
 
+/* Full-bleed heroes dissolve into the dark page instead of ending on a hard edge. */
+.sx-hero-open .sx-hero-media,
+.ev-hero-media,
+.ht-hero-media {
+  overflow: hidden;
+}
+.sx-hero-open .sx-hero-media::after,
+.ev-hero-media::after,
+.ht-hero-media::after,
+.pk-slidehero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: calc(180px / var(--site-zoom, 1));
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, #121313);
+}
+.pk-slidehero { position: relative; }
+.pk-slidehero-ui { z-index: 2; }
+
 @media (max-width: 768px) {
+  .sx-hero-open .sx-hero-media::after,
+  .ev-hero-media::after,
+  .ht-hero-media::after,
+  .pk-slidehero::after,
+  .boat-hero::after { height: 150px; }
   .travel-header .nav-actions,
   .travel-header.is-scrolled .nav-actions { gap: 4px; }
 }

@@ -4645,9 +4645,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   right: 0;
   bottom: 0;
   z-index: 1;
-  height: 34%;
+  height: calc(180px / var(--site-zoom, 1));
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(31, 29, 28, 0), rgba(31, 29, 28, 0.45));
+  background: linear-gradient(to bottom, transparent, #121313);
 }
 
 .boat-hero-shade {
