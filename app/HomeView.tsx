@@ -23,6 +23,7 @@ import { packageStock } from "./stock/slots";
 import { toggleBasket, useBasket } from "./basket/store";
 import { basketCopy } from "./basket/copy";
 import { CardExploreLink } from "./CardExplore";
+import { HeroSearchMobile } from "./HeroSearchMobile";
 import "./plan-your-trip/plan.css";
 import "./home-mobile.css";
 
@@ -188,6 +189,8 @@ export function HomeView() {
   const [whenOpen, setWhenOpen] = useState(false);
   const [whenStart, setWhenStart] = useState("");
   const [whenEnd, setWhenEnd] = useState("");
+  const [homePeople, setHomePeople] = useState(2);
+  const [homeBudget, setHomeBudget] = useState("");
   const whenRef = useRef<HTMLDivElement | null>(null);
   const [menuMounted, setMenuMounted] = useState(false);
   const [menuOrigin, setMenuOrigin] = useState<CSSProperties>({});
@@ -1000,6 +1003,83 @@ export function HomeView() {
               </button>
             </div>
           </form>
+          <HeroSearchMobile
+            it={selectedLanguage.code === "it"}
+            summary={[
+              tripKind ? (PLAN_KINDS.find((item) => item.id === tripKind)?.[selectedLanguage.code === "it" ? "shortIt" : "shortEn"] || "") : (selectedLanguage.code === "it" ? "Qualsiasi viaggio" : "Any trip"),
+              whenStart ? (whenEnd && tripKind !== "experience" ? `${formatDay(whenStart, selectedLanguage.code === "it" ? "it" : "en")} / ${formatDay(whenEnd, selectedLanguage.code === "it" ? "it" : "en")}` : formatDay(whenStart, selectedLanguage.code === "it" ? "it" : "en")) : (selectedLanguage.code === "it" ? "Qualsiasi data" : "Any dates"),
+              homePeople === 1 ? (selectedLanguage.code === "it" ? "1 ospite" : "1 guest") : (selectedLanguage.code === "it" ? `${homePeople} ospiti` : `${homePeople} guests`),
+            ].join(" · ")}
+            searchLabel={selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}
+            onSearch={() => {
+              const params = new URLSearchParams();
+              if (tripKind) params.set("kind", tripKind);
+              const when = whenStart && tripKind !== "experience" && whenEnd ? `${whenStart}/${whenEnd}` : whenStart;
+              if (when) params.set("when", when);
+              params.set("people", String(homePeople));
+              if (homeBudget.trim()) params.set("budget", homeBudget.trim());
+              window.location.href = params.size ? `/plan-your-trip?${params.toString()}` : "/plan-your-trip";
+            }}
+            fields={[
+              {
+                id: "kind",
+                label: selectedLanguage.code === "it" ? "Viaggio" : "Trip",
+                valueLabel: tripKind ? (PLAN_KINDS.find((item) => item.id === tripKind)?.[selectedLanguage.code === "it" ? "it" : "en"] || "") : (selectedLanguage.code === "it" ? "Scegli" : "Choose"),
+                icon: "binoculars",
+                value: tripKind,
+                onChange: (value) => {
+                  setTripKind(value);
+                  if (value === "experience") setWhenEnd("");
+                },
+                options: PLAN_KINDS.map((item) => ({ value: item.id, label: selectedLanguage.code === "it" ? item.it : item.en })),
+              },
+              {
+                id: "dates",
+                label: selectedLanguage.code === "it" ? "Date" : "Dates",
+                valueLabel: whenStart ? (whenEnd && tripKind !== "experience" ? `${formatDay(whenStart, selectedLanguage.code === "it" ? "it" : "en")} / ${formatDay(whenEnd, selectedLanguage.code === "it" ? "it" : "en")}` : formatDay(whenStart, selectedLanguage.code === "it" ? "it" : "en")) : (selectedLanguage.code === "it" ? "Scegli date" : "Select dates"),
+                icon: "calendar",
+                extra: (
+                  <Calendar
+                    lang={selectedLanguage.code === "it" ? "it" : "en"}
+                    mode={tripKind === "experience" ? "single" : "range"}
+                    start={whenStart}
+                    end={tripKind === "experience" ? "" : whenEnd}
+                    onChange={(start, end) => {
+                      setWhenStart(start);
+                      setWhenEnd(tripKind === "experience" ? "" : end);
+                    }}
+                  />
+                ),
+              },
+              {
+                id: "guests",
+                label: selectedLanguage.code === "it" ? "Ospiti" : "Guests",
+                valueLabel: homePeople === 1 ? (selectedLanguage.code === "it" ? "1 ospite" : "1 guest") : (selectedLanguage.code === "it" ? `${homePeople} ospiti` : `${homePeople} guests`),
+                icon: "people",
+                stepper: {
+                  value: homePeople,
+                  min: 1,
+                  max: 12,
+                  display: homePeople === 1 ? (selectedLanguage.code === "it" ? "1 ospite" : "1 guest") : (selectedLanguage.code === "it" ? `${homePeople} ospiti` : `${homePeople} guests`),
+                  onChange: setHomePeople,
+                },
+              },
+              {
+                id: "budget",
+                label: selectedLanguage.code === "it" ? "Budget (EUR)" : "Budget (EUR)",
+                valueLabel: homeBudget || (selectedLanguage.code === "it" ? "Importo" : "Amount"),
+                icon: "pin",
+                extra: (
+                  <input
+                    inputMode="decimal"
+                    value={homeBudget}
+                    placeholder={selectedLanguage.code === "it" ? "Importo" : "Amount"}
+                    onChange={(event) => setHomeBudget(event.target.value)}
+                  />
+                ),
+              },
+            ]}
+          />
         </div>
           </section>
 

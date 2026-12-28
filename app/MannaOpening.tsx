@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import { HeroSearchMobile, type HeroSearchField } from "./HeroSearchMobile";
 import { StockMark } from "./stock/StockLabel";
 import { MannaStrip, type MannaCard } from "./MannaStrip";
 import "./manna-opening.css";
@@ -22,6 +23,7 @@ export function MannaOpening({
   holdStrip = false,
   onCardActivate,
   openLabel,
+  mobileSearch,
 }: {
   hero: string;
   heroAlt: string;
@@ -39,6 +41,12 @@ export function MannaOpening({
   holdStrip?: boolean;
   onCardActivate?: (index: number) => void;
   openLabel?: (title: string) => string;
+  mobileSearch?: {
+    it: boolean;
+    summary: string;
+    fields: HeroSearchField[];
+    onSearch: () => void;
+  };
 }) {
   const [paused, setPaused] = useState(false);
 
@@ -59,7 +67,10 @@ export function MannaOpening({
             </h1>
           </div>
           <div className="manna-bottom">
-            <div className="manna-search">{search}</div>
+            <div className="manna-search">
+              {search}
+              {mobileSearch ? <HeroSearchMobile {...mobileSearch} /> : null}
+            </div>
             <div className="manna-actions">
               <button type="button" className="button-02 manna-cta" onClick={onExplore}>
                 <span className="inner">{explore}</span>

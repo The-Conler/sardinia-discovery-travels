@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { HeroSearchMobile, type HeroSearchField } from "./HeroSearchMobile";
 
 export type OpeningChip = {
   id: string;
@@ -112,6 +113,7 @@ export function MobileOpening({
   onQuery,
   status,
   it = false,
+  heroSearch,
   children,
 }: {
   photo: string;
@@ -138,6 +140,12 @@ export function MobileOpening({
   onQuery?: (query: string) => void;
   status?: OpeningStatus;
   it?: boolean;
+  heroSearch?: {
+    summary: string;
+    fields: HeroSearchField[];
+    onSearch: () => void;
+    searchLabel?: string;
+  };
   children: ReactNode;
 }) {
   const [draft, setDraft] = useState(query);
@@ -223,6 +231,8 @@ export function MobileOpening({
           <h1>{title}</h1>
         </div>
       </div>
+
+      {heroSearch ? <HeroSearchMobile it={it} {...heroSearch} /> : null}
 
       <form
         className="mo-search"
@@ -319,7 +329,7 @@ export function MobileOpening({
         </div>
       ) : null}
 
-      {filterSheet && typeof document !== "undefined" ? createPortal(filterSheet, document.body) : null}
+      {!heroSearch && filterSheet && typeof document !== "undefined" ? createPortal(filterSheet, document.body) : null}
     </div>
   );
 }

@@ -370,6 +370,17 @@ export function BlueZoneView() {
         pauseLabel={it ? "Metti in pausa la striscia" : "Pause the photo strip"}
         playLabel={it ? "Riprendi la striscia" : "Play the photo strip"}
         cards={strip}
+        mobileSearch={{
+          it,
+          summary: ["Blue Zone", month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates") : (it ? "Qualsiasi data" : "Any dates"), guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`)].join(" · "),
+          onSearch: scrollToExperiences,
+          fields: [
+            { id: "location", label: it ? "Località" : "Location", valueLabel: "Blue Zone", icon: "pin", locked: true },
+            { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: kinds.find((item) => item.id === kind)?.[it ? "it" : "en"] || "", icon: "binoculars", value: kind, onChange: setKind, options: kinds.map((item) => ({ value: item.id, label: it ? item.it : item.en })) },
+            { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || "" : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+            { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
+          ],
+        }}
         search={(
           <form className="boat-book" aria-label={it ? "Cerca nella Blue Zone" : "Search the Blue Zone"} onSubmit={(event) => { event.preventDefault(); scrollToExperiences(); }}>
             <div className="boat-book-field">

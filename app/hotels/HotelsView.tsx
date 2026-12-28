@@ -151,6 +151,22 @@ export function HotelsView() {
           query={query}
           onQuery={setQuery}
           it={it}
+          heroSearch={{
+            summary: [
+              area || (it ? "Qualsiasi zona" : "Any area"),
+              checkIn || (it ? "Qualsiasi data" : "Any dates"),
+              adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`),
+            ].join(" · "),
+            onSearch: () => runSearch(),
+            searchLabel: it ? "Cerca soggiorni" : "Search stays",
+            fields: [
+              { id: "location", label: it ? "Zona" : "Area", valueLabel: area || (it ? "Qualsiasi zona" : "Any area"), icon: "pin", value: area, onChange: (value) => setArea(value as Area | ""), options: [{ value: "", label: it ? "Qualsiasi zona" : "Any area" }, ...AREAS.map((item) => ({ value: item.id, label: item.id }))] },
+              { id: "experience", label: it ? "Tipo" : "Type", valueLabel: type || (it ? "Tutti i soggiorni" : "All stays"), icon: "binoculars", value: type, onChange: (value) => setType(value as StayType | ""), options: [{ value: "", label: it ? "Tutti i soggiorni" : "All stays" }, ...STAY_TYPES.map((item) => ({ value: item.id, label: item.id }))] },
+              { id: "checkin", label: it ? "Check-in" : "Check in", valueLabel: checkIn || (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: checkIn, min: today || undefined, onChange: (value) => { setCheckIn(value); if (checkOut && value && checkOut <= value) setCheckOut(""); } } },
+              { id: "checkout", label: it ? "Check-out" : "Check out", valueLabel: checkOut || (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: checkOut, min: checkIn || today || undefined, onChange: setCheckOut } },
+              { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`), icon: "people", stepper: { value: adults, min: 1, max: 12, display: adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`), onChange: setAdults } },
+            ],
+          }}
           status={{
             count: visible.length,
             active: Boolean(query.trim()) || Boolean(applied.area || applied.type),

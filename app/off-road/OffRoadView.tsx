@@ -115,6 +115,20 @@ export function OffRoadView() {
           query={query}
           onQuery={setQuery}
           it={it}
+          heroSearch={{
+            summary: [
+              area || (it ? "Tutte le località" : "All locations"),
+              date || (it ? "Qualsiasi data" : "Any dates"),
+              adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`),
+            ].join(" · "),
+            onSearch: () => runSearch(),
+            fields: [
+              { id: "location", label: it ? "Località" : "Location", valueLabel: area || (it ? "Tutte le località" : "All locations"), icon: "pin", value: area, onChange: (value) => setArea(value as Area | ""), options: [{ value: "", label: it ? "Tutte le località" : "All locations" }, ...AREAS.map((item) => ({ value: item.id, label: item.id }))] },
+              { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: kind || "Off road", icon: "binoculars", value: kind || "all", onChange: (value) => setKind(value === "all" ? "" : value as TourKind), options: [{ value: "all", label: "Off road" }, ...TOUR_KINDS.map((item) => ({ value: item, label: item }))] },
+              { id: "dates", label: it ? "Date" : "Dates", valueLabel: date || (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: date, min: today || undefined, onChange: setDate } },
+              { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`), icon: "people", stepper: { value: adults, min: 1, max: 12, display: adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`), onChange: setAdults } },
+            ],
+          }}
           status={{
             count: visible.length,
             active: Boolean(query.trim()) || Boolean(applied.area || applied.kind || group),
