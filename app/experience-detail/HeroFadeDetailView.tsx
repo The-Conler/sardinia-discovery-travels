@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
 import { detailCopy } from "./copy";
-import { splitItineraryStop } from "../itineraryTime";
+import { itineraryStopView } from "../itineraryTime";
 import type { DetailModel } from "./model";
 import "./experience-detail.css";
 import "./hero-fade.css";
@@ -215,10 +215,10 @@ export function HeroFadeDetailView({
             {model.stepNote ? <p>{model.stepNote}</p> : null}
             <ol className="hf-time">
               {model.steps.map((step, index) => {
-                const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                 return (
                   <li key={`${step.title}-${index}`}>
-                    <small>{step.time || stop.when}</small>
+                    <small>{stop.mobile}</small>
                     <span aria-hidden="true" />
                     <div>
                       <b>{stop.text}</b>

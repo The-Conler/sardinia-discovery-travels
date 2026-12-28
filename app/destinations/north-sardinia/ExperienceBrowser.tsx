@@ -7,7 +7,7 @@ import { StockLabel } from "../../stock/StockLabel";
 import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
 import { toggleBasket, useBasket } from "../../basket/store";
-import { splitItineraryStop } from "../../itineraryTime";
+import { itineraryStopView } from "../../itineraryTime";
 import { basketCopy } from "../../basket/copy";
 import { CardExploreButton } from "../../CardExplore";
 
@@ -370,8 +370,8 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               {active === "itinerary" && (
                 <ol className="nsp-timeline">
                   {h.body.itinerary.map((stepText, index) => {
-                    const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
-                    return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+                    const stop = itineraryStopView({ title: stepText }, index, lang === "it" ? "it" : "en");
+                    return <li key={stepText}><span className="t"><span className="t-desk">{stop.desktop}</span><span className="t-mob">{stop.mobile}</span></span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
                   })}
                 </ol>
               )}
@@ -399,8 +399,8 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
           {chosen.body.itinerary.length > 0 && (
             <ol className="nsp-timeline">
               {chosen.body.itinerary.map((stepText, index) => {
-                const stop = splitItineraryStop(stepText, index, lang === "it" ? "it" : "en");
-                return <li key={stepText}><span className="t">{stop.when}</span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
+                const stop = itineraryStopView({ title: stepText }, index, lang === "it" ? "it" : "en");
+                return <li key={stepText}><span className="t"><span className="t-desk">{stop.desktop}</span><span className="t-mob">{stop.mobile}</span></span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
               })}
             </ol>
           )}
