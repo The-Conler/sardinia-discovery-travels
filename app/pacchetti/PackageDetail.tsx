@@ -15,10 +15,9 @@ import { toggleBasket, useBasket } from "../basket/store";
 import "./package-detail-mobile.css";
 import { JsonLd } from "../JsonLd";
 import { trackViewPackage } from "../analytics";
-import { LongevityGallery } from "./LongevityGallery";
 import { LongevitySeo } from "./LongevitySeo";
 import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
-import { LongevityOpening } from "./LongevityOpening";
+import { LongevityDesktop } from "./LongevityDesktop";
 import { LongevityMobile } from "./LongevityMobile";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -162,16 +161,26 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     return () => window.clearInterval(timer);
   }, [pkg.slug, slides.length]);
 
+  if (longevity) {
+    return (
+      <div className="pk-detail pk-nsp-page pkd is-longevity">
+        <LongevitySeo it={lang === "it"} />
+        <LongevityDesktop pkg={pkg} />
+        <PackageDetailMobile pkg={pkg} />
+        <LongevityMobile pkg={pkg} />
+      </div>
+    );
+  }
+
   return (
-    <div className={`pk-detail pk-nsp-page pkd${longevity ? " is-longevity" : ""}`}>
-      {longevity ? <LongevitySeo it={lang === "it"} /> : <JsonLd data={{
+    <div className="pk-detail pk-nsp-page pkd">
+      <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "TouristTrip",
         name: copy.title,
         description: copy.intro,
         provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
-      }} />}
-      {longevity ? <LongevityOpening pkg={pkg} /> : (
+      }} />
       <>
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
@@ -212,7 +221,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </div>
       </section>
       </>
-      )}
 
       {copy.themes || copy.quote ? (
         <section className="pkd-editorial" aria-label={copy.themes ?? copy.title}>
@@ -301,8 +309,6 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </aside>
       </section>
       <PackageDetailMobile pkg={pkg} />
-      {longevity ? <LongevityMobile pkg={pkg} /> : null}
-      {longevity ? <LongevityGallery it={lang === "it"} /> : null}
     </div>
   );
 }
