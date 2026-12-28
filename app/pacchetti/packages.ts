@@ -5,18 +5,36 @@
  * Add a package by appending one object: the listing and the detail page both read this array.
  */
 
+import { LONGEVITY_PACKAGE } from "./longevity";
+
 export type ThemeId = "mare" | "natura" | "enogastronomia" | "cultura";
 export type ZoneId = "nord" | "sud" | "est" | "ovest" | "interno";
 export type DurationId = "short" | "mid" | "long";
+
+export type PackageDay = { title: string; text: string };
 
 export type PackageCopy = {
   title: string;
   intro: string;
   /** Extra lines that belong to this trip, shown as written. */
   notes?: string[];
-  days: { title: string; text: string }[];
+  days: PackageDay[];
   included: string[];
   excluded: string[];
+  themes?: string;
+  overview?: string;
+  quote?: string;
+  highlights?: string[];
+  note?: string;
+};
+
+export type PackageOption = {
+  id: string;
+  days: number;
+  nights: number;
+  name: { en: string; it: string };
+  en: PackageDay[];
+  it: PackageDay[];
 };
 
 export type SamplePackage = {
@@ -36,6 +54,12 @@ export type SamplePackage = {
   dates: { it: string; en: string }[];
   it: PackageCopy;
   en: PackageCopy;
+  /** Card and detail duration, when the trip offers more than one length. */
+  stay?: { en: string; it: string };
+  /** Card and detail price line, when the usual fare wording does not fit. */
+  fare?: { en: string; it: string };
+  place?: { en: string; it: string };
+  options?: PackageOption[];
 };
 
 export const THEMES: { id: ThemeId; it: string; en: string }[] = [
@@ -63,6 +87,25 @@ export function durationBand(nights: number): DurationId {
   if (nights <= 3) return "short";
   if (nights <= 5) return "mid";
   return "long";
+}
+
+export function packageNights(pkg: SamplePackage) {
+  return pkg.options?.length ? pkg.options.map((option) => option.nights) : [pkg.nights];
+}
+
+export function packageStay(pkg: SamplePackage, lang: "it" | "en") {
+  if (pkg.stay) return pkg.stay[lang];
+  return lang === "it" ? `${pkg.days} giorni / ${pkg.nights} notti` : `${pkg.days} days / ${pkg.nights} nights`;
+}
+
+export function packageFare(pkg: SamplePackage, lang: "it" | "en") {
+  if (pkg.fare) return pkg.fare[lang];
+  return null;
+}
+
+export function packageDays(pkg: SamplePackage, lang: "it" | "en", optionId?: string) {
+  const option = pkg.options?.find((item) => item.id === optionId) ?? pkg.options?.[0];
+  return option ? option[lang] : pkg[lang].days;
 }
 
 /** Thousands use a dot and cents a comma: 1.250,00 €. Example amounts only. */
@@ -668,83 +711,7 @@ export const PACKAGES: SamplePackage[] = [
       ],
     },
   },
-  {
-    example: false,
-    slug: "living-better-blue-zone",
-    theme: "natura",
-    zone: "interno",
-    days: 8,
-    nights: 7,
-    priceFrom: null,
-    images: [
-      "/images/stock/experiences/barbagia.webp",
-      "/images/stock/experiences/trekking.webp",
-      "/images/stock/experiences/shepherd.webp",
-      "/images/stock/experiences/cooking.webp",
-      "/images/stock/experiences/cheese.webp",
-    ],
-    dates: [],
-    it: {
-      title: "Vivere meglio: 8 giorni nel cuore della Blue Zone",
-      intro: "Otto giorni tra Ogliastra e Barbagia, con base prima a Villagrande Strisaili e poi ad Aritzo. Camminate facili, incontri con pastori e anziani, pane, culurgiones e un ricercatore sulla longevità, insieme a una guida escursionistica e ambientale locale. Arrivo e partenza dall’aeroporto di Cagliari Elmas, con minibus privato.",
-      notes: [
-        "8 giorni / 7 notti",
-        "Trasferimenti privati in minibus da e per Cagliari Elmas",
-        "Guida locale e ricercatore sulla longevità",
-      ],
-      days: [
-        { title: "Giorno 1 – Arrivo e boschi di Villagrande", text: "Accoglienza all’aeroporto di Cagliari Elmas e trasferimento privato in Alta Ogliastra, circa 2 ore. Check-in in un hotel 4 stelle con spa, immerso nella foresta di Santa Barbara a Villagrande Strisaili. In serata aperitivo di benvenuto e briefing del ricercatore sui quattro pilastri della Blue Zone, poi cena tradizionale in hotel." },
-        { title: "Giorno 2 – Sentieri di Santa Barbara e civiltà nuragica", text: "Camminata facile ad anello nei boschi intorno all’hotel, sui sentieri pianeggianti del parco di Santa Barbara, circa 5–6 km e 120 m di dislivello. Nel pomeriggio trasferimento breve, circa 20 minuti, per la visita guidata al complesso nuragico di S’Arcu ’e Is Forros. Cena in hotel e conversazione con il ricercatore." },
-        { title: "Giorno 3 – Contadini, pastori e culurgiones", text: "Al mattino trasferimento in campagna per incontrare piccoli agricoltori e pastori, visitare un orto e un allevamento, e vedere come si fanno i formaggi di pecora. Nel pomeriggio cooking class in hotel per preparare i culurgiones ogliastrini con gli ingredienti raccolti al mattino." },
-        { title: "Giorno 4 – Pane pistoccu, assaggi e ritmo lento", text: "Laboratorio di panificazione nei forni antichi dell’hotel, per impastare e cuocere il pane pistoccu, con il ricercatore sul ruolo della fermentazione. Pomeriggio libero nel bosco o in spa. Nel tardo pomeriggio degustazione di prosciutto di Villagrande, formaggi, miele e Cannonau, con un intervento su convivialità e riposo." },
-        { title: "Giorno 5 – Bosco Seleni e arrivo in Barbagia", text: "Check-out e trasferimento a Lanusei, circa 25 minuti. Camminata facile di circa 2 km sull’Anello Andala Segura nel parco archeologico di Bosco Seleni, tra lecci, tombe dei giganti e nuraghi, con vista sulla costa ogliastrina. Poi trasferimento panoramico ad Aritzo, circa 1 ora e 30 minuti, e check-in in un hotel 4 stelle di montagna con centro benessere. Cena barbaricina in hotel." },
-        { title: "Giorno 6 – Su Texile e le voci degli anziani di Aritzo", text: "Trasferimento breve al sentiero del monumento naturale di Su Texile: circa 1,5 km a tratta e 100 m di dislivello, tra castagni e noccioli, fino alla base della roccia calcarea. Nel pomeriggio passeggiata nel centro di Aritzo, museo etnografico e neviere, poi un dialogo con gli anziani del paese, moderato dal ricercatore e dalla guida." },
-        { title: "Giorno 7 – Seulo, vita pastorale e laboratorio finale", text: "Trasferimento a Seulo, circa 35 minuti. Camminata facile lungo un tratto pianeggiante dell’alto Flumendosa, tra sorgenti e flora di fiume, su sentieri comodi. Pranzo conviviale in un ovile o agriturismo della campagna di Seulo, con dimostrazione casearia. Rientro ad Aritzo per il laboratorio finale con il ricercatore, un piano personale da portare a casa, e cena di saluto." },
-        { title: "Giorno 8 – Colazione lenta e partenza", text: "Colazione in hotel e trasferimento privato in minibus all’aeroporto di Cagliari Elmas, circa 1 ora e 45 minuti." },
-      ],
-      included: [
-        "7 notti: 4 in un hotel 4 stelle con spa nella foresta di Villagrande Strisaili, 3 in un hotel 4 stelle di montagna con centro benessere ad Aritzo",
-        "Minibus privato per tutta la durata del viaggio",
-        "Guida escursionistica e ambientale locale, con un ricercatore sulla longevità",
-        "Le camminate, le visite e i laboratori indicati nel programma",
-      ],
-      excluded: [
-        "Voli",
-        "Pasti non indicati nel programma",
-        "Attività extra su richiesta",
-      ],
-    },
-    en: {
-      title: "Living Better: 8 days in the Sardinian Blue Zone",
-      intro: "Eight days between Ogliastra and Barbagia, based first in Villagrande Strisaili and then in Aritzo. Easy walks, meetings with shepherds and village elders, bread, culurgiones, and a longevity researcher, alongside a local hiking and environmental guide. Arrival and departure at Cagliari Elmas Airport, with a private minibus.",
-      notes: [
-        "8 days / 7 nights",
-        "Private minibus transfers to and from Cagliari Elmas",
-        "Local guide and longevity researcher",
-      ],
-      days: [
-        { title: "Day 1 – Arrival and the forests of Villagrande", text: "Meet the group at Cagliari Elmas Airport and transfer privately to Alta Ogliastra, about 2 hours. Check in at a 4-star forest hotel with a spa, in the Santa Barbara forest of Villagrande Strisaili. In the evening, a welcome aperitif and a briefing by the researcher on the four pillars of the Blue Zone, then a traditional dinner at the hotel." },
-        { title: "Day 2 – Santa Barbara trails and Nuragic civilisation", text: "An easy loop walk in the woods around the hotel, on the flat forest tracks of Santa Barbara park, about 5–6 km and 120 m of climbing. In the afternoon, a short transfer of about 20 minutes for a guided visit to the Nuragic complex of S’Arcu ’e Is Forros. Dinner at the hotel and a conversation with the researcher." },
-        { title: "Day 3 – Farmers, shepherds, and culurgiones", text: "In the morning, a short transfer into the countryside to meet small farmers and shepherds, visit a vegetable garden and a pastoral farm, and see how sheep’s cheese is made. In the afternoon, a cooking class at the hotel to make Ogliastra culurgiones with the morning’s ingredients." },
-        { title: "Day 4 – Pistoccu bread, tastings, and a slow pace", text: "A bread workshop in the hotel’s old ovens, kneading and baking pane pistoccu, with the researcher on fermentation. Free time in the forest or the spa. In the late afternoon, a tasting of Villagrande ham, cheeses, honey, and Cannonau, with a talk on conviviality and rest." },
-        { title: "Day 5 – Bosco Seleni and arrival in Barbagia", text: "Check out and transfer to Lanusei, about 25 minutes. An easy walk of about 2 km on the Andala Segura loop in Bosco Seleni archaeological park, among holm oaks, Giants’ Tombs, and nuraghi, with views of the Ogliastra coast. Then a scenic transfer to Aritzo, about 1 hour 30 minutes, and check-in at a 4-star mountain hotel with a wellness centre. Traditional Barbagia dinner at the hotel." },
-        { title: "Day 6 – Su Texile and the elders of Aritzo", text: "A short transfer to the Su Texile natural monument: about 1.5 km each way and 100 m of climbing, through chestnut and hazel woods to the limestone rock. In the afternoon, a walk in Aritzo, the ethnographic museum and the old snow houses, then a conversation with village elders, moderated by the researcher and the guide." },
-        { title: "Day 7 – Seulo, pastoral life, and the closing workshop", text: "Transfer to Seulo, about 35 minutes. An easy walk on a flat stretch of the upper Flumendosa, among springs and river plants, on comfortable paths. A shared lunch at a shepherd’s farm in the Seulo countryside, with a cheesemaking demonstration. Return to Aritzo for the final workshop with the researcher, a personal plan to take home, and a farewell dinner." },
-        { title: "Day 8 – Slow breakfast and departure", text: "Breakfast at the hotel and a private minibus transfer to Cagliari Elmas Airport, about 1 hour 45 minutes." },
-      ],
-      included: [
-        "7 nights: 4 in a 4-star forest hotel with spa in Villagrande Strisaili, 3 in a 4-star mountain hotel with wellness centre in Aritzo",
-        "Private minibus throughout the trip",
-        "A local hiking and environmental guide, with a longevity researcher",
-        "The walks, visits, and workshops named in the programme",
-      ],
-      excluded: [
-        "Flights",
-        "Meals not named in the programme",
-        "Extra activities on request",
-      ],
-    },
-  },
+  LONGEVITY_PACKAGE,
 ];
 
 /** Crop shared by the home hero and the package opening, so the photo does not jump. */

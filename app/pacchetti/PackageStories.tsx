@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { PACKAGES, THEMES, ZONES, packagePrice } from "./packages";
+import { PACKAGES, THEMES, ZONES, packageFare, packagePrice, packageStay } from "./packages";
 import type { SamplePackage } from "./packages";
 import { HIcon } from "../hotels/icons";
 import { StockLabel } from "../stock/StockLabel";
@@ -49,14 +49,17 @@ function gsapOf() {
 function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
   const t = PK[lang];
   const copy = pkg[lang];
-  const zone = pkg.zone ? (ZONES.find((z) => z.id === pkg.zone)?.[lang] ?? "") : "";
+  const zone = pkg.place?.[lang] || (pkg.zone ? (ZONES.find((z) => z.id === pkg.zone)?.[lang] ?? "") : "");
   const theme = THEMES.find((th) => th.id === pkg.theme)?.[lang] ?? "";
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
-  const price = pkg.priceFrom == null
+  const fare = packageFare(pkg, lang);
+  const price = fare
+    ? { icon: "wallet", label: t.factPrice, value: fare }
+    : pkg.priceFrom == null
     ? { icon: "wallet", label: t.factPrice, value: t.quote }
     : { icon: "wallet", label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${packagePrice(pkg.priceFrom)} ${t.per}` : `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` };
   return [
-    { icon: "calendar", label: t.duration, value: t.nights(pkg.days, pkg.nights) },
+    { icon: "calendar", label: t.duration, value: pkg.stay ? packageStay(pkg, lang) : t.nights(pkg.days, pkg.nights) },
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },
     price ?? (group ? { icon: "users", label: t.factGroup, value: group } : null),
   ].filter((row): row is { icon: string; label: string; value: string } => !!row);
@@ -496,7 +499,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
               const copy = pkg[lang];
               const title = copy.title;
               const intro = copy.intro;
-              const durationText = t.nights(pkg.days, pkg.nights);
+              const durationText = pkg.stay ? packageStay(pkg, lang) : t.nights(pkg.days, pkg.nights);
               const facts = rowsOf(pkg, lang);
               const theme = THEMES.find((item) => item.id === pkg.theme);
               const standIn = pkg.images[0] ? "" : packageStock(pkg.slug) ?? "";

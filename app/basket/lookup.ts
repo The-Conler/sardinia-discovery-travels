@@ -105,7 +105,8 @@ function cardShell( partial: Partial<BasketExperience> & Pick<BasketExperience, 
 
 export function experienceById(id: string, lang: SiteLang): BasketExperience | null {
   if (id.startsWith("pkg:")) {
-    const pkg = packageBySlug(id.slice(4));
+    const slug = id.slice(4) === "living-better-blue-zone" ? "longevity-in-sardinia" : id.slice(4);
+    const pkg = packageBySlug(slug);
     if (!pkg) return null;
     const copy = lang === "it" ? pkg.it : pkg.en;
     const image = pkg.images[0] || packageStock(pkg.slug) || null;

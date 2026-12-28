@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand } from "./packages";
+import { DURATIONS, PACKAGES, THEMES, ZONES, durationBand, packageNights } from "./packages";
 import type { DurationId, ThemeId, ZoneId } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { PackageHero } from "./PackageHero";
@@ -25,7 +25,7 @@ export function PackagesView() {
   const [theme, setTheme] = useState<ThemeId | "all">("all");
 
   const list = useMemo(() => PACKAGES.filter((p) => {
-    if (duration !== "all" && durationBand(p.nights) !== duration) return false;
+    if (duration !== "all" && !packageNights(p).some((nights) => durationBand(nights) === duration)) return false;
     if (zone !== "all" && p.zone !== zone) return false;
     if (theme !== "all" && p.theme !== theme) return false;
     return true;

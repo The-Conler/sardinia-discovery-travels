@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { HERO_FOCUS, THEMES, carnivalDayPhoto, carnivalPhotoFocus, spareNotes } from "./packages";
+import { HERO_FOCUS, THEMES, carnivalDayPhoto, carnivalPhotoFocus, packageDays, packageFare, packageStay, spareNotes } from "./packages";
+import { PackageOptions } from "./PackageOptions";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
@@ -99,14 +100,14 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const group = groupNote(copy.notes);
   const people = peopleFact(group, lang);
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
-  const priceText = pkg.priceFrom == null
+  const priceText = packageFare(pkg, lang) ?? (pkg.priceFrom == null
     ? (lang === "it" ? "Su richiesta" : "On request")
-    : `${lang === "it" ? "€" : "€"}${Math.round(pkg.priceFrom).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",")} / ${lang === "it" ? "persona" : "person"}`;
+    : `${lang === "it" ? "€" : "€"}${Math.round(pkg.priceFrom).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",")} / ${lang === "it" ? "persona" : "person"}`);
   const facts = [
     dates.length ? { icon: "calendar" as const, label: lang === "it" ? "Date" : "Dates", text: dates.join(" · ") } : null,
-    pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
+    pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: pkg.stay ? packageStay(pkg, lang) : (lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights`) } : null,
     people,
-    { icon: "euro" as const, label: pkg.slug === "pacchetto-carnevale" ? (lang === "it" ? "Prezzo" : "Price") : (lang === "it" ? "Prezzo da" : "Price from"), text: priceText },
+    { icon: "euro" as const, label: pkg.fare || pkg.slug === "pacchetto-carnevale" ? (lang === "it" ? "Prezzo" : "Price") : (lang === "it" ? "Prezzo da" : "Price from"), text: priceText },
   ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [
@@ -126,11 +127,14 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const inBasket = basket.some((line) => line.id === basketId);
   const [slide, setSlide] = useState(0);
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
-  const hikes = copy.days.map((day) => parseDayHike(day.text));
+  const [optionId, setOptionId] = useState(pkg.options?.[0]?.id ?? "");
+  const days = packageDays(pkg, lang, optionId);
+  const hikes = days.map((day) => parseDayHike(day.text));
 
   useEffect(() => {
     setSlide(0);
     setOpenDays(new Set([0]));
+    setOptionId(pkg.options?.[0]?.id ?? "");
   }, [pkg.slug]);
 
   useEffect(() => {
@@ -173,7 +177,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <div className="pkd-open-copy">
             {theme ? <p className="pkd-kicker">{theme}</p> : null}
             <h1>{copy.title}</h1>
-            <p className="pkd-lead">{copy.intro}</p>
+            <p className="pkd-lead">{copy.overview ?? copy.intro}</p>
           </div>
         </div>
       </section>
@@ -197,14 +201,22 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </div>
       </section>
 
+      {copy.themes || copy.quote ? (
+        <section className="pkd-editorial" aria-label={copy.themes ?? copy.title}>
+          {copy.themes ? <p className="pkd-themes">{copy.themes}</p> : null}
+          {copy.quote ? <blockquote className="pkd-quote">{lang === "it" ? `«${copy.quote}»` : `“${copy.quote}”`}</blockquote> : null}
+        </section>
+      ) : null}
+
       <section className="pkd-board" id="pkd-itinerary" aria-label={t.journeyTitle}>
         <div className="pkd-board-main">
           <h2>{t.journeyTitle}</h2>
+          {pkg.options?.length ? <PackageOptions options={pkg.options} lang={lang} value={optionId} onChange={(id) => { setOptionId(id); setOpenDays(new Set([0])); }} /> : null}
           {dates[0] || pkg.days > 0 ? (
-            <p className="pkd-journey-meta">{[dates[0], pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""].filter(Boolean).join(" · ")}</p>
+            <p className="pkd-journey-meta">{[dates[0], pkg.options?.find((option) => option.id === optionId)?.name[lang] ?? (pkg.stay ? packageStay(pkg, lang) : (pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""))].filter(Boolean).join(" · ")}</p>
           ) : null}
-          <ol className="pkd-days">
-            {copy.days.map((day, index) => {
+          <ol className="pkd-days" key={optionId || "days"}>
+            {days.map((day, index) => {
               const parts = splitDay(day.title);
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
@@ -249,6 +261,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </ol>
         </div>
         <aside className="pkd-board-side">
+          {copy.highlights?.length ? (
+            <section className="pkd-side-card" aria-label={lang === "it" ? "In evidenza" : "Highlights"}>
+              <h2>{lang === "it" ? "In evidenza" : "Highlights"}</h2>
+              <ul>{copy.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+              {copy.note ? <p className="pkd-note">{copy.note}</p> : null}
+            </section>
+          ) : null}
           <section className="pkd-side-card" aria-label={t.tabIncluded}>
             <h2>{t.tabIncluded}</h2>
             {copy.included.length ? (

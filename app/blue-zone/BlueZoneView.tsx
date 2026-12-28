@@ -2,11 +2,14 @@
 
 import { useMemo, useState } from "react";
 import { useSiteLang } from "../siteLang";
-import { StockLabel } from "../stock/StockLabel";
+import { StockLabel, StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { MannaOpening } from "../MannaOpening";
 import { BlueZoneGrid } from "./BlueZoneGrid";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
+import { packageBySlug, packageFare, packageStay } from "../pacchetti/packages";
+import { toggleBasket, useBasket } from "../basket/store";
+import { CardExploreLink } from "../CardExplore";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
@@ -108,6 +111,9 @@ export function BlueZoneView() {
   const lang = useSiteLang();
   const it = lang === "it";
   const t = COPY[lang];
+  const basket = useBasket();
+  const tour = packageBySlug("longevity-in-sardinia");
+  const tourSaved = basket.some((line) => line.id === "pkg:longevity-in-sardinia");
   const [place, setPlace] = useState("all");
   const places = useMemo(() => {
     const names = BLUE_ZONE_EXPERIENCES.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
@@ -213,7 +219,40 @@ export function BlueZoneView() {
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
         <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
         <p>{t.experiencesLead}</p>
-        <Catalogue title={{ en: "Experiences", it: "Esperienze" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
+        <Catalogue
+          title={{ en: "Experiences", it: "Esperienze" }}
+          cards={shown}
+          showTitle={false}
+          emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."}
+          lead={tour ? (
+            <article className="sx-card xp-card bz-tour-card">
+              <a className="sx-open xp-card-open" href={`${it ? "/pacchetti" : "/packages"}/${tour.slug}`} aria-label={it ? tour.it.title : tour.en.title} />
+              <div className="sx-photo xp-card-photo">
+                <img src={tour.images[0]} alt={it ? tour.it.title : tour.en.title} />
+                <StockMark src={tour.images[0]} />
+              </div>
+              <div className="xp-card-blur" aria-hidden="true" />
+              <div className="xp-card-shade" aria-hidden="true" />
+              <div className="sx-top xp-card-top">
+                <span className="sx-badge xp-card-badge">{packageStay(tour, lang)}</span>
+              </div>
+              <div className="sx-content xp-card-body">
+                <h2>{it ? tour.it.title : tour.en.title}</h2>
+                <p className="sx-desc xp-card-desc">{it ? tour.it.intro : tour.en.intro}</p>
+                <div className="sx-meta xp-card-meta">
+                  <span>{tour.place ? (it ? tour.place.it : tour.place.en) : ""}</span>
+                  <span>{packageFare(tour, lang)}</span>
+                </div>
+                <div className="xp-card-cta">
+                  <CardExploreLink className="sx-go" href={`${it ? "/pacchetti" : "/packages"}/${tour.slug}`}>{it ? "Scopri" : "Discover"}</CardExploreLink>
+                  <button type="button" className={`xp-card-basket${tourSaved ? " is-on" : ""}`} aria-pressed={tourSaved} aria-label={tourSaved ? (it ? "Rimuovi dal viaggio" : "Remove from your trip") : (it ? "Aggiungi al viaggio" : "Add to your trip")} onClick={() => toggleBasket("pkg:longevity-in-sardinia")}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ) : null}
+        />
       </section>
 
       <section className="bz-close" aria-labelledby="bz-close-title">

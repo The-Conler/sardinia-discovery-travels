@@ -154,7 +154,7 @@ const PLAN_KINDS = [
   { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
 
-const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "living-better-blue-zone"]
+const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "longevity-in-sardinia"]
   .map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
   .filter((pkg): pkg is (typeof PACKAGES)[number] => Boolean(pkg));
 
@@ -1179,7 +1179,7 @@ export function HomeView() {
               const copy = it ? pkg.it : pkg.en;
               const zone = ZONES.find((item) => item.id === pkg.zone);
               const theme = THEMES.find((item) => item.id === pkg.theme);
-              const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
+              const duration = pkg.stay ? (it ? pkg.stay.it : pkg.stay.en) : (it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`);
               const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
               const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
               const photo = pkg.images[0] || packageStock(pkg.slug) || "";

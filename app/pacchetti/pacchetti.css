@@ -782,8 +782,18 @@ body:has(.pk-detail) { background: #161412; }
   gap: 0.15em;
   min-width: 0;
   padding: calc(6 * var(--px, 1px)) 0;
-  border-top: 1px solid rgba(248, 244, 238, 0.14);
+  border-top: 0;
 }
+.pk-story-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: calc(10 * var(--px, 1px));
+  margin-top: auto;
+  min-width: 0;
+}
+.pk-story-actions .pk-story-cta.button-02 { margin-top: 0; flex: 1 1 auto; min-width: 0; }
+.pk-story-actions .xp-card-basket { flex: none; }
 .pk-story-row dt {
   display: flex;
   align-items: center;
@@ -2517,4 +2527,54 @@ body:has(.pkd) [data-footer-2] .film { opacity: 1; }
   .pkd-board { grid-template-columns: 1fr; }
   .pkd-board-side { position: static; }
 }
+.pkd-editorial {
+  padding: calc(36 * var(--pu, 1px)) var(--bz-gutter, 6vw) 0;
+  max-width: 52rem;
+}
+.pkd-themes {
+  margin: 0 0 calc(14 * var(--pu, 1px));
+  color: #11b6bb;
+  font-size: calc(14 * var(--pu, 1px));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.pkd-quote {
+  margin: 0;
+  color: #f8f4ee;
+  font-size: calc(22 * var(--pu, 1px));
+  font-weight: 500;
+  line-height: 1.35;
+}
+.pkd-note {
+  margin: calc(14 * var(--pu, 1px)) 0 0;
+  color: rgba(248, 244, 238, 0.72);
+  font-size: calc(14 * var(--pu, 1px));
+  line-height: 1.45;
+}
+.pkd-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8 * var(--pu, 1px));
+  margin: calc(18 * var(--pu, 1px)) 0 calc(8 * var(--pu, 1px));
+}
+.pkd-options button {
+  max-width: 100%;
+  padding: calc(10 * var(--pu, 1px)) calc(14 * var(--pu, 1px));
+  border: 1px solid rgba(248, 244, 238, 0.18);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(248, 244, 238, 0.78);
+  font: inherit;
+  font-size: calc(13 * var(--pu, 1px));
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 700ms ease, color 700ms ease, border-color 700ms ease;
+}
+.pkd-options button.is-on {
+  border-color: #11b6bb;
+  background: rgba(17, 182, 187, 0.16);
+  color: #f8f4ee;
+}
+.pkd-days, .pkd-phone-days { transition: opacity 700ms ease; }
 
