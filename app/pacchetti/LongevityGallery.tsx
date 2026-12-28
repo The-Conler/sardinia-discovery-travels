@@ -36,7 +36,6 @@ export function LongevityGallery({ it }: { it: boolean }) {
                 decoding="async"
               />
             </button>
-            <figcaption>{it ? item.description_it : item.description_en}</figcaption>
           </figure>
         ))}
       </div>
@@ -52,10 +51,6 @@ function LongevityLightbox({ photo, it, onClose, onStep }: { photo: LongevityPho
       <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); onStep(-1); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
       <figure onClick={(event) => event.stopPropagation()}>
         <img src={longevitySrc(photo.filename)} alt={it ? photo.alt_it : photo.alt_en} width={photo.width} height={photo.height} decoding="async" />
-        <figcaption>
-          <strong>{it ? photo.alt_it : photo.alt_en}</strong>
-          <span>{it ? photo.description_it : photo.description_en}</span>
-        </figcaption>
       </figure>
       <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); onStep(1); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
     </div>
