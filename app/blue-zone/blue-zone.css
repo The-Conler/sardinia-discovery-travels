@@ -692,7 +692,7 @@
 }
 
 @media (max-width: 640px) {
-  .bz-life-section { padding: 48px 72px 48px 16px; }
+  .bz-life-section { padding: 48px 16px; }
   .bz-life-section h2 { font-size: 36px; }
   .bz-life-section .bz-life-intro > p:not(.bz-kicker) { font-size: 17px; }
 }
@@ -861,14 +861,31 @@ body:has(.bz-close) [data-footer-2] .scene::after {
   .bz-about,
   .bz-place,
   .bz-life,
-  .bz-experiences { padding: 48px 72px 48px 16px; }
+  .bz-experiences { padding: 48px 16px; }
   .bz-about { padding-top: 40px; padding-bottom: 0; }
   .bz-experiences { padding-top: 28px; padding-bottom: 48px; }
   .bz-about-head h2 { font-size: 32px; }
   .bz-bento-card { padding: 20px; }
   .bz-bento-card h3 { font-size: 24px; }
-  .bz-hero-copy { padding-left: 16px; padding-right: 72px; }
-  .bz-close-copy { padding-left: 72px; padding-right: 72px; }
+  .bz-hero-copy { padding-left: 16px; padding-right: 16px; }
+  .bz-close-copy { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Phone widths keep section gutters even. The 72px right inset above 767px stays for the tablet layout. */
+@media (max-width: 767px) {
+  .bz-about,
+  .bz-place,
+  .bz-life,
+  .bz-experiences,
+  .bz-life-section,
+  .bz-hero-copy {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .bz-close-copy {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }
 
 /* Below the desktop mockup, keep the existing stacked sections. */

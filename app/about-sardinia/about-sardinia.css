@@ -499,6 +499,19 @@
   .as-jumps a { min-height: 48px; font-size: 16px; }
 }
 
+@media (max-width: 767px) {
+  .as-hero-copy,
+  .as-discover,
+  .as-here,
+  .as-pace,
+  .as-islands,
+  .as-know,
+  .as-cta-copy {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
 @media (max-width: 699.98px) {
   .as-pace-grid,
   .as-island-grid { grid-template-columns: 1fr; }
