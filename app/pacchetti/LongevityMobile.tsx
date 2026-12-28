@@ -63,7 +63,8 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
         <img src={longevitySrc(LONGEVITY_HERO.filename)} alt={it ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en} width={LONGEVITY_HERO.width} height={LONGEVITY_HERO.height} />
         <div className="lg-m-hero-fade" aria-hidden="true" />
         <a className="lg-m-back" href={it ? "/pacchetti" : "/packages"}>
-          {it ? "← Indietro" : "← Back"}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
+          {it ? "Indietro" : "Back"}
         </a>
         <div className="lg-m-hero-copy">
           <p className="lg-m-pill">{it ? "Natura" : "Nature"}</p>

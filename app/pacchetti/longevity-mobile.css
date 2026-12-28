@@ -31,7 +31,10 @@
 
   .lg-m-hero {
     position: relative;
-    min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 100svh;
     overflow: hidden;
     background: #121313;
   }
@@ -69,7 +72,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 340px 22px 88px;
+    padding: 0 22px calc(108px + env(safe-area-inset-bottom, 0px));
     text-align: center;
   }
   .lg-m-pill {
@@ -123,7 +126,7 @@
     cursor: pointer;
   }
 
-  .lg-m-facts { padding: 8px 20px 0; }
+  .lg-m-facts { padding: 8px 64px 0 20px; }
   .lg-m-facts > div {
     display: flex;
     align-items: center;
@@ -144,15 +147,15 @@
   .lg-m-facts strong { display: block; margin-top: 2px; color: #fff; font-size: 16px; font-weight: 650; }
 
   .lg-m-quote {
-    margin: 22px 20px 0;
+    margin: 22px 64px 0 20px;
     color: rgba(248, 244, 238, 0.82);
     font-size: 16px;
     font-style: italic;
     line-height: 1.45;
   }
 
-  .lg-m-choose, .lg-m-itin, .lg-m-included, .lg-m-know, .lg-m-form { padding: 28px 20px 0; }
-  .lg-m-choose { padding-right: 68px; }
+  .lg-m-choose, .lg-m-itin, .lg-m-included, .lg-m-know { padding: 28px 64px 0 20px; }
+  .lg-m-form { padding: 18px 16px 16px; }
   .lg-m-choose > div { display: flex; flex-direction: column; gap: 10px; }
   .lg-m-choose button {
     display: flex;
@@ -271,7 +274,7 @@
     }
   }
 
-  .lg-m .lg-gallery { padding: 28px 20px 0; }
+  .pkd.is-longevity .lg-m .lg-gallery { padding: 28px 64px 0 20px; }
   .lg-m .lg-gallery h2 { font-size: 28px; }
   .lg-m .lg-gallery > p { display: none; }
   .lg-m .lg-gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -306,7 +309,7 @@
   .lg-m-know ul { margin: 0; padding-left: 18px; }
 
   .lg-m-form {
-    margin: 28px 20px 0;
+    margin: 28px 64px 0 20px;
     padding: 18px 16px 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
