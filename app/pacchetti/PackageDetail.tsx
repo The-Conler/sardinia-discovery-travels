@@ -15,6 +15,9 @@ import { toggleBasket, useBasket } from "../basket/store";
 import "./package-detail-mobile.css";
 import { JsonLd } from "../JsonLd";
 import { trackViewPackage } from "../analytics";
+import { LongevityGallery } from "./LongevityGallery";
+import { LongevitySeo } from "./LongevitySeo";
+import { LONGEVITY_HERO, longevityAltForSrc, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -93,9 +96,10 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   }, [pkg.en.title, pkg.slug]);
   const t = PK[lang];
   const copy = pkg[lang];
+  const longevity = pkg.slug === "longevity-in-sardinia";
   const photos = pkg.images.filter(Boolean);
   const standIn = photos.length ? "" : packageStock(pkg.slug) ?? "";
-  const slides = photos.length ? photos : standIn ? [standIn] : [];
+  const slides = longevity ? [longevitySrc(LONGEVITY_HERO.filename)] : photos.length ? photos : standIn ? [standIn] : [];
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = groupNote(copy.notes);
   const people = peopleFact(group, lang);
@@ -158,17 +162,17 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
 
   return (
     <div className="pk-detail pk-nsp-page pkd">
-      <JsonLd data={{
+      {longevity ? <LongevitySeo it={lang === "it"} /> : <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "TouristTrip",
         name: copy.title,
         description: copy.intro,
         provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
-      }} />
+      }} />}
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
-            <img key={src} src={src} alt="Sardinia travel photo" className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: carnivalPhotoFocus(src) ?? HERO_FOCUS[pkg.slug] ?? "center" }} />
+            <img key={src} src={src} alt={longevity ? (lang === "it" ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en) : "Sardinia travel photo"} width={longevity ? LONGEVITY_HERO.width : undefined} height={longevity ? LONGEVITY_HERO.height : undefined} className={index === slide % slides.length ? "is-on" : ""} style={{ objectPosition: carnivalPhotoFocus(src) ?? HERO_FOCUS[pkg.slug] ?? "center" }} />
           ))}
           <span className="pkd-open-shade" />
           {isStockPhoto(slides[slide % Math.max(slides.length, 1)]) ? <StockLabel corner="right" /> : null}
@@ -220,7 +224,8 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
               const parts = splitDay(day.title);
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
-              const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
+              const dayPhoto = longevity ? longevityDayPhoto(day.title, day.text, index) : null;
+              const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
               const open = openDays.has(index);
               const heading = dayHeading(pkg.slug, parts, lang) || parts.date || day.title;
               return (
@@ -251,7 +256,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   </div>
                   {thumb ? (
                     <figure className="pkd-dayphoto">
-                      <img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />
+                      <img src={thumb} alt={dayPhoto ? (lang === "it" ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />
                       {isStockPhoto(thumb) ? <StockLabel /> : null}
                     </figure>
                   ) : <span />}
@@ -287,6 +292,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </aside>
       </section>
       <PackageDetailMobile pkg={pkg} />
+      {longevity ? <LongevityGallery it={lang === "it"} /> : null}
     </div>
   );
 }

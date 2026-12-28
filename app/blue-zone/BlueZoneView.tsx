@@ -9,6 +9,7 @@ import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 import { packageBySlug, packageFare, packageStay } from "../pacchetti/packages";
 import { toggleBasket, useBasket } from "../basket/store";
 import { CardExploreLink } from "../CardExplore";
+import { longevityAltForSrc } from "../pacchetti/longevityPhotos";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
@@ -513,7 +514,7 @@ export function BlueZoneView() {
             <article className="sx-card xp-card bz-tour-card">
               <a className="sx-open xp-card-open" href={`${it ? "/pacchetti" : "/packages"}/${tour.slug}`} aria-label={it ? tour.it.title : tour.en.title} />
               <div className="sx-photo xp-card-photo">
-                <img src={tour.images[0]} alt={it ? tour.it.title : tour.en.title} />
+                <img src={tour.images[0]} alt={longevityAltForSrc(tour.images[0], it) || (it ? tour.it.title : tour.en.title)} width={1920} height={1281} />
                 <StockMark src={tour.images[0]} />
               </div>
               <div className="xp-card-blur" aria-hidden="true" />

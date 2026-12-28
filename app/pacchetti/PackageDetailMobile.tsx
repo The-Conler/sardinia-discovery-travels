@@ -11,6 +11,7 @@ import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { toggleBasket, useBasket } from "../basket/store";
 import { splitAtDistanceLine, parseDayHike } from "./hikeViz";
+import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 
 function money(amount: number, lang: "it" | "en") {
   const whole = Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
@@ -54,8 +55,9 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const it = lang === "it";
   const t = PK[lang];
   const copy = pkg[lang];
+  const longevity = pkg.slug === "longevity-in-sardinia";
   const photos = pkg.images.filter(Boolean);
-  const photo = photos[0] || packageStock(pkg.slug) || "";
+  const photo = longevity ? longevitySrc(LONGEVITY_HERO.filename) : photos[0] || packageStock(pkg.slug) || "";
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
@@ -158,7 +160,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="pkd-phone">
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} alt="Sardinia travel photo" style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
+        {photo ? <img src={photo} alt={longevity ? (it ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en) : "Sardinia travel photo"} width={longevity ? LONGEVITY_HERO.width : undefined} height={longevity ? LONGEVITY_HERO.height : undefined} style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -217,7 +219,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const hike = parseDayHike(day.text);
             const chunks = hike ? splitAtDistanceLine(day.text) : null;
             const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
-            const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
+            const dayPhoto = longevity ? longevityDayPhoto(day.title, day.text, index) : null;
+            const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
             const open = openDays.has(index);
             return (
               <li key={`${day.title}-${index}`}>
@@ -238,7 +241,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        <figure><img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        <figure><img src={thumb} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}{dayPhoto ? <figcaption>{it ? dayPhoto.description_it : dayPhoto.description_en}</figcaption> : null}</figure>
                       </div>
                     </div>
                   </div>
