@@ -150,6 +150,26 @@ export function HeroSearchMobile({
 
   useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
+  useEffect(() => {
+    if (!present || !window.matchMedia("(max-width: 767px)").matches) return;
+    const root = document.documentElement;
+    const body = document.body;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const previousTheme = meta?.getAttribute("content") || "#121313";
+    const previousHtml = root.style.backgroundColor;
+    const previousBody = body.style.backgroundColor;
+    root.classList.add("hs-sheet-open");
+    root.style.backgroundColor = "#1f2121";
+    body.style.backgroundColor = "#1f2121";
+    meta?.setAttribute("content", "#1f2121");
+    return () => {
+      root.classList.remove("hs-sheet-open");
+      root.style.backgroundColor = previousHtml;
+      body.style.backgroundColor = previousBody;
+      meta?.setAttribute("content", previousTheme || "#121313");
+    };
+  }, [present]);
+
   const openSheet = () => {
     window.clearTimeout(closeTimer.current);
     setPresent(true);
