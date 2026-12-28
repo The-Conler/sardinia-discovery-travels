@@ -34,7 +34,10 @@ const COPY = {
     line1: "Discover the",
     line2: "Blue Zone",
     experiencesTitle: "Experiences in the Blue Zone, and close by.",
+    experiencesLine1: "Experiences in the Blue Zone,",
+    experiencesAccent: "and close by.",
     experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
+    experiencesCta: "Plan your trip",
     aboutEyebrow: "The Blue Zone",
     aboutTitle: "Where longevity is a way of life.",
     aboutWhat: "What is a Blue Zone",
@@ -89,7 +92,10 @@ const COPY = {
     line1: "Scopri la",
     line2: "Blue Zone",
     experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
+    experiencesLine1: "Esperienze nella Blue Zone,",
+    experiencesAccent: "e nelle vicinanze.",
     experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
+    experiencesCta: "Pianifica il tuo viaggio",
     aboutEyebrow: "La Blue Zone",
     aboutTitle: "Dove la longevità è uno stile di vita.",
     aboutWhat: "Che cos'è una Blue Zone",
@@ -434,8 +440,19 @@ export function BlueZoneView() {
       </section>
 
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
-        <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
-        <p>{t.experiencesLead}</p>
+        <div className="bz-xp-banner">
+          <div className="bz-xp-banner-copy">
+            <h2 id="bz-experiences-title">
+              <span>{t.experiencesLine1}</span>
+              <span className="bz-xp-banner-accent">{t.experiencesAccent}</span>
+            </h2>
+            <p>{t.experiencesLead}</p>
+          </div>
+          <a className="button-02 bz-xp-banner-cta" href={it ? "/plan-your-trip?lang=it" : "/plan-your-trip"}>
+            <span className="inner">{t.experiencesCta}</span>
+            <span className="circle" aria-hidden="true"><span>→</span></span>
+          </a>
+        </div>
         <Catalogue
           title={{ en: "Experiences", it: "Esperienze" }}
           cards={shown}
