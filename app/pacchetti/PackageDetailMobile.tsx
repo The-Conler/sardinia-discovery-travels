@@ -157,6 +157,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
     </div>
   ) : null;
 
+  if (longevity) return null;
+
   return (
     <div className="pkd-phone">
       {longevity ? null : (

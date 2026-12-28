@@ -19,6 +19,7 @@ import { LongevityGallery } from "./LongevityGallery";
 import { LongevitySeo } from "./LongevitySeo";
 import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 import { LongevityOpening } from "./LongevityOpening";
+import { LongevityMobile } from "./LongevityMobile";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -300,6 +301,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         </aside>
       </section>
       <PackageDetailMobile pkg={pkg} />
+      {longevity ? <LongevityMobile pkg={pkg} /> : null}
       {longevity ? <LongevityGallery it={lang === "it"} /> : null}
     </div>
   );
