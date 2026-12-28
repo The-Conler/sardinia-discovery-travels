@@ -20,7 +20,7 @@
 
 .lg-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -29,11 +29,15 @@
   overflow: hidden;
   border-radius: 16px;
   background: #1b1c1c;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  height: auto;
 }
 
 .lg-gallery-grid button {
   display: block;
   width: 100%;
+  height: 100%;
   padding: 0;
   border: 0;
   background: transparent;
@@ -43,8 +47,9 @@
 .lg-gallery-grid img {
   display: block;
   width: 100%;
-  height: 220px;
+  height: 100%;
   object-fit: cover;
+  object-position: center 25%;
 }
 
 .lg-lightbox {
@@ -102,8 +107,41 @@
 .lg-lightbox-nav.is-prev { left: 16px; }
 .lg-lightbox-nav.is-next { right: 16px; }
 
+/* The sidebar is taller than the itinerary and scrolls inside a sticky column.
+   The gallery follows the board, so it was entering while Not included was still
+   on screen and the sticky cards sat over the photos. Let the longevity sidebar
+   stay in normal flow so Gallery starts only after Information. */
+.pkd.is-longevity,
+.pkd.is-longevity.pk-nsp-page,
+body:has(.pkd.is-longevity),
+.pkd.is-longevity .lg-gallery {
+  background: #121313;
+}
+.pkd.is-longevity .lg-gallery {
+  width: calc(100vw / var(--site-zoom, 1));
+  margin-left: calc(50% - 50vw / var(--site-zoom, 1));
+  margin-right: calc(50% - 50vw / var(--site-zoom, 1));
+  padding-left: clamp(32px, 7vw, 112px);
+  padding-right: clamp(32px, 7vw, 112px);
+}
+@media (min-width: 1101px) {
+  .pkd.is-longevity .pkd-board-side {
+    position: static;
+    top: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
 @media (max-width: 768px) {
-  .lg-gallery { padding: 32px 16px 48px; }
-  .lg-gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .lg-gallery-grid img { height: 140px; }
+  .lg-gallery,
+  .pkd.is-longevity .lg-gallery {
+    width: auto;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 32px 16px 48px;
+    background: #121313;
+  }
+  .lg-gallery-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pkd.is-longevity .pkd-phone { background: #121313; }
 }

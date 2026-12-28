@@ -161,7 +161,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   }, [pkg.slug, slides.length]);
 
   return (
-    <div className="pk-detail pk-nsp-page pkd">
+    <div className={`pk-detail pk-nsp-page pkd${longevity ? " is-longevity" : ""}`}>
       {longevity ? <LongevitySeo it={lang === "it"} /> : <JsonLd data={{
         "@context": "https://schema.org",
         "@type": "TouristTrip",
@@ -198,7 +198,10 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </ul>
         ) : <span />}
         <div className="pkd-actions">
-          <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} →</a>
+          <a className="pkd-request button-02" href={requestHref}>
+            <span className="inner">{pkg.priceFrom == null ? t.quote : t.request}</span>
+            <span className="circle" aria-hidden="true"><span>→</span></span>
+          </a>
           <button type="button" className={`pkd-cart${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? (lang === "it" ? "Rimuovi dalla selezione" : "Remove from your trip") : (lang === "it" ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
             <Icon name="basket" />
           </button>
