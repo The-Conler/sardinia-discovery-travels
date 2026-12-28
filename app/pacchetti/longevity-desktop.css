@@ -81,16 +81,8 @@
     font-weight: 500;
   }
   .lg-d .ed-bento { height: 520px; margin-bottom: 32px; }
-  .lg-d-tile {
-    position: relative;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-  }
-  .lg-d-tile .ed-tile { width: 100%; }
-  .lg-d-more {
-    right: 12px;
-    bottom: 12px;
+  .lg-d .ed-side-bottom {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .lg-d .ed-main > section,
   .lg-d-about,
