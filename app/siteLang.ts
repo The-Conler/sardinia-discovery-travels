@@ -53,11 +53,9 @@ function barePath(path: string) {
 
 function routeLang(path = pagePath()): SiteLang | null {
   const bare = barePath(path);
-  const pacchetti = "/" + "pacchetti";
-  const packages = "/" + "packages";
-  const termini = "/" + "termini-partner";
-  if (bare === pacchetti || bare.startsWith(pacchetti + "/") || bare === termini) return "it";
-  if (bare === packages || bare.startsWith(packages + "/")) return "en";
+  const section = bare.split("/").filter(Boolean)[0] ?? "";
+  if (section === "pacchetti" || bare.endsWith("termini-partner")) return "it";
+  if (section === "packages") return "en";
   return null;
 }
 
@@ -89,7 +87,8 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   document.documentElement.lang = lang;
   const path = pagePath();
   const raw = window.location.pathname.replace(/\/$/, "") || "/";
-  const italian = IT_TITLES[raw] || IT_TITLES[path];
+  const bare = barePath(path);
+  const italian = IT_TITLES[bare] || IT_TITLES[path] || IT_TITLES[raw] || IT_TITLES["/sardinia-discovery-travels" + bare];
   if (!englishTitles.has(path) && lang !== "it") englishTitles.set(path, document.title);
   if (lang === "it" && italian) {
     if (!englishTitles.has(path)) englishTitles.set(path, document.title);
