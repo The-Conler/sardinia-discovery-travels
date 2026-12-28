@@ -408,7 +408,8 @@
   .ct-ages{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ct-pill{height:48px;min-width:80px;padding:0 16px}
   .ct-stepper,.ct-toggle{padding:16px}
-  .ct-bar .button-02 .inner{padding-inline:32px}
+  .ct-bar .button-02 .inner{padding-inline:48px}
+  .ct-bar .button-02:hover .inner{padding-inline:22px}
   .ct-back{padding:0 24px}
   .ct-bento{grid-template-columns:1fr;grid-auto-rows:auto;gap:16px;margin-bottom:32px}
   .ct-tile--wide{grid-column:auto}

@@ -135,11 +135,11 @@
   font-weight: 600;
 }
 
-.manna-actions .button-02 .inner { padding-inline: calc(42 * var(--pu)); }
+.manna-actions .button-02 .inner { padding-inline: calc(48 * var(--pu)); }
 
 .manna-actions .button-02 .circle { width: calc(48 * var(--pu)); }
 
-.manna-actions .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
+.manna-actions .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
 
 .manna-actions .button-02.is-dark { color: #f8f4ee; }
 
@@ -336,7 +336,8 @@
     line-height: 0.98;
   }
   .manna-actions { width: 100%; flex-wrap: wrap; }
-  .manna-actions .button-02 .inner { padding-inline: 22px; font-size: 15px; }
+  .manna-actions .button-02 .inner { padding-inline: 48px; font-size: 15px; }
+  .manna-actions .button-02:hover .inner { padding-inline: 22px; }
   .manna-wrap { padding-right: 72px; }
   .manna-band .stock-label { top: 108px; right: 16px; }
   .manna-search .boat-book {

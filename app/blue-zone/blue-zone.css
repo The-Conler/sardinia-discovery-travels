@@ -36,9 +36,9 @@
 }
 .bz-pill .inner,
 .bz-pill .circle { height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
-.bz-pill .inner { padding-inline: calc(22 * var(--pu)); }
+.bz-pill .inner { padding-inline: calc(48 * var(--pu)); }
 .bz-pill .circle { width: calc(48 * var(--pu)); }
-.bz-pill:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
+.bz-pill:hover .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
 
 .bz-hero {
   position: relative;
@@ -480,7 +480,19 @@
   line-height: 1.05;
 }
 
+.bz-xp-banner h2 span { display: inline; }
+
 .bz-xp-banner-accent { color: #11b6bb; }
+
+@media (min-width: 1024px) {
+  .bz-xp-banner h2 {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.28em;
+    white-space: nowrap;
+  }
+}
 
 .bz-xp-banner p {
   margin: calc(14 * var(--pu)) 0 0;
@@ -492,20 +504,21 @@
 
 .bz-xp-banner-cta {
   flex: none;
-  height: calc(48 * var(--pu));
+  min-width: calc(248 * var(--pu));
+  height: calc(56 * var(--pu));
   color: #1f1d1c;
-  font-size: calc(16 * var(--pu));
+  font-size: calc(17 * var(--pu));
 }
 
 .bz-xp-banner-cta .inner,
 .bz-xp-banner-cta .circle {
-  height: calc(48 * var(--pu));
-  font-size: calc(16 * var(--pu));
+  height: calc(56 * var(--pu));
+  font-size: calc(17 * var(--pu));
 }
 
-.bz-xp-banner-cta .inner { padding-inline: calc(22 * var(--pu)); }
-.bz-xp-banner-cta .circle { width: calc(48 * var(--pu)); }
-.bz-xp-banner-cta:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
+.bz-xp-banner-cta .inner { padding-inline: calc(52 * var(--pu)); }
+.bz-xp-banner-cta .circle { width: calc(56 * var(--pu)); }
+.bz-xp-banner-cta:hover .inner { width: calc(100% - calc(60 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
 
 .bz-experiences .sx-page,
 .bz-experiences .sx-page--cards {
@@ -808,14 +821,19 @@ body:has(.bz-close) [data-footer-2] .scene::after {
     padding: 28px 22px;
     border-radius: 20px;
   }
-  .bz-xp-banner h2 { font-size: clamp(30px, 8vw, 40px); }
+  .bz-xp-banner h2 {
+    flex-direction: column;
+    white-space: normal;
+    font-size: clamp(30px, 8vw, 40px);
+  }
   .bz-xp-banner p { font-size: 17px; }
   .bz-xp-banner-cta,
   .bz-xp-banner-cta .inner,
-  .bz-xp-banner-cta .circle { height: 44px; }
-  .bz-xp-banner-cta { font-size: 15px; }
-  .bz-xp-banner-cta .circle { width: 44px; }
-  .bz-xp-banner-cta:hover .inner { width: calc(100% - 48px); }
+  .bz-xp-banner-cta .circle { height: 52px; }
+  .bz-xp-banner-cta { min-width: 0; font-size: 16px; }
+  .bz-xp-banner-cta .inner { padding-inline: 50px; }
+  .bz-xp-banner-cta .circle { width: 52px; }
+  .bz-xp-banner-cta:hover .inner { width: calc(100% - 56px); padding-inline: 22px; }
   .bz-life-habits { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
   .bz-life-habits li { padding: 20px; }
   .bz-life-habits strong { font-size: 22px; }

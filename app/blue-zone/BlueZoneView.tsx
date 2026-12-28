@@ -277,14 +277,36 @@ export function BlueZoneView() {
   const basket = useBasket();
   const tour = packageBySlug("longevity-in-sardinia");
   const tourSaved = basket.some((line) => line.id === "pkg:longevity-in-sardinia");
-  const [place, setPlace] = useState("all");
+  const [place, setPlace] = useState("blue-zone");
+  const [kind, setKind] = useState("all");
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
   const places = useMemo(() => {
     const names = BLUE_ZONE_EXPERIENCES.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
-    return [...new Set(names)];
-  }, [it]);
-  const shown = place === "all" ? BLUE_ZONE_EXPERIENCES : BLUE_ZONE_EXPERIENCES.filter((card) => card.place && (it ? card.place.it : card.place.en) === place);
+    const tourPlace = tour?.place ? (it ? tour.place.it : tour.place.en) : "";
+    return [...new Set([tourPlace, ...names].filter(Boolean))];
+  }, [it, tour]);
+  const kindOf = (slug: string) => {
+    if (slug === "longevity-in-sardinia") return "longevity";
+    if (slug === "seulo-farm-tour") return "farm";
+    if (slug === "nelca-picnic" || slug === "nelca-lunch") return "food";
+    if (slug === "cowbell-making-tonara") return "crafts";
+    return "nature";
+  };
+  const placeOk = (name: string) => place === "blue-zone" || place === "all" || name === place;
+  const shown = BLUE_ZONE_EXPERIENCES.filter((card) => {
+    const name = card.place ? (it ? card.place.it : card.place.en) : "";
+    return placeOk(name) && (kind === "all" || kindOf(card.slug) === kind);
+  });
+  const showTour = !!tour && (kind === "all" || kind === "longevity") && placeOk(tour.place ? (it ? tour.place.it : tour.place.en) : "");
+  const kinds = [
+    { id: "all", en: "All experiences", it: "Tutte le esperienze" },
+    { id: "food", en: "Food & cooking", it: "Cibo e cucina" },
+    { id: "farm", en: "Farm & cheese making", it: "Fattoria e formaggi" },
+    { id: "crafts", en: "Local crafts & traditions", it: "Artigianato e tradizioni" },
+    { id: "longevity", en: "Longevity tours & culture", it: "Tour longevità e cultura" },
+    { id: "nature", en: "Nature & hiking", it: "Natura e cammini" },
+  ];
   const strip = [
     {
       image: PHOTOS.womanMural,
@@ -344,7 +366,8 @@ export function BlueZoneView() {
               <span>
                 <small>{it ? "Località" : "Location"}</small>
                 <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
-                  <option value="all">{it ? "Tutte le località" : "All locations"}</option>
+                  <option value="blue-zone">Blue Zone</option>
+                  <option value="all">{it ? "Tutte le località della Blue Zone" : "All Blue Zone locations"}</option>
                   {places.map((name) => <option key={name} value={name}>{name}</option>)}
                 </select>
               </span>
@@ -353,8 +376,8 @@ export function BlueZoneView() {
               <PinIcon />
               <span>
                 <small>{it ? "Esperienza" : "Experience"}</small>
-                <select className="boat-book-value" defaultValue="blue-zone" aria-label={it ? "Esperienza" : "Experience"}>
-                  <option value="blue-zone">Blue Zone</option>
+                <select className="boat-book-value" value={kind} onChange={(event) => setKind(event.target.value)} aria-label={it ? "Esperienza" : "Experience"}>
+                  {kinds.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
                 </select>
               </span>
             </label>
@@ -443,7 +466,7 @@ export function BlueZoneView() {
         <div className="bz-xp-banner">
           <div className="bz-xp-banner-copy">
             <h2 id="bz-experiences-title">
-              <span>{t.experiencesLine1}</span>
+              <span>{t.experiencesLine1}</span>{" "}
               <span className="bz-xp-banner-accent">{t.experiencesAccent}</span>
             </h2>
             <p>{t.experiencesLead}</p>
@@ -458,7 +481,7 @@ export function BlueZoneView() {
           cards={shown}
           showTitle={false}
           emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."}
-          lead={tour ? (
+          lead={showTour && tour ? (
             <article className="sx-card xp-card bz-tour-card">
               <a className="sx-open xp-card-open" href={`${it ? "/pacchetti" : "/packages"}/${tour.slug}`} aria-label={it ? tour.it.title : tour.en.title} />
               <div className="sx-photo xp-card-photo">

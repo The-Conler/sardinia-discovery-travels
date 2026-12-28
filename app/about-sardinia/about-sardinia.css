@@ -79,13 +79,13 @@
 }
 .as-pill .inner,
 .as-pill .circle { height: calc(48 * var(--pu)); font-size: calc(16 * var(--pu)); }
-.as-pill .inner { padding-inline: calc(34 * var(--pu)); }
+.as-pill .inner { padding-inline: calc(48 * var(--pu)); }
 .as-pill .circle { width: calc(48 * var(--pu)); }
 .as-pill:hover .inner,
 .as-card:hover .as-pill .inner,
 .as-island:hover .as-pill .inner,
 .as-card:focus-visible .as-pill .inner,
-.as-island:focus-visible .as-pill .inner { width: calc(100% - calc(52 * var(--pu))); }
+.as-island:focus-visible .as-pill .inner { width: calc(100% - calc(52 * var(--pu))); padding-inline: calc(22 * var(--pu)); }
 .as-card:hover .as-pill .circle,
 .as-island:hover .as-pill .circle,
 .as-card:focus-visible .as-pill .circle,

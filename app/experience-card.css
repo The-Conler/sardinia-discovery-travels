@@ -403,7 +403,7 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-inline: 16px;
+  padding-inline: 48px;
 }
 
 .xp-card-explore .circle {
@@ -430,6 +430,7 @@
   .xp-card-explore:hover .inner,
   .xp-card-explore:focus-visible .inner {
     width: calc(100% - 52px);
+    padding-inline: 22px;
   }
   .xp-card-explore:hover .circle,
   .xp-card-explore:focus-visible .circle {
