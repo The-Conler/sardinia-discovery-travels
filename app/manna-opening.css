@@ -48,15 +48,15 @@
   justify-content: flex-end;
   gap: calc(36 * var(--pu));
   min-height: calc(100 * var(--svh) - 25 * var(--vw));
-  padding: calc(148px / var(--site-zoom, 1)) clamp(24px, calc(5 * var(--vw)), 80px) calc(56 * var(--pu));
+  padding: calc(148px / var(--site-zoom, 1)) max(clamp(24px, calc(5 * var(--vw)), 80px), calc(72 * var(--pu))) calc(56 * var(--pu)) clamp(24px, calc(5 * var(--vw)), 80px);
   box-sizing: border-box;
 }
 
-.manna-editorial {
+.manna-bottom {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: calc(32 * var(--pu));
+  flex-direction: column;
+  align-items: stretch;
+  gap: calc(16 * var(--pu));
 }
 
 .manna-copy { min-width: 0; }
@@ -92,38 +92,64 @@
 
 .manna-copy h1 span:last-child { color: #c9cfcc; }
 
+@media (min-width: 1024px) {
+  .manna-copy h1 {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    gap: 0.28em;
+    white-space: nowrap;
+    font-size: clamp(calc(40 * var(--pu)), calc(3.4 * var(--vw)), calc(64 * var(--pu)));
+  }
+  .manna-bottom {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: calc(16 * var(--pu)) calc(18 * var(--pu));
+  }
+  .manna-search { flex: 1 1 calc(720 * var(--pu)); min-width: min(100%, calc(640 * var(--pu))); }
+  .manna-actions { flex: none; margin-left: auto; }
+}
+
 .manna-actions {
   display: flex;
   flex: none;
-  gap: 12px;
+  gap: calc(12 * var(--pu));
   align-items: flex-end;
 }
 
-.manna-cta {
+.manna-actions .button-02 {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 50px;
-  padding: 0 24px;
-  border-radius: 999px;
-  font: inherit;
-  font-size: calc(15 * var(--pu));
+  flex: none;
+  height: calc(48 * var(--pu));
+  color: #1f1d1c;
+}
+
+.manna-actions .button-02 .inner,
+.manna-actions .button-02 .circle {
+  height: calc(48 * var(--pu));
+  background-color: #f8f4ee;
+  color: #1f1d1c;
+  font-size: calc(16 * var(--pu));
   font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
 }
 
-.manna-cta.is-light {
-  border: 0;
-  background: #f7f5f0;
-  color: #161819;
-}
+.manna-actions .button-02 .inner { padding-inline: calc(42 * var(--pu)); }
 
-.manna-cta.is-dark {
+.manna-actions .button-02 .circle { width: calc(48 * var(--pu)); }
+
+.manna-actions .button-02:hover .inner { width: calc(100% - calc(52 * var(--pu))); }
+
+.manna-actions .button-02.is-dark { color: #f8f4ee; }
+
+.manna-actions .button-02.is-dark .inner,
+.manna-actions .button-02.is-dark .circle {
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: #1b1d1d;
-  color: #fff;
+  background: rgba(27, 29, 29, 0.78);
+  color: #f8f4ee;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .manna-search { width: 100%; }
@@ -131,14 +157,19 @@
 .manna-search .boat-book {
   position: relative;
   left: auto;
+  right: auto;
   bottom: auto;
   transform: none;
-  width: min(1320px, 100%);
-  max-width: 1320px;
-  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.85fr) auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
   border-radius: 28px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
+
+.manna-search .boat-book-search { justify-self: end; }
 
 .manna-pause {
   position: absolute;
@@ -300,25 +331,28 @@
     gap: 28px;
     padding: 132px 20px 48px;
   }
-  .manna-editorial {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 22px;
-  }
   .manna-copy h1 {
     font-size: 48px;
     line-height: 0.98;
   }
-  .manna-actions { width: 100%; }
-  .manna-cta {
-    height: 46px;
-    padding: 0 18px;
-    font-size: 15px;
-  }
+  .manna-actions { width: 100%; flex-wrap: wrap; }
+  .manna-actions .button-02 .inner { padding-inline: 22px; font-size: 15px; }
+  .manna-wrap { padding-right: 72px; }
   .manna-band .stock-label { top: 108px; right: 16px; }
   .manna-search .boat-book {
+    grid-template-columns: 1fr;
     width: 100%;
+    margin: 0;
+    padding: 8px;
     border-radius: 22px;
+    transform: none;
+  }
+  .manna-search .boat-book-field + .boat-book-field,
+  .manna-search .boat-book-field:nth-child(even) { border-left: 0; }
+  .manna-search .boat-book-search {
+    grid-column: 1 / -1;
+    width: calc(100% - 12px);
+    margin: 8px auto 10px;
   }
   .manna-card {
     flex-basis: 66.667vw;

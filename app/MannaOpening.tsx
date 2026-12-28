@@ -45,20 +45,26 @@ export function MannaOpening({
           <div className="manna-scrim" aria-hidden="true" />
         </div>
         <div className="manna-wrap">
-          <div className="manna-editorial">
-            <div className="manna-copy">
-              <p className="manna-pill">{pill}</p>
-              <h1>
-                <span>{line1}</span>
-                <span>{line2}</span>
-              </h1>
-            </div>
+          <div className="manna-copy">
+            <p className="manna-pill">{pill}</p>
+            <h1>
+              <span>{line1}</span>
+              <span>{line2}</span>
+            </h1>
+          </div>
+          <div className="manna-bottom">
+            <div className="manna-search">{search}</div>
             <div className="manna-actions">
-              <button type="button" className="manna-cta is-light" onClick={onExplore}>{explore}</button>
-              <a className="manna-cta is-dark" href="/plan-your-trip">{plan}</a>
+              <button type="button" className="button-02 manna-cta" onClick={onExplore}>
+                <span className="inner">{explore}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </button>
+              <a className="button-02 manna-cta is-dark" href="/plan-your-trip">
+                <span className="inner">{plan}</span>
+                <span className="circle" aria-hidden="true"><span>→</span></span>
+              </a>
             </div>
           </div>
-          <div className="manna-search">{search}</div>
         </div>
         <button
           type="button"

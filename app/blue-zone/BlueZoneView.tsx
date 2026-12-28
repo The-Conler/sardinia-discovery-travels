@@ -5,7 +5,6 @@ import { useSiteLang } from "../siteLang";
 import { StockLabel, StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
 import { MannaOpening } from "../MannaOpening";
-import { BlueZoneGrid } from "./BlueZoneGrid";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 import { packageBySlug, packageFare, packageStay } from "../pacchetti/packages";
 import { toggleBasket, useBasket } from "../basket/store";
@@ -36,6 +35,17 @@ const COPY = {
     line2: "Blue Zone",
     experiencesTitle: "Experiences in the Blue Zone, and close by.",
     experiencesLead: "These are the experiences we have in Sardinia's Blue Zone, and nearby.",
+    aboutLead: "A Blue Zone is a geographical region where an unusually high proportion of people live to an advanced age, often reaching 100 years or more. This exceptional longevity is associated with traditional diets, daily physical activity, strong family and community ties, and environmental and genetic factors.",
+    aboutOrigin: "The concept originated in Sardinia, Italy, where researchers Michel Poulain and Gianni Pes marked areas of exceptional longevity with blue circles on a map. It was later popularized worldwide by author Dan Buettner.",
+    aboutZonesLead: "The five original Blue Zones are:",
+    aboutZones: [
+      { name: "Sardinia, Italy", home: true },
+      { name: "Okinawa, Japan", home: false },
+      { name: "Ikaria, Greece", home: false },
+      { name: "Nicoya Peninsula, Costa Rica", home: false },
+      { name: "Loma Linda, California, USA", home: false },
+    ],
+    aboutSeulo: "Seulo, a small mountain village in the heart of Sardinia, is particularly renowned for its remarkable number of centenarians relative to its population. Its traditional way of life, close-knit community and deep connection to nature make it a symbol of Sardinian longevity.",
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
@@ -67,6 +77,17 @@ const COPY = {
     line2: "Blue Zone",
     experiencesTitle: "Esperienze nella Blue Zone, e nelle vicinanze.",
     experiencesLead: "Queste sono le esperienze che abbiamo nella Blue Zone della Sardegna, e poco lontano.",
+    aboutLead: "Una Blue Zone è una regione geografica in cui una percentuale insolitamente alta di persone raggiunge un'età molto avanzata, arrivando spesso a 100 anni o più. Questa longevità eccezionale è legata all'alimentazione tradizionale, all'attività fisica quotidiana, ai forti legami familiari e comunitari e a fattori ambientali e genetici.",
+    aboutOrigin: "Il concetto è nato in Sardegna, in Italia, dove i ricercatori Michel Poulain e Gianni Pes hanno tracciato dei cerchi blu su una mappa per indicare le aree di longevità eccezionale. In seguito è stato reso celebre in tutto il mondo dallo scrittore Dan Buettner.",
+    aboutZonesLead: "Le cinque Blue Zone originali sono:",
+    aboutZones: [
+      { name: "Sardegna, Italia", home: true },
+      { name: "Okinawa, Giappone", home: false },
+      { name: "Ikaria, Grecia", home: false },
+      { name: "Penisola di Nicoya, Costa Rica", home: false },
+      { name: "Loma Linda, California, Stati Uniti", home: false },
+    ],
+    aboutSeulo: "Seulo, un piccolo paese di montagna nel cuore della Sardegna, è particolarmente noto per lo straordinario numero di centenari in rapporto alla sua popolazione. Il suo stile di vita tradizionale, la comunità molto unita e il profondo legame con la natura lo rendono un simbolo della longevità sarda.",
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
@@ -90,12 +111,42 @@ const COPY = {
   },
 } as const;
 
-function PillLink({ href, label }: { href: string; label: string }) {
+const MONTHS = [
+  { id: "4", en: "April", it: "Aprile" },
+  { id: "5", en: "May", it: "Maggio" },
+  { id: "6", en: "June", it: "Giugno" },
+  { id: "7", en: "July", it: "Luglio" },
+  { id: "8", en: "August", it: "Agosto" },
+  { id: "9", en: "September", it: "Settembre" },
+  { id: "10", en: "October", it: "Ottobre" },
+];
+
+function PinIcon() {
   return (
-    <a className="button-02 bz-pill" href={href}>
-      <span className="inner">{label}</span>
-      <span className="circle" aria-hidden="true"><span>→</span></span>
-    </a>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" />
+      <circle cx="12" cy="11" r="2.2" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="4" y="5" width="16" height="15" rx="2" />
+      <path d="M8 3.5v3M16 3.5v3M4 10h16" />
+    </svg>
+  );
+}
+
+function GuestsIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="9" cy="8" r="2.4" />
+      <circle cx="16" cy="9" r="2" />
+      <path d="M4.8 18.5c.6-2.6 2.5-4 4.2-4s3.6 1.4 4.2 4" />
+      <path d="M13.2 14.6c1.5-.3 3.2.5 4 2.9" />
+    </svg>
   );
 }
 
@@ -115,6 +166,8 @@ export function BlueZoneView() {
   const tour = packageBySlug("longevity-in-sardinia");
   const tourSaved = basket.some((line) => line.id === "pkg:longevity-in-sardinia");
   const [place, setPlace] = useState("all");
+  const [month, setMonth] = useState("");
+  const [guests, setGuests] = useState("2");
   const places = useMemo(() => {
     const names = BLUE_ZONE_EXPERIENCES.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
     return [...new Set(names)];
@@ -175,6 +228,7 @@ export function BlueZoneView() {
         search={(
           <form className="boat-book" aria-label={it ? "Cerca nella Blue Zone" : "Search the Blue Zone"} onSubmit={(event) => { event.preventDefault(); scrollToExperiences(); }}>
             <label className="boat-book-field">
+              <PinIcon />
               <span>
                 <small>{it ? "Località" : "Location"}</small>
                 <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
@@ -184,10 +238,32 @@ export function BlueZoneView() {
               </span>
             </label>
             <label className="boat-book-field">
+              <PinIcon />
               <span>
                 <small>{it ? "Esperienza" : "Experience"}</small>
                 <select className="boat-book-value" defaultValue="blue-zone" aria-label={it ? "Esperienza" : "Experience"}>
                   <option value="blue-zone">Blue Zone</option>
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <CalendarIcon />
+              <span>
+                <small>{it ? "Date" : "Dates"}</small>
+                <select className="boat-book-value" value={month} onChange={(event) => setMonth(event.target.value)} aria-label={it ? "Date" : "Dates"}>
+                  <option value="">{it ? "Scegli date" : "Select dates"}</option>
+                  {MONTHS.map((item) => <option key={item.id} value={item.id}>{it ? item.it : item.en}</option>)}
+                </select>
+              </span>
+            </label>
+            <label className="boat-book-field">
+              <GuestsIcon />
+              <span>
+                <small>{it ? "Ospiti" : "Guests"}</small>
+                <select className="boat-book-value" value={guests} onChange={(event) => setGuests(event.target.value)} aria-label={it ? "Ospiti" : "Guests"}>
+                  {Array.from({ length: 11 }, (_, index) => String(index + 1)).concat("12+").map((value) => (
+                    <option key={value} value={value}>{value === "12+" ? (it ? "12+ ospiti" : "12+ guests") : value === "1" ? (it ? "1 ospite" : "1 guest") : (it ? `${value} ospiti` : `${value} guests`)}</option>
+                  ))}
                 </select>
               </span>
             </label>
@@ -196,24 +272,22 @@ export function BlueZoneView() {
         )}
       />
 
-      <section className="bz-life-section" id="bz-place" aria-labelledby="bz-zone-title">
-        <div className="bz-life-intro">
-          <p className="bz-kicker">{t.territory}</p>
-          <h2 id="bz-zone-title">{t.zone}</h2>
-          <p>{t.zoneText}</p>
-          <p className="bz-life-lead">{t.lifeTitle} {t.life}</p>
-          <PillLink href="/about-sardinia" label={t.about} />
+      <section className="bz-about" aria-label={it ? "Che cos'è una Blue Zone" : "What a Blue Zone is"}>
+        <div className="bz-about-grid">
+          <div className="bz-about-copy">
+            <p className="bz-about-lead">{t.aboutLead}</p>
+            <p>{t.aboutOrigin}</p>
+          </div>
+          <div className="bz-about-zones">
+            <p className="bz-about-zones-label">{t.aboutZonesLead}</p>
+            <ul className="bz-about-list">
+              {t.aboutZones.map((zone) => (
+                <li key={zone.name} className={zone.home ? "is-home" : undefined}>{zone.name}</li>
+              ))}
+            </ul>
+            <p className="bz-about-seulo">{t.aboutSeulo}</p>
+          </div>
         </div>
-        <BlueZoneGrid
-          cards={[
-            { id: "villages", title: t.villages, text: t.villagesText, badge: t.villages, image: PHOTOS.territory, href: "/about-sardinia" },
-            { id: "food", title: t.habits[0].label, text: t.habits[0].line, badge: t.habits[0].label, image: PHOTOS.food },
-            { id: "move", title: t.habits[1].label, text: t.habits[1].line, badge: t.habits[1].label, image: PHOTOS.movement },
-            { id: "people", title: t.habits[2].label, text: t.habits[2].line, badge: t.habits[2].label, image: PHOTOS.community },
-            { id: "pace", title: t.habits[3].label, text: t.habits[3].line, badge: t.habits[3].label, image: PHOTOS.pace },
-            { id: "longevity", title: t.longevityCard, text: t.longevityText, badge: t.longevityCard, image: PHOTOS.longevity },
-          ]}
-        />
       </section>
 
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
@@ -267,7 +341,6 @@ export function BlueZoneView() {
             <span className="bz-accent">{t.closeAccent}</span>
           </h2>
           <p>{t.close}</p>
-          <PillLink href="/plan-your-trip" label={t.plan} />
         </div>
       </section>
     </div>
