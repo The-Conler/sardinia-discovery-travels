@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { StockMark } from "./stock/StockLabel";
 
 export type MannaCard = {
   image: string;
@@ -15,6 +16,7 @@ export type MannaCard = {
 const SPEED = 24;
 const EDGE = 0.24;
 const EDGE_BOOST = 3.2;
+const CLICK_SLOP = 8;
 
 function edgeTarget(ratio: number, ambient: number) {
   if (ratio <= EDGE) {
@@ -32,10 +34,14 @@ export function MannaStrip({
   cards,
   paused,
   label,
+  onCardActivate,
+  openLabel,
 }: {
   cards: MannaCard[];
   paused: boolean;
   label: string;
+  onCardActivate?: (index: number) => void;
+  openLabel?: (title: string) => string;
 }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -48,9 +54,13 @@ export function MannaStrip({
   const fineRef = useRef(false);
   const dragRef = useRef<{ x: number; start: number; lastX: number; lastT: number; vx: number } | null>(null);
   const flingRef = useRef(0);
+  const pressRef = useRef<{ x: number; y: number; index: number; dragged: boolean } | null>(null);
+  const activateRef = useRef(onCardActivate);
   const [loopCards, setLoopCards] = useState(() => [...cards, ...cards, ...cards]);
+  const interactive = Boolean(onCardActivate);
 
   useEffect(() => { pausedRef.current = paused; }, [paused]);
+  useEffect(() => { activateRef.current = onCardActivate; }, [onCardActivate]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -138,6 +148,11 @@ export function MannaStrip({
       lastT: performance.now(),
       vx: 0,
     };
+    const card = (event.target as HTMLElement).closest<HTMLElement>(".manna-card");
+    const index = card ? Number(card.dataset.cardIndex) : NaN;
+    pressRef.current = Number.isFinite(index)
+      ? { x: event.clientX, y: event.clientY, index, dragged: false }
+      : null;
   };
 
   const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -150,6 +165,8 @@ export function MannaStrip({
     drag.vx = -((event.clientX - drag.lastX) / zoom) / dt;
     drag.lastX = event.clientX;
     drag.lastT = now;
+    const press = pressRef.current;
+    if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > CLICK_SLOP) press.dragged = true;
     const loop = loopRef.current || 1;
     let next = (drag.start - dx) % loop;
     if (next < 0) next += loop;
@@ -158,20 +175,27 @@ export function MannaStrip({
 
   const endDrag = () => {
     const drag = dragRef.current;
+    const press = pressRef.current;
     dragRef.current = null;
-    if (!drag) return;
-    flingRef.current = Math.max(-1800, Math.min(1800, drag.vx));
+    pressRef.current = null;
+    if (drag) flingRef.current = Math.max(-1800, Math.min(1800, drag.vx));
+    if (press && !press.dragged && activateRef.current) activateRef.current(press.index);
   };
 
   return (
     <div
-      className="manna-strip"
+      className={`manna-strip${interactive ? " is-interactive" : ""}`}
       ref={viewportRef}
       aria-label={label}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
-      onPointerCancel={endDrag}
+      onPointerCancel={() => {
+        const drag = dragRef.current;
+        dragRef.current = null;
+        pressRef.current = null;
+        if (drag) flingRef.current = Math.max(-1800, Math.min(1800, drag.vx));
+      }}
       onMouseEnter={() => { hoverRef.current = true; }}
       onMouseMove={(event) => {
         if (!fineRef.current || dragRef.current) return;
@@ -186,24 +210,53 @@ export function MannaStrip({
       }}
     >
       <div className="manna-track" ref={trackRef}>
-        {loopCards.map((card, index) => (
-          <article className="manna-card" key={`${card.title}-${index}`}>
-            <img
-              src={card.image}
-              alt={index < cards.length ? (card.alt || card.title) : ""}
-              width={card.width}
-              height={card.height}
-              draggable={false}
-            />
-            <span className="manna-card-pill">{card.pill}</span>
-            <span className="manna-card-tint" aria-hidden="true" />
-            <span className="manna-card-shade" aria-hidden="true" />
-            <div className="manna-card-copy">
-              <h3>{card.title}</h3>
-              <p>{card.place}</p>
-            </div>
-          </article>
-        ))}
+        {loopCards.map((card, index) => {
+          const cardIndex = index % cards.length;
+          const primary = index < cards.length;
+          const body = (
+            <>
+              <img
+                src={card.image}
+                alt={primary ? (card.alt || card.title) : ""}
+                width={card.width}
+                height={card.height}
+                draggable={false}
+              />
+              <span className="manna-card-pill">{card.pill}</span>
+              <StockMark src={card.image} corner="right" />
+              <span className="manna-card-tint" aria-hidden="true" />
+              <span className="manna-card-shade" aria-hidden="true" />
+              <div className="manna-card-copy">
+                <h3>{card.title}</h3>
+                <p>{card.place}</p>
+              </div>
+            </>
+          );
+          if (!interactive) {
+            return (
+              <article className="manna-card" data-card-index={cardIndex} key={`${card.title}-${index}`}>
+                {body}
+              </article>
+            );
+          }
+          return (
+            <button
+              type="button"
+              className="manna-card is-openable"
+              data-card-index={cardIndex}
+              key={`${card.title}-${index}`}
+              tabIndex={primary ? 0 : -1}
+              aria-hidden={primary ? undefined : true}
+              aria-label={openLabel ? openLabel(card.title) : card.title}
+              onClick={(event) => {
+                if (event.detail !== 0) return;
+                activateRef.current?.(cardIndex);
+              }}
+            >
+              {body}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

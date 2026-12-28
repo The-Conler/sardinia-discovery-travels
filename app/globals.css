@@ -64,7 +64,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop):not(.dest-modal),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dock):not(.xb-toast):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop):not(.dest-modal):not(.fw-dish),
   .mosaic-reveal .camera > *,
   .north-gallery > *,
   .bz-story > * {

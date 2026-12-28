@@ -203,6 +203,11 @@
   line-height: 1.15;
 }
 
+.manna-search .bz-location-fixed {
+  display: block;
+  cursor: default;
+}
+
 .manna-search .boat-book-search {
   display: inline-flex;
   align-items: center;
@@ -275,6 +280,26 @@
 
 .manna-strip:active { cursor: grabbing; }
 
+.manna-strip.is-interactive .manna-card { cursor: pointer; }
+.manna-strip.is-interactive:active .manna-card { cursor: grabbing; }
+
+.manna-card.is-openable {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.manna-card.is-openable:focus-visible {
+  outline: 2px solid #11b6bb;
+  outline-offset: -4px;
+}
+
 .manna-track {
   display: flex;
   gap: 0;
@@ -319,6 +344,14 @@
   height: 46%;
   background: linear-gradient(180deg, transparent, rgba(18, 19, 19, 0.78));
   pointer-events: none;
+}
+
+.manna-card .stock-label {
+  top: calc(16 * var(--pu));
+  right: calc(16 * var(--pu));
+  left: auto;
+  z-index: 2;
+  max-width: calc(100% - 120px);
 }
 
 .manna-card-pill {

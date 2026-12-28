@@ -19,6 +19,9 @@ export function MannaOpening({
   stripLabel,
   pauseLabel,
   playLabel,
+  holdStrip = false,
+  onCardActivate,
+  openLabel,
 }: {
   hero: string;
   heroAlt: string;
@@ -33,6 +36,9 @@ export function MannaOpening({
   stripLabel: string;
   pauseLabel: string;
   playLabel: string;
+  holdStrip?: boolean;
+  onCardActivate?: (index: number) => void;
+  openLabel?: (title: string) => string;
 }) {
   const [paused, setPaused] = useState(false);
 
@@ -80,7 +86,7 @@ export function MannaOpening({
           )}
         </button>
       </div>
-      <MannaStrip cards={cards} paused={paused} label={stripLabel} />
+      <MannaStrip cards={cards} paused={paused || holdStrip} label={stripLabel} onCardActivate={onCardActivate} openLabel={openLabel} />
     </section>
   );
 }

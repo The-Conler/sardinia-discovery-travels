@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { StockLabel, StockMark } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
@@ -298,15 +298,9 @@ export function BlueZoneView() {
   const basket = useBasket();
   const tour = packageBySlug("longevity-in-sardinia");
   const tourSaved = basket.some((line) => line.id === "pkg:longevity-in-sardinia");
-  const [place, setPlace] = useState("blue-zone");
   const [kind, setKind] = useState("all");
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
-  const places = useMemo(() => {
-    const names = BLUE_ZONE_EXPERIENCES.map((card) => (card.place ? (it ? card.place.it : card.place.en) : "")).filter(Boolean);
-    const tourPlace = tour?.place ? (it ? tour.place.it : tour.place.en) : "";
-    return [...new Set([tourPlace, ...names].filter(Boolean))];
-  }, [it, tour]);
   const kindOf = (slug: string) => {
     if (slug === "longevity-in-sardinia") return "longevity";
     if (slug === "seulo-farm-tour") return "farm";
@@ -314,12 +308,8 @@ export function BlueZoneView() {
     if (slug === "cowbell-making-tonara") return "crafts";
     return "nature";
   };
-  const placeOk = (name: string) => place === "blue-zone" || place === "all" || name === place;
-  const shown = BLUE_ZONE_EXPERIENCES.filter((card) => {
-    const name = card.place ? (it ? card.place.it : card.place.en) : "";
-    return placeOk(name) && (kind === "all" || kindOf(card.slug) === kind);
-  });
-  const showTour = !!tour && (kind === "all" || kind === "longevity") && placeOk(tour.place ? (it ? tour.place.it : tour.place.en) : "");
+  const shown = BLUE_ZONE_EXPERIENCES.filter((card) => kind === "all" || kindOf(card.slug) === kind);
+  const showTour = !!tour && (kind === "all" || kind === "longevity");
   const kinds = [
     { id: "all", en: "All experiences", it: "Tutte le esperienze" },
     { id: "food", en: "Food & cooking", it: "Cibo e cucina" },
@@ -382,17 +372,13 @@ export function BlueZoneView() {
         cards={strip}
         search={(
           <form className="boat-book" aria-label={it ? "Cerca nella Blue Zone" : "Search the Blue Zone"} onSubmit={(event) => { event.preventDefault(); scrollToExperiences(); }}>
-            <label className="boat-book-field">
+            <div className="boat-book-field">
               <PinIcon />
               <span>
                 <small>{it ? "Località" : "Location"}</small>
-                <select className="boat-book-value" value={place} onChange={(event) => setPlace(event.target.value)} aria-label={it ? "Località" : "Location"}>
-                  <option value="blue-zone">Blue Zone</option>
-                  <option value="all">{it ? "Tutte le località della Blue Zone" : "All Blue Zone locations"}</option>
-                  {places.map((name) => <option key={name} value={name}>{name}</option>)}
-                </select>
+                <strong className="boat-book-value bz-location-fixed">Blue Zone</strong>
               </span>
-            </label>
+            </div>
             <label className="boat-book-field">
               <BinocularsIcon />
               <span>

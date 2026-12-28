@@ -10,6 +10,7 @@ import { nadirWine } from "../styled-experiences/nadir";
 import { slowFood } from "../styled-experiences/slow";
 import { cheeseTastings } from "../styled-experiences/cheeseTastings";
 import { MannaOpening } from "../MannaOpening";
+import { DishModal } from "./DishModal";
 import { SPECIALTIES } from "./specialties";
 import "../styled-experiences/styled.css";
 import "../close-cta.css";
@@ -115,6 +116,7 @@ export function FoodWineView() {
   const [place, setPlace] = useState("all");
   const [month, setMonth] = useState("");
   const [guests, setGuests] = useState("2");
+  const [dish, setDish] = useState<number | null>(null);
   const foodCards = useMemo(
     () => [...nadirWine ? [nadirWine] : [], ...slowFood, ...cheeseTastings, ...COOKING, ...SHEPHERD].filter((card) => card.slug !== "cowbell-making-tonara" && card.slug !== "shared"),
     [],
@@ -138,6 +140,9 @@ export function FoodWineView() {
         stripLabel={it ? "Icone della tavola sarda" : "Icons of the Sardinian table"}
         pauseLabel={it ? "Metti in pausa la striscia" : "Pause the photo strip"}
         playLabel={it ? "Riprendi la striscia" : "Play the photo strip"}
+        holdStrip={dish !== null}
+        onCardActivate={setDish}
+        openLabel={(title) => (it ? `Apri ${title}` : `Open ${title}`)}
         cards={SPECIALTIES.map((spec) => ({
           image: spec.image,
           pill: it ? spec.type.it : spec.type.en,
@@ -195,6 +200,16 @@ export function FoodWineView() {
         <h2 id="fw-classes">{t.classes}</h2>
         <Catalogue title={{ en: "Food & Wine experiences", it: "Esperienze di cibo e vino" }} cards={shown} showTitle={false} emptyLabel={it ? "Nessuna esperienza in questa località." : "No experiences in this location."} />
       </section>
+
+      {dish !== null ? (
+        <DishModal
+          dishes={SPECIALTIES}
+          index={dish}
+          it={it}
+          onClose={() => setDish(null)}
+          onIndex={setDish}
+        />
+      ) : null}
 
       <div className="fw-end">
         <CloseCta

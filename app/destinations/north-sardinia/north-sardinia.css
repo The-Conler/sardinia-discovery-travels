@@ -1290,10 +1290,10 @@
   .dest-card.xp-card .xp-card-explore,
   .dest-card.xp-card .xp-card-explore .inner,
   .dest-card.xp-card .xp-card-explore .circle { height: calc(48 * var(--pu)); font-size: calc(15 * var(--pu)); }
-  .dest-card.xp-card .xp-card-explore .circle { width: calc(48 * var(--pu)); }
+  .dest-card.xp-card .xp-card-explore .circle { top: calc(6 * var(--pu)); width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); }
   @media (hover: hover) and (pointer: fine) {
     .dest-card.xp-card .xp-card-explore:hover .inner,
-    .dest-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(52 * var(--pu))); }
+    .dest-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(40 * var(--pu))); padding-inline: calc(12 * var(--pu)); }
   }
   .dest-card.xp-card .xp-card-basket { width: calc(48 * var(--pu)); height: calc(48 * var(--pu)); }
   .dest-card.xp-card .xp-card-save { width: calc(36 * var(--pu)); height: calc(36 * var(--pu)); }

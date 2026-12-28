@@ -67,6 +67,7 @@ export function BasketChrome() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<{ text: string; view: boolean } | null>(null);
+  const [toastLeaving, setToastLeaving] = useState(false);
   const [pop, setPop] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
@@ -80,9 +81,16 @@ export function BasketChrome() {
     const onChange = (event: Event) => {
       const detail = (event as CustomEvent<BasketChange>).detail;
       if (!detail || detail.cleared) return;
+      setToastLeaving(false);
       setToast({ text: detail.added ? t.addedToast : t.removedToast, view: detail.added });
       window.clearTimeout(toastTimer.current);
-      toastTimer.current = window.setTimeout(() => setToast(null), 3200);
+      toastTimer.current = window.setTimeout(() => {
+        setToastLeaving(true);
+        toastTimer.current = window.setTimeout(() => {
+          setToast(null);
+          setToastLeaving(false);
+        }, 280);
+      }, 3700);
     };
     window.addEventListener(BASKET_OPEN, onOpen);
     window.addEventListener(BASKET_CHANGE, onChange);
@@ -139,16 +147,25 @@ export function BasketChrome() {
 
   return createPortal(
     <>
-      {showFab && (
-        <button ref={fabRef} type="button" className={`xb-fab${pop ? " is-pop" : ""}`} aria-label={t.open} onClick={() => setOpen(true)}>
-          <BasketIcon />
-          {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
-        </button>
-      )}
-      {toast && (
-        <div className="xb-toast" role="status" aria-live="polite">
-          <span>{toast.text}</span>
-          {toast.view ? <button type="button" onClick={() => { setToast(null); openBasketDrawer(); }}>{t.viewTrip}</button> : null}
+      {(showFab || toast) && (
+        <div className="xb-dock">
+          {toast && (
+            <div className={`xb-toast${toastLeaving ? " is-leaving" : ""}`} role="status" aria-live="polite">
+              {toast.view ? (
+                <svg className="xb-toast-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              ) : null}
+              <span>{toast.text}</span>
+              {toast.view ? <button type="button" onClick={() => { setToast(null); setToastLeaving(false); openBasketDrawer(); }}>{t.viewTrip}</button> : null}
+            </div>
+          )}
+          {showFab && (
+            <button ref={fabRef} type="button" className={`xb-fab${pop ? " is-pop" : ""}`} aria-label={t.open} onClick={() => setOpen(true)}>
+              <BasketIcon />
+              {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
+            </button>
+          )}
         </div>
       )}
       {open && (
