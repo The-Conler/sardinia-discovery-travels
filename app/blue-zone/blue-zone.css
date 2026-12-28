@@ -416,8 +416,8 @@
 
 .bz-close-shade {
   background:
-    linear-gradient(90deg, rgba(18, 19, 19, 0.86) 0%, rgba(18, 19, 19, 0.58) 42%, rgba(18, 19, 19, 0.28) 100%),
-    linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.2) 18%, rgba(18, 19, 19, 0.35) 78%, #121313 100%);
+    linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.38) 20%, rgba(18, 19, 19, 0.62) 50%, rgba(18, 19, 19, 0.4) 80%, #121313 100%),
+    rgba(18, 19, 19, 0.28);
 }
 
 .bz-close-copy {
@@ -425,12 +425,21 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: center;
   min-height: calc(62 * var(--svh));
-  max-width: min(calc(720 * var(--pu)), 62%);
-  padding: calc(88 * var(--pu)) var(--bz-gutter) calc(96 * var(--pu));
+  max-width: min(calc(720 * var(--pu)), 72%);
+  margin: 0 auto;
+  padding: calc(88 * var(--pu)) var(--bz-gutter);
+  text-align: center;
 }
+
+.bz-close-copy p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bz-close .bz-pill { align-self: center; }
 
 .bz-close .stock-label {
   top: calc(24 * var(--pu));
@@ -467,7 +476,7 @@
   .bz-life-habits strong { font-size: 22px; }
   .bz-close-copy {
     max-width: none;
-    padding: 72px 20px 80px;
+    padding: 72px 72px 80px;
   }
   .bz-close .stock-label { right: 16px; }
   .bz-pill { margin-top: 24px; }
@@ -478,7 +487,7 @@
   .bz-life,
   .bz-experiences { padding: 48px 72px 48px 16px; }
   .bz-hero-copy { padding-left: 16px; padding-right: 72px; }
-  .bz-close-copy { padding-left: 16px; padding-right: 72px; }
+  .bz-close-copy { padding-left: 72px; padding-right: 72px; }
 }
 
 /* Below the desktop mockup, keep the existing stacked sections. */
