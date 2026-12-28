@@ -199,19 +199,29 @@ export function BasketChrome() {
       {open && (
         <>
           <button type="button" className="xb-dim" aria-label={t.close} onClick={close} />
-          <aside ref={panelRef} className="xb-drawer" role="dialog" aria-modal="true" aria-label={t.drawerTitle}>
+          <aside ref={panelRef} className="xb-drawer" role="dialog" aria-modal="true" aria-label={t.title}>
+            <span className="xb-sheet-handle" aria-hidden="true" />
             <header className="xb-drawer-head">
               <span className="xb-drawer-mark" aria-hidden="true"><BagIcon /></span>
-              <h2>{t.drawerTitle}</h2>
-              {lines.length > 0 ? <span className="xb-count-pill">{t.count(lines.length)}</span> : null}
+              <div className="xb-head-desk">
+                <h2>{t.drawerTitle}</h2>
+                {lines.length > 0 ? <span className="xb-count-pill">{t.count(lines.length)}</span> : null}
+              </div>
+              <div className="xb-head-phone">
+                <h2>{t.title}</h2>
+                {lines.length > 0 ? <p>{t.selectedCount(lines.length)}</p> : null}
+              </div>
               <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}>×</button>
             </header>
             {lines.length > 0 && (
-              <div className="xb-summary" aria-label={t.summary}>
+              <div className="xb-summary xb-desk-only" aria-label={t.summary}>
                 <span><LayersIcon />{t.count(summary.count)}</span>
                 <span><CalendarIcon />{(summary.dateRange || t.flexible).replace(" – ", " - ")}</span>
                 <span><PinIcon />{t.locations(summary.areas.length)}</span>
               </div>
+            )}
+            {lines.length > 0 && (
+              <p className="xb-areas-phone"><PinIcon />{t.areaCount(summary.areas.length)}</p>
             )}
             <div className="xb-drawer-list">
               {lines.length === 0 && (
@@ -222,7 +232,7 @@ export function BasketChrome() {
                 </div>
               )}
               {lines.length > 0 && (
-                <div className="xb-list-head">
+                <div className="xb-list-head xb-desk-only">
                   <h3>{t.selectedList}</h3>
                   <button type="button" className="xb-text" onClick={() => clearBasket()}>{t.clearAll}</button>
                 </div>
@@ -233,7 +243,7 @@ export function BasketChrome() {
                 return (
                   <article key={line.id} className="xb-row">
                     {src ? <img src={src} alt="" /> : <span className="xb-row-ph" />}
-                    <div>
+                    <div className="xb-row-desk">
                       {item?.category ? <span className="xb-row-cat">{item.category}</span> : null}
                       <strong>{item?.title || t.unavailable}</strong>
                       {item?.location ? (
@@ -242,6 +252,10 @@ export function BasketChrome() {
                           {item.location}
                         </span>
                       ) : null}
+                    </div>
+                    <div className="xb-row-phone">
+                      <strong>{item?.title || t.unavailable}</strong>
+                      {item ? <span>{[item.category, item.location].filter(Boolean).join(" · ")}</span> : null}
                     </div>
                     <button type="button" aria-label={`${t.remove} ${item?.title || ""}`} onClick={() => removeFromBasket(line.id)}>
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
@@ -252,9 +266,14 @@ export function BasketChrome() {
             </div>
             {lines.length > 0 && (
               <footer className="xb-drawer-foot">
-                <a className="xb-primary" href="/experience-basket">{t.review} →</a>
+                <div className="xb-foot-phone">
+                  <strong>{t.freeLead}</strong>
+                  <span>{t.freeSub}</span>
+                </div>
+                <a className="xb-primary xb-desk-only" href="/experience-basket">{t.review} →</a>
+                <a className="xb-primary xb-phone-only" href="/experience-basket">{t.checkout} →</a>
                 <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
-                <p>{t.note}</p>
+                <p className="xb-desk-only">{t.note}</p>
               </footer>
             )}
           </aside>

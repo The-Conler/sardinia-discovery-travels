@@ -124,7 +124,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   }, [pkg.slug]);
 
   useEffect(() => {
-    const button = requestRef.current;
+    const button = requestRef.current ?? document.getElementById("lg-open-quote");
     if (!button) return;
     const onScroll = () => {
       const rect = button.getBoundingClientRect();
@@ -159,8 +159,10 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
 
   return (
     <div className="pkd-phone">
+      {longevity ? null : (
+        <>
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} alt={longevity ? (it ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en) : "Sardinia travel photo"} width={longevity ? LONGEVITY_HERO.width : undefined} height={longevity ? LONGEVITY_HERO.height : undefined} style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
+        {photo ? <img src={photo} alt="Sardinia travel photo" style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -197,6 +199,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
           <Icon name="basket" />
         </button>
       </div>
+        </>
+      )}
 
       <div className="pkd-phone-tabs" role="tablist">
         {tabs.map(([id, label]) => (
