@@ -1,0 +1,320 @@
+.hs-mobile { display: none; }
+
+@media (max-width: 767px) {
+  .hs-mobile { display: block; width: 100%; }
+
+  .hs-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 62px;
+    margin: 0;
+    padding: 8px 8px 8px 16px;
+    border: 0;
+    border-radius: 18px;
+    background: #f6f2eb;
+    color: #1c1a18;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .hs-bar-icon,
+  .hs-bar-filter,
+  .hs-row-icon,
+  .hs-sheet-search svg {
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+
+  .hs-bar-icon svg,
+  .hs-row-icon svg,
+  .hs-sheet-search svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hs-bar-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .hs-bar-copy strong {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .hs-bar-copy small {
+    overflow: hidden;
+    color: #6f6962;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hs-bar-filter {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #147a7e;
+    color: #fff;
+  }
+
+  .hs-bar-filter svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .hs-sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hs-sheet-dim {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(10, 11, 11, 0.62);
+  }
+
+  .hs-sheet-panel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: min(88dvh, 760px);
+    padding: 8px 18px calc(16px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    background: #f6f2eb;
+    color: #1c1a18;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
+    animation: hs-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes hs-sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .hs-sheet-handle {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    touch-action: none;
+  }
+
+  .hs-sheet-handle span {
+    width: 42px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(28, 26, 24, 0.22);
+  }
+
+  .hs-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .hs-sheet-head h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .hs-sheet-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1c1a18;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .hs-sheet-fields {
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .hs-row { border-bottom: 1px solid rgba(28, 26, 24, 0.1); }
+
+  .hs-row-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .hs-row.is-locked .hs-row-main { cursor: default; }
+
+  .hs-row-icon { color: #3d3934; }
+
+  .hs-row-copy {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .hs-row-copy small {
+    color: #7a746c;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .hs-row-copy strong {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .hs-row-chevron {
+    color: #8a847c;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .hs-stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow: hidden;
+    border: 1px solid rgba(28, 26, 24, 0.16);
+    border-radius: 999px;
+  }
+
+  .hs-stepper button {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #1c1a18;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .hs-stepper button:disabled { opacity: 0.35; }
+
+  .hs-options {
+    display: grid;
+    gap: 6px;
+    padding: 0 0 12px 32px;
+  }
+
+  .hs-options button {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(28, 26, 24, 0.1);
+    border-radius: 12px;
+    background: #fff;
+    color: #1c1a18;
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .hs-options button.is-on {
+    border-color: #147a7e;
+    background: rgba(20, 122, 126, 0.1);
+  }
+
+  .hs-date,
+  .hs-extra {
+    display: grid;
+    gap: 8px;
+    padding: 0 0 12px 32px;
+  }
+
+  .hs-date input,
+  .hs-extra input {
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(28, 26, 24, 0.14);
+    border-radius: 12px;
+    background: #fff;
+    color: #1c1a18;
+    font: inherit;
+  }
+
+  .hs-sheet-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 14px;
+    border: 0;
+    border-radius: 16px;
+    background: #147a7e;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .manna-search .boat-book { display: none !important; }
+  .mo-open .hs-mobile {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 32px);
+    margin: -29px 16px 0;
+  }
+  .hero-section .hs-mobile {
+    position: relative;
+    z-index: 6;
+    margin-top: 18px;
+    pointer-events: auto;
+  }
+  .hero-section .hs-bar { pointer-events: auto; }
+  .mo-open .mo-search,
+  .mo-open .mo-results { display: none; }
+  .hero-section .trip-plan { display: none; }
+}
+
+@media (min-width: 768px) {
+  .hs-sheet { display: none; }
+}
