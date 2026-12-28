@@ -6,6 +6,7 @@ import type { SiteLang } from "../siteLang";
 import { PK } from "./copy";
 import { THEMES, packageBySlug, packagePrice } from "./packages";
 import { StockMark } from "../stock/StockLabel";
+import { longevityAltForSrc } from "./longevityPhotos";
 
 /** An example trip that has a published from-price, shown on the cards as "from … per person". */
 const SAMPLE = "esempio-supramonte";
@@ -38,7 +39,7 @@ export function PackageHow({ lang }: { lang: SiteLang }) {
       mock: (
         <a className="pk-step-pack" href={`/pacchetti/${pkg.slug}`}>
           <span className="pk-step-shot">
-            <img src={pkg.images[0]} alt="Sardinia travel photo" />
+            <img src={pkg.images[0]} alt={longevityAltForSrc(pkg.images[0], lang === "it") || "Sardinia travel photo"} />
             <StockMark src={pkg.images[0]} />
           </span>
           <span className="pk-step-pack-copy">

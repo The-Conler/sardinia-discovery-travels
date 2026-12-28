@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
 import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
+import { longevityAltForSrc } from "./pacchetti/longevityPhotos";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { MosaicReveal } from "./MosaicReveal";
@@ -1190,7 +1191,7 @@ export function HomeView() {
                 <article className="home-package-card xp-card" key={pkg.slug}>
                   <a className="xp-card-open" href={href} aria-label={copy.title} />
                   <div className="xp-card-photo">
-                    {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                    {photo ? <img src={photo} alt={longevityAltForSrc(photo, it) || "Sardinia travel photo"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />

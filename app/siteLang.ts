@@ -29,6 +29,8 @@ const IT_TITLES: Record<string, string> = {
   "/events": "Top Eventi | Sardinia Discovery Travels",
   "/about-sardinia": "Scopri la Sardegna | Sardinia Discovery Travels",
   "/pacchetti": "Pacchetti | Sardinia Discovery Travels",
+  "/packages/longevity-in-sardinia": "Longevità in Sardegna: Esperienza nella Blue Zone in Ogliastra | Sardinia Discovery Travels",
+  "/pacchetti/longevity-in-sardinia": "Longevità in Sardegna: Esperienza nella Blue Zone in Ogliastra | Sardinia Discovery Travels",
   "/termini-partner": "Termini e condizioni per i partner | Sardinia Discovery Travels",
 };
 

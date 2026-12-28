@@ -1,5 +1,6 @@
 
 import type { SamplePackage } from "./packages";
+import { LONGEVITY_CARD, LONGEVITY_PHOTOS, longevitySrc } from "./longevityPhotos";
 
 const DAYS_A_EN = [
   { title: "Day 1: Welcome to the Blue Zone", text: "Arrival and welcome in the Santa Barbara forest, at a peaceful mountain retreat nestled in the Santa Barbara forest. A welcome aperitivo follows, then a project presentation and an introduction to the four pillars of longevity with a researcher. The day closes with a traditional dinner of local produce." },
@@ -56,11 +57,8 @@ export const LONGEVITY_PACKAGE: SamplePackage = {
   nights: 6,
   priceFrom: null,
   images: [
-    "/images/stock/experiences/barbagia.webp",
-    "/images/stock/experiences/trekking.webp",
-    "/images/stock/experiences/shepherd.webp",
-    "/images/stock/experiences/cooking.webp",
-    "/images/stock/experiences/cheese.webp",
+    longevitySrc(LONGEVITY_CARD.filename),
+    ...LONGEVITY_PHOTOS.filter((photo) => photo.filename !== LONGEVITY_CARD.filename).map((photo) => longevitySrc(photo.filename)),
   ],
   dates: [],
   stay: { en: "4, 5 or 7 days", it: "4, 5 o 7 giorni" },

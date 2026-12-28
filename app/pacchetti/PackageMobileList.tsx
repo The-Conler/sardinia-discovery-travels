@@ -8,6 +8,7 @@ import { StockLabel } from "../stock/StockLabel";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { CardExploreLink } from "../CardExplore";
+import { longevityAltForSrc } from "./longevityPhotos";
 
 type Lang = "it" | "en";
 
@@ -115,7 +116,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
             <article className="pk-mobile-card xp-card" key={pkg.slug}>
               <a className="xp-card-open" href={href} aria-label={copy.title} />
               <div className="pk-mobile-photo xp-card-photo">
-                {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                {photo ? <img src={photo} alt={longevityAltForSrc(photo, it) || "Sardinia travel photo"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                 {photo && isStockPhoto(photo) ? <StockLabel /> : null}
               </div>
               <div className="xp-card-blur" aria-hidden="true" />
