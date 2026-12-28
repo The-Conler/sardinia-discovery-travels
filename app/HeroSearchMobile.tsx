@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
 import "./hero-search-mobile.css";
@@ -106,23 +106,38 @@ export function HeroSearchMobile({
   sheetTitle?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const [present, setPresent] = useState(false);
+  const [shown, setShown] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [drag, setDrag] = useState(0);
+  const [dragging, setDragging] = useState(false);
   const titleId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const startY = useRef<number | null>(null);
   const dragRef = useRef(0);
+  const closeTimer = useRef(0);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+
+  const close = () => {
+    setShown(false);
+    setOpen(false);
+    setActive(null);
+    setDragging(false);
+    setDrag(0);
+    dragRef.current = 0;
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setPresent(false), 300);
+  };
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     lockMenuScroll();
-    closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
+        close();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -133,15 +148,24 @@ export function HeroSearchMobile({
     };
   }, [open]);
 
-  const close = () => {
-    setOpen(false);
-    setActive(null);
-    setDrag(0);
-    dragRef.current = 0;
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  const openSheet = () => {
+    window.clearTimeout(closeTimer.current);
+    setPresent(true);
+    setOpen(true);
+    setShown(false);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setShown(true);
+        closeRef.current?.focus();
+      });
+    });
   };
 
   const onTouchStart = (event: React.TouchEvent) => {
     startY.current = event.touches[0]?.clientY ?? null;
+    setDragging(true);
   };
   const onTouchMove = (event: React.TouchEvent) => {
     if (startY.current == null) return;
@@ -150,6 +174,7 @@ export function HeroSearchMobile({
     setDrag(next);
   };
   const onTouchEnd = () => {
+    setDragging(false);
     if (dragRef.current > 80) close();
     else {
       dragRef.current = 0;
@@ -158,16 +183,16 @@ export function HeroSearchMobile({
     startY.current = null;
   };
 
-  const sheet = open && typeof document !== "undefined" ? createPortal(
-    <div className="hs-sheet" role="presentation">
-      <button type="button" className="hs-sheet-dim" aria-label={it ? "Chiudi" : "Close"} onClick={close} />
+  const sheet = mounted ? createPortal(
+    <div className={`hs-sheet${present ? " is-present" : ""}${shown ? " is-open" : ""}${dragging ? " is-dragging" : ""}`} role="presentation" aria-hidden={!present}>
+      <button type="button" className="hs-sheet-dim" aria-label={it ? "Chiudi" : "Close"} onClick={close} tabIndex={present ? 0 : -1} />
       <div
         className="hs-sheet-panel"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         ref={sheetRef}
-        style={{ transform: drag ? `translateY(${drag}px)` : undefined, transition: drag ? "none" : undefined }}
+        style={drag ? { transform: `translate3d(0, ${drag}px, 0)` } : undefined}
       >
         <div
           className="hs-sheet-handle"
@@ -198,6 +223,23 @@ export function HeroSearchMobile({
                       <button type="button" aria-label={it ? "Più ospiti" : "More guests"} disabled={field.stepper.value >= field.stepper.max} onClick={() => field.stepper?.onChange(field.stepper.value + 1)}>+</button>
                     </span>
                   </div>
+                ) : field.date ? (
+                  <label className="hs-row-main hs-date-row">
+                    <span className="hs-row-icon"><Icon name={field.icon} /></span>
+                    <span className="hs-row-copy">
+                      <small>{field.label}</small>
+                      <strong>{field.valueLabel}</strong>
+                    </span>
+                    <span className="hs-row-chevron" aria-hidden="true">›</span>
+                    <input
+                      className="hs-date-native"
+                      type="date"
+                      value={field.date.value}
+                      min={field.date.min}
+                      aria-label={field.label}
+                      onChange={(event) => field.date?.onChange(event.target.value)}
+                    />
+                  </label>
                 ) : field.locked ? (
                   <div className="hs-row-main">
                     <span className="hs-row-icon"><Icon name={field.icon} /></span>
@@ -216,32 +258,35 @@ export function HeroSearchMobile({
                     <span className="hs-row-chevron" aria-hidden="true">›</span>
                   </button>
                 )}
-                {expanded && field.options ? (
-                  <div className="hs-options" role="listbox" aria-label={field.label}>
-                    {field.options.map((option) => (
-                      <button
-                        type="button"
-                        role="option"
-                        aria-selected={option.value === field.value}
-                        className={option.value === field.value ? "is-on" : ""}
-                        key={option.value || option.label}
-                        onClick={() => {
-                          field.onChange?.(option.value);
-                          setActive(null);
-                        }}
-                      >
-                        {option.label}
-                      </button>
-                    ))}
+                {field.options ? (
+                  <div className={`hs-fold${expanded ? " is-open" : ""}`}>
+                    <div className="hs-fold-inner">
+                      <div className="hs-options" role="listbox" aria-label={field.label}>
+                        {field.options.map((option) => (
+                          <button
+                            type="button"
+                            role="option"
+                            aria-selected={option.value === field.value}
+                            className={option.value === field.value ? "is-on" : ""}
+                            key={option.value || option.label}
+                            tabIndex={expanded ? 0 : -1}
+                            onClick={() => {
+                              field.onChange?.(option.value);
+                              setActive(null);
+                            }}
+                          >
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 ) : null}
-                {expanded && field.date ? (
-                  <label className="hs-date">
-                    <span>{field.label}</span>
-                    <input type="date" value={field.date.value} min={field.date.min} onChange={(event) => field.date?.onChange(event.target.value)} />
-                  </label>
+                {field.extra ? (
+                  <div className={`hs-fold${expanded ? " is-open" : ""}`}>
+                    <div className="hs-fold-inner"><div className="hs-extra">{field.extra}</div></div>
+                  </div>
                 ) : null}
-                {expanded && field.extra ? <div className="hs-extra">{field.extra}</div> : null}
               </div>
             );
           })}
@@ -269,7 +314,7 @@ export function HeroSearchMobile({
         className="hs-bar"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => setOpen(true)}
+        onClick={openSheet}
       >
         <span className="hs-bar-icon"><Icon name="search" /></span>
         <span className="hs-bar-copy">

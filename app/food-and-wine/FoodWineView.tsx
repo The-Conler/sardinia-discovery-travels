@@ -115,7 +115,17 @@ export function FoodWineView() {
   const label = it ? "Cibo e vino" : "Food & Wine";
   const [place, setPlace] = useState("all");
   const [month, setMonth] = useState("");
+  const [pickedDate, setPickedDate] = useState("");
+  const [today] = useState(() => {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  });
   const [guests, setGuests] = useState("2");
+  const dateLabel = pickedDate
+    ? new Date(`${pickedDate}T00:00:00`).toLocaleDateString(it ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : month
+      ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates")
+      : (it ? "Qualsiasi data" : "Any dates");
   const [dish, setDish] = useState<number | null>(null);
   const foodCards = useMemo(
     () => [...nadirWine ? [nadirWine] : [], ...slowFood, ...cheeseTastings, ...COOKING, ...SHEPHERD].filter((card) => card.slug !== "cowbell-making-tonara" && card.slug !== "shared"),
@@ -147,14 +157,14 @@ export function FoodWineView() {
           it,
           summary: [
             place === "all" ? (it ? "Tutte le località" : "All locations") : place,
-            month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates") : (it ? "Qualsiasi data" : "Any dates"),
+            dateLabel,
             guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`),
           ].join(" · "),
           onSearch: scrollToList,
           fields: [
             { id: "location", label: it ? "Località" : "Location", valueLabel: place === "all" ? (it ? "Tutte le località" : "All locations") : place, icon: "pin", value: place, onChange: setPlace, options: [{ value: "all", label: it ? "Tutte le località" : "All locations" }, ...places.map((name) => ({ value: name, label: name }))] },
             { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: label, icon: "binoculars", locked: true },
-            { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || "" : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+            { id: "dates", label: it ? "Date" : "Dates", valueLabel: pickedDate ? dateLabel : (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: pickedDate, min: today || undefined, onChange: (value) => { setPickedDate(value); setMonth(value ? String(Number(value.slice(5, 7))) : ""); } } },
             { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
           ],
         }}

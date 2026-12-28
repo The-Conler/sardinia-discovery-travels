@@ -300,7 +300,17 @@ export function BlueZoneView() {
   const tourSaved = basket.some((line) => line.id === "pkg:longevity-in-sardinia");
   const [kind, setKind] = useState("all");
   const [month, setMonth] = useState("");
+  const [pickedDate, setPickedDate] = useState("");
+  const [today] = useState(() => {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  });
   const [guests, setGuests] = useState("2");
+  const dateLabel = pickedDate
+    ? new Date(`${pickedDate}T00:00:00`).toLocaleDateString(it ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : month
+      ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates")
+      : (it ? "Qualsiasi data" : "Any dates");
   const kindOf = (slug: string) => {
     if (slug === "longevity-in-sardinia") return "longevity";
     if (slug === "seulo-farm-tour") return "farm";
@@ -372,12 +382,12 @@ export function BlueZoneView() {
         cards={strip}
         mobileSearch={{
           it,
-          summary: ["Blue Zone", month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates") : (it ? "Qualsiasi data" : "Any dates"), guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`)].join(" · "),
+          summary: ["Blue Zone", dateLabel, guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`)].join(" · "),
           onSearch: scrollToExperiences,
           fields: [
             { id: "location", label: it ? "Località" : "Location", valueLabel: "Blue Zone", icon: "pin", locked: true },
             { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: kinds.find((item) => item.id === kind)?.[it ? "it" : "en"] || "", icon: "binoculars", value: kind, onChange: setKind, options: kinds.map((item) => ({ value: item.id, label: it ? item.it : item.en })) },
-            { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || "" : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+            { id: "dates", label: it ? "Date" : "Dates", valueLabel: pickedDate ? dateLabel : (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: pickedDate, min: today || undefined, onChange: (value) => { setPickedDate(value); setMonth(value ? String(Number(value.slice(5, 7))) : ""); } } },
             { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
           ],
         }}

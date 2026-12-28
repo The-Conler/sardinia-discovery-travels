@@ -203,23 +203,6 @@ export default function BoatToursPage() {
                 query={query}
                 onQuery={setQuery}
                 it={it}
-                heroSearch={{
-                  summary: [
-                    port === "all" ? (it ? "Tutti i porti" : "All ports") : port,
-                    month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || (it ? "Qualsiasi data" : "Any dates") : (it ? "Qualsiasi data" : "Any dates"),
-                    guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`),
-                  ].join(" · "),
-                  onSearch: () => {
-                    setSearch({ id: Date.now(), port, destination });
-                    scrollToCatalogue();
-                  },
-                  fields: [
-                    { id: "location", label: it ? "Partenza da" : "Departure from", valueLabel: port === "all" ? (it ? "Tutti i porti" : "All ports") : port, icon: "pin", value: port, onChange: setPort, options: [{ value: "all", label: it ? "Tutti i porti" : "All ports" }, ...PORTS.map((name) => ({ value: name, label: name }))] },
-                    { id: "experience", label: it ? "Destinazione" : "Destination", valueLabel: destination === "all" ? (it ? "Tutte le destinazioni" : "All destinations") : (DESTINATIONS.find((item) => item.id === destination)?.[it ? "it" : "en"] || destination), icon: "binoculars", value: destination, onChange: setDestination, options: [{ value: "all", label: it ? "Tutte le destinazioni" : "All destinations" }, ...DESTINATIONS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
-                    { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (it ? MONTHS.find((item) => item.id === month)?.it : MONTHS.find((item) => item.id === month)?.en) || "" : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
-                    { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
-                  ],
-                }}
                 status={{
                   count: boatResults.filter((item) => openingMatches(`${item.title} ${item.detail ?? ""} ${item.haystack ?? ""}`, query)).length,
                   active: Boolean(query.trim()) || typeChip !== "all",

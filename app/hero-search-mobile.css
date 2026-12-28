@@ -88,6 +88,13 @@
     z-index: 180;
     display: flex;
     align-items: flex-end;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .hs-sheet.is-present {
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .hs-sheet-dim {
@@ -95,7 +102,13 @@
     inset: 0;
     border: 0;
     background: rgba(10, 11, 11, 0.62);
+    opacity: 0;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+    transition: opacity 280ms ease;
   }
+
+  .hs-sheet.is-open .hs-sheet-dim { opacity: 1; }
 
   .hs-sheet-panel {
     position: relative;
@@ -109,13 +122,16 @@
     background: #f6f2eb;
     color: #1c1a18;
     box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.28);
-    animation: hs-sheet-up 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translate3d(0, 100%, 0);
+    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  @keyframes hs-sheet-up {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
+  .hs-sheet.is-open .hs-sheet-panel {
+    transform: translate3d(0, 0, 0);
+    transition: transform 360ms cubic-bezier(0.32, 0.72, 0, 1);
   }
+
+  .hs-sheet.is-dragging .hs-sheet-panel { transition: none; }
 
   .hs-sheet-handle {
     display: grid;
@@ -167,6 +183,21 @@
   }
 
   .hs-row { border-bottom: 1px solid rgba(28, 26, 24, 0.1); }
+
+  .hs-date-row { position: relative; }
+
+  .hs-date-native {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
 
   .hs-row-main {
     display: flex;
@@ -236,6 +267,25 @@
 
   .hs-stepper button:disabled { opacity: 0.35; }
 
+  .hs-fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      grid-template-rows 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 280ms cubic-bezier(0.32, 0.72, 0, 1),
+      transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .hs-fold.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hs-fold-inner { overflow: hidden; min-height: 0; }
+
   .hs-options {
     display: grid;
     gap: 6px;
@@ -297,24 +347,14 @@
   }
 
   .manna-search .boat-book { display: none !important; }
-  .mo-open .hs-mobile {
-    position: relative;
-    z-index: 2;
-    width: calc(100% - 32px);
-    margin: -29px 16px 0;
-  }
-  .hero-section .hs-mobile {
-    position: relative;
-    z-index: 6;
-    margin-top: 18px;
-    pointer-events: auto;
-  }
-  .hero-section .hs-bar { pointer-events: auto; }
-  .mo-open .mo-search,
-  .mo-open .mo-results { display: none; }
-  .hero-section .trip-plan { display: none; }
 }
 
 @media (min-width: 768px) {
-  .hs-sheet { display: none; }
+  .hs-sheet { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-sheet-dim,
+  .hs-sheet-panel,
+  .hs-fold { transition: none; }
 }
