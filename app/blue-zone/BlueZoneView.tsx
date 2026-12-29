@@ -116,12 +116,12 @@ export function BlueZoneView() {
         </div>
         <BlueZoneGrid
           cards={[
-            { id: "villages", title: t.villages, text: t.villagesText, image: PHOTOS.territory, href: "/about-sardinia" },
-            { id: "food", title: t.habits[0].label, text: t.habits[0].line, image: PHOTOS.food },
-            { id: "move", title: t.habits[1].label, text: t.habits[1].line, image: PHOTOS.movement },
-            { id: "people", title: t.habits[2].label, text: t.habits[2].line, image: PHOTOS.community },
-            { id: "pace", title: t.habits[3].label, text: t.habits[3].line, image: PHOTOS.pace },
-            { id: "longevity", title: t.longevityCard, text: t.longevityText, image: PHOTOS.longevity },
+            { id: "villages", title: t.villages, text: t.villagesText, badge: t.villages, image: PHOTOS.territory, href: "/about-sardinia" },
+            { id: "food", title: t.habits[0].label, text: t.habits[0].line, badge: t.habits[0].label, image: PHOTOS.food },
+            { id: "move", title: t.habits[1].label, text: t.habits[1].line, badge: t.habits[1].label, image: PHOTOS.movement },
+            { id: "people", title: t.habits[2].label, text: t.habits[2].line, badge: t.habits[2].label, image: PHOTOS.community },
+            { id: "pace", title: t.habits[3].label, text: t.habits[3].line, badge: t.habits[3].label, image: PHOTOS.pace },
+            { id: "longevity", title: t.longevityCard, text: t.longevityText, badge: t.longevityCard, image: PHOTOS.longevity },
           ]}
         />
       </section>

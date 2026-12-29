@@ -54,7 +54,7 @@ function rowsOf(pkg: SamplePackage, lang: "it" | "en") {
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
   const price = pkg.priceFrom == null
     ? { icon: "wallet", label: t.factPrice, value: t.quote }
-    : { icon: "wallet", label: t.factPrice, value: `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` };
+    : { icon: "wallet", label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${packagePrice(pkg.priceFrom)} ${t.per}` : `${t.from} ${packagePrice(pkg.priceFrom)} ${t.per}` };
   return [
     { icon: "calendar", label: t.duration, value: t.nights(pkg.days, pkg.nights) },
     { icon: zone ? "pin" : "compass", label: zone ? t.zone : t.theme, value: zone || theme },

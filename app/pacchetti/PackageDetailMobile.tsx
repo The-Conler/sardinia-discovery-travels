@@ -63,14 +63,17 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
     ? `${peopleMatch[2] ? `${peopleMatch[1]}–${peopleMatch[2]}` : peopleMatch[1]} ${it ? "persone" : "people"}`
     : "";
   const price = pkg.priceFrom == null ? (it ? "Su richiesta" : "On request") : money(pkg.priceFrom, lang);
+  const carnival = pkg.slug === "pacchetto-carnevale";
   const barLead = pkg.priceFrom == null
     ? (it ? "Su misura · su richiesta" : "Tailor-made · on request")
-    : (it ? `Da ${money(pkg.priceFrom, lang)}` : `From ${money(pkg.priceFrom, lang)}`);
+    : carnival
+      ? money(pkg.priceFrom, lang)
+      : (it ? `Da ${money(pkg.priceFrom, lang)}` : `From ${money(pkg.priceFrom, lang)}`);
   const facts = [
     dates.length ? { icon: "calendar" as const, label: it ? "Date" : "Dates", text: dates.join(" · ") } : null,
     pkg.days > 0 ? { icon: "clock" as const, label: it ? "Durata" : "Duration", text: it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
     groupText ? { icon: "people" as const, label: it ? "Gruppo" : "Group", text: groupText } : null,
-    { icon: "euro" as const, label: it ? "Prezzo da" : "Price from", text: price },
+    { icon: "euro" as const, label: carnival ? (it ? "Prezzo" : "Price") : (it ? "Prezzo da" : "Price from"), text: price },
   ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const params = new URLSearchParams({ package: pkg.slug, lang });
   if (dates[0]) params.set("when", dates[0]);

@@ -30,7 +30,7 @@ function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
   const rows: { icon: FactIcon; text: string }[] = [];
   if (dates.length) rows.push({ icon: "calendar", text: dates.join(" · ") });
   if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: PK[lang].nights(pkg.days, pkg.nights) });
-  if (pkg.priceFrom != null) rows.push({ icon: "euro", text: `${PK[lang].from} ${packagePrice(pkg.priceFrom)} ${PK[lang].per}` });
+  if (pkg.priceFrom != null) rows.push({ icon: "euro", text: pkg.slug === "pacchetto-carnevale" ? `${packagePrice(pkg.priceFrom)} ${PK[lang].per}` : `${PK[lang].from} ${packagePrice(pkg.priceFrom)} ${PK[lang].per}` });
   return rows;
 }
 

@@ -42,6 +42,15 @@ function fact(model: DetailModel, test: RegExp) {
   return [...model.about, ...model.meta].find((item) => test.test(item.label))?.value || "";
 }
 
+/** Category labels that only repeat the tour badge, such as "Quad tour / Type". */
+function isCategoryFact(label: string) {
+  return /^(type|tipo|experience|esperienza)$/i.test(label.trim());
+}
+
+function usefulFacts(items: DetailFact[]) {
+  return items.filter((item) => item.label && item.value && !isCategoryFact(item.label));
+}
+
 const MONTHS: [RegExp, string, string][] = [
   [/january|gennaio/i, "Jan", "Gen"],
   [/february|febbraio/i, "Feb", "Feb"],
@@ -353,10 +362,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
   const parts = titleParts(model.title);
   const included = model.included.length ? model.included : [];
   const excluded = model.excluded;
-  const factsFallback: DetailFact[] = !included.length && !excluded.length ? model.about.slice(0, 4) : [];
+  const aboutFacts = usefulFacts(model.about);
+  const metaFacts = usefulFacts(model.meta);
+  const specFacts = usefulFacts(model.specs);
+  const factsFallback: DetailFact[] = !included.length && !excluded.length ? aboutFacts.slice(0, 4) : [];
   const steps: DetailStep[] = model.steps.length ? model.steps : model.highlights.map((title) => ({ title }));
+  const showExpect = steps.length > 0 || !!model.stepNote;
+  const showIncluded = included.length > 0 || excluded.length > 0 || factsFallback.length > 0;
   const bring = model.bring;
-  const know = model.know.length ? model.know : model.about.map((item) => `${item.label}: ${item.value}`);
+  const know = model.know.length ? model.know : aboutFacts.map((item) => `${item.label}: ${item.value}`);
 
   useEffect(() => {
     if (light == null) return;
@@ -396,7 +410,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
           </h1>
           <div className="ed-meta">
             <ul>
-              {model.meta.map((item) => (
+              {metaFacts.map((item) => (
                 <li key={`${item.label}-${item.value}`}><span>{item.label}</span> {item.value}</li>
               ))}
             </ul>
@@ -440,11 +454,11 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
         <div className="ed-split">
           <div className="ed-main">
             {model.lead ? <p className="ed-lead">{model.lead}</p> : null}
-            {model.about.length ? (
+            {aboutFacts.length ? (
               <section>
                 <h2>{copy.about}</h2>
                 <div className="ed-about">
-                  {model.about.map((item) => (
+                  {aboutFacts.map((item) => (
                     <div className="ed-about-item" key={`${item.label}-${item.value}`}>
                       <span className="ed-about-icon"><AboutIcon label={item.label} /></span>
                       <div>
@@ -469,14 +483,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
             <article className="ed-card">
               <h2>{model.overviewTitle || copy.overview}</h2>
               {model.overview.flatMap((paragraph) => paragraph.split(/\n{2,}/)).filter(Boolean).map((paragraph) => <p key={paragraph.slice(0, 80)}>{paragraph}</p>)}
-              {model.specs.length ? (
+              {specFacts.length ? (
                 <div className="ed-specs">
-                  {model.specs.map((item) => (
+                  {specFacts.map((item) => (
                     <div key={`${item.label}-${item.value}`}><strong>{item.value}</strong><span>{item.label}</span></div>
                   ))}
                 </div>
               ) : null}
             </article>
+            {showIncluded ? (
             <article className="ed-card">
               <h2>{copy.included}</h2>
               {included.length || excluded.length ? (
@@ -502,9 +517,11 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 </div>
               )}
             </article>
+            ) : null}
           </div>
 
           <div className="ed-row">
+            {showExpect ? (
             <article className="ed-card">
               <h2>{copy.expect}</h2>
               {model.stepNote ? <p className="ed-note">{model.stepNote}</p> : null}
@@ -525,6 +542,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 })}
               </ol>
             </article>
+            ) : null}
             <div className="ed-stack">
               {model.extras.map((extraCard) => (
                 <article className="ed-card" key={extraCard.title}>

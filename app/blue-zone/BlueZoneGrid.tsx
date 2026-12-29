@@ -8,6 +8,7 @@ export type BlueZoneCard = {
   title: string;
   text: string;
   image: string;
+  badge: string;
   href?: string;
 };
 
@@ -32,9 +33,19 @@ function layoutSize(el: HTMLElement) {
 
 function cardHeight() {
   const width = window.innerWidth;
-  if (width > 2200) return Math.round((window.innerHeight * 0.5) / siteZoom());
-  if (width >= 1920) return 480 / siteZoom();
-  return 420 / siteZoom();
+  if (width > 2200) return Math.round((window.innerHeight * 0.4) / siteZoom());
+  if (width >= 1920) return 388 / siteZoom();
+  return 340 / siteZoom();
+}
+
+function BadgeIcon({ id }: { id: string }) {
+  const common = { width: 15, height: 15, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (id === "food") return <svg {...common}><path d="M8 3v8a2 2 0 0 0 2 2v8" /><path d="M8 3v5" /><path d="M12 3v5" /><path d="M16 3v18" /><path d="M16 8h3a2 2 0 0 0 0-4h-3" /></svg>;
+  if (id === "move") return <svg {...common}><path d="m8 3 4 8 5-3 4 13H3L8 3z" /><path d="m12 11 2 4" /></svg>;
+  if (id === "people") return <svg {...common}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>;
+  if (id === "pace") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+  if (id === "longevity") return <svg {...common}><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.6-7 10-7 10z" /></svg>;
+  return <svg {...common}><path d="M3 21h18" /><path d="M5 21V8l7-5 7 5v13" /><path d="M9 21v-6h6v6" /></svg>;
 }
 
 export function BlueZoneGrid({ cards }: { cards: BlueZoneCard[] }) {
@@ -269,6 +280,7 @@ export function BlueZoneGrid({ cards }: { cards: BlueZoneCard[] }) {
           <>
             <img src={card.image} alt="" />
             <span className="bz-life-shade" aria-hidden="true" />
+            <span className="bz-life-badge"><BadgeIcon id={card.id} />{card.badge}</span>
             <span className="bz-life-caption">
               <strong>{card.title}</strong>
               <span>{card.text}</span>
