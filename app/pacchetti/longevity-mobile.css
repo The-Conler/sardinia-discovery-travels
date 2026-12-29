@@ -8,6 +8,7 @@
   .pkd.is-longevity > .lg-gallery {
     display: none !important;
   }
+  .pkd.is-longevity { padding: 0; }
   .pkd.is-longevity > .lg-m { display: block; }
   .lg-m .lg-gallery { display: block; }
 
