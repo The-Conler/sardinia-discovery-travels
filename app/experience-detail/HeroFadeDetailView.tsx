@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
+import { openBasketDrawer, useBasket } from "../basket/store";
 import { detailCopy } from "./copy";
 import { itineraryStopView } from "../itineraryTime";
 import type { DetailModel } from "./model";
@@ -62,6 +63,7 @@ export function HeroFadeDetailView({
 }) {
   const copy = detailCopy(model.it);
   const photos = model.photos.filter((photo) => photo.src);
+  const basket = useBasket();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [light, setLight] = useState<number | null>(null);
   const [more, setMore] = useState(false);
@@ -307,11 +309,10 @@ export function HeroFadeDetailView({
           </div>
           <div className="hf-cta-actions">
             <button type="button" className="hf-cta-go" onClick={scrollToBook}>{copy.request}</button>
-            {onBasket ? (
-              <button type="button" className="hf-cta-bag" aria-pressed={basketOn} aria-label={basketOn ? copy.basketOn : copy.basket} onClick={onBasket}>
-                <BagIcon />
-              </button>
-            ) : null}
+            <button type="button" className="hf-cta-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
+              <BagIcon />
+              {basket.length > 0 ? <i>{basket.length}</i> : null}
+            </button>
           </div>
         </div>,
         document.body,

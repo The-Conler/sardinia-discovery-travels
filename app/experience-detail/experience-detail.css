@@ -584,6 +584,34 @@
     font-weight: 600;
     white-space: nowrap;
   }
+  .ed-m-bar .ed-m-bar-bag {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: #11b6bb;
+    color: #0d1414;
+  }
+  .ed-m-bar-bag i {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #1f1d1c;
+    color: #fff;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+  }
 }
 @media (max-width: 1099px) and (min-width: 768px) {
   .ed-split { grid-template-columns: minmax(0, 1fr) minmax(300px, 340px); gap: 28px; }
