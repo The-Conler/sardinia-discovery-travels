@@ -6,7 +6,7 @@ import type { Tour } from "./offRoadData";
 import { useSiteLang } from "../siteLang";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { BookingCard } from "../experience-detail/BookingCard";
-import { HeroFadeDetailView } from "../experience-detail/HeroFadeDetailView";
+import { BoatStyleDetail } from "../experience-detail/BoatStyleDetail";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { detailCopy, publicText } from "../experience-detail/copy";
 import type { DetailModel } from "../experience-detail/model";
@@ -94,7 +94,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
 
   return (
     <>
-      <HeroFadeDetailView
+      <BoatStyleDetail
         model={model}
         basketOn={inBasket}
         onBasket={saveGuests}
