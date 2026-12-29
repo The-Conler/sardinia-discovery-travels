@@ -1,329 +1,168 @@
 "use client";
 
-import { UiArrow } from "../UiGlyph";
-
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { FormEvent, ReactNode } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { HIcon } from "./icons";
-import { Stepper, scrollToEl } from "./ui";
-import { AREAS, AMENITY_LABEL, STAY_TYPES, STAYS } from "./hotelsData";
+import { AREAS, STAY_TYPES, STAYS } from "./hotelsData";
 import type { Area, StayType } from "./hotelsData";
 import { StockMark } from "../stock/StockLabel";
-import { HotelRequestForm } from "./HotelRequestForm";
 import type { SearchSnapshot } from "./HotelRequestForm";
-import { toggleBasket, useBasket } from "../basket/store";
-import { basketCopy } from "../basket/copy";
 import { useSiteLang } from "../siteLang";
-import { CardExploreButton } from "../CardExplore";
-import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
-import { OpeningIcon } from "../openingIcons";
+import { StayRequestOverlay } from "./StayRequestOverlay";
 
-const typeOne = (t: StayType) => STAY_TYPES.find((s) => s.id === t)?.one ?? t;
-const where = (a: Area) => (a === "Inland" ? "inland" : `in the ${a}`);
+const TYPE_PHOTO: Record<StayType, { img: string; pos?: string }> = {
+  Hotels: { img: STAYS.find((stay) => stay.type === "Hotels")?.img || "/hotels/stay-courtyard-hotel.webp", pos: "50% 50%" },
+  Villas: { img: STAYS.find((stay) => stay.type === "Villas")?.img || "/hotels/stay-garden-villa.webp", pos: "50% 40%" },
+  Apartments: { img: STAYS.find((stay) => stay.type === "Apartments")?.img || "/hotels/stay-terrace-apartment.webp", pos: "50% 45%" },
+  Resorts: { img: STAYS.find((stay) => stay.type === "Resorts")?.img || "/hotels/stay-pool-resort.webp", pos: "40% 50%" },
+  Agriturismi: { img: STAYS.find((stay) => stay.type === "Agriturismi")?.img || "/hotels/stay-stone-farmhouse.webp", pos: "50% 55%" },
+};
 
+const TYPE_IT: Record<StayType, string> = {
+  Hotels: "Hotel",
+  Villas: "Ville",
+  Apartments: "Appartamenti",
+  Resorts: "Resort",
+  Agriturismi: "Agriturismi",
+};
 
-
-function Kicker({ children }: { children: ReactNode }) {
-  return <p className="ht-kicker">{children}</p>;
-}
+const AREA_IT: Record<Area, { name: string; text: string }> = {
+  North: { name: "Nord", text: "Coste di granito, la Costa Smeralda e le isole della Maddalena." },
+  South: { name: "Sud", text: "Lunghe spiagge di sabbia intorno a Chia e Villasimius, vicino a Cagliari." },
+  East: { name: "Est", text: "Il Golfo di Orosei, con alte falesie e calette che si raggiungono in barca." },
+  West: { name: "Ovest", text: "Alghero, Bosa e una costa tranquilla con tramonti sul mare." },
+  Inland: { name: "Entroterra", text: "Borghi di montagna, agriturismi e passeggiate nel Gennargentu." },
+};
 
 export function HotelsView() {
-  // Search panel (draft) and the filters applied to the stay cards.
-  const lang = useSiteLang();
-  const basket = useBasket();
-  const tip = basketCopy(lang);
-  const inBasket = new Set(basket.map((line) => line.id));
+  const it = useSiteLang() === "it";
   const [area, setArea] = useState<Area | "">("");
   const [type, setType] = useState<StayType | "">("");
-  const [checkIn, setCheckIn] = useState("");
-  const [checkOut, setCheckOut] = useState("");
-  const [adults, setAdults] = useState(2);
-  const [children, setChildren] = useState(0);
-  const [rooms, setRooms] = useState(1);
-  const [applied, setApplied] = useState<{ area: Area | ""; type: StayType | "" }>({ area: "", type: "" });
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const it = lang === "it";
+  const [open, setOpen] = useState(false);
   const [snapshot, setSnapshot] = useState<SearchSnapshot | null>(null);
-  const [guestsOpen, setGuestsOpen] = useState(false);
-  const [saved, setSaved] = useState<Set<string>>(() => new Set());
   const [today, setToday] = useState("");
-
-  const guestsRef = useRef<HTMLDivElement>(null);
-  const staysRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const d = new Date();
     setToday(new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10));
   }, []);
 
-  // Close the guests panel on outside click or Escape.
-  useEffect(() => {
-    if (!guestsOpen) return;
-    const onDown = (e: MouseEvent) => {
-      if (guestsRef.current && !guestsRef.current.contains(e.target as Node)) setGuestsOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setGuestsOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [guestsOpen]);
+  const summary = useMemo(() => {
+    const areaLabel = area ? (it ? AREA_IT[area].name : area) : (it ? "Zona" : "Area");
+    return [areaLabel, it ? "Date" : "Dates", it ? "Ospiti" : "Guests"].join(" · ");
+  }, [area, it]);
 
-  const guestsSummary = `${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}, ${rooms} ${rooms === 1 ? "room" : "rooms"}`;
-
-  const visible = useMemo(
-    () => STAYS.filter((s) => (!applied.area || s.area === applied.area) && (!applied.type || s.type === applied.type) && openingMatches(`${s.name} ${s.area} ${s.type} ${s.text}`, query)),
-    [applied, query],
-  );
-
-  const runSearch = (e?: FormEvent) => {
-    e?.preventDefault();
-    setGuestsOpen(false);
-    setApplied({ area, type });
-    setSnapshot({ area, type, checkIn, checkOut, adults, children, rooms, at: Date.now() });
-    requestAnimationFrame(() => scrollToEl(staysRef.current));
-  };
-
-  const pickArea = (a: Area) => {
-    const next = applied.area === a ? "" : a;
-    setArea(next);
-    setApplied((p) => ({ ...p, area: next }));
-    setSnapshot({ area: next, type, checkIn, checkOut, adults, children, rooms, at: Date.now() });
-    if (next) requestAnimationFrame(() => scrollToEl(staysRef.current));
-  };
-
-  const clearFilters = () => {
-    setArea("");
-    setType("");
-    setApplied({ area: "", type: "" });
-  };
-
-  const staysTitle = applied.type
-    ? applied.area
-      ? `${applied.type} ${where(applied.area)}`
-      : applied.type
-    : applied.area
-      ? `Stays ${where(applied.area)}`
-      : "Places to stay";
-
-  const toggleSaved = (id: string) =>
-    setSaved((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
+  const openRequest = (next?: { area?: Area | ""; type?: StayType | "" }) => {
+    const nextArea = next?.area ?? area;
+    const nextType = next?.type ?? type;
+    setArea(nextArea);
+    setType(nextType);
+    setSnapshot({
+      area: nextArea,
+      type: nextType,
+      checkIn: "",
+      checkOut: "",
+      adults: 2,
+      children: 0,
+      rooms: 1,
+      at: Date.now(),
     });
+    setOpen(true);
+  };
+
+  const steps = it
+    ? [
+        { icon: "message", title: "Dicci cosa ti serve", text: "Condividi le date, la zona preferita e il tipo di alloggio." },
+        { icon: "calendarCheck", title: "Controlliamo la disponibilità", text: "Il team verifica le opzioni di alloggio e ti risponde con proposte adatte." },
+        { icon: "checkCircle", title: "Scegli tu", text: "Guarda le opzioni che ti inviamo e decidi cosa è giusto per il viaggio." },
+      ]
+    : [
+        { icon: "message", title: "Tell us what you need", text: "Share your dates, preferred area and type of accommodation." },
+        { icon: "calendarCheck", title: "We check availability", text: "Our team checks accommodation options and gets back to you with suitable suggestions." },
+        { icon: "checkCircle", title: "You choose", text: "Review the options we send you and decide what’s right for your trip." },
+      ];
 
   return (
-    <div className="ht-page">
-      {/* 1. Hero with the search panel */}
-      <section className="ht-hero" aria-labelledby="ht-hero-title">
-        <MobileOpening
-          photo="/hotels/hero-beach-terrace.webp"
-          photoAlt=""
-          kicker={it ? "Hotel e soggiorni" : "Hotels and stays"}
-          title={it ? "Trova un soggiorno" : "Find a stay"}
-          prompt={it ? "Dove vuoi soggiornare?" : "Where do you want to stay?"}
-          searchLabel={it ? "Cerca soggiorni" : "Search stays"}
-          chipsHeading={it ? "Tipo" : "Type"}
-          chips={STAY_TYPES.map((item) => ({ id: item.id, label: item.id, icon: <OpeningIcon id={item.id} /> }))}
-          activeChip={type || "all"}
-          onChip={(id) => {
-            const next = type === id ? "" : id as StayType;
-            setType(next);
-            setApplied((prev) => ({ ...prev, type: next }));
-          }}
-          open={sheetOpen}
-          onOpen={() => setSheetOpen(true)}
-          onClose={() => setSheetOpen(false)}
-          sheetLabel={it ? "Cerca" : "Search"}
-          closeLabel={it ? "Chiudi" : "Close"}
-          results={STAYS.map((stay) => ({
-            id: stay.id,
-            title: stay.name,
-            detail: `${stay.type} · ${stay.area}`,
-            haystack: `${stay.text} ${stay.area} ${stay.type}`,
-          }))}
-          resultsTarget="stays"
-          query={query}
-          onQuery={setQuery}
-          it={it}
-          status={{
-            count: visible.length,
-            active: Boolean(query.trim()) || Boolean(applied.area || applied.type),
-            onReset: () => { setQuery(""); clearFilters(); },
-          }}
-        >
-          <form className="ht-search" role="search" aria-label="Search stays" onSubmit={(event) => { setSheetOpen(false); runSearch(event); }}>
-            <div className="ht-search-fields">
-              <label className="ht-sf">
-                <span className="ht-sf-label">{it ? "Zona" : "Area"}</span>
-                <span className="ht-sf-box">
-                  <HIcon name="pin" size={20} />
-                  <select value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Area">
-                    <option value="">{it ? "Qualsiasi zona" : "Any area"}</option>
-                    {AREAS.map((a) => (
-                      <option key={a.id} value={a.id}>{a.id}</option>
-                    ))}
-                  </select>
-                </span>
-              </label>
-              <div className="ht-sf">
-                <span className="ht-sf-label">{it ? "Check-in e check-out" : "Check in and check out"}</span>
-                <span className="ht-sf-box ht-sf-dates">
-                  <HIcon name="calendar" size={20} />
-                  <input type="date" aria-label="Check in" value={checkIn} min={today || undefined} onChange={(e) => { setCheckIn(e.target.value); if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut(""); }} />
-                  <input type="date" aria-label="Check out" value={checkOut} min={checkIn || today || undefined} onChange={(e) => setCheckOut(e.target.value)} />
-                </span>
-              </div>
-            </div>
-            <button type="submit" className="boat-book-search">{it ? "Cerca" : "Search"}</button>
-          </form>
-        </MobileOpening>
-        <div className="ht-hero-media" aria-hidden="true">
-          <img src="/hotels/hero-beach-terrace.webp" alt="Beach terrace above the sea in Sardinia" decoding="async" fetchPriority="high" />
+    <div className="ht-page ht-stay-page">
+      <section className="ht-hero ht-stay-hero" aria-labelledby="ht-hero-title">
+        <div className="ht-hero-media">
+          <img src="/hotels/hero-beach-terrace.webp" alt={it ? "Terrazza sulla spiaggia sopra il mare in Sardegna" : "Beach terrace above the sea in Sardinia"} decoding="async" fetchPriority="high" />
           <StockMark src="/hotels/hero-beach-terrace.webp" corner="right" />
           <div className="ht-hero-shade" />
         </div>
-        <div className="ht-hero-inner">
-          <div className="ht-hero-copy">
-            <Kicker>Hotels and stays</Kicker>
-            <h1 id="ht-hero-title" className="ht-title ht-title--xl">
-              Find a place to stay in Sardinia
-            </h1>
-            <p className="ht-lead ht-hero-lead">
-              Hotels, villas, apartments and farm stays in every part of the island. Choose an area and your dates, and we check what is free for you.
-            </p>
-          </div>
-
-          <form className="ht-search" role="search" aria-label="Search stays" onSubmit={runSearch}>
-            <div className="ht-search-fields">
-              <label className="ht-sf">
-                <span className="ht-sf-label">Area</span>
-                <span className="ht-sf-box">
-                  <HIcon name="pin" size={20} />
-                  <select value={area} onChange={(e) => setArea(e.target.value as Area | "")} aria-label="Area">
-                    <option value="">Any area</option>
-                    {AREAS.map((a) => (
-                      <option key={a.id} value={a.id}>
-                        {a.id}
-                      </option>
-                    ))}
-                  </select>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </span>
-              </label>
-
-              <div className="ht-sf" role="group" aria-labelledby="ht-dates-label">
-                <span className="ht-sf-label" id="ht-dates-label">Check in and check out</span>
-                <span className="ht-sf-box ht-sf-dates">
-                  <HIcon name="calendar" size={20} />
-                  <input
-                    type="date"
-                    aria-label="Check in"
-                    value={checkIn}
-                    min={today || undefined}
-                    onChange={(e) => {
-                      setCheckIn(e.target.value);
-                      if (checkOut && e.target.value && checkOut <= e.target.value) setCheckOut("");
-                    }}
-                  />
-                  <span className="ht-sf-sep" aria-hidden="true">to</span>
-                  <input type="date" aria-label="Check out" value={checkOut} min={checkIn || today || undefined} onChange={(e) => setCheckOut(e.target.value)} />
-                </span>
-              </div>
-
-              <div className="ht-sf ht-sf--guests" ref={guestsRef}>
-                <span className="ht-sf-label" id="ht-guests-label">Guests and rooms</span>
-                <button
-                  type="button"
-                  className="ht-sf-box ht-sf-btn"
-                  aria-haspopup="dialog"
-                  aria-expanded={guestsOpen}
-                  aria-labelledby="ht-guests-label ht-guests-value"
-                  onClick={() => setGuestsOpen((o) => !o)}
-                >
-                  <HIcon name="users" size={20} />
-                  <span id="ht-guests-value" className="ht-sf-value">{guestsSummary}</span>
-                  <span className="ht-sf-chev"><HIcon name="chevronDown" size={18} /></span>
-                </button>
-                {guestsOpen && (
-                  <div className="ht-guests" role="dialog" aria-label="Guests and rooms">
-                    <div className="ct-steppers">
-                      <Stepper label="Adults" sub="13 and older" value={adults} min={1} max={16} onChange={setAdults} />
-                      <Stepper label="Children" sub="Up to 12" value={children} min={0} max={10} onChange={setChildren} />
-                      <Stepper label="Rooms" value={rooms} min={1} max={8} onChange={setRooms} />
-                    </div>
-                    <button type="button" className="ht-guests-done" onClick={() => setGuestsOpen(false)}>
-                      Done
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="ht-search-foot">
-              <div className="ht-filter" role="group" aria-label="Type of stay">
-                <span className="ht-filter-label" aria-hidden="true">Filter</span>
-                {STAY_TYPES.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`ht-fpill${type === t.id ? " is-on" : ""}`}
-                    aria-pressed={type === t.id}
-                    onClick={() => setType((cur) => (cur === t.id ? "" : t.id))}
-                  >
-                    {t.id}
-                  </button>
-                ))}
-              </div>
-              <button type="submit" className="button-02 ht-search-btn">
-                <span className="inner"><HIcon name="search" size={18} /> Search</span>
-                <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
-              </button>
-            </div>
-          </form>
+        <div className="ht-stay-hero-copy">
+          <p className="ht-stay-badge">{it ? "Hotel e soggiorni" : "Hotels & stays"}</p>
+          <h1 id="ht-hero-title">{it ? "Trova un posto dove stare in Sardegna" : "Find a place to stay in Sardinia"}</h1>
+          <p className="ht-stay-lead">{it ? "Dicci dove vorresti stare e ti aiutiamo a trovare la sistemazione giusta." : "Tell us where you’d like to stay, and we’ll help you find the right accommodation."}</p>
+          <button type="button" className="ht-stay-bar" onClick={() => openRequest()}>
+            <span className="ht-stay-bar-icon" aria-hidden="true"><HIcon name="bed" size={20} /></span>
+            <span className="ht-stay-bar-copy">
+              <strong>{it ? "Richiedi un soggiorno" : "Request a stay"}</strong>
+              <small>{summary}</small>
+            </span>
+            <span className="ht-stay-bar-go" aria-hidden="true"><HIcon name="arrowRight" size={18} /></span>
+          </button>
+          <p className="ht-stay-soon"><span aria-hidden="true" />{it ? "La raccolta di alloggi online arriva presto" : "Online accommodation collection coming soon"}</p>
         </div>
       </section>
 
-      {/* 2. Areas */}
+      <section className="ht-section" id="stay-your-way" aria-labelledby="ht-types-title">
+        <div className="ht-inner">
+          <div className="ht-head">
+            <div>
+              <p className="ht-kicker">{it ? "Alloggi" : "Stays"}</p>
+              <h2 id="ht-types-title" className="ht-title">{it ? "Soggiorna a modo tuo" : "Stay your way"}</h2>
+            </div>
+            <p className="ht-lead">{it ? "Hotel, ville, appartamenti, resort e agriturismi." : "Hotels, villas, apartments, resorts and agriturismi."}</p>
+          </div>
+          <div className="ht-stay-types" role="list">
+            {STAY_TYPES.map((item) => {
+              const photo = TYPE_PHOTO[item.id];
+              const label = it ? TYPE_IT[item.id] : item.id;
+              return (
+                <div key={item.id} role="listitem">
+                  <button type="button" className="ht-area ht-stay-type" onClick={() => openRequest({ type: item.id })}>
+                    <img className="ht-area-img" src={photo.img} alt="" loading="lazy" decoding="async" style={photo.pos ? { objectPosition: photo.pos } : undefined} />
+                    <StockMark src={photo.img} />
+                    <span className="ht-area-shade" aria-hidden="true" />
+                    <span className="ht-area-body">
+                      <span className="ht-area-text">
+                        <span className="ht-area-name">{label}</span>
+                      </span>
+                      <span className="ht-area-arrow" aria-hidden="true"><HIcon name="arrowRight" size={18} /></span>
+                    </span>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="ht-section" id="areas" aria-labelledby="ht-areas-title">
         <div className="ht-inner">
           <div className="ht-head">
             <div>
-              <Kicker>Areas</Kicker>
+              <p className="ht-kicker">{it ? "Zone" : "Areas"}</p>
               <h2 id="ht-areas-title" className="ht-title">
-                Discover <span className="ht-title-muted">your area</span>
+                {it ? <>Scopri <span className="ht-title-muted">la tua zona</span></> : <>Discover <span className="ht-title-muted">your area</span></>}
               </h2>
             </div>
-            <p className="ht-lead">Five parts of the island, each with its own pace. Choose one to see the stays there.</p>
+            <p className="ht-lead">{it ? "Cinque parti dell'isola, ciascuna con il suo ritmo. Scegli la zona in cui vorresti stare." : "Five parts of the island, each with its own pace. Choose the area where you’d like to stay."}</p>
           </div>
           <div className="ht-areas" role="list">
-            {AREAS.map((a) => (
-              <div key={a.id} role="listitem" className="ht-area-item">
-                <button
-                  type="button"
-                  className={`ht-area${applied.area === a.id ? " is-on" : ""}`}
-                  aria-pressed={applied.area === a.id}
-                  onClick={() => pickArea(a.id)}
-                >
-                  <img className="ht-area-img" src={a.img} alt={`${a.id} Sardinia`} loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
-                  <StockMark src={a.img} />
+            {AREAS.map((item) => (
+              <div key={item.id} role="listitem" className="ht-area-item">
+                <button type="button" className="ht-area" onClick={() => openRequest({ area: item.id })}>
+                  <img className="ht-area-img" src={item.img} alt="" loading="lazy" decoding="async" style={item.pos ? { objectPosition: item.pos } : undefined} />
+                  <StockMark src={item.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">
                     <span className="ht-area-text">
-                      <span className="ht-area-label" aria-hidden="true">{a.id}</span>
-                      <span className="ht-area-name">{a.id}</span>
-                      <span className="ht-area-desc">{a.text}</span>
+                      <span className="ht-area-label" aria-hidden="true">{it ? AREA_IT[item.id].name : item.id}</span>
+                      <span className="ht-area-name">{it ? AREA_IT[item.id].name : item.id}</span>
+                      <span className="ht-area-desc">{it ? AREA_IT[item.id].text : item.text}</span>
                     </span>
-                    <span className="ht-area-arrow" aria-hidden="true">
-                      <HIcon name="arrowRight" size={18} />
-                    </span>
+                    <span className="ht-area-arrow" aria-hidden="true"><HIcon name="arrowRight" size={18} /></span>
                   </span>
                 </button>
               </div>
@@ -332,121 +171,29 @@ export function HotelsView() {
         </div>
       </section>
 
-      {/* 3. Stays grid (example content, see hotelsData.ts) */}
-      <OpeningStatusBar it={it} count={visible.length} active={Boolean(query.trim()) || Boolean(applied.area || applied.type)} onReset={() => { setQuery(""); clearFilters(); }} />
-      <section className="ht-section ht-stays" id="stays" ref={staysRef} aria-labelledby="ht-stays-title">
-        <div className="ht-inner">
-          <div className="ht-head ht-head--stays">
-            <div>
-              <h2 id="ht-stays-title" className="ht-title">{staysTitle}</h2>
-            </div>
-            {(applied.area || applied.type) && (
-              <button type="button" className="ht-clear" onClick={clearFilters}>
-                Clear filters
-              </button>
-            )}
-          </div>
-        </div>
-
-        {visible.length ? (
-          <div className="ht-stay-grid" role="list" aria-label={staysTitle}>
-            {visible.map((s) => (
-              <article className="ht-card xp-card" role="listitem" key={s.id} aria-label={s.name}>
-                <div className="xp-card-photo">
-                  <img className="ht-card-img" src={s.img} alt={s.name} loading="lazy" decoding="async" draggable={false} style={s.pos ? { objectPosition: s.pos } : undefined} />
-                  <StockMark src={s.img} />
-                </div>
-                <div className="xp-card-blur" aria-hidden="true" />
-                <div className="xp-card-shade" aria-hidden="true" />
-                <div className="ht-card-top xp-card-top">
-                  <span className="xp-card-badge">{typeOne(s.type)}</span>
-                  <button
-                    type="button"
-                    className={`ht-heart xp-card-save${saved.has(s.id) ? " is-on" : ""}`}
-                    aria-pressed={saved.has(s.id)}
-                    aria-label={`Save ${s.name}`}
-                    onClick={() => toggleSaved(s.id)}
-                  >
-                    <HIcon name="heart" size={18} />
-                  </button>
-                </div>
-                <div className="ht-card-body xp-card-body">
-                  <h3 className="ht-card-title">{s.name}</h3>
-                  <p className="ht-card-text xp-card-desc">{s.text}</p>
-                  <div className="xp-card-meta">
-                    <span><HIcon name="pin" size={16} />{typeOne(s.type)}, {s.area}</span>
-                    {s.amenities.slice(0, 2).map((a) => (
-                      <span key={a}><HIcon name={a} size={16} />{AMENITY_LABEL[a]}</span>
-                    ))}
-                  </div>
-                  <div className="xp-card-cta">
-                    <CardExploreButton onClick={() => scrollToEl(document.getElementById("request"))}>
-                      {lang === "it" ? "Richiedi soggiorno" : "Request stay"}
-                    </CardExploreButton>
-                    <button
-                      type="button"
-                      className={`xp-card-basket${inBasket.has(`hotel:${s.id}`) ? " is-on" : ""}`}
-                      aria-pressed={inBasket.has(`hotel:${s.id}`)}
-                      aria-label={inBasket.has(`hotel:${s.id}`) ? tip.addedTip : tip.addTip}
-                      onClick={() => toggleBasket(`hotel:${s.id}`)}
-                    >
-                      {inBasket.has(`hotel:${s.id}`) ? (
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-                      ) : (
-                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="ht-inner">
-            <div className="ht-empty">
-              <p>No example stays match these filters yet. Send us a request and we look for real options for you.</p>
-              <div className="ht-empty-actions">
-                <button type="button" className="ht-clear" onClick={clearFilters}>
-                  Clear filters
-                </button>
-                <button type="button" className="ht-clear ht-clear--solid" onClick={() => scrollToEl(document.getElementById("request"))}>
-                  Request a stay
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* 4. How booking works */}
-      <section className="ht-section" id="how-booking-works" aria-labelledby="ht-how-title">
+      <section className="ht-section ht-stay-how" id="how-booking-works" aria-labelledby="ht-how-title">
         <div className="ht-inner">
           <div className="ht-head">
             <div>
-              <Kicker>Booking</Kicker>
-              <h2 id="ht-how-title" className="ht-title">How booking works</h2>
+              <p className="ht-kicker">{it ? "Richiesta" : "Booking"}</p>
+              <h2 id="ht-how-title" className="ht-title">{it ? "Come funziona" : "How booking works"}</h2>
             </div>
           </div>
           <ol className="ht-steps">
-            {[
-              { icon: "bed", title: "Choose a stay", text: "Pick a stay you like, or tell us the area, dates and budget you have in mind." },
-              { icon: "calendarCheck", title: "We check availability", text: "We contact the places that fit and come back with real prices for your dates." },
-              { icon: "checkCircle", title: "You confirm", text: "You choose the option you want, and we book it and send you every detail." },
-            ].map((s) => (
-              <li className="ht-step" key={s.title}>
+            {steps.map((step) => (
+              <li className="ht-step" key={step.title}>
                 <span className="ht-step-top">
-                  <span className="ht-step-badge"><HIcon name={s.icon} size={26} /></span>
+                  <span className="ht-step-badge"><HIcon name={step.icon} size={26} /></span>
                 </span>
-                <h3 className="ht-step-title">{s.title}</h3>
-                <p className="ht-step-text">{s.text}</p>
+                <h3 className="ht-step-title">{step.title}</h3>
+                <p className="ht-step-text">{step.text}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      {/* 5. Request form */}
-      <HotelRequestForm snapshot={snapshot} today={today} />
+      <StayRequestOverlay open={open} it={it} snapshot={snapshot} today={today} onClose={() => setOpen(false)} />
     </div>
   );
 }
