@@ -65,7 +65,6 @@
 
   #smooth-content > *,
   body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dock):not(.xb-toast):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.lg-lightbox):not(.header-dropdown-backdrop):not(.dest-modal):not(.fw-dish),
-  .mosaic-reveal .camera > *,
   .north-gallery > *,
   .bz-story > * {
     zoom: var(--site-zoom);
@@ -77,7 +76,6 @@
   }
 
   .pin-spacer,
-  .mosaic-reveal .camera,
   .north-gallery,
   .bz-story {
     zoom: calc(1 / var(--site-zoom));
@@ -217,6 +215,11 @@ button {
   position: relative;
   z-index: auto;
   overflow: hidden;
+}
+
+/* Sticky mosaic camera needs a non-clipping, untransformed ancestor. */
+#smooth-wrapper:has([data-mosaic-reveal]) {
+  overflow: visible;
 }
 
 #smooth-content {
@@ -5172,20 +5175,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleet-perks { list-style: none; margin: 28px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(248,244,238,.22); display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .boatfleet-perks li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #f8f4ee; }
 .boatfleet-perks span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(248,244,238,.14); font-size: 15px; line-height: 1; }
-/* boat-tours mosaic: headline visible from the start */
-.boat-mosaic [data-mosaic-reveal] .camera .headline .line { background-image: none !important; color: #fffdfa !important; -webkit-text-fill-color: #fffdfa !important; filter: none !important; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
-.boat-mosaic [data-mosaic-reveal] .camera .collage .row .tile.featured::after { opacity: max(.3, var(--mosaic-shade, 0)); }
+.boat-mosaic { width: 100%; margin: 0; padding: 0; }
 .boatfleets { padding-bottom: 48px; }
-/* boat-tours mosaic: colour sweep stays on desktop only. On phones the
-   mobile collage rules paint solid white type over the photo. */
-@media (min-width: 768px) {
-  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #ffe0b8 40%, #f3bf91 45%, #e7a278 50%, #d5886b 55%, #bd7270 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    text-shadow: none;
-  }
-}
 
 /* Boat tours — guest reviews masonry */
 .brev { background: #1f1d1c; color: #f8f4ee; padding: 120px max(calc(5 * var(--vw)), calc((calc(100 * var(--vw)) - 1400px) / 2)) 140px; }
@@ -5279,12 +5270,6 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .button-02:hover .circle { scale: 1; }
 .button-02:hover .circle span { transform: translateX(0); }
 .button-02:focus-visible { outline: 2px solid #2f7f88; outline-offset: 3px; border-radius: 999px; }
-/* boat-tours mosaic: brand teal sweep, desktop only */
-@media (min-width: 768px) {
-  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #bfeef0 40%, #6fd3d6 45%, #11b6bb 50%, #2f9ea4 55%, #2f7f88 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
-  }
-}
 .button-02--teal { color: #f8f4ee; }
 .button-02--teal .inner, .button-02--teal .circle { background-color: #2b7780; /* AA for the cream label (was #2f7f88) */ }
 .boat-loc-copy .button-02 { display: inline-flex; margin-inline: auto; }
