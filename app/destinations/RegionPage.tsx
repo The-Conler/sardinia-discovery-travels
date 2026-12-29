@@ -29,7 +29,7 @@ export function RegionPage({
               <img src={image} alt="Sardinia travel photo" fetchPriority="high" decoding="async" />
             </div>
             <div className="north-discovery-content">
-              <RegionHighlights region={region} titleId={titleId} />
+              <RegionHighlights region={region} titleId={titleId} photo={image} photoAlt="Sardinia travel photo" />
             </div>
           </section>
           {after}
