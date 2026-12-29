@@ -64,7 +64,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dock):not(.xb-toast):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.rc-find-layer):not(.ed-light):not(.ed-m-bar):not(.lg-lightbox):not(.header-dropdown-backdrop):not(.dest-modal):not(.fw-dish),
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dock):not(.xb-toast):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.rc-find-layer):not(.ed-light):not(.ed-m-bar):not(.lg-lightbox):not(.header-dropdown-backdrop):not(.dest-modal):not(.fw-dish):not(.hs-modal),
   .north-gallery > *,
   .bz-story > * {
     zoom: var(--site-zoom);
@@ -4704,6 +4704,20 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boat-explore:focus-visible {
   background: #185f68;
   outline: none;
+}
+
+.boat-desk-search { display: none; }
+@media (min-width: 768px) {
+  .boat-hero-wrap > .boat-book { display: none; }
+  .boat-desk-search {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    z-index: 3;
+    width: min(calc(540px / var(--site-zoom, 1)), calc(100% - 48px));
+    transform: translateX(-50%);
+  }
 }
 
 .boat-book {

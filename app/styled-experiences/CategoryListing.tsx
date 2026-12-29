@@ -8,6 +8,7 @@ import { Catalogue } from "./Catalogue";
 import { KIND_LABEL, KindIcon, TREK_KINDS, type TrekKind, kindsFor } from "./kinds";
 import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
+import { HeroSearchMobile, guestSummary } from "../HeroSearchMobile";
 import "./styled.css";
 
 const MONTHS = [
@@ -218,6 +219,26 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           </label>
           <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
         </form>
+        <div className="sx-desk-search">
+          <HeroSearchMobile
+            desktopBar
+            it={it}
+            summary={[
+              place === "all" ? (it ? "Tutte le località" : "All locations") : place,
+              month ? (MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Qualsiasi data" : "Any dates"),
+              guestSummary(guests, it),
+            ].join(" · ")}
+            onSearch={scrollToList}
+            fields={[
+              { id: "location", label: it ? "Località" : "Location", valueLabel: place === "all" ? (it ? "Tutte le località" : "All locations") : place, icon: "pin", value: place, onChange: setPlace, options: [{ value: "all", label: it ? "Tutte le località" : "All locations" }, ...places.map((name) => ({ value: name, label: name }))] },
+              hasKinds
+                ? { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: kind === "all" ? label : (it ? KIND_LABEL[kind].it : KIND_LABEL[kind].en), icon: "binoculars", value: kind, onChange: (value) => setKind(value as "all" | TrekKind), options: [{ value: "all", label: it ? "Tutte" : "All" }, ...usedKinds.map((item) => ({ value: item, label: it ? KIND_LABEL[item].it : KIND_LABEL[item].en }))] }
+                : { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: label, icon: "binoculars", locked: true },
+              { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+              { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guestSummary(guests, it), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guestSummary(guests, it), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
+            ]}
+          />
+        </div>
       </section>
       <OpeningStatusBar it={it} count={shown.length} active={Boolean(query.trim()) || place !== "all" || kind !== "all"} onReset={() => { setQuery(""); setPlace("all"); setKind("all"); }} />
       <div id="category-list">
