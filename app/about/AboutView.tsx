@@ -125,7 +125,7 @@ export function AboutView() {
     };
     const update = () => {
       frame = 0;
-      if (!portrait || reduceMotion || window.innerWidth < 801) {
+      if (!portrait || reduceMotion || window.innerWidth < 801 || window.innerWidth >= 768) {
         if (portrait) portrait.style.transform = "";
         return;
       }
@@ -179,6 +179,7 @@ export function AboutView() {
           <div className="ab-open-copy">
             <p className="ab-open-mark"><span>+</span> {say("Mission", "Missione", lang)}</p>
             <p className="ab-open-badge">{say("Our mission", "La nostra missione", lang)}</p>
+            <p className="ab-open-badge ab-open-badge--desk">{say("About us", "Chi siamo", lang)}</p>
             <h1 id="ab-hero-title" className="ab-open-title">
               {it ? <>Ti aiutiamo a scoprire l&apos;isola<br className="ab-open-break" /> <em>in tutta la sua bellezza</em>.</> : <>We help you discover the island<br className="ab-open-break" /> <em>in all its beauty</em>.</>}
             </h1>
@@ -194,6 +195,7 @@ export function AboutView() {
           />
         </figure>
         <div className="ab-open-story" id="who-we-are">
+          <div className="ab-open-copycol">
           <div className="ab-open-col">
             <p className="ab-open-mark"><span>+</span> {say("Our approach", "Il nostro approccio", lang)}</p>
             <h2>{say("See the island clearly", "Vedere l'isola con chiarezza", lang)}</h2>
@@ -219,6 +221,19 @@ export function AboutView() {
               {pills.map((pill) => <li key={pill}>{pill}</li>)}
             </ul>
           </div>
+          </div>
+          <aside className="ab-profile">
+            <img
+              src="/about/claudio-alias.webp"
+              alt={say("Claudio Alias, founder of Sardinia Discovery Travels", "Claudio Alias, fondatore di Sardinia Discovery Travels", lang)}
+              width={1000}
+              height={1000}
+              decoding="async"
+            />
+            <ul className="ab-open-pills">
+              {pills.map((pill) => <li key={pill}>{pill}</li>)}
+            </ul>
+          </aside>
         </div>
       </section>
 

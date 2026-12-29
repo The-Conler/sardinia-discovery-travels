@@ -1,6 +1,6 @@
 "use client";
 
-import { UiArrowUpRight } from "../UiGlyph";
+import { UiArrow, UiArrowUpRight } from "../UiGlyph";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
@@ -603,6 +603,25 @@ export function TravelStories() {
         </button>
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</p>
+      <div className="ab-plan-grid">
+        {stories.map((story) => {
+          const title = it ? story.itTitle : story.title;
+          return (
+            <a className="ab-plan-card" href={story.href} key={story.title}>
+              <img src={story.img} alt="Sardinia travel photo" style={story.pos ? { objectPosition: story.pos } : undefined} />
+              <StockMark src={story.img} />
+              <span className="ab-plan-shade" aria-hidden="true" />
+              <span className="ab-plan-copy">
+                <strong>{title}</strong>
+                <span>{it ? story.itText : story.text}</span>
+              </span>
+              <span className="ab-plan-go" aria-hidden="true">
+                <UiArrow />
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   );
 }
