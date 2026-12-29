@@ -14,6 +14,7 @@ import { isStockPhoto, packageStock } from "../stock/slots";
 import { toggleBasket, useBasket } from "../basket/store";
 import { splitAtDistanceLine, parseDayHike } from "./hikeViz";
 import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
+import { CAMMINI_SLUG, camminiAlt, camminiFocus, camminiSrcSet } from "./camminiPhotos";
 
 function money(amount: number, lang: "it" | "en") {
   const whole = Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
@@ -166,7 +167,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       {longevity ? null : (
         <>
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} alt="Sardinia travel photo" style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
+        {photo ? <img src={photo} srcSet={camminiSrcSet(photo)} sizes={camminiSrcSet(photo) ? "100vw" : undefined} alt={camminiAlt(photo, lang) || "Sardinia travel photo"} style={carnivalPhotoFocus(photo) || camminiFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) || camminiFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -252,7 +253,9 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        <figure><img src={thumb} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        {pkg.slug === CAMMINI_SLUG || pkg.slug === "sardinia-hiking" ? null : (
+                          <figure><img src={thumb} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        )}
                       </div>
                     </div>
                   </div>

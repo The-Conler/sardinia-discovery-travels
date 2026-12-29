@@ -554,7 +554,20 @@ export const PACKAGES: SamplePackage[] = [
     days: 7,
     nights: 6,
     priceFrom: null,
-    images: [],
+    images: [
+      "/images/packages/hike-and-history/cammini-04.webp",
+      "/images/packages/hike-and-history/cammini-02.webp",
+      "/images/packages/hike-and-history/cammini-12.webp",
+      "/images/packages/hike-and-history/cammini-07.webp",
+      "/images/packages/hike-and-history/cammini-09.webp",
+      "/images/packages/hike-and-history/cammini-06.webp",
+      "/images/packages/hike-and-history/cammini-01.webp",
+      "/images/packages/hike-and-history/cammini-03.webp",
+      "/images/packages/hike-and-history/cammini-05.webp",
+      "/images/packages/hike-and-history/cammini-08.webp",
+      "/images/packages/hike-and-history/cammini-10.webp",
+      "/images/packages/hike-and-history/cammini-11.webp",
+    ],
     dates: [],
     it: {
       title: "Cammini e storia",
@@ -721,6 +734,7 @@ export const HERO_FOCUS: Record<string, string> = {
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
   "pacchetto-carnevale": "center 30%",
+  "hike-and-history": "68% 52%",
 };
 
 /** Crop for the Carnival Package photos Valentina supplied. */

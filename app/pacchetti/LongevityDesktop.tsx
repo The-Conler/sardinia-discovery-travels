@@ -12,6 +12,7 @@ import { THEMES, packageDays } from "./packages";
 import type { SamplePackage } from "./packages";
 import { longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 import { packageDayHeading, packageDayPhoto, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
+import { camminiFocus, camminiSrcSet } from "./camminiPhotos";
 import "../experience-detail/experience-detail.css";
 import "./longevity-gallery.css";
 import "./longevity-desktop.css";
@@ -204,17 +205,17 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
         {mosaic[0] ? (
         <div className={`ed-bento n${Math.min(4, mosaic.length)}`}>
           <button type="button" className="ed-hero" onClick={() => openPhoto(mosaic[0].src)}>
-            <img src={mosaic[0].src} alt={mosaic[0].alt} />
+            <img src={mosaic[0].src} srcSet={camminiSrcSet(mosaic[0].src)} sizes={camminiSrcSet(mosaic[0].src) ? "60vw" : undefined} alt={mosaic[0].alt} style={camminiFocus(mosaic[0].src) ? { objectPosition: camminiFocus(mosaic[0].src) } : undefined} />
           </button>
           {mosaic[1] ? (
           <div className="ed-side-shots">
             <button type="button" className="ed-tile" onClick={() => openPhoto(mosaic[1].src)}>
-              <img src={mosaic[1].src} alt={mosaic[1].alt} />
+              <img src={mosaic[1].src} srcSet={camminiSrcSet(mosaic[1].src)} sizes={camminiSrcSet(mosaic[1].src) ? "30vw" : undefined} alt={mosaic[1].alt} style={camminiFocus(mosaic[1].src) ? { objectPosition: camminiFocus(mosaic[1].src) } : undefined} />
             </button>
             <div className="ed-side-bottom">
               {mosaic.slice(2).map((item) => (
                 <button type="button" key={item.src} className="ed-tile" onClick={() => openPhoto(item.src)}>
-                  <img src={item.src} alt={item.alt} />
+                  <img src={item.src} srcSet={camminiSrcSet(item.src)} sizes={camminiSrcSet(item.src) ? "20vw" : undefined} alt={item.alt} style={camminiFocus(item.src) ? { objectPosition: camminiFocus(item.src) } : undefined} />
                 </button>
               ))}
             </div>

@@ -76,6 +76,10 @@
 .xp-card .dest-card-photo img[src*="tharros.webp"] {
   object-position: center;
 }
+.xp-card-photo img[src*="cammini-04.webp"],
+.xp-card .dest-card-photo img[src*="cammini-04.webp"] {
+  object-position: 68% 52%;
+}
 .xp-card-photo img[src*="olbia-airport.webp"],
 .xp-card .dest-card-photo img[src*="olbia-airport.webp"] {
   object-position: center;
