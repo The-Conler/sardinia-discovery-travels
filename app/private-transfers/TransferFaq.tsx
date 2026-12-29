@@ -4,17 +4,28 @@ import { useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { TRANSFER_COPY } from "./copy";
 
-export function TransferFaq() {
-  const t = TRANSFER_COPY[useSiteLang()];
+export function TransferFaq({ mockupHeader = false }: { mockupHeader?: boolean }) {
+  const lang = useSiteLang();
+  const t = TRANSFER_COPY[lang];
   const [open, setOpen] = useState<number | null>(null);
   return (
     <section className="pt-faq" aria-labelledby="pt-faq-title">
-      <div className="pt-faq-head">
-        <h2 id="pt-faq-title">
-          {t.faqTitleBefore} <em>{t.faqTitleAccent}</em>
-          {t.faqTitleAfter}
-        </h2>
-      </div>
+      {mockupHeader ? (
+        <div className="ht-head">
+          <div>
+            <p className="ht-kicker">FAQ</p>
+            <h2 id="pt-faq-title" className="ht-title">{lang === "it" ? "Buono a sapersi" : "Good to know"}</h2>
+          </div>
+          <p className="ht-lead">{lang === "it" ? "Tariffe fisse, attesa, bagagli e cancellazione." : "Fixed fares, waiting time, luggage and cancellation."}</p>
+        </div>
+      ) : (
+        <div className="pt-faq-head">
+          <h2 id="pt-faq-title">
+            {t.faqTitleBefore} <em>{t.faqTitleAccent}</em>
+            {t.faqTitleAfter}
+          </h2>
+        </div>
+      )}
       <div className="pt-faq-list">
         {t.faqs.map((item, i) => {
           const isOpen = open === i;
