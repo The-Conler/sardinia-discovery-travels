@@ -58,6 +58,15 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
 
   const cleanups = roots.map((root) => {
     root.mosaicRevealCleanup?.();
+    // iOS cannot keep this scrub smooth: it resizes tiles, blurs the headline,
+    // and pins a 400svh scene on every scroll frame. Mobile uses the static collage.
+    if (window.matchMedia("(max-width: 767px)").matches) {
+      const cleanup = () => {
+        if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+      };
+      root.mosaicRevealCleanup = cleanup;
+      return cleanup;
+    }
     releaseStickyAncestors(root);
     const camera = root.querySelector<HTMLElement>(".camera");
     const collage = root.querySelector<HTMLElement>("[data-collage]");

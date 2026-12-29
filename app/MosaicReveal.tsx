@@ -45,6 +45,10 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     };
     const startScroll = () => {
       if (cancelled || !ref.current) return;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        cleanup = mosaicRevealScroll(ref.current);
+        return;
+      }
       if (!(w.gsap && w.ScrollTrigger)) {
         if (tries++ < 180) raf = requestAnimationFrame(startScroll);
         return;
