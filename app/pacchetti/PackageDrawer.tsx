@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { galleryArrow } from "../galleryKey";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
-import { THEMES, packagePrice, spareNotes } from "./packages";
+import { THEMES, packageDays, packageFare, packagePrice, packageStay, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 
 const lineProps = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -88,10 +88,10 @@ export function PackageDrawer({
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
   const stay = copy.notes?.find((note) => /camera|room|colazione|breakfast/i.test(note)) ?? "";
   const facts = [
-    { icon: "timer" as const, label: t.duration, value: t.nights(pkg.days, pkg.nights) },
+    { icon: "timer" as const, label: t.duration, value: pkg.stay ? packageStay(pkg, lang) : t.nights(pkg.days, pkg.nights) },
     pkg.dates.length ? { icon: "calendar" as const, label: t.factDates, value: pkg.dates.map((d) => d[lang]).join(" · ") } : null,
     group ? { icon: "users" as const, label: t.factGroup, value: group } : null,
-    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${price} ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
+    packageFare(pkg, lang) ? { icon: "euro" as const, label: t.factPrice, value: packageFare(pkg, lang)! } : pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${price} ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
   ].filter((row): row is { icon: "timer" | "calendar" | "users" | "euro"; label: string; value: string } => !!row);
   const know = [
     stay ? { label: t.factStay, value: stay } : null,
@@ -194,7 +194,7 @@ export function PackageDrawer({
           <div className="nsp-tabbody" key={tab}>
             {tab === "itinerary" ? (
               <ol className="nsp-timeline">
-                {copy.days.map((day, i) => {
+                {packageDays(pkg, lang).map((day, i) => {
                   const bits = day.title.split(" – ");
                   const when = shortDate(bits[0], lang);
                   const mark = when ? `${t.day(i + 1)} – ${when}` : t.day(i + 1);

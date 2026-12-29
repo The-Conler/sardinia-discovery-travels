@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
-import { HERO_FOCUS, THEMES, carnivalDayPhoto, carnivalPhotoFocus, spareNotes } from "./packages";
+import { HERO_FOCUS, THEMES, carnivalDayPhoto, carnivalPhotoFocus, packageDays, packageFare, packageStay, spareNotes } from "./packages";
+import { PackageOptions } from "./PackageOptions";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { HikeViz, parseDayHike, splitAtDistanceLine } from "./hikeViz";
@@ -14,6 +15,10 @@ import { toggleBasket, useBasket } from "../basket/store";
 import "./package-detail-mobile.css";
 import { JsonLd } from "../JsonLd";
 import { trackViewPackage } from "../analytics";
+import { LongevitySeo } from "./LongevitySeo";
+import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
+import { LongevityDesktop } from "./LongevityDesktop";
+import { LongevityMobile } from "./LongevityMobile";
 
 const svg = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
 
@@ -92,21 +97,22 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   }, [pkg.en.title, pkg.slug]);
   const t = PK[lang];
   const copy = pkg[lang];
+  const longevity = pkg.slug === "longevity-in-sardinia";
   const photos = pkg.images.filter(Boolean);
   const standIn = photos.length ? "" : packageStock(pkg.slug) ?? "";
-  const slides = photos.length ? photos : standIn ? [standIn] : [];
+  const slides = longevity ? [longevitySrc(LONGEVITY_HERO.filename)] : photos.length ? photos : standIn ? [standIn] : [];
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = groupNote(copy.notes);
   const people = peopleFact(group, lang);
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
-  const priceText = pkg.priceFrom == null
+  const priceText = packageFare(pkg, lang) ?? (pkg.priceFrom == null
     ? (lang === "it" ? "Su richiesta" : "On request")
-    : `${lang === "it" ? "€" : "€"}${Math.round(pkg.priceFrom).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",")} / ${lang === "it" ? "persona" : "person"}`;
+    : `${lang === "it" ? "€" : "€"}${Math.round(pkg.priceFrom).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",")} / ${lang === "it" ? "persona" : "person"}`);
   const facts = [
     dates.length ? { icon: "calendar" as const, label: lang === "it" ? "Date" : "Dates", text: dates.join(" · ") } : null,
-    pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
+    pkg.days > 0 || pkg.nights > 0 ? { icon: "clock" as const, label: t.durationLabel, text: pkg.stay ? packageStay(pkg, lang) : (lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights`) } : null,
     people,
-    { icon: "euro" as const, label: pkg.slug === "pacchetto-carnevale" ? (lang === "it" ? "Prezzo" : "Price") : (lang === "it" ? "Prezzo da" : "Price from"), text: priceText },
+    { icon: "euro" as const, label: pkg.fare || pkg.slug === "pacchetto-carnevale" ? (lang === "it" ? "Prezzo" : "Price") : (lang === "it" ? "Prezzo da" : "Price from"), text: priceText },
   ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const highlights = spareNotes(copy.notes);
   const info = [
@@ -126,11 +132,14 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
   const inBasket = basket.some((line) => line.id === basketId);
   const [slide, setSlide] = useState(0);
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
-  const hikes = copy.days.map((day) => parseDayHike(day.text));
+  const [optionId, setOptionId] = useState(pkg.options?.[0]?.id ?? "");
+  const days = packageDays(pkg, lang, optionId);
+  const hikes = days.map((day) => parseDayHike(day.text));
 
   useEffect(() => {
     setSlide(0);
     setOpenDays(new Set([0]));
+    setOptionId(pkg.options?.[0]?.id ?? "");
   }, [pkg.slug]);
 
   useEffect(() => {
@@ -152,6 +161,17 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
     return () => window.clearInterval(timer);
   }, [pkg.slug, slides.length]);
 
+  if (longevity) {
+    return (
+      <div className="pk-detail pk-nsp-page pkd is-longevity">
+        <LongevitySeo it={lang === "it"} />
+        <LongevityDesktop pkg={pkg} />
+        <PackageDetailMobile pkg={pkg} />
+        <LongevityMobile pkg={pkg} />
+      </div>
+    );
+  }
+
   return (
     <div className="pk-detail pk-nsp-page pkd">
       <JsonLd data={{
@@ -161,6 +181,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
         description: copy.intro,
         provider: { "@type": "TravelAgency", name: "Sardinia Discovery Travels", url: "https://sardiniadiscoverytravels.com" },
       }} />
+      <>
       <section className="pkd-open" aria-label={copy.title}>
         <div className="pkd-open-media" aria-hidden="true">
           {slides.map((src, index) => (
@@ -173,7 +194,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           <div className="pkd-open-copy">
             {theme ? <p className="pkd-kicker">{theme}</p> : null}
             <h1>{copy.title}</h1>
-            <p className="pkd-lead">{copy.intro}</p>
+            <p className="pkd-lead">{copy.overview ?? copy.intro}</p>
           </div>
         </div>
       </section>
@@ -190,25 +211,38 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </ul>
         ) : <span />}
         <div className="pkd-actions">
-          <a className="pkd-request" href={requestHref}>{pkg.priceFrom == null ? t.quote : t.request} →</a>
+          <a className="pkd-request button-02" href={requestHref}>
+            <span className="inner">{pkg.priceFrom == null ? t.quote : t.request}</span>
+            <span className="circle" aria-hidden="true"><span>→</span></span>
+          </a>
           <button type="button" className={`pkd-cart${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? (lang === "it" ? "Rimuovi dalla selezione" : "Remove from your trip") : (lang === "it" ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
             <Icon name="basket" />
           </button>
         </div>
       </section>
+      </>
+
+      {copy.themes || copy.quote ? (
+        <section className="pkd-editorial" aria-label={copy.themes ?? copy.title}>
+          {copy.themes ? <p className="pkd-themes">{copy.themes}</p> : null}
+          {copy.quote ? <blockquote className="pkd-quote">{lang === "it" ? `«${copy.quote}»` : `“${copy.quote}”`}</blockquote> : null}
+        </section>
+      ) : null}
 
       <section className="pkd-board" id="pkd-itinerary" aria-label={t.journeyTitle}>
         <div className="pkd-board-main">
           <h2>{t.journeyTitle}</h2>
+          {pkg.options?.length ? <PackageOptions options={pkg.options} lang={lang} value={optionId} onChange={(id) => { setOptionId(id); setOpenDays(new Set([0])); }} /> : null}
           {dates[0] || pkg.days > 0 ? (
-            <p className="pkd-journey-meta">{[dates[0], pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""].filter(Boolean).join(" · ")}</p>
+            <p className="pkd-journey-meta">{[dates[0], pkg.options?.find((option) => option.id === optionId)?.name[lang] ?? (pkg.stay ? packageStay(pkg, lang) : (pkg.days > 0 ? `${pkg.days} ${lang === "it" ? "giorni" : "days"}` : ""))].filter(Boolean).join(" · ")}</p>
           ) : null}
-          <ol className="pkd-days">
-            {copy.days.map((day, index) => {
+          <ol className="pkd-days" key={optionId || "days"}>
+            {days.map((day, index) => {
               const parts = splitDay(day.title);
               const hike = hikes[index];
               const chunks = hike ? splitAtDistanceLine(day.text) : null;
-              const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
+              const dayPhoto = longevity ? longevityDayPhoto(day.title, day.text, index) : null;
+              const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
               const open = openDays.has(index);
               const heading = dayHeading(pkg.slug, parts, lang) || parts.date || day.title;
               return (
@@ -239,7 +273,7 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
                   </div>
                   {thumb ? (
                     <figure className="pkd-dayphoto">
-                      <img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />
+                      <img src={thumb} alt={dayPhoto ? (lang === "it" ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />
                       {isStockPhoto(thumb) ? <StockLabel /> : null}
                     </figure>
                   ) : <span />}
@@ -249,6 +283,13 @@ export function PackageDetail({ pkg }: { pkg: SamplePackage }) {
           </ol>
         </div>
         <aside className="pkd-board-side">
+          {copy.highlights?.length ? (
+            <section className="pkd-side-card" aria-label={lang === "it" ? "In evidenza" : "Highlights"}>
+              <h2>{lang === "it" ? "In evidenza" : "Highlights"}</h2>
+              <ul>{copy.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+              {copy.note ? <p className="pkd-note">{copy.note}</p> : null}
+            </section>
+          ) : null}
           <section className="pkd-side-card" aria-label={t.tabIncluded}>
             <h2>{t.tabIncluded}</h2>
             {copy.included.length ? (

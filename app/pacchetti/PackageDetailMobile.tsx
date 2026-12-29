@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
-import { THEMES, carnivalDayPhoto, carnivalPhotoFocus } from "./packages";
+import { THEMES, carnivalDayPhoto, carnivalPhotoFocus, packageDays, packageFare, packageStay } from "./packages";
+import { PackageOptions } from "./PackageOptions";
 import type { SamplePackage } from "./packages";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { toggleBasket, useBasket } from "../basket/store";
 import { splitAtDistanceLine, parseDayHike } from "./hikeViz";
+import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 
 function money(amount: number, lang: "it" | "en") {
   const whole = Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
@@ -53,8 +55,9 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const it = lang === "it";
   const t = PK[lang];
   const copy = pkg[lang];
+  const longevity = pkg.slug === "longevity-in-sardinia";
   const photos = pkg.images.filter(Boolean);
-  const photo = photos[0] || packageStock(pkg.slug) || "";
+  const photo = longevity ? longevitySrc(LONGEVITY_HERO.filename) : photos[0] || packageStock(pkg.slug) || "";
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
@@ -62,7 +65,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const groupText = peopleMatch
     ? `${peopleMatch[2] ? `${peopleMatch[1]}–${peopleMatch[2]}` : peopleMatch[1]} ${it ? "persone" : "people"}`
     : "";
-  const price = pkg.priceFrom == null ? (it ? "Su richiesta" : "On request") : money(pkg.priceFrom, lang);
+  const price = packageFare(pkg, lang) ?? (pkg.priceFrom == null ? (it ? "Su richiesta" : "On request") : money(pkg.priceFrom, lang));
   const carnival = pkg.slug === "pacchetto-carnevale";
   const barLead = pkg.priceFrom == null
     ? (it ? "Su misura · su richiesta" : "Tailor-made · on request")
@@ -71,9 +74,9 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       : (it ? `Da ${money(pkg.priceFrom, lang)}` : `From ${money(pkg.priceFrom, lang)}`);
   const facts = [
     dates.length ? { icon: "calendar" as const, label: it ? "Date" : "Dates", text: dates.join(" · ") } : null,
-    pkg.days > 0 ? { icon: "clock" as const, label: it ? "Durata" : "Duration", text: it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights` } : null,
+    pkg.days > 0 ? { icon: "clock" as const, label: it ? "Durata" : "Duration", text: pkg.stay ? packageStay(pkg, lang) : (it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} days · ${pkg.nights} nights`) } : null,
     groupText ? { icon: "people" as const, label: it ? "Gruppo" : "Group", text: groupText } : null,
-    { icon: "euro" as const, label: carnival ? (it ? "Prezzo" : "Price") : (it ? "Prezzo da" : "Price from"), text: price },
+    { icon: "euro" as const, label: pkg.fare || carnival ? (it ? "Prezzo" : "Price") : (it ? "Prezzo da" : "Price from"), text: price },
   ].filter((row): row is { icon: "calendar" | "clock" | "people" | "euro"; label: string; text: string } => !!row);
   const params = new URLSearchParams({ package: pkg.slug, lang });
   if (dates[0]) params.set("when", dates[0]);
@@ -83,6 +86,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const inBasket = basket.some((line) => line.id === basketId);
   const [openIntro, setOpenIntro] = useState(false);
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([0]));
+  const [optionId, setOptionId] = useState(pkg.options?.[0]?.id ?? "");
+  const days = packageDays(pkg, lang, optionId);
   const [tab, setTab] = useState<"itinerary" | "included" | "info">("itinerary");
   const [barOn, setBarOn] = useState(false);
   const [barAway, setBarAway] = useState(false);
@@ -115,10 +120,11 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
     setOpenIntro(false);
     setTab("itinerary");
     setOpenDays(new Set([0]));
+    setOptionId(pkg.options?.[0]?.id ?? "");
   }, [pkg.slug]);
 
   useEffect(() => {
-    const button = requestRef.current;
+    const button = requestRef.current ?? document.getElementById("lg-open-quote");
     if (!button) return;
     const onScroll = () => {
       const rect = button.getBoundingClientRect();
@@ -151,8 +157,12 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
     </div>
   ) : null;
 
+  if (longevity) return null;
+
   return (
     <div className="pkd-phone">
+      {longevity ? null : (
+        <>
       <section className="pkd-phone-hero">
         {photo ? <img src={photo} alt="Sardinia travel photo" style={carnivalPhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
@@ -161,9 +171,10 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         <div className="pkd-phone-copy">
           {theme ? <p>{theme}</p> : null}
           <h2>{copy.title}</h2>
+          {copy.themes ? <p className="pkd-themes">{copy.themes}</p> : null}
           <div className={`pkd-phone-intro acc${openIntro ? " is-open" : ""}`}>
             <div className="acc-a">
-              <div className="acc-in"><p className="acc-body">{copy.intro}</p></div>
+              <div className="acc-in"><p className="acc-body">{copy.overview ?? copy.intro}</p></div>
             </div>
           </div>
           <button type="button" onClick={() => setOpenIntro((open) => !open)}>
@@ -182,11 +193,16 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       </ul>
 
       <div className="pkd-phone-actions">
-        <a className="pkd-phone-request" href={requestHref} ref={requestRef}>{it ? "Richiedi questo viaggio →" : "Request this trip →"}</a>
+        <a className="pkd-phone-request button-02" href={requestHref} ref={requestRef}>
+          <span className="inner">{it ? "Richiedi questo viaggio" : "Request this trip"}</span>
+          <span className="circle" aria-hidden="true"><span>→</span></span>
+        </a>
         <button type="button" className={inBasket ? "is-on" : ""} aria-pressed={inBasket} aria-label={inBasket ? (it ? "Rimuovi dalla selezione" : "Remove from your trip") : (it ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
           <Icon name="basket" />
         </button>
       </div>
+        </>
+      )}
 
       <div className="pkd-phone-tabs" role="tablist">
         {tabs.map(([id, label]) => (
@@ -194,9 +210,13 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
         ))}
       </div>
 
+      {copy.quote ? <blockquote className="pkd-quote">{it ? `«${copy.quote}»` : `“${copy.quote}”`}</blockquote> : null}
+
       {tab === "itinerary" ? (
-        <ol className="pkd-phone-days">
-          {copy.days.map((day, index) => {
+        <>
+        {pkg.options?.length ? <PackageOptions options={pkg.options} lang={lang} value={optionId} onChange={(id) => { setOptionId(id); setOpenDays(new Set([0])); }} /> : null}
+        <ol className="pkd-phone-days" key={optionId || "days"}>
+          {days.map((day, index) => {
             const parts = splitDay(day.title);
             const carnival = pkg.slug === "pacchetto-carnevale" ? {
               "3 February": "Arrival in Olbia", "3 febbraio": "Arrivo a Olbia",
@@ -208,7 +228,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const hike = parseDayHike(day.text);
             const chunks = hike ? splitAtDistanceLine(day.text) : null;
             const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
-            const thumb = carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
+            const dayPhoto = longevity ? longevityDayPhoto(day.title, day.text, index) : null;
+            const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
             const open = openDays.has(index);
             return (
               <li key={`${day.title}-${index}`}>
@@ -229,7 +250,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        <figure><img src={thumb} alt="Sardinia travel photo" style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        <figure><img src={thumb} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
                       </div>
                     </div>
                   </div>
@@ -238,10 +259,18 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             );
           })}
         </ol>
+        </>
       ) : null}
 
       {tab === "included" ? (
         <div className="pkd-phone-lists">
+          {copy.highlights?.length ? (
+            <section>
+              <h2>{it ? "In evidenza" : "Highlights"}</h2>
+              <ul>{copy.highlights.map((item) => <li key={item}><Icon name="check" />{item}</li>)}</ul>
+              {copy.note ? <p className="pkd-note">{copy.note}</p> : null}
+            </section>
+          ) : null}
           {copy.included.length ? (
             <section>
               <h2>{t.included}</h2>

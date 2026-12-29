@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
 import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
+import { longevityAltForSrc } from "./pacchetti/longevityPhotos";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { MosaicReveal } from "./MosaicReveal";
@@ -154,7 +155,7 @@ const PLAN_KINDS = [
   { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
 
-const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "living-better-blue-zone"]
+const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "longevity-in-sardinia"]
   .map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
   .filter((pkg): pkg is (typeof PACKAGES)[number] => Boolean(pkg));
 
@@ -1179,7 +1180,7 @@ export function HomeView() {
               const copy = it ? pkg.it : pkg.en;
               const zone = ZONES.find((item) => item.id === pkg.zone);
               const theme = THEMES.find((item) => item.id === pkg.theme);
-              const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
+              const duration = pkg.stay ? (it ? pkg.stay.it : pkg.stay.en) : (it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`);
               const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
               const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
               const photo = pkg.images[0] || packageStock(pkg.slug) || "";
@@ -1190,7 +1191,7 @@ export function HomeView() {
                 <article className="home-package-card xp-card" key={pkg.slug}>
                   <a className="xp-card-open" href={href} aria-label={copy.title} />
                   <div className="xp-card-photo">
-                    {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                    {photo ? <img src={photo} alt={longevityAltForSrc(photo, it) || "Sardinia travel photo"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />

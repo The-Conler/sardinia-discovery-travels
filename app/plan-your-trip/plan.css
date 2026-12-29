@@ -368,6 +368,7 @@ body:has(.py-page) #smooth-content { padding-bottom: 0; }
 .ct-bar.py-bar .button-02:hover .inner,
 .ct-bar.py-bar .button-02:disabled:hover .inner {
   width: auto;
+  margin-right: 0;
   min-width: calc(124 * var(--pu, 1px));
   height: calc(46 * var(--pu, 1px));
   border-radius: 999px;

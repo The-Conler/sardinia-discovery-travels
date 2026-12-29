@@ -196,7 +196,7 @@
 [data-footer-2] .scene.is-lit .cta.button-02 .inner,
 [data-footer-2] .scene.is-lit .cta.button-02 .circle { background: #fff; color: #0f0f0f; }
 @media (hover: hover) {
-  [data-footer-2] .cta.button-02:hover .inner { width: calc(100% - 52px); }
+  [data-footer-2] .cta.button-02:hover .inner { width: max-content; margin-right: 52px; padding-inline: 22px; }
   [data-footer-2] .cta.button-02:hover .circle { scale: 1; }
   [data-footer-2] .cta.button-02:hover .circle span { transform: translateX(0); }
 }

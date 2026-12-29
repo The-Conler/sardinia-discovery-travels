@@ -1,0 +1,220 @@
+.fw-dish {
+  --pu: 1px;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: var(--font-geist-sans), Geist, sans-serif;
+}
+
+.fw-dish-backdrop {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(10, 11, 11, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+}
+
+.fw-dish-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(320px, 1.08fr);
+  width: min(1040px, 100%);
+  height: min(860px, calc(100vh - 48px));
+  max-height: min(860px, calc(100vh - 48px));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: #1b1c1c;
+  color: #f8f4ee;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.fw-dish-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(18, 19, 19, 0.72);
+  color: #f8f4ee;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fw-dish-photo {
+  position: relative;
+  min-height: 100%;
+  background: #121313;
+}
+
+.fw-dish-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fw-dish-photo .stock-label {
+  top: 16px;
+  right: 64px;
+  left: auto;
+  z-index: 2;
+}
+
+.fw-dish-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 2;
+  padding: 5px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(18, 19, 19, 0.5);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.fw-dish-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.fw-dish-copy {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 36px 32px 18px;
+  overscroll-behavior: contain;
+}
+
+.fw-dish-kicker {
+  margin: 0 40px 8px 0;
+  color: #11b6bb;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fw-dish-copy h2 {
+  margin: 0 40px 14px 0;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.fw-dish-story {
+  margin: 0;
+  color: #d9d3cb;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.fw-dish-copy h3 {
+  margin: 26px 0 12px;
+  color: #f8f4ee;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fw-dish-copy ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fw-dish-copy li {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.fw-dish-copy li strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #f8f4ee;
+  font-size: 15px;
+}
+
+.fw-dish-copy li p {
+  margin: 0;
+  color: #cfc8bf;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.fw-dish-nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 32px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fw-dish-nav button {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: transparent;
+  color: #f8f4ee;
+  font: 600 14px var(--font-geist-sans), Geist, sans-serif;
+  cursor: pointer;
+}
+
+.fw-dish-nav span {
+  color: #b9b1a7;
+  font-size: 13px;
+}
+
+@media (max-width: 860px) {
+  .fw-dish { padding: 12px; align-items: end; }
+  .fw-dish-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+  .fw-dish-photo,
+  .fw-dish-body,
+  .fw-dish-copy { flex: none; }
+  .fw-dish-photo {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
+  }
+  .fw-dish-copy {
+    overflow: visible;
+    padding: 22px 18px 8px;
+  }
+  .fw-dish-nav { padding: 12px 18px 16px; }
+  .fw-dish-copy h2 { font-size: 28px; }
+  .fw-dish-photo .stock-label { right: 16px; top: 58px; }
+}

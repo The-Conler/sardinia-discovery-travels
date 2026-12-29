@@ -1,13 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PACKAGES, THEMES, ZONES } from "./packages";
+import { PACKAGES, THEMES, ZONES, packageStay } from "./packages";
 import type { SamplePackage, ThemeId } from "./packages";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { StockLabel } from "../stock/StockLabel";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { CardExploreLink } from "../CardExplore";
+import { longevityAltForSrc } from "./longevityPhotos";
 
 type Lang = "it" | "en";
 
@@ -21,6 +22,7 @@ function photoOf(pkg: SamplePackage) {
 }
 
 function durationLabel(pkg: SamplePackage, lang: Lang) {
+  if (pkg.stay) return packageStay(pkg, lang);
   return lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
 }
 
@@ -34,7 +36,7 @@ function shortIntro(text: string) {
 }
 
 function tagsOf(pkg: SamplePackage, lang: Lang) {
-  const zone = pkg.zone ? ZONES.find((item) => item.id === pkg.zone)?.[lang] : null;
+  const zone = pkg.place?.[lang] || (pkg.zone ? ZONES.find((item) => item.id === pkg.zone)?.[lang] : null);
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const groupNote = pkg[lang].notes?.find((note) => /grupp|group|person|people|persone/i.test(note));
   const tags = [
@@ -109,18 +111,19 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
           const copy = pkg[lang];
           const photo = photoOf(pkg);
           const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
+          const discover = pkg.slug === "longevity-in-sardinia" ? (it ? "Scopri" : "Discover") : (it ? "Esplora l'itinerario" : "Explore itinerary");
           return (
             <article className="pk-mobile-card xp-card" key={pkg.slug}>
               <a className="xp-card-open" href={href} aria-label={copy.title} />
               <div className="pk-mobile-photo xp-card-photo">
-                {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                {photo ? <img src={photo} alt={longevityAltForSrc(photo, it) || "Sardinia travel photo"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                 {photo && isStockPhoto(photo) ? <StockLabel /> : null}
               </div>
               <div className="xp-card-blur" aria-hidden="true" />
               <div className="xp-card-shade" aria-hidden="true" />
               <div className="xp-card-top">
                 <span className="xp-card-badge">{durationLabel(pkg, lang)}</span>
-                {pkg.priceFrom != null ? <span className="xp-card-badge">{priceLabel(pkg.priceFrom, lang)}</span> : null}
+                {pkg.fare ? <span className="xp-card-badge">{pkg.fare[lang]}</span> : pkg.priceFrom != null ? <span className="xp-card-badge">{priceLabel(pkg.priceFrom, lang)}</span> : null}
               </div>
               <div className="xp-card-body">
                 <h2>{copy.title}</h2>
@@ -131,7 +134,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
                   ))}
                 </div>
                 <div className="xp-card-cta">
-                  <CardExploreLink href={href}>{it ? "Esplora l'itinerario" : "Explore itinerary"}</CardExploreLink>
+                  <CardExploreLink href={href}>{discover}</CardExploreLink>
                   <PackageBasket slug={pkg.slug} title={copy.title} it={it} />
                 </div>
               </div>

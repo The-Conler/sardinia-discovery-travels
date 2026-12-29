@@ -246,9 +246,9 @@
 }
 .ht-search-btn.button-02 .inner,
 .ht-search-btn.button-02 .circle { height: calc(52 * var(--hu)); background: var(--ht-cream); color: #141210; }
-.ht-search-btn.button-02 .inner { gap: calc(8 * var(--hu)); padding-inline: calc(28 * var(--hu)); }
+.ht-search-btn.button-02 .inner { gap: calc(8 * var(--hu)); padding-inline: calc(52 * var(--hu)); }
 .ht-search-btn.button-02 .circle { width: calc(52 * var(--hu)); }
-.ht-search-btn.button-02:hover .inner { width: calc(100% - calc(56 * var(--hu))); }
+.ht-search-btn.button-02:hover .inner { width: max-content; margin-right: calc(56 * var(--hu)); padding-inline: calc(22 * var(--hu)); }
 .ht-search-btn.button-02:hover { background: transparent; transform: none; }
 .ht-search-btn.button-02:active { transform: scale(0.98); }
 .ht-fpill:focus-visible,
@@ -436,10 +436,10 @@
 .ht-card.xp-card .xp-card-explore,
 .ht-card.xp-card .xp-card-explore .inner,
 .ht-card.xp-card .xp-card-explore .circle { height: calc(48 * var(--hu)); font-size: calc(15 * var(--hu)); }
-.ht-card.xp-card .xp-card-explore .circle { width: calc(48 * var(--hu)); }
+.ht-card.xp-card .xp-card-explore .circle { top: calc(6 * var(--hu)); width: calc(36 * var(--hu)); height: calc(36 * var(--hu)); }
 @media (hover: hover) and (pointer: fine) {
   .ht-card.xp-card .xp-card-explore:hover .inner,
-  .ht-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(52 * var(--hu))); }
+  .ht-card.xp-card .xp-card-explore:focus-visible .inner { width: calc(100% - calc(40 * var(--hu))); padding-inline: calc(12 * var(--hu)); }
 }
 .ht-card.xp-card .xp-card-basket { width: calc(48 * var(--hu)); height: calc(48 * var(--hu)); }
 .ht-card.xp-card .xp-card-save { width: calc(36 * var(--hu)); height: calc(36 * var(--hu)); }
@@ -606,10 +606,10 @@
 .ht-form .button-02,
 .ht-form .button-02 .inner,
 .ht-form .button-02 .circle { height: calc(50 * var(--hu)); font-size: calc(16 * var(--hu)); }
-.ht-form .button-02 .inner { padding-inline: calc(36 * var(--hu)); }
+.ht-form .button-02 .inner { padding-inline: calc(50 * var(--hu)); }
 .ht-form .button-02 .circle { width: calc(50 * var(--hu)); }
 .ht-form .button-02 .circle span { font-size: calc(20 * var(--hu)); }
-.ht-form .button-02:hover .inner { width: calc(100% - 54 * var(--hu)); }
+.ht-form .button-02:hover .inner { width: max-content; margin-right: calc(54 * var(--hu)); padding-inline: calc(22 * var(--hu)); }
 .ht-form-foot { display: flex; align-items: center; justify-content: space-between; gap: calc(14 * var(--hu)); }
 .ht-form-note { margin: calc(-12 * var(--hu)) 0 0; font-size: calc(13.5 * var(--hu)); color: var(--ht-muted); }
 .ht-form-error { margin: 0; }

@@ -39,7 +39,7 @@
   .mo-copy {
     position: absolute;
     left: 18px;
-    right: 72px;
+    right: 18px;
     bottom: 46px;
     z-index: 1;
   }
@@ -647,7 +647,7 @@
   }
   .boatfleets-prev { left: 28px; }
   .boatfleets-next { right: 28px; }
-  .boatfleets-progress { display: none; }
+  .boatfleets-progress { display: block; width: calc(100% - 40px); margin: 22px auto 0; }
   .boatfleets-dots {
     display: flex;
     justify-content: center;
