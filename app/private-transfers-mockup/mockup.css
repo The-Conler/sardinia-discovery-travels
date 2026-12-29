@@ -1,0 +1,228 @@
+/* Local mockup only. Matches the Hotels and Off road page system.
+   The published /private-transfers page does not load this file. */
+
+.pt-mock {
+  background: #121313;
+  color: #f8f4ee;
+}
+
+.pt-mock .ht-kicker {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.pt-mock .ht-stay-hero h1 {
+  max-width: none;
+  white-space: nowrap;
+}
+
+.pt-mock-facts {
+  padding-top: 56px;
+  padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .pt-mock-facts { padding-top: calc(56 * var(--pu)); }
+}
+
+.pt-mock-fact-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.pt-mock .ht-step,
+.pt-mock-fact-grid .ht-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-items: center;
+  min-height: 0;
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: #1c1a19;
+}
+
+.pt-mock .ht-step-top,
+.pt-mock-fact-grid .ht-step-top {
+  grid-row: 1 / span 2;
+  padding: 0;
+}
+
+.pt-mock .ht-step-title,
+.pt-mock-fact-grid .ht-step-title { margin: 0; }
+
+.pt-mock-fact-grid .ht-step-title {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.pt-mock .ht-step-text,
+.pt-mock-fact-grid .ht-step-text { margin: 4px 0 0; }
+
+.pt-mock .pt-plan,
+.pt-mock .pt-faq,
+.pt-mock-custom {
+  padding: calc(110 * var(--hu, 1px)) var(--ht-gutter) 0;
+}
+
+.pt-mock .pt-plan .ht-head,
+.pt-mock .pt-faq .ht-head {
+  margin-bottom: calc(40 * var(--hu, 1px));
+}
+
+.pt-mock .pt-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pt-mock .pt-faq-item,
+.pt-mock .pt-faq-item + .pt-faq-item {
+  border-top: 0;
+  border-radius: 16px;
+  background: #1c1a19;
+}
+
+.pt-mock .pt-custom-copy h2 {
+  margin: 0;
+  font-family: Geist, Arial, Helvetica, sans-serif;
+  font-size: var(--ht-title);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #f8f4ee;
+}
+
+.pt-mock-custom { padding-bottom: calc(72 * var(--hu, 1px)); }
+
+.pt-mock .pt-custom-banner {
+  border-radius: 20px;
+}
+
+@media (min-width: 768px) {
+  .pt-mock .ht-stay-hero h1 { font-size: calc(52 * var(--pu)); }
+}
+
+@media (min-width: 1024px) {
+  .pt-mock .ht-kicker { font-size: calc(11 * var(--hu)); }
+
+  .pt-mock .ht-step,
+  .pt-mock-fact-grid .ht-step {
+    column-gap: calc(16 * var(--pu));
+    padding: calc(20 * var(--pu)) calc(22 * var(--pu));
+    border-radius: calc(20 * var(--pu));
+  }
+
+  .pt-mock-fact-grid .ht-step-title { font-size: calc(15 * var(--pu)); }
+
+  .pt-mock .pt-plan,
+  .pt-mock .pt-faq,
+  .pt-mock-custom {
+    padding-left: var(--ht-gutter);
+    padding-right: var(--ht-gutter);
+  }
+}
+
+@media (max-width: 1023.98px) {
+  .pt-mock-fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .pt-mock .ht-stay-hero h1 {
+    white-space: normal;
+    font-size: 36px;
+  }
+
+  .pt-mock .ht-section,
+  .pt-mock .pt-plan,
+  .pt-mock .pt-faq,
+  .pt-mock-custom {
+    padding-left: 16px;
+    padding-right: 72px;
+  }
+
+  .pt-mock .ht-section { padding-top: 72px; }
+
+  .pt-mock .pt-plan,
+  .pt-mock .pt-faq,
+  .pt-mock-custom {
+    padding-top: 72px;
+    padding-bottom: 0;
+  }
+
+  .pt-mock-custom { padding-bottom: 48px; }
+
+  .pt-mock-fact-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .pt-mock .ht-stay-how .ht-steps { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Booking cards use the stacked icon style, not the horizontal icon box. */
+.pt-mock .ht-stay-how .ht-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 28px;
+  border: 0;
+  border-radius: 22px;
+  background: #1f2121;
+}
+
+.pt-mock .ht-stay-how .ht-step-top {
+  grid-row: auto;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.pt-mock .ht-stay-how .ht-step-badge {
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: #11b6bb;
+}
+
+.pt-mock .ht-stay-how .ht-step-badge .ht-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.pt-mock .ht-stay-how .ht-step-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pt-mock .ht-stay-how .ht-step-text {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #b9b1a7;
+}
+
+@media (min-width: 1024px) {
+  .pt-mock .ht-stay-how .ht-steps { align-items: stretch; }
+
+  .pt-mock .ht-stay-how .ht-step {
+    padding: calc(28 * var(--pu));
+    border-radius: calc(22 * var(--pu));
+  }
+
+  .pt-mock .ht-stay-how .ht-step-top { margin-bottom: calc(18 * var(--pu)); }
+
+  .pt-mock .ht-stay-how .ht-step-badge .ht-icon {
+    width: calc(28 * var(--pu)) !important;
+    height: calc(28 * var(--pu)) !important;
+  }
+
+  .pt-mock .ht-stay-how .ht-step-title { font-size: calc(26 * var(--pu)); }
+  .pt-mock .ht-stay-how .ht-step-text {
+    margin-top: calc(10 * var(--pu));
+    font-size: calc(16 * var(--pu));
+  }
+}

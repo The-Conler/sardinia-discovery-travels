@@ -82,7 +82,7 @@ function TransferBasketButton() {
   );
 }
 
-export function TransferBooking() {
+export function TransferBooking({ mockupHeader = false }: { mockupHeader?: boolean }) {
   const lang = useSiteLang();
   const t = TRANSFER_COPY[lang];
   const [mode, setMode] = useState<TransferMode>("single");
@@ -283,13 +283,23 @@ export function TransferBooking() {
 
   return (
     <section className="pt-plan" id="booking" aria-labelledby="pt-plan-title">
-      <div className="pt-plan-head">
-        <p className="pt-kicker">{t.planEyebrow}</p>
-        <h2 id="pt-plan-title">
-          {t.planTitleBefore} <em>{t.planTitleAccent}</em>
-          {t.planTitleAfter}
-        </h2>
-      </div>
+      {mockupHeader ? (
+        <div className="ht-head">
+          <div>
+            <p className="ht-kicker">{t.planEyebrow}</p>
+            <h2 id="pt-plan-title" className="ht-title">{t.planEyebrow}</h2>
+          </div>
+          <p className="ht-lead">{lang === "it" ? "Scegli partenza, destinazione e data, poi richiedi un preventivo fisso." : "Choose pickup, destination and date, then request a fixed quote."}</p>
+        </div>
+      ) : (
+        <div className="pt-plan-head">
+          <p className="pt-kicker">{t.planEyebrow}</p>
+          <h2 id="pt-plan-title">
+            {t.planTitleBefore} <em>{t.planTitleAccent}</em>
+            {t.planTitleAfter}
+          </h2>
+        </div>
+      )}
 
       <div className="pt-planner">
         <div className="pt-planner-form">
