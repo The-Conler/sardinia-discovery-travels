@@ -157,3 +157,72 @@
 
   .pt-mock .ht-stay-how .ht-steps { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Booking cards use the stacked icon style, not the horizontal icon box. */
+.pt-mock .ht-stay-how .ht-step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 28px;
+  border: 0;
+  border-radius: 22px;
+  background: #1f2121;
+}
+
+.pt-mock .ht-stay-how .ht-step-top {
+  grid-row: auto;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.pt-mock .ht-stay-how .ht-step-badge {
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
+  color: #11b6bb;
+}
+
+.pt-mock .ht-stay-how .ht-step-badge .ht-icon {
+  width: 28px !important;
+  height: 28px !important;
+}
+
+.pt-mock .ht-stay-how .ht-step-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.pt-mock .ht-stay-how .ht-step-text {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #b9b1a7;
+}
+
+@media (min-width: 1024px) {
+  .pt-mock .ht-stay-how .ht-steps { align-items: stretch; }
+
+  .pt-mock .ht-stay-how .ht-step {
+    padding: calc(28 * var(--pu));
+    border-radius: calc(22 * var(--pu));
+  }
+
+  .pt-mock .ht-stay-how .ht-step-top { margin-bottom: calc(18 * var(--pu)); }
+
+  .pt-mock .ht-stay-how .ht-step-badge .ht-icon {
+    width: calc(28 * var(--pu)) !important;
+    height: calc(28 * var(--pu)) !important;
+  }
+
+  .pt-mock .ht-stay-how .ht-step-title { font-size: calc(26 * var(--pu)); }
+  .pt-mock .ht-stay-how .ht-step-text {
+    margin-top: calc(10 * var(--pu));
+    font-size: calc(16 * var(--pu));
+  }
+}
