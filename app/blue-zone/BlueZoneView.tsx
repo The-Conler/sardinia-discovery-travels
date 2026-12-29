@@ -3,12 +3,18 @@
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
 import { Catalogue } from "../styled-experiences/Catalogue";
+import { BlueZoneGrid } from "./BlueZoneGrid";
 import { BLUE_ZONE_EXPERIENCES } from "./experiences";
 
 /** Swap these files in public/images/blue-zone/stock/. See CREDITS.txt there. */
 const PHOTOS = {
   hero: "/images/blue-zone/stock/territory.webp",
   territory: "/images/blue-zone/stock/territory.webp",
+  food: "/images/blue-zone/stock/close.webp",
+  movement: "/images/blue-zone/stock/movement.webp",
+  community: "/images/stock/experiences/ardia.webp",
+  pace: "/images/stock/experiences/barbagia.webp",
+  longevity: "/images/blue-zone/stock/longevity.webp",
   close: "/images/blue-zone/stock/close.webp",
 };
 
@@ -23,11 +29,15 @@ const COPY = {
     lifeTitle: "A way of life.",
     life: "Simple, authentic habits that contribute to a longer and healthier life.",
     habits: [
-      { id: "food", icon: "fork" as const, label: "Food", line: "Local, seasonal and genuine food." },
-      { id: "move", icon: "walk" as const, label: "Movement", line: "Daily activity in harmony with nature." },
-      { id: "people", icon: "people" as const, label: "Community", line: "Strong bonds, shared traditions." },
-      { id: "pace", icon: "leaf" as const, label: "A slower pace", line: "More time for what really matters." },
+      { id: "food", label: "Food", line: "Local, seasonal and genuine food." },
+      { id: "move", label: "Movement", line: "Daily activity in harmony with nature." },
+      { id: "people", label: "Community", line: "Strong bonds, shared traditions." },
+      { id: "pace", label: "A slower pace", line: "More time for what really matters." },
     ],
+    villages: "The villages",
+    villagesText: "Nuoro, Ogliastra and Barbagia, where the mountain towns still set the pace of daily life.",
+    longevityCard: "Longevity",
+    longevityText: "A longer, healthier life shaped by this place and its habits.",
     territory: "The territory",
     zone: "The Sardinian Blue Zone.",
     zoneText: "A unique area between Nuoro, Ogliastra and Barbagia, where nature, isolation and age-old traditions have created exceptional conditions for longevity.",
@@ -47,11 +57,15 @@ const COPY = {
     lifeTitle: "Uno stile di vita.",
     life: "Abitudini semplici e autentiche, che contribuiscono a una vita più lunga e più sana.",
     habits: [
-      { id: "food", icon: "fork" as const, label: "Cibo", line: "Cibo locale, di stagione e genuino." },
-      { id: "move", icon: "walk" as const, label: "Movimento", line: "Attività quotidiana in armonia con la natura." },
-      { id: "people", icon: "people" as const, label: "Comunità", line: "Legami forti, tradizioni condivise." },
-      { id: "pace", icon: "leaf" as const, label: "Un ritmo più lento", line: "Più tempo per ciò che conta davvero." },
+      { id: "food", label: "Cibo", line: "Cibo locale, di stagione e genuino." },
+      { id: "move", label: "Movimento", line: "Attività quotidiana in armonia con la natura." },
+      { id: "people", label: "Comunità", line: "Legami forti, tradizioni condivise." },
+      { id: "pace", label: "Un ritmo più lento", line: "Più tempo per ciò che conta davvero." },
     ],
+    villages: "I paesi",
+    villagesText: "Nuoro, l'Ogliastra e la Barbagia, dove i paesi di montagna segnano ancora il ritmo della vita.",
+    longevityCard: "Longevità",
+    longevityText: "Una vita più lunga e più sana, legata a questo luogo e alle sue abitudini.",
     territory: "Il territorio",
     zone: "La Blue Zone sarda.",
     zoneText: "Un'area unica tra Nuoro, l'Ogliastra e la Barbagia, dove la natura, l'isolamento e tradizioni secolari hanno creato condizioni eccezionali per la longevità.",
@@ -62,41 +76,6 @@ const COPY = {
     plan: "Pianifica il viaggio",
   },
 } as const;
-
-function Icon({ name }: { name: "fork" | "walk" | "people" | "leaf" }) {
-  const common = { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true as const };
-  if (name === "fork") {
-    return (
-      <svg {...common}>
-        <path d="M8 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3" />
-        <path d="M10 12v9M16 3c1.2 2.2 1.6 4.2 1.2 6.2-.4 2-1.6 3.2-3.2 3.6" />
-      </svg>
-    );
-  }
-  if (name === "walk") {
-    return (
-      <svg {...common}>
-        <circle cx="14" cy="5" r="1.4" />
-        <path d="M8 21l2.2-6.2L13 17l2 4M11 10.5 9.2 14M13.2 9.2 16 12l2.2 1.2" />
-      </svg>
-    );
-  }
-  if (name === "people") {
-    return (
-      <svg {...common}>
-        <circle cx="9" cy="8" r="2" />
-        <circle cx="16" cy="9" r="1.6" />
-        <path d="M4.5 19c.6-2.6 2.4-4 4.5-4s3.9 1.4 4.5 4M14 15.2c1.2-.6 2.4-.7 3.6-.2 1.4.6 2.2 1.8 2.6 4" />
-      </svg>
-    );
-  }
-  return (
-    <svg {...common}>
-      <path d="M5 19C8 8 14 5 20 4c0 8-3 14-11 15-1.2.1-2.4 0-4 0 0-1.2.2-2.4 0-4Z" />
-      <path d="M9 15c2-2 4-3.5 7-5" />
-    </svg>
-  );
-}
 
 function PillLink({ href, label }: { href: string; label: string }) {
   return (
@@ -127,42 +106,25 @@ export function BlueZoneView() {
         </div>
       </section>
 
-      <div className="bz-combo">
-        <div className="sp-card">
-          <figure className="sp-photo">
-            <img src={PHOTOS.territory} alt="" />
-          </figure>
-          <section className="bz-place" id="bz-place" aria-labelledby="bz-zone-title">
-            <div className="bz-place-copy">
-              <p className="bz-kicker">{t.territory}</p>
-              <h2 id="bz-zone-title">{t.zone}</h2>
-              <p>{t.zoneText}</p>
-              <PillLink href="/about-sardinia" label={t.about} />
-            </div>
-          </section>
+      <section className="bz-life-section" id="bz-place" aria-labelledby="bz-zone-title">
+        <div className="bz-life-intro">
+          <p className="bz-kicker">{t.territory}</p>
+          <h2 id="bz-zone-title">{t.zone}</h2>
+          <p>{t.zoneText}</p>
+          <p className="bz-life-lead">{t.lifeTitle} {t.life}</p>
+          <PillLink href="/about-sardinia" label={t.about} />
         </div>
-
-        <div className="sp-card sp-card--life">
-          <section className="bz-life" aria-labelledby="bz-life-title">
-            <div className="bz-life-intro">
-              <h2 id="bz-life-title">{t.lifeTitle}</h2>
-              <p>{t.life}</p>
-            </div>
-            <ul className="bz-life-habits">
-              {t.habits.map((habit) => (
-                <li key={habit.id}>
-                  <span className="bz-life-icon" aria-hidden="true"><Icon name={habit.icon} /></span>
-                  <strong>{habit.label}</strong>
-                  <span>{habit.line}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <figure className="sp-photo">
-            <img src={PHOTOS.close} alt="" />
-          </figure>
-        </div>
-      </div>
+        <BlueZoneGrid
+          cards={[
+            { id: "villages", title: t.villages, text: t.villagesText, image: PHOTOS.territory, href: "/about-sardinia" },
+            { id: "food", title: t.habits[0].label, text: t.habits[0].line, image: PHOTOS.food },
+            { id: "move", title: t.habits[1].label, text: t.habits[1].line, image: PHOTOS.movement },
+            { id: "people", title: t.habits[2].label, text: t.habits[2].line, image: PHOTOS.community },
+            { id: "pace", title: t.habits[3].label, text: t.habits[3].line, image: PHOTOS.pace },
+            { id: "longevity", title: t.longevityCard, text: t.longevityText, image: PHOTOS.longevity },
+          ]}
+        />
+      </section>
 
       <section className="bz-experiences" id="bz-experiences" aria-labelledby="bz-experiences-title">
         <h2 id="bz-experiences-title">{t.experiencesTitle}</h2>
