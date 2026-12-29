@@ -1665,13 +1665,9 @@
     line-height: 1.15;
   }
   .ab-plan-copy span {
-    display: -webkit-box;
-    overflow: hidden;
     color: rgba(248, 244, 238, 0.86);
     font-size: calc(14 * var(--pu));
     line-height: 1.4;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
   }
   .ab-plan-go {
     position: absolute;
@@ -1776,7 +1772,7 @@
 
 @media (min-width: 1280px) {
   .ab-plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ab-plan-card { min-height: calc(440 * var(--pu)); }
+  .ab-plan-card { min-height: calc(500 * var(--pu)); }
 }
 
 @media (max-width: 767px) {
