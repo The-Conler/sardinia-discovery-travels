@@ -1488,10 +1488,17 @@
 /* Desktop and laptop About layout. Mobile rules below stay authoritative at 767px and under. */
 .ab-open-badge--desk,
 .ab-profile,
+.ab-open-pills--desk,
 .ab-plan-grid { display: none; }
 
 @media (min-width: 768px) {
-  .ab-page { --pu: calc(1px / var(--site-zoom, 1)); }
+  .ab-page {
+    --pu: calc(1px / var(--site-zoom, 1));
+    background: #161412;
+  }
+  .ab-section,
+  .ab-section--stories,
+  .ab-work { background: #161412; }
   .ab-open {
     --ab-hero-h: min(calc(68 * var(--svh)), calc(640 * var(--pu)));
   }
@@ -1535,30 +1542,46 @@
   }
   .ab-open-portrait { display: none; }
   .ab-open-story {
-    grid-template-columns: minmax(0, 1.05fr) minmax(calc(320 * var(--pu)), 0.95fr);
-    align-items: stretch;
-    gap: calc(36 * var(--pu)) calc(48 * var(--pu));
-    padding: calc(48 * var(--pu)) var(--ab-gutter) calc(40 * var(--pu));
+    grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+    align-items: center;
+    gap: calc(36 * var(--pu)) calc(56 * var(--pu));
+    padding: calc(52 * var(--pu)) var(--ab-gutter) calc(44 * var(--pu));
   }
   .ab-open-copycol { min-width: 0; }
-  .ab-open-col + .ab-open-col { margin-top: calc(32 * var(--pu)); }
+  .ab-open-col--local { display: none; }
   .ab-open-col h2 {
     max-width: none;
     margin-bottom: calc(12 * var(--pu));
     font-size: calc(32 * var(--pu));
   }
   .ab-open-col p:not(.ab-open-mark) {
-    max-width: 46ch;
+    max-width: 42ch;
     font-size: calc(16 * var(--pu));
   }
-  .ab-open-col--local .ab-open-pills { display: none; }
+  .ab-open-pills--desk {
+    display: flex;
+    gap: calc(10 * var(--pu));
+    max-width: calc(420 * var(--pu));
+    margin-top: calc(22 * var(--pu));
+  }
+  .ab-open-pills--desk li {
+    padding: calc(7 * var(--pu)) calc(13 * var(--pu));
+    border: 1px solid rgba(17, 182, 187, 0.72);
+    border-radius: 999px;
+    background: rgba(17, 182, 187, 0.08);
+    box-shadow: 0 0 calc(14 * var(--pu)) rgba(17, 182, 187, 0.25);
+    color: #fff;
+    font-size: calc(13 * var(--pu));
+    line-height: 1.2;
+    white-space: nowrap;
+  }
   .ab-profile {
     display: grid;
-    grid-template-columns: minmax(calc(160 * var(--pu)), 0.86fr) minmax(0, 1.14fr);
+    grid-template-columns: minmax(0, 0.35fr) minmax(0, 0.65fr);
     gap: calc(22 * var(--pu));
     align-items: center;
-    align-self: stretch;
-    padding: calc(18 * var(--pu));
+    min-width: 0;
+    padding: calc(16 * var(--pu));
     border: 1px solid rgba(248, 244, 238, 0.1);
     border-radius: calc(20 * var(--pu));
     background: #1c1a19;
@@ -1566,36 +1589,53 @@
   .ab-profile img {
     display: block;
     width: 100%;
+    max-width: calc(236 * var(--pu));
     height: auto;
     border-radius: calc(14 * var(--pu));
   }
-  .ab-profile .ab-open-pills {
-    margin: 0;
-    gap: calc(10 * var(--pu));
+  .ab-profile-copy { min-width: 0; }
+  .ab-profile-copy .ab-open-mark {
+    display: block;
+    margin: 0 0 calc(8 * var(--pu));
+    color: #11b6bb;
+    font-size: calc(12 * var(--pu));
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .ab-profile .ab-open-pills li {
-    padding: calc(8 * var(--pu)) calc(14 * var(--pu));
-    background: transparent;
-    border-color: rgba(248, 244, 238, 0.28);
-    font-size: calc(14 * var(--pu));
+  .ab-profile-copy h2 {
+    margin: 0 0 calc(12 * var(--pu));
+    color: #f8f4ee;
+    font-size: calc(32 * var(--pu));
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+  .ab-profile-copy p:not(.ab-open-mark) {
+    margin: 0;
+    max-width: 46ch;
+    color: rgba(248, 244, 238, 0.74);
+    font-size: calc(16 * var(--pu));
+    line-height: 1.55;
   }
 
   .ab-section--stories {
-    padding-top: calc(28 * var(--pu));
-    padding-bottom: calc(28 * var(--pu));
+    padding-top: calc(16 * var(--pu));
+    padding-bottom: calc(24 * var(--pu));
   }
   .ab-stories-head {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: flex-end;
-    gap: calc(24 * var(--pu));
-    padding: 0 var(--ab-gutter) calc(22 * var(--pu));
+    gap: calc(20 * var(--pu));
+    padding: 0 var(--ab-gutter) calc(16 * var(--pu));
   }
   .ab-stories-intro { display: contents; }
   .ab-stories .ab-kicker,
   .ab-stories .ab-title,
   .ab-stories .ab-lead { grid-column: 1; }
   .ab-stories .ab-kicker {
+    margin: 0 0 calc(8 * var(--pu));
     color: #11b6bb;
     font-size: calc(12 * var(--pu));
     letter-spacing: 0.08em;
@@ -1603,9 +1643,11 @@
   }
   .ab-stories .ab-title {
     max-width: none;
+    margin: 0;
     font-size: calc(44 * var(--pu));
   }
   .ab-stories .ab-lead {
+    margin: calc(8 * var(--pu)) 0 0;
     max-width: 52ch;
     font-size: calc(16 * var(--pu));
   }
@@ -1623,18 +1665,21 @@
   .ab-plan-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: calc(16 * var(--pu));
+    gap: calc(20 * var(--pu));
     padding: 0 var(--ab-gutter);
   }
   .ab-plan-card {
     position: relative;
     display: block;
-    min-height: calc(420 * var(--pu));
+    aspect-ratio: 3 / 2;
+    min-height: 0;
     overflow: hidden;
+    border: 1px solid transparent;
     border-radius: calc(20 * var(--pu));
     color: inherit;
     text-decoration: none;
     background: #1a1c1c;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
   .ab-plan-card img {
     position: absolute;
@@ -1642,7 +1687,17 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.45s ease;
+  }
+  .ab-plan-card[data-plan="Sea lovers"] img { object-position: 50% 48%; }
+  .ab-plan-card[data-plan="Inland explorers"] img { object-position: 62% 46%; }
+  .ab-plan-card[data-plan="Food lovers"] img { object-position: 50% 62%; }
+  .ab-plan-card[data-plan="Outdoor adventure"] img { object-position: 50% 58%; }
+  .ab-plan-card[data-plan="Family holidays"] img { object-position: 50% 42%; }
+  .ab-plan-card[data-plan="Culture and traditions"] img {
+    top: 0;
+    height: 124%;
+    object-position: 70% 0%;
   }
   .ab-plan-shade {
     position: absolute;
@@ -1652,7 +1707,7 @@
   .ab-plan-copy {
     position: absolute;
     left: calc(18 * var(--pu));
-    right: calc(64 * var(--pu));
+    right: calc(68 * var(--pu));
     bottom: calc(18 * var(--pu));
     display: flex;
     flex-direction: column;
@@ -1681,17 +1736,24 @@
     border-radius: 50%;
     background: rgba(18, 19, 19, 0.42);
     color: #fff;
+    transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
   }
   .ab-plan-go .ui-glyph { width: calc(16 * var(--pu)); height: calc(16 * var(--pu)); }
-  .ab-plan-card .stock-label { z-index: 2; }
+  .ab-plan-card .stock-label { z-index: 2; top: calc(14 * var(--pu)); left: calc(14 * var(--pu)); right: auto; }
   .ab-plan-card:focus-visible { outline: 2px solid #f8f4ee; outline-offset: 3px; }
   @media (hover: hover) {
-    .ab-plan-card:hover img { transform: scale(1.05); }
+    .ab-plan-card:hover,
+    .ab-plan-card:focus-visible {
+      border-color: rgba(17, 182, 187, 0.72);
+      box-shadow: 0 0 calc(14 * var(--pu)) rgba(17, 182, 187, 0.25);
+    }
+    .ab-plan-card:hover img { transform: scale(1.04); }
     .ab-plan-card:hover .ab-plan-go,
     .ab-plan-card:focus-visible .ab-plan-go {
-      background: #fff;
-      border-color: #fff;
-      color: #111;
+      background: rgba(17, 182, 187, 0.28);
+      border-color: #11b6bb;
+      box-shadow: 0 0 calc(14 * var(--pu)) rgba(17, 182, 187, 0.25);
+      color: #fff;
     }
   }
 
@@ -1771,8 +1833,7 @@
 }
 
 @media (min-width: 1280px) {
-  .ab-plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .ab-plan-card { min-height: calc(500 * var(--pu)); }
+  .ab-plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (max-width: 767px) {
@@ -1807,6 +1868,7 @@
   .ab-open-mark { display: none; }
   .ab-open-badge--desk,
   .ab-profile,
+  .ab-open-pills--desk,
   .ab-plan-grid { display: none; }
   .ab-open-badge {
     display: inline-flex;
