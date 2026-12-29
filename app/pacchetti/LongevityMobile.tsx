@@ -4,18 +4,14 @@ import { useState } from "react";
 import { openBasketDrawer, toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { LongevityGallery } from "./LongevityGallery";
-import { LONGEVITY_HERO, longevitySrc } from "./longevityPhotos";
-import { packageDays } from "./packages";
+import { packageDays, THEMES } from "./packages";
 import type { SamplePackage } from "./packages";
+import { packageDayHeading, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
 import "./longevity-mobile.css";
 
 function optionParts(name: string) {
   const [duration, ...rest] = name.split(":");
   return { duration: duration.trim(), subtitle: rest.join(":").trim() };
-}
-
-function dayHeading(title: string) {
-  return title.replace(/^(Day|Giorno)\s+\d+:\s*/i, "");
 }
 
 export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
@@ -32,6 +28,13 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(2);
   const days = packageDays(pkg, lang, optionId);
+  const gallery = packageGallery(pkg, lang);
+  const hero = gallery[0];
+  const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? (it ? "Natura" : "Nature");
+  const duration = packageDuration(pkg, lang, optionId);
+  const place = packagePlace(pkg, lang);
+  const priceLine = packagePriceLine(pkg, lang);
+  const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const intro = copy.intro;
   const long = intro.length > 150;
   const shown = !long || more ? intro : `${intro.slice(0, 148).trim()}…`;
@@ -46,8 +49,8 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   const bar = (
     <div className="lg-m-bar">
       <span>
-        <b>{it ? "Su misura" : "Tailor-made"}</b>
-        <small>{it ? "Su richiesta" : "On request"}</small>
+        <b>{priceLine}</b>
+        <small>{dates[0] || duration}</small>
       </span>
       <a href={requestHref}>{it ? "Richiedi" : "Request"}</a>
       <button type="button" className="lg-m-bar-bag" aria-label={it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
@@ -60,23 +63,23 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="lg-m">
       <section className="lg-m-hero">
-        <img src={longevitySrc(LONGEVITY_HERO.filename)} alt={it ? LONGEVITY_HERO.alt_it : LONGEVITY_HERO.alt_en} width={LONGEVITY_HERO.width} height={LONGEVITY_HERO.height} />
+        {hero ? <img src={hero.src} alt={hero.alt} /> : null}
         <div className="lg-m-hero-fade" aria-hidden="true" />
         <a className="lg-m-back" href={it ? "/pacchetti" : "/packages"}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
           {it ? "Indietro" : "Back"}
         </a>
         <div className="lg-m-hero-copy">
-          <p className="lg-m-pill">{it ? "Natura" : "Nature"}</p>
+          <p className="lg-m-pill">{theme}</p>
           <h1>{copy.title}</h1>
           <p className="lg-m-meta">
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
-              {it ? "4, 5 o 7 giorni" : "4, 5 or 7 days"}
+              {dates[0] ? `${duration} · ${dates[0]}` : duration}
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z" /><circle cx="12" cy="10.6" r="2.1" /></svg>
-              {it ? "Sardegna interna" : "Inland Sardinia"}
+              {place}
             </span>
           </p>
           {copy.themes ? <p className="lg-m-tags">{copy.themes.replaceAll(" · ", " · ")}</p> : null}
@@ -94,22 +97,23 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
           <span className="lg-m-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
           </span>
-          <span><small>{it ? "Durata" : "Duration"}</small><strong>{it ? "4, 5 o 7 giorni" : "4, 5 or 7 days"}</strong></span>
+          <span><small>{it ? "Durata" : "Duration"}</small><strong>{duration}</strong></span>
         </div>
         <div>
           <span className="lg-m-ico" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.2" /></svg>
           </span>
-          <span><small>{it ? "Prezzo" : "Price"}</small><strong>{it ? "Richiedi preventivo su misura" : "Request tailored quote"}</strong></span>
+          <span><small>{it ? "Prezzo" : "Price"}</small><strong>{priceLine}</strong></span>
         </div>
       </section>
 
       {copy.quote ? <blockquote className="lg-m-quote">{it ? `«${copy.quote}»` : `“${copy.quote}”`}</blockquote> : null}
 
+      {pkg.options?.length ? (
       <section className="lg-m-choose" aria-label={it ? "Scegli il tuo itinerario" : "Choose your itinerary"}>
         <h2>{it ? "Scegli il tuo itinerario" : "Choose your itinerary"}</h2>
         <div role="radiogroup" aria-label={it ? "Durata del viaggio" : "Trip length"}>
-          {pkg.options?.map((option) => {
+          {pkg.options.map((option) => {
             const parts = optionParts(option.name[lang]);
             const on = option.id === optionId;
             return (
@@ -124,6 +128,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
           })}
         </div>
       </section>
+      ) : null}
 
       <section className="lg-m-itin" aria-label={it ? "Itinerario" : "Itinerary"}>
         <h2>{it ? "Itinerario" : "Itinerary"}</h2>
@@ -142,7 +147,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
                   })}>
                     <span>
                       <small>{`${it ? "GIORNO" : "DAY"} ${index + 1}`}</small>
-                      <strong>{dayHeading(day.title)}</strong>
+                      <strong>{packageDayHeading(pkg, day.title, lang)}</strong>
                     </span>
                     <i aria-hidden="true" />
                   </button>
@@ -154,7 +159,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
         </ol>
       </section>
 
-      <LongevityGallery it={it} headingId="lg-gallery-title-mobile" />
+      <LongevityGallery it={it} headingId="lg-gallery-title-mobile" photos={gallery} />
 
       <section className="lg-m-included">
         <h2>{it ? "Incluso" : "Included"}</h2>
@@ -182,12 +187,14 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
       <section className="lg-m-form" id="lg-m-request">
         <p className="lg-m-kicker">{it ? "RICHIEDI QUESTO VIAGGIO" : "REQUEST THIS TRIP"}</p>
         <h2>{it ? "Richiedi questo viaggio" : "Request this trip"}</h2>
+        {pkg.options?.length ? (
         <label>
           {it ? "Durata preferita" : "Preferred duration"}
           <select value={optionId} onChange={(event) => { setOptionId(event.target.value); setOpenDays(new Set()); }}>
-            {pkg.options?.map((option) => <option key={option.id} value={option.id}>{optionParts(option.name[lang]).duration}</option>)}
+            {pkg.options.map((option) => <option key={option.id} value={option.id}>{optionParts(option.name[lang]).duration}</option>)}
           </select>
         </label>
+        ) : null}
         <label>
           {it ? "Data" : "Date"}
           <input type="date" value={date} onChange={(event) => setDate(event.target.value)} />

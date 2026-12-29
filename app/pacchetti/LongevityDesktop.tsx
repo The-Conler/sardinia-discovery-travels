@@ -8,35 +8,21 @@ import { useSiteLang } from "../siteLang";
 import { PK } from "./copy";
 import { THEMES, packageDays } from "./packages";
 import type { SamplePackage } from "./packages";
-import {
-  LONGEVITY_CARD,
-  LONGEVITY_HERO,
-  LONGEVITY_PHOTOS,
-  longevityDayPhoto,
-  longevityPhoto,
-  longevitySrc,
-  type LongevityPhoto,
-} from "./longevityPhotos";
+import { longevityDayPhoto, longevitySrc } from "./longevityPhotos";
+import { packageDayHeading, packageDayPhoto, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
 import "../experience-detail/experience-detail.css";
 import "./longevity-gallery.css";
 import "./longevity-desktop.css";
 
 const FAV_KEY = "sdt-experience-favourites";
 
-const MOSAIC_FILES = [
-  LONGEVITY_HERO.filename,
-  LONGEVITY_CARD.filename,
-  "sardinia-blue-zone-folk-costume-wine-bread-welcome.webp",
-  "sardinian-woman-tending-wood-fired-brick-bread-oven.webp",
-];
-
 function optionParts(name: string) {
   const [duration, ...rest] = name.split(":");
   return { duration: duration.trim(), subtitle: rest.join(":").trim() };
 }
 
-function dayHeading(title: string) {
-  return title.replace(/^(Day|Giorno)\s+\d+:\s*/i, "");
+function mosaicFor(pkg: SamplePackage, lang: "it" | "en") {
+  return packageGallery(pkg, lang).slice(0, 4);
 }
 
 function readFavs(): string[] {
@@ -46,19 +32,6 @@ function readFavs(): string[] {
   } catch {
     return [];
   }
-}
-
-function mosaicPhotos() {
-  const picked = MOSAIC_FILES.map((file) => longevityPhoto(file)).filter((photo): photo is LongevityPhoto => !!photo);
-  const seen = new Set(picked.map((photo) => photo.filename));
-  for (const photo of LONGEVITY_PHOTOS) {
-    if (picked.length >= 4) break;
-    if (!seen.has(photo.filename)) {
-      picked.push(photo);
-      seen.add(photo.filename);
-    }
-  }
-  return picked.slice(0, 4);
 }
 
 function AboutIcon({ name }: { name: "leaf" | "users" | "people" | "utensils" }) {
@@ -88,10 +61,17 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
   const [copied, setCopied] = useState(false);
   const [light, setLight] = useState<number | null>(null);
   const days = packageDays(pkg, lang, optionId);
-  const mosaic = mosaicPhotos();
-  const extra = Math.max(0, LONGEVITY_PHOTOS.length - mosaic.length);
-  const requestHref = `/plan-your-trip?package=${pkg.slug}&lang=${lang}${date ? `&when=${encodeURIComponent(date)}` : ""}&people=${guests}`;
-  const about = [
+  const gallery = packageGallery(pkg, lang);
+  const mosaic = mosaicFor(pkg, lang);
+  const extra = Math.max(0, gallery.length - mosaic.length);
+  const duration = packageDuration(pkg, lang, optionId);
+  const place = packagePlace(pkg, lang);
+  const priceLine = packagePriceLine(pkg, lang);
+  const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
+  const requestHref = `/plan-your-trip?package=${pkg.slug}&lang=${lang}${date ? `&when=${encodeURIComponent(date)}` : dates[0] ? `&when=${encodeURIComponent(dates[0])}` : ""}&people=${guests}`;
+  const aboutSource = (copy.highlights?.length ? copy.highlights : copy.notes ?? []).slice(0, 4);
+  const aboutIcons = ["leaf", "users", "people", "utensils"] as const;
+  const about = pkg.slug === "longevity-in-sardinia" ? [
     {
       icon: "leaf" as const,
       label: it ? "Natura" : "Nature",
@@ -112,7 +92,11 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
       label: it ? "Gastronomia" : "Gastronomy",
       text: copy.highlights?.find((item) => /gastronom|panific/i.test(item)) ?? (it ? "Laboratori gastronomici e di panificazione" : "Gastronomic and bread-making workshops"),
     },
-  ];
+  ] : aboutSource.map((text, index) => ({
+    icon: aboutIcons[index] ?? "leaf",
+    label: index === 0 ? theme : (it ? "Il viaggio" : "The trip"),
+    text,
+  }));
 
   useEffect(() => {
     setSaved(readFavs().includes(basketId));
@@ -122,8 +106,8 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
     if (light == null) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setLight(null);
-      if (event.key === "ArrowRight") setLight((index) => (index == null ? index : (index + 1) % LONGEVITY_PHOTOS.length));
-      if (event.key === "ArrowLeft") setLight((index) => (index == null ? index : (index - 1 + LONGEVITY_PHOTOS.length) % LONGEVITY_PHOTOS.length));
+      if (event.key === "ArrowRight") setLight((index) => (index == null ? index : (index + 1) % gallery.length));
+      if (event.key === "ArrowLeft") setLight((index) => (index == null ? index : (index - 1 + gallery.length) % gallery.length));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -170,12 +154,12 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
     updateBasket(basketId, { date, people: guests, answers: { [it ? "Durata" : "Duration"]: optionId } });
   };
 
-  const openPhoto = (filename: string) => {
-    const index = LONGEVITY_PHOTOS.findIndex((photo) => photo.filename === filename);
+  const openPhoto = (src: string) => {
+    const index = gallery.findIndex((photo) => photo.src === src);
     setLight(index < 0 ? 0 : index);
   };
 
-  const photo = light == null ? null : LONGEVITY_PHOTOS[light];
+  const photo = light == null ? null : gallery[light];
 
   return (
     <div className="ed lg-d">
@@ -183,7 +167,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
         <div className="ed-crumb-row">
           <nav className="ed-crumbs" aria-label="Breadcrumb">
             <span><a href={it ? "/pacchetti" : "/packages"}>{it ? "Pacchetti" : "Packages"}</a></span>
-            <span><span className="ed-sep">/</span><span className="ed-current">{it ? "Longevità in Sardegna" : "Longevity in Sardinia"}</span></span>
+            <span><span className="ed-sep">/</span><span className="ed-current">{copy.title}</span></span>
           </nav>
         </div>
 
@@ -200,11 +184,11 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
             <p>
               <span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 11h18" /></svg>
-                {pkg.stay?.[lang] ?? (it ? "4, 5 o 7 giorni" : "4, 5 or 7 days")}
+                {dates[0] ? `${duration} · ${dates[0]}` : duration}
               </span>
               <span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z" /><circle cx="12" cy="10.6" r="2.1" /></svg>
-                {it ? "Sardegna interna" : "Inland Sardinia"}
+                {place}
               </span>
             </p>
             {chips.length ? (
@@ -215,26 +199,30 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
           </div>
         </header>
 
-        <div className="ed-bento n4">
-          <button type="button" className="ed-hero" onClick={() => openPhoto(mosaic[0].filename)}>
-            <img src={longevitySrc(mosaic[0].filename)} alt={it ? mosaic[0].alt_it : mosaic[0].alt_en} width={mosaic[0].width} height={mosaic[0].height} />
+        {mosaic[0] ? (
+        <div className={`ed-bento n${Math.min(4, mosaic.length)}`}>
+          <button type="button" className="ed-hero" onClick={() => openPhoto(mosaic[0].src)}>
+            <img src={mosaic[0].src} alt={mosaic[0].alt} />
           </button>
+          {mosaic[1] ? (
           <div className="ed-side-shots">
-            <button type="button" className="ed-tile" onClick={() => openPhoto(mosaic[1].filename)}>
-              <img src={longevitySrc(mosaic[1].filename)} alt={it ? mosaic[1].alt_it : mosaic[1].alt_en} width={mosaic[1].width} height={mosaic[1].height} />
+            <button type="button" className="ed-tile" onClick={() => openPhoto(mosaic[1].src)}>
+              <img src={mosaic[1].src} alt={mosaic[1].alt} />
             </button>
             <div className="ed-side-bottom">
               {mosaic.slice(2).map((item) => (
-                <button type="button" key={item.filename} className="ed-tile" onClick={() => openPhoto(item.filename)}>
-                  <img src={longevitySrc(item.filename)} alt={it ? item.alt_it : item.alt_en} width={item.width} height={item.height} />
+                <button type="button" key={item.src} className="ed-tile" onClick={() => openPhoto(item.src)}>
+                  <img src={item.src} alt={item.alt} />
                 </button>
               ))}
             </div>
           </div>
+          ) : null}
           {extra > 0 ? (
             <button type="button" className="ed-more" onClick={() => setLight(0)}>+{extra} {detail.photos}</button>
           ) : null}
         </div>
+        ) : null}
 
         <div className="ed-split">
           <div className="ed-main">
@@ -283,7 +271,9 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                 <ol className="lg-d-days" key={optionId}>
                   {days.map((day, index) => {
                     const open = openDays.has(index);
-                    const dayPhoto = longevityDayPhoto(day.title, day.text, index);
+                    const longevityPhoto = pkg.slug === "longevity-in-sardinia" ? longevityDayPhoto(day.title, day.text, index) : null;
+                    const dayPhoto = longevityPhoto ? longevitySrc(longevityPhoto.filename) : packageDayPhoto(pkg, day, index, lang);
+                    const dayAlt = longevityPhoto ? (it ? longevityPhoto.alt_it : longevityPhoto.alt_en) : copy.title;
                     return (
                       <li key={`${optionId}-${day.title}`}>
                         <span className="lg-d-dot" aria-hidden="true" />
@@ -301,7 +291,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                           >
                             <span>
                               <small>{`${it ? "GIORNO" : "DAY"} ${index + 1}`}</small>
-                              <strong>{dayHeading(day.title)}</strong>
+                              <strong>{packageDayHeading(pkg, day.title, lang)}</strong>
                             </span>
                             <i className="acc-icon is-plus" aria-hidden="true" />
                           </button>
@@ -310,7 +300,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                               <div className="acc-body">
                                 <p>{day.text}</p>
                                 {dayPhoto ? (
-                                  <img src={longevitySrc(dayPhoto.filename)} alt={it ? dayPhoto.alt_it : dayPhoto.alt_en} width={dayPhoto.width} height={dayPhoto.height} loading="lazy" decoding="async" />
+                                  <img src={dayPhoto} alt={dayAlt} loading="lazy" decoding="async" />
                                 ) : null}
                               </div>
                             </div>
@@ -327,13 +317,16 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
           <aside className="ed-book">
             <div className="ed-booking">
               <h2>{it ? "Richiedi questo viaggio" : "Request this trip"}</h2>
-              <p className="lg-d-fare">{it ? "Su misura · Su richiesta" : "Tailor-made · On request"}</p>
+              <p className="lg-d-fare">{priceLine}</p>
+              {dates[0] ? <p className="lg-d-fare">{dates.join(" · ")}</p> : null}
+              {pkg.options?.length ? (
               <label>
                 {it ? "Durata preferita" : "Preferred duration"}
                 <select value={optionId} onChange={(event) => choose(event.target.value)}>
-                  {pkg.options?.map((option) => <option key={option.id} value={option.id}>{optionParts(option.name[lang]).duration}</option>)}
+                  {pkg.options.map((option) => <option key={option.id} value={option.id}>{optionParts(option.name[lang]).duration}</option>)}
                 </select>
               </label>
+              ) : null}
               <label>
                 {it ? "Data" : "Date"}
                 <input type="date" value={date} onChange={(event) => setDate(event.target.value)} />
@@ -392,22 +385,23 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
             <h2>{t.tabInfo}</h2>
             <ul className="ed-plain">
               {copy.note ? <li>{copy.note}</li> : null}
-              <li>{it ? "Durata" : "Duration"}: {pkg.stay?.[lang]}</li>
-              <li>{it ? "Luogo" : "Location"}: {pkg.place?.[lang]}</li>
-              <li>{it ? "Prezzo" : "Price"}: {pkg.fare?.[lang]}</li>
+              {dates[0] ? <li>{it ? "Date" : "Dates"}: {dates.join(" · ")}</li> : null}
+              <li>{it ? "Durata" : "Duration"}: {duration}</li>
+              <li>{it ? "Luogo" : "Location"}: {place}</li>
+              <li>{it ? "Prezzo" : "Price"}: {priceLine}</li>
             </ul>
           </article>
         </div>
       </div>
 
       {photo ? createPortal(
-        <div className="lg-lightbox" role="dialog" aria-modal="true" aria-label={it ? photo.alt_it : photo.alt_en} onClick={() => setLight(null)}>
+        <div className="lg-lightbox" role="dialog" aria-modal="true" aria-label={photo.alt} onClick={() => setLight(null)}>
           <button type="button" className="lg-lightbox-close" onClick={() => setLight(null)} aria-label={it ? "Chiudi" : "Close"}>×</button>
-          <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index - 1 + LONGEVITY_PHOTOS.length) % LONGEVITY_PHOTOS.length)); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
+          <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index - 1 + gallery.length) % gallery.length)); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
           <figure onClick={(event) => event.stopPropagation()}>
-            <img src={longevitySrc(photo.filename)} alt={it ? photo.alt_it : photo.alt_en} width={photo.width} height={photo.height} decoding="async" />
+            <img src={photo.src} alt={photo.alt} decoding="async" />
           </figure>
-          <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % LONGEVITY_PHOTOS.length)); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
+          <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % gallery.length)); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
         </div>,
         document.body,
       ) : null}
