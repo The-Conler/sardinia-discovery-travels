@@ -25,7 +25,7 @@ const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, botto
 
 const Tile = ({ img }: { img: Img }) => (
   <div className="tile">
-    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="eager" decoding="async" />
+    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="lazy" decoding="async" />
     <StockMark src={img.src} />
   </div>
 );
@@ -35,7 +35,6 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     if (!ref.current) return;
-    const phoneMq = window.matchMedia("(max-width: 767px)");
     let cleanup = () => {};
     let raf = 0;
     let tries = 0;
@@ -43,84 +42,55 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     const w = window as unknown as {
       gsap?: unknown;
       ScrollTrigger?: { refresh: () => void };
-      ScrollSmoother?: { get?: () => unknown };
-    };
-    const stopScroll = () => {
-      cancelled = true;
-      cancelAnimationFrame(raf);
-      cleanup();
-      cleanup = () => {};
     };
     const startScroll = () => {
       if (cancelled || !ref.current) return;
-      const ready = w.gsap && w.ScrollTrigger && (w.ScrollSmoother?.get?.() || !document.getElementById("smooth-wrapper"));
-      if (!ready && tries++ < 180) { raf = requestAnimationFrame(startScroll); return; }
-      if (!w.gsap || !w.ScrollTrigger) return;
+      if (!(w.gsap && w.ScrollTrigger)) {
+        if (tries++ < 180) raf = requestAnimationFrame(startScroll);
+        return;
+      }
       cleanup = mosaicRevealScroll(ref.current);
       w.ScrollTrigger.refresh();
     };
-    const boot = () => {
-      cancelled = false;
-      tries = 0;
-      cleanup();
-      cleanup = () => {};
-      startScroll();
-    };
-    boot();
-    const onBreakpoint = () => boot();
-    phoneMq.addEventListener("change", onBreakpoint);
-    // Content above (images, lazy sections) keeps changing height after mount,
-    // which leaves the trigger's start stale. Refresh (debounced) when the page
-    // content height actually changes.
+    startScroll();
+    const refresh = () => w.ScrollTrigger?.refresh();
+    window.addEventListener("load", refresh);
+    document.fonts?.ready.then(refresh).catch(() => {});
     let lastH = 0;
-    let lastW = window.innerWidth;
-    let lastViewH = window.innerHeight;
-    let t: ReturnType<typeof setTimeout> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const content = document.getElementById("smooth-content") ?? document.body;
     const ro = new ResizeObserver(() => {
       const h = content.offsetHeight;
-      const widthChanged = window.innerWidth !== lastW;
-      const viewHeightChanged = window.innerHeight !== lastViewH;
-      lastW = window.innerWidth;
-      lastViewH = window.innerHeight;
-      // iOS Safari changes innerHeight when the address bar moves. That must
-      // not refresh pinned sections. A content-height change at a stable
-      // viewport still refreshes, so late images can correct the pin start.
-      if (!widthChanged && viewHeightChanged && window.matchMedia("(max-width: 1023px), (pointer: coarse)").matches) {
-        lastH = h;
-        return;
-      }
       if (Math.abs(h - lastH) < 2) return;
       lastH = h;
-      clearTimeout(t);
-      t = setTimeout(() => w.ScrollTrigger?.refresh(), 200);
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 160);
     });
     ro.observe(content);
-    const onLoad = () => { w.ScrollTrigger?.refresh(); };
-    window.addEventListener("load", onLoad);
     return () => {
-      stopScroll();
-      phoneMq.removeEventListener("change", onBreakpoint);
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      cleanup();
       ro.disconnect();
-      clearTimeout(t);
-      window.removeEventListener("load", onLoad);
+      clearTimeout(timer);
+      window.removeEventListener("load", refresh);
     };
   }, []);
 
   return (
-    <section className="mosaic-reveal" data-mosaic-reveal ref={ref}>
+    <section className="mosaic-reveal" data-mosaic-reveal ref={ref} aria-label={headline.join(" ")}>
       <div className="camera">
         <div className="collage" data-collage>
-          <div className="row outer">{top.map((i) => <Tile key={i.src} img={i} />)}</div>
+          <div className="row outer">{top.map((img) => <Tile key={img.src} img={img} />)}</div>
           <div className="row">
             <Tile img={middleLeft} />
             <div className="tile featured" data-featured>
-              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="eager" decoding="async" />
+              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="lazy" decoding="async" />
               <StockMark src={featured.src} />
             </div>
             <Tile img={middleRight} />
           </div>
-          <div className="row outer">{bottom.map((i) => <Tile key={i.src} img={i} />)}</div>
+          <div className="row outer">{bottom.map((img) => <Tile key={img.src} img={img} />)}</div>
         </div>
         <h2 className="headline" data-mosaic-headline>
           <span className="line">{headline[0]}</span>
