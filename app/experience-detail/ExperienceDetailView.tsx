@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
 import { detailCopy } from "./copy";
-import { splitItineraryStop } from "../itineraryTime";
+import { itineraryStopView } from "../itineraryTime";
 import type { DetailFact, DetailModel, DetailStep } from "./model";
 import "./experience-detail.css";
 
@@ -255,10 +255,10 @@ function MobileDetail({
             <h2>{copy.itinerary}</h2>
             <ol className="ed-m-time">
               {model.steps.map((step, index) => {
-                const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                 return (
                 <li key={`${step.title}-${index}`}>
-                  <small>{step.time || stop.when}</small>
+                  <small>{stop.mobile}</small>
                   <span aria-hidden="true" />
                   <div>
                     <b>{stop.text}</b>
@@ -527,10 +527,10 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
               {model.stepNote ? <p className="ed-note">{model.stepNote}</p> : null}
               <ol className="ed-steps">
                 {steps.map((step, index) => {
-                  const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                  const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                   return (
                   <li key={`${step.title}-${index}`}>
-                    <small>{step.time || stop.when}</small>
+                    <small>{stop.desktop}</small>
                     <span aria-hidden="true" />
                     <div>
                       <strong>{stop.text}</strong>

@@ -8,6 +8,7 @@ import "./back-to-top.css";
 import "./experience-card.css";
 import "./stock/stock.css";
 import "../public/accordion.css";
+import "./mobile-timeline.css";
 import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
 import { THEME_HEAD_SCRIPT } from "./themeHead";
