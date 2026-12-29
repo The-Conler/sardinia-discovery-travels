@@ -198,8 +198,9 @@ export function AboutView() {
           </div>
           <div className="ab-open-copy">
             <p className="ab-open-mark"><span>+</span> {say("Mission", "Missione", lang)}</p>
+            <p className="ab-open-badge">{say("Our mission", "La nostra missione", lang)}</p>
             <h1 id="ab-hero-title" className="ab-open-title">
-              {it ? <>Ti aiutiamo a scoprire l&apos;isola <em>in tutta la sua bellezza</em>.</> : <>We help you discover the island <em>in all its beauty</em>.</>}
+              {it ? <>Ti aiutiamo a scoprire l&apos;isola<br className="ab-open-break" /> <em>in tutta la sua bellezza</em>.</> : <>We help you discover the island<br className="ab-open-break" /> <em>in all its beauty</em>.</>}
             </h1>
           </div>
         </div>
