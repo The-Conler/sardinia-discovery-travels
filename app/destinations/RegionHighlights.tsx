@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo } from "react";
-import { ExperienceBrowser } from "./north-sardinia/ExperienceBrowser";
+import { useMemo, useState } from "react";
+import { ExperienceBrowser, type ExperienceCard } from "./north-sardinia/ExperienceBrowser";
 import { cardsForRegion, groupsFor } from "./experienceCatalog";
 import { useSiteLang } from "../siteLang";
+import { MobileOpening, openingMatches } from "../MobileOpening";
+import { BoatSearchForm } from "../boat-tours/BoatSearchForm";
 
 const TITLES: Record<string, { en: string; it: string }> = {
   north: { en: "North Sardinia", it: "Nord della Sardegna" },
@@ -40,13 +42,42 @@ function SparkIcon() {
   );
 }
 
-export function RegionHighlights({ region, titleId }: { region: string; titleId: string }) {
+function cardHaystack(card: ExperienceCard) {
+  const facts = card.body?.facts?.map((fact) => `${fact.label} ${fact.value}`).join(" ") ?? "";
+  return `${card.title} ${card.category} ${card.body?.lead ?? ""} ${facts}`;
+}
+
+function guestLimit(card: ExperienceCard) {
+  const value = card.body?.facts?.find((fact) => /participant|grupp|group size|persone|ospiti|guests/i.test(fact.label))?.value ?? "";
+  const numbers = [...value.matchAll(/\d+/g)].map((match) => Number(match[0]));
+  return numbers.length ? Math.max(...numbers) : null;
+}
+
+export function RegionHighlights({ region, titleId, photo, photoAlt }: { region: string; titleId: string; photo: string; photoAlt: string }) {
   const lang = useSiteLang();
+  const it = lang === "it";
   const highlights = useMemo(() => cardsForRegion(region, lang), [region, lang]);
   const groups = useMemo(() => groupsFor(highlights), [highlights]);
   const title = TITLES[region]?.[lang] ?? region;
   const place = PLACE[region]?.[lang] ?? (lang === "it" ? "Sardegna" : "Sardinia");
   const count = highlights.length;
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [port, setPort] = useState("all");
+  const [month, setMonth] = useState("");
+  const [guests, setGuests] = useState("2");
+  const [applied, setApplied] = useState({ port: "all", guests: "2", active: false });
+
+  const shown = useMemo(() => highlights.filter((card) => {
+    if (!openingMatches(cardHaystack(card), query)) return false;
+    if (!applied.active) return true;
+    if (applied.port !== "all" && !openingMatches(cardHaystack(card), applied.port)) return false;
+    const limit = guestLimit(card);
+    const wanted = applied.guests === "12+" ? 12 : Number(applied.guests) || 1;
+    if (limit != null && limit < wanted) return false;
+    return true;
+  }), [highlights, query, applied]);
+
   const heading = (
     <div className="north-discovery-heading dest-hero-copy">
       <p className="dest-hero-badge">{lang === "it" ? "Destinazione" : "Destination"}</p>
@@ -59,5 +90,61 @@ export function RegionHighlights({ region, titleId }: { region: string; titleId:
       </div>
     </div>
   );
-  return <ExperienceBrowser experiences={groups} highlights={highlights} heading={heading} />;
+
+  return (
+    <>
+      <MobileOpening
+        photo={photo}
+        photoAlt={photoAlt}
+        kicker={it ? "Esplora" : "Explore"}
+        title={title}
+        prompt={it ? "Dove vuoi andare?" : "Where do you want to go?"}
+        searchLabel={it ? `Cerca ${title}` : `Search ${title}`}
+        open={sheetOpen}
+        onOpen={() => setSheetOpen(true)}
+        onClose={() => setSheetOpen(false)}
+        sheetLabel={it ? "Cerca" : "Search"}
+        closeLabel={it ? "Chiudi" : "Close"}
+        results={highlights.map((card) => ({
+          id: card.id || card.title,
+          title: card.title,
+          detail: card.category,
+          haystack: cardHaystack(card),
+        }))}
+        resultsTarget="north-experiences"
+        query={query}
+        onQuery={setQuery}
+        it={it}
+        status={{
+          count: shown.length,
+          active: Boolean(query.trim()) || applied.active,
+          onReset: () => {
+            setQuery("");
+            setPort("all");
+            setMonth("");
+            setGuests("2");
+            setApplied({ port: "all", guests: "2", active: false });
+          },
+        }}
+      >
+        <BoatSearchForm
+          it={it}
+          port={port}
+          destination={title}
+          month={month}
+          guests={guests}
+          setPort={setPort}
+          setDestination={() => {}}
+          setMonth={setMonth}
+          setGuests={setGuests}
+          lockedDestination={title}
+          onSubmit={() => {
+            setApplied({ port, guests, active: true });
+            setSheetOpen(false);
+          }}
+        />
+      </MobileOpening>
+      <ExperienceBrowser experiences={groups} highlights={shown} heading={heading} />
+    </>
+  );
 }

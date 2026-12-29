@@ -482,6 +482,26 @@
     padding: 0;
   }
 
+  .north-discovery--hero:has(.mo-open) {
+    padding: 0;
+    overflow: visible;
+    background: #121313;
+  }
+
+  .north-discovery--hero:has(.mo-open) > .north-hero-bg,
+  .north-discovery--hero:has(.mo-open) .dest-hero-copy {
+    display: none !important;
+  }
+
+  .north-discovery--hero:has(.mo-open) .north-discovery-content {
+    margin-top: 0;
+    padding: 0;
+  }
+
+  .north-discovery--hero:has(.mo-open) .north-split-top {
+    padding: 20px 16px 0;
+  }
+
   body:has(.mo-open) .travel-header::before {
     height: 108px;
     background: linear-gradient(180deg, rgba(8, 10, 10, 0.46) 0%, rgba(8, 10, 10, 0.16) 58%, rgba(8, 10, 10, 0) 100%);
