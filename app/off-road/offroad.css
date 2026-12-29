@@ -616,6 +616,67 @@
   .or-page #included .ht-step-text,
   .or-page #how-booking-works .ht-step-text { margin: calc(4 * var(--pu)) 0 0; }
 
+@media (min-width: 1024px) {
+  .or-page #included .ht-steps,
+  .or-page #how-booking-works .ht-steps {
+    align-items: stretch;
+    gap: calc(16 * var(--pu));
+  }
+
+  .or-page #included .ht-step,
+  .or-page #how-booking-works .ht-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    min-height: 0;
+    padding: calc(28 * var(--pu));
+    border: 0;
+    border-radius: calc(22 * var(--pu));
+    background: #1f2121;
+  }
+
+  .or-page #included .ht-step-top,
+  .or-page #how-booking-works .ht-step-top {
+    grid-row: auto;
+    margin: 0 0 calc(18 * var(--pu));
+    padding: 0;
+  }
+
+  .or-page #included .ht-step-badge,
+  .or-page #how-booking-works .ht-step-badge {
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    color: #11b6bb;
+  }
+
+  .or-page #included .ht-step-badge .ht-icon,
+  .or-page #how-booking-works .ht-step-badge .ht-icon {
+    width: calc(28 * var(--pu)) !important;
+    height: calc(28 * var(--pu)) !important;
+  }
+
+  .or-page #included .ht-step-title,
+  .or-page #how-booking-works .ht-step-title {
+    margin: 0;
+    font-size: calc(26 * var(--pu));
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .or-page #included .ht-step-text,
+  .or-page #how-booking-works .ht-step-text {
+    margin: calc(10 * var(--pu)) 0 0;
+    font-size: calc(16 * var(--pu));
+    line-height: 1.45;
+    color: #b9b1a7;
+  }
+}
+
   .or-page .ht-request-grid {
     grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
     gap: calc(40 * var(--pu));
