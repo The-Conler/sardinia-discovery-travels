@@ -72,7 +72,7 @@
 }
 .or-page .or-tour-grid { margin-top: calc(28 * var(--hu)); }
 .ort-rest {
-  padding: 48px clamp(20px, 3vw, 40px) 120px;
+  padding: 48px 0 120px;
   background: #121313;
 }
 .ort-rest .ht-inner { max-width: none; padding: 0; }
@@ -82,7 +82,6 @@
 }
 @media (min-width: 1024px) {
   .or-tour-grid, .or-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .ort-rest { zoom: calc(1 / var(--site-zoom)); }
 }
 @media (min-width: 1280px) {
   .or-tour-grid, .or-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
