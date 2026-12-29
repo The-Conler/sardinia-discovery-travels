@@ -116,20 +116,6 @@ export function AboutView() {
   const lang = useSiteLang();
   const it = lang === "it";
   useEffect(() => {
-    const footer = document.querySelector<HTMLElement>("[data-footer-2]");
-    const panel = document.querySelector<HTMLElement>("[data-footer-panel]");
-    const scene = document.querySelector<HTMLElement>("[data-footer-scene]");
-    const stage = document.querySelector<HTMLElement>("[data-footer-stage]");
-    if (scene) scene.style.display = "none";
-    const fitFooter = () => {
-      if (!footer || !panel || !stage) return;
-      stage.style.setProperty("height", "auto", "important");
-      stage.style.setProperty("min-height", `${panel.offsetHeight}px`, "important");
-      footer.style.setProperty("height", "auto", "important");
-      footer.style.setProperty("min-height", `${panel.offsetHeight + 28}px`, "important");
-    };
-    fitFooter();
-    window.addEventListener("resize", fitFooter);
     const portrait = document.querySelector<HTMLElement>(".ab-open-portrait");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let frame = 0;
@@ -170,12 +156,6 @@ export function AboutView() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      window.removeEventListener("resize", fitFooter);
-      if (scene) scene.style.display = "";
-      footer?.style.removeProperty("height");
-      footer?.style.removeProperty("min-height");
-      stage?.style.removeProperty("height");
-      stage?.style.removeProperty("min-height");
       ticker?.remove(update);
       if (frame) cancelAnimationFrame(frame);
       if (portrait) portrait.style.transform = "";
