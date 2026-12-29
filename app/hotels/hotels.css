@@ -279,6 +279,7 @@
   text-align: left;
   cursor: pointer;
   isolation: isolate;
+  text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 .ht-area::after {

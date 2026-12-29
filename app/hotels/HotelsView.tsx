@@ -33,6 +33,14 @@ const AREA_IT: Record<Area, { name: string; text: string }> = {
   Inland: { name: "Entroterra", text: "Borghi di montagna, agriturismi e passeggiate nel Gennargentu." },
 };
 
+const AREA_HREF: Record<Area, string> = {
+  North: "/destinations/north-sardinia",
+  South: "/destinations/south-sardinia",
+  East: "/destinations/east-sardinia",
+  West: "/destinations/west-sardinia",
+  Inland: "/destinations/interlands",
+};
+
 export function HotelsView() {
   const it = useSiteLang() === "it";
   const [area, setArea] = useState<Area | "">("");
@@ -152,7 +160,7 @@ export function HotelsView() {
           <div className="ht-areas" role="list">
             {AREAS.map((item) => (
               <div key={item.id} role="listitem" className="ht-area-item">
-                <button type="button" className="ht-area" onClick={() => openRequest({ area: item.id })}>
+                <a className="ht-area" href={it ? `${AREA_HREF[item.id]}?lang=it` : AREA_HREF[item.id]}>
                   <img className="ht-area-img" src={item.img} alt="" loading="lazy" decoding="async" style={item.pos ? { objectPosition: item.pos } : undefined} />
                   <StockMark src={item.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
@@ -164,7 +172,7 @@ export function HotelsView() {
                     </span>
                     <span className="ht-area-arrow" aria-hidden="true"><HIcon name="arrowRight" size={18} /></span>
                   </span>
-                </button>
+                </a>
               </div>
             ))}
           </div>
