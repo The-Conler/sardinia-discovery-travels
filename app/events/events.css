@@ -259,7 +259,7 @@
 /* Kept out of the site zoom, so these sizes are real screen pixels. */
 .ev-detail {
   position: fixed;
-  z-index: 50;
+  z-index: 80;
   top: calc(78px + env(safe-area-inset-top, 0px));
   right: 18px;
   bottom: 18px;
