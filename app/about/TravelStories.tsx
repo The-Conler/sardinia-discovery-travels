@@ -168,6 +168,7 @@ export function TravelStories() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [active, setActive] = useState(0);
   const api = useRef<{ step: (delta: number) => void } | null>(null);
 
   useEffect(() => {
@@ -250,7 +251,9 @@ export function TravelStories() {
     };
 
     const announce = (physical: number) => {
-      const story = stories[((physical % COUNT) + COUNT) % COUNT];
+      const index = ((physical % COUNT) + COUNT) % COUNT;
+      const story = stories[index];
+      setActive(index);
       setAnnouncement(it ? story.itTitle : story.title);
     };
 
@@ -586,6 +589,9 @@ export function TravelStories() {
         </div>
       </section>
 
+      <div className="ab-stories-dots" aria-hidden="true">
+        {stories.map((story, index) => <span key={story.title} className={index === active ? "is-on" : ""} />)}
+      </div>
       <div className="ab-stories-nav ab-stories-nav--mobile">
         <button type="button" aria-label={it ? "Storia precedente" : "Previous story"} onClick={() => api.current?.step(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
