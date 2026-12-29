@@ -1437,17 +1437,6 @@
 .ab-story-card:not([data-focused="true"]) .ab-story-title { opacity: 0; }
 .ab-story-card[data-focused="true"] .ab-story-badge { opacity: 0; }
 
-/* About ends on the compact footer. The coastal scene stays on the other pages. */
-body:has(.ab-page) [data-footer-2] { height: auto !important; overflow: visible; background: #161412; }
-body:has(.ab-page) [data-footer-2] .stage { height: auto !important; min-height: min-content !important; }
-body:has(.ab-page) [data-footer-2] .pin-spacer { display: none !important; height: 0 !important; padding: 0 !important; }
-body:has(.ab-page) [data-footer-2] .scene { height: 0 !important; min-height: 0 !important; overflow: hidden; visibility: hidden; }
-body:has(.ab-page) [data-footer-2] .panel { margin-top: 28px !important; background: #1c1a18; transform: none !important; }
-body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .lead .label,
-body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .column,
-body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .legal { opacity: 1; }
-body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .lift { transform: none; }
-body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .rule { transform: none; }
 
 @media (min-width: 901px) {
   .ab-stories { --story-height: 472px; --copy-padding: 36px; }
@@ -1497,23 +1486,33 @@ body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .rule { transfo
 }
 
 @media (max-width: 767px) {
+  .ab-page,
+  .ab-open,
+  .ab-open-story,
+  .ab-section,
+  .ab-section--stories,
+  .ab-stories,
+  .ab-work {
+    background: #161412;
+  }
   .ab-open-hero {
     display: block;
-    height: min(560px, calc(100 * var(--svh, 1svh) - 72px));
+    height: auto;
     min-height: 0;
     max-height: none;
+    padding: 112px 0 24px;
   }
   .ab-open-shade {
     background:
-      linear-gradient(180deg, rgba(18, 16, 15, 0.42) 0%, rgba(18, 16, 15, 0.08) 36%, rgba(18, 16, 15, 0.78) 100%);
+      linear-gradient(180deg, rgba(18, 16, 15, 0.58) 0%, rgba(18, 16, 15, 0.34) 46%, rgba(18, 16, 15, 0.78) 100%);
   }
   .ab-open-copy {
-    position: absolute;
-    left: 16px;
-    right: 72px;
-    bottom: 28px;
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
     width: auto;
-    padding: 0;
+    padding: 0 72px 0 16px;
   }
   .ab-open-mark { display: none; }
   .ab-open-badge {
@@ -1533,7 +1532,7 @@ body:has(.ab-page) [data-footer-2] .panel[data-arrive="waiting"] .rule { transfo
     top: auto;
     right: auto;
     width: min(220px, 62vw);
-    margin: 20px auto 0;
+    margin: 16px auto 0;
     transform: none;
     border-radius: 16px;
   }
