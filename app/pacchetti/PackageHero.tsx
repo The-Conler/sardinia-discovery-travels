@@ -7,7 +7,7 @@ import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
 import { HERO_FOCUS, PACKAGES, packageFare, packagePrice, packageStay } from "./packages";
-import { camminiAlt, camminiSrcSet } from "./camminiPhotos";
+import { packagePhotoAlt, packagePhotoSrcSet } from "./packagePhoto";
 import type { SamplePackage } from "./packages";
 
 function realPhoto(pkg: SamplePackage) {
@@ -227,7 +227,7 @@ export function PackageHero({
           return (
             <div key={pkg.slug} className={`pk-slidehero-bg${on ? " is-on" : ""}${on && reveal ? " is-reveal" : ""}${leave ? " is-leaving" : ""}`}>
               <div className="pk-slidehero-photo">
-                <img src={src} srcSet={camminiSrcSet(src)} sizes={camminiSrcSet(src) ? "100vw" : undefined} alt={camminiAlt(src, lang) || "Sardinia travel photo"} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                <img src={src} srcSet={packagePhotoSrcSet(src)} sizes={packagePhotoSrcSet(src) ? "100vw" : undefined} alt={packagePhotoAlt(src, lang) || "Sardinia travel photo"} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
                 {on ? <StockMark src={src} corner="right" /> : null}
               </div>
             </div>

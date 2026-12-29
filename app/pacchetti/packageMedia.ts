@@ -1,5 +1,6 @@
 import { packageStock } from "../stock/slots";
 import { CAMMINI_PHOTOS, CAMMINI_SLUG, camminiSrc } from "./camminiPhotos";
+import { COASTAL_PHOTOS, COASTAL_SLUG, coastalDayPhoto, coastalSrc } from "./coastalPhotos";
 import { LONGEVITY_PHOTOS, longevitySrc } from "./longevityPhotos";
 import { carnivalDayPhoto, packageFare, packageStay, type SamplePackage } from "./packages";
 
@@ -40,6 +41,12 @@ export function packageGallery(pkg: SamplePackage, lang: "it" | "en"): PackagePh
   if (pkg.slug === CAMMINI_SLUG) {
     return CAMMINI_PHOTOS.map((photo) => ({
       src: camminiSrc(photo.file),
+      alt: lang === "it" ? photo.alt_it : photo.alt_en,
+    }));
+  }
+  if (pkg.slug === COASTAL_SLUG) {
+    return COASTAL_PHOTOS.map((photo) => ({
+      src: coastalSrc(photo.file),
       alt: lang === "it" ? photo.alt_it : photo.alt_en,
     }));
   }
@@ -85,5 +92,9 @@ export function packageDayPhoto(pkg: SamplePackage, day: { title: string; text: 
     return photo?.src ?? null;
   }
   if (pkg.slug === CAMMINI_SLUG || pkg.slug === "sardinia-hiking") return null;
+  if (pkg.slug === COASTAL_SLUG) {
+    const photo = coastalDayPhoto(index);
+    return photo ? coastalSrc(photo.file) : null;
+  }
   return carnivalDayPhoto(pkg.slug, day) ?? pkg.images[index % Math.max(pkg.images.length, 1)] ?? packageStock(pkg.slug) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
 }

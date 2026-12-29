@@ -266,6 +266,14 @@
   .lg-m-day.is-open .lg-m-day-body,
   .lg-m-know.is-open .lg-m-know-body { grid-template-rows: 1fr; }
   .lg-m-day p, .lg-m-know p, .lg-m-know li { margin: 0 0 12px; color: #b9b1a7; font-size: 14px; line-height: 1.5; }
+  .lg-m-day-photo {
+    display: block;
+    width: 100%;
+    max-height: 220px;
+    margin: 0 0 12px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
   @supports (transition-timing-function: linear(0, 1)) {
     .lg-m-day-body,
     .lg-m-know-body,

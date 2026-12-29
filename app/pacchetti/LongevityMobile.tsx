@@ -8,7 +8,9 @@ import { useSiteLang } from "../siteLang";
 import { LongevityGallery } from "./LongevityGallery";
 import { packageDays, THEMES } from "./packages";
 import type { SamplePackage } from "./packages";
-import { packageDayHeading, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
+import { packageDayHeading, packageDayPhoto, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
+import { COASTAL_SLUG } from "./coastalPhotos";
+import { packagePhotoAlt, packagePhotoFocus, packagePhotoSrcSet } from "./packagePhoto";
 import "./longevity-mobile.css";
 
 function optionParts(name: string) {
@@ -65,7 +67,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="lg-m">
       <section className="lg-m-hero">
-        {hero ? <img src={hero.src} alt={hero.alt} /> : null}
+        {hero ? <img src={hero.src} srcSet={packagePhotoSrcSet(hero.src)} sizes={packagePhotoSrcSet(hero.src) ? "100vw" : undefined} alt={hero.alt} style={packagePhotoFocus(hero.src) ? { objectPosition: packagePhotoFocus(hero.src) } : undefined} /> : null}
         <div className="lg-m-hero-fade" aria-hidden="true" />
         <a className="lg-m-back" href={it ? "/pacchetti" : "/packages"}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
@@ -153,7 +155,14 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
                     </span>
                     <i aria-hidden="true" />
                   </button>
-                  <div className="lg-m-day-body"><div><p>{day.text}</p></div></div>
+                  <div className="lg-m-day-body"><div>
+                    <p>{day.text}</p>
+                    {pkg.slug === COASTAL_SLUG ? (() => {
+                      const daySrc = packageDayPhoto(pkg, day, index, lang);
+                      if (!daySrc) return null;
+                      return <img className="lg-m-day-photo" src={daySrc} srcSet={packagePhotoSrcSet(daySrc)} sizes="92vw" alt={packagePhotoAlt(daySrc, lang)} loading="lazy" decoding="async" style={packagePhotoFocus(daySrc) ? { objectPosition: packagePhotoFocus(daySrc) } : undefined} />;
+                    })() : null}
+                  </div></div>
                 </div>
               </li>
             );
@@ -161,7 +170,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
         </ol>
       </section>
 
-      <LongevityGallery it={it} headingId="lg-gallery-title-mobile" photos={gallery} />
+      <LongevityGallery it={it} headingId="lg-gallery-title-mobile" photos={gallery} caption={pkg.slug === COASTAL_SLUG ? (it ? "Fotografie del viaggio in bicicletta lungo la costa ovest." : "Photographs from the west coast cycling journey.") : undefined} />
 
       <section className="lg-m-included">
         <h2>{it ? "Incluso" : "Included"}</h2>

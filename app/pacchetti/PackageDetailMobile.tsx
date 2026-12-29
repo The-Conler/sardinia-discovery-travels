@@ -14,7 +14,9 @@ import { isStockPhoto, packageStock } from "../stock/slots";
 import { toggleBasket, useBasket } from "../basket/store";
 import { splitAtDistanceLine, parseDayHike } from "./hikeViz";
 import { LONGEVITY_HERO, longevityDayPhoto, longevitySrc } from "./longevityPhotos";
-import { CAMMINI_SLUG, camminiAlt, camminiFocus, camminiSrcSet } from "./camminiPhotos";
+import { CAMMINI_SLUG } from "./camminiPhotos";
+import { COASTAL_SLUG, coastalDayPhoto, coastalSrc } from "./coastalPhotos";
+import { packagePhotoAlt, packagePhotoFocus, packagePhotoSrcSet } from "./packagePhoto";
 
 function money(amount: number, lang: "it" | "en") {
   const whole = Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, lang === "it" ? "." : ",");
@@ -167,7 +169,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       {longevity ? null : (
         <>
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} srcSet={camminiSrcSet(photo)} sizes={camminiSrcSet(photo) ? "100vw" : undefined} alt={camminiAlt(photo, lang) || "Sardinia travel photo"} style={carnivalPhotoFocus(photo) || camminiFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) || camminiFocus(photo) } : undefined} /> : null}
+        {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "100vw" : undefined} alt={packagePhotoAlt(photo, lang) || "Sardinia travel photo"} style={carnivalPhotoFocus(photo) || packagePhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) || packagePhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -232,7 +234,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
             const chunks = hike ? splitAtDistanceLine(day.text) : null;
             const text = chunks ? `${chunks.lead}${chunks.rest ? ` ${chunks.rest}` : ""}` : day.text;
             const dayPhoto = longevity ? longevityDayPhoto(day.title, day.text, index) : null;
-            const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
+            const coastalDay = pkg.slug === COASTAL_SLUG ? coastalDayPhoto(index) : null;
+            const thumb = dayPhoto ? longevitySrc(dayPhoto.filename) : coastalDay ? coastalSrc(coastalDay.file) : carnivalDayPhoto(pkg.slug, day) ?? DAY_PHOTOS[index % DAY_PHOTOS.length];
             const open = openDays.has(index);
             return (
               <li key={`${day.title}-${index}`}>
@@ -253,8 +256,8 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                     <div className="acc-in">
                       <div className="acc-body">
                         <p>{text}</p>
-                        {pkg.slug === CAMMINI_SLUG || pkg.slug === "sardinia-hiking" ? null : (
-                          <figure><img src={thumb} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : "Sardinia travel photo"} width={dayPhoto?.width} height={dayPhoto?.height} loading={longevity ? "lazy" : undefined} decoding={longevity ? "async" : undefined} style={carnivalPhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                        {pkg.slug === CAMMINI_SLUG || pkg.slug === "sardinia-hiking" || (pkg.slug === COASTAL_SLUG && !coastalDay) ? null : (
+                          <figure><img src={thumb} srcSet={packagePhotoSrcSet(thumb)} sizes={packagePhotoSrcSet(thumb) ? "92vw" : undefined} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : packagePhotoAlt(thumb, lang) || "Sardinia travel photo"} width={dayPhoto?.width ?? coastalDay?.width} height={dayPhoto?.height ?? coastalDay?.height} loading={longevity || coastalDay ? "lazy" : undefined} decoding={longevity || coastalDay ? "async" : undefined} style={carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
                         )}
                       </div>
                     </div>

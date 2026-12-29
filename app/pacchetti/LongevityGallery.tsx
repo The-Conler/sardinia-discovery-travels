@@ -6,9 +6,10 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { LONGEVITY_PHOTOS, longevitySrc } from "./longevityPhotos";
 import type { PackagePhoto } from "./packageMedia";
+import { packagePhotoFocus, packagePhotoSrcSet } from "./packagePhoto";
 import "./longevity-gallery.css";
 
-export function LongevityGallery({ it, headingId = "lg-gallery-title", photos }: { it: boolean; headingId?: string; photos?: PackagePhoto[] }) {
+export function LongevityGallery({ it, headingId = "lg-gallery-title", photos, caption }: { it: boolean; headingId?: string; photos?: PackagePhoto[]; caption?: string }) {
   const gallery = photos?.length ? photos : LONGEVITY_PHOTOS.map((item) => ({ src: longevitySrc(item.filename), alt: it ? item.alt_it : item.alt_en }));
   const [open, setOpen] = useState<number | null>(null);
   const photo = open == null ? null : gallery[open];
@@ -27,16 +28,19 @@ export function LongevityGallery({ it, headingId = "lg-gallery-title", photos }:
   return (
     <section className="lg-gallery" aria-labelledby={headingId}>
       <h2 id={headingId}>{it ? "Galleria" : "Gallery"}</h2>
-      <p>{it ? "Le fotografie del viaggio nella Blue Zone, dal bosco di Santa Barbara ai laboratori e agli incontri." : "Photographs from the Blue Zone journey, from the Santa Barbara forest to the workshops and local encounters."}</p>
+      <p>{caption || (it ? "Le fotografie del viaggio nella Blue Zone, dal bosco di Santa Barbara ai laboratori e agli incontri." : "Photographs from the Blue Zone journey, from the Santa Barbara forest to the workshops and local encounters.")}</p>
       <div className="lg-gallery-grid">
         {gallery.map((item, index) => (
           <figure key={item.src} className={index > 3 ? "is-extra" : undefined}>
             <button type="button" onClick={() => setOpen(index)} aria-label={index === 3 && gallery.length > 4 ? (it ? `Apri la galleria, altre ${gallery.length - 4} foto` : `Open gallery, ${gallery.length - 4} more photos`) : item.alt}>
               <img
                 src={item.src}
+                srcSet={packagePhotoSrcSet(item.src)}
+                sizes={packagePhotoSrcSet(item.src) ? "(max-width: 767px) 46vw, 22vw" : undefined}
                 alt={item.alt}
                 loading="lazy"
                 decoding="async"
+                style={packagePhotoFocus(item.src) ? { objectPosition: packagePhotoFocus(item.src) } : undefined}
               />
               {index === 3 && gallery.length > 4 ? <span className="lg-gallery-more">+{gallery.length - 4}</span> : null}
             </button>
