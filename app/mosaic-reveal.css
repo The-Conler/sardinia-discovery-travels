@@ -138,8 +138,7 @@
     font-size: 32px;
   }
 
-  /* Static mobile collage: same centered card, side tiles, and headline,
-     without a pinned scroll scene or layout animation. */
+  /* Settled collage if motion is reduced or the scroll script has not started. */
   [data-mosaic-reveal] {
     height: auto;
   }
@@ -155,6 +154,59 @@
 
   [data-mosaic-reveal] .camera .collage .row .tile.featured {
     --mosaic-shade: 0.28;
+  }
+
+  /* Scroll zoom uses transform only. The collage stays laid out at its final size. */
+  [data-mosaic-reveal].is-live {
+    height: 240svh;
+  }
+
+  [data-mosaic-reveal].is-live .camera {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  [data-mosaic-reveal].is-live .camera .collage {
+    transform: translate3d(0, 50%, 0) scale(1);
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  [data-mosaic-reveal].is-live .camera .collage .row .tile {
+    will-change: transform;
+  }
+
+  [data-mosaic-reveal].is-live .camera .headline {
+    opacity: 0;
+  }
+
+  [data-mosaic-reveal] .camera::before,
+  [data-mosaic-reveal] .camera::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  [data-mosaic-reveal] .camera::before {
+    top: 0;
+    height: 108px;
+    background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 42%, rgba(18, 19, 19, 0) 100%);
+  }
+
+  [data-mosaic-reveal] .camera::after {
+    bottom: 0;
+    height: 72px;
+    background: linear-gradient(0deg, #121313 0%, rgba(18, 19, 19, 0) 100%);
+  }
+
+  [data-mosaic-reveal] .stock-label {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(18, 16, 15, 0.82);
   }
 }
 
