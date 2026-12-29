@@ -23,9 +23,9 @@ const bottom: Img[] = [
 
 const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, bottom };
 
-const Tile = ({ img }: { img: Img }) => (
+const Tile = ({ img, sizes }: { img: Img; sizes: string }) => (
   <div className="tile">
-    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="lazy" decoding="async" />
+    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="lazy" decoding="async" sizes={sizes} />
     <StockMark src={img.src} />
   </div>
 );
@@ -85,16 +85,16 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     <section className="mosaic-reveal" data-mosaic-reveal ref={ref} aria-label={headline.join(" ")}>
       <div className="camera">
         <div className="collage" data-collage>
-          <div className="row outer">{top.map((img) => <Tile key={img.src} img={img} />)}</div>
+          <div className="row outer">{top.map((img) => <Tile key={img.src} img={img} sizes="(max-width: 767px) 50vw, 40vw" />)}</div>
           <div className="row">
-            <Tile img={middleLeft} />
+            <Tile img={middleLeft} sizes="(max-width: 767px) 28vw, 22vw" />
             <div className="tile featured" data-featured>
-              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="lazy" decoding="async" />
+              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" />
               <StockMark src={featured.src} />
             </div>
-            <Tile img={middleRight} />
+            <Tile img={middleRight} sizes="(max-width: 767px) 28vw, 22vw" />
           </div>
-          <div className="row outer">{bottom.map((img) => <Tile key={img.src} img={img} />)}</div>
+          <div className="row outer">{bottom.map((img) => <Tile key={img.src} img={img} sizes="(max-width: 767px) 50vw, 40vw" />)}</div>
         </div>
         <h2 className="headline" data-mosaic-headline>
           <span className="line">{headline[0]}</span>

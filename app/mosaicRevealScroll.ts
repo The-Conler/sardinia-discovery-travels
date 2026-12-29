@@ -44,10 +44,97 @@ function releaseStickyAncestors(root: HTMLElement) {
   }
 }
 
+function bindMobileMosaic(root: MosaicRoot): () => void {
+  const camera = root.querySelector<HTMLElement>(".camera");
+  const collage = root.querySelector<HTMLElement>("[data-collage]");
+  const featured = root.querySelector<HTMLElement>("[data-featured]");
+  const headline = root.querySelector<HTMLElement>("[data-mosaic-headline]");
+  if (!camera || !collage || !featured) return () => {};
+
+  releaseStickyAncestors(root);
+  root.classList.add("is-live");
+
+  let start = 0;
+  let travel = 1;
+  let fromScale = 1;
+  let frame = 0;
+
+  const measure = () => {
+    const view = camera.offsetHeight || window.innerHeight;
+    start = root.getBoundingClientRect().top + window.scrollY;
+    travel = Math.max(1, root.offsetHeight - view);
+    const featuredW = featured.offsetWidth || 1;
+    const featuredH = featured.offsetHeight || 1;
+    fromScale = Math.max(camera.clientWidth / featuredW, view / featuredH);
+  };
+
+  const paint = () => {
+    frame = 0;
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / travel));
+    const scale = fromScale + (1 - fromScale) * progress;
+    collage.style.transform = `translate3d(0, 50%, 0) scale(${scale})`;
+    featured.style.setProperty("--mosaic-shade", String(0.28 * progress));
+    if (headline) headline.style.opacity = String(Math.min(1, Math.max(0, (progress - 0.12) / 0.4)));
+  };
+
+  const onScroll = () => {
+    if (!frame) frame = window.requestAnimationFrame(paint);
+  };
+  const onResize = () => {
+    measure();
+    onScroll();
+  };
+
+  measure();
+  paint();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize);
+  window.addEventListener("load", onResize);
+  const observer = new ResizeObserver(onResize);
+  observer.observe(document.body);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("load", onResize);
+    if (frame) window.cancelAnimationFrame(frame);
+    root.classList.remove("is-live");
+    collage.style.transform = "";
+    featured.style.removeProperty("--mosaic-shade");
+    if (headline) headline.style.opacity = "";
+  };
+}
+
 export function mosaicRevealScroll(scope: Element | Document = document): () => void {
   const w = window as unknown as { gsap?: GsapLike; ScrollTrigger?: ScrollTriggerLike };
   const gsap = w.gsap;
   const ScrollTrigger = w.ScrollTrigger;
+  const phone = window.matchMedia("(max-width: 767px)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (phone) {
+    const selector = "[data-mosaic-reveal]";
+    const roots: MosaicRoot[] = [];
+    if (scope instanceof HTMLElement && scope.matches(selector)) roots.push(scope);
+    scope.querySelectorAll<HTMLElement>(selector).forEach((root) => roots.push(root));
+    const cleanups = roots.map((root) => {
+      root.mosaicRevealCleanup?.();
+      if (reduce) {
+        const cleanup = () => {
+          if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+        };
+        root.mosaicRevealCleanup = cleanup;
+        return cleanup;
+      }
+      const stop = bindMobileMosaic(root);
+      const cleanup = () => {
+        stop();
+        if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+      };
+      root.mosaicRevealCleanup = cleanup;
+      return cleanup;
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }
   if (!gsap || !ScrollTrigger) return () => {};
   gsap.registerPlugin(ScrollTrigger);
 
@@ -58,15 +145,6 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
 
   const cleanups = roots.map((root) => {
     root.mosaicRevealCleanup?.();
-    // iOS cannot keep this scrub smooth: it resizes tiles, blurs the headline,
-    // and pins a 400svh scene on every scroll frame. Mobile uses the static collage.
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      const cleanup = () => {
-        if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
-      };
-      root.mosaicRevealCleanup = cleanup;
-      return cleanup;
-    }
     releaseStickyAncestors(root);
     const camera = root.querySelector<HTMLElement>(".camera");
     const collage = root.querySelector<HTMLElement>("[data-collage]");
