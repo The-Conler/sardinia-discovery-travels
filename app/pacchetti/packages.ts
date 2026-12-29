@@ -300,7 +300,7 @@ export const PACKAGES: SamplePackage[] = [
     zone: null,
     days: 8,
     nights: 7,
-    priceFrom: 1200,
+    priceFrom: 1190,
     images: [
       "/pacchetti/carnevale-barbaricino.webp",
       "/pacchetti/sartiglia.webp",
@@ -651,10 +651,19 @@ export const PACKAGES: SamplePackage[] = [
     nights: 8,
     priceFrom: null,
     images: [
-      "/images/stock/experiences/alghero.webp",
-      "/images/stock/experiences/bosa.webp",
-      "/images/stock/experiences/porto-flavia.webp",
-      "/images/stock/packages/sardinia-hiking.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/alghero-bike-day.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/porto-conte-bay.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/alghero-to-bosa.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4455.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4570.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4739.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/portixeddu-panorama.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5037.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5044.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5150.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5144.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/costa-del-sud.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/bike-day-chia.webp",
     ],
     dates: [],
     it: {
@@ -735,6 +744,7 @@ export const HERO_FOCUS: Record<string, string> = {
   "esempio-nuraghi": "center 30%",
   "pacchetto-carnevale": "center 30%",
   "hike-and-history": "68% 52%",
+  "coastal-explorer-west-coast-cycling": "38% 82%",
 };
 
 /** Crop for the Carnival Package photos Valentina supplied. */

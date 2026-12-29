@@ -12,7 +12,7 @@ import { THEMES, packageDays } from "./packages";
 import type { SamplePackage } from "./packages";
 import { longevityDayPhoto, longevitySrc } from "./longevityPhotos";
 import { packageDayHeading, packageDayPhoto, packageDuration, packageGallery, packagePlace, packagePriceLine } from "./packageMedia";
-import { camminiFocus, camminiSrcSet } from "./camminiPhotos";
+import { packagePhotoAlt, packagePhotoFocus, packagePhotoSrcSet } from "./packagePhoto";
 import "../experience-detail/experience-detail.css";
 import "./longevity-gallery.css";
 import "./longevity-desktop.css";
@@ -25,7 +25,12 @@ function optionParts(name: string) {
 }
 
 function mosaicFor(pkg: SamplePackage, lang: "it" | "en") {
-  return packageGallery(pkg, lang).slice(0, 4);
+  const gallery = packageGallery(pkg, lang);
+  if (pkg.slug === "coastal-explorer-west-coast-cycling") {
+    const pick = ["alghero-bike-day", "alghero-to-bosa", "dscn4570", "dscn5037"];
+    return pick.map((name) => gallery.find((photo) => photo.src.includes(name))).filter((photo): photo is NonNullable<typeof photo> => Boolean(photo));
+  }
+  return gallery.slice(0, 4);
 }
 
 function readFavs(): string[] {
@@ -205,17 +210,17 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
         {mosaic[0] ? (
         <div className={`ed-bento n${Math.min(4, mosaic.length)}`}>
           <button type="button" className="ed-hero" onClick={() => openPhoto(mosaic[0].src)}>
-            <img src={mosaic[0].src} srcSet={camminiSrcSet(mosaic[0].src)} sizes={camminiSrcSet(mosaic[0].src) ? "60vw" : undefined} alt={mosaic[0].alt} style={camminiFocus(mosaic[0].src) ? { objectPosition: camminiFocus(mosaic[0].src) } : undefined} />
+            <img src={mosaic[0].src} srcSet={packagePhotoSrcSet(mosaic[0].src)} sizes={packagePhotoSrcSet(mosaic[0].src) ? "60vw" : undefined} alt={mosaic[0].alt} style={packagePhotoFocus(mosaic[0].src) ? { objectPosition: packagePhotoFocus(mosaic[0].src) } : undefined} />
           </button>
           {mosaic[1] ? (
           <div className="ed-side-shots">
             <button type="button" className="ed-tile" onClick={() => openPhoto(mosaic[1].src)}>
-              <img src={mosaic[1].src} srcSet={camminiSrcSet(mosaic[1].src)} sizes={camminiSrcSet(mosaic[1].src) ? "30vw" : undefined} alt={mosaic[1].alt} style={camminiFocus(mosaic[1].src) ? { objectPosition: camminiFocus(mosaic[1].src) } : undefined} />
+              <img src={mosaic[1].src} srcSet={packagePhotoSrcSet(mosaic[1].src)} sizes={packagePhotoSrcSet(mosaic[1].src) ? "30vw" : undefined} alt={mosaic[1].alt} style={packagePhotoFocus(mosaic[1].src) ? { objectPosition: packagePhotoFocus(mosaic[1].src) } : undefined} />
             </button>
             <div className="ed-side-bottom">
               {mosaic.slice(2).map((item) => (
                 <button type="button" key={item.src} className="ed-tile" onClick={() => openPhoto(item.src)}>
-                  <img src={item.src} srcSet={camminiSrcSet(item.src)} sizes={camminiSrcSet(item.src) ? "20vw" : undefined} alt={item.alt} style={camminiFocus(item.src) ? { objectPosition: camminiFocus(item.src) } : undefined} />
+                  <img src={item.src} srcSet={packagePhotoSrcSet(item.src)} sizes={packagePhotoSrcSet(item.src) ? "20vw" : undefined} alt={item.alt} style={packagePhotoFocus(item.src) ? { objectPosition: packagePhotoFocus(item.src) } : undefined} />
                 </button>
               ))}
             </div>
@@ -276,7 +281,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                     const open = openDays.has(index);
                     const longevityPhoto = pkg.slug === "longevity-in-sardinia" ? longevityDayPhoto(day.title, day.text, index) : null;
                     const dayPhoto = longevityPhoto ? longevitySrc(longevityPhoto.filename) : packageDayPhoto(pkg, day, index, lang);
-                    const dayAlt = longevityPhoto ? (it ? longevityPhoto.alt_it : longevityPhoto.alt_en) : copy.title;
+                    const dayAlt = longevityPhoto ? (it ? longevityPhoto.alt_it : longevityPhoto.alt_en) : packagePhotoAlt(dayPhoto, lang) || copy.title;
                     return (
                       <li key={`${optionId}-${day.title}`}>
                         <span className="lg-d-dot" aria-hidden="true" />
@@ -303,7 +308,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                               <div className="acc-body">
                                 <p>{day.text}</p>
                                 {dayPhoto ? (
-                                  <img src={dayPhoto} alt={dayAlt} loading="lazy" decoding="async" />
+                                  <img src={dayPhoto} srcSet={packagePhotoSrcSet(dayPhoto)} sizes={packagePhotoSrcSet(dayPhoto) ? "40vw" : undefined} alt={dayAlt} loading="lazy" decoding="async" style={packagePhotoFocus(dayPhoto) ? { objectPosition: packagePhotoFocus(dayPhoto) } : undefined} />
                                 ) : null}
                               </div>
                             </div>

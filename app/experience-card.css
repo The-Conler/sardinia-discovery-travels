@@ -80,6 +80,10 @@
 .xp-card .dest-card-photo img[src*="cammini-04.webp"] {
   object-position: 68% 52%;
 }
+.xp-card-photo img[src*="alghero-bike-day.webp"],
+.xp-card .dest-card-photo img[src*="alghero-bike-day.webp"] {
+  object-position: 38% 90%;
+}
 .xp-card-photo img[src*="olbia-airport.webp"],
 .xp-card .dest-card-photo img[src*="olbia-airport.webp"] {
   object-position: center;

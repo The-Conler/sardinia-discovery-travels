@@ -579,7 +579,7 @@ body:has(.pk-detail) { background: #161412; }
 }
 .pk-examples { scroll-margin-top: calc(140 * var(--pu)); }
 .pk-examples-block { outline: none; overflow-x: clip; }
-.pk-examples-block:focus-visible { outline: 2px solid var(--ht-teal, #2f7f88); outline-offset: 4px; }
+.pk-examples-block:focus-visible { outline: none; }
 .pk-examples-block .ht-head--stays {
   position: relative;
   display: block;
@@ -867,7 +867,7 @@ body:has(.pk-detail) { background: #161412; }
      that still reaches the top of the dots. */
   margin-top: calc(14 * var(--px, 1px));
   padding-top: calc(2 * var(--px, 1px));
-  background: #161412;
+  background: #121313;
 }
 .pk-stories-view::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .pk-stories-dots { display: flex; align-items: center; gap: calc(0.5 * var(--su)); border: 0; background: none; }
@@ -2159,7 +2159,7 @@ body:has(.pkd) .travel-header.is-top .nav-pill { background: transparent; }
    same colour as the cards above, and the photo is already there, so the
    two sections meet without a grey gap. */
 body:has(.pk-page) [data-footer-2] .scene {
-  background: transparent;
+  background: #121313;
 }
 body:has(.pk-page) [data-footer-2] .fade {
   background: transparent;

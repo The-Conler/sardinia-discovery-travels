@@ -179,7 +179,7 @@ export function SiteFooter() {
           end: () => `+=${pinTravel()}`,
           pin: true,
           pinSpacing: true,
-          anticipatePin: 1,
+          anticipatePin: 0,
           invalidateOnRefresh: true,
         }));
       }
@@ -192,9 +192,12 @@ export function SiteFooter() {
         onLeaveBack: () => scene.classList.remove("is-lit"),
       }));
 
+      const filmImg = film.querySelector("img");
+      if (filmImg?.decode) void filmImg.decode().catch(() => {});
       track(gsap.fromTo(film, { yPercent: -8 }, {
         yPercent: 8,
         ease: "none",
+        force3D: true,
         scrollTrigger: { trigger: stage, start: "top bottom", end: "bottom top", scrub: true },
       }));
 
