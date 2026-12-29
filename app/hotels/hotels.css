@@ -1000,7 +1000,59 @@
 }
 
 @media (min-width: 1024px) {
-  .ht-stay-how .ht-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ht-stay-how .ht-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: calc(16 * var(--pu));
+  }
+
+  .ht-stay-how .ht-step {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    min-height: 0;
+    padding: calc(28 * var(--pu));
+    border: 0;
+    border-radius: calc(22 * var(--pu));
+    background: #1f2121;
+  }
+
+  .ht-stay-how .ht-step-top {
+    grid-row: auto;
+    margin: 0 0 calc(18 * var(--pu));
+    padding: 0;
+  }
+
+  .ht-stay-how .ht-step-badge {
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+    color: #11b6bb;
+  }
+
+  .ht-stay-how .ht-step-badge .ht-icon {
+    width: calc(28 * var(--pu)) !important;
+    height: calc(28 * var(--pu)) !important;
+  }
+
+  .ht-stay-how .ht-step-title {
+    margin: 0;
+    font-size: calc(26 * var(--pu));
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .ht-stay-how .ht-step-text {
+    margin: calc(10 * var(--pu)) 0 0;
+    font-size: calc(16 * var(--pu));
+    line-height: 1.45;
+    color: #b9b1a7;
+  }
+
   .ht-stay-page .ht-area-body { padding-bottom: calc(64 * var(--pu)); }
   .ht-stay-page .ht-area-arrow { right: calc(16 * var(--pu)); bottom: calc(16 * var(--pu)); }
 }
