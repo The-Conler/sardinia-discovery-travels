@@ -2159,7 +2159,7 @@ body:has(.pkd) .travel-header.is-top .nav-pill { background: transparent; }
    same colour as the cards above, and the photo is already there, so the
    two sections meet without a grey gap. */
 body:has(.pk-page) [data-footer-2] .scene {
-  background: transparent;
+  background: #121313;
 }
 body:has(.pk-page) [data-footer-2] .fade {
   background: transparent;
