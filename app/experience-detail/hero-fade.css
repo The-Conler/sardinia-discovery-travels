@@ -1081,3 +1081,25 @@ html[data-theme="light"] .hf-cta {
     font-weight: 400;
   }
 }
+
+@media (max-width: 767px) {
+  .hf .ed-booking input[type="date"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    height: 48px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: #121313;
+    -webkit-appearance: none;
+    appearance: none;
+    color-scheme: dark;
+  }
+  .hf .ed-booking input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}

@@ -70,9 +70,10 @@ const SERVICES: Row[] = [
 ];
 
 const EXPLORE: Row[] = [
-  { en: "About Sardinia", it: "La Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
-  { en: "Events", it: "Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
-  { en: "Guides", it: "Guide", href: "/blue-zone", image: "/explore/blue-zone.webp" },
+  { en: "About Sardinia", it: "Scopri la Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
+  { en: "The Blue Zone", it: "La Blue Zone", href: "/blue-zone", image: "/explore/blue-zone.webp" },
+  { en: "Top Events", it: "Top Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
+  { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
 ];
 
 const DESTINATIONS: Row[] = [

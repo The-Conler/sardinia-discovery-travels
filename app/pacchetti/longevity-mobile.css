@@ -126,7 +126,7 @@
     cursor: pointer;
   }
 
-  .lg-m-facts { padding: 8px 64px 0 20px; }
+  .lg-m-facts { padding: 8px 16px 0; }
   .lg-m-facts > div {
     display: flex;
     align-items: center;
@@ -147,14 +147,14 @@
   .lg-m-facts strong { display: block; margin-top: 2px; color: #fff; font-size: 16px; font-weight: 650; }
 
   .lg-m-quote {
-    margin: 22px 64px 0 20px;
+    margin: 22px 16px 0;
     color: rgba(248, 244, 238, 0.82);
     font-size: 16px;
     font-style: italic;
     line-height: 1.45;
   }
 
-  .lg-m-choose, .lg-m-itin, .lg-m-included, .lg-m-know { padding: 28px 64px 0 20px; }
+  .lg-m-choose, .lg-m-itin, .lg-m-included, .lg-m-know { padding: 28px 16px 0; }
   .lg-m-form { padding: 18px 16px 16px; }
   .lg-m-choose > div { display: flex; flex-direction: column; gap: 10px; }
   .lg-m-choose button {
@@ -274,7 +274,7 @@
     }
   }
 
-  .pkd.is-longevity .lg-m .lg-gallery { padding: 28px 64px 0 20px; }
+  .pkd.is-longevity .lg-m .lg-gallery { padding: 28px 16px 0; }
   .lg-m .lg-gallery h2 { font-size: 28px; }
   .lg-m .lg-gallery > p { display: none; }
   .lg-m .lg-gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -309,7 +309,7 @@
   .lg-m-know ul { margin: 0; padding-left: 18px; }
 
   .lg-m-form {
-    margin: 28px 64px 0 20px;
+    margin: 28px 16px 0;
     padding: 18px 16px 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
@@ -332,15 +332,26 @@
   .lg-m-form select,
   .lg-m-form input {
     display: block;
+    box-sizing: border-box;
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     margin-top: 6px;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 12px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 12px;
     background: #121313;
     color: #f8f4ee;
     font: inherit;
+  }
+  .lg-m-form input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    color-scheme: dark;
+  }
+  .lg-m-form input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
   }
   .lg-m-submit, .lg-m-add {
     display: flex;

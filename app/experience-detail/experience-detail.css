@@ -361,6 +361,23 @@
   color: #f8f4ee;
   font: inherit;
 }
+@media (max-width: 767px) {
+  .ed-booking input[type="date"] {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    height: 48px;
+    -webkit-appearance: none;
+    appearance: none;
+    color-scheme: dark;
+  }
+  .ed-booking input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
+}
 .ed-options { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
 .ed-options-label {
   margin: 0;

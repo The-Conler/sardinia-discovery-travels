@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { LONGEVITY_PHOTOS, longevitySrc, type LongevityPhoto } from "./longevityPhotos";
 import "./longevity-gallery.css";
 
@@ -25,8 +26,8 @@ export function LongevityGallery({ it, headingId = "lg-gallery-title" }: { it: b
       <p>{it ? "Le fotografie del viaggio nella Blue Zone, dal bosco di Santa Barbara ai laboratori e agli incontri." : "Photographs from the Blue Zone journey, from the Santa Barbara forest to the workshops and local encounters."}</p>
       <div className="lg-gallery-grid">
         {LONGEVITY_PHOTOS.map((item, index) => (
-          <figure key={item.filename}>
-            <button type="button" onClick={() => setOpen(index)} aria-label={it ? item.alt_it : item.alt_en}>
+          <figure key={item.filename} className={index > 3 ? "is-extra" : undefined}>
+            <button type="button" onClick={() => setOpen(index)} aria-label={index === 3 && LONGEVITY_PHOTOS.length > 4 ? (it ? `Apri la galleria, altre ${LONGEVITY_PHOTOS.length - 4} foto` : `Open gallery, ${LONGEVITY_PHOTOS.length - 4} more photos`) : (it ? item.alt_it : item.alt_en)}>
               <img
                 src={longevitySrc(item.filename)}
                 alt={it ? item.alt_it : item.alt_en}
@@ -35,6 +36,7 @@ export function LongevityGallery({ it, headingId = "lg-gallery-title" }: { it: b
                 loading="lazy"
                 decoding="async"
               />
+              {index === 3 && LONGEVITY_PHOTOS.length > 4 ? <span className="lg-gallery-more">+{LONGEVITY_PHOTOS.length - 4}</span> : null}
             </button>
           </figure>
         ))}
@@ -45,7 +47,8 @@ export function LongevityGallery({ it, headingId = "lg-gallery-title" }: { it: b
 }
 
 function LongevityLightbox({ photo, it, onClose, onStep }: { photo: LongevityPhoto; it: boolean; onClose: () => void; onStep: (dir: number) => void }) {
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="lg-lightbox" role="dialog" aria-modal="true" aria-label={it ? photo.alt_it : photo.alt_en} onClick={onClose}>
       <button type="button" className="lg-lightbox-close" onClick={onClose} aria-label={it ? "Chiudi" : "Close"}>×</button>
       <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); onStep(-1); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
@@ -53,6 +56,7 @@ function LongevityLightbox({ photo, it, onClose, onStep }: { photo: LongevityPho
         <img src={longevitySrc(photo.filename)} alt={it ? photo.alt_it : photo.alt_en} width={photo.width} height={photo.height} decoding="async" />
       </figure>
       <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); onStep(1); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
-    </div>
+    </div>,
+    document.body,
   );
 }
