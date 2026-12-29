@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCheck, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
@@ -264,8 +266,8 @@ export function HeroFadeDetailView({
           <section className="hf-sec">
             <h2>{copy.includes}</h2>
             <ul className="hf-inc">
-              {model.included.map((item) => <li key={item}><span>✓</span>{item}</li>)}
-              {model.excluded.map((item) => <li key={item} className="is-out"><span>×</span>{item}</li>)}
+              {model.included.map((item) => <li key={item}><UiCheck />{item}</li>)}
+              {model.excluded.map((item) => <li key={item} className="is-out"><UiCross />{item}</li>)}
             </ul>
           </section>
         ) : null}
@@ -321,13 +323,13 @@ export function HeroFadeDetailView({
       {light != null && photos[light] && typeof document !== "undefined" ? createPortal(
         <div className="hf-light" role="dialog" aria-modal="true" aria-label={copy.photos}>
           <button type="button" className="hf-light-back" aria-label={copy.close} onClick={() => setLight(null)} />
-          <button type="button" className="hf-light-x" aria-label={copy.close} onClick={() => setLight(null)}>×</button>
+          <button type="button" className="hf-light-x" aria-label={copy.close} onClick={() => setLight(null)}><UiCross /></button>
           {photos.length > 1 ? (
-            <button type="button" className="hf-light-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}>‹</button>
+            <button type="button" className="hf-light-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}><UiChevronLeft /></button>
           ) : null}
           <img src={photos[light].src} srcSet={photos[light].srcSet} alt={photos[light].alt} />
           {photos.length > 1 ? (
-            <button type="button" className="hf-light-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}>›</button>
+            <button type="button" className="hf-light-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}><UiChevronRight /></button>
           ) : null}
         </div>,
         document.body,

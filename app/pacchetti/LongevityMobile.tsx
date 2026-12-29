@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useState } from "react";
 import { openBasketDrawer, toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
@@ -203,7 +205,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
           {it ? "Ospiti" : "Guests"}
           <input type="number" min={1} max={30} value={guests} onChange={(event) => setGuests(Math.max(1, Math.min(30, Number(event.target.value) || 1)))} />
         </label>
-        <a className="lg-m-submit" href={requestHref}>{it ? "Richiedi questo viaggio →" : "Request this trip →"}</a>
+        <a className="lg-m-submit" href={requestHref}>{it ? "Richiedi questo viaggio" : "Request this trip"} <UiArrow /></a>
         <button type="button" className="lg-m-add" onClick={addSelection}>{inBasket ? (it ? "Nella selezione" : "In your trip selection") : (it ? "Aggiungi alla selezione" : "Add to my trip selection")}</button>
       </section>
       {bar}

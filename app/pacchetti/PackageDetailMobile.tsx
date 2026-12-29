@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
@@ -153,7 +155,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
   const bar = barOn ? (
     <div className={`pkd-phone-bar${barAway ? " is-away" : ""}`}>
       <b>{barLead}</b>
-      <a href={requestHref}>{it ? "Richiedi →" : "Request →"}</a>
+      <a href={requestHref}>{it ? "Richiedi" : "Request"} <UiArrow /></a>
     </div>
   ) : null;
 
@@ -195,7 +197,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       <div className="pkd-phone-actions">
         <a className="pkd-phone-request button-02" href={requestHref} ref={requestRef}>
           <span className="inner">{it ? "Richiedi questo viaggio" : "Request this trip"}</span>
-          <span className="circle" aria-hidden="true"><span>→</span></span>
+          <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
         </a>
         <button type="button" className={inBasket ? "is-on" : ""} aria-pressed={inBasket} aria-label={inBasket ? (it ? "Rimuovi dalla selezione" : "Remove from your trip") : (it ? "Aggiungi al tuo viaggio" : "Add to your trip")} onClick={() => toggleBasket(basketId)}>
           <Icon name="basket" />

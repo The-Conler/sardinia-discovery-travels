@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PK } from "./copy";
@@ -210,7 +212,7 @@ export function PackagesView() {
       <PackageMobileList lang={lang === "it" ? "it" : "en"} query={query} />
 
       <PackageHow lang={lang} />
-      <a className="pk-mobile-custom" href="/plan-your-trip">{lang === "it" ? "Pianifica un viaggio su misura →" : "Plan a custom trip →"}</a>
+      <a className="pk-mobile-custom" href="/plan-your-trip">{lang === "it" ? "Pianifica un viaggio su misura" : "Plan a custom trip"} <UiArrow /></a>
     </div>
   );
 }

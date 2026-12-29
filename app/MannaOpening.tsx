@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useState, type ReactNode } from "react";
 import { HeroSearchMobile, type HeroSearchField } from "./HeroSearchMobile";
 import { StockMark } from "./stock/StockLabel";
@@ -74,11 +76,11 @@ export function MannaOpening({
             <div className="manna-actions">
               <button type="button" className="button-02 manna-cta" onClick={onExplore}>
                 <span className="inner">{explore}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
+                <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
               </button>
               <a className="button-02 manna-cta is-dark" href="/plan-your-trip">
                 <span className="inner">{plan}</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
+                <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
               </a>
             </div>
           </div>

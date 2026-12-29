@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow } from "../galleryKey";
@@ -53,11 +55,11 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
   }, [onClose, onNav]);
   return createPortal(
     <div className="north-lightbox" role="dialog" aria-modal="true" onClick={onClose}>
-      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
-      <button type="button" className="north-lightbox-nav prev" onClick={(event) => { event.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
+      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close"><UiCross /></button>
+      <button type="button" className="north-lightbox-nav prev" onClick={(event) => { event.stopPropagation(); onNav(-1); }} aria-label="Previous image"><UiChevronLeft /></button>
       <img className="north-lightbox-img" src={images[index]} alt="Sardinia travel photo" onClick={(event) => event.stopPropagation()} />
       <StockMark src={images[index]} corner="right" />
-      <button type="button" className="north-lightbox-nav next" onClick={(event) => { event.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
+      <button type="button" className="north-lightbox-nav next" onClick={(event) => { event.stopPropagation(); onNav(1); }} aria-label="Next image"><UiChevronRight /></button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
     </div>,
     document.body,
@@ -229,8 +231,8 @@ export function PackageDrawer({
           )}
         </div>
         <div className="nsp-foot">
-          <a className="button-02" href={`/contact?${new URLSearchParams({ experience: pkg.slug, title: copy.title })}`}><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
-          <a className="button-02 button-02--teal" href="/contact"><span className="inner">View availability</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+          <a className="button-02" href={`/contact?${new URLSearchParams({ experience: pkg.slug, title: copy.title })}`}><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
+          <a className="button-02 button-02--teal" href="/contact"><span className="inner">View availability</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
           <ul className="nsp-checks">
             <li><Line name="check" /> Free cancellation up to 24 hours before</li>
             <li><Line name="check" /> Confirmation within 24 hours</li>

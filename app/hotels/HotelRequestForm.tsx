@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
@@ -320,7 +322,7 @@ function TealButton({ children, type = "button", onClick }: { children: ReactNod
     <button type={type} className="button-02 button-02--teal ct-btn" onClick={onClick}>
       <span className="inner">{children}</span>
       <span className="circle" aria-hidden="true">
-        <span>→</span>
+        <span><UiArrow /></span>
       </span>
     </button>
   );

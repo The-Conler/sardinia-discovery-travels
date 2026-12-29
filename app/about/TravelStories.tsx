@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrowUpRight } from "../UiGlyph";
+
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
@@ -578,7 +580,7 @@ export function TravelStories() {
                       <p>{it ? story.itText : story.text}</p>
                       <a className="ab-story-cta" href={story.href} tabIndex={duplicate || physical !== LEADING ? -1 : 0}>
                         {it ? story.itCta : story.cta}
-                        <span aria-hidden="true">↗</span>
+                        <UiArrowUpRight />
                       </a>
                     </div>
                   </div>

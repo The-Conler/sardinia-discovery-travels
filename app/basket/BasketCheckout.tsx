@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowLeft, UiCheck } from "../UiGlyph";
+
 import { useEffect, useState, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { Calendar, MonthPicker } from "../plan-your-trip/configurator";
@@ -142,7 +144,7 @@ export function BasketCheckout() {
   const head = (
     <header className="xb-head">
       <a className="xb-logo" href="/"><img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" /></a>
-      <a className="xb-back" href={EXPERIENCES_HREF}>← {t.browse}</a>
+      <a className="xb-back" href={EXPERIENCES_HREF}><UiArrowLeft /> {t.browse}</a>
     </header>
   );
 
@@ -151,7 +153,7 @@ export function BasketCheckout() {
       <div className="xb-page">
         {head}
         <div className="xb-thanks">
-          <span className="xb-thanks-mark" aria-hidden="true">✓</span>
+          <span className="xb-thanks-mark" aria-hidden="true"><UiCheck /></span>
           <h1>{t.thanks}</h1>
           <p>{t.thanksSub}</p>
           <p>{t.thanksClear}</p>
@@ -287,7 +289,7 @@ export function BasketCheckout() {
                   {errors.privacy && <small className="xb-err">{errors.privacy}</small>}
                   {errors.form && <p className="xb-err" role="alert">{errors.form}</p>}
                   <div className="xb-send-desk">
-                    <button type="submit" className="xb-primary" disabled={sending}>{sending ? t.sending : `${t.send} →`}</button>
+                    <button type="submit" className="xb-primary" disabled={sending}>{sending ? t.sending : <>{t.send} <UiArrow /></>}</button>
                     <p className="xb-remind">{t.request}</p>
                   </div>
                 </div>
@@ -296,7 +298,7 @@ export function BasketCheckout() {
             {dock ? createPortal(
               <div className="xb-bar">
                 {errors.form && <p role="alert">{errors.form}</p>}
-                <button type="submit" form="xb-form" className="xb-primary" disabled={sending}>{sending ? t.sending : `${t.send} →`}</button>
+                <button type="submit" form="xb-form" className="xb-primary" disabled={sending}>{sending ? t.sending : <>{t.send} <UiArrow /></>}</button>
                 <p className="xb-remind">{t.request}</p>
               </div>,
               document.body,

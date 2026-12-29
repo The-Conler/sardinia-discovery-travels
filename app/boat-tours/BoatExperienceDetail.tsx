@@ -393,7 +393,7 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
     bringTitle: it ? "Cosa portare" : "What to bring",
     languages: it ? "Lingue" : "Languages",
     know: it ? "Da sapere" : "Good to know",
-    directionsGo: it ? "Indicazioni ↗" : "Get directions ↗",
+    directionsGo: it ? "Indicazioni" : "Get directions",
     view: it ? "Foto" : "Photographs",
     more: it ? "Leggi tutto" : "Read more",
     less: it ? "Mostra meno" : "Show less",

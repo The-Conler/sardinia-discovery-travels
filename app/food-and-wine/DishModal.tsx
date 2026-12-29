@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCross } from "../UiGlyph";
+
 import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
@@ -73,7 +75,7 @@ export function DishModal({
         aria-labelledby={titleId}
         ref={dialogRef}
       >
-        <button ref={closeRef} type="button" className="fw-dish-close" onClick={onClose} aria-label={it ? "Chiudi" : "Close"}>×</button>
+        <button ref={closeRef} type="button" className="fw-dish-close" onClick={onClose} aria-label={it ? "Chiudi" : "Close"}><UiCross /></button>
         <div className="fw-dish-photo">
           <img src={dish.image} alt={dish.title} />
           <StockMark src={dish.image} corner="right" />

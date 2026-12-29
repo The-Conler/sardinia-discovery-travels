@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { galleryArrow, modalGalleryOpen } from "../galleryKey";
 import { PK } from "./copy";
@@ -537,7 +539,7 @@ export function PackageExamples({ lang }: { lang: "it" | "en" }) {
                     <div className="pk-story-actions">
                       <a className="pk-story-cta button-02" href={`/pacchetti/${pkg.slug}`}>
                         <div className="inner">{t.discover}</div>
-                        <div className="circle" aria-hidden="true"><span>→</span></div>
+                        <div className="circle" aria-hidden="true"><span><UiArrow /></span></div>
                       </a>
                       <PackageStoryBasket slug={pkg.slug} />
                     </div>

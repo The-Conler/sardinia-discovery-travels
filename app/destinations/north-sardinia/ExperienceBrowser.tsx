@@ -1,4 +1,6 @@
 "use client";
+
+import { UiArrow, UiCross, UiChevronLeft, UiChevronRight } from "../../UiGlyph";
 import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow } from "../../galleryKey";
@@ -100,11 +102,11 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
   }, [onClose, onNav]);
   return createPortal(
     <div className="north-lightbox" role="dialog" aria-modal="true" onClick={onClose}>
-      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
-      <button type="button" className="north-lightbox-nav prev" onClick={e => { e.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
+      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close"><UiCross /></button>
+      <button type="button" className="north-lightbox-nav prev" onClick={e => { e.stopPropagation(); onNav(-1); }} aria-label="Previous image"><UiChevronLeft /></button>
       <img className="north-lightbox-img" src={images[index]} alt="Sardinia travel photo" onClick={e => e.stopPropagation()} />
       {isStockPhoto(images[index]) ? <StockLabel corner="right" /> : null}
-      <button type="button" className="north-lightbox-nav next" onClick={e => { e.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
+      <button type="button" className="north-lightbox-nav next" onClick={e => { e.stopPropagation(); onNav(1); }} aria-label="Next image"><UiChevronRight /></button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
     </div>,
     document.body,
@@ -409,8 +411,8 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
         </div>
       )}
       <div data-anim className="nsp-foot">
-        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
-        <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
+        <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
       </div>
       </div>
       {lightbox !== null && slides.length > 0 && typeof document !== "undefined" && <Lightbox images={slides} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}

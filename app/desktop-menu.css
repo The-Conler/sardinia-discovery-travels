@@ -53,13 +53,8 @@
     color: #161819;
     border-color: rgba(0, 0, 0, 0.22);
   }
-  .site-menu-close svg { display: none; }
-  .site-menu-close::after {
-    content: "×";
-    font-size: 26px;
-    font-weight: 400;
-    line-height: 1;
-  }
+  .site-menu-close svg { display: block; width: 18px; height: 18px; }
+  .site-menu-close::after { content: none; }
 
   .desktop-menu {
     display: flex;

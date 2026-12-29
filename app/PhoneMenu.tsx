@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCross } from "./UiGlyph";
+
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { menuThumb } from "./menuThumbs";
 import { MAIL_HREF, TEL_HREF, WHATSAPP_URL } from "./contactInfo";
@@ -197,7 +199,7 @@ export function PhoneMenu({
           <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
         </a>
         <button className="site-menu-close phone-menu-close" type="button" aria-label={it ? "Chiudi" : "Close"} onClick={onClose}>
-          <span aria-hidden="true">×</span>
+          <UiCross />
         </button>
       </div>
 

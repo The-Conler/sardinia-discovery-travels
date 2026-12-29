@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
@@ -264,7 +266,7 @@ export function PackageHero({
           ) : null}
           <p className="pk-slidehero-note">{t.sampleLine}</p>
           <div className="pk-slidehero-actions">
-            <a className="pk-slidehero-btn is-fill" href={packageHref}>{t.viewTrip} <span aria-hidden="true">→</span></a>
+            <a className="pk-slidehero-btn is-fill" href={packageHref}>{t.viewTrip} <UiArrow /></a>
             <a className="pk-slidehero-btn is-line" href="#pk-packages" onClick={onExplore}>{t.allPackages}</a>
           </div>
         </div>

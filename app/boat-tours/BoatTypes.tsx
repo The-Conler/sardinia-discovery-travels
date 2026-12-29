@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowLeft, UiArrowUpRight, UiChevronLeft, UiChevronRight, UiCross } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { createPortal } from "react-dom";
@@ -271,8 +273,8 @@ export function BoatTypes() {
             })}
           </div>
         </div>
-        <button className="boatfleets-prev" type="button" aria-label={it ? "Barca precedente" : "Previous boat"} disabled={index === 0} onClick={() => go(index - 1)}>←</button>
-        <button className="boatfleets-next" type="button" aria-label={it ? "Barca successiva" : "Next boat"} disabled={index >= reachIndex} onClick={() => go(index + 1)}>→</button>
+        <button className="boatfleets-prev" type="button" aria-label={it ? "Barca precedente" : "Previous boat"} disabled={index === 0} onClick={() => go(index - 1)}><UiArrowLeft /></button>
+        <button className="boatfleets-next" type="button" aria-label={it ? "Barca successiva" : "Next boat"} disabled={index >= reachIndex} onClick={() => go(index + 1)}><UiArrow /></button>
       </div>
 
       <div
@@ -361,7 +363,7 @@ export function BoatTypes() {
         };
         return (
         <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={heading} onClick={() => setOpen(null)}>
-          <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
+          <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}><UiCross /></button>
           <div className="bf-fleet" onClick={(event) => event.stopPropagation()}>
             <aside>
               <p className="bf-kicker"><Icon name="sailboat" />{it ? "La nostra flotta" : "Our fleet"}</p>
@@ -387,9 +389,9 @@ export function BoatTypes() {
                 </header>
                 <div className={expanded ? "bf-frame is-full" : "bf-frame"}>
                   {photos[shot] ? <img src={photos[shot]} alt="Sardinia travel photo" /> : null}
-                  {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}>‹</button> : null}
-                  {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}>›</button> : null}
-                  <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}>↗</button>
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}><UiChevronLeft /></button> : null}
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}><UiChevronRight /></button> : null}
+                  <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}><UiArrowUpRight /></button>
                 </div>
                 <div className="bf-thumbs">
                   {photos.map((src, photoIndex) => (

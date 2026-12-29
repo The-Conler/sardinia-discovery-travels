@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowDown } from "../UiGlyph";
+
 import { useEffect, useState, type MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
@@ -38,7 +40,7 @@ function CardPill({ label }: { label: string }) {
   return (
     <span className="button-02 as-pill">
       <span className="inner">{label}</span>
-      <span className="circle" aria-hidden="true"><span>→</span></span>
+      <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
     </span>
   );
 }
@@ -205,7 +207,7 @@ export function AboutSardiniaView() {
           <p className="as-lead">{t.lead}</p>
           <div className="as-jumps">
             {t.jumps.map((jump) => (
-              <a key={jump.href} href={jump.href} onClick={go(jump.href.slice(1))}>{jump.label} <span aria-hidden="true">↓</span></a>
+              <a key={jump.href} href={jump.href} onClick={go(jump.href.slice(1))}>{jump.label} <UiArrowDown /></a>
             ))}
           </div>
         </div>
@@ -352,7 +354,7 @@ export function AboutSardiniaView() {
           <p>{t.ctaNote}</p>
           <a className="button-02 as-pill" href="/plan-your-trip">
             <span className="inner">{t.ctaLabel}</span>
-            <span className="circle" aria-hidden="true"><span>→</span></span>
+            <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
           </a>
         </div>
       </section>

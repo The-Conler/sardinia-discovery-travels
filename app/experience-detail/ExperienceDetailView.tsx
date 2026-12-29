@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCheck, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
@@ -227,7 +229,9 @@ function MobileDetail({
 
       <div className="ed-m-body">
         <div className="ed-m-trust">
-          <span aria-hidden="true">✦</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></svg>
+          </span>
           <div>
             <b>{copy.curatedTeam}</b>
             <p>{copy.curatedTeamLead}</p>
@@ -236,7 +240,19 @@ function MobileDetail({
         <div className="ed-m-feats">
           {rows.map((row) => (
             <div className="ed-m-feat" key={row.key}>
-              <span className="ed-m-ico" aria-hidden="true">{row.key === "group" ? "☺" : row.key === "duration" ? "◷" : row.key === "lang" ? "⚑" : row.key === "pay" ? "▭" : "▣"}</span>
+              <span className="ed-m-ico" aria-hidden="true">
+                {row.key === "group" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                ) : row.key === "duration" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                ) : row.key === "lang" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                ) : row.key === "pay" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="12" x="3" y="6" rx="2" /><path d="M3 10h18" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="16" x="4" y="4" rx="2" /><path d="m8 12 3 3 5-6" /></svg>
+                )}
+              </span>
               <div>
                 <b>{row.title}</b>
                 <p>{row.text}</p>
@@ -285,8 +301,8 @@ function MobileDetail({
           <section className="ed-m-sec">
             <h2>{copy.includes}</h2>
             <ul className="ed-m-inc">
-              {model.included.map((item) => <li key={item}><span>✓</span>{item}</li>)}
-              {model.excluded.map((item) => <li key={item} className="is-out"><span>×</span>{item}</li>)}
+              {model.included.map((item) => <li key={item}><UiCheck />{item}</li>)}
+              {model.excluded.map((item) => <li key={item} className="is-out"><UiCross />{item}</li>)}
             </ul>
           </section>
         ) : null}
@@ -332,7 +348,7 @@ function MobileDetail({
             <b>{leadLine}</b>
             <small>{copy.barSub}</small>
           </div>
-          <button type="button" onClick={scrollToBook}>{copy.barCheck}</button>
+          <button type="button" onClick={scrollToBook}>{copy.barCheck} <UiArrow /></button>
           <button type="button" className="ed-m-bar-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
             {basket.length > 0 ? <i>{basket.length}</i> : null}
@@ -349,7 +365,7 @@ function FactList({ items, excluded }: { items: string[]; excluded?: boolean }) 
     <ul>
       {items.map((item) => (
         <li key={item} className={excluded ? "is-out" : undefined}>
-          <span className={excluded ? "ed-cross" : "ed-check"} aria-hidden="true">{excluded ? "×" : "✓"}</span>
+          <span className={excluded ? "ed-cross" : "ed-check"} aria-hidden="true">{excluded ? <UiCross /> : <UiCheck />}</span>
           <span>{item}</span>
         </li>
       ))}
@@ -572,7 +588,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 <p className="ed-eyebrow">Sardinia Discovery Travels</p>
                 <h2>{copy.curated}</h2>
                 <p>{copy.curatedLead}</p>
-                <a className="ed-link" href="/plan-your-trip">{copy.plan}</a>
+                <a className="ed-link" href="/plan-your-trip">{copy.plan} <UiArrow /></a>
               </article>
             </div>
           </div>
@@ -630,15 +646,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
       {light != null && photos[light] ? createPortal(
         <div className="ed-light" role="dialog" aria-modal="true" aria-label={copy.photos}>
           <button type="button" className="ed-light-back" aria-label={copy.close} onClick={() => setLight(null)} />
-          <button type="button" className="ed-light-x" aria-label={copy.close} onClick={() => setLight(null)}>×</button>
+          <button type="button" className="ed-light-x" aria-label={copy.close} onClick={() => setLight(null)}><UiCross /></button>
           {photos.length > 1 ? (
-            <button type="button" className="ed-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}>‹</button>
+            <button type="button" className="ed-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}><UiChevronLeft /></button>
           ) : null}
           <div className="ed-light-frame">
             <img src={photos[light].src} srcSet={photos[light].srcSet} alt={photos[light].alt} />
           </div>
           {photos.length > 1 ? (
-            <button type="button" className="ed-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}>›</button>
+            <button type="button" className="ed-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}><UiChevronRight /></button>
           ) : null}
           <p>{light + 1} / {photos.length}</p>
         </div>,

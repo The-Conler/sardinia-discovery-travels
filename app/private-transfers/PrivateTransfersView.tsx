@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import type { MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { TRANSFER_COPY } from "./copy";
@@ -49,7 +51,7 @@ export function PrivateTransfersView() {
             ))}
           </ul>
           <a className="pt-cream" href="#booking" onClick={scrollToBooking}>
-            {t.heroCta} <span aria-hidden="true">→</span>
+            {t.heroCta} <UiArrow />
           </a>
         </div>
       </section>
@@ -68,7 +70,7 @@ export function PrivateTransfersView() {
             <p>{t.customLead}</p>
           </div>
           <a className="pt-cream" href="/plan-your-trip">
-            {t.customCta} <span aria-hidden="true">→</span>
+            {t.customCta} <UiArrow />
           </a>
         </div>
       </section>

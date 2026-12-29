@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
@@ -263,7 +265,7 @@ export function SiteFooter() {
             <h2>{line}</h2>
             <a className="cta button-02" href="/plan-your-trip" onClick={() => { void import("./analytics").then((mod) => mod.trackBeginTripPlan("footer")); }}>
               <span className="inner">{plan}</span>
-              <span className="circle" aria-hidden="true"><span>→</span></span>
+              <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
             </a>
           </div>
           <div className="dim" aria-hidden="true" data-footer-dim />

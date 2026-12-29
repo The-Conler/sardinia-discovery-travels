@@ -1532,7 +1532,7 @@
     top: auto;
     right: auto;
     width: min(220px, 62vw);
-    margin: 16px auto 0;
+    margin: 16px 0 0 16px;
     transform: none;
     border-radius: 16px;
   }

@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { StockLabel, StockMark } from "../stock/StockLabel";
@@ -502,7 +504,7 @@ export function BlueZoneView() {
           </div>
           <a className="button-02 bz-xp-banner-cta" href={it ? "/plan-your-trip?lang=it" : "/plan-your-trip"}>
             <span className="inner">{t.experiencesCta}</span>
-            <span className="circle" aria-hidden="true"><span>→</span></span>
+            <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
           </a>
         </div>
         <Catalogue
