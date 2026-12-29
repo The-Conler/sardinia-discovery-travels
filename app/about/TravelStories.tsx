@@ -607,8 +607,8 @@ export function TravelStories() {
         {stories.map((story) => {
           const title = it ? story.itTitle : story.title;
           return (
-            <a className="ab-plan-card" href={story.href} key={story.title}>
-              <img src={story.img} alt="Sardinia travel photo" style={story.pos ? { objectPosition: story.pos } : undefined} />
+            <a className="ab-plan-card" href={story.href} data-plan={story.title} key={story.title}>
+              <img src={story.img} alt="Sardinia travel photo" />
               <StockMark src={story.img} />
               <span className="ab-plan-shade" aria-hidden="true" />
               <span className="ab-plan-copy">

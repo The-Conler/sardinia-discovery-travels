@@ -206,6 +206,9 @@ export function AboutView() {
                 lang,
               )}
             </p>
+            <ul className="ab-open-pills ab-open-pills--desk">
+              {pills.map((pill) => <li key={pill}>{pill}</li>)}
+            </ul>
           </div>
           <div className="ab-open-col ab-open-col--local">
             <p className="ab-open-mark"><span>+</span> {say("Local expertise", "Conoscenza locale", lang)}</p>
@@ -230,9 +233,17 @@ export function AboutView() {
               height={1000}
               decoding="async"
             />
-            <ul className="ab-open-pills">
-              {pills.map((pill) => <li key={pill}>{pill}</li>)}
-            </ul>
+            <div className="ab-profile-copy">
+              <p className="ab-open-mark">{say("Local expertise", "Conoscenza locale", lang)}</p>
+              <h2>{say("Designed firsthand by Claudio", "Pensati di persona da Claudio", lang)}</h2>
+              <p>
+                {say(
+                  "Born and raised on this island, Claudio designs each trip from deep knowledge of the territory, with selected local partners and attention to every detail.",
+                  "Nato e cresciuto su quest'isola, Claudio costruisce ogni viaggio sulla conoscenza profonda del territorio, con partner locali selezionati e attenzione a ogni dettaglio.",
+                  lang,
+                )}
+              </p>
+            </div>
           </aside>
         </div>
       </section>
