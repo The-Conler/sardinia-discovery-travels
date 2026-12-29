@@ -392,36 +392,32 @@ export function TransferBooking() {
             <Stepper label={t.luggage} value={luggage} min={0} onChange={setLuggage} />
           </div>
 
-          <div className="pt-chips">
-            {t.chips.map((chip) => {
-              if (chip.id === "return" && mode !== "single") return null;
-              const on = chip.id === "return" ? tripType === "return" : chips[chip.id];
-              return (
-                <button key={chip.id} type="button" className={on ? "is-on" : undefined} aria-pressed={on} onClick={() => toggleChip(chip.id)}>
+          <div className="pt-included">
+            <p>{t.included}</p>
+            <ul>
+              {t.chips.filter((chip) => chip.id === "meet" || chip.id === "track").map((chip) => (
+                <li key={chip.id}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7 10 17l-5-5" /></svg>
                   {chip.label}
-                </button>
-              );
-            })}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <div className="pt-fare">
-            <div className="pt-fare-route">
-              <span>{mode === "single" ? t.route : t.service}</span>
-              <strong>{routeLabel}</strong>
-              <small>
-                {mode === "single" && route ? `${route.km} km · ${fmtTime(route.minutes)} · ` : ""}
-                {t.vehicle}
-              </small>
+          <div className="pt-optional">
+            <p>{t.optionalRequests}</p>
+            <div className="pt-chips">
+              {t.chips.map((chip) => {
+                if (chip.id === "meet" || chip.id === "track") return null;
+                if (chip.id === "return" && mode !== "single") return null;
+                const on = chip.id === "return" ? tripType === "return" : chips[chip.id];
+                return (
+                  <button key={chip.id} type="button" className={on ? "is-on" : undefined} aria-pressed={on} onClick={() => toggleChip(chip.id)}>
+                    {chip.label}
+                  </button>
+                );
+              })}
             </div>
-            <div className="pt-fare-price">
-              <span>{t.fare}</span>
-              <strong>{fare != null ? eur(fare) : "—"}</strong>
-              <em>{t.fareNote}</em>
-            </div>
-            <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
-              {t.quote} <UiArrow />
-            </button>
-            <TransferBasketButton />
           </div>
 
           {notice && !contactOpen ? <p className="pt-notice">{notice}</p> : null}
@@ -462,9 +458,35 @@ export function TransferBooking() {
         </div>
 
         <div className="pt-map-wrap">
-          <p className="pt-map-badge is-route">{routeLabel}</p>
-          {route ? <p className="pt-map-badge is-meta">{route.km} km · ~{route.minutes} min</p> : null}
-          <div className="pt-map" ref={mapRef} aria-label={mode === "stay" ? t.mapCaptionStay : t.mapCaption} />
+          <div className="pt-map-stage">
+            <p className="pt-map-badge is-route">{routeLabel}</p>
+            {route ? <p className="pt-map-badge is-meta">{route.km} km · ~{route.minutes} min</p> : null}
+            <div className="pt-map" ref={mapRef} aria-label={mode === "stay" ? t.mapCaptionStay : t.mapCaption} />
+          </div>
+          <div className="pt-fare">
+            <div className="pt-fare-copy">
+              <div className="pt-fare-route">
+                <span>{mode === "single" ? t.route : t.service}</span>
+                <strong>{routeLabel}</strong>
+              </div>
+              <div className="pt-fare-meta">
+                <span>{t.distance}</span>
+                <strong>{mode === "single" && route ? `${route.km} km · ${fmtTime(route.minutes)}` : "—"}</strong>
+                <small>{t.vehicle}</small>
+              </div>
+            </div>
+            <div className="pt-fare-action">
+              <div className="pt-fare-price">
+                <span>{t.fare}</span>
+                <strong>{fare != null ? eur(fare) : "—"}</strong>
+                <em>{t.fareNote}</em>
+              </div>
+              <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
+                {t.quote} <UiArrow />
+              </button>
+              <TransferBasketButton />
+            </div>
+          </div>
         </div>
       </div>
     </section>
