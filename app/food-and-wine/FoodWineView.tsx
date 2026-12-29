@@ -153,6 +153,11 @@ export function FoodWineView() {
         holdStrip={dish !== null}
         onCardActivate={setDish}
         openLabel={(title) => (it ? `Apri ${title}` : `Open ${title}`)}
+        compactMobile={{
+          kicker: it ? "Esplora" : "Explore",
+          title: label,
+          prompt: it ? "Dove vuoi andare?" : "Where do you want to go?",
+        }}
         mobileSearch={{
           it,
           summary: [
