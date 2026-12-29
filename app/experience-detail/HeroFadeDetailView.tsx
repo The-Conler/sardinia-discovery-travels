@@ -243,11 +243,17 @@ export function HeroFadeDetailView({
           <section className="hf-sec">
             <h2>{model.it ? "Galleria" : "Gallery"}</h2>
             <div className="hf-gallery">
-              {photos.slice(1).map((photo, index) => (
-                <button type="button" key={photo.src} onClick={() => setLight(index + 1)}>
-                  <img src={photo.src} srcSet={photo.srcSet} alt={photo.alt} />
-                </button>
-              ))}
+              {photos.slice(1, 5).map((photo, index) => {
+                const photoIndex = index + 1;
+                const extra = photos.length - 5;
+                const showMore = index === 3 && extra > 0;
+                return (
+                  <button type="button" key={photo.src} onClick={() => setLight(photoIndex)} aria-label={showMore ? (model.it ? `Apri la galleria, altre ${extra} foto` : `Open gallery, ${extra} more photos`) : photo.alt}>
+                    <img src={photo.src} srcSet={photo.srcSet} alt={photo.alt} />
+                    {showMore ? <span className="hf-gallery-more">+{extra}</span> : null}
+                  </button>
+                );
+              })}
             </div>
           </section>
         ) : null}

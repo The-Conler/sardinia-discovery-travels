@@ -380,6 +380,23 @@ body:has(.hf) [data-footer-2] .scene::after {
   object-fit: cover;
   border-radius: 14px;
 }
+.hf-gallery-more { display: none; }
+@media (max-width: 767px) {
+  .hf-gallery button { position: relative; aspect-ratio: 1 / 1; }
+  .hf-gallery img { height: 100%; }
+  .hf-gallery-more {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(8, 9, 9, 0.62);
+    color: #fff;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+}
 .hf-inc li {
   display: flex;
   gap: 10px;
