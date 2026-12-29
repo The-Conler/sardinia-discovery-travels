@@ -62,6 +62,14 @@ function shortPlace(label: string) {
   return label.split("·")[0].split("(")[0].trim();
 }
 
+function FieldIcon({ kind }: { kind: "pin" | "calendar" | "clock" | "plane" }) {
+  const p = { viewBox: "0 0 24 24", width: 18, height: 18, fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+  if (kind === "pin") return <svg {...p}><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>;
+  if (kind === "calendar") return <svg {...p}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
+  if (kind === "clock") return <svg {...p}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>;
+  return <svg {...p}><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" /></svg>;
+}
+
 function TransferBasketButton() {
   const lang = useSiteLang();
   const tip = basketCopy(lang);
@@ -310,24 +318,26 @@ export function TransferBooking() {
             <div className="pt-route-fields">
               <label className="pt-line">
                 <span>{t.pickup}</span>
-                <AddressInput placeholder={t.pickup} value={from} onSelect={setFrom} />
+                <AddressInput placeholder={t.pickup} value={from} onSelect={setFrom} icon="pin" />
               </label>
               {mode === "single" ? (
                 <label className="pt-line">
                   <span>{t.dropoff}</span>
-                  <AddressInput placeholder={t.dropoff} value={to} onSelect={setTo} />
+                  <AddressInput placeholder={t.dropoff} value={to} onSelect={setTo} icon="pin" />
                 </label>
               ) : (
                 <label className="pt-line">
                   <span>{t.itinerary}</span>
-                  <input value={itinerary} onChange={(e) => setItinerary(e.target.value)} placeholder={t.itineraryPh} />
+                  <span className="pt-field">
+                    <input value={itinerary} onChange={(e) => setItinerary(e.target.value)} placeholder={t.itineraryPh} />
+                  </span>
                 </label>
               )}
             </div>
           ) : (
             <label className="pt-line">
               <span>{t.stayArea}</span>
-              <AddressInput placeholder={t.stayArea} value={stay} onSelect={setStay} />
+              <AddressInput placeholder={t.stayArea} value={stay} onSelect={setStay} icon="pin" />
             </label>
           )}
 
@@ -336,22 +346,34 @@ export function TransferBooking() {
               <>
                 <label className="pt-line">
                   <span>{t.arrival}</span>
-                  <input type="date" value={arrival} onChange={(e) => setArrival(e.target.value)} />
+                  <span className="pt-field">
+                    <FieldIcon kind="calendar" />
+                    <input type="date" value={arrival} onChange={(e) => setArrival(e.target.value)} />
+                  </span>
                 </label>
                 <label className="pt-line">
                   <span>{t.departure}</span>
-                  <input type="date" value={departure} onChange={(e) => setDeparture(e.target.value)} />
+                  <span className="pt-field">
+                    <FieldIcon kind="calendar" />
+                    <input type="date" value={departure} onChange={(e) => setDeparture(e.target.value)} />
+                  </span>
                 </label>
               </>
             ) : (
               <>
                 <label className="pt-line">
                   <span>{t.date}</span>
-                  <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                  <span className="pt-field">
+                    <FieldIcon kind="calendar" />
+                    <input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+                  </span>
                 </label>
                 <label className="pt-line">
                   <span>{t.time}</span>
-                  <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+                  <span className="pt-field">
+                    <FieldIcon kind="clock" />
+                    <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+                  </span>
                 </label>
               </>
             )}
@@ -369,7 +391,10 @@ export function TransferBooking() {
               <span>
                 {t.flight} <em>{t.optional}</em>
               </span>
-              <input value={contact.flight} onChange={(e) => setContact({ ...contact, flight: e.target.value })} />
+              <span className="pt-field">
+                <FieldIcon kind="plane" />
+                <input value={contact.flight} onChange={(e) => setContact({ ...contact, flight: e.target.value })} />
+              </span>
             </label>
           ) : null}
 
@@ -377,11 +402,17 @@ export function TransferBooking() {
             <div className="pt-meta-fields">
               <label className="pt-line">
                 <span>{t.returnDate}</span>
-                <input type="date" value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />
+                <span className="pt-field">
+                  <FieldIcon kind="calendar" />
+                  <input type="date" value={returnDate} onChange={(e) => setReturnDate(e.target.value)} />
+                </span>
               </label>
               <label className="pt-line">
                 <span>{t.returnTime}</span>
-                <input type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} />
+                <span className="pt-field">
+                  <FieldIcon kind="clock" />
+                  <input type="time" value={returnTime} onChange={(e) => setReturnTime(e.target.value)} />
+                </span>
               </label>
             </div>
           ) : null}
@@ -433,19 +464,27 @@ export function TransferBooking() {
                 <div className="pt-contact">
                   <label className="pt-line">
                     <span>{t.name}</span>
-                    <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
+                    <span className="pt-field">
+                      <input value={contact.name} onChange={(e) => setContact({ ...contact, name: e.target.value })} autoComplete="name" />
+                    </span>
                   </label>
                   <label className="pt-line">
                     <span>{t.email}</span>
-                    <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
+                    <span className="pt-field">
+                      <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} autoComplete="email" />
+                    </span>
                   </label>
                   <label className="pt-line">
                     <span>{t.phone}</span>
-                    <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
+                    <span className="pt-field">
+                      <input type="tel" value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} autoComplete="tel" />
+                    </span>
                   </label>
                   <label className="pt-line pt-line-wide">
                     <span>{t.notes}</span>
-                    <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
+                    <span className="pt-field">
+                      <input value={contact.notes} onChange={(e) => setContact({ ...contact, notes: e.target.value })} placeholder={t.notesPh} />
+                    </span>
                   </label>
                 </div>
                 {notice && contactOpen ? <p className="pt-notice">{notice}</p> : null}
@@ -464,23 +503,20 @@ export function TransferBooking() {
             <div className="pt-map" ref={mapRef} aria-label={mode === "stay" ? t.mapCaptionStay : t.mapCaption} />
           </div>
           <div className="pt-fare">
-            <div className="pt-fare-copy">
-              <div className="pt-fare-route">
-                <span>{mode === "single" ? t.route : t.service}</span>
-                <strong>{routeLabel}</strong>
-              </div>
-              <div className="pt-fare-meta">
-                <span>{t.distance}</span>
-                <strong>{mode === "single" && route ? `${route.km} km · ${fmtTime(route.minutes)}` : "—"}</strong>
-                <small>{t.vehicle}</small>
-              </div>
+            <div className="pt-fare-route">
+              <span>{mode === "single" ? t.route : t.service}</span>
+              <strong>{routeLabel}</strong>
+              <small>
+                {mode === "single" && route ? `${route.km} km · ${fmtTime(route.minutes)} · ` : null}
+                {t.vehicle}
+              </small>
+            </div>
+            <div className="pt-fare-price">
+              <span>{t.fare}</span>
+              <strong>{fare != null ? eur(fare) : "—"}</strong>
+              <em>{t.fareNote}</em>
             </div>
             <div className="pt-fare-action">
-              <div className="pt-fare-price">
-                <span>{t.fare}</span>
-                <strong>{fare != null ? eur(fare) : "—"}</strong>
-                <em>{t.fareNote}</em>
-              </div>
               <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
                 {t.quote} <UiArrow />
               </button>
@@ -499,12 +535,14 @@ export function AddressInput({
   onSelect,
   options,
   className,
+  icon,
 }: {
   placeholder: string;
   value: Place | null;
   onSelect: (p: Place | null) => void;
   options?: Place[];
   className?: string;
+  icon?: "pin";
 }) {
   const [q, setQ] = useState(value?.label || "");
   const [items, setItems] = useState<Place[]>([]);
@@ -557,6 +595,7 @@ export function AddressInput({
   };
   return (
     <div className={className ? `pt-ac ${className}` : "pt-ac"}>
+      {icon ? <FieldIcon kind={icon} /> : null}
       <input
         value={q}
         placeholder={placeholder}
@@ -598,13 +637,15 @@ function Stepper({
   return (
     <div className="pt-stepper">
       {hideLabel ? null : <span>{label}</span>}
-      <button type="button" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −`}>
-        −
-      </button>
-      <strong>{value}</strong>
-      <button type="button" onClick={() => onChange(value + 1)} aria-label={`${label} +`}>
-        +
-      </button>
+      <div className="pt-stepper-ctrl">
+        <button type="button" onClick={() => onChange(Math.max(min, value - 1))} aria-label={`${label} −`}>
+          −
+        </button>
+        <strong>{value}</strong>
+        <button type="button" onClick={() => onChange(value + 1)} aria-label={`${label} +`}>
+          +
+        </button>
+      </div>
     </div>
   );
 }

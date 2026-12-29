@@ -62,7 +62,7 @@ export function PrivateTransfersView() {
 
       <section className="pt-custom" aria-labelledby="pt-custom-title">
         <div className="pt-custom-banner">
-          <img src="/transfers/opening.webp" alt="" />
+          <img src="/destinations/west-sardinia.webp" alt="" />
           <div className="pt-custom-copy">
             <h2 id="pt-custom-title">{t.customTitle}</h2>
             <p>{t.customLead}</p>
