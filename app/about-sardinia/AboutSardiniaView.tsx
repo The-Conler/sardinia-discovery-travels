@@ -1,8 +1,9 @@
 "use client";
 
-import { UiArrow, UiArrowDown } from "../UiGlyph";
+import { UiArrow, UiArrowDown, UiCross } from "../UiGlyph";
 
 import { useEffect, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
 import { StockLabel } from "../stock/StockLabel";
 import {
@@ -17,14 +18,27 @@ import {
   type Place,
 } from "./data";
 
+function headerOffset() {
+  const header = document.querySelector<HTMLElement>(".travel-header");
+  return Math.round((header?.getBoundingClientRect().bottom ?? 72) + 28);
+}
+
+function scrollToId(id: string) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const offset = headerOffset();
+  const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (el: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+  if (smoother) smoother.scrollTo(target, true, `top ${offset}px`);
+  else {
+    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top, behavior: "smooth" });
+  }
+}
+
 function go(id: string) {
   return (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    const target = document.getElementById(id);
-    if (!target) return;
-    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (el: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
-    if (smoother) smoother.scrollTo(target, true, "top 120px");
-    else target.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToId(id);
   };
 }
 
@@ -82,18 +96,56 @@ function Slot({ src, className }: { src: string | null; className?: string }) {
   );
 }
 
-function Map({ places, active }: { places: Place[]; active: string | null }) {
+const MAP_LABEL: Record<string, { dx: number; dy: number; anchor: "start" | "middle" | "end" }> = {
+  olb: { dx: 12, dy: -12, anchor: "start" },
+  aho: { dx: -12, dy: -10, anchor: "end" },
+  cag: { dx: 0, dy: 20, anchor: "middle" },
+  olbia: { dx: -14, dy: 18, anchor: "end" },
+  "golfo-aranci": { dx: 0, dy: -16, anchor: "middle" },
+  "porto-torres": { dx: 0, dy: -16, anchor: "middle" },
+  arbatax: { dx: -16, dy: -12, anchor: "end" },
+  "cagliari-port": { dx: 0, dy: 20, anchor: "middle" },
+};
+
+function mapName(place: Place, lang: string) {
+  if (place.id === "olb") return "Olbia";
+  if (place.id === "aho") return "Alghero";
+  if (place.id === "cag") return "Cagliari";
+  return place.name[lang];
+}
+
+function Map({ places, active, onPick }: { places: Place[]; active: string | null; onPick?: (id: string) => void }) {
   const lang = useSiteLang();
   return (
     <svg className="as-map" viewBox="0 0 240 460" role="img" aria-label={COPY[lang].mapLabel}>
       <path d={ISLAND} />
-      {places.map((place) => (
-        <g key={place.id} className={`as-pin${active === place.id ? " is-on" : ""}`} transform={`translate(${place.x} ${place.y})`}>
-          <circle className="as-halo" r="11" />
-          <circle className="as-dot" r="4.2" />
-          <text y="-12">{place.code ?? place.name[lang].split(" ")[0]}</text>
-        </g>
-      ))}
+      {places.map((place) => {
+        const label = MAP_LABEL[place.id] ?? { dx: 0, dy: -12, anchor: "middle" as const };
+        return (
+          <g
+            key={place.id}
+            className={`as-pin${active === place.id ? " is-on" : ""}`}
+            transform={`translate(${place.x} ${place.y})`}
+            role={onPick ? "button" : undefined}
+            tabIndex={onPick ? 0 : undefined}
+            aria-label={place.name[lang]}
+            onClick={() => onPick?.(place.id)}
+            onKeyDown={(event) => {
+              if (!onPick) return;
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onPick(place.id);
+              }
+            }}
+          >
+            <circle className="as-hit" r="16" />
+            <circle className="as-halo" r="11" />
+            <circle className="as-dot" r="4.2" />
+            <text className="as-pin-short" y="-12">{place.code ?? place.name[lang].split(" ")[0]}</text>
+            <text className="as-pin-full" x={label.dx} y={label.dy} textAnchor={label.anchor}>{mapName(place, lang)}</text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -112,7 +164,7 @@ function Rows({ places, open, setOpen, hover, setHover }: {
       {places.map((place) => {
         const on = open.includes(place.id);
         return (
-          <article key={place.id} className={`as-row acc${on ? " is-open" : ""}`}>
+          <article key={place.id} id={`as-place-${place.id}`} className={`as-row acc${on ? " is-open" : ""}`}>
             <button
               type="button"
               className="acc-q"
@@ -164,7 +216,46 @@ export function AboutSardiniaView() {
   const [pace, setPace] = useState<string | null>(null);
   const [island, setIsland] = useState<string | null>(null);
   const [tips, setTips] = useState<string[]>([]);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [guideShown, setGuideShown] = useState(false);
+  const [phone, setPhone] = useState(false);
   const places = mode === "plane" ? AIRPORTS : PORTS;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => {
+      setPhone(mq.matches);
+      if (!mq.matches) setGuideOpen(false);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!guideOpen) {
+      setGuideShown(false);
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => setGuideShown(true));
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setGuideOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [guideOpen]);
+
+  const openPlace = (id: string) => {
+    setHover(id);
+    setOpenPlaces((curr) => (curr.includes(id) ? curr : [...curr, id]));
+    window.requestAnimationFrame(() => scrollToId(`as-place-${id}`));
+  };
 
   useEffect(() => {
     const root = document.querySelector(".as-page");
@@ -203,6 +294,7 @@ export function AboutSardiniaView() {
         <StockLabel />
         <div className="as-hero-copy">
           <p className="as-eyebrow">{t.eyebrow}</p>
+          <p className="as-badge">{t.badge}</p>
           <h1 id="as-title"><span>{t.titleA}</span><span>{t.titleB}</span></h1>
           <p className="as-lead">{t.lead}</p>
           <div className="as-jumps">
@@ -210,8 +302,46 @@ export function AboutSardiniaView() {
               <a key={jump.href} href={jump.href} onClick={go(jump.href.slice(1))}>{jump.label} <UiArrowDown /></a>
             ))}
           </div>
+          <button type="button" className="as-guide" aria-haspopup="dialog" aria-expanded={guideOpen} onClick={() => setGuideOpen(true)}>
+            <span className="as-guide-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" /><path d="m14.6 9.4-1.5 4.3-4.3 1.5 1.5-4.3 4.3-1.5Z" /></svg>
+            </span>
+            <span className="as-guide-copy">
+              <strong>{t.explore}</strong>
+              <small>{t.exploreLead}</small>
+            </span>
+            <span className="as-guide-go" aria-hidden="true"><UiArrow /></span>
+          </button>
         </div>
       </section>
+      {guideOpen && typeof document !== "undefined" ? createPortal(
+        <div className={`as-guide-sheet${guideShown ? " is-open" : ""}`} role="presentation">
+          <button type="button" className="as-guide-dim" aria-label={lang === "it" ? "Chiudi" : "Close"} onClick={() => setGuideOpen(false)} />
+          <div className="as-guide-panel" role="dialog" aria-modal="true" aria-labelledby="as-guide-title">
+            <div className="as-guide-handle" aria-hidden="true"><span /></div>
+            <div className="as-guide-head">
+              <h2 id="as-guide-title">{t.explore}</h2>
+              <button type="button" className="as-guide-close" aria-label={lang === "it" ? "Chiudi" : "Close"} onClick={() => setGuideOpen(false)}><UiCross /></button>
+            </div>
+            <div className="as-guide-list">
+              {t.jumps.map((jump) => (
+                <button
+                  type="button"
+                  key={jump.href}
+                  onClick={() => {
+                    setGuideOpen(false);
+                    window.setTimeout(() => scrollToId(jump.href.slice(1)), 80);
+                  }}
+                >
+                  <span>{jump.label}</span>
+                  <UiArrow />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>,
+        document.body,
+      ) : null}
 
       <section className="as-discover as-reveal">
         <div className="as-discover-photo">
@@ -229,12 +359,12 @@ export function AboutSardiniaView() {
         <p className="as-sub">{t.hereLead}</p>
         <div className="as-seg" role="tablist">
           <span className={`as-seg-pill${mode === "ferry" ? " is-ferry" : ""}`} aria-hidden="true" />
-          <button type="button" role="tab" aria-selected={mode === "plane"} onClick={() => pickMode("plane")}>{t.plane}</button>
-          <button type="button" role="tab" aria-selected={mode === "ferry"} onClick={() => pickMode("ferry")}>{t.ferry}</button>
+          <button type="button" role="tab" aria-selected={mode === "plane"} onClick={() => pickMode("plane")}><Plane />{t.plane}</button>
+          <button type="button" role="tab" aria-selected={mode === "ferry"} onClick={() => pickMode("ferry")}><Ship />{t.ferry}</button>
         </div>
         <div className="as-here-grid">
           <div className="as-map-panel">
-            <Map places={places} active={hover ?? openPlaces[openPlaces.length - 1] ?? null} />
+            <Map places={places} active={hover ?? openPlaces[openPlaces.length - 1] ?? null} onPick={phone ? openPlace : undefined} />
           </div>
           <Rows places={places} open={openPlaces} setOpen={togglePlace} hover={hover} setHover={setHover} />
         </div>
@@ -249,7 +379,9 @@ export function AboutSardiniaView() {
               <span className="as-card-shade" aria-hidden="true" />
               <StockLabel />
               <span className="as-card-copy">
-                <span>{item.line[lang]}</span>
+                <span className="as-card-line">{item.line[lang]}</span>
+                <strong className="as-card-title">{item.title[lang]}</strong>
+                <span className="as-card-go" aria-hidden="true"><UiArrow /></span>
                 <CardPill label={item.title[lang]} />
               </span>
             </button>
@@ -288,7 +420,9 @@ export function AboutSardiniaView() {
               <span className="as-card-shade" aria-hidden="true" />
               <StockLabel />
               <span className="as-card-copy">
-                <span>{item.access[lang]}</span>
+                <span className="as-card-line">{item.access[lang]}</span>
+                <strong className="as-card-title">{item.name}</strong>
+                <span className="as-card-go" aria-hidden="true"><UiArrow /></span>
                 <CardPill label={item.name} />
               </span>
             </button>
