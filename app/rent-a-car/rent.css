@@ -100,6 +100,11 @@ html[data-theme="light"] .rc-page .ht-hero .ht-hero-lead {
 }
 .rc-find-layer.is-sheet { align-items: flex-end; }
 .rc-find-layer.is-pop { align-items: center; justify-content: center; padding: 28px; }
+.rc-find-layer.is-pop .rc-find-dim {
+  background: rgba(10, 11, 11, 0.58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 .rc-find-dim {
   position: absolute;
   inset: 0;
@@ -123,11 +128,20 @@ html[data-theme="light"] .rc-page .ht-hero .ht-hero-lead {
   box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.36);
 }
 .rc-find-layer.is-pop .rc-find-panel {
-  width: min(440px, 100%);
+  width: min(560px, 100%);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 24px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+  background: #1c1e1e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
 }
+.rc-find-layer.is-pop .rc-find-head { padding: 18px 22px 8px; }
+.rc-find-layer.is-pop .rc-find-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+.rc-find-layer.is-pop .rc-find-close .ui-glyph { width: 16px; height: 16px; }
 .rc-find-handle {
   display: grid;
   place-items: center;
@@ -304,7 +318,7 @@ html[data-theme="light"] .rc-page .ht-hero .ht-hero-lead {
     zoom: calc(1 / var(--site-zoom));
   }
   .rc-find-layer.is-pop .rc-find-panel {
-    width: min(440px, calc((100vw - 48px) * var(--site-zoom)));
+    width: min(560px, calc((100vw - 48px) * var(--site-zoom)));
     max-height: calc(86dvh * var(--site-zoom));
   }
 }

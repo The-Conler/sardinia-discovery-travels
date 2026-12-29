@@ -48,6 +48,7 @@ export function MannaOpening({
     summary: string;
     fields: HeroSearchField[];
     onSearch: () => void;
+    desktopBar?: boolean;
   };
 }) {
   const [paused, setPaused] = useState(false);
@@ -71,7 +72,7 @@ export function MannaOpening({
           <div className="manna-bottom">
             <div className="manna-search">
               {search}
-              {mobileSearch ? <HeroSearchMobile {...mobileSearch} /> : null}
+              {mobileSearch ? <HeroSearchMobile {...mobileSearch} desktopBar /> : null}
             </div>
             <div className="manna-actions">
               <button type="button" className="button-02 manna-cta" onClick={onExplore}>

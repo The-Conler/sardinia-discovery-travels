@@ -155,6 +155,7 @@
 
 .manna-search { width: 100%; }
 
+
 .manna-search .boat-book {
   position: relative;
   left: auto;
@@ -478,4 +479,9 @@
 @media (prefers-reduced-motion: reduce) {
   .manna-card,
   .manna-card-tint { transition: none; }
+}
+
+@media (min-width: 768px) {
+  .manna-search .boat-book { display: none; }
+  .manna-search .hs-desk { width: min(calc(540 * var(--pu)), 100%); }
 }

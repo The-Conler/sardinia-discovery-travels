@@ -12,7 +12,8 @@ import { BoatMosaic } from "./BoatMosaic";
 import { BoatReviews } from "./BoatReviews";
 import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
-import { BoatSearchForm } from "./BoatSearchForm";
+import { BoatSearchForm, BOAT_DESTINATIONS, BOAT_MONTHS, BOAT_PORTS } from "./BoatSearchForm";
+import { HeroSearchMobile, guestSummary } from "../HeroSearchMobile";
 
 function scrollToCatalogue() {
   const el = document.getElementById("catalogue");
@@ -153,6 +154,28 @@ export default function BoatToursPage() {
                   scrollToCatalogue();
                 }}
               />
+              <div className="boat-desk-search">
+                <HeroSearchMobile
+                  desktopBar
+                  it={it}
+                  title={it ? "Trova esperienze" : "Find experiences"}
+                  summary={[
+                    port === "all" ? (it ? "Tutti i porti" : "All ports") : port,
+                    month ? (BOAT_MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Qualsiasi data" : "Any dates"),
+                    guestSummary(guests, it),
+                  ].join(" · ")}
+                  onSearch={() => {
+                    setSearch({ id: Date.now(), port, destination });
+                    scrollToCatalogue();
+                  }}
+                  fields={[
+                    { id: "location", label: it ? "Partenza da" : "Departure from", valueLabel: port === "all" ? (it ? "Tutti i porti" : "All ports") : port, icon: "pin", value: port, onChange: setPort, options: [{ value: "all", label: it ? "Tutti i porti" : "All ports" }, ...BOAT_PORTS.map((name) => ({ value: name, label: name }))] },
+                    { id: "experience", label: it ? "Destinazione" : "Destination", valueLabel: destination === "all" ? (it ? "Tutte le destinazioni" : "All destinations") : (BOAT_DESTINATIONS.find((item) => item.id === destination)?.[it ? "it" : "en"] || destination), icon: "binoculars", value: destination, onChange: setDestination, options: [{ value: "all", label: it ? "Tutte le destinazioni" : "All destinations" }, ...BOAT_DESTINATIONS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+                    { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (BOAT_MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...BOAT_MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+                    { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guestSummary(guests, it), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guestSummary(guests, it), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
+                  ]}
+                />
+              </div>
             </section>
 
             <BoatTypes />

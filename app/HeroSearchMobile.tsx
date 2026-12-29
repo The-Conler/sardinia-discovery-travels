@@ -98,14 +98,16 @@ export function HeroSearchMobile({
   searchLabel,
   title,
   sheetTitle,
+  desktopBar = false,
 }: {
   it: boolean;
   summary: string;
   fields: HeroSearchField[];
-  onSearch: () => void;
+  onSearch: () => void | boolean;
   searchLabel?: string;
   title?: string;
   sheetTitle?: string;
+  desktopBar?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [present, setPresent] = useState(false);
@@ -204,6 +206,181 @@ export function HeroSearchMobile({
     }
     startY.current = null;
   };
+
+  const [deskOpen, setDeskOpen] = useState(false);
+  const [deskPresent, setDeskPresent] = useState(false);
+  const [deskShown, setDeskShown] = useState(false);
+  const [deskActive, setDeskActive] = useState<string | null>(null);
+  const deskCloseRef = useRef<HTMLButtonElement>(null);
+  const deskPanelRef = useRef<HTMLDivElement>(null);
+  const deskBarRef = useRef<HTMLButtonElement>(null);
+  const deskTimer = useRef(0);
+  const deskTitleId = useId();
+
+  const closeDesk = () => {
+    setDeskShown(false);
+    setDeskOpen(false);
+    setDeskActive(null);
+    window.clearTimeout(deskTimer.current);
+    deskTimer.current = window.setTimeout(() => setDeskPresent(false), 220);
+  };
+
+  const openDesk = () => {
+    window.clearTimeout(deskTimer.current);
+    setDeskPresent(true);
+    setDeskOpen(true);
+    setDeskShown(false);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setDeskShown(true);
+        deskCloseRef.current?.focus();
+      });
+    });
+  };
+
+  useEffect(() => {
+    if (!deskOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const barNode = deskBarRef.current;
+    lockMenuScroll();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDesk();
+        return;
+      }
+      if (event.key !== "Tab" || !deskPanelRef.current) return;
+      const nodes = [...deskPanelRef.current.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+        .filter((node) => !node.hasAttribute("disabled") && node.tabIndex !== -1 && node.offsetParent !== null);
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      unlockMenuScroll();
+      (previous && document.contains(previous) ? previous : barNode)?.focus?.();
+    };
+  }, [deskOpen]);
+
+  useEffect(() => () => window.clearTimeout(deskTimer.current), []);
+
+  const renderFields = (activeId: string | null, setActiveId: (id: string | null) => void) => fields.map((field) => {
+    const expanded = activeId === field.id;
+    return (
+      <div className={`hs-row${field.locked ? " is-locked" : ""}`} key={field.id}>
+        {field.stepper ? (
+          <div className="hs-row-main">
+            <span className="hs-row-icon"><Icon name={field.icon} /></span>
+            <span className="hs-row-copy">
+              <small>{field.label}</small>
+              <strong>{field.stepper.display}</strong>
+            </span>
+            <span className="hs-stepper">
+              <button type="button" aria-label={it ? "Meno ospiti" : "Fewer guests"} disabled={field.stepper.value <= field.stepper.min} onClick={() => field.stepper?.onChange(field.stepper.value - 1)}>−</button>
+              <button type="button" aria-label={it ? "Più ospiti" : "More guests"} disabled={field.stepper.value >= field.stepper.max} onClick={() => field.stepper?.onChange(field.stepper.value + 1)}>+</button>
+            </span>
+          </div>
+        ) : field.date ? (
+          <label className="hs-row-main hs-date-row">
+            <span className="hs-row-icon"><Icon name={field.icon} /></span>
+            <span className="hs-row-copy">
+              <small>{field.label}</small>
+              <strong>{field.valueLabel}</strong>
+            </span>
+            <span className="hs-row-chevron" aria-hidden="true"><UiChevronRight /></span>
+            <input
+              className="hs-date-native"
+              type="date"
+              value={field.date.value}
+              min={field.date.min}
+              aria-label={field.label}
+              onChange={(event) => field.date?.onChange(event.target.value)}
+            />
+          </label>
+        ) : field.locked ? (
+          <div className="hs-row-main">
+            <span className="hs-row-icon"><Icon name={field.icon} /></span>
+            <span className="hs-row-copy">
+              <small>{field.label}</small>
+              <strong>{field.valueLabel}</strong>
+            </span>
+          </div>
+        ) : (
+          <button type="button" className="hs-row-main" aria-expanded={expanded} onClick={() => setActiveId(expanded ? null : field.id)}>
+            <span className="hs-row-icon"><Icon name={field.icon} /></span>
+            <span className="hs-row-copy">
+              <small>{field.label}</small>
+              <strong>{field.valueLabel}</strong>
+            </span>
+            <span className="hs-row-chevron" aria-hidden="true"><UiChevronRight /></span>
+          </button>
+        )}
+        {field.options ? (
+          <div className={`hs-fold${expanded ? " is-open" : ""}`}>
+            <div className="hs-fold-inner">
+              <div className="hs-options" role="listbox" aria-label={field.label}>
+                {field.options.map((option) => (
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={option.value === field.value}
+                    className={option.value === field.value ? "is-on" : ""}
+                    key={option.value || option.label}
+                    tabIndex={expanded ? 0 : -1}
+                    onClick={() => {
+                      field.onChange?.(option.value);
+                      setActiveId(null);
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : null}
+        {field.extra ? (
+          <div className={`hs-fold${expanded ? " is-open" : ""}`}>
+            <div className="hs-fold-inner"><div className="hs-extra">{field.extra}</div></div>
+          </div>
+        ) : null}
+      </div>
+    );
+  });
+
+  const deskModal = mounted && desktopBar ? createPortal(
+    <div className={`hs-modal${deskPresent ? " is-present" : ""}${deskShown ? " is-open" : ""}`} role="presentation" aria-hidden={!deskPresent}>
+      <button type="button" className="hs-modal-dim" aria-label={it ? "Chiudi" : "Close"} onClick={closeDesk} tabIndex={deskPresent ? 0 : -1} />
+      <div className="hs-modal-panel" role="dialog" aria-modal="true" aria-labelledby={deskTitleId} ref={deskPanelRef}>
+        <div className="hs-modal-head">
+          <h2 id={deskTitleId}>{sheetTitle || (it ? "Trova la tua esperienza" : "Find your experience")}</h2>
+          <button ref={deskCloseRef} type="button" className="hs-modal-close" onClick={closeDesk} aria-label={it ? "Chiudi" : "Close"}><UiCross /></button>
+        </div>
+        <div className="hs-modal-fields">{renderFields(deskActive, setDeskActive)}</div>
+        <button
+          type="button"
+          className="hs-modal-search"
+          onClick={() => {
+            if (onSearch() === false) return;
+            closeDesk();
+          }}
+        >
+          <Icon name="search" />
+          {searchLabel || (it ? "Cerca esperienze" : "Search experiences")}
+        </button>
+      </div>
+    </div>,
+    document.body,
+  ) : null;
 
   const sheet = mounted ? createPortal(
     <div className={`hs-sheet${present ? " is-present" : ""}${shown ? " is-open" : ""}${dragging ? " is-dragging" : ""}`} role="presentation" aria-hidden={!present}>
@@ -329,23 +506,33 @@ export function HeroSearchMobile({
     document.body,
   ) : null;
 
+  const barInner = (
+    <>
+      <span className="hs-bar-icon"><Icon name="search" /></span>
+      <span className="hs-bar-copy">
+        <strong>{title || (it ? "Trova esperienze" : "Find experiences")}</strong>
+        <small>{summary}</small>
+      </span>
+      <span className="hs-bar-filter" aria-hidden="true"><Icon name="sliders" /></span>
+    </>
+  );
+
   return (
-    <div className="hs-mobile">
-      <button
-        type="button"
-        className="hs-bar"
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        onClick={openSheet}
-      >
-        <span className="hs-bar-icon"><Icon name="search" /></span>
-        <span className="hs-bar-copy">
-          <strong>{title || (it ? "Trova esperienze" : "Find experiences")}</strong>
-          <small>{summary}</small>
-        </span>
-        <span className="hs-bar-filter" aria-hidden="true"><Icon name="sliders" /></span>
-      </button>
-      {sheet}
-    </div>
+    <>
+      <div className="hs-mobile">
+        <button type="button" className="hs-bar" aria-haspopup="dialog" aria-expanded={open} onClick={openSheet}>
+          {barInner}
+        </button>
+        {sheet}
+      </div>
+      {desktopBar ? (
+        <div className="hs-desk">
+          <button ref={deskBarRef} type="button" className="hs-bar" aria-haspopup="dialog" aria-expanded={deskOpen} onClick={openDesk}>
+            {barInner}
+          </button>
+          {deskModal}
+        </div>
+      ) : null}
+    </>
   );
 }

@@ -15,6 +15,7 @@ import type { SearchSnapshot } from "./OffRoadRequestForm";
 import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
 import { useSiteLang } from "../siteLang";
+import { HeroSearchMobile } from "../HeroSearchMobile";
 
 function Kicker({ children }: { children: ReactNode }) {
   return <p className="ht-kicker">{children}</p>;
@@ -53,6 +54,31 @@ export function OffRoadView() {
     setSnapshot({ area, kind, date, adults, children, tour: "", at: Date.now() });
     requestAnimationFrame(() => scrollToEl(toursRef.current));
   };
+
+  const scrollToTours = () => {
+    const el = toursRef.current;
+    if (!el) return;
+    const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (target: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+    if (smoother) smoother.scrollTo(el, true, "top 120px");
+    else el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const runDesktopSearch = () => {
+    if (date && today && date < today) return false;
+    setApplied({ area, kind });
+    setSnapshot({ area, kind, date, adults, children, tour: "", at: Date.now() });
+    requestAnimationFrame(scrollToTours);
+  };
+
+  const guestLabel = adults === 1 ? (it ? "1 ospite" : "1 guest") : (it ? `${adults} ospiti` : `${adults} guests`);
+  const dateLabel = date
+    ? new Date(`${date}T00:00:00`).toLocaleDateString(it ? "it-IT" : "en-GB", { day: "numeric", month: "short", year: "numeric" })
+    : (it ? "Qualsiasi data" : "Any dates");
+  const heroSummary = [
+    applied.area || (it ? "Off road" : "Off road"),
+    date ? dateLabel : (it ? "Qualsiasi data" : "Any dates"),
+    guestLabel,
+  ].join(" · ");
 
   const pickArea = (a: Area) => {
     const next = applied.area === a ? "" : a;
@@ -195,6 +221,54 @@ export function OffRoadView() {
           </label>
           <button className="boat-book-search" type="submit">Search</button>
         </form>
+        <div className="or-desk-hero">
+          <div className="or-desk-copy">
+            <p className="or-desk-badge">Off road</p>
+            <h1 className="or-desk-title">{it ? "Esplora Off road" : "Explore Off road"}</h1>
+            <HeroSearchMobile
+              desktopBar
+              it={it}
+              title={it ? "Trova esperienze" : "Find experiences"}
+              summary={heroSummary}
+              searchLabel={it ? "Cerca esperienze" : "Search experiences"}
+              onSearch={runDesktopSearch}
+              fields={[
+                {
+                  id: "location",
+                  label: it ? "Località" : "Location",
+                  valueLabel: area || (it ? "Tutte le località" : "All locations"),
+                  icon: "pin",
+                  value: area,
+                  onChange: (value) => setArea(value as Area | ""),
+                  options: [{ value: "", label: it ? "Tutte le località" : "All locations" }, ...AREAS.map((item) => ({ value: item.id, label: item.id }))],
+                },
+                {
+                  id: "experience",
+                  label: it ? "Esperienza" : "Experience",
+                  valueLabel: kind || "Off road",
+                  icon: "binoculars",
+                  value: kind,
+                  onChange: (value) => setKind(value as TourKind | ""),
+                  options: [{ value: "", label: "Off road" }, ...TOUR_KINDS.map((item) => ({ value: item, label: it ? (item === "Half day" ? "Mezza giornata" : "Giornata intera") : item }))],
+                },
+                {
+                  id: "dates",
+                  label: it ? "Date" : "Dates",
+                  valueLabel: date ? dateLabel : (it ? "Scegli date" : "Select dates"),
+                  icon: "calendar",
+                  date: { value: date, min: today || undefined, onChange: setDate },
+                },
+                {
+                  id: "guests",
+                  label: it ? "Ospiti" : "Guests",
+                  valueLabel: guestLabel,
+                  icon: "people",
+                  stepper: { value: adults, min: 1, max: 12, display: guestLabel, onChange: setAdults },
+                },
+              ]}
+            />
+          </div>
+        </div>
       </section>
 
       {/* Areas */}
@@ -252,7 +326,11 @@ export function OffRoadView() {
                     type="button"
                     className={`ht-fpill${kind === k ? " is-on" : ""}`}
                     aria-pressed={kind === k}
-                    onClick={() => setKind((cur) => (cur === k ? "" : k))}
+                    onClick={() => {
+                      const next = kind === k ? "" : k;
+                      setKind(next);
+                      if (window.matchMedia("(min-width: 768px)").matches) setApplied((prev) => ({ ...prev, kind: next }));
+                    }}
                   >
                     {k}
                   </button>
