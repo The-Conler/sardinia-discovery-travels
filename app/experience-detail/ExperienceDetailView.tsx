@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
+import { openBasketDrawer, useBasket } from "../basket/store";
 import { detailCopy } from "./copy";
 import { itineraryStopView } from "../itineraryTime";
 import type { DetailFact, DetailModel, DetailStep } from "./model";
@@ -132,6 +133,7 @@ function MobileDetail({
   const leadLine = barLead(model, copy);
   const unsuitable = model.know.filter((line) => /not suitable|non adatto|pregnant|incinta|under 1[0-8]|sotto i/i.test(line));
   const important = [...model.know.filter((line) => !unsuitable.includes(line)), ...model.bring];
+  const basket = useBasket();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [barAway, setBarAway] = useState(false);
   useEffect(() => {
@@ -331,6 +333,10 @@ function MobileDetail({
             <small>{copy.barSub}</small>
           </div>
           <button type="button" onClick={scrollToBook}>{copy.barCheck}</button>
+          <button type="button" className="ed-m-bar-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+            {basket.length > 0 ? <i>{basket.length}</i> : null}
+          </button>
         </div>,
         document.body,
       ) : null}
