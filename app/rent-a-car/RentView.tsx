@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
-import { CARS, GROUPS, type Car, type CarGroup } from "./cars";
+import { CARS, GROUPS, type Car } from "./cars";
 import { CardExploreLink } from "../CardExplore";
+import { EMPTY_FILTERS, RentFind, carMatches, type RentFilters } from "./RentFind";
 
 function BagIcon() {
   return (
@@ -111,26 +112,29 @@ export function RentView() {
   const basket = useBasket();
   const tip = basketCopy(lang);
   const inBasket = new Set(basket.map((line) => line.id));
-  const [filter, setFilter] = useState<CarGroup | "all">("all");
+  const [filters, setFilters] = useState<RentFilters>(EMPTY_FILTERS);
   const favs = useStoredIds(FAV_KEY);
+  const matched = useMemo(() => CARS.filter((car) => carMatches(car, filters)), [filters]);
   const groups = useMemo(
-    () => GROUPS.filter((group) => filter === "all" || group.id === filter),
-    [filter],
+    () => GROUPS.filter((group) => matched.some((car) => car.group === group.id)),
+    [matched],
   );
 
-  const jump = (id: CarGroup | "all") => {
-    setFilter(id);
+  const applyFilters = (next: RentFilters) => {
+    setFilters(next);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("rent-results");
+      if (!target) return;
+      const smoother = (window as unknown as { ScrollSmoother?: { get?: () => { scrollTo: (node: Element, smooth: boolean, position: string) => void } | undefined } }).ScrollSmoother?.get?.();
+      if (smoother) smoother.scrollTo(target, true, "top 96px");
+      else target.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   };
 
   const toggle = (key: string, id: string, current: string[]) => {
     const next = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
     writeIds(key, next);
   };
-
-  useEffect(() => {
-    if (filter === "all") return;
-    document.getElementById(`rent-${filter}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [filter]);
 
   return (
     <div className="ht-page rc-page">
@@ -151,29 +155,20 @@ export function RentView() {
                 ? "Piccole, medie e grandi. Scegli la misura, poi richiedi l’auto. Il modello consegnato può essere simile."
                 : "Small, medium and big. Choose a size, then request the car. The car supplied may be similar."}
             </p>
+            <RentFind it={it} applied={filters} onApply={applyFilters} />
           </div>
         </div>
       </section>
 
-      <div className="rc-filters" role="group" aria-label={it ? "Misura dell’auto" : "Car size"}>
-        <button type="button" className={`ht-fpill${filter === "all" ? " is-on" : ""}`} aria-pressed={filter === "all"} onClick={() => jump("all")}>
-          {it ? "Tutte" : "All"}
-        </button>
-        {GROUPS.map((group) => (
-          <button
-            key={group.id}
-            type="button"
-            className={`ht-fpill${filter === group.id ? " is-on" : ""}`}
-            aria-pressed={filter === group.id}
-            onClick={() => jump(group.id)}
-          >
-            {it ? group.it : group.en}
-          </button>
-        ))}
-      </div>
-
+      <div id="rent-results">
+      {matched.length === 0 ? (
+        <div className="rc-empty">
+          <p>{it ? "Nessuna auto corrisponde a questi filtri." : "No cars match these filters."}</p>
+          <button type="button" onClick={() => applyFilters(EMPTY_FILTERS)}>{it ? "Azzera i filtri" : "Reset filters"}</button>
+        </div>
+      ) : null}
       {groups.map((group) => {
-        const cars = CARS.filter((car) => car.group === group.id);
+        const cars = matched.filter((car) => car.group === group.id);
         return (
           <section className="ht-section rc-section" id={`rent-${group.id}`} key={group.id} aria-labelledby={`rc-${group.id}-title`}>
             <div className="ht-inner">
@@ -233,6 +228,7 @@ export function RentView() {
           </section>
         );
       })}
+      </div>
     </div>
   );
 }
