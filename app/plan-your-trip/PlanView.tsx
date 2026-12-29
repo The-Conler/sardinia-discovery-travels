@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowLeft } from "../UiGlyph";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useSiteLang } from "../siteLang";
@@ -631,7 +633,7 @@ export function PlanView() {
           <div className="ct-thanks">
             <h1 className="ct-title">{t.thanks}</h1>
             <p className="ct-sub">{t.thanksSub}</p>
-            <a className="button-02 button-02--teal ct-btn" href="/"><span className="inner">{t.home}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+            <a className="button-02 button-02--teal ct-btn" href="/"><span className="inner">{t.home}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
           </div>
         </div>
       </div>
@@ -699,8 +701,8 @@ export function PlanView() {
       {error ? <p className="py-bar-error" role="alert">{error}</p> : null}
       <div className="ct-bar-inner">
         <button type="button" className="button-02 ct-btn" onClick={back} disabled={index === 0}>
-          <span className="inner"><span className="py-arr" aria-hidden="true">←</span>{t.back}</span>
-          <span className="circle" aria-hidden="true"><span>←</span></span>
+          <span className="inner"><span className="py-arr" aria-hidden="true"><UiArrowLeft /></span>{t.back}</span>
+          <span className="circle" aria-hidden="true"><span><UiArrowLeft /></span></span>
         </button>
         <div className="py-bar-mid">
           <span className="py-index-label">{t.step(index + 1, flow.length)}</span>
@@ -711,8 +713,8 @@ export function PlanView() {
           </nav>
         </div>
         <button type="button" className="button-02 ct-btn button-02--teal" onClick={() => { void forward(); }} disabled={sending}>
-          <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true">→</span></span>
-          <span className="circle" aria-hidden="true"><span>→</span></span>
+          <span className="inner">{sending ? t.sending : last ? t.send : t.next}<span className="py-arr" aria-hidden="true"><UiArrow /></span></span>
+          <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
         </button>
       </div>
     </div>

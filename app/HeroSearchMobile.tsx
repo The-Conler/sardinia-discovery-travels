@@ -1,5 +1,7 @@
 "use client";
 
+import { UiChevronRight, UiCross } from "./UiGlyph";
+
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { lockMenuScroll, unlockMenuScroll } from "./menuScrollLock";
@@ -224,7 +226,7 @@ export function HeroSearchMobile({
         </div>
         <div className="hs-sheet-head">
           <h2 id={titleId}>{sheetTitle || (it ? "Trova la tua esperienza" : "Find your experience")}</h2>
-          <button ref={closeRef} type="button" className="hs-sheet-close" onClick={close} aria-label={it ? "Chiudi" : "Close"}>×</button>
+          <button ref={closeRef} type="button" className="hs-sheet-close" onClick={close} aria-label={it ? "Chiudi" : "Close"}><UiCross /></button>
         </div>
         <div className="hs-sheet-fields">
           {fields.map((field) => {
@@ -250,7 +252,7 @@ export function HeroSearchMobile({
                       <small>{field.label}</small>
                       <strong>{field.valueLabel}</strong>
                     </span>
-                    <span className="hs-row-chevron" aria-hidden="true">›</span>
+                    <span className="hs-row-chevron" aria-hidden="true"><UiChevronRight /></span>
                     <input
                       className="hs-date-native"
                       type="date"
@@ -275,7 +277,7 @@ export function HeroSearchMobile({
                       <small>{field.label}</small>
                       <strong>{field.valueLabel}</strong>
                     </span>
-                    <span className="hs-row-chevron" aria-hidden="true">›</span>
+                    <span className="hs-row-chevron" aria-hidden="true"><UiChevronRight /></span>
                   </button>
                 )}
                 {field.options ? (

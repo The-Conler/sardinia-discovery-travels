@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCheck, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
@@ -335,7 +337,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                 {it ? "Ospiti" : "Guests"}
                 <input type="number" min={1} max={30} value={guests} onChange={(event) => setGuests(Math.max(1, Math.min(30, Number(event.target.value) || 1)))} />
               </label>
-              <a className="ed-primary" href={requestHref}>{it ? "Richiedi questo viaggio →" : "Request this trip →"}</a>
+              <a className="ed-primary" href={requestHref}>{it ? "Richiedi questo viaggio" : "Request this trip"} <UiArrow /></a>
               <button type="button" className="ed-secondary" aria-pressed={inBasket} onClick={addSelection}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9h-12z" /><path d="M6 7 5 4H2" /><circle cx="9" cy="20" r="1" /><circle cx="18" cy="20" r="1" /></svg>
                 {inBasket ? (it ? "Nella selezione" : "In your trip selection") : (it ? "Aggiungi alla selezione" : "Add to my trip selection")}
@@ -351,7 +353,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
               <h2>{it ? "In evidenza" : "Highlights"}</h2>
               <ul className="ed-inc">
                 {copy.highlights.map((item) => (
-                  <li key={item}><span className="ed-check" aria-hidden="true">✓</span><span>{item}</span></li>
+                  <li key={item}><span className="ed-check" aria-hidden="true"><UiCheck /></span><span>{item}</span></li>
                 ))}
               </ul>
             </article>
@@ -364,7 +366,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                   <h3>{detail.includedHead}</h3>
                   <ul>
                     {copy.included.map((item) => (
-                      <li key={item}><span className="ed-check" aria-hidden="true">✓</span><span>{item}</span></li>
+                      <li key={item}><span className="ed-check" aria-hidden="true"><UiCheck /></span><span>{item}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -374,7 +376,7 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
                   <h3>{detail.excludedHead}</h3>
                   <ul>
                     {copy.excluded.map((item) => (
-                      <li key={item} className="is-out"><span className="ed-cross" aria-hidden="true">×</span><span>{item}</span></li>
+                      <li key={item} className="is-out"><span className="ed-cross" aria-hidden="true"><UiCross /></span><span>{item}</span></li>
                     ))}
                   </ul>
                 </div>
@@ -396,12 +398,12 @@ export function LongevityDesktop({ pkg }: { pkg: SamplePackage }) {
 
       {photo ? createPortal(
         <div className="lg-lightbox" role="dialog" aria-modal="true" aria-label={photo.alt} onClick={() => setLight(null)}>
-          <button type="button" className="lg-lightbox-close" onClick={() => setLight(null)} aria-label={it ? "Chiudi" : "Close"}>×</button>
-          <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index - 1 + gallery.length) % gallery.length)); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
+          <button type="button" className="lg-lightbox-close" onClick={() => setLight(null)} aria-label={it ? "Chiudi" : "Close"}><UiCross /></button>
+          <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index - 1 + gallery.length) % gallery.length)); }} aria-label={it ? "Foto precedente" : "Previous photo"}><UiChevronLeft /></button>
           <figure onClick={(event) => event.stopPropagation()}>
             <img src={photo.src} alt={photo.alt} decoding="async" />
           </figure>
-          <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % gallery.length)); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
+          <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); setLight((index) => (index == null ? index : (index + 1) % gallery.length)); }} aria-label={it ? "Foto successiva" : "Next photo"}><UiChevronRight /></button>
         </div>,
         document.body,
       ) : null}

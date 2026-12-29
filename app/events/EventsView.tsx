@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCross } from "../UiGlyph";
+
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { BookingIco, BookingSteps } from "../destinations/north-sardinia/BookingSteps";
@@ -119,7 +121,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
   const inBasket = basket.some((line) => line.id === basketId);
   return (
     <aside className="nsp" aria-label={copy.name}>
-      <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}>×</button>
+      <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}><UiCross /></button>
       <div className="nsp-scroll">
         <div className={`nsp-carousel${src ? "" : " is-empty"}`}>
           {src ? <img src={src} alt="Sardinia travel photo" style={carnivalPhotoFocus(src) ? { objectPosition: carnivalPhotoFocus(src) } : undefined} /> : null}
@@ -135,7 +137,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
         </dl>
       </div>
       <div className="nsp-foot">
-        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
         <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
           {inBasket ? <BagCheck /> : <BagIcon />}
         </button>
@@ -238,7 +240,7 @@ export function EventsView() {
             <p className="ev-hero-desc">{t.description}</p>
             <a className="button-02 ev-pill" href="#ev-collection" onClick={scrollToGrid}>
               <span className="inner">{t.cta}</span>
-              <span className="circle" aria-hidden="true"><span>→</span></span>
+              <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
             </a>
           </div>
           <p className="ev-hero-count" aria-hidden="true">

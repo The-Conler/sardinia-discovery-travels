@@ -6602,3 +6602,39 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .ht-search { padding-right: 58px; }
   .ed-m-bar, .pkd-phone-bar { z-index: 46; }
 }
+
+/* Inline SVG icons replace text glyphs. Size follows the surrounding type. */
+.ui-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.15em;
+}
+.button-02 .circle .ui-glyph,
+.circle .ui-glyph,
+.boat-story-read-circle .ui-glyph {
+  width: 16px;
+  height: 16px;
+  vertical-align: 0;
+}
+.ab-story-cta .ui-glyph { width: 14px; height: 14px; color: #f8f4ee; }
+.ed-check .ui-glyph,
+.ed-m-inc .ui-glyph,
+.hf-inc .ui-glyph,
+.py-mark .ui-glyph,
+.xb-thanks-mark .ui-glyph,
+.xp-card-basket .ui-glyph { width: 1em; height: 1em; }
+.brev-stars { display: inline-flex; align-items: center; gap: 1px; letter-spacing: 0; }
+.brev-stars .ui-glyph { width: 12px; height: 12px; vertical-align: 0; }
+.north-lightbox-close .ui-glyph,
+.lg-lightbox-close .ui-glyph,
+.ed-light-x .ui-glyph,
+.hf-light-x .ui-glyph,
+.bf-sheet-x .ui-glyph,
+.nsp-close .ui-glyph,
+.fw-dish-close .ui-glyph,
+.xb-close .ui-glyph,
+.hs-sheet-close .ui-glyph,
+.rc-find-close .ui-glyph,
+.phone-menu-close .ui-glyph { width: 18px; height: 18px; vertical-align: 0; }

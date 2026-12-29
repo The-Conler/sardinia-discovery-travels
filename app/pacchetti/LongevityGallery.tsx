@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { LONGEVITY_PHOTOS, longevitySrc } from "./longevityPhotos";
@@ -50,12 +52,12 @@ function LongevityLightbox({ photo, it, onClose, onStep }: { photo: PackagePhoto
   if (typeof document === "undefined") return null;
   return createPortal(
     <div className="lg-lightbox" role="dialog" aria-modal="true" aria-label={photo.alt} onClick={onClose}>
-      <button type="button" className="lg-lightbox-close" onClick={onClose} aria-label={it ? "Chiudi" : "Close"}>×</button>
-      <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); onStep(-1); }} aria-label={it ? "Foto precedente" : "Previous photo"}>‹</button>
+      <button type="button" className="lg-lightbox-close" onClick={onClose} aria-label={it ? "Chiudi" : "Close"}><UiCross /></button>
+      <button type="button" className="lg-lightbox-nav is-prev" onClick={(event) => { event.stopPropagation(); onStep(-1); }} aria-label={it ? "Foto precedente" : "Previous photo"}><UiChevronLeft /></button>
       <figure onClick={(event) => event.stopPropagation()}>
         <img src={photo.src} alt={photo.alt} decoding="async" />
       </figure>
-      <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); onStep(1); }} aria-label={it ? "Foto successiva" : "Next photo"}>›</button>
+      <button type="button" className="lg-lightbox-nav is-next" onClick={(event) => { event.stopPropagation(); onStep(1); }} aria-label={it ? "Foto successiva" : "Next photo"}><UiChevronRight /></button>
     </div>,
     document.body,
   );

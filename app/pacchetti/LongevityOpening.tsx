@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { toggleBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { PK } from "./copy";
@@ -90,11 +92,11 @@ export function LongevityOpening({ pkg }: { pkg: SamplePackage }) {
         <div className="lg-open-actions">
           <a id="lg-open-quote" className="lg-open-quote button-02" href={requestHref}>
             <span className="inner">{t.quote}</span>
-            <span className="circle" aria-hidden="true"><span>→</span></span>
+            <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
           </a>
           <button type="button" className={`lg-open-add button-02${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} onClick={() => toggleBasket(basketId)}>
             <span className="inner">{addLabel}</span>
-            <span className="circle" aria-hidden="true"><span>→</span></span>
+            <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
           </button>
         </div>
       </header>

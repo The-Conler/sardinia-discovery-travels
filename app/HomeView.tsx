@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
 import { createPortal } from "react-dom";
@@ -997,7 +999,7 @@ export function HomeView() {
               </label>
               <button className="trip-search-button" type="submit">
                 <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
-                <span className="trip-cta-arrow" aria-hidden="true"> →</span>
+                <span className="trip-cta-arrow" aria-hidden="true"><UiArrow /></span>
               </button>
             </div>
           </form>
@@ -1222,7 +1224,7 @@ export function HomeView() {
               );
             })}
             <a className="home-packages-all" href={selectedLanguage.code === "it" ? "/pacchetti/" : "/packages/"}>
-              {selectedLanguage.code === "it" ? "Tutti i pacchetti →" : "View all packages →"}
+              {selectedLanguage.code === "it" ? "Tutti i pacchetti" : "View all packages"} <UiArrow />
             </a>
           </section>
           </CinematicHero>

@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { HIcon } from "./icons";
@@ -282,7 +284,7 @@ export function HotelsView() {
               </div>
               <button type="submit" className="button-02 ht-search-btn">
                 <span className="inner"><HIcon name="search" size={18} /> Search</span>
-                <span className="circle" aria-hidden="true"><span>→</span></span>
+                <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
               </button>
             </div>
           </form>

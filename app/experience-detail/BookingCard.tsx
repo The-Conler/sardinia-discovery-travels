@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { detailCopy } from "./copy";
+import { UiArrow } from "../UiGlyph";
 
 export function BookingCard({
   it,
@@ -28,7 +29,7 @@ export function BookingCard({
       <p>{priceLine || copy.requestLead}</p>
       {children}
       {note ? <p>{note}</p> : null}
-      <button type="button" className="ed-primary" onClick={onCheck}>{copy.check}</button>
+      <button type="button" className="ed-primary" onClick={onCheck}>{copy.check} <UiArrow /></button>
       <button type="button" className="ed-secondary" onClick={onBasket}>{basketOn ? copy.basketOn : copy.basket}</button>
       <ul>
         {copy.trust.map((line) => <li key={line}>{line}</li>)}

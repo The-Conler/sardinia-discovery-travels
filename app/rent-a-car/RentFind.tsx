@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCross } from "../UiGlyph";
+
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CARS, GROUPS, type Car, type CarGroup } from "./cars";
@@ -137,7 +139,7 @@ export function RentFind({
         {phone ? <div className="rc-find-handle" aria-hidden="true"><span /></div> : null}
         <div className="rc-find-head">
           <h2 id={titleId}>{it ? "Trova la tua auto" : "Find your car"}</h2>
-          <button type="button" className="rc-find-close" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(false)}>×</button>
+          <button type="button" className="rc-find-close" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(false)}><UiCross /></button>
         </div>
         <div className="rc-find-body">
           <section className="rc-find-sec" aria-labelledby={`${titleId}-size`}>

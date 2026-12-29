@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode } from "react";
 import { createPortal, flushSync } from "react-dom";
@@ -39,7 +41,7 @@ function TealButton({ children, onClick, disabled, href, className = "" }: { chi
   const inner = (
     <>
       <span className="inner">{children}</span>
-      <span className="circle" aria-hidden="true"><span>→</span></span>
+      <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
     </>
   );
   const cls = `button-02 button-02--teal ct-btn ${className}`.trim();

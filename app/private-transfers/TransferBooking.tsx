@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCheck } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { useSiteLang } from "../siteLang";
 import { TRANSFER_COPY, type TransferChip, type TransferMode } from "./copy";
@@ -67,7 +69,7 @@ function TransferBasketButton() {
   const inBasket = basket.some((line) => line.id === "transfer:private");
   return (
     <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket("transfer:private")}>
-      {inBasket ? "✓" : "+"}
+      {inBasket ? <UiCheck /> : "+"}
     </button>
   );
 }
@@ -417,7 +419,7 @@ export function TransferBooking() {
               <em>{t.fareNote}</em>
             </div>
             <button type="button" className="pt-cream pt-fare-cta" onClick={requestQuote}>
-              {t.quote} <span aria-hidden="true">→</span>
+              {t.quote} <UiArrow />
             </button>
             <TransferBasketButton />
           </div>
@@ -452,7 +454,7 @@ export function TransferBooking() {
                 </div>
                 {notice && contactOpen ? <p className="pt-notice">{notice}</p> : null}
                 <button type="button" className="pt-cream" onClick={sendRequest}>
-                  {t.send} <span aria-hidden="true">→</span>
+                  {t.send} <UiArrow />
                 </button>
               </div>
             </div>

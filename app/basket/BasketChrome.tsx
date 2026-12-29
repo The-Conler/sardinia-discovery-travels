@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCross } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -211,7 +213,7 @@ export function BasketChrome() {
                 <h2>{t.title}</h2>
                 {lines.length > 0 ? <p>{t.selectedCount(lines.length)}</p> : null}
               </div>
-              <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}>×</button>
+              <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}><UiCross /></button>
             </header>
             {lines.length > 0 && (
               <div className="xb-summary xb-desk-only" aria-label={t.summary}>
@@ -270,8 +272,8 @@ export function BasketChrome() {
                   <strong>{t.freeLead}</strong>
                   <span>{t.freeSub}</span>
                 </div>
-                <a className="xb-primary xb-desk-only" href="/experience-basket">{t.review} →</a>
-                <a className="xb-primary xb-phone-only" href="/experience-basket">{t.checkout} →</a>
+                <a className="xb-primary xb-desk-only" href="/experience-basket">{t.review} <UiArrow /></a>
+                <a className="xb-primary xb-phone-only" href="/experience-basket">{t.checkout} <UiArrow /></a>
                 <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
                 <p className="xb-desk-only">{t.note}</p>
               </footer>
