@@ -467,12 +467,16 @@
 }
 
 .pt-fare-copy { flex: 1 1 auto; }
+.pt-fare-action { flex: none; }
 .pt-fare-route,
 .pt-fare-meta,
 .pt-fare-price { min-width: 0; }
 .pt-fare-route { flex: 1 1 46%; }
 .pt-fare-meta { flex: 1 1 40%; }
+.pt-fare-price { flex: none; }
 .pt-fare-route strong { font-size: 16px; }
+.pt-fare-cta,
+.pt-fare .xp-card-basket { flex: none; }
 
 .pt-fare span {
   display: block;
@@ -1068,7 +1072,7 @@
   .pt-facts { grid-template-columns: 1fr 1fr; }
   .pt-hero { min-height: calc(100 * var(--svh, 1svh)); }
   .pt-plan, .pt-how, .pt-faq, .pt-custom { padding: 48px 16px; }
-  .pt-benefits { padding: 20px 16px 0; }
+  .pt-benefits { padding: 20px 72px 0 16px; }
   .pt-planner { grid-template-columns: 1fr; }
   .pt-planner-form { padding: 16px; }
   .pt-mode-tabs button { min-height: 40px; padding: 6px 6px; font-size: 12px; line-height: 1.2; white-space: normal; }
