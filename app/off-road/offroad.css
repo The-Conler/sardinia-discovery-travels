@@ -66,7 +66,7 @@
 .or-tour-grid,
 .or-bgrid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
   width: 100%;
 }
@@ -77,14 +77,25 @@
 }
 .ort-rest .ht-inner { max-width: none; padding: 0; }
 #ask { scroll-margin-top: 120px; }
-@media (min-width: 768px) {
-  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 1024px) {
+@media (max-width: 1279px) {
   .or-tour-grid, .or-bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 1280px) {
-  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .or-tour-grid, .or-bgrid { grid-template-columns: 1fr; }
+}
+/* Desktop site zoom is 0.5. The shared experience card is sized in real
+   pixels (540px tall, 48px button), the same as the boat and catalogue
+   grids, so these two grids cancel that zoom. */
+@media (min-width: 1024px) {
+  .or-tour-grid,
+  .or-bgrid {
+    zoom: calc(1 / var(--site-zoom));
+    width: 100%;
+  }
+  .or-page .or-tour-grid { margin-top: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
 }
