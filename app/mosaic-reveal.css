@@ -137,6 +137,25 @@
   [data-mosaic-reveal] .camera .headline {
     font-size: 32px;
   }
+
+  /* Static mobile collage: same centered card, side tiles, and headline,
+     without a pinned scroll scene or layout animation. */
+  [data-mosaic-reveal] {
+    height: auto;
+  }
+
+  [data-mosaic-reveal] .camera {
+    position: relative;
+    height: 100svh;
+  }
+
+  [data-mosaic-reveal] .camera .collage {
+    --mosaic-scale: 0.78;
+  }
+
+  [data-mosaic-reveal] .camera .collage .row .tile.featured {
+    --mosaic-shade: 0.28;
+  }
 }
 
 [data-mosaic-reveal] .camera .headline .line {
@@ -163,6 +182,15 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: blur(var(--mosaic-sweep-blur));
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .headline .line {
+    color: var(--mosaic-headline-color);
+    background-image: none;
+    -webkit-text-fill-color: var(--mosaic-headline-color);
+    filter: none;
+  }
 }
 
 /* Desktop site zoom shrinks page content to 50%. Counter-zoom keeps the
