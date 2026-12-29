@@ -77,14 +77,19 @@ function PackageBasket({ slug, title, it }: { slug: string; title: string; it: b
   );
 }
 
-export function PackageMobileList({ lang }: { lang: Lang }) {
+export function PackageMobileList({ lang, query = "" }: { lang: Lang; query?: string }) {
   const [theme, setTheme] = useState<ThemeId | "all">("all");
   const themes = useMemo(() => THEMES.filter((item) => PACKAGES.some((pkg) => pkg.theme === item.id)), []);
-  const list = theme === "all" ? ORDER : ORDER.filter((pkg) => pkg.theme === theme);
+  const needle = query.trim().toLowerCase();
+  const list = (theme === "all" ? ORDER : ORDER.filter((pkg) => pkg.theme === theme)).filter((pkg) => {
+    if (!needle) return true;
+    const copy = pkg[lang];
+    return `${copy.title} ${copy.intro} ${pkg.en.title} ${pkg.it.title}`.toLowerCase().includes(needle);
+  });
   const it = lang === "it";
 
   return (
-    <div className="pk-mobile">
+    <div className="pk-mobile" id="pk-packages">
       <header className="pk-mobile-hero">
         <p className="pk-mobile-eyebrow">{it ? "Sardegna, a modo tuo" : "Sardinia, your way"}</p>
         <h2>{it ? "Viaggi pensati intorno all'isola." : "Journeys shaped around the island."}</h2>
