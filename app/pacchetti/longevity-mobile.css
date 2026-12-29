@@ -392,6 +392,12 @@
     border-radius: 999px;
     background: rgba(12, 13, 13, 0.92);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+  .lg-m-bar.is-away {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
   }
   .lg-m-bar span { min-width: 0; margin-right: auto; }
   .lg-m-bar b { display: block; color: #fff; font-size: 13px; font-weight: 700; line-height: 1.15; }

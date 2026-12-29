@@ -2,7 +2,7 @@
 
 import { UiArrow } from "../UiGlyph";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { openBasketDrawer, toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { LongevityGallery } from "./LongevityGallery";
@@ -29,6 +29,33 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   const [optionId, setOptionId] = useState(pkg.options?.[0]?.id ?? "4");
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set());
   const [knowOpen, setKnowOpen] = useState(false);
+  const [barAway, setBarAway] = useState(false);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const footer = document.getElementById("main-footer") || document.querySelector(".site-footer");
+      if (!footer) return;
+      const top = footer.getBoundingClientRect().top;
+      const view = window.innerHeight;
+      setBarAway((away) => {
+        if (!away && top < view - 8) return true;
+        if (away && top > view + 24) return false;
+        return away;
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(2);
   const days = packageDays(pkg, lang, optionId);
@@ -51,7 +78,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   };
 
   const bar = (
-    <div className="lg-m-bar">
+    <div className={`lg-m-bar${barAway ? " is-away" : ""}`} aria-hidden={barAway} inert={barAway || undefined}>
       <span>
         <b>{priceLine}</b>
         <small>{dates[0] || duration}</small>
