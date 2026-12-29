@@ -1110,9 +1110,17 @@
   .pt-custom-copy { padding-right: 100px; }
 }
 
+@media (max-width: 640px) {
+  .pt-plan { padding-right: 62px; }
+}
+
+@media (max-width: 389px) {
+  .pt-ac input { font-size: 14px; }
+}
+
 @media (max-width: 360px) {
   .pt-planner-form { padding: 14px 12px; }
   .pt-meta-fields { grid-template-columns: 1fr; }
   .pt-ac input,
-  .pt-line input { font-size: 13px; }
+  .pt-line input { font-size: 12px; }
 }
