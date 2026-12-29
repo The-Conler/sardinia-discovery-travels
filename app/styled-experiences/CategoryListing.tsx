@@ -139,15 +139,6 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
               </span>
             </label>
             <label className="boat-book-field">
-              <PinIcon />
-              <span>
-                <small>{it ? "Esperienza" : "Experience"}</small>
-                <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
-                  <option value={label}>{label}</option>
-                </select>
-              </span>
-            </label>
-            <label className="boat-book-field">
               <CalendarIcon />
               <span>
                 <small>{it ? "Date" : "Dates"}</small>
@@ -231,9 +222,6 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
             onSearch={scrollToList}
             fields={[
               { id: "location", label: it ? "Località" : "Location", valueLabel: place === "all" ? (it ? "Tutte le località" : "All locations") : place, icon: "pin", value: place, onChange: setPlace, options: [{ value: "all", label: it ? "Tutte le località" : "All locations" }, ...places.map((name) => ({ value: name, label: name }))] },
-              hasKinds
-                ? { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: kind === "all" ? label : (it ? KIND_LABEL[kind].it : KIND_LABEL[kind].en), icon: "binoculars", value: kind, onChange: (value) => setKind(value as "all" | TrekKind), options: [{ value: "all", label: it ? "Tutte" : "All" }, ...usedKinds.map((item) => ({ value: item, label: it ? KIND_LABEL[item].it : KIND_LABEL[item].en }))] }
-                : { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: label, icon: "binoculars", locked: true },
               { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
               { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guestSummary(guests, it), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guestSummary(guests, it), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
             ]}
