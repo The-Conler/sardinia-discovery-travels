@@ -11,6 +11,7 @@ import { PackageHow } from "./PackageHow";
 import { PackageExamples } from "./PackageStories";
 import { sectionTransition01 } from "./sectionTransition01";
 import { PackageMobileList } from "./PackageMobileList";
+import { MobileOpening, openingMatches } from "../MobileOpening";
 import "./packages-mobile.css";
 
 export function PackagesView() {
@@ -23,6 +24,8 @@ export function PackagesView() {
   const [duration, setDuration] = useState<DurationId | "all">("all");
   const [zone, setZone] = useState<ZoneId | "all">("all");
   const [theme, setTheme] = useState<ThemeId | "all">("all");
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [query, setQuery] = useState("");
 
   const list = useMemo(() => PACKAGES.filter((p) => {
     if (duration !== "all" && !packageNights(p).some((nights) => durationBand(nights) === duration)) return false;
@@ -169,13 +172,42 @@ export function PackagesView() {
 
   return (
     <div className="pk-page" ref={root}>
+      <MobileOpening
+        photo="/pacchetti/carnevale-barbaricino.webp"
+        photoAlt={lang === "it" ? "Pacchetti in Sardegna" : "Sardinia packages"}
+        kicker={lang === "it" ? "Esplora" : "Explore"}
+        title={lang === "it" ? "Pacchetti" : "Packages"}
+        prompt={lang === "it" ? "Quale viaggio cerchi?" : "Which trip are you looking for?"}
+        searchLabel={lang === "it" ? "Cerca pacchetti" : "Search packages"}
+        open={sheetOpen}
+        onOpen={() => setSheetOpen(true)}
+        onClose={() => setSheetOpen(false)}
+        sheetLabel={lang === "it" ? "Cerca" : "Search"}
+        closeLabel={lang === "it" ? "Chiudi" : "Close"}
+        results={PACKAGES.map((pkg) => ({
+          id: pkg.slug,
+          title: pkg[lang === "it" ? "it" : "en"].title,
+          detail: pkg[lang === "it" ? "it" : "en"].intro,
+          href: `${lang === "it" ? "/pacchetti" : "/packages"}/${pkg.slug}`,
+          haystack: `${pkg.en.title} ${pkg.it.title} ${pkg.en.intro} ${pkg.it.intro}`,
+        }))}
+        resultsTarget="pk-packages"
+        query={query}
+        onQuery={setQuery}
+        it={lang === "it"}
+        status={{
+          count: PACKAGES.filter((pkg) => openingMatches(`${pkg.en.title} ${pkg.it.title} ${pkg.en.intro} ${pkg.it.intro}`, query)).length,
+          active: Boolean(query.trim()),
+          onReset: () => setQuery(""),
+        }}
+      />
       <PackageHero lang={lang} onExplore={explorePackages} />
 
       {bar}
 
       <PackageExamples lang={lang} />
 
-      <PackageMobileList lang={lang === "it" ? "it" : "en"} />
+      <PackageMobileList lang={lang === "it" ? "it" : "en"} query={query} />
 
       <PackageHow lang={lang} />
       <a className="pk-mobile-custom" href="/plan-your-trip">{lang === "it" ? "Pianifica un viaggio su misura →" : "Plan a custom trip →"}</a>

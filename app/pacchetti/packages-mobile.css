@@ -1,6 +1,11 @@
 .pk-mobile,
 .pk-mobile-custom { display: none; }
 
+@media (max-width: 767px) {
+  .pk-page > .pk-mobile .pk-mobile-hero { display: none; }
+  .pk-page > .pk-mobile { padding-top: 8px; }
+}
+
 @media (max-width: 768px) {
   .pk-page > .pk-slidehero,
   .pk-page > .pk-examples,
