@@ -501,6 +501,7 @@
   margin-top: 6px;
   color: rgba(248, 244, 238, 0.52);
   font-size: 13px;
+  white-space: nowrap;
 }
 
 .pt-fare-meta strong { font-size: 16px; }
@@ -1071,7 +1072,8 @@
   .pt-hero h1 { max-width: none; font-size: 40px; }
   .pt-facts { grid-template-columns: 1fr 1fr; }
   .pt-hero { min-height: calc(100 * var(--svh, 1svh)); }
-  .pt-plan, .pt-how, .pt-faq, .pt-custom { padding: 48px 16px; }
+  .pt-plan, .pt-how, .pt-faq { padding: 48px 72px 48px 16px; }
+  .pt-custom { padding: 48px 16px; }
   .pt-benefits { padding: 20px 72px 0 16px; }
   .pt-planner { grid-template-columns: 1fr; }
   .pt-planner-form { padding: 16px; }
@@ -1082,17 +1084,16 @@
   .pt-fare,
   .pt-fare-copy,
   .pt-fare-action { flex-direction: column; align-items: stretch; }
-  .pt-fare { padding-right: 72px; }
   .pt-fare-cta { width: 100%; }
-  .pt-map-badge.is-meta { right: 72px; }
-  .pt-map-badge.is-route { max-width: calc(100% - 168px); }
+  .pt-map-badge.is-meta { right: 12px; }
+  .pt-map-badge.is-route { max-width: calc(100% - 120px); }
   .pt-how-grid { grid-template-columns: 1fr; }
   .pt-contact { grid-template-columns: 1fr; }
   .pt-custom-banner { min-height: 320px; align-items: flex-end; }
   .pt-custom-banner::after {
     background: linear-gradient(180deg, rgba(18, 19, 19, 0.18) 0%, rgba(18, 19, 19, 0.72) 48%, rgba(18, 19, 19, 0.92) 100%);
   }
-  .pt-custom-copy { max-width: none; padding: 22px 18px; }
+  .pt-custom-copy { max-width: none; padding: 22px 72px 22px 18px; }
   .pt-page .north-steps { padding: 48px 16px; }
   .pt-page .north-step { border-radius: 22px; }
   .pt-page .north-step-body,
@@ -1101,4 +1102,17 @@
   .pt-page .north-step.is-active .north-step-more { overflow: visible; height: auto; position: relative; visibility: visible; }
   .pt-page .north-step-bridge { align-self: stretch; height: 20px; }
   .pt-page .north-step-neck { --r: 10px; }
+}
+
+@media (max-width: 1023.98px) and (min-width: 641px) {
+  .pt-plan, .pt-how, .pt-faq { padding-right: 100px; }
+  .pt-benefits { padding-right: 100px; }
+  .pt-custom-copy { padding-right: 100px; }
+}
+
+@media (max-width: 360px) {
+  .pt-planner-form { padding: 14px 12px; }
+  .pt-meta-fields { grid-template-columns: 1fr; }
+  .pt-ac input,
+  .pt-line input { font-size: 13px; }
 }
