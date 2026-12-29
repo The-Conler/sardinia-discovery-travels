@@ -476,6 +476,103 @@
   .manna-pill { font-size: 13px; }
 }
 
+.manna-compact-copy { display: none; }
+
+@media (max-width: 767px) {
+  .manna-open--compact .manna-band,
+  .manna-open--compact .manna-wrap {
+    min-height: 0;
+    height: auto;
+  }
+
+  .manna-open--compact .manna-band {
+    height: auto;
+    background: #121313;
+  }
+
+  .manna-open--compact .manna-media,
+  .manna-open--compact .manna-scrim {
+    inset: 0 0 auto;
+    height: 335px;
+  }
+
+  .manna-open--compact .manna-media img { object-position: center 42%; }
+
+  .manna-open--compact .manna-scrim {
+    background:
+      linear-gradient(180deg, rgba(8, 10, 10, 0.58) 0%, rgba(8, 10, 10, 0.22) 18%, rgba(8, 10, 10, 0) 38%),
+      linear-gradient(180deg, rgba(18, 19, 19, 0.08) 0%, rgba(18, 19, 19, 0.08) 42%, rgba(18, 19, 19, 0.72) 100%);
+  }
+
+  .manna-open--compact .manna-band .stock-label { display: none; }
+
+  .manna-open--compact .manna-wrap {
+    justify-content: flex-end;
+    gap: 0;
+    min-height: 364px;
+    padding: 0 16px;
+  }
+
+  .manna-open--compact .manna-pill,
+  .manna-open--compact .manna-copy > h1,
+  .manna-open--compact .manna-actions {
+    display: none;
+  }
+
+  .manna-open--compact .manna-compact-copy {
+    display: block;
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 75px;
+    z-index: 1;
+  }
+
+  .manna-open--compact .manna-compact-copy p {
+    margin: 0;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  .manna-open--compact .manna-compact-copy .manna-compact-title {
+    display: block;
+    margin: 2px 0 0;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+  }
+
+  .manna-open--compact .manna-bottom { gap: 0; }
+
+  .manna-open--compact .manna-search {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 0;
+  }
+
+  .manna-open--compact .manna-pause {
+    top: 408px;
+    bottom: auto;
+  }
+
+  body:has(.manna-open--compact) .travel-header::before {
+    height: 108px;
+    background: linear-gradient(180deg, rgba(8, 10, 10, 0.46) 0%, rgba(8, 10, 10, 0.16) 58%, rgba(8, 10, 10, 0) 100%);
+  }
+
+  body:has(.manna-open--compact) .travel-header.is-top .nav-pill,
+  html[data-theme="light"] body:has(.manna-open--compact) .travel-header.is-top .nav-pill {
+    background: transparent;
+    box-shadow: none;
+    border-color: transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .manna-card,
   .manna-card-tint { transition: none; }

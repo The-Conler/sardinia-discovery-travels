@@ -99,6 +99,7 @@ export function HeroSearchMobile({
   title,
   sheetTitle,
   desktopBar = false,
+  compactPrompt,
 }: {
   it: boolean;
   summary: string;
@@ -108,6 +109,7 @@ export function HeroSearchMobile({
   title?: string;
   sheetTitle?: string;
   desktopBar?: boolean;
+  compactPrompt?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [present, setPresent] = useState(false);
@@ -517,11 +519,26 @@ export function HeroSearchMobile({
     </>
   );
 
+  const compactBar = compactPrompt ? (
+    <>
+      <span className="hs-bar-sliders" aria-hidden="true"><Icon name="sliders" /></span>
+      <span className="hs-bar-prompt">{compactPrompt}</span>
+      <span className="hs-bar-go" aria-hidden="true"><Icon name="search" /></span>
+    </>
+  ) : barInner;
+
   return (
     <>
       <div className="hs-mobile">
-        <button type="button" className="hs-bar" aria-haspopup="dialog" aria-expanded={open} onClick={openSheet}>
-          {barInner}
+        <button
+          type="button"
+          className={`hs-bar${compactPrompt ? " is-compact" : ""}`}
+          aria-label={compactPrompt || undefined}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+          onClick={openSheet}
+        >
+          {compactBar}
         </button>
         {sheet}
       </div>

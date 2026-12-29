@@ -26,6 +26,7 @@ export function MannaOpening({
   onCardActivate,
   openLabel,
   mobileSearch,
+  compactMobile,
 }: {
   hero: string;
   heroAlt: string;
@@ -50,11 +51,16 @@ export function MannaOpening({
     onSearch: () => void;
     desktopBar?: boolean;
   };
+  compactMobile?: {
+    kicker: string;
+    title: string;
+    prompt: string;
+  };
 }) {
   const [paused, setPaused] = useState(false);
 
   return (
-    <section className="manna-open" aria-label={pill}>
+    <section className={`manna-open${compactMobile ? " manna-open--compact" : ""}`} aria-label={pill}>
       <div className="manna-band">
         <div className="manna-media">
           <img src={hero} alt={heroAlt} decoding="async" fetchPriority="high" />
@@ -68,11 +74,17 @@ export function MannaOpening({
               <span>{line1}</span>
               <span>{line2}</span>
             </h1>
+            {compactMobile ? (
+              <div className="manna-compact-copy">
+                <p>{compactMobile.kicker}</p>
+                <h1 className="manna-compact-title">{compactMobile.title}</h1>
+              </div>
+            ) : null}
           </div>
           <div className="manna-bottom">
             <div className="manna-search">
               {search}
-              {mobileSearch ? <HeroSearchMobile {...mobileSearch} desktopBar /> : null}
+              {mobileSearch ? <HeroSearchMobile {...mobileSearch} desktopBar compactPrompt={compactMobile?.prompt} /> : null}
             </div>
             <div className="manna-actions">
               <button type="button" className="button-02 manna-cta" onClick={onExplore}>
