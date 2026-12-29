@@ -6140,6 +6140,11 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   outline: 2px solid var(--focus-ring) !important;
   outline-offset: 3px !important;
 }
+/* Carousel shells are focusable for arrow keys. A ring around the whole
+   shell reads as a divider under the track, so the ring stays on the controls. */
+html body :is(.pk-examples-block, .ab-stories-strip, .boatfleets-viewport)[tabindex]:focus-visible {
+  outline: none !important;
+}
 html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):focus,
 html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):focus-within {
   outline: 2px solid var(--focus-ring) !important;
