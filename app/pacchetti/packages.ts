@@ -300,7 +300,7 @@ export const PACKAGES: SamplePackage[] = [
     zone: null,
     days: 8,
     nights: 7,
-    priceFrom: 1200,
+    priceFrom: 1190,
     images: [
       "/pacchetti/carnevale-barbaricino.webp",
       "/pacchetti/sartiglia.webp",
