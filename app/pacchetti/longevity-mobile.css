@@ -1,4 +1,6 @@
 .lg-m { display: none; }
+/* The bar is portaled to the body so Safari's transformed scroll layer cannot pin it to the page. */
+.lg-m-bar { display: none; }
 
 @media (max-width: 767px) {
   .pkd.is-longevity > .lg-open,
@@ -396,6 +398,7 @@
   }
   .lg-m-bar.is-away {
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
     transform: translateY(12px);
   }
