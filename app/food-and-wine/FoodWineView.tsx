@@ -168,7 +168,6 @@ export function FoodWineView() {
           onSearch: scrollToList,
           fields: [
             { id: "location", label: it ? "Località" : "Location", valueLabel: place === "all" ? (it ? "Tutte le località" : "All locations") : place, icon: "pin", value: place, onChange: setPlace, options: [{ value: "all", label: it ? "Tutte le località" : "All locations" }, ...places.map((name) => ({ value: name, label: name }))] },
-            { id: "experience", label: it ? "Esperienza" : "Experience", valueLabel: label, icon: "binoculars", locked: true },
             { id: "dates", label: it ? "Date" : "Dates", valueLabel: pickedDate ? dateLabel : (it ? "Scegli date" : "Select dates"), icon: "calendar", date: { value: pickedDate, min: today || undefined, onChange: (value) => { setPickedDate(value); setMonth(value ? String(Number(value.slice(5, 7))) : ""); } } },
             { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guests === "1" ? (it ? "1 ospite" : "1 guest") : guests === "12+" ? (it ? "12+ ospiti" : "12+ guests") : (it ? `${guests} ospiti` : `${guests} guests`), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
           ],

@@ -243,15 +243,6 @@ export function OffRoadView() {
                   options: [{ value: "", label: it ? "Tutte le località" : "All locations" }, ...AREAS.map((item) => ({ value: item.id, label: item.id }))],
                 },
                 {
-                  id: "experience",
-                  label: it ? "Esperienza" : "Experience",
-                  valueLabel: kind || "Off road",
-                  icon: "binoculars",
-                  value: kind,
-                  onChange: (value) => setKind(value as TourKind | ""),
-                  options: [{ value: "", label: "Off road" }, ...TOUR_KINDS.map((item) => ({ value: item, label: it ? (item === "Half day" ? "Mezza giornata" : "Giornata intera") : item }))],
-                },
-                {
                   id: "dates",
                   label: it ? "Date" : "Dates",
                   valueLabel: date ? dateLabel : (it ? "Scegli date" : "Select dates"),
