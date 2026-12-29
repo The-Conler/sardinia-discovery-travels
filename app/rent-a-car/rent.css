@@ -31,6 +31,21 @@ html[data-theme="light"] .rc-page .ht-fpill.is-on {
   color: #ffffff;
 }
 
+/* ScrollSmoother moves #smooth-content with a transform, which stops position:sticky on desktop. */
+@media (min-width: 768px) {
+  body:has(.rc-page) #smooth-wrapper {
+    position: relative !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+  }
+  body:has(.rc-page) #smooth-content {
+    transform: none !important;
+  }
+}
+
 .rc-filters {
   position: sticky;
   top: calc(88 * var(--hu));
