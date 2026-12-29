@@ -159,9 +159,16 @@ function MobileDetail({
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const wrapper = document.getElementById("smooth-wrapper");
+    wrapper?.addEventListener("scroll", onScroll, { passive: true });
+    type ST = { addEventListener: (t: string, fn: () => void) => void; removeEventListener: (t: string, fn: () => void) => void };
+    const scrollTrigger = (window as unknown as { ScrollTrigger?: ST }).ScrollTrigger;
+    scrollTrigger?.addEventListener("scroll", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      wrapper?.removeEventListener("scroll", onScroll);
+      scrollTrigger?.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [mounted]);

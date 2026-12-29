@@ -2,7 +2,8 @@
 
 import { UiArrow } from "../UiGlyph";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { openBasketDrawer, toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { LongevityGallery } from "./LongevityGallery";
@@ -30,6 +31,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set());
   const [knowOpen, setKnowOpen] = useState(false);
   const [barAway, setBarAway] = useState(false);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -37,7 +39,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
       const footer = document.getElementById("main-footer") || document.querySelector(".site-footer");
       if (!footer) return;
       const top = footer.getBoundingClientRect().top;
-      const view = window.innerHeight;
+      const view = window.visualViewport?.height || window.innerHeight;
       setBarAway((away) => {
         if (!away && top < view - 8) return true;
         if (away && top > view + 24) return false;
@@ -50,9 +52,31 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.visualViewport?.addEventListener("resize", onScroll);
+    window.visualViewport?.addEventListener("scroll", onScroll);
+    const wrapper = document.getElementById("smooth-wrapper");
+    wrapper?.addEventListener("scroll", onScroll, { passive: true });
+    type ST = { addEventListener: (t: string, fn: () => void) => void; removeEventListener: (t: string, fn: () => void) => void };
+    let scrollTrigger: ST | undefined;
+    const attach = () => {
+      const next = (window as unknown as { ScrollTrigger?: ST }).ScrollTrigger;
+      if (!next || scrollTrigger) return;
+      scrollTrigger = next;
+      next.addEventListener("scroll", onScroll);
+    };
+    attach();
+    const boot = window.setInterval(() => {
+      attach();
+      if (scrollTrigger) window.clearInterval(boot);
+    }, 40);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.visualViewport?.removeEventListener("resize", onScroll);
+      window.visualViewport?.removeEventListener("scroll", onScroll);
+      wrapper?.removeEventListener("scroll", onScroll);
+      scrollTrigger?.removeEventListener("scroll", onScroll);
+      window.clearInterval(boot);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
@@ -244,7 +268,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
         <a className="lg-m-submit" href={requestHref}>{it ? "Richiedi questo viaggio" : "Request this trip"} <UiArrow /></a>
         <button type="button" className="lg-m-add" onClick={addSelection}>{inBasket ? (it ? "Nella selezione" : "In your trip selection") : (it ? "Aggiungi alla selezione" : "Add to my trip selection")}</button>
       </section>
-      {bar}
+      {mounted ? createPortal(bar, document.body) : null}
     </div>
   );
 }
