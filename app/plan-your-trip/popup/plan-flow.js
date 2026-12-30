@@ -20,7 +20,36 @@
     wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M3 10c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg>',
     fork: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M6 3v5a2 2 0 0 0 4 0V3M8 11v10M16 3v18M16 3c2.2 0 3.5 1.8 3.5 4.2S18 11 16 11"/></svg>',
     people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.6c2 .3 3.6 1.6 4.2 4.4"/></svg>',
+    person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5.5 19c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.2S4.8 14.6 4.8 9.6A3.8 3.8 0 0 1 12 7.4a3.8 3.8 0 0 1 7.2 2.2c0 5-7.2 9.6-7.2 9.6z"/></svg>',
+    craft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-1 6-4 7-8"/><path d="M14 6.5 18.5 11 11 18.5 6.5 14z"/><path d="m16.2 4.8 3 3"/></svg>',
+    landmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V10l6-4 6 4v9M9 19v-5h6v5"/></svg>',
+    mountain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 18 6.2-9 3.2 4.4L15.5 9 21 18z"/></svg>',
+    guide: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="2.6"/><path d="M8 20v-5.2A4 4 0 0 1 12 11a4 4 0 0 1 4 3.8V20"/><path d="M16.5 13.5 19 12"/></svg>',
+    bus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M4 11h16M8 17v2M16 17v2"/><circle cx="8" cy="14" r=".8"/><circle cx="16" cy="14" r=".8"/></svg>',
+    bike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16" r="3"/><circle cx="17.5" cy="16" r="3"/><path d="M6.5 16 10 8h4l3.5 8M10 8l2.2 8"/></svg>',
+    spa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19c-3.2-2.2-5-4.6-5-7.2A5 5 0 0 1 12 7a5 5 0 0 1 5 4.8c0 2.6-1.8 5-5 7.2z"/><path d="M12 7V4.5"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13.5 21 8l-2.2 3.2L21 14l-7.2-.4L10 19l-1.2-3.4L4 16z"/></svg>',
+    ferry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16l-1.6 4H5.6z"/><path d="M7 15V9h10v6M12 9V6"/></svg>',
+    return: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10l-2.4-2.4M17 16H7l2.4 2.4"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="14" r="3"/><path d="M10.6 12.2 19 4.8M16.2 7.2l2 2"/></svg>',
+    bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V9h8a4 4 0 0 1 4 4v5M3 14h18v4"/><path d="M7 9V7"/></svg>',
+    building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V6h9v14M14 10h5v10M8 9h3M8 12h3M8 15h3"/></svg>',
+    barn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-6h6v6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2L15 14"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.2 4.2 4.2L19 7.5"/></svg>',
+  };
+  const OPTION_ICON = {
+    holiday: 'suitcase', break: 'calendar', experience: 'compass',
+    fixed: 'calendar', flex: 'clock', idea: 'compass',
+    d12: 'clock', d35: 'calendar', w1: 'calendar',
+    solo: 'person', couple: 'heart', family: 'home', friends: 'people', company: 'building',
+    acc_mobility: 'person', acc_families: 'home', acc_seniors: 'people', acc_pets: 'heart',
+    sv_olb: 'plane', sv_aho: 'plane', sv_cag: 'plane', sv_ports: 'ferry', here: 'pin',
+    trasferimento_singolo: 'car', andata_ritorno: 'return', noleggio_conducente: 'guide', rent_a_car: 'key',
+    st_hotel: 'building', st_resort: 'spa', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'compass',
+    artigianato: 'craft', enogastronomia: 'fork', cultura: 'landmark', natura: 'mountain', mare: 'wave', guide: 'guide', trasporti: 'bus', sport: 'bike', benessere: 'spa',
+    north: 'pin', south: 'pin', east: 'pin', west: 'pin', central: 'mountain',
   };
 
   const COPY = {
@@ -274,7 +303,7 @@
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const hasEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
     const labelOf = (list, id) => { const item = list.find(x => x.id === id); return item ? item[lang] : id; };
-    const optsOf = (list, icon) => list.map(x => ({ value: x.id, label: x[lang], icon: icon || '' }));
+    const optsOf = (list, icon) => list.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || icon || '' }));
 
     function needsLevel() {
       return plan.categories.includes('natura') || plan.categories.includes('sport') || plan.specs.includes('snorkeling') || plan.specs.includes('guida_gae');
@@ -344,7 +373,7 @@
           add({ id: 'wishes', kind: 'multi', group: 2, key: 'wishes', layout: 'pills', title: t.wishesTitle, options: () => optsOf(data.WISHES) });
         }
       }
-      add({ id: 'categories', kind: 'multi', group: 3, key: 'categories', layout: 'cards', title: t.catsTitle, sub: t.catsSub, options: () => data.CATEGORIES.map(c => ({ value: c.id, label: c[lang], icon: c.id === 'mare' ? 'wave' : c.id === 'enogastronomia' ? 'fork' : 'leaf' })) });
+      add({ id: 'categories', kind: 'multi', group: 3, key: 'categories', layout: 'cards', title: t.catsTitle, sub: t.catsSub, options: () => data.CATEGORIES.map(c => ({ value: c.id, label: c[lang], icon: OPTION_ICON[c.id] || 'compass' })) });
       data.CATEGORIES.forEach(cat => {
         if (!plan.categories.includes(cat.id) || !cat.items.length) return;
         add({ id: 'specs-' + cat.id, kind: 'multi', group: 3, key: 'specs', filter: cat.items.map(i => i.id), layout: 'pills', title: t.specsTitle(cat[lang]), options: () => optsOf(cat.items) });
