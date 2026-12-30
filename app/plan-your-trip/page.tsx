@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { PlanView } from "./PlanView";
-import "../contact/contact.css";
-import "./plan.css";
-import "./phone.css";
+import "./popup/plan-popup.css";
 
 export const metadata: Metadata = pageMeta({
   title: "Plan your trip | Sardinia Discovery Travels",
@@ -18,9 +16,7 @@ export default function PlanYourTripPage() {
       <SiteHeader />
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <main>
-            <PlanView />
-          </main>
+          <PlanView />
         </div>
       </div>
     </>
