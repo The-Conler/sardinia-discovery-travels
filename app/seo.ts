@@ -16,15 +16,17 @@ export function pageMeta({
   description,
   path,
   images,
+  canonical: canonicalOverride,
 }: {
   title: string;
   description: string;
   path: string;
   images?: { url: string; width: number; height: number; alt: string }[];
+  canonical?: string;
 }): Metadata {
-  const canonical = path === "/pacchetti" || path.startsWith("/pacchetti/")
+  const canonical = canonicalOverride ?? (path === "/pacchetti" || path.startsWith("/pacchetti/")
     ? path.replace(/^\/pacchetti/, "/packages")
-    : path;
+    : path);
   return {
     title,
     description,

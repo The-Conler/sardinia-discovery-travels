@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${pkg.en.title} | Sardinia Discovery Travels`,
     description: pkg.en.intro,
     path: `/pacchetti/${pkg.slug}`,
+    canonical: pkg.slug === "pacchetto-carnevale" ? "https://carnevale.sardiniadiscoverytravels.com/" : undefined,
   });
 }
 
