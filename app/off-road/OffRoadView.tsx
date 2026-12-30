@@ -109,7 +109,7 @@ export function OffRoadView() {
     <div className="ht-page or-page">
       {/* 1. Hero with the search panel */}
       <section className="ht-hero or-open" aria-label="Off road">
-        <h1 id="ht-hero-title" className="sr-only">Off road</h1>
+        <p id="ht-hero-title" className="sr-only">Off road</p>
         <MobileOpening
           photo="/off-road/hero-supramonte-track.webp"
           photoAlt=""
@@ -224,7 +224,7 @@ export function OffRoadView() {
         <div className="or-desk-hero">
           <div className="or-desk-copy">
             <p className="or-desk-badge">Off road</p>
-            <h1 className="or-desk-title">{it ? "Esplora Off road" : "Explore Off road"}</h1>
+            <p className="or-desk-title">{it ? "Esplora Off road" : "Explore Off road"}</p>
             <HeroSearchMobile
               desktopBar
               it={it}
@@ -283,7 +283,7 @@ export function OffRoadView() {
                   aria-pressed={applied.area === a.id}
                   onClick={() => pickArea(a.id)}
                 >
-                  <img className="ht-area-img" src={a.img} alt="Sardinia travel photo" loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
+                  <img className="ht-area-img" src={a.img} alt={a.id} loading="lazy" decoding="async" style={a.pos ? { objectPosition: a.pos } : undefined} />
                   <StockMark src={a.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">

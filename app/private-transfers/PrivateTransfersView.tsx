@@ -31,7 +31,7 @@ export function PrivateTransfersView() {
   return (
     <main className="pt-page">
       <section className="pt-hero" aria-label={t.pill}>
-        <img className="pt-hero-photo" src="/transfers/opening.webp" alt="" decoding="async" fetchPriority="high" />
+        <img className="pt-hero-photo" src="/transfers/opening.webp" alt={useSiteLang() === "it" ? "Trasferimento privato sulla costa sarda" : "Private transfer along the Sardinian coast"} decoding="async" fetchPriority="high" />
         <div className="pt-hero-inner">
           <span className="pt-pill is-solid">{t.pill}</span>
           <h1>
@@ -62,7 +62,7 @@ export function PrivateTransfersView() {
 
       <section className="pt-custom" aria-labelledby="pt-custom-title">
         <div className="pt-custom-banner">
-          <img src="/destinations/west-sardinia.webp" alt="" />
+          <img src="/destinations/west-sardinia.webp" alt="" aria-hidden="true" />
           <div className="pt-custom-copy">
             <h2 id="pt-custom-title">{t.customTitle}</h2>
             <p>{t.customLead}</p>

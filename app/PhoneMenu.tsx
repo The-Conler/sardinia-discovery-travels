@@ -196,7 +196,7 @@ export function PhoneMenu({
     <div className="phone-menu">
       <div className="phone-menu-top">
         <a className="phone-menu-logo" href={home} onClick={go(home)} aria-label="Sardinia Discovery Travels home">
-          <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+          <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
         </a>
         <button className="site-menu-close phone-menu-close" type="button" aria-label={it ? "Chiudi" : "Close"} onClick={onClose}>
           <UiCross />

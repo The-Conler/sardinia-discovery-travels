@@ -294,7 +294,7 @@ export function SiteHeader() {
       >
         <nav className="nav-pill" aria-label="Primary navigation">
           <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-            <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+            <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
           </a>
 
           <div className="nav-links">

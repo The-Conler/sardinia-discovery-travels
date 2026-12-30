@@ -77,7 +77,7 @@ export function MannaOpening({
             {compactMobile ? (
               <div className="manna-compact-copy">
                 <p>{compactMobile.kicker}</p>
-                <h1 className="manna-compact-title">{compactMobile.title}</h1>
+                <p className="manna-compact-title">{compactMobile.title}</p>
               </div>
             ) : null}
           </div>

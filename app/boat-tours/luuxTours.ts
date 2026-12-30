@@ -15,7 +15,7 @@ function shots(files: string[], title: string) {
 const place = "Santa Maria Navarrese";
 const port: Copy = {
   en: "Tourist port of Santa Maria Navarrese – Baunei",
-  it: "Porto turistico di Santa Maria Navarrese – Baunei",
+  it: "Porto turistico di Santa Maria Navarrese, Baunei",
 };
 const privateParty: Copy = { en: "Private, up to 7 people", it: "In esclusiva, fino a 7 persone" };
 
@@ -50,7 +50,7 @@ const costa: {
       title: { en: "Departure", it: "Partenza" },
       text: {
         en: "Departure at 10:00 from the tourist port of Santa Maria Navarrese – Baunei, the beating heart of Ogliastra. Once you arrive, you are welcomed on board with a snack and an espresso.",
-        it: "Partenza alle ore 10:00 dal porto turistico di Santa Maria Navarrese – Baunei, cuore pulsante ogliastrino. All’arrivo viene servito uno snack di benvenuto accompagnato da un calice di Prosecco.",
+        it: "Partenza alle ore 10:00 dal porto turistico di Santa Maria Navarrese, Baunei, cuore pulsante ogliastrino. All’arrivo viene servito uno snack di benvenuto accompagnato da un calice di Prosecco.",
       },
     },
     {
@@ -79,7 +79,7 @@ const costa: {
       title: { en: "Return", it: "Rientro" },
       text: {
         en: "Return at 18:00 to the tourist port of Santa Maria Navarrese – Baunei. On request, a photo and video shoot of the tour can be booked.",
-        it: "Rientro alle ore 18:00 al porto turistico di Santa Maria Navarrese – Baunei. Su richiesta è possibile prenotare un servizio fotografico e video del tour.",
+        it: "Rientro alle ore 18:00 al porto turistico di Santa Maria Navarrese, Baunei. Su richiesta è possibile prenotare un servizio fotografico e video del tour.",
       },
     },
   ],

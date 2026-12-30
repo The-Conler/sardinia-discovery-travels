@@ -178,7 +178,7 @@
   }
 
   [data-mosaic-reveal].is-live .camera .headline {
-    opacity: 0;
+    opacity: 1;
   }
 
   [data-mosaic-reveal] .camera::before,

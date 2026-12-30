@@ -145,7 +145,7 @@
 .cf-file input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cf-file-btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;background:#343230;color:#f8f4ee;font-size:14px;font-weight:600;cursor:pointer}
 .cf-file-name{font-size:13px;color:rgba(248,244,238,.55)}
-.cf-rule{border:0;border-top:1px solid rgba(255,255,255,.1);margin:4px 0}
+.cf-rule{border:0;height:0;margin:18px 0}
 .cf-split{display:grid;grid-template-columns:1fr 1fr}
 .cf-split>.cf-block+.cf-block{border-left:1px solid rgba(255,255,255,.1);padding-left:22px}
 .cf-block{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;min-width:0}

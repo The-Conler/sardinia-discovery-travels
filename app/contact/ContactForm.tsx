@@ -257,7 +257,7 @@ export function ContactForm() {
             </label>
           </div>
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-split">
             <fieldset className="cf-block">
               <legend>{t.whatsapp}</legend>
@@ -293,7 +293,7 @@ export function ContactForm() {
             </label>
           )}
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-foot">
             <fieldset className="cf-block">
               <legend>{t.method}</legend>

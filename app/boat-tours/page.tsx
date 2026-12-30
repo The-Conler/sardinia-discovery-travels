@@ -50,7 +50,7 @@ export default function BoatToursPage() {
         <div id="smooth-content">
           <main className="boat-page">
             <section className="boat-hero-wrap" aria-label={it ? "Tour in barca" : "Boat tours"}>
-              <h1 className="sr-only">{it ? "Tour in barca" : "Boat tours"}</h1>
+              <p className="sr-only">{it ? "Tour in barca" : "Boat tours"}</p>
               <MobileOpening
                 photo="/experiences/boat-hero-m.webp"
                 photoAlt="Aerial view of a motor yacht crossing clear turquoise water"

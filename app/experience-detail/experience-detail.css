@@ -162,7 +162,7 @@
 }
 .ed-main { min-width: 0; }
 .ed-lead { margin-bottom: 28px; font-size: 18px; line-height: 1.6; }
-.ed-main section { padding: 28px 0; border-top: 1px solid rgba(248, 244, 238, 0.1); }
+.ed-main section { padding: 28px 0; }
 .ed h2 { margin-bottom: 16px; font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
 .ed-about { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
 .ed-about-item { display: flex; align-items: flex-start; gap: 14px; }
@@ -474,8 +474,10 @@
   .ed-m-tags span { padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
   .ed-m-tags .is-solid { background: #2c7882; color: #fff; }
   .ed-m-tags .is-soft { background: rgba(63, 210, 214, 0.12); border: 1px solid rgba(63, 210, 214, 0.3); color: #3fd2d6; }
-  .ed-mob h1 { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
-  .ed-mob h1 em { font-family: var(--font-display-serif), "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400; }
+  .ed-mob h1,
+  .ed-mob .ed-m-title { margin: 0; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -0.025em; }
+  .ed-mob h1 em,
+  .ed-mob .ed-m-title em { font-family: var(--font-display-serif), "Playfair Display", Georgia, serif; font-style: italic; font-weight: 400; }
   .ed-m-lead { margin-top: 10px; color: rgba(248, 244, 238, 0.7); font-size: 14.5px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .ed-m-gal { padding: 14px 16px 2px; touch-action: pan-x pan-y; }
   .ed-m-hero { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 358 / 262; touch-action: pan-x pan-y; }

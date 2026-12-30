@@ -140,7 +140,7 @@ export function FoodWineView() {
     <>
       <MannaOpening
         hero={HERO}
-        heroAlt="Sardinia travel photo"
+        heroAlt="Food and wine table in Sardinia"
         pill={label}
         line1={t.line1}
         line2={t.line2}

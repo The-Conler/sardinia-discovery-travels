@@ -564,7 +564,7 @@ export function TravelStories() {
             return (
               <div className="ab-story-slot" style={{ ["--stories-slot" as string]: physical }} aria-hidden={duplicate || undefined} key={`${copy}-${story.title}`}>
                 <article className="ab-story-card" data-copy={duplicate ? "true" : "false"} data-focused={physical === LEADING ? "true" : "false"}>
-                  <img className="ab-story-photo" src={story.img} alt="Sardinia travel photo" draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
+                  <img className="ab-story-photo" src={story.img} alt={title} draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
                   <StockMark src={story.img} />
                   <div className="ab-story-shade" aria-hidden="true" />
                   <button type="button" className="ab-story-hit" tabIndex={-1} data-story-slot={physical} aria-label={title} />
@@ -608,7 +608,7 @@ export function TravelStories() {
           const title = it ? story.itTitle : story.title;
           return (
             <a className="ab-plan-card" href={story.href} data-plan={story.title} key={story.title}>
-              <img src={story.img} alt="Sardinia travel photo" />
+              <img src={story.img} alt={story.title} />
               <StockMark src={story.img} />
               <span className="ab-plan-shade" aria-hidden="true" />
               <span className="ab-plan-copy">

@@ -129,7 +129,7 @@ export function HotelsView() {
               return (
                 <div key={item.id} role="listitem">
                   <button type="button" className="ht-area ht-stay-type" onClick={() => openRequest({ type: item.id })}>
-                    <img className="ht-area-img" src={photo.img} alt="" loading="lazy" decoding="async" style={photo.pos ? { objectPosition: photo.pos } : undefined} />
+                    <img className="ht-area-img" src={photo.img} alt={it ? `${label} in Sardegna` : `${label} stay in Sardinia`} loading="lazy" decoding="async" style={photo.pos ? { objectPosition: photo.pos } : undefined} />
                     <StockMark src={photo.img} />
                     <span className="ht-area-shade" aria-hidden="true" />
                     <span className="ht-area-body">
@@ -161,7 +161,7 @@ export function HotelsView() {
             {AREAS.map((item) => (
               <div key={item.id} role="listitem" className="ht-area-item">
                 <a className="ht-area" href={it ? `${AREA_HREF[item.id]}?lang=it` : AREA_HREF[item.id]}>
-                  <img className="ht-area-img" src={item.img} alt="" loading="lazy" decoding="async" style={item.pos ? { objectPosition: item.pos } : undefined} />
+                  <img className="ht-area-img" src={item.img} alt={it ? AREA_IT[item.id].name : item.id} loading="lazy" decoding="async" style={item.pos ? { objectPosition: item.pos } : undefined} />
                   <StockMark src={item.img} />
                   <span className="ht-area-shade" aria-hidden="true" />
                   <span className="ht-area-body">

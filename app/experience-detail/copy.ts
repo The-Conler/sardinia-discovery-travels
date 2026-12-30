@@ -110,5 +110,5 @@ export function detailCopy(it: boolean) {
 const PARTNERS = /\b(AM Service|Nadir|Sardinia Exploring|Sardinia Slow Experience|Mani in Pasta)\b/gi;
 
 export function publicText(value: string) {
-  return value.replace(PARTNERS, "").replace(/\s{2,}/g, " ").trim();
+  return value.replace(PARTNERS, "").replace(/📌\s*/g, "").replace(/\s{2,}/g, " ").trim();
 }

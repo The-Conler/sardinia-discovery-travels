@@ -437,9 +437,7 @@ body:has(.xb-drawer) .xb-dock { display: none; }
   background: #121313;
   font-family: var(--font-geist-sans), Geist, sans-serif;
 }
-body:has(.xb-page) .travel-header,
-body:has(.xb-page) .site-footer,
-body:has(.xb-page) .floating-actions { display: none; }
+body:has(.xb-page) .travel-header { display: none; }
 .xb-head {
   position: fixed;
   top: 0;
@@ -729,26 +727,10 @@ body:has(.xb-page) .floating-actions { display: none; }
 .xb-bar { display: none; }
 
 @media (min-width: 1024px) {
-  html:has(.xb-page),
-  body:has(.xb-page),
-  body:has(.xb-page) #smooth-wrapper,
-  body:has(.xb-page) #smooth-content {
-    height: 100dvh;
-    max-height: 100dvh;
-    overflow: hidden;
-  }
-  body:has(.xb-page) #smooth-content > main {
-    height: calc(100dvh / var(--site-zoom, 1));
-    max-height: calc(100dvh / var(--site-zoom, 1));
-    min-height: 0;
-    overflow: hidden;
-  }
   .xb-page {
     display: flex;
     flex-direction: column;
-    height: 100%;
-    max-height: 100%;
-    overflow: hidden;
+    min-height: calc(100dvh / var(--site-zoom, 1));
   }
   .xb-head { position: relative; }
   .xb-wrap {

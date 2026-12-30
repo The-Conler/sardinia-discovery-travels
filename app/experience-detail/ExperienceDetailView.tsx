@@ -146,10 +146,10 @@ function MobileDetail({
       const footer = document.getElementById("main-footer");
       if (!footer) return;
       const top = footer.getBoundingClientRect().top;
-      const view = window.innerHeight;
+      const view = window.visualViewport?.height || window.innerHeight;
       setBarAway((away) => {
-        if (!away && top < view * 0.62) return true;
-        if (away && top > view * 0.78) return false;
+        if (!away && top < view - 8) return true;
+        if (away && top > view + 24) return false;
         return away;
       });
     };
@@ -195,9 +195,9 @@ function MobileDetail({
             <span key={badge} className={index === 0 ? "is-solid" : "is-soft"}>{badge}</span>
           ))}
         </div>
-        <h1>
+        <p className="ed-m-title">
           {title.accent ? <>{title.lead.trim()}{title.lead.trim() ? " " : ""}<em>{title.accent}</em>{title.tail}</> : model.title}
-        </h1>
+        </p>
         {model.lead ? <p className="ed-m-lead">{model.lead}</p> : null}
       </div>
 

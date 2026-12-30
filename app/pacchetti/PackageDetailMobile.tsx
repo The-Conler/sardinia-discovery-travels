@@ -169,7 +169,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
       {longevity ? null : (
         <>
       <section className="pkd-phone-hero">
-        {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "100vw" : undefined} alt={packagePhotoAlt(photo, lang) || "Sardinia travel photo"} style={carnivalPhotoFocus(photo) || packagePhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) || packagePhotoFocus(photo) } : undefined} /> : null}
+        {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "100vw" : undefined} alt={packagePhotoAlt(photo, lang) || "Package photograph"} style={carnivalPhotoFocus(photo) || packagePhotoFocus(photo) ? { objectPosition: carnivalPhotoFocus(photo) || packagePhotoFocus(photo) } : undefined} /> : null}
         <span className="pkd-phone-shade" />
         {photo && isStockPhoto(photo) ? <StockLabel corner="right" /> : null}
         <a ref={backRef} className="pkd-phone-back" href={it ? "/pacchetti" : "/packages"} aria-label={it ? "Torna ai pacchetti" : "Back to Packages"}><Icon name="back" /></a>
@@ -257,7 +257,7 @@ export function PackageDetailMobile({ pkg }: { pkg: SamplePackage }) {
                       <div className="acc-body">
                         <p>{text}</p>
                         {pkg.slug === CAMMINI_SLUG || pkg.slug === "sardinia-hiking" || (pkg.slug === COASTAL_SLUG && !coastalDay) ? null : (
-                          <figure><img src={thumb} srcSet={packagePhotoSrcSet(thumb)} sizes={packagePhotoSrcSet(thumb) ? "92vw" : undefined} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : packagePhotoAlt(thumb, lang) || "Sardinia travel photo"} width={dayPhoto?.width ?? coastalDay?.width} height={dayPhoto?.height ?? coastalDay?.height} loading={longevity || coastalDay ? "lazy" : undefined} decoding={longevity || coastalDay ? "async" : undefined} style={carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
+                          <figure><img src={thumb} srcSet={packagePhotoSrcSet(thumb)} sizes={packagePhotoSrcSet(thumb) ? "92vw" : undefined} alt={dayPhoto ? (it ? dayPhoto.alt_it : dayPhoto.alt_en) : packagePhotoAlt(thumb, lang) || "Package photograph"} width={dayPhoto?.width ?? coastalDay?.width} height={dayPhoto?.height ?? coastalDay?.height} loading={longevity || coastalDay ? "lazy" : undefined} decoding={longevity || coastalDay ? "async" : undefined} style={carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) ? { objectPosition: carnivalPhotoFocus(thumb) || packagePhotoFocus(thumb) } : undefined} />{isStockPhoto(thumb) ? <StockLabel /> : null}</figure>
                         )}
                       </div>
                     </div>

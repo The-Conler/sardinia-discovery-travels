@@ -154,7 +154,7 @@ const languages = [
 
 const PLAN_KINDS = [
   { id: "holiday", en: "Full holiday", it: "Vacanza completa", shortEn: "Full holiday", shortIt: "Vacanza" },
-  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
+  { id: "break", en: "Short break, 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
   { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
 
@@ -638,7 +638,7 @@ export function HomeView() {
         >
           <nav className="nav-pill" aria-label="Primary navigation">
             <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+              <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
             </a>
 
             <div className="nav-links">
@@ -1194,7 +1194,7 @@ export function HomeView() {
                 <article className="home-package-card xp-card" key={pkg.slug}>
                   <a className="xp-card-open" href={href} aria-label={copy.title} />
                   <div className="xp-card-photo">
-                    {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "(min-width: 1024px) 30vw, 92vw" : undefined} alt={longevityAltForSrc(photo, it) || packagePhotoAlt(photo, it ? "it" : "en") || "Sardinia travel photo"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
+                    {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "(min-width: 1024px) 30vw, 92vw" : undefined} alt={longevityAltForSrc(photo, it) || packagePhotoAlt(photo, it ? "it" : "en") || "Package photograph"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />

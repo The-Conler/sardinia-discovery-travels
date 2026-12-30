@@ -74,7 +74,10 @@ function bindMobileMosaic(root: MosaicRoot): () => void {
     const scale = fromScale + (1 - fromScale) * progress;
     collage.style.transform = `translate3d(0, 50%, 0) scale(${scale})`;
     featured.style.setProperty("--mosaic-shade", String(0.28 * progress));
-    if (headline) headline.style.opacity = String(Math.min(1, Math.max(0, (progress - 0.12) / 0.4)));
+    if (headline) {
+      const inView = window.scrollY + (camera.offsetHeight || window.innerHeight) > start;
+      headline.style.opacity = inView ? "1" : "0";
+    }
   };
 
   const onScroll = () => {
