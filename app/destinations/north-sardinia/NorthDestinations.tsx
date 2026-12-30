@@ -69,7 +69,7 @@ export function NorthDestinations({ items }: { items: Destination[] }) {
         <div className="north-dest-row" ref={rowRef}>
           {linked.map(item => (
             <a className="north-dest-card" href={item.href} key={item.name}>
-              <img src={item.image} alt="Sardinia travel photo" loading="lazy" decoding="async" />
+              <img src={item.image} alt="North Sardinia destination" loading="lazy" decoding="async" />
               <StockMark src={item.image} />
               <span className="north-dest-shade" aria-hidden="true" />
               <span className="north-dest-copy">

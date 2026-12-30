@@ -64,8 +64,7 @@
   }
 
   #smooth-content > *,
-  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.ed-light):not(.ed-m-bar):not(.header-dropdown-backdrop):not(.dest-modal),
-  .mosaic-reveal .camera > *,
+  body > :not(#smooth-wrapper):not(script):not(.site-menu-overlay):not(.vt-backdrop):not(.vt-wipe):not(.pk-drawer):not(.pk-drawer-dim):not(.ev-detail):not(.ev-detail-back):not(.xb-fab):not(.xb-dock):not(.xb-toast):not(.xb-dim):not(.xb-drawer):not(.sdt-top):not(.xd-bar):not(.xd-light):not(.xd-sheet):not(.bf-sheet):not(.rc-find-layer):not(.ed-light):not(.ed-m-bar):not(.lg-lightbox):not(.header-dropdown-backdrop):not(.dest-modal):not(.fw-dish):not(.hs-modal):not(.ht-request-layer),
   .north-gallery > *,
   .bz-story > * {
     zoom: var(--site-zoom);
@@ -77,7 +76,6 @@
   }
 
   .pin-spacer,
-  .mosaic-reveal .camera,
   .north-gallery,
   .bz-story {
     zoom: calc(1 / var(--site-zoom));
@@ -217,6 +215,11 @@ button {
   position: relative;
   z-index: auto;
   overflow: hidden;
+}
+
+/* Sticky mosaic camera needs a non-clipping, untransformed ancestor. */
+#smooth-wrapper:has([data-mosaic-reveal]) {
+  overflow: visible;
 }
 
 #smooth-content {
@@ -4100,7 +4103,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-inline: 42px;
+  padding-inline: 48px;
 }
 
 .button-02 .circle {
@@ -4124,7 +4127,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 }
 
 .button-02:hover .inner {
-  width: calc(100% - 52px);
+  width: max-content;
+  margin-right: 52px;
+  padding-inline: 22px;
 }
 
 .button-02:hover .circle {
@@ -4167,7 +4172,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   top: 50%;
   right: 0;
   z-index: 42;
-  transform: translateY(-50%);
+  transform: translateY(-50%) translateZ(0);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4178,6 +4183,7 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   border-right: 0;
   border-radius: 38px 0 0 38px;
   box-shadow: -10px 20px 50px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
 }
 
@@ -4645,9 +4651,9 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
   right: 0;
   bottom: 0;
   z-index: 1;
-  height: 34%;
+  height: calc(180px / var(--site-zoom, 1));
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(31, 29, 28, 0), rgba(31, 29, 28, 0.45));
+  background: linear-gradient(to bottom, transparent, #121313);
 }
 
 .boat-hero-shade {
@@ -4699,6 +4705,20 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boat-explore:focus-visible {
   background: #185f68;
   outline: none;
+}
+
+.boat-desk-search { display: none; }
+@media (min-width: 768px) {
+  .boat-hero-wrap > .boat-book { display: none; }
+  .boat-desk-search {
+    display: block;
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    z-index: 3;
+    width: min(calc(540px / var(--site-zoom, 1)), calc(100% - 48px));
+    transform: translateX(-50%);
+  }
 }
 
 .boat-book {
@@ -5130,8 +5150,12 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleets-prev { left: calc(4 * var(--vw)); }
 .boatfleets-next:hover, .boatfleets-prev:hover { transform: translateY(-50%) scale(1.06); }
 .boatfleets-next[disabled], .boatfleets-prev[disabled] { opacity: 0; pointer-events: none; }
-.boatfleets-progress { margin: 56px auto 0; width: min(1400px, calc(90 * var(--vw))); height: 2px; background: rgba(0,0,0,.12); position: relative; }
-.boatfleets-progress i { position: absolute; left: 0; top: 0; bottom: 0; background: #2f7f88; transition: width .8s cubic-bezier(.22,.8,.2,1); }
+.boatfleets-progress { margin: 56px auto 0; width: min(1400px, calc(90 * var(--vw))); max-width: calc(100% - 96px); height: 2px; background: rgba(0,0,0,.12); position: relative; cursor: grab; user-select: none; touch-action: none; }
+.boatfleets-progress::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 24px; transform: translateY(-50%); }
+.boatfleets-progress.is-dragging { cursor: grabbing; }
+.boatfleets-progress:focus-visible { outline: 2px solid #11b6bb; outline-offset: 6px; }
+.boatfleets-progress i { position: absolute; left: 0; top: 0; bottom: 0; background: #2f7f88; transition: width .8s cubic-bezier(.22,.8,.2,1); pointer-events: none; }
+.boatfleets-progress.is-dragging i { transition: none; }
 @media (max-width: 760px) {
   .boatfleets { --bf-w: calc(84 * var(--vw)); --bf-h: auto; padding: 220px 0 100px; }
   .boatfleets h2 { margin-bottom: 48px; }
@@ -5166,20 +5190,8 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 .boatfleet-perks { list-style: none; margin: 28px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(248,244,238,.22); display: flex; flex-wrap: wrap; gap: 14px 28px; }
 .boatfleet-perks li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: #f8f4ee; }
 .boatfleet-perks span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(248,244,238,.14); font-size: 15px; line-height: 1; }
-/* boat-tours mosaic: headline visible from the start */
-.boat-mosaic [data-mosaic-reveal] .camera .headline .line { background-image: none !important; color: #fffdfa !important; -webkit-text-fill-color: #fffdfa !important; filter: none !important; text-shadow: 0 2px 30px rgba(0,0,0,.35); }
-.boat-mosaic [data-mosaic-reveal] .camera .collage .row .tile.featured::after { opacity: max(.3, var(--mosaic-shade, 0)); }
+.boat-mosaic { width: 100%; margin: 0; padding: 0; }
 .boatfleets { padding-bottom: 48px; }
-/* boat-tours mosaic: colour sweep stays on desktop only. On phones the
-   mobile collage rules paint solid white type over the photo. */
-@media (min-width: 768px) {
-  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #ffe0b8 40%, #f3bf91 45%, #e7a278 50%, #d5886b 55%, #bd7270 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
-    color: transparent !important;
-    -webkit-text-fill-color: transparent !important;
-    text-shadow: none;
-  }
-}
 
 /* Boat tours — guest reviews masonry */
 .brev { background: #1f1d1c; color: #f8f4ee; padding: 120px max(calc(5 * var(--vw)), calc((calc(100 * var(--vw)) - 1400px) / 2)) 140px; }
@@ -5266,19 +5278,13 @@ a.arrow_link svg, button.arrow_link svg { padding-left: 10px; width: fit-content
 /* button-02 hover-reveal arrow */
 .button-02 { color: #1f1d1c; position: relative; display: flex; align-items: center; height: 48px; text-decoration: none; font-size: 16px; font-weight: 600; }
 .button-02 .inner, .button-02 .circle { background-color: #f8f4ee; border-radius: 999px; height: 48px; display: flex; align-items: center; justify-content: center; text-wrap: nowrap; white-space: nowrap; transition: all .5s cubic-bezier(0.165, 0.84, 0.44, 1); }
-.button-02 .inner { width: 100%; padding-inline: 60px; position: relative; z-index: 1; }
+.button-02 .inner { width: 100%; padding-inline: 48px; position: relative; z-index: 1; }
 .button-02 .circle { position: absolute; right: 0; width: 48px; scale: 0; transform-origin: left center; overflow: hidden; }
 .button-02 .circle span { display: grid; place-items: center; width: 100%; height: 100%; transform: translateX(-100%); transition: all .3s cubic-bezier(0.165, 0.84, 0.44, 1) .1s; }
-.button-02:hover .inner { width: calc(100% - 52px); }
+.button-02:hover .inner { width: max-content; margin-right: 52px; padding-inline: 22px; }
 .button-02:hover .circle { scale: 1; }
 .button-02:hover .circle span { transform: translateX(0); }
 .button-02:focus-visible { outline: 2px solid #2f7f88; outline-offset: 3px; border-radius: 999px; }
-/* boat-tours mosaic: brand teal sweep, desktop only */
-@media (min-width: 768px) {
-  .boat-mosaic [data-mosaic-reveal] .camera .headline .line {
-    background-image: linear-gradient(90deg, #fffdfa 0%, #fffdfa 33.33%, #bfeef0 40%, #6fd3d6 45%, #11b6bb 50%, #2f9ea4 55%, #2f7f88 60%, #fffdfa 66.67%, #fffdfa 100%) !important;
-  }
-}
 .button-02--teal { color: #f8f4ee; }
 .button-02--teal .inner, .button-02--teal .circle { background-color: #2b7780; /* AA for the cream label (was #2f7f88) */ }
 .boat-loc-copy .button-02 { display: inline-flex; margin-inline: auto; }
@@ -6135,6 +6141,11 @@ html[data-vt-no-fab]::view-transition-group(floating-actions) {
   outline: 2px solid var(--focus-ring) !important;
   outline-offset: 3px !important;
 }
+/* Carousel shells are focusable for arrow keys. A ring around the whole
+   shell reads as a divider under the track, so the ring stays on the controls. */
+html body :is(.pk-examples-block, .ab-stories-strip, .boatfleets-viewport)[tabindex]:focus-visible {
+  outline: none !important;
+}
 html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):focus,
 html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):focus-within {
   outline: 2px solid var(--focus-ring) !important;
@@ -6208,24 +6219,52 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 .floating-actions-tab,
 .floating-actions-toggle { display: none; }
 @media (max-width: 767px) {
+  .travel-header.is-scrolled,
+  .travel-header.is-scrolled .nav-pill,
+  body:has(.hf) .travel-header.is-scrolled .nav-pill,
+  body:has(.or-page) .travel-header.is-scrolled .nav-pill {
+    background: #121313 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .brand-mark,
+  .menu-trigger,
+  .language-button,
+  .partner-pill {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .hf-more,
+  .lg-m-more,
+  .lg-m-back,
+  .pkd-phone-back {
+    min-height: 44px;
+  }
+  [data-footer-2] .columns a,
+  [data-footer-2] .legal .fine a,
+  [data-footer-2] .top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .floating-actions,
   .floating-actions.is-phone {
     top: 50%;
     right: 0;
     bottom: auto;
     transform: translateY(-50%);
-    gap: 2px;
-    padding: 8px 6px;
+    gap: 0;
+    padding: 6px 3px;
     border-right: 0;
-    border-radius: 22px 0 0 22px;
+    border-radius: 18px 0 0 18px;
   }
   .floating-actions .floating-action,
   .floating-actions.is-phone .floating-action {
     display: inline-flex;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 36px;
   }
-  .floating-actions .floating-action svg { width: 20px; height: 20px; }
+  .floating-actions .floating-action svg { width: 16px; height: 16px; }
   body:has(.xb-fab) .floating-actions,
   body:has(.xb-fab) .floating-actions.is-phone {
     top: 50%;
@@ -6611,3 +6650,39 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
   .ht-search { padding-right: 58px; }
   .ed-m-bar, .pkd-phone-bar { z-index: 46; }
 }
+
+/* Inline SVG icons replace text glyphs. Size follows the surrounding type. */
+.ui-glyph {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex: none;
+  vertical-align: -0.15em;
+}
+.button-02 .circle .ui-glyph,
+.circle .ui-glyph,
+.boat-story-read-circle .ui-glyph {
+  width: 16px;
+  height: 16px;
+  vertical-align: 0;
+}
+.ab-story-cta .ui-glyph { width: 14px; height: 14px; color: #f8f4ee; }
+.ed-check .ui-glyph,
+.ed-m-inc .ui-glyph,
+.hf-inc .ui-glyph,
+.py-mark .ui-glyph,
+.xb-thanks-mark .ui-glyph,
+.xp-card-basket .ui-glyph { width: 1em; height: 1em; }
+.brev-stars { display: inline-flex; align-items: center; gap: 1px; letter-spacing: 0; }
+.brev-stars .ui-glyph { width: 12px; height: 12px; vertical-align: 0; }
+.north-lightbox-close .ui-glyph,
+.lg-lightbox-close .ui-glyph,
+.ed-light-x .ui-glyph,
+.hf-light-x .ui-glyph,
+.bf-sheet-x .ui-glyph,
+.nsp-close .ui-glyph,
+.fw-dish-close .ui-glyph,
+.xb-close .ui-glyph,
+.hs-sheet-close .ui-glyph,
+.rc-find-close .ui-glyph,
+.phone-menu-close .ui-glyph { width: 18px; height: 18px; vertical-align: 0; }

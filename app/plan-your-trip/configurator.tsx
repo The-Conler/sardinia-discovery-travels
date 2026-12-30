@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCheck, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useState, type ReactNode } from "react";
 import type { Lng } from "./options";
 import { StockLabel } from "../stock/StockLabel";
@@ -65,7 +67,7 @@ export function ChoiceCard({ title, text, code, selected, disabled, onClick, mul
       onClick={onClick}
     >
       {icon ? <span className="py-card-icon" aria-hidden="true">{icon}</span> : null}
-      <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
+      <span className="py-mark" aria-hidden="true">{selected ? <UiCheck /> : null}</span>
       <span className="py-card-title">{title}</span>
       {code ? <span className="py-card-code">{code}</span> : null}
       {text ? <span className="py-card-text">{text}</span> : null}
@@ -116,11 +118,11 @@ export function PhotoCard({ title, text, image, stock, selected, active = false,
 }) {
   return (
     <button type="button" role="checkbox" aria-checked={selected} className={`py-photo${selected ? " is-on" : ""}${active ? " is-active" : ""}${className ? ` ${className}` : ""}`} onClick={onClick}>
-      {image ? <img src={image} alt="Sardinia travel photo" /> : <span className="py-photo-empty" />}
+      {image ? <img src={image} alt="Selected Sardinia experience" /> : <span className="py-photo-empty" />}
       {stock && image ? <StockLabel /> : null}
       <span className="py-photo-shade" aria-hidden="true" />
       <span className="py-photo-title">{icon ? <span className="py-photo-ico" aria-hidden="true">{icon}</span> : null}{title}{text ? <small>{text}</small> : null}</span>
-      <span className="py-mark" aria-hidden="true">{selected ? "✓" : ""}</span>
+      <span className="py-mark" aria-hidden="true">{selected ? <UiCheck /> : null}</span>
     </button>
   );
 }
@@ -220,9 +222,9 @@ export function Calendar({ lang, mode, start, end, onChange }: {
   return (
     <div className="py-cal">
       <div className="py-cal-bar">
-        <button type="button" aria-label={lang === "it" ? "Mese precedente" : "Previous month"} disabled={atMin} onClick={() => setCursor((c) => c.m === 0 ? { y: c.y - 1, m: 11 } : { y: c.y, m: c.m - 1 })}>‹</button>
+        <button type="button" aria-label={lang === "it" ? "Mese precedente" : "Previous month"} disabled={atMin} onClick={() => setCursor((c) => c.m === 0 ? { y: c.y - 1, m: 11 } : { y: c.y, m: c.m - 1 })}><UiChevronLeft /></button>
         <strong>{label}</strong>
-        <button type="button" aria-label={lang === "it" ? "Mese successivo" : "Next month"} onClick={() => setCursor((c) => c.m === 11 ? { y: c.y + 1, m: 0 } : { y: c.y, m: c.m + 1 })}>›</button>
+        <button type="button" aria-label={lang === "it" ? "Mese successivo" : "Next month"} onClick={() => setCursor((c) => c.m === 11 ? { y: c.y + 1, m: 0 } : { y: c.y, m: c.m + 1 })}><UiChevronRight /></button>
       </div>
       <div className="py-cal-week">{week.map((day) => <span key={day}>{day}</span>)}</div>
       <div className="py-cal-grid">
@@ -270,9 +272,9 @@ export function MonthPicker({ lang, value, onChange }: { lang: Lng; value: strin
   return (
     <div className="py-cal py-months">
       <div className="py-cal-bar">
-        <button type="button" aria-label={lang === "it" ? "Anno precedente" : "Previous year"} disabled={year <= Math.floor(min / 12)} onClick={() => setYear((y) => y - 1)}>‹</button>
+        <button type="button" aria-label={lang === "it" ? "Anno precedente" : "Previous year"} disabled={year <= Math.floor(min / 12)} onClick={() => setYear((y) => y - 1)}><UiChevronLeft /></button>
         <strong>{year}</strong>
-        <button type="button" aria-label={lang === "it" ? "Anno successivo" : "Next year"} disabled={year >= Math.floor(max / 12)} onClick={() => setYear((y) => y + 1)}>›</button>
+        <button type="button" aria-label={lang === "it" ? "Anno successivo" : "Next year"} disabled={year >= Math.floor(max / 12)} onClick={() => setYear((y) => y + 1)}><UiChevronRight /></button>
       </div>
       <div className="py-month-grid">
         {names.map((name, index) => {

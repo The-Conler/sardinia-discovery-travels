@@ -1,10 +1,11 @@
+import { UiArrow } from "./UiGlyph";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 function ExploreChrome({ children }: { children: ReactNode }) {
   return (
     <>
       <span className="inner">{children}</span>
-      <span className="circle" aria-hidden="true"><span>→</span></span>
+      <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
     </>
   );
 }

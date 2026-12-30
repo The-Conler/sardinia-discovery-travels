@@ -3,46 +3,324 @@
   background: #121211;
 }
 
+.rc-page .ht-hero .ht-kicker {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 14px;
+  padding: 5px 12px;
+  border: 1px solid rgba(17, 182, 187, 0.7);
+  border-radius: 999px;
+  color: #11b6bb;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
 .rc-page .ht-hero .ht-title,
-.rc-page .ht-hero .ht-kicker,
 .rc-page .ht-hero .ht-hero-lead {
   color: #ffffff;
 }
 .rc-page .ht-hero .ht-hero-lead { color: rgba(255, 255, 255, 0.88); }
 
-html[data-theme="light"] .rc-page .ht-hero .ht-title,
-html[data-theme="light"] .rc-page .ht-hero .ht-kicker {
+html[data-theme="light"] .rc-page .ht-hero .ht-kicker { color: #11b6bb; }
+html[data-theme="light"] .rc-page .ht-hero .ht-title {
   color: #ffffff;
 }
 html[data-theme="light"] .rc-page .ht-hero .ht-hero-lead {
   color: rgba(255, 255, 255, 0.88);
 }
-html[data-theme="light"] .rc-page .rc-filters {
-  background: linear-gradient(180deg, #fafaf8 70%, rgba(250, 250, 248, 0));
-}
-html[data-theme="light"] .rc-page .ht-fpill {
-  background: #eeeeeb;
-  color: #4a5052;
-  border-color: rgba(0, 0, 0, 0.12);
-}
-html[data-theme="light"] .rc-page .ht-fpill.is-on {
-  background: #2f7f88;
-  border-color: #2f7f88;
-  color: #ffffff;
-}
-
-.rc-filters {
-  position: sticky;
-  top: calc(88 * var(--hu));
-  z-index: 4;
+.rc-page .ht-hero-copy { max-width: min(660px, 100%); }
+.rc-find { width: min(520px, 100%); margin-top: 22px; }
+.rc-find-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: calc(8 * var(--hu));
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
   width: 100%;
-  max-width: none;
-  margin: calc(28 * var(--hu)) 0 0;
-  padding: calc(12 * var(--hu)) clamp(16px, 3vw, 48px);
-  background: linear-gradient(180deg, #121211 70%, rgba(18, 18, 17, 0));
+  min-height: 62px;
+  margin: 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 18px;
+  background: #1f2121;
+  color: #f8f4ee;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  text-align: left;
+  cursor: pointer;
+}
+.rc-find-icon,
+.rc-find-go {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.rc-find-icon svg,
+.rc-find-go svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.rc-find-copy {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rc-find-copy strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.rc-find-copy small {
+  overflow: hidden;
+  color: #b9b1a7;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-find-go {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #11b6bb;
+  color: #fff;
+}
+.rc-find-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  display: flex;
+}
+.rc-find-layer.is-sheet { align-items: flex-end; }
+.rc-find-layer.is-pop { align-items: center; justify-content: center; padding: 28px; }
+.rc-find-layer.is-pop .rc-find-dim {
+  background: rgba(10, 11, 11, 0.58);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.rc-find-dim {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: rgba(10, 11, 11, 0.62);
+}
+.rc-find-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(88dvh, 760px);
+  background: #1f2121;
+  color: #f8f4ee;
+}
+.rc-find-layer.is-sheet .rc-find-panel {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.36);
+}
+.rc-find-layer.is-pop .rc-find-panel {
+  width: min(560px, 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background: #1c1e1e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+.rc-find-layer.is-pop .rc-find-head { padding: 18px 22px 8px; }
+.rc-find-layer.is-pop .rc-find-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+.rc-find-layer.is-pop .rc-find-close .ui-glyph { width: 16px; height: 16px; }
+.rc-find-handle {
+  display: grid;
+  place-items: center;
+  height: 28px;
+}
+.rc-find-handle span {
+  width: 42px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+.rc-find-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 18px 8px;
+}
+.rc-find-head h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.rc-find-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f8f4ee;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rc-find-body {
+  min-height: 0;
+  overflow: auto;
+  padding: 0 18px 8px;
+}
+.rc-find-sec { padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.10); }
+.rc-find-sec h3 {
+  margin: 0 0 10px;
+  color: #b9b1a7;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.rc-find-radios,
+.rc-find-checks {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+.rc-find-radios button,
+.rc-find-checks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 14px;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: #f8f4ee;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.rc-find-radios button:first-child,
+.rc-find-checks label:first-child { border-top: 0; }
+.rc-find-radios i {
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #1f2121;
+}
+.rc-find-radios button.is-on i {
+  border-color: #11b6bb;
+  background: #11b6bb;
+}
+.rc-find-checks input {
+  width: 18px;
+  height: 18px;
+  accent-color: #11b6bb;
+}
+.rc-find-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 6px 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+.rc-find-step span { font-size: 16px; font-weight: 650; }
+.rc-find-step div {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+.rc-find-step button {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f8f4ee;
+  font-size: 20px;
+  cursor: pointer;
+}
+.rc-find-step button:disabled { opacity: 0.35; }
+.rc-find-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px calc(16px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #1f2121;
+}
+.rc-find-show {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: #11b6bb;
+  color: #0d1414;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.rc-find-reset {
+  border: 0;
+  background: transparent;
+  color: rgba(248, 244, 238, 0.72);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.rc-empty {
+  padding: 28px clamp(16px, 3vw, 48px) 8px;
+  color: #f8f4ee;
+}
+.rc-empty p { margin: 0 0 12px; }
+.rc-empty button {
+  border: 0;
+  background: transparent;
+  color: #11b6bb;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+#rent-results { scroll-margin-top: 96px; }
+
+@media (min-width: 1024px) {
+  .rc-page .ht-hero .ht-kicker,
+  .rc-find,
+  .rc-find-layer.is-pop .rc-find-panel {
+    zoom: calc(1 / var(--site-zoom));
+  }
+  .rc-find-layer.is-pop .rc-find-panel {
+    width: min(560px, calc((100vw - 48px) * var(--site-zoom)));
+    max-height: calc(86dvh * var(--site-zoom));
+  }
 }
 
 .rc-page .ht-section {
@@ -257,7 +535,6 @@ html[data-theme="light"] .rc-page .ht-fpill.is-on {
 
 @media (max-width: 1023px) {
   .rc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .rc-filters { top: 132px; }
   .rc-heading { font-size: 34px; }
 }
 

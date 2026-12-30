@@ -1,5 +1,7 @@
 "use client";
 
+import { UiCross } from "./UiGlyph";
+
 import { useEffect, useRef, useState, type MouseEvent, type PointerEvent, type TouchEvent } from "react";
 import { menuThumb } from "./menuThumbs";
 import { MAIL_HREF, TEL_HREF, WHATSAPP_URL } from "./contactInfo";
@@ -70,9 +72,10 @@ const SERVICES: Row[] = [
 ];
 
 const EXPLORE: Row[] = [
-  { en: "About Sardinia", it: "La Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
-  { en: "Events", it: "Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
-  { en: "Guides", it: "Guide", href: "/blue-zone", image: "/explore/blue-zone.webp" },
+  { en: "About Sardinia", it: "Scopri la Sardegna", href: "/about-sardinia", image: "/about/hero.webp" },
+  { en: "The Blue Zone", it: "La Blue Zone", href: "/blue-zone", image: "/explore/blue-zone.webp" },
+  { en: "Top Events", it: "Top Eventi", href: "/events", image: "/about/gruppo-folk.webp" },
+  { en: "Food & Wine", it: "Cibo e vino", href: "/food-and-wine", image: "/explore/food-expierences.webp" },
 ];
 
 const DESTINATIONS: Row[] = [
@@ -193,10 +196,10 @@ export function PhoneMenu({
     <div className="phone-menu">
       <div className="phone-menu-top">
         <a className="phone-menu-logo" href={home} onClick={go(home)} aria-label="Sardinia Discovery Travels home">
-          <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+          <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
         </a>
         <button className="site-menu-close phone-menu-close" type="button" aria-label={it ? "Chiudi" : "Close"} onClick={onClose}>
-          <span aria-hidden="true">×</span>
+          <UiCross />
         </button>
       </div>
 

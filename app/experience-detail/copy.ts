@@ -38,7 +38,7 @@ export function detailCopy(it: boolean) {
     curatedLead: it
       ? "Sardinia Discovery Travels organizza questa esperienza come parte del tuo soggiorno. Scrivici e prepariamo il resto del viaggio."
       : "Sardinia Discovery Travels arranges this experience as part of your stay. Write to us and we will shape the rest of the trip.",
-    plan: it ? "Pianifica il viaggio in Sardegna →" : "Plan your Sardinia trip →",
+    plan: it ? "Pianifica il viaggio in Sardegna" : "Plan your Sardinia trip",
     extra: it ? "Informazioni utili e cosa portare" : "Additional info & what to bring",
     bring: it ? "Cosa portare" : "What to bring",
     know: it ? "Da sapere" : "Good to know",
@@ -93,8 +93,8 @@ export function detailCopy(it: boolean) {
     terms: it ? "Leggi i termini" : "Read the terms",
     request: it ? "Richiedi disponibilità" : "Request availability",
     requestLead: it ? "Dicci la data e ti confermiamo i posti." : "Tell us the date and we will confirm the places.",
-    check: it ? "Verifica disponibilità →" : "Check availability →",
-    barCheck: it ? "Disponibilità →" : "Check availability →",
+    check: it ? "Verifica disponibilità" : "Check availability",
+    barCheck: it ? "Disponibilità" : "Check availability",
     barSub: it ? "Su misura" : "Tailored quote",
     basket: it ? "Aggiungi al tuo viaggio" : "Add to my trip",
     basketOn: it ? "Nella tua selezione" : "In my trip selection",
@@ -110,5 +110,5 @@ export function detailCopy(it: boolean) {
 const PARTNERS = /\b(AM Service|Nadir|Sardinia Exploring|Sardinia Slow Experience|Mani in Pasta)\b/gi;
 
 export function publicText(value: string) {
-  return value.replace(PARTNERS, "").replace(/\s{2,}/g, " ").trim();
+  return value.replace(PARTNERS, "").replace(/📌\s*/g, "").replace(/\s{2,}/g, " ").trim();
 }

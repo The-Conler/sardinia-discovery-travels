@@ -2,6 +2,7 @@
 
 import { MosaicReveal } from "../MosaicReveal";
 import type { MosaicImages } from "../MosaicReveal";
+import { useSiteLang } from "../siteLang";
 
 const M = "/experiences/boat-mosaic/";
 const images: MosaicImages = {
@@ -19,5 +20,10 @@ const images: MosaicImages = {
 };
 
 export function BoatMosaic() {
-  return <div className="boat-mosaic"><MosaicReveal images={images} headline={["Somewhere to", "slow down."]} /></div>;
+  const it = useSiteLang() === "it";
+  return (
+    <div className="boat-mosaic">
+      <MosaicReveal images={images} headline={it ? ["Un posto per", "rallentare."] : ["Somewhere to", "slow down."]} />
+    </div>
+  );
 }

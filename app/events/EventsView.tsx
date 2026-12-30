@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCross } from "../UiGlyph";
+
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { BookingIco, BookingSteps } from "../destinations/north-sardinia/BookingSteps";
@@ -51,11 +53,10 @@ function lead(text: string) {
   return text.split(/(?<=\.)\s/)[0] ?? text;
 }
 
-function daysUntil(iso: string) {
+function daysUntil(iso: string, today: Date) {
   const [year, month, day] = iso.split("-").map(Number);
   const target = new Date(year, month - 1, day);
-  const now = new Date();
-  const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((target.getTime() - start.getTime()) / 86400000);
 }
 
@@ -119,10 +120,10 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
   const inBasket = basket.some((line) => line.id === basketId);
   return (
     <aside className="nsp" aria-label={copy.name}>
-      <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}>×</button>
+      <button type="button" className="nsp-close" onClick={onClose} aria-label={lang === "it" ? "Chiudi" : "Close"}><UiCross /></button>
       <div className="nsp-scroll">
         <div className={`nsp-carousel${src ? "" : " is-empty"}`}>
-          {src ? <img src={src} alt="Sardinia travel photo" style={carnivalPhotoFocus(src) ? { objectPosition: carnivalPhotoFocus(src) } : undefined} /> : null}
+          {src ? <img src={src} alt={copy.name} style={carnivalPhotoFocus(src) ? { objectPosition: carnivalPhotoFocus(src) } : undefined} /> : null}
           {isStockPhoto(src) ? <StockLabel /> : null}
         </div>
         <h3 className="nsp-title">{copy.name}</h3>
@@ -135,7 +136,7 @@ function Panel({ event, onClose }: { event: IslandEvent; onClose: () => void }) 
         </dl>
       </div>
       <div className="nsp-foot">
-        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: event.id, title: copy.name })}`}><span className="inner">{t.ask}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
         <button type="button" className={`xp-card-basket${inBasket ? " is-on" : ""}`} aria-pressed={inBasket} aria-label={inBasket ? tip.addedTip : tip.addTip} onClick={() => toggleBasket(basketId)}>
           {inBasket ? <BagCheck /> : <BagIcon />}
         </button>
@@ -152,6 +153,10 @@ export function EventsView() {
   const inBasket = new Set(basket.map((line) => line.id));
   const [season, setSeason] = useState<SeasonId | "all">("all");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [today, setToday] = useState<Date | null>(null);
+  useEffect(() => {
+    setToday(new Date());
+  }, []);
 
   const list = useMemo(
     () => EVENTS.filter((event) => season === "all" || event.season === season),
@@ -178,7 +183,7 @@ export function EventsView() {
     mark: (["calendar", "doc", "pin"] as const)[index],
     mock: index === 0 && preview?.image && previewCopy ? (
       <div className="north-mock ev-step-preview">
-        <img src={preview.image} alt="Sardinia travel photo" style={carnivalPhotoFocus(preview.image) ? { objectPosition: carnivalPhotoFocus(preview.image) } : undefined} />
+        <img src={preview.image} alt={previewCopy.name} style={carnivalPhotoFocus(preview.image) ? { objectPosition: carnivalPhotoFocus(preview.image) } : undefined} />
         {isStockPhoto(preview.image) ? <StockLabel /> : null}
         <div>
           <strong>{previewCopy.name}</strong>
@@ -224,7 +229,7 @@ export function EventsView() {
     <div className="ev-page">
       <section className="ev-hero" aria-label={`${t.title[0]} ${t.title[1]}`}>
         <div className="ev-hero-media" aria-hidden="true">
-          <img src={HERO_IMAGE} alt="Sardinia travel photo" style={carnivalPhotoFocus(HERO_IMAGE) ? { objectPosition: carnivalPhotoFocus(HERO_IMAGE) } : undefined} />
+          <img src={HERO_IMAGE} alt="" style={carnivalPhotoFocus(HERO_IMAGE) ? { objectPosition: carnivalPhotoFocus(HERO_IMAGE) } : undefined} />
           {isStockPhoto(HERO_IMAGE) ? <StockLabel corner="right" /> : null}
         </div>
         <div className="ev-hero-shade" aria-hidden="true" />
@@ -238,7 +243,7 @@ export function EventsView() {
             <p className="ev-hero-desc">{t.description}</p>
             <a className="button-02 ev-pill" href="#ev-collection" onClick={scrollToGrid}>
               <span className="inner">{t.cta}</span>
-              <span className="circle" aria-hidden="true"><span>→</span></span>
+              <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
             </a>
           </div>
           <p className="ev-hero-count" aria-hidden="true">
@@ -270,7 +275,7 @@ export function EventsView() {
             {list.map((event) => {
               const copy = event[lang];
               const sample = ILLUSTRATIVE[event.id];
-              const days = sample ? daysUntil(sample.on) : null;
+              const days = sample && today ? daysUntil(sample.on, today) : null
               const countdown = days !== null && days >= 0 ? (lang === "it" ? `${days} giorni` : days === 1 ? "1 day" : `${days} days`) : null;
               const when = sample ? formatWhen(sample.on, lang) : copy.month;
               const basketId = `event:${event.id}`;

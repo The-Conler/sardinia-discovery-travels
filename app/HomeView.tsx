@@ -1,9 +1,13 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { useLanguageMenu } from "./useLanguageMenu";
 import { createPortal } from "react-dom";
 import { StockMark } from "./stock/StockLabel";
+import { longevityAltForSrc } from "./pacchetti/longevityPhotos";
+import { packagePhotoAlt, packagePhotoSrcSet } from "./pacchetti/packagePhoto";
 import type { CSSProperties } from "react";
 import { SiteFooter } from "./SiteFooter";
 import { MosaicReveal } from "./MosaicReveal";
@@ -150,11 +154,11 @@ const languages = [
 
 const PLAN_KINDS = [
   { id: "holiday", en: "Full holiday", it: "Vacanza completa", shortEn: "Full holiday", shortIt: "Vacanza" },
-  { id: "break", en: "Short break – 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
+  { id: "break", en: "Short break, 2 or 3 days", it: "Weekend / 2-3 giorni", shortEn: "Short break", shortIt: "Weekend" },
   { id: "experience", en: "Single experience", it: "Una singola esperienza", shortEn: "Single day", shortIt: "Un giorno" },
 ] as const;
 
-const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "living-better-blue-zone"]
+const HOME_PACKAGES = ["pacchetto-carnevale", "coastal-explorer-west-coast-cycling", "longevity-in-sardinia"]
   .map((slug) => PACKAGES.find((pkg) => pkg.slug === slug))
   .filter((pkg): pkg is (typeof PACKAGES)[number] => Boolean(pkg));
 
@@ -634,7 +638,7 @@ export function HomeView() {
         >
           <nav className="nav-pill" aria-label="Primary navigation">
             <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+              <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
             </a>
 
             <div className="nav-links">
@@ -996,7 +1000,7 @@ export function HomeView() {
               </label>
               <button className="trip-search-button" type="submit">
                 <span>{selectedLanguage.code === "it" ? "Pianifica il viaggio" : "Plan your trip"}</span>
-                <span className="trip-cta-arrow" aria-hidden="true"> →</span>
+                <span className="trip-cta-arrow" aria-hidden="true"><UiArrow /></span>
               </button>
             </div>
           </form>
@@ -1179,7 +1183,7 @@ export function HomeView() {
               const copy = it ? pkg.it : pkg.en;
               const zone = ZONES.find((item) => item.id === pkg.zone);
               const theme = THEMES.find((item) => item.id === pkg.theme);
-              const duration = it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
+              const duration = pkg.stay ? (it ? pkg.stay.it : pkg.stay.en) : (it ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`);
               const group = (copy.notes || []).some((note) => /grupp|group/i.test(note));
               const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
               const photo = pkg.images[0] || packageStock(pkg.slug) || "";
@@ -1190,7 +1194,7 @@ export function HomeView() {
                 <article className="home-package-card xp-card" key={pkg.slug}>
                   <a className="xp-card-open" href={href} aria-label={copy.title} />
                   <div className="xp-card-photo">
-                    {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                    {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "(min-width: 1024px) 30vw, 92vw" : undefined} alt={longevityAltForSrc(photo, it) || packagePhotoAlt(photo, it ? "it" : "en") || "Package photograph"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                     {photo ? <StockMark src={photo} /> : null}
                   </div>
                   <div className="xp-card-blur" aria-hidden="true" />
@@ -1221,7 +1225,7 @@ export function HomeView() {
               );
             })}
             <a className="home-packages-all" href={selectedLanguage.code === "it" ? "/pacchetti/" : "/packages/"}>
-              {selectedLanguage.code === "it" ? "Tutti i pacchetti →" : "View all packages →"}
+              {selectedLanguage.code === "it" ? "Tutti i pacchetti" : "View all packages"} <UiArrow />
             </a>
           </section>
           </CinematicHero>

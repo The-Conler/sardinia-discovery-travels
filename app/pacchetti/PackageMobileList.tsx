@@ -1,13 +1,15 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { PACKAGES, THEMES, ZONES } from "./packages";
+import { PACKAGES, THEMES, ZONES, packageStay } from "./packages";
 import type { SamplePackage, ThemeId } from "./packages";
 import { isStockPhoto, packageStock } from "../stock/slots";
 import { StockLabel } from "../stock/StockLabel";
 import { toggleBasket, useBasket } from "../basket/store";
 import { basketCopy } from "../basket/copy";
 import { CardExploreLink } from "../CardExplore";
+import { longevityAltForSrc } from "./longevityPhotos";
+import { packagePhotoAlt, packagePhotoSrcSet } from "./packagePhoto";
 
 type Lang = "it" | "en";
 
@@ -21,6 +23,7 @@ function photoOf(pkg: SamplePackage) {
 }
 
 function durationLabel(pkg: SamplePackage, lang: Lang) {
+  if (pkg.stay) return packageStay(pkg, lang);
   return lang === "it" ? `${pkg.days} giorni · ${pkg.nights} notti` : `${pkg.days} Days · ${pkg.nights} Nights`;
 }
 
@@ -34,7 +37,7 @@ function shortIntro(text: string) {
 }
 
 function tagsOf(pkg: SamplePackage, lang: Lang) {
-  const zone = pkg.zone ? ZONES.find((item) => item.id === pkg.zone)?.[lang] : null;
+  const zone = pkg.place?.[lang] || (pkg.zone ? ZONES.find((item) => item.id === pkg.zone)?.[lang] : null);
   const theme = THEMES.find((item) => item.id === pkg.theme)?.[lang] ?? "";
   const groupNote = pkg[lang].notes?.find((note) => /grupp|group|person|people|persone/i.test(note));
   const tags = [
@@ -75,14 +78,19 @@ function PackageBasket({ slug, title, it }: { slug: string; title: string; it: b
   );
 }
 
-export function PackageMobileList({ lang }: { lang: Lang }) {
+export function PackageMobileList({ lang, query = "" }: { lang: Lang; query?: string }) {
   const [theme, setTheme] = useState<ThemeId | "all">("all");
   const themes = useMemo(() => THEMES.filter((item) => PACKAGES.some((pkg) => pkg.theme === item.id)), []);
-  const list = theme === "all" ? ORDER : ORDER.filter((pkg) => pkg.theme === theme);
+  const needle = query.trim().toLowerCase();
+  const list = (theme === "all" ? ORDER : ORDER.filter((pkg) => pkg.theme === theme)).filter((pkg) => {
+    if (!needle) return true;
+    const copy = pkg[lang];
+    return `${copy.title} ${copy.intro} ${pkg.en.title} ${pkg.it.title}`.toLowerCase().includes(needle);
+  });
   const it = lang === "it";
 
   return (
-    <div className="pk-mobile">
+    <div className="pk-mobile" id="pk-packages">
       <header className="pk-mobile-hero">
         <p className="pk-mobile-eyebrow">{it ? "Sardegna, a modo tuo" : "Sardinia, your way"}</p>
         <h2>{it ? "Viaggi pensati intorno all'isola." : "Journeys shaped around the island."}</h2>
@@ -109,18 +117,19 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
           const copy = pkg[lang];
           const photo = photoOf(pkg);
           const href = `${it ? "/pacchetti" : "/packages"}/${pkg.slug}`;
+          const discover = pkg.slug === "longevity-in-sardinia" ? (it ? "Scopri" : "Discover") : (it ? "Esplora l'itinerario" : "Explore itinerary");
           return (
             <article className="pk-mobile-card xp-card" key={pkg.slug}>
               <a className="xp-card-open" href={href} aria-label={copy.title} />
               <div className="pk-mobile-photo xp-card-photo">
-                {photo ? <img src={photo} alt="Sardinia travel photo" loading="lazy" decoding="async" /> : null}
+                {photo ? <img src={photo} srcSet={packagePhotoSrcSet(photo)} sizes={packagePhotoSrcSet(photo) ? "92vw" : undefined} alt={longevityAltForSrc(photo, it) || packagePhotoAlt(photo, lang) || "Package photograph"} width={longevityAltForSrc(photo, it) ? 1920 : undefined} height={longevityAltForSrc(photo, it) ? 1281 : undefined} loading="lazy" decoding="async" /> : null}
                 {photo && isStockPhoto(photo) ? <StockLabel /> : null}
               </div>
               <div className="xp-card-blur" aria-hidden="true" />
               <div className="xp-card-shade" aria-hidden="true" />
               <div className="xp-card-top">
                 <span className="xp-card-badge">{durationLabel(pkg, lang)}</span>
-                {pkg.priceFrom != null ? <span className="xp-card-badge">{priceLabel(pkg.priceFrom, lang)}</span> : null}
+                {pkg.fare ? <span className="xp-card-badge">{pkg.fare[lang]}</span> : pkg.priceFrom != null ? <span className="xp-card-badge">{priceLabel(pkg.priceFrom, lang)}</span> : null}
               </div>
               <div className="xp-card-body">
                 <h2>{copy.title}</h2>
@@ -131,7 +140,7 @@ export function PackageMobileList({ lang }: { lang: Lang }) {
                   ))}
                 </div>
                 <div className="xp-card-cta">
-                  <CardExploreLink href={href}>{it ? "Esplora l'itinerario" : "Explore itinerary"}</CardExploreLink>
+                  <CardExploreLink href={href}>{discover}</CardExploreLink>
                   <PackageBasket slug={pkg.slug} title={copy.title} it={it} />
                 </div>
               </div>

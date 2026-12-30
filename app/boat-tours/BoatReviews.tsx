@@ -2,6 +2,7 @@
 // The homepage has no real Google reviews URL yet (GOOGLE_REVIEWS_URL = '#'); update both places together.
 import { LiquidArrowButton } from "./LiquidArrowButton";
 import { StockMark } from "../stock/StockLabel";
+import { UiStar } from "../UiGlyph";
 
 const GOOGLE_REVIEWS_URL = "#";
 
@@ -26,7 +27,7 @@ const Who = ({ r }: { r: Review }) => (
     <span className="brev-avatar" aria-hidden="true">{r.initials}</span>
     <div>
       <strong>{r.name}</strong>
-      <span className="brev-meta"><GoogleG /> Google review <span className="brev-stars" role="img" aria-label={`${r.stars} out of 5 stars`}>{"★".repeat(r.stars)}</span>{r.date ? ` · ${r.date}` : ""}</span>
+      <span className="brev-meta"><GoogleG /> Google review <span className="brev-stars" role="img" aria-label={`${r.stars} out of 5 stars`}>{Array.from({ length: r.stars }, (_, i) => <UiStar key={i} />)}</span>{r.date ? ` · ${r.date}` : ""}</span>
     </div>
   </div>
 );

@@ -374,5 +374,6 @@
   .xd-preview .xd-tools { width: 100%; margin-left: 0; justify-content: flex-end; flex-wrap: wrap; }
 }
 @media (max-width: 650px) {
-  .xd-bar > button.button-02 .inner { padding-inline: 22px; }
+  .xd-bar > button.button-02 .inner { padding-inline: 48px; }
+  .xd-bar > button.button-02:hover .inner { padding-inline: 22px; }
 }

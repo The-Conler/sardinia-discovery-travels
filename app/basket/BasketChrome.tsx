@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiCross } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
@@ -30,6 +32,34 @@ function BasketIcon() {
       <path d="M9 9.6 8.3 20.2" />
       <path d="M12 9.6v10.6" />
       <path d="M15 9.6l.7 10.6" />
+    </svg>
+  );
+}
+
+function LayersIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 12 9 5 9-5" />
+      <path d="m3 16 9 5 9-5" />
+    </svg>
+  );
+}
+
+function CalendarIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3.5" y="5" width="17" height="15" rx="2" />
+      <path d="M8 3.5v3M16 3.5v3M3.5 10h17" />
+    </svg>
+  );
+}
+
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z" />
+      <circle cx="12" cy="10.6" r="2.1" />
     </svg>
   );
 }
@@ -67,6 +97,7 @@ export function BasketChrome() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [toast, setToast] = useState<{ text: string; view: boolean } | null>(null);
+  const [toastLeaving, setToastLeaving] = useState(false);
   const [pop, setPop] = useState(false);
   const panelRef = useRef<HTMLElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
@@ -80,9 +111,16 @@ export function BasketChrome() {
     const onChange = (event: Event) => {
       const detail = (event as CustomEvent<BasketChange>).detail;
       if (!detail || detail.cleared) return;
+      setToastLeaving(false);
       setToast({ text: detail.added ? t.addedToast : t.removedToast, view: detail.added });
       window.clearTimeout(toastTimer.current);
-      toastTimer.current = window.setTimeout(() => setToast(null), 3200);
+      toastTimer.current = window.setTimeout(() => {
+        setToastLeaving(true);
+        toastTimer.current = window.setTimeout(() => {
+          setToast(null);
+          setToastLeaving(false);
+        }, 280);
+      }, 3700);
     };
     window.addEventListener(BASKET_OPEN, onOpen);
     window.addEventListener(BASKET_CHANGE, onChange);
@@ -135,40 +173,57 @@ export function BasketChrome() {
 
   const close = () => setOpen(false);
   const summary = tripSummary(lines, lang === "it" ? "it" : "en");
-  const showFab = lines.length > 0 || open;
+  const showFab = lines.length > 0 && !open;
 
   return createPortal(
     <>
-      {showFab && (
-        <button ref={fabRef} type="button" className={`xb-fab${pop ? " is-pop" : ""}`} aria-label={t.open} onClick={() => setOpen(true)}>
-          <BasketIcon />
-          {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
-        </button>
-      )}
-      {toast && (
-        <div className="xb-toast" role="status" aria-live="polite">
-          <span>{toast.text}</span>
-          {toast.view ? <button type="button" onClick={() => { setToast(null); openBasketDrawer(); }}>{t.viewTrip}</button> : null}
+      {!open && (showFab || toast) && (
+        <div className="xb-dock">
+          {toast && (
+            <div className={`xb-toast${toastLeaving ? " is-leaving" : ""}`} role="status" aria-live="polite">
+              {toast.view ? (
+                <svg className="xb-toast-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              ) : null}
+              <span>{toast.text}</span>
+              {toast.view ? <button type="button" onClick={() => { setToast(null); setToastLeaving(false); openBasketDrawer(); }}>{t.viewTrip}</button> : null}
+            </div>
+          )}
+          {showFab && (
+            <button ref={fabRef} type="button" className={`xb-fab${pop ? " is-pop" : ""}`} aria-label={t.open} onClick={() => setOpen(true)}>
+              <BasketIcon />
+              {lines.length > 0 && <span className="xb-fab-count">{lines.length}</span>}
+            </button>
+          )}
         </div>
       )}
       {open && (
         <>
           <button type="button" className="xb-dim" aria-label={t.close} onClick={close} />
           <aside ref={panelRef} className="xb-drawer" role="dialog" aria-modal="true" aria-label={t.title}>
+            <span className="xb-sheet-handle" aria-hidden="true" />
             <header className="xb-drawer-head">
               <span className="xb-drawer-mark" aria-hidden="true"><BagIcon /></span>
-              <div>
-                <h2>{t.title}</h2>
-                {lines.length > 0 && <p>{t.count(lines.length)}</p>}
+              <div className="xb-head-desk">
+                <h2>{t.drawerTitle}</h2>
+                {lines.length > 0 ? <span className="xb-count-pill">{t.count(lines.length)}</span> : null}
               </div>
-              <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}>×</button>
+              <div className="xb-head-phone">
+                <h2>{t.title}</h2>
+                {lines.length > 0 ? <p>{t.selectedCount(lines.length)}</p> : null}
+              </div>
+              <button type="button" className="xb-close" data-xb-close aria-label={t.close} onClick={close}><UiCross /></button>
             </header>
             {lines.length > 0 && (
-              <div className="xb-summary" aria-label={t.summary}>
-                <span><small>{t.selected}</small><strong>{summary.count}</strong></span>
-                {summary.dateRange ? <span><small>{t.dates}</small><strong>{summary.dateRange}</strong></span> : null}
-                {summary.areas.length ? <span><small>{t.areas}</small><strong>{summary.areas.join(" · ")}</strong></span> : null}
+              <div className="xb-summary xb-desk-only" aria-label={t.summary}>
+                <span><LayersIcon />{t.count(summary.count)}</span>
+                <span><CalendarIcon />{(summary.dateRange || t.flexible).replace(" – ", " - ")}</span>
+                <span><PinIcon />{t.locations(summary.areas.length)}</span>
               </div>
+            )}
+            {lines.length > 0 && (
+              <p className="xb-areas-phone"><PinIcon />{t.areaCount(summary.areas.length)}</p>
             )}
             <div className="xb-drawer-list">
               {lines.length === 0 && (
@@ -178,15 +233,31 @@ export function BasketChrome() {
                   <a className="xb-primary" href={EXPERIENCES_HREF} onClick={close}>{t.explore}</a>
                 </div>
               )}
+              {lines.length > 0 && (
+                <div className="xb-list-head xb-desk-only">
+                  <h3>{t.selectedList}</h3>
+                  <button type="button" className="xb-text" onClick={() => clearBasket()}>{t.clearAll}</button>
+                </div>
+              )}
               {lines.map((line) => {
                 const item = experienceById(line.id, lang);
                 const src = item ? (item.image || experienceStock(item.title)) : "";
                 return (
                   <article key={line.id} className="xb-row">
-                    {src ? <img src={src} alt="Sardinia travel photo" /> : <span className="xb-row-ph" />}
-                    <div>
+                    {src ? <img src={src} alt="" /> : <span className="xb-row-ph" />}
+                    <div className="xb-row-desk">
+                      {item?.category ? <span className="xb-row-cat">{item.category}</span> : null}
                       <strong>{item?.title || t.unavailable}</strong>
-                      {item && <span>{[item.category, item.location].filter(Boolean).join(" · ")}</span>}
+                      {item?.location ? (
+                        <span className="xb-row-loc">
+                          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21Z" /><circle cx="12" cy="10.6" r="2.1" /></svg>
+                          {item.location}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="xb-row-phone">
+                      <strong>{item?.title || t.unavailable}</strong>
+                      {item ? <span>{[item.category, item.location].filter(Boolean).join(" · ")}</span> : null}
                     </div>
                     <button type="button" aria-label={`${t.remove} ${item?.title || ""}`} onClick={() => removeFromBasket(line.id)}>
                       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>
@@ -197,12 +268,14 @@ export function BasketChrome() {
             </div>
             {lines.length > 0 && (
               <footer className="xb-drawer-foot">
-                <p>{t.note}</p>
-                <div className="xb-drawer-actions">
-                  <button type="button" className="xb-text" onClick={() => clearBasket()}>{t.clearAll}</button>
-                  <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
-                  <a className="xb-primary" href="/experience-basket">{t.checkout} →</a>
+                <div className="xb-foot-phone">
+                  <strong>{t.freeLead}</strong>
+                  <span>{t.freeSub}</span>
                 </div>
+                <a className="xb-primary xb-desk-only" href="/experience-basket">{t.review} <UiArrow /></a>
+                <a className="xb-primary xb-phone-only" href="/experience-basket">{t.checkout} <UiArrow /></a>
+                <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
+                <p className="xb-desk-only">{t.note}</p>
               </footer>
             )}
           </aside>

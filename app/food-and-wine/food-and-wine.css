@@ -1,6 +1,6 @@
 .fw-page {
   --pu: calc(1px / var(--site-zoom, 1));
-  background: #161412;
+  background: #121313;
   color: #f8f4ee;
 }
 
@@ -285,8 +285,7 @@
 .fw-copy h3 { margin: 0 0 8px; font-size: calc(22 * var(--pu)); font-weight: 550; }
 .fw-copy p { margin: 0; font-size: calc(16 * var(--pu)); line-height: 1.5; color: rgba(248, 244, 238, .78); }
 .fw-end {
-  padding-top: calc(120 * var(--pu));
-  padding-bottom: calc(48 * var(--pu));
+  padding: calc(120 * var(--pu)) clamp(24px, calc(5 * var(--vw)), 80px) calc(48 * var(--pu));
 }
 
 @media (max-width: 1023.98px) {
@@ -329,6 +328,6 @@
   .fw-block > p, .fw-copy p { font-size: 16px; }
   .fw-copy h3 { font-size: 22px; }
   .fw-grid { grid-template-columns: 1fr; }
-  .fw-end { padding-top: 132px; padding-bottom: 36px; }
+  .fw-end { padding: 72px 20px 36px; }
   .fw-search { padding: 36px 0 12px; }
 }

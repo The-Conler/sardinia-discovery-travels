@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
@@ -312,7 +314,7 @@ export function MobileOpening({
                 <img src={item.img} alt={item.name} />
                 <span className="mo-dest-scrim" aria-hidden="true" />
                 <span className="mo-dest-name">{item.name}</span>
-                <span className="mo-dest-go" aria-hidden="true">→</span>
+                <span className="mo-dest-go" aria-hidden="true"><UiArrow /></span>
               </button>
             ))}
           </div>

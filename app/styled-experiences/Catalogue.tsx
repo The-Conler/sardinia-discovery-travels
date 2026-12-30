@@ -38,7 +38,7 @@ function BagCheck() {
   );
 }
 
-export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds = false, emptyLabel }: { title: { en: string; it: string }; cards: StyledCard[]; showTitle?: boolean; toolbar?: ReactNode; showKinds?: boolean; emptyLabel?: string }) {
+export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds = false, emptyLabel, lead }: { title: { en: string; it: string }; cards: StyledCard[]; showTitle?: boolean; toolbar?: ReactNode; showKinds?: boolean; emptyLabel?: string; lead?: ReactNode }) {
   const lang = useSiteLang();
   const it = lang === "it";
   const basket = useBasket();
@@ -48,7 +48,8 @@ export function Catalogue({ title, cards, showTitle = true, toolbar, showKinds =
     <div className={showTitle ? "sx-page" : "sx-page sx-page--cards"}>
       {showTitle ? <h1>{t(title, it)}</h1> : null}
       {toolbar}
-      {cards.length ? <div className="sx-grid">
+      {cards.length || lead ? <div className="sx-grid">
+        {lead}
         {cards.map((card) => {
           const href = card.href ?? `/${card.group}/${card.slug}`;
           const id = basketId(card);

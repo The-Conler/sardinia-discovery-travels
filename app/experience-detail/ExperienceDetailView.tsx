@@ -1,10 +1,13 @@
 "use client";
 
+import { UiArrow, UiCheck, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
+import { openBasketDrawer, useBasket } from "../basket/store";
 import { detailCopy } from "./copy";
-import { splitItineraryStop } from "../itineraryTime";
+import { itineraryStopView } from "../itineraryTime";
 import type { DetailFact, DetailModel, DetailStep } from "./model";
 import "./experience-detail.css";
 
@@ -40,6 +43,15 @@ function mobileTitle(title: string) {
 
 function fact(model: DetailModel, test: RegExp) {
   return [...model.about, ...model.meta].find((item) => test.test(item.label))?.value || "";
+}
+
+/** Category labels that only repeat the tour badge, such as "Quad tour / Type". */
+function isCategoryFact(label: string) {
+  return /^(type|tipo|experience|esperienza)$/i.test(label.trim());
+}
+
+function usefulFacts(items: DetailFact[]) {
+  return items.filter((item) => item.label && item.value && !isCategoryFact(item.label));
 }
 
 const MONTHS: [RegExp, string, string][] = [
@@ -123,6 +135,7 @@ function MobileDetail({
   const leadLine = barLead(model, copy);
   const unsuitable = model.know.filter((line) => /not suitable|non adatto|pregnant|incinta|under 1[0-8]|sotto i/i.test(line));
   const important = [...model.know.filter((line) => !unsuitable.includes(line)), ...model.bring];
+  const basket = useBasket();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [barAway, setBarAway] = useState(false);
   useEffect(() => {
@@ -133,10 +146,10 @@ function MobileDetail({
       const footer = document.getElementById("main-footer");
       if (!footer) return;
       const top = footer.getBoundingClientRect().top;
-      const view = window.innerHeight;
+      const view = window.visualViewport?.height || window.innerHeight;
       setBarAway((away) => {
-        if (!away && top < view * 0.62) return true;
-        if (away && top > view * 0.78) return false;
+        if (!away && top < view - 8) return true;
+        if (away && top > view + 24) return false;
         return away;
       });
     };
@@ -146,9 +159,16 @@ function MobileDetail({
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const wrapper = document.getElementById("smooth-wrapper");
+    wrapper?.addEventListener("scroll", onScroll, { passive: true });
+    type ST = { addEventListener: (t: string, fn: () => void) => void; removeEventListener: (t: string, fn: () => void) => void };
+    const scrollTrigger = (window as unknown as { ScrollTrigger?: ST }).ScrollTrigger;
+    scrollTrigger?.addEventListener("scroll", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      wrapper?.removeEventListener("scroll", onScroll);
+      scrollTrigger?.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, [mounted]);
@@ -175,9 +195,9 @@ function MobileDetail({
             <span key={badge} className={index === 0 ? "is-solid" : "is-soft"}>{badge}</span>
           ))}
         </div>
-        <h1>
+        <p className="ed-m-title">
           {title.accent ? <>{title.lead.trim()}{title.lead.trim() ? " " : ""}<em>{title.accent}</em>{title.tail}</> : model.title}
-        </h1>
+        </p>
         {model.lead ? <p className="ed-m-lead">{model.lead}</p> : null}
       </div>
 
@@ -216,7 +236,9 @@ function MobileDetail({
 
       <div className="ed-m-body">
         <div className="ed-m-trust">
-          <span aria-hidden="true">✦</span>
+          <span aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" /></svg>
+          </span>
           <div>
             <b>{copy.curatedTeam}</b>
             <p>{copy.curatedTeamLead}</p>
@@ -225,7 +247,19 @@ function MobileDetail({
         <div className="ed-m-feats">
           {rows.map((row) => (
             <div className="ed-m-feat" key={row.key}>
-              <span className="ed-m-ico" aria-hidden="true">{row.key === "group" ? "☺" : row.key === "duration" ? "◷" : row.key === "lang" ? "⚑" : row.key === "pay" ? "▭" : "▣"}</span>
+              <span className="ed-m-ico" aria-hidden="true">
+                {row.key === "group" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                ) : row.key === "duration" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                ) : row.key === "lang" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                ) : row.key === "pay" ? (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="12" x="3" y="6" rx="2" /><path d="M3 10h18" /></svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect width="16" height="16" x="4" y="4" rx="2" /><path d="m8 12 3 3 5-6" /></svg>
+                )}
+              </span>
               <div>
                 <b>{row.title}</b>
                 <p>{row.text}</p>
@@ -234,10 +268,18 @@ function MobileDetail({
           ))}
         </div>
 
-        {model.highlights.length ? (
+        {model.highlights.some((item) => {
+          const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+          const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+          return needle && !hay.includes(needle);
+        }) ? (
           <section className="ed-m-sec">
             <h2>{copy.highlights}</h2>
-            <ul className="ed-m-bullets">{model.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul className="ed-m-bullets">{model.highlights.filter((item) => {
+              const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+              const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+              return needle && !hay.includes(needle);
+            }).map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         ) : null}
 
@@ -246,14 +288,14 @@ function MobileDetail({
             <h2>{copy.itinerary}</h2>
             <ol className="ed-m-time">
               {model.steps.map((step, index) => {
-                const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                 return (
                 <li key={`${step.title}-${index}`}>
-                  <small>{step.time || stop.when}</small>
+                  {stop.mobile ? <small>{stop.mobile}</small> : null}
                   <span aria-hidden="true" />
                   <div>
                     <b>{stop.text}</b>
-                    {step.text ? <p>{step.text}</p> : null}
+                    {stop.detail ? <p>{stop.detail}</p> : null}
                   </div>
                 </li>
                 );
@@ -274,8 +316,8 @@ function MobileDetail({
           <section className="ed-m-sec">
             <h2>{copy.includes}</h2>
             <ul className="ed-m-inc">
-              {model.included.map((item) => <li key={item}><span>✓</span>{item}</li>)}
-              {model.excluded.map((item) => <li key={item} className="is-out"><span>×</span>{item}</li>)}
+              {model.included.map((item) => <li key={item}><UiCheck />{item}</li>)}
+              {model.excluded.map((item) => <li key={item} className="is-out"><UiCross />{item}</li>)}
             </ul>
           </section>
         ) : null}
@@ -321,7 +363,11 @@ function MobileDetail({
             <b>{leadLine}</b>
             <small>{copy.barSub}</small>
           </div>
-          <button type="button" onClick={scrollToBook}>{copy.barCheck}</button>
+          <button type="button" onClick={scrollToBook}>{copy.barCheck} <UiArrow /></button>
+          <button type="button" className="ed-m-bar-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+            {basket.length > 0 ? <i>{basket.length}</i> : null}
+          </button>
         </div>,
         document.body,
       ) : null}
@@ -334,7 +380,7 @@ function FactList({ items, excluded }: { items: string[]; excluded?: boolean }) 
     <ul>
       {items.map((item) => (
         <li key={item} className={excluded ? "is-out" : undefined}>
-          <span className={excluded ? "ed-cross" : "ed-check"} aria-hidden="true">{excluded ? "×" : "✓"}</span>
+          <span className={excluded ? "ed-cross" : "ed-check"} aria-hidden="true">{excluded ? <UiCross /> : <UiCheck />}</span>
           <span>{item}</span>
         </li>
       ))}
@@ -353,10 +399,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
   const parts = titleParts(model.title);
   const included = model.included.length ? model.included : [];
   const excluded = model.excluded;
-  const factsFallback: DetailFact[] = !included.length && !excluded.length ? model.about.slice(0, 4) : [];
+  const aboutFacts = usefulFacts(model.about);
+  const metaFacts = usefulFacts(model.meta);
+  const specFacts = usefulFacts(model.specs);
+  const factsFallback: DetailFact[] = !included.length && !excluded.length ? aboutFacts.slice(0, 4) : [];
   const steps: DetailStep[] = model.steps.length ? model.steps : model.highlights.map((title) => ({ title }));
+  const showExpect = steps.length > 0 || !!model.stepNote;
+  const showIncluded = included.length > 0 || excluded.length > 0 || factsFallback.length > 0;
   const bring = model.bring;
-  const know = model.know.length ? model.know : model.about.map((item) => `${item.label}: ${item.value}`);
+  const know = model.know.length ? model.know : aboutFacts.map((item) => `${item.label}: ${item.value}`);
 
   useEffect(() => {
     if (light == null) return;
@@ -396,7 +447,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
           </h1>
           <div className="ed-meta">
             <ul>
-              {model.meta.map((item) => (
+              {metaFacts.map((item) => (
                 <li key={`${item.label}-${item.value}`}><span>{item.label}</span> {item.value}</li>
               ))}
             </ul>
@@ -440,11 +491,11 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
         <div className="ed-split">
           <div className="ed-main">
             {model.lead ? <p className="ed-lead">{model.lead}</p> : null}
-            {model.about.length ? (
+            {aboutFacts.length ? (
               <section>
                 <h2>{copy.about}</h2>
                 <div className="ed-about">
-                  {model.about.map((item) => (
+                  {aboutFacts.map((item) => (
                     <div className="ed-about-item" key={`${item.label}-${item.value}`}>
                       <span className="ed-about-icon"><AboutIcon label={item.label} /></span>
                       <div>
@@ -456,11 +507,19 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 </div>
               </section>
             ) : null}
-            {model.highlights.length ? (
+            {model.highlights.some((item) => {
+              const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+              const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+              return needle && !hay.includes(needle);
+            }) ? (
               <section>
                 <h2>{copy.highlights}</h2>
                 <ul className="ed-highlights">
-                  {model.highlights.map((item) => <li key={item}>{item}</li>)}
+                  {model.highlights.filter((item) => {
+                    const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+                    const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+                    return needle && !hay.includes(needle);
+                  }).map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </section>
             ) : null}
@@ -469,14 +528,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
             <article className="ed-card">
               <h2>{model.overviewTitle || copy.overview}</h2>
               {model.overview.flatMap((paragraph) => paragraph.split(/\n{2,}/)).filter(Boolean).map((paragraph) => <p key={paragraph.slice(0, 80)}>{paragraph}</p>)}
-              {model.specs.length ? (
+              {specFacts.length ? (
                 <div className="ed-specs">
-                  {model.specs.map((item) => (
+                  {specFacts.map((item) => (
                     <div key={`${item.label}-${item.value}`}><strong>{item.value}</strong><span>{item.label}</span></div>
                   ))}
                 </div>
               ) : null}
             </article>
+            {showIncluded ? (
             <article className="ed-card">
               <h2>{copy.included}</h2>
               {included.length || excluded.length ? (
@@ -502,22 +562,24 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 </div>
               )}
             </article>
+            ) : null}
           </div>
 
           <div className="ed-row">
+            {showExpect ? (
             <article className="ed-card">
               <h2>{copy.expect}</h2>
               {model.stepNote ? <p className="ed-note">{model.stepNote}</p> : null}
               <ol className="ed-steps">
                 {steps.map((step, index) => {
-                  const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                  const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                   return (
                   <li key={`${step.title}-${index}`}>
-                    <small>{step.time || stop.when}</small>
+                    {stop.desktop ? <small>{stop.desktop}</small> : null}
                     <span aria-hidden="true" />
                     <div>
                       <strong>{stop.text}</strong>
-                      {step.text ? <p>{step.text}</p> : null}
+                      {stop.detail ? <p>{stop.detail}</p> : null}
                       {step.image ? <img src={step.image} alt="" /> : null}
                     </div>
                   </li>
@@ -525,6 +587,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 })}
               </ol>
             </article>
+            ) : null}
             <div className="ed-stack">
               {model.extras.map((extraCard) => (
                 <article className="ed-card" key={extraCard.title}>
@@ -548,7 +611,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 <p className="ed-eyebrow">Sardinia Discovery Travels</p>
                 <h2>{copy.curated}</h2>
                 <p>{copy.curatedLead}</p>
-                <a className="ed-link" href="/plan-your-trip">{copy.plan}</a>
+                <a className="ed-link" href="/plan-your-trip">{copy.plan} <UiArrow /></a>
               </article>
             </div>
           </div>
@@ -606,15 +669,15 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
       {light != null && photos[light] ? createPortal(
         <div className="ed-light" role="dialog" aria-modal="true" aria-label={copy.photos}>
           <button type="button" className="ed-light-back" aria-label={copy.close} onClick={() => setLight(null)} />
-          <button type="button" className="ed-light-x" aria-label={copy.close} onClick={() => setLight(null)}>×</button>
+          <button type="button" className="ed-light-x" aria-label={copy.close} onClick={() => setLight(null)}><UiCross /></button>
           {photos.length > 1 ? (
-            <button type="button" className="ed-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}>‹</button>
+            <button type="button" className="ed-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}><UiChevronLeft /></button>
           ) : null}
           <div className="ed-light-frame">
             <img src={photos[light].src} srcSet={photos[light].srcSet} alt={photos[light].alt} />
           </div>
           {photos.length > 1 ? (
-            <button type="button" className="ed-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}>›</button>
+            <button type="button" className="ed-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}><UiChevronRight /></button>
           ) : null}
           <p>{light + 1} / {photos.length}</p>
         </div>,

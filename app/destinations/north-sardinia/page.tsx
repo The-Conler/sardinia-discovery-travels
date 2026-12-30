@@ -39,7 +39,7 @@ export default function NorthSardiniaPage() {
             </picture>
           </div>
           <div className="north-discovery-content">
-            <RegionHighlights region="north" titleId="north-title" />
+            <RegionHighlights region="north" titleId="north-title" photo="/destinations/north/ns-hero-phone.webp" photoAlt="North Sardinia coast" />
           </div>
         </section>
         <NorthDestinations items={destinations} />

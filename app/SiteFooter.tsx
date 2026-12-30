@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useRef } from "react";
 import { useSiteLang } from "./siteLang";
 import { StockMark } from "./stock/StockLabel";
@@ -177,7 +179,8 @@ export function SiteFooter() {
           end: () => `+=${pinTravel()}`,
           pin: true,
           pinSpacing: true,
-          anticipatePin: 1,
+          pinType: "transform",
+          anticipatePin: 0,
           invalidateOnRefresh: true,
         }));
       }
@@ -190,9 +193,12 @@ export function SiteFooter() {
         onLeaveBack: () => scene.classList.remove("is-lit"),
       }));
 
+      const filmImg = film.querySelector("img");
+      if (filmImg?.decode) void filmImg.decode().catch(() => {});
       track(gsap.fromTo(film, { yPercent: -8 }, {
         yPercent: 8,
         ease: "none",
+        force3D: true,
         scrollTrigger: { trigger: stage, start: "top bottom", end: "bottom top", scrub: true },
       }));
 
@@ -233,9 +239,16 @@ export function SiteFooter() {
         ScrollTrigger.refresh();
       };
       window.addEventListener("resize", onResize);
+      const refreshPins = () => ScrollTrigger.refresh();
+      window.addEventListener("load", refreshPins);
+      document.fonts?.ready.then(refreshPins).catch(() => {});
+      root.querySelectorAll("img").forEach((img) => {
+        if (!img.complete) img.addEventListener("load", refreshPins, { once: true });
+      });
       ScrollTrigger.refresh();
       cleanups.push(() => {
         window.removeEventListener("resize", onResize);
+        window.removeEventListener("load", refreshPins);
         triggers.forEach((trigger) => trigger.kill());
         panel.style.marginTop = "";
         root.classList.remove("is-smoothed");
@@ -255,7 +268,7 @@ export function SiteFooter() {
       <div className="stage" data-footer-stage>
         <section className="scene" data-footer-scene aria-label={plan}>
           <div className="film" data-footer-film>
-            <img src={FILM} alt="Sardinia travel photo" decoding="async" />
+            <img src={FILM} alt={it ? "Veduta aerea della costa sarda" : "Aerial view of the Sardinian coast"} decoding="async" />
           </div>
           <div className="shade" aria-hidden="true" />
           <div className="fade" aria-hidden="true" />
@@ -263,7 +276,7 @@ export function SiteFooter() {
             <h2>{line}</h2>
             <a className="cta button-02" href="/plan-your-trip" onClick={() => { void import("./analytics").then((mod) => mod.trackBeginTripPlan("footer")); }}>
               <span className="inner">{plan}</span>
-              <span className="circle" aria-hidden="true"><span>→</span></span>
+              <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
             </a>
           </div>
           <div className="dim" aria-hidden="true" data-footer-dim />
@@ -298,7 +311,7 @@ export function SiteFooter() {
           </nav>
           <div className="legal label">
             <a className="mark" href="/" aria-label="Sardinia Discovery Travels">
-              <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+              <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
             </a>
             <div className="fine">
               <p><a href="mailto:info@sardiniadiscoverytravels.com" onClick={() => { void import("./analytics").then((mod) => mod.trackEmailClick()); }}>info@sardiniadiscoverytravels.com</a></p>

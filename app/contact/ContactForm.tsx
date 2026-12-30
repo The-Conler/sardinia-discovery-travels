@@ -1,5 +1,7 @@
 "use client";
 
+import { UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useMemo, useState } from "react";
 import { useSiteLang, useStoredLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
@@ -255,7 +257,7 @@ export function ContactForm() {
             </label>
           </div>
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-split">
             <fieldset className="cf-block">
               <legend>{t.whatsapp}</legend>
@@ -291,7 +293,7 @@ export function ContactForm() {
             </label>
           )}
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-foot">
             <fieldset className="cf-block">
               <legend>{t.method}</legend>
@@ -331,9 +333,9 @@ export function ContactForm() {
               <p className="cf-label">{t.date}</p>
               <div className="cf-cal">
                 <div className="cf-cal-bar">
-                  <button type="button" aria-label={t.prev} onClick={() => setCursor(new Date(year, month - 1, 1))}>‹</button>
+                  <button type="button" aria-label={t.prev} onClick={() => setCursor(new Date(year, month - 1, 1))}><UiChevronLeft /></button>
                   <strong>{t.months[month]} {year}</strong>
-                  <button type="button" aria-label={t.next} onClick={() => setCursor(new Date(year, month + 1, 1))}>›</button>
+                  <button type="button" aria-label={t.next} onClick={() => setCursor(new Date(year, month + 1, 1))}><UiChevronRight /></button>
                 </div>
                 <div className="cf-cal-week">{t.week.map((day) => <span key={day}>{day}</span>)}</div>
                 <div className="cf-cal-grid">

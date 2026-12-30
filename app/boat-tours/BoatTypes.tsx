@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowLeft, UiArrowUpRight, UiChevronLeft, UiChevronRight, UiCross } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent } from "react";
 import { createPortal } from "react-dom";
@@ -110,7 +112,24 @@ export function BoatTypes() {
   const start = useRef<number | null>(null);
   const moved = useRef(false);
   const firstPair = useRef<HTMLDivElement>(null);
-  const go = (n: number) => setIndex(Math.max(0, Math.min(boats.length - 1, step ? Math.ceil(maxShift / step) : boats.length - 1, n)));
+  const barDrag = useRef(false);
+  const [scrub, setScrub] = useState<number | null>(null);
+  const lastIndex = Math.max(0, boats.length - 1);
+  const reachIndex = step && Number.isFinite(maxShift) ? Math.min(lastIndex, Math.max(0, Math.round(maxShift / step))) : lastIndex;
+  const go = (n: number) => setIndex(Math.max(0, Math.min(reachIndex, n)));
+  const ratioFromPointer = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return 0;
+    return Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+  };
+  const applyBarRatio = (ratio: number, snap: boolean) => {
+    if (!snap) {
+      setScrub(ratio);
+      return;
+    }
+    setScrub(null);
+    go(Math.round(ratio * reachIndex));
+  };
 
   useEffect(() => { setMounted(true); }, []);
   useEffect(() => { setBoatAt(0); setShotAt(0); setExpanded(false); }, [open]);
@@ -227,8 +246,8 @@ export function BoatTypes() {
           onPointerCancel={onUp}
         >
           <div
-            className={`boatfleets-track${start.current !== null && drag ? " is-dragging" : ""}`}
-            style={{ transform: `translateX(${-Math.min(index * step, maxShift) + drag}px)` }}
+            className={`boatfleets-track${drag || scrub !== null ? " is-dragging" : ""}`}
+            style={{ transform: `translateX(${scrub !== null ? -(scrub * (Number.isFinite(maxShift) ? maxShift : 0)) : -Math.min(index * step, maxShift) + drag}px)` }}
           >
             {boats.map((b, i) => {
               const name = it && b.nameIt ? b.nameIt : b.name;
@@ -254,12 +273,54 @@ export function BoatTypes() {
             })}
           </div>
         </div>
-        <button className="boatfleets-prev" type="button" aria-label={it ? "Barca precedente" : "Previous boat"} disabled={index === 0} onClick={() => go(index - 1)}>←</button>
-        <button className="boatfleets-next" type="button" aria-label={it ? "Barca successiva" : "Next boat"} disabled={index === boats.length - 1 || index * step >= maxShift} onClick={() => go(index + 1)}>→</button>
+        <button className="boatfleets-prev" type="button" aria-label={it ? "Barca precedente" : "Previous boat"} disabled={index === 0} onClick={() => go(index - 1)}><UiArrowLeft /></button>
+        <button className="boatfleets-next" type="button" aria-label={it ? "Barca successiva" : "Next boat"} disabled={index >= reachIndex} onClick={() => go(index + 1)}><UiArrow /></button>
       </div>
 
-      <div className="boatfleets-progress" aria-hidden="true">
-        <i style={{ width: `${((index + 1) / boats.length) * 100}%` }} />
+      <div
+        className={`boatfleets-progress${scrub !== null ? " is-dragging" : ""}`}
+        role="slider"
+        tabIndex={0}
+        aria-label={it ? "Scorri le barche" : "Scroll through the boats"}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round((scrub ?? (reachIndex ? index / reachIndex : 0)) * 100)}
+        onPointerDown={(event) => {
+          event.preventDefault();
+          barDrag.current = true;
+          event.currentTarget.setPointerCapture(event.pointerId);
+          applyBarRatio(ratioFromPointer(event), false);
+        }}
+        onPointerMove={(event) => {
+          if (!barDrag.current) return;
+          applyBarRatio(ratioFromPointer(event), false);
+        }}
+        onPointerUp={(event) => {
+          if (!barDrag.current) return;
+          barDrag.current = false;
+          applyBarRatio(ratioFromPointer(event), true);
+        }}
+        onPointerCancel={() => {
+          barDrag.current = false;
+          setScrub(null);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+            event.preventDefault();
+            go(index + 1);
+          } else if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+            event.preventDefault();
+            go(index - 1);
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            go(0);
+          } else if (event.key === "End") {
+            event.preventDefault();
+            go(reachIndex);
+          }
+        }}
+      >
+        <i style={{ width: `${(scrub ?? (reachIndex ? (index + 1) / (reachIndex + 1) : 1)) * 100}%` }} />
       </div>
       <div className="boatfleets-dots" role="tablist" aria-label={it ? "Barche" : "Boats"}>
         {boats.map((boat, i) => (
@@ -302,7 +363,7 @@ export function BoatTypes() {
         };
         return (
         <div className="bf-sheet" role="dialog" aria-modal="true" aria-label={heading} onClick={() => setOpen(null)}>
-          <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}>×</button>
+          <button type="button" className="bf-sheet-x" aria-label={it ? "Chiudi" : "Close"} onClick={() => setOpen(null)}><UiCross /></button>
           <div className="bf-fleet" onClick={(event) => event.stopPropagation()}>
             <aside>
               <p className="bf-kicker"><Icon name="sailboat" />{it ? "La nostra flotta" : "Our fleet"}</p>
@@ -312,7 +373,7 @@ export function BoatTypes() {
                 {list.map((item, itemIndex) => (
                   <li key={item.name}>
                     <button type="button" className={itemIndex === boatAt ? "is-on" : ""} onClick={() => pick(itemIndex)}>
-                      <img src={item.photos[0]} alt="Sardinia travel photo" />
+                      <img src={item.photos[0]} alt={item.name} />
                       <span>{item.name}</span>
                       <i aria-hidden="true" />
                     </button>
@@ -327,15 +388,15 @@ export function BoatTypes() {
                   <span>{photos.length ? `${shot + 1} / ${photos.length}` : ""}</span>
                 </header>
                 <div className={expanded ? "bf-frame is-full" : "bf-frame"}>
-                  {photos[shot] ? <img src={photos[shot]} alt="Sardinia travel photo" /> : null}
-                  {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}>‹</button> : null}
-                  {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}>›</button> : null}
-                  <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}>↗</button>
+                  {photos[shot] ? <img src={photos[shot]} alt="Boat tour in Sardinia" /> : null}
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-prev" aria-label={it ? "Foto precedente" : "Previous photo"} onClick={() => stepShot(-1)}><UiChevronLeft /></button> : null}
+                  {photos.length > 1 ? <button type="button" className="bf-nav is-next" aria-label={it ? "Foto successiva" : "Next photo"} onClick={() => stepShot(1)}><UiChevronRight /></button> : null}
+                  <button type="button" className="bf-expand" aria-label={expanded ? (it ? "Riduci" : "Shrink") : (it ? "Espandi" : "Expand")} onClick={() => setExpanded((value) => !value)}><UiArrowUpRight /></button>
                 </div>
                 <div className="bf-thumbs">
                   {photos.map((src, photoIndex) => (
                     <button type="button" key={src} className={photoIndex === shot ? "is-on" : ""} aria-label={`${photoIndex + 1} / ${photos.length}`} onClick={() => { setShotAt(photoIndex); setExpanded(false); }}>
-                      <img src={src} alt="Sardinia travel photo" />
+                      <img src={src} alt="Boat tour in Sardinia" />
                     </button>
                   ))}
                 </div>
