@@ -118,7 +118,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
   return (
     <div className="lg-m">
       <section className="lg-m-hero">
-        {hero ? <img src={hero.src} srcSet={packagePhotoSrcSet(hero.src)} sizes={packagePhotoSrcSet(hero.src) ? "100vw" : undefined} alt={hero.alt} style={packagePhotoFocus(hero.src) ? { objectPosition: packagePhotoFocus(hero.src) } : undefined} /> : null}
+        {hero ? <img src={hero.src} srcSet={packagePhotoSrcSet(hero.src)} sizes="(max-width: 767px) 200vw, 100vw" alt={hero.alt} style={packagePhotoFocus(hero.src) ? { objectPosition: packagePhotoFocus(hero.src) } : undefined} /> : null}
         <div className="lg-m-hero-fade" aria-hidden="true" />
         <a className="lg-m-back" href={it ? "/pacchetti" : "/packages"}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m12 19-7-7 7-7" /></svg>
@@ -138,14 +138,16 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
             </span>
           </p>
           {copy.themes ? <p className="lg-m-tags">{copy.themes.replaceAll(" · ", " · ")}</p> : null}
-          <p className="lg-m-intro">{shown}</p>
-          {long ? (
-            <button type="button" className="lg-m-more" onClick={() => setMore((open) => !open)}>
-              {more ? (it ? "Mostra meno" : "Show less") : (it ? "Leggi di più" : "Read more")}
-            </button>
-          ) : null}
         </div>
       </section>
+      <div className="lg-m-lead">
+        <p className="lg-m-intro">{shown}</p>
+        {long ? (
+          <button type="button" className="lg-m-more" onClick={() => setMore((open) => !open)}>
+            {more ? (it ? "Mostra meno" : "Show less") : (it ? "Leggi di più" : "Read more")}
+          </button>
+        ) : null}
+      </div>
 
       <section className="lg-m-facts">
         <div>
@@ -201,7 +203,7 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
                     return next;
                   })}>
                     <span>
-                      <small>{`${it ? "GIORNO" : "DAY"} ${index + 1}`}</small>
+                      {new RegExp(`^(day|giorno)\\s+${index + 1}\\b`, "i").test(day.title) ? null : <small>{`${it ? "GIORNO" : "DAY"} ${index + 1}`}</small>}
                       <strong>{packageDayHeading(pkg, day.title, lang)}</strong>
                     </span>
                     <i aria-hidden="true" />
@@ -247,7 +249,6 @@ export function LongevityMobile({ pkg }: { pkg: SamplePackage }) {
       </section>
 
       <section className="lg-m-form" id="lg-m-request">
-        <p className="lg-m-kicker">{it ? "RICHIEDI QUESTO VIAGGIO" : "REQUEST THIS TRIP"}</p>
         <h2>{it ? "Richiedi questo viaggio" : "Request this trip"}</h2>
         {pkg.options?.length ? (
         <label>

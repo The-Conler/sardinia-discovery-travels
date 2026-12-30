@@ -151,7 +151,7 @@ export const COOKING: StyledCard[] = [
   {
     group: "cooking-class",
     slug: "shared",
-    title: { en: "Shared experience", it: "Esperienza condivisa" },
+    title: { en: "Shared Sardinian cooking class", it: "Lezione di cucina sarda condivisa" },
     badge: cookingBadge,
     text: cookText,
     image: "/experiences/cooking-class.webp",

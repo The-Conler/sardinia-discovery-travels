@@ -268,10 +268,18 @@ function MobileDetail({
           ))}
         </div>
 
-        {model.highlights.length ? (
+        {model.highlights.some((item) => {
+          const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+          const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+          return needle && !hay.includes(needle);
+        }) ? (
           <section className="ed-m-sec">
             <h2>{copy.highlights}</h2>
-            <ul className="ed-m-bullets">{model.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul className="ed-m-bullets">{model.highlights.filter((item) => {
+              const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+              const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+              return needle && !hay.includes(needle);
+            }).map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         ) : null}
 
@@ -283,11 +291,11 @@ function MobileDetail({
                 const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                 return (
                 <li key={`${step.title}-${index}`}>
-                  <small>{stop.mobile}</small>
+                  {stop.mobile ? <small>{stop.mobile}</small> : null}
                   <span aria-hidden="true" />
                   <div>
                     <b>{stop.text}</b>
-                    {step.text ? <p>{step.text}</p> : null}
+                    {stop.detail ? <p>{stop.detail}</p> : null}
                   </div>
                 </li>
                 );
@@ -499,11 +507,19 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                 </div>
               </section>
             ) : null}
-            {model.highlights.length ? (
+            {model.highlights.some((item) => {
+              const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+              const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+              return needle && !hay.includes(needle);
+            }) ? (
               <section>
                 <h2>{copy.highlights}</h2>
                 <ul className="ed-highlights">
-                  {model.highlights.map((item) => <li key={item}>{item}</li>)}
+                  {model.highlights.filter((item) => {
+                    const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+                    const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+                    return needle && !hay.includes(needle);
+                  }).map((item) => <li key={item}>{item}</li>)}
                 </ul>
               </section>
             ) : null}
@@ -559,11 +575,11 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
                   const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                   return (
                   <li key={`${step.title}-${index}`}>
-                    <small>{stop.desktop}</small>
+                    {stop.desktop ? <small>{stop.desktop}</small> : null}
                     <span aria-hidden="true" />
                     <div>
                       <strong>{stop.text}</strong>
-                      {step.text ? <p>{step.text}</p> : null}
+                      {stop.detail ? <p>{stop.detail}</p> : null}
                       {step.image ? <img src={step.image} alt="" /> : null}
                     </div>
                   </li>

@@ -187,6 +187,14 @@ html[data-theme="dark"] main {
 html[data-theme="dark"] .travel-header.is-scrolled .nav-pill {
   background: rgba(18, 19, 19, 0.94);
 }
+@media (max-width: 767px) {
+  html[data-theme="dark"] .travel-header.is-scrolled,
+  html[data-theme="dark"] .travel-header.is-scrolled .nav-pill {
+    background: #121313;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
 html[data-theme="dark"] [data-footer-2] {
   --page-background: #121313;
   background-color: #121313;

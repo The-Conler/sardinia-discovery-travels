@@ -6219,24 +6219,52 @@ html[data-focus-source="key"] :is(input:not([type="hidden"]), select, textarea):
 .floating-actions-tab,
 .floating-actions-toggle { display: none; }
 @media (max-width: 767px) {
+  .travel-header.is-scrolled,
+  .travel-header.is-scrolled .nav-pill,
+  body:has(.hf) .travel-header.is-scrolled .nav-pill,
+  body:has(.or-page) .travel-header.is-scrolled .nav-pill {
+    background: #121313 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .brand-mark,
+  .menu-trigger,
+  .language-button,
+  .partner-pill {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .hf-more,
+  .lg-m-more,
+  .lg-m-back,
+  .pkd-phone-back {
+    min-height: 44px;
+  }
+  [data-footer-2] .columns a,
+  [data-footer-2] .legal .fine a,
+  [data-footer-2] .top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .floating-actions,
   .floating-actions.is-phone {
     top: 50%;
     right: 0;
     bottom: auto;
     transform: translateY(-50%);
-    gap: 2px;
-    padding: 8px 6px;
+    gap: 0;
+    padding: 6px 3px;
     border-right: 0;
-    border-radius: 22px 0 0 22px;
+    border-radius: 18px 0 0 18px;
   }
   .floating-actions .floating-action,
   .floating-actions.is-phone .floating-action {
     display: inline-flex;
-    width: 40px;
-    height: 40px;
+    width: 32px;
+    height: 36px;
   }
-  .floating-actions .floating-action svg { width: 20px; height: 20px; }
+  .floating-actions .floating-action svg { width: 16px; height: 16px; }
   body:has(.xb-fab) .floating-actions,
   body:has(.xb-fab) .floating-actions.is-phone {
     top: 50%;

@@ -55,6 +55,9 @@
   body:has(.or-page) .travel-header { top: 0; width: 100%; transform: translate(-50%, 0); }
   body:has(.or-page) .travel-header.is-scrolled .nav-pill { border: 0; border-bottom: 0; border-radius: 0; background: #000; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+@media (max-width: 767px) {
+  body:has(.or-page) .travel-header.is-scrolled .nav-pill { background: #121313 !important; }
+}
 
 /* ---------- Quad cards, full-width vertical grid ---------- */
 .or-bcard * { box-sizing: border-box; }
@@ -74,6 +77,10 @@
 .ort-rest {
   padding: 48px 0 120px;
   background: #121313;
+}
+@media (max-width: 767px) {
+  .ort-rest { padding-top: 28px; }
+  .ort-rest .ht-section { padding-top: 36px; }
 }
 .ort-rest .ht-inner { max-width: none; padding: 0; }
 #ask,

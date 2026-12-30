@@ -9,8 +9,6 @@ body:has(.hf) {
   background: #121313;
   color: #ffffff;
 }
-body:has(.hf) .floating-actions,
-body:has(.hf) .floating-actions-tab,
 body:has(.hf) .xb-fab {
   display: none;
 }
@@ -26,6 +24,19 @@ body:has(.hf) .travel-header.is-top .nav-pill {
 body:has(.hf) .travel-header.is-scrolled .nav-pill {
   background: rgba(18, 19, 19, 0.72);
   border-bottom: 0;
+}
+@media (max-width: 767px) {
+  body:has(.hf) .travel-header.is-scrolled,
+  body:has(.hf) .travel-header.is-scrolled .nav-pill {
+    background: #121313 !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .hf-hero-top {
+    height: 148px;
+    background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.55) 42%, rgba(18, 19, 19, 0) 100%);
+  }
+  .hf-body, .lg-m-form { padding-right: 52px; }
 }
 .hf {
   padding-top: 0;
@@ -722,7 +733,8 @@ body:has(.hf) [data-footer-2] .scene::after {
     min-height: 420px;
     max-height: none;
   }
-  .hf-hero-top { height: 168px; background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.22) 52%, transparent); }
+  .hf-hero img[src*="cooking-class"] { height: 148%; object-fit: cover; object-position: 50% 100%; }
+  .hf-hero-top { height: 120px; border-radius: 0; background: linear-gradient(180deg, rgba(18, 19, 19, 0.72) 0%, rgba(18, 19, 19, 0.28) 48%, rgba(18, 19, 19, 0) 100%); }
   .hf-hero-fade {
     height: 46%;
     background: linear-gradient(

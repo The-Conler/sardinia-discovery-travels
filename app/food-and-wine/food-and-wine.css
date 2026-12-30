@@ -328,6 +328,6 @@
   .fw-block > p, .fw-copy p { font-size: 16px; }
   .fw-copy h3 { font-size: 22px; }
   .fw-grid { grid-template-columns: 1fr; }
-  .fw-end { padding: 132px 20px 36px; }
+  .fw-end { padding: 72px 20px 36px; }
   .fw-search { padding: 36px 0 12px; }
 }

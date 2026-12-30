@@ -37,7 +37,8 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    min-height: 100svh;
+    min-height: 54svh;
+    height: 54svh;
     overflow: hidden;
     background: #121313;
   }
@@ -75,7 +76,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0 22px calc(108px + env(safe-area-inset-bottom, 0px));
+    padding: 0 22px 28px;
     text-align: center;
   }
   .lg-m-pill {
@@ -111,14 +112,16 @@
     color: rgba(255, 255, 255, 0.72);
     font-size: 12px;
   }
+  .lg-m-lead { padding: 18px 22px 0; }
   .lg-m-intro {
-    margin: 14px 0 0;
-    color: rgba(255, 255, 255, 0.86);
-    font-size: 14px;
+    margin: 0;
+    color: rgba(248, 244, 238, 0.86);
+    font-size: 15px;
     line-height: 1.5;
   }
   .lg-m-more {
     margin-top: 10px;
+    min-height: 44px;
     border: 0;
     background: transparent;
     color: #fff;
@@ -135,7 +138,7 @@
     align-items: center;
     gap: 12px;
     padding: 14px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 0;
   }
   .lg-m-ico {
     display: grid;
@@ -158,7 +161,7 @@
   }
 
   .lg-m-choose, .lg-m-itin, .lg-m-included, .lg-m-know { padding: 28px 16px 0; }
-  .lg-m-form { padding: 18px 16px 16px; }
+  .lg-m-form { padding: 18px 52px 16px 16px; }
   .lg-m-choose > div { display: flex; flex-direction: column; gap: 10px; }
   .lg-m-choose button {
     display: flex;
@@ -218,7 +221,7 @@
     box-shadow: 0 0 0 4px rgba(17, 182, 187, 0.18);
   }
   .lg-m-day {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 0;
   }
   .lg-m-day button {
     display: flex;
@@ -321,7 +324,7 @@
 
   .lg-m-form {
     margin: 28px 16px 0;
-    padding: 18px 16px 16px;
+    padding: 18px 52px 16px 16px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 18px;
     background: #161717;

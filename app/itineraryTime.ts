@@ -100,8 +100,16 @@ export function itineraryStopView(
 ) {
   const split = splitItineraryStop(step.title, index, lang);
   const time = (step.time || split.time || "").trim();
-  const activity = activityLabel(`${step.title} ${step.text || ""} ${split.text}`, lang) || split.activity;
+  const rawActivity = activityLabel(`${step.title} ${step.text || ""} ${split.text}`, lang) || split.activity;
+  const titleNorm = split.text.replace(/\s+/g, " ").trim().toLowerCase();
+  const labelNorm = rawActivity.replace(/\s+/g, " ").trim().toLowerCase();
+  const repeats = !labelNorm || titleNorm === labelNorm || titleNorm.startsWith(labelNorm) || labelNorm.startsWith(titleNorm);
+  const activity = repeats ? "" : rawActivity;
   const desktop = time || activity;
   const mobile = time && activity ? `${time} · ${activity}` : (time || activity);
-  return { ...split, time, activity, desktop, mobile, title: split.text };
+  const detail = (step.text || "").replace(/\s+/g, " ").trim();
+  const titleCore = titleNorm.replace(/[….]+$/g, "").trim();
+  const detailNorm = detail.toLowerCase();
+  const body = detail && detailNorm !== titleNorm && !(titleCore && (detailNorm.startsWith(titleCore) || titleCore.startsWith(detailNorm))) ? step.text : "";
+  return { ...split, time, activity, desktop, mobile, title: split.text, detail: body };
 }
