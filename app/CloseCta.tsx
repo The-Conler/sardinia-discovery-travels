@@ -1,3 +1,4 @@
+import { UiArrow } from "./UiGlyph";
 export function CloseCta({
   id,
   line1,
@@ -17,11 +18,10 @@ export function CloseCta({
     <section className={`close-cta${className ? ` ${className}` : ""}`} aria-labelledby={id}>
       <div className="close-cta-panel">
         <h2 id={id}>
-          <span>{line1}</span>
+          <span>{line1}</span>{" "}
           <span className="close-cta-accent">{line2}</span>
         </h2>
-        <span className="close-cta-rule" aria-hidden="true" />
-        <a className="button-02 close-cta-pill" href={href}><span className="inner">{cta}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+        <a className="button-02 close-cta-pill" href={href}><span className="inner">{cta}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
       </div>
     </section>
   );

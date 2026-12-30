@@ -127,18 +127,28 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let frame = 0;
+    let lastScrolled: boolean | null = null;
+    const applyScroll = () => {
+      frame = 0;
       const wrapper = document.getElementById("smooth-wrapper");
       const scrolled = Math.max(window.scrollY, wrapper?.scrollTop ?? 0) > 120;
-      setIsScrolled(scrolled);
-      syncHeaderChrome(scrolled);
-      setActiveDropdown(null);
+      if (lastScrolled !== scrolled) {
+        lastScrolled = scrolled;
+        setIsScrolled(scrolled);
+        syncHeaderChrome(scrolled);
+      }
+      setActiveDropdown((open) => (open == null ? open : null));
     };
-    handleScroll();
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(applyScroll);
+    };
+    applyScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     const wrapper = document.getElementById("smooth-wrapper");
     wrapper?.addEventListener("scroll", handleScroll, { passive: true });
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", handleScroll);
       wrapper?.removeEventListener("scroll", handleScroll);
     };
@@ -284,7 +294,7 @@ export function SiteHeader() {
       >
         <nav className="nav-pill" aria-label="Primary navigation">
           <a className="brand-mark" href="/" aria-label="Sardinia Discovery Travels home">
-            <img src="/sardinia-logo.png" alt="Sardinia Discovery Travels" />
+            <img src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
           </a>
 
           <div className="nav-links">

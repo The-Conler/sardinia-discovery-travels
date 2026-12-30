@@ -29,6 +29,8 @@ const IT_TITLES: Record<string, string> = {
   "/events": "Top Eventi | Sardinia Discovery Travels",
   "/about-sardinia": "Scopri la Sardegna | Sardinia Discovery Travels",
   "/pacchetti": "Pacchetti | Sardinia Discovery Travels",
+  "/packages/longevity-in-sardinia": "Longevità in Sardegna: Esperienza nella Blue Zone in Ogliastra | Sardinia Discovery Travels",
+  "/pacchetti/longevity-in-sardinia": "Longevità in Sardegna: Esperienza nella Blue Zone in Ogliastra | Sardinia Discovery Travels",
   "/termini-partner": "Termini e condizioni per i partner | Sardinia Discovery Travels",
 };
 
@@ -44,9 +46,16 @@ export function pagePath() {
   return path.length > 1 ? path.replace(/\/$/, "") : path;
 }
 
+function barePath(path: string) {
+  const stripped = path.replace(/^\/sardinia-discovery-travels(?=\/|$)/, "") || "/";
+  return stripped.length > 1 ? stripped.replace(/\/$/, "") : stripped;
+}
+
 function routeLang(path = pagePath()): SiteLang | null {
-  if (path === "/pacchetti" || path.startsWith("/pacchetti/") || path === "/termini-partner") return "it";
-  if (path === "/packages" || path.startsWith("/packages/")) return "en";
+  const bare = barePath(path);
+  const section = bare.split("/").filter(Boolean)[0] ?? "";
+  if (section === "pacchetti" || bare.endsWith("termini-partner")) return "it";
+  if (section === "packages") return "en";
   return null;
 }
 
@@ -78,7 +87,8 @@ export function applyDocumentLang(lang: SiteLang = readSiteLang()) {
   document.documentElement.lang = lang;
   const path = pagePath();
   const raw = window.location.pathname.replace(/\/$/, "") || "/";
-  const italian = IT_TITLES[raw] || IT_TITLES[path];
+  const bare = barePath(path);
+  const italian = IT_TITLES[bare] || IT_TITLES[path] || IT_TITLES[raw] || IT_TITLES["/sardinia-discovery-travels" + bare];
   if (!englishTitles.has(path) && lang !== "it") englishTitles.set(path, document.title);
   if (lang === "it" && italian) {
     if (!englishTitles.has(path)) englishTitles.set(path, document.title);

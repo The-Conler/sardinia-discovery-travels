@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 // Off road tour request. Same steps UI, progress bar, height animation,
 // review and thank you as app/hotels/HotelRequestForm.tsx.
 import { useEffect, useRef, useState } from "react";
@@ -238,7 +240,7 @@ function TealButton({ children, type = "button", onClick }: { children: ReactNod
     <button type={type} className="button-02 button-02--teal ct-btn" onClick={onClick}>
       <span className="inner">{children}</span>
       <span className="circle" aria-hidden="true">
-        <span>→</span>
+        <span><UiArrow /></span>
       </span>
     </button>
   );
@@ -526,7 +528,7 @@ function TourThanks({ data: d, onReset }: { data: Fields; onReset: () => void })
       <div className="or-ty-actions">
         <a className="button-02" href="/off-road">
           <span className="inner">Back to the tours</span>
-          <span className="circle" aria-hidden="true"><span>→</span></span>
+          <span className="circle" aria-hidden="true"><span><UiArrow /></span></span>
         </a>
         <button type="button" className="ct-back" onClick={onReset}>
           Send another request

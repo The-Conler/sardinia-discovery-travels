@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import type { FormEvent, ReactNode } from "react";
@@ -27,7 +29,7 @@ export type SearchSnapshot = {
 const LOOKING = ["Just the stay"] as const;
 const REACH = ["Email", "WhatsApp"] as const;
 const LANGS = ["English", "Italian", "Other"] as const;
-const FLEX = ["Exact dates", "A few days either way"] as const;
+const FLEX = ["Exact dates", "A few days either way", "Dates not decided"] as const;
 const WHOLE = ["Yes, whole trip", "Only some nights"] as const;
 const MULTI = ["No, one place", "Yes, more than one"] as const;
 const BEDS = ["Double bed", "Twin beds", "Extra bed or crib"];
@@ -181,7 +183,7 @@ function stepErrors(id: StepId, d: Fields): Errors {
     if (!EMAIL_RE.test(d.email.trim())) e.email = "Please add a valid email address.";
     if (d.reach === "WhatsApp" && !d.phone.trim()) e.phone = "Please add your WhatsApp number so we can reach you there.";
   }
-  if (id === "trip") {
+  if (id === "trip" && d.flex !== "Dates not decided") {
     if (!d.checkIn) e.checkIn = "Please choose the day you arrive.";
     if (!d.checkOut) e.checkOut = "Please choose the day you leave.";
     else if (d.checkIn && d.checkOut <= d.checkIn) e.checkOut = "This needs to be after the day you arrive.";
@@ -320,19 +322,19 @@ function TealButton({ children, type = "button", onClick }: { children: ReactNod
     <button type={type} className="button-02 button-02--teal ct-btn" onClick={onClick}>
       <span className="inner">{children}</span>
       <span className="circle" aria-hidden="true">
-        <span>→</span>
+        <span><UiArrow /></span>
       </span>
     </button>
   );
 }
 
-function Pills<T extends string>({ label, options, value, onChange, icons }: { label: string; options: readonly T[]; value: T | ""; onChange: (v: T | "") => void; icons?: Partial<Record<T, string>> }) {
+function Pills<T extends string>({ label, options, value, onChange, icons, labels }: { label: string; options: readonly T[]; value: T | ""; onChange: (v: T | "") => void; icons?: Partial<Record<T, string>>; labels?: Partial<Record<T, string>> }) {
   return (
     <div className="ct-pills" role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o} type="button" className={`ct-pill${value === o ? " is-on" : ""}`} aria-pressed={value === o} onClick={() => onChange(value === o ? "" : o)}>
           {icons?.[o] && <HIcon name={icons[o] as string} size={16} />}
-          {o}
+          {labels?.[o] ?? o}
         </button>
       ))}
     </div>
@@ -443,9 +445,9 @@ function summaryGroups(d: Fields, lang: SiteLang): { id: StepId; title: string; 
       id: "trip",
       title: "Your trip",
       tiles: [
-        (d.checkIn || d.checkOut) && (
+        (d.checkIn || d.checkOut || d.flex === "Dates not decided") && (
           <Tile key="td" icon="calendar" label="Trip dates">
-            <Lines lines={[`${fmtDay(d.checkIn)} to ${fmtDay(d.checkOut)}`, join([nights > 0 && plural(nights, "night", "nights"), d.flex])]} />
+            <Lines lines={[d.flex === "Dates not decided" && !d.checkIn ? (lang === "it" ? "Date non ancora decise" : "Dates not decided") : `${fmtDay(d.checkIn)} to ${fmtDay(d.checkOut)}`, join([nights > 0 && plural(nights, "night", "nights"), d.flex === "Dates not decided" && lang === "it" ? "Date non ancora decise" : d.flex])]} />
           </Tile>
         ),
         <Tile key="gu" icon="users" label="Guests">
@@ -557,7 +559,8 @@ function Summary({ data, onEdit }: { data: Fields; onEdit?: (id: StepId) => void
   );
 }
 
-function ThankYou({ data: d, onStays, onReset }: { data: Fields; onStays: () => void; onReset: () => void }) {
+function ThankYou({ data: d, onStays, onReset, embedded = false }: { data: Fields; onStays: () => void; onReset: () => void; embedded?: boolean }) {
+  const it = useSiteLang() === "it";
   const first = capitalise(d.name.trim().split(/\s+/)[0] ?? "");
   return (
     <div className="ht-thanks" role="status">
@@ -582,7 +585,7 @@ function ThankYou({ data: d, onStays, onReset }: { data: Fields; onStays: () => 
         <li>
           <span className="ht-sum-icon"><HIcon name="mail" size={18} /></span>
           <strong>You get options by email</strong>
-          <span>With real prices for your dates.</span>
+          <span>{it ? "Ti mandiamo proposte adatte da valutare." : "We send suitable suggestions for you to review."}</span>
         </li>
         <li>
           <span className="ht-sum-icon"><HIcon name="checkCircle" size={18} /></span>
@@ -592,7 +595,7 @@ function ThankYou({ data: d, onStays, onReset }: { data: Fields; onStays: () => 
       </ol>
 
       <div className="ct-thanks-actions ht-thanks-actions">
-        <TealButton onClick={onStays}>Back to the stays</TealButton>
+        <TealButton onClick={onStays}>{embedded ? (it ? "Chiudi" : "Close") : "Back to the stays"}</TealButton>
         <button type="button" className="ct-back" onClick={onReset}>
           Send another request
         </button>
@@ -603,7 +606,7 @@ function ThankYou({ data: d, onStays, onReset }: { data: Fields; onStays: () => 
 
 /* ---------- The form ---------- */
 
-export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot | null; today: string }) {
+export function HotelRequestForm({ snapshot, today, embedded = false, onClose }: { snapshot: SearchSnapshot | null; today: string; embedded?: boolean; onClose?: () => void }) {
   const lang = useSiteLang();
   const copy = FORM_COPY[lang];
   const [f, setF] = useState<Fields>(EMPTY);
@@ -684,7 +687,10 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
       anim.onfinish = done;
       anim.oncancel = done;
     }
-    requestAnimationFrame(() => revealCard(cardRef.current));
+    requestAnimationFrame(() => {
+      if (embedded) cardRef.current?.closest(".ht-request-panel")?.scrollTo({ top: 0 });
+      else revealCard(cardRef.current);
+    });
     window.setTimeout(refresh, 450);
   };
 
@@ -696,7 +702,8 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
       const field = panelRefs.current[id]?.querySelector<HTMLElement>("[aria-invalid='true']");
       const top = cardRef.current?.getBoundingClientRect().top ?? 0;
       if (top < 110) {
-        revealCard(cardRef.current);
+        if (embedded) cardRef.current?.closest(".ht-request-panel")?.scrollTo({ top: 0 });
+        else revealCard(cardRef.current);
         window.setTimeout(() => field?.focus({ preventScroll: true }), 700);
       } else field?.focus({ preventScroll: true });
     });
@@ -769,7 +776,10 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
     setSent(now);
     setEditing(false);
     refresh();
-    requestAnimationFrame(() => revealCard(cardRef.current));
+    requestAnimationFrame(() => {
+      if (embedded) cardRef.current?.closest(".ht-request-panel")?.scrollTo({ top: 0 });
+      else revealCard(cardRef.current);
+    });
   };
 
   const reset = () => {
@@ -779,7 +789,10 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
     setEditing(false);
     setStep(0);
     refresh();
-    requestAnimationFrame(() => revealCard(cardRef.current));
+    requestAnimationFrame(() => {
+      if (embedded) cardRef.current?.closest(".ht-request-panel")?.scrollTo({ top: 0 });
+      else revealCard(cardRef.current);
+    });
   };
 
   const setArrival = (v: Fields["arrival"]) =>
@@ -837,7 +850,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
     trip: (
       <fieldset className="ct-group ht-group">
         <legend className="ct-legend ht-legend">Your trip</legend>
-        <p className="ht-step-intro">The days you are in Sardinia.</p>
+        <p className="ht-step-intro">{lang === "it" ? "I giorni in cui sei in Sardegna. Se le date non sono ancora decise, scegli Date non ancora decise." : "The days you are in Sardinia. If the dates are not decided, choose Dates not decided."}</p>
         <div className="ct-row">
           <label className="ct-field">
             <span className="ct-field-label">Arrive</span>
@@ -858,7 +871,7 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
           </label>
         </div>
         <Field label="How fixed are your dates?" as="div">
-          <Pills label="How fixed are your dates" options={FLEX} value={f.flex} onChange={(v) => set("flex", v)} />
+          <Pills label="How fixed are your dates" options={FLEX} value={f.flex} onChange={(v) => set("flex", v)} labels={lang === "it" ? { "Exact dates": "Date esatte", "A few days either way": "Qualche giorno di margine", "Dates not decided": "Date non ancora decise" } : undefined} />
         </Field>
         <div className="ct-steppers">
           <Stepper label="Adults" sub="13 and older" value={f.adults} min={1} max={16} onChange={(n) => set("adults", n)} />
@@ -1096,26 +1109,10 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
     ),
   };
 
-  return (
-    <section className="ht-section ht-request" id="request" aria-labelledby="ht-request-title">
-      <div className="ht-inner">
-        <div className="ht-request-grid">
-          <div className="ht-request-intro">
-            <p className="ht-kicker">Request a stay</p>
-            <h2 id="ht-request-title" className="ht-title">Tell us everything in one go</h2>
-            <p className="ht-lead">
-              Many of our guests write from another time zone. When the details are all here, our first reply can already include real options, without days of back and forth.
-            </p>
-            <ul className="ht-request-points">
-              <li><HIcon name="clock" size={20} />Takes about five minutes</li>
-              <li><HIcon name="calendarCheck" size={20} />We check availability for your dates</li>
-              <li><HIcon name="checkCircle" size={20} />Nothing is booked until you confirm</li>
-            </ul>
-          </div>
-
+  const formCard = (
           <div className="ht-form" ref={cardRef}>
             {sent !== null ? (
-              <ThankYou data={sent} onStays={() => scrollToEl(document.getElementById("stays"))} onReset={reset} />
+              <ThankYou data={sent} embedded={embedded} onStays={() => (embedded ? onClose?.() : scrollToEl(document.getElementById("stays")))} onReset={reset} />
             ) : (
               <form ref={formRef} noValidate onSubmit={submit} onBlur={syncLive} onAnimationStart={(e) => e.animationName === "ht-autofill" && syncLive()} aria-label="Stay request">
                 <div className="ht-progress">
@@ -1184,10 +1181,31 @@ export function HotelRequestForm({ snapshot, today }: { snapshot: SearchSnapshot
                     </TealButton>
                   )}
                 </div>
-                {id === "review" && <p className="ht-form-note">We only use these details to answer your request.</p>}
+                {id === "review" && <p className="ht-form-note">{lang === "it" ? "Inviare una richiesta non conferma la prenotazione. Il team la esamina e ti manda le opzioni. Usiamo questi dati solo per rispondere alla richiesta." : "Sending a request is not a confirmed booking. Our team reviews it and sends options. We only use these details to answer your request."}</p>}
               </form>
             )}
           </div>
+  );
+
+  if (embedded) return formCard;
+
+  return (
+    <section className="ht-section ht-request" id="request" aria-labelledby="ht-request-title">
+      <div className="ht-inner">
+        <div className="ht-request-grid">
+          <div className="ht-request-intro">
+            <p className="ht-kicker">Request a stay</p>
+            <h2 id="ht-request-title" className="ht-title">Tell us everything in one go</h2>
+            <p className="ht-lead">
+              Many of our guests write from another time zone. When the details are all here, our first reply can already include real options, without days of back and forth.
+            </p>
+            <ul className="ht-request-points">
+              <li><HIcon name="clock" size={20} />Takes about five minutes</li>
+              <li><HIcon name="calendarCheck" size={20} />We check availability for your dates</li>
+              <li><HIcon name="checkCircle" size={20} />Nothing is booked until you confirm</li>
+            </ul>
+          </div>
+          {formCard}
         </div>
       </div>
     </section>

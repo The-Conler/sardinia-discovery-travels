@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "./UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 
 // Guest-stories carousel (inspired by ohmd.com): a sliding track of images with
@@ -119,9 +121,7 @@ export function BoatStories() {
             <button className="boat-story-read" type="button">
               Read story
             </button>
-            <button className="boat-story-read-circle" type="button" aria-label="Read story">
-              →
-            </button>
+            <button className="boat-story-read-circle" type="button" aria-label="Read story"><UiArrow /></button>
           </div>
         </article>
       </div>

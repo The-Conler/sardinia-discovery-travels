@@ -8,6 +8,7 @@ import "./back-to-top.css";
 import "./experience-card.css";
 import "./stock/stock.css";
 import "../public/accordion.css";
+import "./mobile-timeline.css";
 import { FRAMED_TRANSITION_SCRIPT } from "./framedPageTransition";
 import { SITE_ZOOM_HEAD_SCRIPT } from "./siteZoomHead";
 import { THEME_HEAD_SCRIPT } from "./themeHead";
@@ -151,7 +152,11 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 var smoothContent = document.getElementById('smooth-content');
-var smoother = document.getElementById('smooth-wrapper') && smoothContent
+// Mosaic Reveal Scroll uses native sticky. ScrollSmoother transforms
+// #smooth-content, which stops the camera from sticking on iOS.
+var mosaicPage = Boolean(document.querySelector('[data-mosaic-reveal]'));
+var phoneScroll = window.matchMedia('(max-width: 767px), (pointer: coarse)').matches;
+var smoother = !mosaicPage && !phoneScroll && document.getElementById('smooth-wrapper') && smoothContent
   ? ScrollSmoother.create({
       wrapper: '#smooth-wrapper',
       content: '#smooth-content',
@@ -163,7 +168,7 @@ var smoother = document.getElementById('smooth-wrapper') && smoothContent
 // Safari: keep the moving page on its own GPU layer so it is moved instead of
 // repainted (whole zoomed page) on every scroll frame. Pixel-identical there.
 // (Guarded: a page without #smooth-content used to throw here in old WebKit.)
-if (smoothContent && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent)) {
+if (!mosaicPage && !phoneScroll && smoothContent && /AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|CriOS|Edg|Android/.test(navigator.userAgent)) {
   smoothContent.style.willChange = 'transform';
 }
 

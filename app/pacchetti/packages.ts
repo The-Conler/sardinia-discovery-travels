@@ -5,18 +5,36 @@
  * Add a package by appending one object: the listing and the detail page both read this array.
  */
 
+import { LONGEVITY_PACKAGE } from "./longevity";
+
 export type ThemeId = "mare" | "natura" | "enogastronomia" | "cultura";
 export type ZoneId = "nord" | "sud" | "est" | "ovest" | "interno";
 export type DurationId = "short" | "mid" | "long";
+
+export type PackageDay = { title: string; text: string };
 
 export type PackageCopy = {
   title: string;
   intro: string;
   /** Extra lines that belong to this trip, shown as written. */
   notes?: string[];
-  days: { title: string; text: string }[];
+  days: PackageDay[];
   included: string[];
   excluded: string[];
+  themes?: string;
+  overview?: string;
+  quote?: string;
+  highlights?: string[];
+  note?: string;
+};
+
+export type PackageOption = {
+  id: string;
+  days: number;
+  nights: number;
+  name: { en: string; it: string };
+  en: PackageDay[];
+  it: PackageDay[];
 };
 
 export type SamplePackage = {
@@ -36,6 +54,12 @@ export type SamplePackage = {
   dates: { it: string; en: string }[];
   it: PackageCopy;
   en: PackageCopy;
+  /** Card and detail duration, when the trip offers more than one length. */
+  stay?: { en: string; it: string };
+  /** Card and detail price line, when the usual fare wording does not fit. */
+  fare?: { en: string; it: string };
+  place?: { en: string; it: string };
+  options?: PackageOption[];
 };
 
 export const THEMES: { id: ThemeId; it: string; en: string }[] = [
@@ -63,6 +87,25 @@ export function durationBand(nights: number): DurationId {
   if (nights <= 3) return "short";
   if (nights <= 5) return "mid";
   return "long";
+}
+
+export function packageNights(pkg: SamplePackage) {
+  return pkg.options?.length ? pkg.options.map((option) => option.nights) : [pkg.nights];
+}
+
+export function packageStay(pkg: SamplePackage, lang: "it" | "en") {
+  if (pkg.stay) return pkg.stay[lang];
+  return lang === "it" ? `${pkg.days} giorni / ${pkg.nights} notti` : `${pkg.days} days / ${pkg.nights} nights`;
+}
+
+export function packageFare(pkg: SamplePackage, lang: "it" | "en") {
+  if (pkg.fare) return pkg.fare[lang];
+  return null;
+}
+
+export function packageDays(pkg: SamplePackage, lang: "it" | "en", optionId?: string) {
+  const option = pkg.options?.find((item) => item.id === optionId) ?? pkg.options?.[0];
+  return option ? option[lang] : pkg[lang].days;
 }
 
 /** Thousands use a dot and cents a comma: 1.250,00 €. Example amounts only. */
@@ -274,24 +317,24 @@ export const PACKAGES: SamplePackage[] = [
       title: "Pacchetto Carnevale",
       intro: "Un tour dedicato alla scoperta delle 3 principali tipologie di carnevale che viene vissuto in Sardegna: Carnevale di Tempio, la Sartiglia e il Carnevale Barbaricino. Durante le giornate saranno previste ulteriori attività extra e tour personalizzati a tema culturale ed enogastronomico, come la visita al sito archeologico di Tharros e di Mont'e Prama, un'esperienza legata alla lavorazione del formaggio sardo e due pranzi tipici tradizionali, in aggiunta, chiaramente, alla partecipazione ai tre eventi nelle tre città del carnevale.",
       notes: [
-        "8 giorni (7 notti) – dal 3 al 10 febbraio 2027",
+        "8 giorni (7 notti), dal 3 al 10 febbraio 2027",
         "Gruppo privato (12 persone)",
         "Prenotazione in camera doppia con colazione inclusa",
       ],
       days: [
-        { title: "3 febbraio", text: "Arrivo del gruppo all'aeroporto di Olbia e accoglienza da parte della guida. Trasferimento verso l'hotel Tramas di Olbia. In serata sarà prevista una cena di benvenuto, dove verrà illustrato con maggiori dettagli tutto l'itinerario dei giorni successivi." },
-        { title: "4 febbraio – Carnevale di Tempio", text: "Partenza da Olbia direzione Tempio e visita della città nella mattinata. A seguire pranzo tipico e poi sfilata dei carri allegorici del Giovedì Grasso. Terminata la sfilata, rientro ad Olbia." },
+        { title: "3 febbraio", text: "Arrivo del gruppo all'aeroporto di Olbia e accoglienza da parte della guida. Trasferimento verso l'hotel in pieno centro. In serata sarà prevista una cena di benvenuto, dove verrà illustrato con maggiori dettagli tutto l'itinerario dei giorni successivi." },
+        { title: "4 febbraio, Carnevale di Tempio", text: "Partenza da Olbia direzione Tempio e visita della città nella mattinata. A seguire pranzo tipico e poi sfilata dei carri allegorici del Giovedì Grasso. Terminata la sfilata, rientro ad Olbia." },
         { title: "5 febbraio", text: "Partenza direzione Oristano. Arrivo in hotel e sistemazione. Nel pomeriggio visita al sito archeologico di Tharros con visita guidata, a fine visita rientro ad Oristano." },
         { title: "6 febbraio", text: "Partenza verso Cabras, visita al sito archeologico di Mont'e Prama e museo dei Giganti. A seguire pranzo tipico in un ittiturismo. Primo pomeriggio, rientro a Oristano e tempo libero in città." },
-        { title: "7 febbraio – La Sartiglia", text: "Intera giornata dedicata a vivere l'esperienza della Sartiglia. Saranno previsti dei posti a sedere in tribuna per ammirare la corsa alla stella." },
+        { title: "7 febbraio, La Sartiglia", text: "Intera giornata dedicata a vivere l'esperienza della Sartiglia. Saranno previsti dei posti a sedere in tribuna per ammirare la corsa alla stella." },
         { title: "8 febbraio", text: "Partenza in direzione Seulo per esperienza dedicata alla lavorazione del formaggio con pranzo tipico a seguire. Nel pomeriggio si proseguirà verso Dorgali." },
-        { title: "9 febbraio – Carnevale Barbaricino", text: "Partenza in direzione Mamoiada per assistere alla sfilata delle maschere tradizionali. Pranzo libero e poi nel pomeriggio, proseguimento verso Ottana per continuare l'esperienza dedicata alle maschere tradizionali. Tardo pomeriggio, rientro a Dorgali." },
+        { title: "9 febbraio, Carnevale Barbaricino", text: "Partenza in direzione Mamoiada per assistere alla sfilata delle maschere tradizionali. Pranzo libero e poi nel pomeriggio, proseguimento verso Ottana per continuare l'esperienza dedicata alle maschere tradizionali. Tardo pomeriggio, rientro a Dorgali." },
         { title: "10 febbraio", text: "Rientro verso Olbia per volo di rientro." },
       ],
       included: [
-        "7 notti in camera doppia (matrimoniale o 2 letti singoli) – colazione inclusa",
+        "7 notti in camera doppia (matrimoniale o 2 letti singoli), colazione inclusa",
         "Minibus con autista dedicato",
-        "Tour leader – guida dedicata",
+        "Tour leader, guida dedicata",
         "Biglietti di ingresso a tutte le esperienze",
         "2 pranzi tipici",
         "Esperienza formaggi",
@@ -311,7 +354,7 @@ export const PACKAGES: SamplePackage[] = [
         "Double room booking with breakfast included",
       ],
       days: [
-        { title: "3 February", text: "The group arrives at Olbia airport and is met by the guide. Transfer to the Hotel Tramas in Olbia. In the evening a welcome dinner is planned, where the itinerary of the following days will be explained in more detail." },
+        { title: "3 February", text: "The group arrives at Olbia airport and is met by the guide. Transfer to the hotel in Olbia centre. In the evening a welcome dinner is planned, where the itinerary of the following days will be explained in more detail." },
         { title: "4 February – Carnival of Tempio", text: "Departure from Olbia toward Tempio and a visit of the town in the morning. Then a typical lunch and the parade of floats of Giovedì Grasso. After the parade, return to Olbia." },
         { title: "5 February", text: "Departure toward Oristano. Arrival at the hotel and check-in. In the afternoon a visit to the archaeological site of Tharros with a guided visit; at the end of the visit, return to Oristano." },
         { title: "6 February", text: "Departure toward Cabras, visit to the archaeological site of Mont'e Prama and the Museo dei Giganti. Then a typical lunch at an ittiturismo. Early afternoon, return to Oristano and free time in town." },
@@ -354,19 +397,19 @@ export const PACKAGES: SamplePackage[] = [
           text: "Distanza: 49 km. Dislivello: 1350 m.\nSi parte da Orgosolo per un giro ad anello che porta sotto le pendici del Supramonte, un imponente altopiano carsico che si estende per circa 35 km, un tempo conosciuto per essere dimora di banditi e predoni, oggi meta di escursionisti e mountain biker. Si pedala tra piste forestali, mulattiere e innumerevoli single track, molto spesso all’interno di dense foreste di lecci. Lungo il percorso si incontrano anche alcuni antichi monumenti.\nPernottamento in un agriturismo a Orgosolo.",
         },
         {
-          title: "Orgosolo – Villanova Strisaili",
+          title: "Orgosolo, Villanova Strisaili",
           text: "Distanza: 53 km. Dislivello: 1390 m.\nSi lascia Orgosolo in direzione sud. Dopo un breve tratto di asfalto, si rientra in foresta tra sterrate e mulattiere, fino alla stazione forestale di Montes. Una breve pausa per rifornirsi d’acqua, poi si prosegue verso sud, passando sotto lo spettacolare tacco calcareo di Monte Fumai. Segue un lungo tratto di saliscendi tra valli selvagge e montagne che superano i 1000 m di altitudine, principalmente su piste sterrate, con alcune discese molto veloci. Con un po’ di fortuna si possono avvistare branchi di mufloni.\nPernottamento in un hotel a Villanova Strisaili.",
         },
         {
-          title: "Anello Villanova Strisaili – Perda Liana",
+          title: "Anello Villanova Strisaili, Perda Liana",
           text: "Distanza: 55 km. Dislivello: 1450 m.\nUn anello impegnativo e molto spettacolare, sia dal punto di vista ciclistico che paesaggistico. Lungo il percorso è possibile fare variazioni e adattamenti a seconda delle necessità del gruppo. Si passa sotto lo spettacolare monolito di Perda e Liana e si attraversa la verdissima foresta di Montarbu. Si percorrono 4 tra i single track più divertenti della Sardegna.\nPernottamento a Villanova Strisaili.",
         },
         {
-          title: "Villanova Strisaili – Baunei (via Monte Olinie, Sorberine)",
+          title: "Villanova Strisaili, Baunei (via Monte Olinie, Sorberine)",
           text: "Distanza: 56 km. Dislivello: 1100 m.\nSi lascia Villanova Strisaili alla volta della costa est. Dopo pochi chilometri di asfalto inizia la lunga salita sterrata che porta in cima a Monte Olinie (1370 m), da cui si gode una vista spettacolare su un ampio tratto di costa. Una breve pausa per le foto, poi il lunghissimo single track di Sorberine. Tra stretti tornanti e viste mozzafiato si arriva in fondovalle; stradine di campagna conducono poi alla cittadina di Baunei.\nPernottamento in un hotel o in una guest house a Baunei.",
         },
         {
-          title: "Anello Baunei – Cala Sisine",
+          title: "Anello Baunei, Cala Sisine",
           text: "Distanza: 58 km. Dislivello: 1400 m.\nL’ultima giornata è un altro anello, tanto impegnativo quanto spettacolare.\nPartendo da Baunei si percorre su asfalto la strada statale SS 125 per una dozzina di chilometri, poi si imbocca la pista sterrata che attraversa l’ampio altopiano di Genna Salbene. Seguono circa 20 chilometri su e giù su pista forestale, a tratti pietrosa, in direzione della costa, con alcuni panorami mozzafiato. Giunti sul bordo dell’altopiano, un lungo e spettacolare single track, con tratti veloci e qualche passaggio impegnativo, porta direttamente sulla spiaggia di Cala Sisine. Dopo una pausa, restano gli ultimi 20 chilometri, principalmente in salita, per rientrare in hotel e una cena tipica.",
         },
       ],
@@ -382,7 +425,7 @@ export const PACKAGES: SamplePackage[] = [
           text: "Distance: 49 km. Elevation gain: 1350 m.\nWe start from Orgosolo for a loop that takes us under the slopes of the Supramonte, an imposing karst plateau that extends for about 35 km, once known as the home of bandits and kidnappers, today a destination for hikers and mountain bikers. We ride among forest tracks, mule tracks and countless single tracks, very often within dense holm oak forests. Along the route there is the chance to admire some ancient historical monuments.\nOvernight in an agriturismo in Orgosolo.",
         },
         {
-          title: "Orgosolo – Villanova Strisaili",
+          title: "Orgosolo, Villanova Strisaili",
           text: "Distance: 53 km. Elevation gain: 1390 m.\nWe leave Orgosolo heading south. After a short stretch of asphalt, we are back in the forest among dirt roads and mule tracks, until we reach the ranger station of Montes. A short break to refill our water bottles, then we continue south, passing under the spectacular limestone heel of Monte Fumai. A long stretch of ups and downs follows, between wild valleys and mountains that exceed 1000 m above sea level, mainly on gravel roads, with a few very fast descents. With a bit of luck, we might spot some mouflon.\nOvernight in a hotel in Villanova Strisaili.",
         },
         {
@@ -390,7 +433,7 @@ export const PACKAGES: SamplePackage[] = [
           text: "Distance: 55 km. Elevation gain: 1450 m.\nA challenging loop, and a spectacular one, both for the riding and for the landscape. Along the way there is the opportunity to make variations and adaptations as needed by the group. We pass under the spectacular monolith of Perda e Liana and cross the green forest of Montarbu. We ride 4 of the most enjoyable single tracks in Sardinia.\nOvernight in Villanova Strisaili.",
         },
         {
-          title: "Villanova Strisaili – Baunei (via Monte Olinie, Sorberine)",
+          title: "Villanova Strisaili, Baunei (via Monte Olinie, Sorberine)",
           text: "Distance: 56 km. Elevation gain: 1100 m.\nWe leave Villanova Strisaili heading to the east coast. After a few kilometres of asphalt, we start the long climb on a forest track that takes us to the top of Monte Olinie (1370 m), which offers spectacular views of a wide stretch of coast. A short break for photographs, then the long single track of Sorberine. Through narrow switchbacks and breathtaking views we reach the bottom of the valley, and country roads take us to our next destination, the town of Baunei.\nOvernight in a hotel or guest house in Baunei.",
         },
         {
@@ -511,7 +554,20 @@ export const PACKAGES: SamplePackage[] = [
     days: 7,
     nights: 6,
     priceFrom: null,
-    images: [],
+    images: [
+      "/images/packages/hike-and-history/cammini-04.webp",
+      "/images/packages/hike-and-history/cammini-02.webp",
+      "/images/packages/hike-and-history/cammini-12.webp",
+      "/images/packages/hike-and-history/cammini-07.webp",
+      "/images/packages/hike-and-history/cammini-09.webp",
+      "/images/packages/hike-and-history/cammini-06.webp",
+      "/images/packages/hike-and-history/cammini-01.webp",
+      "/images/packages/hike-and-history/cammini-03.webp",
+      "/images/packages/hike-and-history/cammini-05.webp",
+      "/images/packages/hike-and-history/cammini-08.webp",
+      "/images/packages/hike-and-history/cammini-10.webp",
+      "/images/packages/hike-and-history/cammini-11.webp",
+    ],
     dates: [],
     it: {
       title: "Cammini e storia",
@@ -522,15 +578,15 @@ export const PACKAGES: SamplePackage[] = [
           text: "Arrivo a Olbia (aeroporto consigliato) e trasferimento a Bitti.\nPernottamento in un hotel a Bitti.",
         },
         {
-          title: "Trekking: Bitti – Su Romanzesu",
+          title: "Trekking: Bitti, Su Romanzesu",
           text: "Distanza: 12 km. Dislivello: 90 m.\nTrasferimento di rientro in hotel.\nSi parte a piedi direttamente dalla struttura. Camminando tra foreste di querce e campagne si raggiunge il sito nuragico di Su Romanzesu, una testimonianza ben conservata della civiltà nuragica, che risale all’età del Bronzo (1500 a.C.). Vale decisamente la pena fare una visita guidata del sito. Un pranzo al sacco viene organizzato sul posto, poi il bus riporta in hotel.\nPernottamento a Bitti.",
         },
         {
-          title: "Trekking: Bitti – Su Tempiesu",
+          title: "Trekking: Bitti, Su Tempiesu",
           text: "Distanza: 14 km. Dislivello: 245 m.\nTrasferimento a Lollove.\nDi nuovo si parte a piedi dalla struttura, verso un altro monumento spettacolare dell’età nuragica: la fonte sacra di Su Tempiesu. Il percorso è un po’ più impegnativo rispetto al giorno precedente. Una volta arrivati, pranzo al sacco e visita del monumento e del piccolo museo accanto. Il bus porta poi alla sistemazione successiva, nel paese di Lollove. Frazione di Nuoro, Lollove è un piccolo gruppo di case che, con soli 13 abitanti, dà davvero l’impressione che il tempo si sia fermato.\nPernottamento in un agriturismo a Lollove.",
         },
         {
-          title: "Trekking: Lollove – cascata Bau Sa Mela – Lollove",
+          title: "Trekking: Lollove, cascata Bau Sa Mela, Lollove",
           text: "Distanza: 9,5 km. Dislivello: 580 m.\nPernottamento e corso di cucina a Lollove.\nLa giornata è dedicata interamente alla natura. Si cammina su un sentiero aspro, tra querce, olivi e imponenti rocce granitiche che rendono il paesaggio duro e selvaggio. La meta è la spettacolare e remota cascata del Rio Sa Mela. Dopo qualche foto e, se si vuole, un tuffo nelle acque fresche del piccolo fiume, si rientra sullo stesso sentiero all’agriturismo, dove aspetta un corso di cucina seguito da una cena tradizionale.",
         },
         {
@@ -595,10 +651,19 @@ export const PACKAGES: SamplePackage[] = [
     nights: 8,
     priceFrom: null,
     images: [
-      "/images/stock/experiences/alghero.webp",
-      "/images/stock/experiences/bosa.webp",
-      "/images/stock/experiences/porto-flavia.webp",
-      "/images/stock/packages/sardinia-hiking.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/alghero-bike-day.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/porto-conte-bay.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/alghero-to-bosa.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4455.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4570.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn4739.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/portixeddu-panorama.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5037.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5044.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5150.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/dscn5144.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/costa-del-sud.webp",
+      "/images/packages/coastal-explorer-west-coast-cycling/bike-day-chia.webp",
     ],
     dates: [],
     it: {
@@ -611,15 +676,15 @@ export const PACKAGES: SamplePackage[] = [
         "Strade costiere asfaltate, adatte a e-bike ibride e trekking",
       ],
       days: [
-        { title: "Giorno 1 – Arrivo a Cagliari e trasferimento ad Alghero", text: "Incontro con le guide all’aeroporto di Cagliari Elmas e trasferimento privato ad Alghero. Check-in in un hotel sul mare, regolazione della bicicletta, briefing di sicurezza e passeggiata al tramonto sui bastioni catalani. Degustazione in cantina facoltativa nel tardo pomeriggio, secondo l’orario del volo.\nPernottamento in hotel 4 stelle ad Alghero." },
-        { title: "Giorno 2 – Alghero–Bosa", text: "Distanza: 42 km. Dislivello: 660 m.\nSi pedala sulla SP105, tra falesie vulcaniche e mare, con vista su Capo Caccia, poi si scende nella valle del Temo fino a Bosa. Picnic leggero verso il km 24 a Torre Argentina e Capo Marrargiu, con formaggi sardi, pane carasau e frutta. All’arrivo, pausa sulla spiaggia di Bosa Marina. Degustazione facoltativa di Malvasia di Bosa.\nPernottamento in hotel 3 stelle a Bosa." },
-        { title: "Giorno 3 – Bosa–Putzu Idu", text: "Distanza: 59 km. Dislivello: 580 m.\nSalita dolce nell’entroterra tra gli ulivi della Planargia verso Cuglieri, poi ritorno al mare passando l’arco di calcare di S’Archittu fino alla riva di Putzu Idu. Pausa caffè a Cuglieri e pranzo sul mare a S’Archittu.\nPernottamento in hotel 3 stelle direttamente sulla spiaggia di Putzu Idu, di fronte all’isola di Mal di Ventre." },
-        { title: "Giorno 4 – Putzu Idu–Torre dei Corsari", text: "Distanza: 63 km. Dislivello: 136 m.\nLa tappa più pianeggiante passa le lagune dei fenicotteri, le rovine fenicie di Tharros, le spiagge di quarzo di Is Arutas e la piana di Oristano, fino alle dune della Costa Verde. Caffè a Torre Grande e pranzo di pesce a Marceddì.\nPernottamento in hotel 3 stelle a Torre dei Corsari." },
-        { title: "Giorno 5 – Torre dei Corsari–Fluminimaggiore", text: "Distanza: 45 km. Dislivello: 780 m.\nSi entra nella Costa Verde accanto alle dune di Piscinas, con tempo per la spiaggia. Nel pomeriggio una sterrata di circa 5 km attraversa la valle mineraria di Ingurtosu, poi la strada torna asfaltata fino a un agriturismo di montagna. Pranzo leggero e bagno a Piscinas.\nPernottamento in agriturismo, con cena sarda disponibile in loco." },
-        { title: "Giorno 6 – Fluminimaggiore–Carloforte", text: "Distanza: 50 km. Dislivello: 690 m.\nDiscesa verso Buggerru e strada a picco sul mare, davanti al Pan di Zucchero e alle miniere di Nebida. Traghetto da Portovesme all’isola di San Pietro. Arrivo a Carloforte, tra case sul porto, vicoli e la tradizione del tonno.\nPernottamento in hotel 4 stelle a Carloforte." },
-        { title: "Giorno 7 – Carloforte–Porto Pino", text: "Distanza: 52 km. Dislivello: 360 m.\nTraghetto del mattino da Carloforte a Calasetta, sull’isola di Sant’Antioco. Si segue la costa nord, si attraversa l’istmo e le saline dei fenicotteri, poi la campagna del Sulcis e i vigneti di Carignano fino alle dune e alla pineta di Porto Pino. Degustazione facoltativa di Carignano. Pranzo a Tratalias.\nPernottamento in suite e ville a Porto Pino." },
-        { title: "Giorno 8 – Porto Pino–Chia", text: "Distanza: 40 km. Dislivello: 550 m.\nUltima tappa sulla SP71 della Costa del Sud, tra torri spagnole, cale turchesi e promontori di granito, fino a Tuerredda e Chia. Pranzo in spiaggia a Tuerredda e brindisi all’arrivo a Chia.\nPernottamento in hotel 4 stelle a Chia, vicino alla spiaggia di Su Giudeu." },
-        { title: "Giorno 9 – Trasferimento a Cagliari e partenza", text: "Colazione in hotel, carico delle biciclette e trasferimento privato in van all’aeroporto di Cagliari Elmas, circa 50 minuti, per il volo di ritorno." },
+        { title: "Giorno 1, Arrivo a Cagliari e trasferimento ad Alghero", text: "Incontro con le guide all’aeroporto di Cagliari Elmas e trasferimento privato ad Alghero. Check-in in un hotel sul mare, regolazione della bicicletta, briefing di sicurezza e passeggiata al tramonto sui bastioni catalani. Degustazione in cantina facoltativa nel tardo pomeriggio, secondo l’orario del volo.\nPernottamento in hotel 4 stelle ad Alghero." },
+        { title: "Giorno 2, Alghero–Bosa", text: "Distanza: 42 km. Dislivello: 660 m.\nSi pedala sulla SP105, tra falesie vulcaniche e mare, con vista su Capo Caccia, poi si scende nella valle del Temo fino a Bosa. Picnic leggero verso il km 24 a Torre Argentina e Capo Marrargiu, con formaggi sardi, pane carasau e frutta. All’arrivo, pausa sulla spiaggia di Bosa Marina. Degustazione facoltativa di Malvasia di Bosa.\nPernottamento in hotel 3 stelle a Bosa." },
+        { title: "Giorno 3, Bosa–Putzu Idu", text: "Distanza: 59 km. Dislivello: 580 m.\nSalita dolce nell’entroterra tra gli ulivi della Planargia verso Cuglieri, poi ritorno al mare passando l’arco di calcare di S’Archittu fino alla riva di Putzu Idu. Pausa caffè a Cuglieri e pranzo sul mare a S’Archittu.\nPernottamento in hotel 3 stelle direttamente sulla spiaggia di Putzu Idu, di fronte all’isola di Mal di Ventre." },
+        { title: "Giorno 4, Putzu Idu–Torre dei Corsari", text: "Distanza: 63 km. Dislivello: 136 m.\nLa tappa più pianeggiante passa le lagune dei fenicotteri, le rovine fenicie di Tharros, le spiagge di quarzo di Is Arutas e la piana di Oristano, fino alle dune della Costa Verde. Caffè a Torre Grande e pranzo di pesce a Marceddì.\nPernottamento in hotel 3 stelle a Torre dei Corsari." },
+        { title: "Giorno 5, Torre dei Corsari–Fluminimaggiore", text: "Distanza: 45 km. Dislivello: 780 m.\nSi entra nella Costa Verde accanto alle dune di Piscinas, con tempo per la spiaggia. Nel pomeriggio una sterrata di circa 5 km attraversa la valle mineraria di Ingurtosu, poi la strada torna asfaltata fino a un agriturismo di montagna. Pranzo leggero e bagno a Piscinas.\nPernottamento in agriturismo, con cena sarda disponibile in loco." },
+        { title: "Giorno 6, Fluminimaggiore–Carloforte", text: "Distanza: 50 km. Dislivello: 690 m.\nDiscesa verso Buggerru e strada a picco sul mare, davanti al Pan di Zucchero e alle miniere di Nebida. Traghetto da Portovesme all’isola di San Pietro. Arrivo a Carloforte, tra case sul porto, vicoli e la tradizione del tonno.\nPernottamento in hotel 4 stelle a Carloforte." },
+        { title: "Giorno 7, Carloforte–Porto Pino", text: "Distanza: 52 km. Dislivello: 360 m.\nTraghetto del mattino da Carloforte a Calasetta, sull’isola di Sant’Antioco. Si segue la costa nord, si attraversa l’istmo e le saline dei fenicotteri, poi la campagna del Sulcis e i vigneti di Carignano fino alle dune e alla pineta di Porto Pino. Degustazione facoltativa di Carignano. Pranzo a Tratalias.\nPernottamento in suite e ville a Porto Pino." },
+        { title: "Giorno 8, Porto Pino–Chia", text: "Distanza: 40 km. Dislivello: 550 m.\nUltima tappa sulla SP71 della Costa del Sud, tra torri spagnole, cale turchesi e promontori di granito, fino a Tuerredda e Chia. Pranzo in spiaggia a Tuerredda e brindisi all’arrivo a Chia.\nPernottamento in hotel 4 stelle a Chia, vicino alla spiaggia di Su Giudeu." },
+        { title: "Giorno 9, Trasferimento a Cagliari e partenza", text: "Colazione in hotel, carico delle biciclette e trasferimento privato in van all’aeroporto di Cagliari Elmas, circa 50 minuti, per il volo di ritorno." },
       ],
       included: [
         "Due guide ciclistiche certificate, con primo soccorso outdoor, per 9 giorni",
@@ -668,83 +733,7 @@ export const PACKAGES: SamplePackage[] = [
       ],
     },
   },
-  {
-    example: false,
-    slug: "living-better-blue-zone",
-    theme: "natura",
-    zone: "interno",
-    days: 8,
-    nights: 7,
-    priceFrom: null,
-    images: [
-      "/images/stock/experiences/barbagia.webp",
-      "/images/stock/experiences/trekking.webp",
-      "/images/stock/experiences/shepherd.webp",
-      "/images/stock/experiences/cooking.webp",
-      "/images/stock/experiences/cheese.webp",
-    ],
-    dates: [],
-    it: {
-      title: "Vivere meglio: 8 giorni nel cuore della Blue Zone",
-      intro: "Otto giorni tra Ogliastra e Barbagia, con base prima a Villagrande Strisaili e poi ad Aritzo. Camminate facili, incontri con pastori e anziani, pane, culurgiones e un ricercatore sulla longevità, insieme a una guida escursionistica e ambientale locale. Arrivo e partenza dall’aeroporto di Cagliari Elmas, con minibus privato.",
-      notes: [
-        "8 giorni / 7 notti",
-        "Trasferimenti privati in minibus da e per Cagliari Elmas",
-        "Guida locale e ricercatore sulla longevità",
-      ],
-      days: [
-        { title: "Giorno 1 – Arrivo e boschi di Villagrande", text: "Accoglienza all’aeroporto di Cagliari Elmas e trasferimento privato in Alta Ogliastra, circa 2 ore. Check-in in un hotel 4 stelle con spa, immerso nella foresta di Santa Barbara a Villagrande Strisaili. In serata aperitivo di benvenuto e briefing del ricercatore sui quattro pilastri della Blue Zone, poi cena tradizionale in hotel." },
-        { title: "Giorno 2 – Sentieri di Santa Barbara e civiltà nuragica", text: "Camminata facile ad anello nei boschi intorno all’hotel, sui sentieri pianeggianti del parco di Santa Barbara, circa 5–6 km e 120 m di dislivello. Nel pomeriggio trasferimento breve, circa 20 minuti, per la visita guidata al complesso nuragico di S’Arcu ’e Is Forros. Cena in hotel e conversazione con il ricercatore." },
-        { title: "Giorno 3 – Contadini, pastori e culurgiones", text: "Al mattino trasferimento in campagna per incontrare piccoli agricoltori e pastori, visitare un orto e un allevamento, e vedere come si fanno i formaggi di pecora. Nel pomeriggio cooking class in hotel per preparare i culurgiones ogliastrini con gli ingredienti raccolti al mattino." },
-        { title: "Giorno 4 – Pane pistoccu, assaggi e ritmo lento", text: "Laboratorio di panificazione nei forni antichi dell’hotel, per impastare e cuocere il pane pistoccu, con il ricercatore sul ruolo della fermentazione. Pomeriggio libero nel bosco o in spa. Nel tardo pomeriggio degustazione di prosciutto di Villagrande, formaggi, miele e Cannonau, con un intervento su convivialità e riposo." },
-        { title: "Giorno 5 – Bosco Seleni e arrivo in Barbagia", text: "Check-out e trasferimento a Lanusei, circa 25 minuti. Camminata facile di circa 2 km sull’Anello Andala Segura nel parco archeologico di Bosco Seleni, tra lecci, tombe dei giganti e nuraghi, con vista sulla costa ogliastrina. Poi trasferimento panoramico ad Aritzo, circa 1 ora e 30 minuti, e check-in in un hotel 4 stelle di montagna con centro benessere. Cena barbaricina in hotel." },
-        { title: "Giorno 6 – Su Texile e le voci degli anziani di Aritzo", text: "Trasferimento breve al sentiero del monumento naturale di Su Texile: circa 1,5 km a tratta e 100 m di dislivello, tra castagni e noccioli, fino alla base della roccia calcarea. Nel pomeriggio passeggiata nel centro di Aritzo, museo etnografico e neviere, poi un dialogo con gli anziani del paese, moderato dal ricercatore e dalla guida." },
-        { title: "Giorno 7 – Seulo, vita pastorale e laboratorio finale", text: "Trasferimento a Seulo, circa 35 minuti. Camminata facile lungo un tratto pianeggiante dell’alto Flumendosa, tra sorgenti e flora di fiume, su sentieri comodi. Pranzo conviviale in un ovile o agriturismo della campagna di Seulo, con dimostrazione casearia. Rientro ad Aritzo per il laboratorio finale con il ricercatore, un piano personale da portare a casa, e cena di saluto." },
-        { title: "Giorno 8 – Colazione lenta e partenza", text: "Colazione in hotel e trasferimento privato in minibus all’aeroporto di Cagliari Elmas, circa 1 ora e 45 minuti." },
-      ],
-      included: [
-        "7 notti: 4 in un hotel 4 stelle con spa nella foresta di Villagrande Strisaili, 3 in un hotel 4 stelle di montagna con centro benessere ad Aritzo",
-        "Minibus privato per tutta la durata del viaggio",
-        "Guida escursionistica e ambientale locale, con un ricercatore sulla longevità",
-        "Le camminate, le visite e i laboratori indicati nel programma",
-      ],
-      excluded: [
-        "Voli",
-        "Pasti non indicati nel programma",
-        "Attività extra su richiesta",
-      ],
-    },
-    en: {
-      title: "Living Better: 8 days in the Sardinian Blue Zone",
-      intro: "Eight days between Ogliastra and Barbagia, based first in Villagrande Strisaili and then in Aritzo. Easy walks, meetings with shepherds and village elders, bread, culurgiones, and a longevity researcher, alongside a local hiking and environmental guide. Arrival and departure at Cagliari Elmas Airport, with a private minibus.",
-      notes: [
-        "8 days / 7 nights",
-        "Private minibus transfers to and from Cagliari Elmas",
-        "Local guide and longevity researcher",
-      ],
-      days: [
-        { title: "Day 1 – Arrival and the forests of Villagrande", text: "Meet the group at Cagliari Elmas Airport and transfer privately to Alta Ogliastra, about 2 hours. Check in at a 4-star forest hotel with a spa, in the Santa Barbara forest of Villagrande Strisaili. In the evening, a welcome aperitif and a briefing by the researcher on the four pillars of the Blue Zone, then a traditional dinner at the hotel." },
-        { title: "Day 2 – Santa Barbara trails and Nuragic civilisation", text: "An easy loop walk in the woods around the hotel, on the flat forest tracks of Santa Barbara park, about 5–6 km and 120 m of climbing. In the afternoon, a short transfer of about 20 minutes for a guided visit to the Nuragic complex of S’Arcu ’e Is Forros. Dinner at the hotel and a conversation with the researcher." },
-        { title: "Day 3 – Farmers, shepherds, and culurgiones", text: "In the morning, a short transfer into the countryside to meet small farmers and shepherds, visit a vegetable garden and a pastoral farm, and see how sheep’s cheese is made. In the afternoon, a cooking class at the hotel to make Ogliastra culurgiones with the morning’s ingredients." },
-        { title: "Day 4 – Pistoccu bread, tastings, and a slow pace", text: "A bread workshop in the hotel’s old ovens, kneading and baking pane pistoccu, with the researcher on fermentation. Free time in the forest or the spa. In the late afternoon, a tasting of Villagrande ham, cheeses, honey, and Cannonau, with a talk on conviviality and rest." },
-        { title: "Day 5 – Bosco Seleni and arrival in Barbagia", text: "Check out and transfer to Lanusei, about 25 minutes. An easy walk of about 2 km on the Andala Segura loop in Bosco Seleni archaeological park, among holm oaks, Giants’ Tombs, and nuraghi, with views of the Ogliastra coast. Then a scenic transfer to Aritzo, about 1 hour 30 minutes, and check-in at a 4-star mountain hotel with a wellness centre. Traditional Barbagia dinner at the hotel." },
-        { title: "Day 6 – Su Texile and the elders of Aritzo", text: "A short transfer to the Su Texile natural monument: about 1.5 km each way and 100 m of climbing, through chestnut and hazel woods to the limestone rock. In the afternoon, a walk in Aritzo, the ethnographic museum and the old snow houses, then a conversation with village elders, moderated by the researcher and the guide." },
-        { title: "Day 7 – Seulo, pastoral life, and the closing workshop", text: "Transfer to Seulo, about 35 minutes. An easy walk on a flat stretch of the upper Flumendosa, among springs and river plants, on comfortable paths. A shared lunch at a shepherd’s farm in the Seulo countryside, with a cheesemaking demonstration. Return to Aritzo for the final workshop with the researcher, a personal plan to take home, and a farewell dinner." },
-        { title: "Day 8 – Slow breakfast and departure", text: "Breakfast at the hotel and a private minibus transfer to Cagliari Elmas Airport, about 1 hour 45 minutes." },
-      ],
-      included: [
-        "7 nights: 4 in a 4-star forest hotel with spa in Villagrande Strisaili, 3 in a 4-star mountain hotel with wellness centre in Aritzo",
-        "Private minibus throughout the trip",
-        "A local hiking and environmental guide, with a longevity researcher",
-        "The walks, visits, and workshops named in the programme",
-      ],
-      excluded: [
-        "Flights",
-        "Meals not named in the programme",
-        "Extra activities on request",
-      ],
-    },
-  },
+  LONGEVITY_PACKAGE,
 ];
 
 /** Crop shared by the home hero and the package opening, so the photo does not jump. */
@@ -754,6 +743,8 @@ export const HERO_FOCUS: Record<string, string> = {
   "esempio-tavola-gallura": "center 72%",
   "esempio-nuraghi": "center 30%",
   "pacchetto-carnevale": "center 30%",
+  "hike-and-history": "68% 52%",
+  "coastal-explorer-west-coast-cycling": "38% 82%",
 };
 
 /** Crop for the Carnival Package photos Valentina supplied. */

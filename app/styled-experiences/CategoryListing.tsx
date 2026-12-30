@@ -8,6 +8,7 @@ import { Catalogue } from "./Catalogue";
 import { KIND_LABEL, KindIcon, TREK_KINDS, type TrekKind, kindsFor } from "./kinds";
 import { MobileOpening, OpeningStatusBar, openingMatches } from "../MobileOpening";
 import { OpeningIcon } from "../openingIcons";
+import { HeroSearchMobile, guestSummary } from "../HeroSearchMobile";
 import "./styled.css";
 
 const MONTHS = [
@@ -86,7 +87,7 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
   return (
     <>
       <section className="sx-hero sx-hero-open" aria-label={label}>
-        <h1 className="sr-only">{label}</h1>
+        <p className="sr-only">{label}</p>
         <MobileOpening
           photo={photo}
           photoAlt=""
@@ -138,15 +139,6 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
               </span>
             </label>
             <label className="boat-book-field">
-              <PinIcon />
-              <span>
-                <small>{it ? "Esperienza" : "Experience"}</small>
-                <select className="boat-book-value" value={label} aria-label={it ? "Esperienza" : "Experience"} onChange={() => {}}>
-                  <option value={label}>{label}</option>
-                </select>
-              </span>
-            </label>
-            <label className="boat-book-field">
               <CalendarIcon />
               <span>
                 <small>{it ? "Date" : "Dates"}</small>
@@ -171,7 +163,7 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           </form>
         </MobileOpening>
         <div className="sx-hero-media">
-          <img src={photo} alt="Sardinia travel photo" decoding="async" fetchPriority="high" />
+          <img src={photo} alt={label} decoding="async" fetchPriority="high" />
           <StockMark src={photo} corner="right" />
           <div className="sx-hero-shade" />
         </div>
@@ -218,6 +210,23 @@ export function CategoryListing({ title, photo, cards }: { title: { en: string; 
           </label>
           <button className="boat-book-search" type="submit">{it ? "Cerca" : "Search"}</button>
         </form>
+        <div className="sx-desk-search">
+          <HeroSearchMobile
+            desktopBar
+            it={it}
+            summary={[
+              place === "all" ? (it ? "Tutte le località" : "All locations") : place,
+              month ? (MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Qualsiasi data" : "Any dates"),
+              guestSummary(guests, it),
+            ].join(" · ")}
+            onSearch={scrollToList}
+            fields={[
+              { id: "location", label: it ? "Località" : "Location", valueLabel: place === "all" ? (it ? "Tutte le località" : "All locations") : place, icon: "pin", value: place, onChange: setPlace, options: [{ value: "all", label: it ? "Tutte le località" : "All locations" }, ...places.map((name) => ({ value: name, label: name }))] },
+              { id: "dates", label: it ? "Date" : "Dates", valueLabel: month ? (MONTHS.find((item) => item.id === month)?.[it ? "it" : "en"] || month) : (it ? "Scegli date" : "Select dates"), icon: "calendar", value: month, onChange: setMonth, options: [{ value: "", label: it ? "Scegli date" : "Select dates" }, ...MONTHS.map((item) => ({ value: item.id, label: it ? item.it : item.en }))] },
+              { id: "guests", label: it ? "Ospiti" : "Guests", valueLabel: guestSummary(guests, it), icon: "people", stepper: { value: guests === "12+" ? 12 : Number(guests), min: 1, max: 12, display: guestSummary(guests, it), onChange: (value) => setGuests(value >= 12 ? "12+" : String(value)) } },
+            ]}
+          />
+        </div>
       </section>
       <OpeningStatusBar it={it} count={shown.length} active={Boolean(query.trim()) || place !== "all" || kind !== "all"} onReset={() => { setQuery(""); setPlace("all"); setKind("all"); }} />
       <div id="category-list">

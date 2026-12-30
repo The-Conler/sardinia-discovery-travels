@@ -238,6 +238,7 @@
   .ct-bar.py-bar .button-02:hover .inner,
   .ct-bar.py-bar .button-02:disabled:hover .inner {
     width: 100% !important;
+    margin-right: 0 !important;
     min-width: 0 !important;
     height: 48px !important;
     border-radius: 999px !important;
@@ -999,6 +1000,7 @@
   .ct-bar.py-bar .button-02 .inner,
   .ct-bar.py-bar .button-02:hover .inner,
   .ct-bar.py-bar .button-02:disabled:hover .inner {
+    margin-right: 0 !important;
     height: 44px !important;
     font-size: 14px !important;
     font-weight: 500 !important;

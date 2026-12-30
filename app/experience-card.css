@@ -76,6 +76,14 @@
 .xp-card .dest-card-photo img[src*="tharros.webp"] {
   object-position: center;
 }
+.xp-card-photo img[src*="cammini-04.webp"],
+.xp-card .dest-card-photo img[src*="cammini-04.webp"] {
+  object-position: 68% 52%;
+}
+.xp-card-photo img[src*="alghero-bike-day.webp"],
+.xp-card .dest-card-photo img[src*="alghero-bike-day.webp"] {
+  object-position: 38% 90%;
+}
 .xp-card-photo img[src*="olbia-airport.webp"],
 .xp-card .dest-card-photo img[src*="olbia-airport.webp"] {
   object-position: center;
@@ -356,6 +364,8 @@
   position: relative;
   z-index: 4;
   display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
   gap: 10px;
   margin-top: 16px;
   pointer-events: auto;
@@ -368,7 +378,10 @@
 .xp-card .or-bcard-go {
   position: relative;
   display: inline-flex;
-  flex: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
   align-items: center;
   height: 48px;
   margin: 0;
@@ -401,13 +414,16 @@
   position: relative;
   z-index: 1;
   width: 100%;
+  min-width: 0;
   padding-inline: 16px;
 }
 
 .xp-card-explore .circle {
   position: absolute;
+  top: 6px;
   right: 0;
-  width: 48px;
+  width: 36px;
+  height: 36px;
   scale: 0;
   transform-origin: left center;
   overflow: hidden;
@@ -427,7 +443,8 @@
 @media (hover: hover) and (pointer: fine) {
   .xp-card-explore:hover .inner,
   .xp-card-explore:focus-visible .inner {
-    width: calc(100% - 52px);
+    width: calc(100% - 40px);
+    padding-inline: 12px;
   }
   .xp-card-explore:hover .circle,
   .xp-card-explore:focus-visible .circle {

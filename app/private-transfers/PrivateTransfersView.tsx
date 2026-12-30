@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import type { MouseEvent } from "react";
 import { useSiteLang } from "../siteLang";
 import { TRANSFER_COPY } from "./copy";
@@ -29,29 +31,29 @@ export function PrivateTransfersView() {
   return (
     <main className="pt-page">
       <section className="pt-hero" aria-label={t.pill}>
-        <img className="pt-hero-photo" src="/transfers/opening.webp" alt="Opening" decoding="async" fetchPriority="high" />
+        <img className="pt-hero-photo" src="/transfers/opening.webp" alt={useSiteLang() === "it" ? "Trasferimento privato sulla costa sarda" : "Private transfer along the Sardinian coast"} decoding="async" fetchPriority="high" />
         <div className="pt-hero-inner">
-          <div className="pt-hero-pills">
-            <span className="pt-pill is-solid">{t.pill}</span>
-            <span className="pt-pill is-outline">{t.pillMeta}</span>
-          </div>
+          <span className="pt-pill is-solid">{t.pill}</span>
           <h1>
             {t.titleBefore} <em>{t.titleAccent}</em>
             {t.titleAfter}
           </h1>
           <p className="pt-hero-lead">{t.lead}</p>
-          <ul className="pt-facts">
-            {t.facts.map((fact, i) => (
-              <li key={fact.label}>
-                <span className="pt-fact-label"><FactIcon kind={i} />{fact.label}</span>
-                <strong>{fact.value}</strong>
-              </li>
-            ))}
-          </ul>
           <a className="pt-cream" href="#booking" onClick={scrollToBooking}>
-            {t.heroCta} <span aria-hidden="true">→</span>
+            {t.heroCta} <UiArrow />
           </a>
         </div>
+      </section>
+
+      <section className="pt-benefits" aria-label={t.pill}>
+        <ul className="pt-facts">
+          {t.facts.map((fact, i) => (
+            <li key={fact.label}>
+              <span className="pt-fact-label"><FactIcon kind={i} />{fact.label}</span>
+              <strong>{fact.value}</strong>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <TransferBooking />
@@ -59,17 +61,15 @@ export function PrivateTransfersView() {
       <TransferFaq />
 
       <section className="pt-custom" aria-labelledby="pt-custom-title">
-        <div className="pt-custom-card">
-          <div>
-            <h2 id="pt-custom-title">
-              {t.customTitleBefore} <em>{t.customTitleAccent}</em>
-              {t.customTitleAfter}
-            </h2>
+        <div className="pt-custom-banner">
+          <img src="/destinations/west-sardinia.webp" alt="" aria-hidden="true" />
+          <div className="pt-custom-copy">
+            <h2 id="pt-custom-title">{t.customTitle}</h2>
             <p>{t.customLead}</p>
+            <a className="pt-cream" href="/plan-your-trip">
+              {t.customCta} <UiArrow />
+            </a>
           </div>
-          <a className="pt-cream" href="/plan-your-trip">
-            {t.customCta} <span aria-hidden="true">→</span>
-          </a>
         </div>
       </section>
     </main>

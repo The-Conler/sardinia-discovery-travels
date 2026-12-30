@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow, UiArrowUpRight } from "../UiGlyph";
+
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { StockMark } from "../stock/StockLabel";
 import { useSiteLang } from "../siteLang";
@@ -168,6 +170,7 @@ export function TravelStories() {
   const trackRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [active, setActive] = useState(0);
   const api = useRef<{ step: (delta: number) => void } | null>(null);
 
   useEffect(() => {
@@ -250,7 +253,9 @@ export function TravelStories() {
     };
 
     const announce = (physical: number) => {
-      const story = stories[((physical % COUNT) + COUNT) % COUNT];
+      const index = ((physical % COUNT) + COUNT) % COUNT;
+      const story = stories[index];
+      setActive(index);
       setAnnouncement(it ? story.itTitle : story.title);
     };
 
@@ -559,7 +564,7 @@ export function TravelStories() {
             return (
               <div className="ab-story-slot" style={{ ["--stories-slot" as string]: physical }} aria-hidden={duplicate || undefined} key={`${copy}-${story.title}`}>
                 <article className="ab-story-card" data-copy={duplicate ? "true" : "false"} data-focused={physical === LEADING ? "true" : "false"}>
-                  <img className="ab-story-photo" src={story.img} alt="Sardinia travel photo" draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
+                  <img className="ab-story-photo" src={story.img} alt={title} draggable={false} loading="lazy" decoding="async" style={story.pos ? { objectPosition: story.pos } : undefined} />
                   <StockMark src={story.img} />
                   <div className="ab-story-shade" aria-hidden="true" />
                   <button type="button" className="ab-story-hit" tabIndex={-1} data-story-slot={physical} aria-label={title} />
@@ -575,7 +580,7 @@ export function TravelStories() {
                       <p>{it ? story.itText : story.text}</p>
                       <a className="ab-story-cta" href={story.href} tabIndex={duplicate || physical !== LEADING ? -1 : 0}>
                         {it ? story.itCta : story.cta}
-                        <span aria-hidden="true">↗</span>
+                        <UiArrowUpRight />
                       </a>
                     </div>
                   </div>
@@ -586,6 +591,9 @@ export function TravelStories() {
         </div>
       </section>
 
+      <div className="ab-stories-dots" aria-hidden="true">
+        {stories.map((story, index) => <span key={story.title} className={index === active ? "is-on" : ""} />)}
+      </div>
       <div className="ab-stories-nav ab-stories-nav--mobile">
         <button type="button" aria-label={it ? "Storia precedente" : "Previous story"} onClick={() => api.current?.step(-1)}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6" /></svg>
@@ -595,6 +603,25 @@ export function TravelStories() {
         </button>
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">{announcement}</p>
+      <div className="ab-plan-grid">
+        {stories.map((story) => {
+          const title = it ? story.itTitle : story.title;
+          return (
+            <a className="ab-plan-card" href={story.href} data-plan={story.title} key={story.title}>
+              <img src={story.img} alt={story.title} />
+              <StockMark src={story.img} />
+              <span className="ab-plan-shade" aria-hidden="true" />
+              <span className="ab-plan-copy">
+                <strong>{title}</strong>
+                <span>{it ? story.itText : story.text}</span>
+              </span>
+              <span className="ab-plan-go" aria-hidden="true">
+                <UiArrow />
+              </span>
+            </a>
+          );
+        })}
+      </div>
     </div>
   );
 }

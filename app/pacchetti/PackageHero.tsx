@@ -1,10 +1,13 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent as ReactMouseEvent, TouchEvent } from "react";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
-import { HERO_FOCUS, PACKAGES, packagePrice } from "./packages";
+import { HERO_FOCUS, PACKAGES, packageFare, packagePrice, packageStay } from "./packages";
+import { packagePhotoAlt, packagePhotoSrcSet } from "./packagePhoto";
 import type { SamplePackage } from "./packages";
 
 function realPhoto(pkg: SamplePackage) {
@@ -29,8 +32,9 @@ function heroFacts(pkg: SamplePackage, lang: "it" | "en") {
   const dates = pkg.dates.map((item) => item[lang]).filter(Boolean);
   const rows: { icon: FactIcon; text: string }[] = [];
   if (dates.length) rows.push({ icon: "calendar", text: dates.join(" · ") });
-  if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: PK[lang].nights(pkg.days, pkg.nights) });
-  if (pkg.priceFrom != null) rows.push({ icon: "euro", text: `${PK[lang].from} ${packagePrice(pkg.priceFrom)} ${PK[lang].per}` });
+  if (pkg.days > 0 || pkg.nights > 0) rows.push({ icon: "moon", text: pkg.stay ? packageStay(pkg, lang) : PK[lang].nights(pkg.days, pkg.nights) });
+  if (packageFare(pkg, lang)) rows.push({ icon: "euro", text: packageFare(pkg, lang)! });
+  else if (pkg.priceFrom != null) rows.push({ icon: "euro", text: pkg.slug === "pacchetto-carnevale" ? `${packagePrice(pkg.priceFrom)} ${PK[lang].per}` : `${PK[lang].from} ${packagePrice(pkg.priceFrom)} ${PK[lang].per}` });
   return rows;
 }
 
@@ -223,7 +227,7 @@ export function PackageHero({
           return (
             <div key={pkg.slug} className={`pk-slidehero-bg${on ? " is-on" : ""}${on && reveal ? " is-reveal" : ""}${leave ? " is-leaving" : ""}`}>
               <div className="pk-slidehero-photo">
-                <img src={src} alt="Sardinia travel photo" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                <img src={src} srcSet={packagePhotoSrcSet(src)} sizes={packagePhotoSrcSet(src) ? "100vw" : undefined} alt={packagePhotoAlt(src, lang) || "Package photograph"} style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
                 {on ? <StockMark src={src} corner="right" /> : null}
               </div>
             </div>
@@ -263,7 +267,7 @@ export function PackageHero({
           ) : null}
           <p className="pk-slidehero-note">{t.sampleLine}</p>
           <div className="pk-slidehero-actions">
-            <a className="pk-slidehero-btn is-fill" href={packageHref}>{t.viewTrip} <span aria-hidden="true">→</span></a>
+            <a className="pk-slidehero-btn is-fill" href={packageHref}>{t.viewTrip} <UiArrow /></a>
             <a className="pk-slidehero-btn is-line" href="#pk-packages" onClick={onExplore}>{t.allPackages}</a>
           </div>
         </div>
@@ -284,7 +288,7 @@ export function PackageHero({
                 onClick={() => go(i, true)}
               >
                 <span className="pk-slidehero-num" aria-hidden="true">{pad(i + 1)}</span>
-                <img src={realPhoto(pkg) ?? ""} alt="Sardinia travel photo" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
+                <img src={realPhoto(pkg) ?? ""} alt="Package photograph" style={{ objectPosition: HERO_FOCUS[pkg.slug] ?? "center" }} />
               </button>
             ))}
           </div>

@@ -1,10 +1,13 @@
 "use client";
 
+import { UiCheck, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { StockMark } from "../stock/StockLabel";
+import { openBasketDrawer, useBasket } from "../basket/store";
 import { detailCopy } from "./copy";
-import { splitItineraryStop } from "../itineraryTime";
+import { itineraryStopView } from "../itineraryTime";
 import type { DetailModel } from "./model";
 import "./experience-detail.css";
 import "./hero-fade.css";
@@ -62,6 +65,7 @@ export function HeroFadeDetailView({
 }) {
   const copy = detailCopy(model.it);
   const photos = model.photos.filter((photo) => photo.src);
+  const basket = useBasket();
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const [light, setLight] = useState<number | null>(null);
   const [more, setMore] = useState(false);
@@ -84,7 +88,7 @@ export function HeroFadeDetailView({
   const rows = [
     { key: "cancel", title: copy.flexCancel, text: model.cancelBoat ? copy.cancelShared : copy.cancelStandard },
     { key: "pay", title: copy.requestNow, text: copy.requestNowLead },
-    duration ? { key: "duration", title: model.it ? `Durata ${duration}` : `Duration ${duration}`, text: model.departure || model.returning || duration } : null,
+    duration && (model.departure || model.returning) && (model.departure || model.returning) !== duration ? { key: "duration", title: model.it ? `Durata ${duration}` : `Duration ${duration}`, text: model.departure || model.returning || duration } : null,
     languages || model.cancelBoat ? { key: "lang", title: model.cancelBoat ? "Skipper" : (model.it ? "Guida" : "Guide"), text: languages || (model.it ? "Accompagnati da un professionista locale" : "Hosted by a local professional") } : null,
     group ? { key: "group", title: model.it ? "Gruppo" : "Group size", text: group } : null,
   ].filter((row): row is { key: string; title: string; text: string } => !!row);
@@ -148,7 +152,7 @@ export function HeroFadeDetailView({
       <div className="hf-hero">
         {photos[0] ? (
           <button type="button" onClick={() => setLight(0)} style={{ display: "block", width: "100%", height: "100%", padding: 0, border: 0, background: "transparent", cursor: "pointer" }}>
-            <img src={photos[0].src} srcSet={photos[0].srcSet} alt={photos[0].alt} />
+            <img src={photos[0].src} srcSet={photos[0].srcSet} sizes={photos[0].srcSet ? "(max-width: 767px) 200vw, 100vw" : undefined} alt={photos[0].alt} />
             <StockMark src={photos[0].src} />
           </button>
         ) : null}
@@ -202,10 +206,19 @@ export function HeroFadeDetailView({
           ))}
         </div>
 
-        {model.highlights.length ? (
+        {model.highlights.filter((item) => {
+          const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+          if (!needle) return false;
+          const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+          return !hay.includes(needle);
+        }).length ? (
           <section className="hf-sec">
             <h2>{copy.highlights}</h2>
-            <ul className="hf-bullets">{model.highlights.map((item) => <li key={item}>{item}</li>)}</ul>
+            <ul className="hf-bullets">{model.highlights.filter((item) => {
+              const needle = item.replace(/\s+/g, " ").trim().toLowerCase();
+              const hay = [...model.overview, ...model.steps.map((step) => `${step.title} ${step.text || ""}`)].join(" ").replace(/\s+/g, " ").toLowerCase();
+              return needle && !hay.includes(needle);
+            }).map((item) => <li key={item}>{item}</li>)}</ul>
           </section>
         ) : null}
 
@@ -215,14 +228,14 @@ export function HeroFadeDetailView({
             {model.stepNote ? <p>{model.stepNote}</p> : null}
             <ol className="hf-time">
               {model.steps.map((step, index) => {
-                const stop = splitItineraryStop(step.title, index, model.it ? "it" : "en");
+                const stop = itineraryStopView(step, index, model.it ? "it" : "en");
                 return (
                   <li key={`${step.title}-${index}`}>
-                    <small>{step.time || stop.when}</small>
+                    {stop.mobile ? <small>{stop.mobile}</small> : null}
                     <span aria-hidden="true" />
                     <div>
                       <b>{stop.text}</b>
-                      {step.text ? <p>{step.text}</p> : null}
+                      {stop.detail ? <p>{stop.detail}</p> : null}
                     </div>
                   </li>
                 );
@@ -243,11 +256,17 @@ export function HeroFadeDetailView({
           <section className="hf-sec">
             <h2>{model.it ? "Galleria" : "Gallery"}</h2>
             <div className="hf-gallery">
-              {photos.slice(1).map((photo, index) => (
-                <button type="button" key={photo.src} onClick={() => setLight(index + 1)}>
-                  <img src={photo.src} srcSet={photo.srcSet} alt={photo.alt} />
-                </button>
-              ))}
+              {photos.slice(1, 5).map((photo, index) => {
+                const photoIndex = index + 1;
+                const extra = photos.length - 5;
+                const showMore = index === 3 && extra > 0;
+                return (
+                  <button type="button" key={photo.src} onClick={() => setLight(photoIndex)} aria-label={showMore ? (model.it ? `Apri la galleria, altre ${extra} foto` : `Open gallery, ${extra} more photos`) : photo.alt}>
+                    <img src={photo.src} srcSet={photo.srcSet} alt={photo.alt} />
+                    {showMore ? <span className="hf-gallery-more">+{extra}</span> : null}
+                  </button>
+                );
+              })}
             </div>
           </section>
         ) : null}
@@ -256,8 +275,8 @@ export function HeroFadeDetailView({
           <section className="hf-sec">
             <h2>{copy.includes}</h2>
             <ul className="hf-inc">
-              {model.included.map((item) => <li key={item}><span>✓</span>{item}</li>)}
-              {model.excluded.map((item) => <li key={item} className="is-out"><span>×</span>{item}</li>)}
+              {model.included.map((item) => <li key={item}><UiCheck />{item}</li>)}
+              {model.excluded.map((item) => <li key={item} className="is-out"><UiCross />{item}</li>)}
             </ul>
           </section>
         ) : null}
@@ -296,16 +315,15 @@ export function HeroFadeDetailView({
       {mounted ? createPortal(
         <div className={`hf-cta${ctaAway ? " is-away" : ""}`}>
           <div>
-            <b>{duration || copy.request}</b>
+            {duration ? <b>{duration}</b> : null}
             <small>{price}</small>
           </div>
           <div className="hf-cta-actions">
             <button type="button" className="hf-cta-go" onClick={scrollToBook}>{copy.request}</button>
-            {onBasket ? (
-              <button type="button" className="hf-cta-bag" aria-pressed={basketOn} aria-label={basketOn ? copy.basketOn : copy.basket} onClick={onBasket}>
-                <BagIcon />
-              </button>
-            ) : null}
+            <button type="button" className="hf-cta-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
+              <BagIcon />
+              {basket.length > 0 ? <i>{basket.length}</i> : null}
+            </button>
           </div>
         </div>,
         document.body,
@@ -314,13 +332,13 @@ export function HeroFadeDetailView({
       {light != null && photos[light] && typeof document !== "undefined" ? createPortal(
         <div className="hf-light" role="dialog" aria-modal="true" aria-label={copy.photos}>
           <button type="button" className="hf-light-back" aria-label={copy.close} onClick={() => setLight(null)} />
-          <button type="button" className="hf-light-x" aria-label={copy.close} onClick={() => setLight(null)}>×</button>
+          <button type="button" className="hf-light-x" aria-label={copy.close} onClick={() => setLight(null)}><UiCross /></button>
           {photos.length > 1 ? (
-            <button type="button" className="hf-light-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}>‹</button>
+            <button type="button" className="hf-light-side is-prev" aria-label={copy.prev} onClick={() => setLight((index) => index == null ? index : (index - 1 + photos.length) % photos.length)}><UiChevronLeft /></button>
           ) : null}
           <img src={photos[light].src} srcSet={photos[light].srcSet} alt={photos[light].alt} />
           {photos.length > 1 ? (
-            <button type="button" className="hf-light-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}>›</button>
+            <button type="button" className="hf-light-side is-next" aria-label={copy.next} onClick={() => setLight((index) => index == null ? index : (index + 1) % photos.length)}><UiChevronRight /></button>
           ) : null}
         </div>,
         document.body,

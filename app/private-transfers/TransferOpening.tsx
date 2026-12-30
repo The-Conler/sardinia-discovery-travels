@@ -1,5 +1,7 @@
 "use client";
 
+import { UiArrow } from "../UiGlyph";
+
 import { useState } from "react";
 import { AddressInput, type Place } from "./TransferBooking";
 
@@ -40,7 +42,7 @@ export function TransferOpening() {
           ))}
         </select>
       </label>
-      <button type="submit" className="pt-open-go">Continue <span aria-hidden="true">→</span></button>
+      <button type="submit" className="pt-open-go">Continue <UiArrow /></button>
     </form>
   );
 }

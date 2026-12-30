@@ -43,6 +43,7 @@
   z-index: 0;
   /* The footer is not site-zoomed, so one screen is 100svh. var(--svh) is doubled on desktop. */
   height: 100svh;
+  min-height: 100svh;
   overflow: hidden;
   color: var(--text-1);
   background: var(--surface-1);
@@ -87,12 +88,13 @@
   z-index: 2;
   height: clamp(140px, 22vh, 200px);
   pointer-events: none;
-  background: linear-gradient(180deg, #161412 0%, rgba(22, 20, 18, 0.82) 34%, rgba(19, 17, 16, 0.28) 68%, rgba(19, 17, 16, 0) 100%);
+  background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 28%, rgba(18, 19, 19, 0.28) 62%, rgba(18, 19, 19, 0) 100%);
 }
 [data-footer-2] .dim { z-index: 2; opacity: 0; }
 [data-footer-2] .callout {
   position: absolute;
   inset: 0;
+  min-height: 100%;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -196,7 +198,7 @@
 [data-footer-2] .scene.is-lit .cta.button-02 .inner,
 [data-footer-2] .scene.is-lit .cta.button-02 .circle { background: #fff; color: #0f0f0f; }
 @media (hover: hover) {
-  [data-footer-2] .cta.button-02:hover .inner { width: calc(100% - 52px); }
+  [data-footer-2] .cta.button-02:hover .inner { width: max-content; margin-right: 52px; padding-inline: 22px; }
   [data-footer-2] .cta.button-02:hover .circle { scale: 1; }
   [data-footer-2] .cta.button-02:hover .circle span { transform: translateX(0); }
 }
