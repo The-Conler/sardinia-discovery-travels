@@ -542,7 +542,6 @@
         { value: 'yes', label: t.blueYes }, { value: 'no', label: t.blueNo },
       ] });
       add({ id: 'areas', kind: 'multi', group: 3, key: 'areas', layout: 'pills', title: t.areasTitle, options: () => optsOf(data.AREAS.filter(x => x.id !== 'none'), 'pin') });
-      add({ id: 'places', kind: 'text', group: 3, field: 'places', optional: true, title: t.placesTitle, placeholder: t.placesPh });
       add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'photos', title: t.modeTitle, options: () => [
         { value: 'privata', label: labelOf(data.MODES, 'privata'), small: t.modePrivate, icon: 'person', photo: MODE_PHOTO.privata },
         { value: 'condivisa', label: labelOf(data.MODES, 'condivisa'), small: t.modeShared, icon: 'people', photo: MODE_PHOTO.condivisa },
@@ -583,7 +582,6 @@
       } });
       add({ id: 'country', kind: 'text', group: 4, field: 'country', title: t.countryTitle, placeholder: t.countryPh, autocomplete: 'country-name', validate: v => v.trim() ? null : t.need });
       add({ id: 'channel', kind: 'single', group: 4, key: 'channel', layout: 'pills', title: t.channelTitle, options: () => optsOf(data.CHANNELS) });
-      add({ id: 'language', kind: 'single', group: 4, key: 'language', layout: 'pills', title: t.languageTitle, options: () => optsOf(data.LANGS) });
       add({ id: 'privacy', kind: 'single', group: 4, key: 'privacyChoice', layout: 'pills', title: t.privacyTitle, options: () => [{ value: 'yes', label: t.privacyYes }] });
       add({ id: 'done', kind: 'done', group: 5, title: t.doneTitle });
       return S;
