@@ -69,9 +69,8 @@
       emailPh: 'you@example.com',
       messageTitle: 'What would you like to write?',
       messagePh: 'Your message...',
-      fileTitle: 'A PDF or a picture?',
       fileChoose: 'Choose a file',
-      fileNone: 'No file chosen',
+      fileRemove: 'Remove',
       whatsappTitle: 'Do you have WhatsApp?',
       ratherTitle: 'Or would you rather be contacted by phone call?',
       phoneCall: 'Phone call',
@@ -106,9 +105,8 @@
       emailPh: 'tu@esempio.com',
       messageTitle: 'Cosa vuoi scriverci?',
       messagePh: 'Il tuo messaggio...',
-      fileTitle: 'Un PDF o una foto?',
       fileChoose: 'Scegli un file',
-      fileNone: 'Nessun file selezionato',
+      fileRemove: 'Rimuovi',
       whatsappTitle: 'Hai WhatsApp?',
       ratherTitle: 'Oppure preferisci essere contattato con una telefonata?',
       phoneCall: 'Telefonata',
@@ -234,7 +232,6 @@
       add({ id: 'phone', kind: 'text', group: 0, field: 'phone', type: 'tel', optional: true, title: t.phoneTitle, placeholder: t.phonePh, autocomplete: 'tel' });
       add({ id: 'email', kind: 'text', group: 0, field: 'email', type: 'email', optional: true, title: t.emailTitle, placeholder: t.emailPh, autocomplete: 'email', validate: v => !v.trim() || hasEmail(v) ? null : t.needEmail });
       add({ id: 'message', kind: 'textarea', group: 0, field: 'message', optional: true, title: t.messageTitle, placeholder: t.messagePh });
-      add({ id: 'file', kind: 'file', group: 0, optional: true, title: t.fileTitle });
       add({ id: 'whatsapp', kind: 'single', group: 0, key: 'whatsapp', layout: 'pills', optional: true, title: t.whatsappTitle, options: () => [
         { value: 'yes', label: t.yes }, { value: 'no', label: t.no },
       ] });
@@ -309,7 +306,7 @@
       }
       if (s.kind === 'months') return Boolean(String(plan.month || '').trim());
       if (s.kind === 'counts') return s.counts.every(c => Number(plan[c.key]) >= c.min);
-      if (s.kind === 'book' || s.kind === 'slots' || s.kind === 'file') return true;
+      if (s.kind === 'book' || s.kind === 'slots') return true;
       return true;
     }
 
@@ -339,7 +336,7 @@
       spark: '<path d="M12 4.8v3.2M12 16v3.2M4.8 12h3.2M16 12h3.2M7.2 7.2l2.2 2.2M14.6 14.6l2.2 2.2M16.8 7.2l-2.2 2.2M9.4 14.6l-2.2 2.2" pathLength="1"/>',
     };
     const STEP_ICON = {
-      people: 'people', transfer: 'car', phone: 'phone', email: 'mail', message: 'note', file: 'note',
+      people: 'people', transfer: 'car', phone: 'phone', email: 'mail', message: 'note',
       whatsapp: 'chat', rather: 'chat', otherApp: 'chat', date: 'calendar', time: 'clock', method: 'chat', privacy: 'lock',
     };
     function questionIcon(s) {
@@ -466,6 +463,15 @@
         '<button type="button" class="cz-slot' + (plan.time === slot ? ' is-on' : '') + '" data-slot="' + slot + '">' + slot + '</button>'
       ).join('') + '</div>';
     }
+    function attachHTML() {
+      const chosen = Boolean(plan.fileName);
+      return '<div class="cz-attach" data-attach>' +
+        '<label class="cz-file"' + (chosen ? ' hidden' : '') + '><input data-file type="file" accept="application/pdf,image/*"><span>' + esc(t.fileChoose) + '</span></label>' +
+        '<div class="cz-attach-chosen"' + (chosen ? '' : ' hidden') + '>' +
+        '<span class="cz-attach-name" data-file-name>' + esc(plan.fileName || '') + '</span>' +
+        '<button type="button" class="cz-attach-remove" data-file-remove>' + esc(t.fileRemove) + '</button>' +
+        '</div></div>';
+    }
     function actionsHTML(s) {
       return '<div class="cz-actions" data-actions>' +
         (s.optional ? '<button type="button" class="wl-btn cz-skip" data-skip>' + t.skip + '</button>' : '') +
@@ -494,6 +500,7 @@
         const v = plan[s.field] || '';
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
           '<div class="wl-row cz-area-row" data-wl-row><div class="wl-grow wl-area"><label class="wl-ring"><textarea data-wl-input rows="4" aria-label="' + esc(s.title) + '" placeholder="' + esc(s.placeholder || '') + '">' + esc(v) + '</textarea></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
+          attachHTML() +
           '<div data-wl-note aria-live="polite"></div></div></div></form>');
       }
       if (s.kind === 'fields') {
@@ -509,9 +516,6 @@
         const body = s.kind === 'book' ? bookHTML() : s.kind === 'slots' ? slotsHTML() : s.kind === 'calendar' ? calendarHTML(s) : s.kind === 'months' ? monthsHTML() : countsHTML(s);
         const extra = s.id === 'rather' ? '<p class="cz-note-center"><a href="https://apps.apple.com/app/whatsapp-messenger/id310633997" target="_blank" rel="noreferrer noopener">' + esc(t.appStore) + '</a> · <a href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noreferrer noopener">' + esc(t.play) + '</a></p>' : '';
         return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + extra + actionsHTML(s) + '</div></div></form>');
-      }
-      if (s.kind === 'file') {
-        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body"><label class="cz-file"><input data-file type="file" accept="application/pdf,image/*"><span>' + esc(t.fileChoose) + '</span></label><p class="cz-note-center" data-file-name>' + esc(plan.fileName || t.fileNone) + '</p>' + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'slider' || s.kind === 'budget') {
         const isBudget = s.kind === 'budget';
@@ -681,7 +685,32 @@
         };
         el.onsubmit = e => { e.preventDefault(); const err = s.validate && input.value.trim() ? s.validate(input.value) : null; if (err) return fail(err); if (!s.optional && s.kind === 'textarea' && !input.value.trim()) return fail(t.need); advance(); };
         el.wlValidate = () => { const err = s.validate && input.value.trim() ? s.validate(input.value) : (!s.optional && !input.value.trim() && s.kind !== 'text' ? t.need : null); if (s.kind === 'textarea' && !s.optional && !input.value.trim()) { fail(t.need); return false; } if (err) { fail(err); return false; } return true; };
-        if (s.kind === 'textarea') input.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); tryAdvance(); } });
+        if (s.kind === 'textarea') {
+          input.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); tryAdvance(); } });
+          const fileInput = q('[data-file]');
+          const fileLabel = q('.cz-file');
+          const chosen = q('.cz-attach-chosen');
+          const nameEl = q('[data-file-name]');
+          const paintFile = () => {
+            const on = Boolean(plan.fileName);
+            if (fileLabel) fileLabel.hidden = on;
+            if (chosen) chosen.hidden = !on;
+            if (nameEl) nameEl.textContent = plan.fileName || '';
+          };
+          fileInput?.addEventListener('change', e => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            plan.fileName = file.name;
+            paintFile();
+            saveDraft();
+          });
+          q('[data-file-remove]')?.addEventListener('click', () => {
+            plan.fileName = '';
+            if (fileInput) fileInput.value = '';
+            paintFile();
+            saveDraft();
+          });
+        }
         sync(false);
         return;
       }
@@ -849,14 +878,6 @@
           plan.time = btn.getAttribute('data-slot');
           el.querySelectorAll('[data-slot]').forEach(b => b.classList.toggle('is-on', b.getAttribute('data-slot') === plan.time));
           changed(); saveDraft();
-        });
-      }
-      if (s.kind === 'file') {
-        q('[data-file]')?.addEventListener('change', e => {
-          plan.fileName = e.target.files && e.target.files[0] ? e.target.files[0].name : '';
-          const name = q('[data-file-name]');
-          if (name) name.textContent = plan.fileName || t.fileNone;
-          saveDraft();
         });
       }
       const skip = q('[data-skip]');
