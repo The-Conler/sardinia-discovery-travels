@@ -11,6 +11,7 @@ import { packageBySlug } from "../pacchetti/packages";
 import { submitPlan, type PlanState } from "./submit";
 import { nightsBetween } from "./configurator";
 import { readBasket } from "../basket/store";
+import { experienceById } from "../basket/lookup";
 import { EVENTS } from "../events/events";
 import "./popup/plan-popup.css";
 
@@ -32,7 +33,21 @@ const empty = (): PlanState => ({
   name: "", email: "", phone: "", country: "", channel: "", language: "", privacy: false,
 });
 
+const DRAFT_KEY = "sdt-plan-draft";
+
+function readDraft(): PlanState | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { plan?: PlanState };
+    return parsed.plan ?? null;
+  } catch {
+    return null;
+  }
+}
+
 function seedFromPage(): PlanState {
+  const draft = readDraft();
   const q = new URLSearchParams(window.location.search);
   const kind = q.get("kind") || "";
   const when = (q.get("when") || "").trim();
@@ -67,14 +82,15 @@ function seedFromPage(): PlanState {
   const lang = localStorage.getItem("sdt-site-lang") === "it" ? "it" : "en";
   return {
     ...empty(),
-    packageSlug: packageBySlug(packageSlug) ? packageSlug : "",
-    kind: known ? kind : (basketLines.length ? "holiday" : ""),
+    ...(draft ?? {}),
+    packageSlug: packageBySlug(packageSlug) ? packageSlug : (draft?.packageSlug ?? ""),
+    kind: known ? kind : (draft?.kind || (basketLines.length ? "holiday" : "")),
     ...dates,
     ...carryDates,
-    adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (basketPeople || 2),
-    budget: budget || "",
-    notes: carName ? `${lang === "it" ? "Auto richiesta" : "Requested car"}: ${carName}` : "",
-    language: lang,
+    adults: Number.isFinite(people) && people >= 1 ? Math.min(40, Math.round(people)) : (basketPeople || draft?.adults || 2),
+    budget: budget || draft?.budget || "",
+    notes: draft?.notes || (carName ? `${lang === "it" ? "Auto richiesta" : "Requested car"}: ${carName}` : ""),
+    language: draft?.language || lang,
   };
 }
 
@@ -89,12 +105,16 @@ export function PlanView() {
     if (!mounted) return;
     let cancelled = false;
     const seed = seedFromPage();
+    const basket = readBasket().map((line) => experienceById(line.id, lang === "nl" ? "en" : lang)?.title || line.id);
+    const pack = seed.packageSlug ? packageBySlug(seed.packageSlug) : undefined;
     void import("./popup/plan-flow.js").then(() => {
       if (cancelled) return;
       const api = (window as unknown as { SDTPlanPopup?: { mount: (opts: unknown) => void } }).SDTPlanPopup;
       api?.mount({
         lang: lang === "nl" ? "en" : lang,
         seed,
+        basket,
+        packageTitle: pack ? pack[lang === "nl" ? "en" : lang].title : "",
         logoSrc: "/sardinia-logo.webp",
         autoOpen: true,
         submit: (plan: PlanState, uiLang: "en" | "it") => submitPlan(plan, uiLang),

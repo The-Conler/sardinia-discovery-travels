@@ -58,22 +58,30 @@
       back: 'Back', next: 'Next', close: 'Close', skip: 'Skip', cont: 'Continue',
       kindTitle: 'What are you planning?',
       kindSub: 'Choose the kind of trip you have in mind.',
-      kindHoliday: 'Full holiday', kindHolidayText: 'Several days across Sardinia.',
-      kindBreak: 'Weekend or 2 to 3 days', kindBreakText: 'A short escape on the island.',
-      kindOne: 'A single experience', kindOneText: 'One tailored activity, within a day.',
+      kindNote: 'We will tailor the next questions to your choice.',
+      kindHoliday: 'Full holiday', kindHolidayText: 'A trip of several days to experience the whole of Sardinia.',
+      kindBreak: 'Weekend / 2-3 days', kindBreakText: 'A short escape to discover the best of the island.',
+      kindOne: 'A single experience', kindOneText: 'A tailored activity or experience, within a day.',
+      tagDays: 'Several days', tagBreak: '2-3 days', tagDay: 'Same day',
+      basketFrom: 'From your trip selection',
       flexTitle: 'How fixed are your dates?',
       flexFixed: 'Fixed dates', flexFixedText: 'I already have a precise date.',
       flexFlex: 'Flexible dates', flexFlexText: 'I can move it earlier or later.',
       flexIdea: 'Just an idea', flexIdeaText: 'I am still considering the period.',
-      arrivalTitle: 'When do you arrive?',
-      departureTitle: 'When do you leave?',
+      rangeTitle: 'Which dates for the trip?',
       preferredTitle: 'Which date do you prefer?',
-      monthTitle: 'Which month, or rough period?',
-      monthPh: 'For example a month, or flexible',
+      monthTitle: 'Which months could work?',
       windowTitle: 'How far can the dates move?',
+      prevMonth: 'Previous month', nextMonth: 'Next month',
+      prevYear: 'Previous year', nextYear: 'Next year',
+      fromLabel: 'From', toLabel: 'To', dateLabel: 'Date', monthLabel: 'Month',
+      durationLabel: 'Duration', chooseDates: 'Choose your dates', chooseDate: 'Choose a date', chooseMonth: 'Choose a month',
+      dateNote: 'We will use this to suggest an experience that suits your preferred period.',
       adultsTitle: 'How many adults?',
       childrenTitle: 'How many children?',
       agesTitle: 'How old is each child?',
+      agePick: 'Select age',
+      childN: (n) => 'Child ' + n,
       olderTitle: 'Any older guests?',
       olderSub: 'You can skip this if it does not apply.',
       groupTitle: 'Who is travelling?',
@@ -81,6 +89,10 @@
       accessSub: 'Choose any that apply, or skip.',
       pointTitle: 'Where do you arrive?',
       transferTitle: 'Do you need a transfer?',
+      transferOne: 'A single transfer from your arrival point to your accommodation.',
+      transferReturn: 'A transfer to your accommodation and back to the airport or port.',
+      transferDriver: 'A private driver at your disposal for flexible travel around the island.',
+      transferCar: 'Rent a car and explore the island at your own pace.',
       chTripTitle: 'One way, or return?',
       chPickTitle: 'Where should the driver meet you?',
       chDateTitle: 'Pickup date?',
@@ -89,11 +101,19 @@
       chRetTimeTitle: 'Return time?',
       chFromTitle: 'Pickup location?',
       chToTitle: 'Drop-off location?',
+      chAirportPh: 'Select airport or ferry port',
+      chHotelPh: 'Search your hotel or resort',
+      chAddressPh: 'Search any address in Sardinia',
+      chPeopleTitle: 'Who is riding with the driver?',
+      chAdults: 'Adults', chChildren: 'Children',
+      chExtrasTitle: 'Any seats or a bike box?',
+      chExtrasSub: 'Leave a count at zero if you do not need it.',
+      seatInfant: 'Child seat (0-1 yr)', seatToddler: 'Child seat (3+ yr)', booster: 'Booster seat', bike: 'Bike box',
       stayTitle: 'Where would you like to stay?',
       roomsTitle: 'How many rooms?',
       wishesTitle: 'What should the stay include?',
       catsTitle: 'What would you like to do?',
-      catsSub: 'Choose every interest that fits.',
+      catsSub: 'Choose every interest that fits. You can also continue with events or the Blue Zone.',
       specsTitle: (name) => 'Which ' + name.toLowerCase() + ' experiences?',
       eventsTitle: 'Any Top Events in mind?',
       eventsSub: 'Optional. Skip if none.',
@@ -103,16 +123,30 @@
       placesTitle: 'Places already in mind?',
       placesPh: 'Towns, beaches, or sites',
       modeTitle: 'Private or shared?',
+      modePrivate: 'An experience just for you and your group.',
+      modeShared: 'Share the experience with other travellers, in small groups.',
+      modeBoth: 'Consider both private and shared options.',
       timeTitle: 'When do you prefer to be out?',
+      timeMorning: 'The first part of the day.',
+      timeAfternoon: 'After midday.',
+      timeEvening: 'The later part of the day.',
+      timeFull: 'From morning to evening.',
       levelTitle: 'What physical level?',
+      levelEasy: 'Little physical effort.',
+      levelMedium: 'Some physical effort.',
+      levelHard: 'A demanding effort.',
       langsTitle: 'Which guide languages?',
       paceTitle: 'What pace for the days?',
+      paceRelaxed: 'A quiet rhythm.',
+      paceBalanced: 'A middle rhythm.',
+      paceFull: 'A full rhythm.',
       dietsTitle: 'Any dietary needs?',
       allergiesTitle: 'Any food allergies?',
       allergiesPh: 'Write them here, or say none',
       cuisineTitle: 'Which cuisine?',
       budgetTitle: 'What is the total budget?',
       budgetSub: 'Total for the whole trip, in euro.',
+      budgetSlider: 'Use slider', budgetType: 'Type an amount',
       budgetUnknown: 'I am not sure yet',
       includesTitle: 'What should the budget include?',
       occasionTitle: 'Is there an occasion?',
@@ -147,22 +181,30 @@
       back: 'Indietro', next: 'Avanti', close: 'Chiudi', skip: 'Salta', cont: 'Continua',
       kindTitle: 'Cosa stai organizzando?',
       kindSub: 'Scegli la tipologia di viaggio che hai in mente.',
-      kindHoliday: 'Vacanza completa',       kindHolidayText: 'Più giorni per vivere la Sardegna.',
-      kindBreak: 'Weekend o 2 o 3 giorni', kindBreakText: 'Una breve fuga sull\'isola.',
-      kindOne: 'Una singola esperienza', kindOneText: 'Un\'attività su misura, in giornata.',
+      kindNote: 'Personalizzeremo le prossime domande in base alla tua scelta.',
+      kindHoliday: 'Vacanza completa', kindHolidayText: 'Un viaggio di più giorni per vivere la Sardegna a tutto tondo.',
+      kindBreak: 'Weekend / 2-3 giorni', kindBreakText: 'Una breve fuga per scoprire il meglio dell\'isola.',
+      kindOne: 'Una singola esperienza', kindOneText: 'Un\'attività o un\'esperienza su misura, in giornata.',
+      tagDays: 'Più giorni', tagBreak: '2-3 giorni', tagDay: 'In giornata',
+      basketFrom: 'Dalla tua selezione',
       flexTitle: 'Quanto sono fisse le date?',
       flexFixed: 'Date fisse', flexFixedText: 'Ho già una data precisa.',
       flexFlex: 'Date flessibili', flexFlexText: 'Posso anticipare o posticipare.',
       flexIdea: 'Solo un idea', flexIdeaText: 'Sto ancora valutando il periodo.',
-      arrivalTitle: 'Quando arrivi?',
-      departureTitle: 'Quando riparti?',
+      rangeTitle: 'Quali date per il viaggio?',
       preferredTitle: 'Quale data preferisci?',
-      monthTitle: 'Quale mese, o periodo indicativo?',
-      monthPh: 'Per esempio un mese, o flessibile',
+      monthTitle: 'Quali mesi possono andare bene?',
       windowTitle: 'Di quanto possono spostarsi le date?',
+      prevMonth: 'Mese precedente', nextMonth: 'Mese successivo',
+      prevYear: 'Anno precedente', nextYear: 'Anno successivo',
+      fromLabel: 'Da', toLabel: 'A', dateLabel: 'Data', monthLabel: 'Mese',
+      durationLabel: 'Durata', chooseDates: 'Scegli le date', chooseDate: 'Scegli una data', chooseMonth: 'Scegli un mese',
+      dateNote: 'Useremo questo periodo per proporti un\'esperienza adatta.',
       adultsTitle: 'Quanti adulti?',
       childrenTitle: 'Quanti bambini?',
       agesTitle: 'Quanti anni ha ogni bambino?',
+      agePick: 'Seleziona l\'età',
+      childN: (n) => 'Bambino ' + n,
       olderTitle: 'Ci sono ospiti anziani?',
       olderSub: 'Puoi saltare se non serve.',
       groupTitle: 'Chi viaggia?',
@@ -170,6 +212,10 @@
       accessSub: 'Scegli quelle che servono, oppure salta.',
       pointTitle: 'Dove arrivi?',
       transferTitle: 'Ti serve un transfer?',
+      transferOne: 'Un solo trasferimento dal punto di arrivo all alloggio.',
+      transferReturn: 'Un trasferimento all alloggio e ritorno in aeroporto o porto.',
+      transferDriver: 'Un autista privato a disposizione per muoversi sull\'isola.',
+      transferCar: 'Noleggia un\'auto per esplorare l\'isola in autonomia.',
       chTripTitle: 'Solo andata, o andata e ritorno?',
       chPickTitle: 'Dove deve incontrarti l autista?',
       chDateTitle: 'Data del pickup?',
@@ -178,30 +224,52 @@
       chRetTimeTitle: 'Ora del ritorno?',
       chFromTitle: 'Luogo di pickup?',
       chToTitle: 'Luogo di destinazione?',
+      chAirportPh: 'Seleziona aeroporto o porto traghetti',
+      chHotelPh: 'Cerca il tuo hotel o resort',
+      chAddressPh: 'Cerca un indirizzo in Sardegna',
+      chPeopleTitle: 'Chi viaggia con l autista?',
+      chAdults: 'Adulti', chChildren: 'Bambini',
+      chExtrasTitle: 'Servono seggiolini o un box bici?',
+      chExtrasSub: 'Lascia a zero ciò che non serve.',
+      seatInfant: 'Seggiolino (0-1 anno)', seatToddler: 'Seggiolino (3+ anni)', booster: 'Rialzo', bike: 'Box per bici',
       stayTitle: 'Dove vorresti soggiornare?',
       roomsTitle: 'Quante camere?',
       wishesTitle: 'Cosa deve includere il soggiorno?',
       catsTitle: 'Cosa vorresti fare?',
-      catsSub: 'Scegli tutti gli interessi che ti riguardano.',
+      catsSub: 'Scegli tutti gli interessi che ti riguardano. Puoi anche proseguire con eventi o la Blue Zone.',
       specsTitle: (name) => 'Quali esperienze di ' + name.toLowerCase() + '?',
       eventsTitle: 'Hai in mente qualche Top Evento?',
       eventsSub: 'Facoltativo. Salta se non ce ne sono.',
       blueTitle: 'Includere la Blue Zone?',
       blueYes: 'Sì, includila', blueNo: 'Non questa volta',
       areasTitle: 'Quali zone della Sardegna?',
-      placesTitle: 'Hai gia dei luoghi in mente?',
+      placesTitle: 'Hai già dei luoghi in mente?',
       placesPh: 'Paesi, spiagge o siti',
       modeTitle: 'Privata o condivisa?',
+      modePrivate: 'Un\'esperienza esclusiva, solo per te e il tuo gruppo.',
+      modeShared: 'Condividi l\'esperienza con altri viaggiatori, in piccoli gruppi.',
+      modeBoth: 'Valuta sia opzioni private che condivise.',
       timeTitle: 'Quando preferisci uscire?',
+      timeMorning: 'La prima parte della giornata.',
+      timeAfternoon: 'Dopo mezzogiorno.',
+      timeEvening: 'Verso sera.',
+      timeFull: 'Dalla mattina alla sera.',
       levelTitle: 'Quale livello fisico?',
+      levelEasy: 'Poco sforzo fisico.',
+      levelMedium: 'Un certo sforzo fisico.',
+      levelHard: 'Uno sforzo impegnativo.',
       langsTitle: 'In quali lingue può accompagnarti la guida?',
       paceTitle: 'Che ritmo per le giornate?',
+      paceRelaxed: 'Un ritmo tranquillo.',
+      paceBalanced: 'Un ritmo medio.',
+      paceFull: 'Un ritmo intenso.',
       dietsTitle: 'Ci sono esigenze alimentari?',
       allergiesTitle: 'Ci sono allergie alimentari?',
       allergiesPh: 'Scrivile qui, oppure indica che non ce ne sono',
       cuisineTitle: 'Quale cucina?',
       budgetTitle: 'Qual è il budget totale?',
       budgetSub: 'Totale per l intero viaggio, in euro.',
+      budgetSlider: 'Usa il cursore', budgetType: 'Scrivi un importo',
       budgetUnknown: 'Non lo so ancora',
       includesTitle: 'Cosa deve comprendere il budget?',
       occasionTitle: 'C\'è un\'occasione?',
@@ -264,8 +332,13 @@
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const timers = new Set(), later = (f, ms) => { const id = setTimeout(() => { timers.delete(id); f(); }, ms); timers.add(id); return id; };
     const delay = 350;
+    const DRAFT_KEY = 'sdt-plan-draft';
     let plan = Object.assign(emptyPlan(), opts.seed || {});
     if (!plan.language) plan.language = lang;
+    if (!plan.rooms && plan.stay && plan.stay !== 'none') plan.rooms = '1';
+    function saveDraft() {
+      try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ plan: plan, step: current() ? current().id : '' })); } catch (e) { /* ignore quota */ }
+    }
     let index = 0, busy = false, screen = null, reachedId = null, closing = 0, sentSummary = '';
 
     function spring(stiffness, damping) {
@@ -309,14 +382,86 @@
       return plan.categories.includes('natura') || plan.categories.includes('sport') || plan.specs.includes('snorkeling') || plan.specs.includes('guida_gae');
     }
     function holiday() { return plan.kind !== 'experience'; }
+    const CHAUFFEUR_AIRPORTS = [
+      'Olbia Costa Smeralda Airport (OLB)',
+      'Alghero-Fertilia Airport (AHO)',
+      'Cagliari Elmas Airport (CAG)',
+      'Olbia Isola Bianca (ferry port)',
+      'Golfo Aranci (ferry port)',
+      'Porto Torres (ferry port)',
+      'Cagliari (ferry port)',
+      'Santa Teresa Gallura (ferry port)',
+      'Arbatax / Tortolì (ferry port)',
+    ];
+    const ARRIVAL_CODE = { sv_olb: 'OLB', sv_aho: 'AHO', sv_cag: 'CAG' };
+    const KIND_PHOTO = {
+      holiday: '/destinations/north/ns-pelosa.webp',
+      break: '/locations/castelsardo.webp',
+      experience: '/images/stock/experiences/kayak.webp',
+    };
+    const MODE_PHOTO = {
+      privata: '/images/stock/experiences/trekking.webp',
+      condivisa: '/images/stock/experiences/kayak.webp',
+      entrambe: '/locations/castelsardo.webp',
+    };
+    function isoDay(d) {
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
+    function parseDay(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
+      const p = value.split('-').map(Number);
+      return new Date(p[0], p[1] - 1, p[2]);
+    }
+    function nightsBetween(start, end) {
+      const a = parseDay(start), b = parseDay(end);
+      if (!a || !b) return '';
+      const diff = Math.round((b.getTime() - a.getTime()) / 86400000);
+      return diff >= 0 ? String(diff) : '';
+    }
+    function stayLength(nights) {
+      const n = Number(nights);
+      if (!Number.isFinite(n) || n <= 0) return lang === 'it' ? '1 giorno' : '1 day';
+      const days = n + 1;
+      if (lang === 'it') return n + (n === 1 ? ' notte' : ' notti') + ' · ' + days + (days === 1 ? ' giorno' : ' giorni');
+      return n + (n === 1 ? ' night' : ' nights') + ' · ' + days + (days === 1 ? ' day' : ' days');
+    }
+    function formatDay(value) {
+      const d = parseDay(value);
+      if (!d) return '';
+      return new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
+    }
+    function formatMonths(value) {
+      return String(value || '').split(',').map(part => part.trim()).filter(part => /^\d{4}-\d{2}$/.test(part)).map(part => {
+        const p = part.split('-').map(Number);
+        return new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(p[0], p[1] - 1, 1));
+      }).join(', ');
+    }
+    function groupOk(id) {
+      const total = plan.adults + plan.children + plan.older;
+      if (id === 'solo') return total === 1;
+      if (id === 'couple') return plan.adults === 2 && plan.children === 0 && plan.older === 0;
+      return total >= 2;
+    }
+    function suggestGroup() {
+      const total = plan.adults + plan.children + plan.older;
+      if (plan.group && groupOk(plan.group) && !(plan.children > 0 && (plan.group === 'solo' || plan.group === 'couple'))) return plan.group;
+      if (total === 1) return 'solo';
+      if (plan.adults === 2 && plan.children === 0 && plan.older === 0) return 'couple';
+      if (plan.children > 0 && total >= 2) return 'family';
+      return groupOk(plan.group) ? plan.group : '';
+    }
+    function hasInterest() {
+      return plan.categories.length > 0 || plan.blueZone || plan.events.length > 0;
+    }
 
     function buildSteps() {
       const S = [];
       const add = s => S.push(s);
-      add({ id: 'kind', kind: 'single', group: 0, key: 'kind', layout: 'cards', cols: 1, title: t.kindTitle, sub: t.kindSub, options: () => [
-        { value: 'holiday', label: t.kindHoliday, small: t.kindHolidayText, icon: 'suitcase' },
-        { value: 'break', label: t.kindBreak, small: t.kindBreakText, icon: 'calendar' },
-        { value: 'experience', label: t.kindOne, small: t.kindOneText, icon: 'compass' },
+      const kindBits = [t.kindSub, t.kindNote, opts.packageTitle || ''].filter(Boolean).join(' ');
+      add({ id: 'kind', kind: 'single', group: 0, key: 'kind', layout: 'photos', cols: 1, title: t.kindTitle, sub: kindBits, options: () => [
+        { value: 'holiday', label: t.kindHoliday, small: t.kindHolidayText, tag: t.tagDays, icon: 'suitcase', photo: KIND_PHOTO.holiday },
+        { value: 'break', label: t.kindBreak, small: t.kindBreakText, tag: t.tagBreak, icon: 'calendar', photo: KIND_PHOTO.break },
+        { value: 'experience', label: t.kindOne, small: t.kindOneText, tag: t.tagDay, icon: 'compass', photo: KIND_PHOTO.experience },
       ] });
       add({ id: 'flex', kind: 'single', group: 0, key: 'flex', layout: 'cards', title: t.flexTitle, options: () => [
         { value: 'fixed', label: t.flexFixed, small: t.flexFixedText, icon: 'calendar' },
@@ -324,30 +469,30 @@
         { value: 'idea', label: t.flexIdea, small: t.flexIdeaText, icon: 'compass' },
       ] });
       if (plan.flex === 'fixed' && holiday()) {
-        add({ id: 'arrival', kind: 'text', group: 0, field: 'arrival', type: 'date', title: t.arrivalTitle, validate: v => v ? null : t.needDate });
-        add({ id: 'departure', kind: 'text', group: 0, field: 'departure', type: 'date', title: t.departureTitle, validate: v => {
-          if (!v) return t.needDate;
-          if (plan.arrival && v < plan.arrival) return t.needOrder;
-          return null;
-        } });
+        add({ id: 'dates', kind: 'calendar', group: 0, mode: 'range', title: t.rangeTitle, sub: t.dateNote });
       } else if (plan.flex === 'fixed' || plan.flex === 'flex') {
-        add({ id: 'preferred', kind: 'text', group: 0, field: 'preferred', type: 'date', title: t.preferredTitle, validate: v => v ? null : t.needDate });
+        add({ id: 'preferred', kind: 'calendar', group: 0, mode: 'single', title: t.preferredTitle, sub: t.dateNote });
       }
       if (plan.flex === 'flex') {
         add({ id: 'flexWindow', kind: 'single', group: 0, key: 'flexWindow', layout: 'pills', title: t.windowTitle, options: () => optsOf(data.FLEX_SPAN) });
       }
       if (plan.flex === 'idea') {
-        add({ id: 'month', kind: 'text', group: 0, field: 'month', title: t.monthTitle, placeholder: t.monthPh, validate: v => v.trim() ? null : t.need });
+        add({ id: 'month', kind: 'months', group: 0, title: t.monthTitle, sub: t.dateNote });
       }
-      add({ id: 'adults', kind: 'slider', group: 1, key: 'adults', min: 1, max: 20, step: 1, title: t.adultsTitle });
-      add({ id: 'children', kind: 'slider', group: 1, key: 'children', min: 0, max: 10, step: 1, title: t.childrenTitle });
-      if (plan.children > 0) add({ id: 'ages', kind: 'fields', group: 1, title: t.agesTitle, fields: Array.from({ length: plan.children }, (_, i) => ({ key: 'age' + i, label: (lang === 'it' ? 'Bambino ' : 'Child ') + (i + 1), validate: v => v.trim() ? null : t.need })) });
-      add({ id: 'older', kind: 'slider', group: 1, key: 'older', min: 0, max: 10, step: 1, title: t.olderTitle, sub: t.olderSub, optional: true });
-      add({ id: 'group', kind: 'single', group: 1, key: 'group', layout: 'pills', title: t.groupTitle, options: () => optsOf(data.GROUPS, 'people') });
+      add({ id: 'adults', kind: 'slider', group: 1, key: 'adults', min: 1, max: 40, step: 1, title: t.adultsTitle });
+      add({ id: 'children', kind: 'slider', group: 1, key: 'children', min: 0, max: 12, step: 1, title: t.childrenTitle });
+      if (plan.children > 0) add({ id: 'ages', kind: 'fields', group: 1, title: t.agesTitle, fields: Array.from({ length: plan.children }, (_, i) => ({ key: 'age' + i, label: t.childN(i + 1), validate: v => String(v).trim() ? null : t.need })) });
+      add({ id: 'older', kind: 'slider', group: 1, key: 'older', min: 0, max: 20, step: 1, title: t.olderTitle, sub: t.olderSub, optional: true });
+      add({ id: 'group', kind: 'single', group: 1, key: 'group', layout: 'pills', title: t.groupTitle, options: () => data.GROUPS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'people', disabled: !groupOk(x.id) })) });
       add({ id: 'access', kind: 'multi', group: 1, key: 'access', layout: 'cards', optional: true, title: t.accessTitle, sub: t.accessSub, options: () => optsOf(data.ACCESS) });
       if (holiday()) {
-        add({ id: 'arrivalPoint', kind: 'single', group: 2, key: 'arrivalPoint', layout: 'cards', title: t.pointTitle, options: () => optsOf(data.ARRIVALS, 'pin') });
-        add({ id: 'transfer', kind: 'single', group: 2, key: 'transfer', layout: 'cards', title: t.transferTitle, options: () => optsOf(data.TRANSFERS, 'car') });
+        add({ id: 'arrivalPoint', kind: 'single', group: 2, key: 'arrivalPoint', layout: 'cards', title: t.pointTitle, options: () => data.ARRIVALS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'pin', code: ARRIVAL_CODE[x.id] || '' })) });
+        add({ id: 'transfer', kind: 'single', group: 2, key: 'transfer', layout: 'cards', title: t.transferTitle, options: () => [
+          { value: 'trasferimento_singolo', label: labelOf(data.TRANSFERS, 'trasferimento_singolo'), small: t.transferOne, icon: 'car' },
+          { value: 'andata_ritorno', label: labelOf(data.TRANSFERS, 'andata_ritorno'), small: t.transferReturn, icon: 'return' },
+          { value: 'noleggio_conducente', label: labelOf(data.TRANSFERS, 'noleggio_conducente'), small: t.transferDriver, icon: 'guide' },
+          { value: 'rent_a_car', label: labelOf(data.TRANSFERS, 'rent_a_car'), small: t.transferCar, icon: 'key' },
+        ] });
         if (plan.transfer === 'noleggio_conducente') {
           add({ id: 'chauffeurTrip', kind: 'single', group: 2, key: 'chauffeurTrip', layout: 'pills', title: t.chTripTitle, options: () => [
             { value: 'oneway', label: lang === 'it' ? 'Solo andata' : 'One way' },
@@ -364,16 +509,30 @@
             add({ id: 'chauffeurReturnDate', kind: 'text', group: 2, field: 'chauffeurReturnDate', type: 'date', title: t.chRetDateTitle, validate: v => v ? null : t.needDate });
             add({ id: 'chauffeurReturnTime', kind: 'text', group: 2, field: 'chauffeurReturnTime', type: 'time', title: t.chRetTimeTitle, validate: v => v ? null : t.need });
           }
-          add({ id: 'chauffeurFrom', kind: 'text', group: 2, field: 'chauffeurFrom', title: t.chFromTitle, validate: v => v.trim() ? null : t.need });
-          add({ id: 'chauffeurTo', kind: 'text', group: 2, field: 'chauffeurTo', title: t.chToTitle, validate: v => v.trim() ? null : t.need });
+          if (plan.chauffeurPickup === 'airport') {
+            add({ id: 'chauffeurFrom', kind: 'select', group: 2, field: 'chauffeurFrom', title: t.chFromTitle, placeholder: t.chAirportPh, choices: CHAUFFEUR_AIRPORTS });
+          } else {
+            add({ id: 'chauffeurFrom', kind: 'text', group: 2, field: 'chauffeurFrom', title: t.chFromTitle, placeholder: plan.chauffeurPickup === 'hotel' ? t.chHotelPh : t.chAddressPh, validate: v => v.trim() ? null : t.need });
+          }
+          add({ id: 'chauffeurTo', kind: 'text', group: 2, field: 'chauffeurTo', title: t.chToTitle, placeholder: t.chAddressPh, validate: v => v.trim() ? null : t.need });
+          add({ id: 'chauffeurPeople', kind: 'counts', group: 2, title: t.chPeopleTitle, counts: [
+            { key: 'chauffeurAdults', label: t.chAdults, min: 1, max: 30 },
+            { key: 'chauffeurChildren', label: t.chChildren, min: 0, max: 30 },
+          ] });
+          add({ id: 'chauffeurExtras', kind: 'counts', group: 2, optional: true, title: t.chExtrasTitle, sub: t.chExtrasSub, counts: [
+            { key: 'chauffeurSeatInfant', label: t.seatInfant, min: 0, max: 30 },
+            { key: 'chauffeurSeatToddler', label: t.seatToddler, min: 0, max: 30 },
+            { key: 'chauffeurBooster', label: t.booster, min: 0, max: 30 },
+            { key: 'chauffeurBike', label: t.bike, min: 0, max: 30 },
+          ] });
         }
         add({ id: 'stay', kind: 'single', group: 2, key: 'stay', layout: 'cards', title: t.stayTitle, options: () => optsOf(data.STAYS, 'home') });
         if (plan.stay && plan.stay !== 'none') {
-          add({ id: 'rooms', kind: 'text', group: 2, field: 'rooms', title: t.roomsTitle, placeholder: '1', validate: v => v.trim() ? null : t.need });
+          add({ id: 'rooms', kind: 'slider', group: 2, key: 'rooms', min: 1, max: 20, step: 1, title: t.roomsTitle });
           add({ id: 'wishes', kind: 'multi', group: 2, key: 'wishes', layout: 'pills', title: t.wishesTitle, options: () => optsOf(data.WISHES) });
         }
       }
-      add({ id: 'categories', kind: 'multi', group: 3, key: 'categories', layout: 'cards', title: t.catsTitle, sub: t.catsSub, options: () => data.CATEGORIES.map(c => ({ value: c.id, label: c[lang], icon: OPTION_ICON[c.id] || 'compass' })) });
+      add({ id: 'categories', kind: 'multi', group: 3, key: 'categories', layout: 'cards', optional: true, title: t.catsTitle, sub: t.catsSub, options: () => data.CATEGORIES.map(c => ({ value: c.id, label: c[lang], icon: OPTION_ICON[c.id] || 'compass' })) });
       data.CATEGORIES.forEach(cat => {
         if (!plan.categories.includes(cat.id) || !cat.items.length) return;
         add({ id: 'specs-' + cat.id, kind: 'multi', group: 3, key: 'specs', filter: cat.items.map(i => i.id), layout: 'pills', title: t.specsTitle(cat[lang]), options: () => optsOf(cat.items) });
@@ -382,13 +541,30 @@
       add({ id: 'blueZone', kind: 'single', group: 3, key: 'blueChoice', layout: 'pills', title: t.blueTitle, options: () => [
         { value: 'yes', label: t.blueYes }, { value: 'no', label: t.blueNo },
       ] });
-      add({ id: 'areas', kind: 'multi', group: 3, key: 'areas', layout: 'pills', title: t.areasTitle, options: () => optsOf(data.AREAS, 'pin') });
+      add({ id: 'areas', kind: 'multi', group: 3, key: 'areas', layout: 'pills', title: t.areasTitle, options: () => optsOf(data.AREAS.filter(x => x.id !== 'none'), 'pin') });
       add({ id: 'places', kind: 'text', group: 3, field: 'places', optional: true, title: t.placesTitle, placeholder: t.placesPh });
-      add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'pills', title: t.modeTitle, options: () => optsOf(data.MODES) });
-      add({ id: 'bands', kind: 'multi', group: 3, key: 'bands', layout: 'pills', title: t.timeTitle, options: () => optsOf(data.BANDS) });
-      if (needsLevel()) add({ id: 'level', kind: 'single', group: 3, key: 'level', layout: 'pills', title: t.levelTitle, options: () => optsOf(data.LEVELS) });
+      add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'photos', title: t.modeTitle, options: () => [
+        { value: 'privata', label: labelOf(data.MODES, 'privata'), small: t.modePrivate, icon: 'person', photo: MODE_PHOTO.privata },
+        { value: 'condivisa', label: labelOf(data.MODES, 'condivisa'), small: t.modeShared, icon: 'people', photo: MODE_PHOTO.condivisa },
+        { value: 'entrambe', label: labelOf(data.MODES, 'entrambe'), small: t.modeBoth, icon: 'people', photo: MODE_PHOTO.entrambe },
+      ] });
+      add({ id: 'bands', kind: 'multi', group: 3, key: 'bands', layout: 'cards', title: t.timeTitle, options: () => [
+        { value: 'band_morning', label: labelOf(data.BANDS, 'band_morning'), small: t.timeMorning, icon: 'clock' },
+        { value: 'band_afternoon', label: labelOf(data.BANDS, 'band_afternoon'), small: t.timeAfternoon, icon: 'clock' },
+        { value: 'band_evening', label: labelOf(data.BANDS, 'band_evening'), small: t.timeEvening, icon: 'clock' },
+        { value: 'band_full', label: labelOf(data.BANDS, 'band_full'), small: t.timeFull, icon: 'clock' },
+      ] });
+      if (needsLevel()) add({ id: 'level', kind: 'single', group: 3, key: 'level', layout: 'cards', title: t.levelTitle, options: () => [
+        { value: 'diff_easy', label: labelOf(data.LEVELS, 'diff_easy'), small: t.levelEasy, icon: 'leaf' },
+        { value: 'diff_medium', label: labelOf(data.LEVELS, 'diff_medium'), small: t.levelMedium, icon: 'mountain' },
+        { value: 'diff_hard', label: labelOf(data.LEVELS, 'diff_hard'), small: t.levelHard, icon: 'mountain' },
+      ] });
       add({ id: 'langs', kind: 'multi', group: 3, key: 'langs', layout: 'pills', title: t.langsTitle, options: () => optsOf(data.LANGS) });
-      add({ id: 'pace', kind: 'single', group: 3, key: 'pace', layout: 'pills', title: t.paceTitle, options: () => optsOf(data.PACE) });
+      add({ id: 'pace', kind: 'single', group: 3, key: 'pace', layout: 'cards', title: t.paceTitle, options: () => [
+        { value: 'relaxed', label: labelOf(data.PACE, 'relaxed'), small: t.paceRelaxed, icon: 'wave' },
+        { value: 'balanced', label: labelOf(data.PACE, 'balanced'), small: t.paceBalanced, icon: 'compass' },
+        { value: 'full', label: labelOf(data.PACE, 'full'), small: t.paceFull, icon: 'clock' },
+      ] });
       if (plan.categories.includes('enogastronomia')) {
         add({ id: 'diets', kind: 'multi', group: 3, key: 'diets', layout: 'pills', optional: true, title: t.dietsTitle, options: () => optsOf(data.DIETS) });
         add({ id: 'allergies', kind: 'text', group: 3, field: 'allergies', optional: true, title: t.allergiesTitle, placeholder: t.allergiesPh });
@@ -416,6 +592,7 @@
     let steps = buildSteps();
     const current = () => steps[index];
     function refresh() {
+      if (current() && current().id === 'group') plan.group = suggestGroup();
       const id = current() ? current().id : null;
       steps = buildSteps();
       let i = steps.findIndex(s => s.id === id);
@@ -439,6 +616,7 @@
       if (!s) return true;
       if (s.kind === 'single') return s.optional || Boolean(valueOf(s));
       if (s.kind === 'multi') {
+        if (s.id === 'areas' && !hasInterest()) return false;
         if (s.optional) return true;
         const list = plan[s.key] || [];
         if (s.filter) return s.filter.some(id => list.includes(id));
@@ -453,6 +631,15 @@
       if (s.kind === 'fields') return s.fields.every(f => !f.validate || !f.validate(plan.childAges[Number(f.key.slice(3))] || ''));
       if (s.kind === 'budget') return Boolean(String(plan.budget || '').trim());
       if (s.kind === 'slider') return true;
+      if (s.kind === 'select') return Boolean(String(plan[s.field] || '').trim());
+      if (s.kind === 'calendar') {
+        if (s.mode === 'range') return Boolean(plan.arrival && plan.departure && plan.departure >= plan.arrival);
+        return Boolean(plan.preferred);
+      }
+      if (s.kind === 'months') return Boolean(String(plan.month || '').trim());
+      if (s.kind === 'counts') return s.counts.every(c => Number(plan[c.key]) >= c.min);
+      if (s.id === 'areas') return hasInterest() && (plan.areas || []).length > 0;
+      if (s.id === 'group') return Boolean(plan.group) && groupOk(plan.group);
       return true;
     }
 
@@ -482,10 +669,11 @@
       spark: '<path d="M12 4.8v3.2M12 16v3.2M4.8 12h3.2M16 12h3.2M7.2 7.2l2.2 2.2M14.6 14.6l2.2 2.2M16.8 7.2l-2.2 2.2M9.4 14.6l-2.2 2.2" pathLength="1"/>',
     };
     const STEP_ICON = {
-      kind: 'compass', flex: 'calendar', arrival: 'calendar', departure: 'calendar', preferred: 'calendar', month: 'calendar', flexWindow: 'calendar',
+      kind: 'compass', flex: 'calendar', dates: 'calendar', preferred: 'calendar', month: 'calendar', flexWindow: 'calendar',
       adults: 'people', children: 'people', ages: 'people', older: 'people', group: 'people', access: 'heart',
       arrivalPoint: 'pin', transfer: 'car', chauffeurTrip: 'car', chauffeurPickup: 'pin', chauffeurDate: 'calendar', chauffeurTime: 'clock',
       chauffeurReturnDate: 'calendar', chauffeurReturnTime: 'clock', chauffeurFrom: 'pin', chauffeurTo: 'pin',
+      chauffeurPeople: 'people', chauffeurExtras: 'car',
       stay: 'home', rooms: 'home', wishes: 'home', categories: 'heart', events: 'spark', blueZone: 'leaf', areas: 'pin', places: 'pin',
       mode: 'compass', bands: 'clock', level: 'leaf', langs: 'chat', pace: 'compass', diets: 'fork', allergies: 'fork', cuisine: 'fork',
       budget: 'wallet', includes: 'wallet', occasion: 'spark', notes: 'note', name: 'person', email: 'mail', phone: 'phone',
@@ -496,8 +684,13 @@
       const paths = QPATH[key] || QPATH.compass;
       return '<svg class="wl-qicon" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="#11b6bb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + paths.replace(/<(path|circle|rect) /g, '<$1 stroke-dasharray="1" ') + '</g></svg>';
     }
+    function basketHTML() {
+      const items = opts.basket || [];
+      if (!items.length) return '';
+      return '<div class="cz-basket" data-wl-in><p>' + esc(t.basketFrom) + '</p><div>' + items.map(name => '<span>' + esc(name) + '</span>').join('') + '</div></div>';
+    }
     function headHTML(s) {
-      return '<div class="wl-qicon-wrap">' + questionIcon(s) + '</div><div class="wl-head-block" data-wl-in>' + titleHTML(s.title) + (s.sub ? '<p class="cz-sub">' + esc(s.sub) + '</p>' : '') + '</div>';
+      return '<div class="wl-qicon-wrap">' + questionIcon(s) + '</div><div class="wl-head-block" data-wl-in>' + titleHTML(s.title) + (s.sub ? '<p class="cz-sub">' + esc(s.sub) + '</p>' : '') + '</div>' + (s.id === 'kind' ? basketHTML() : '');
     }
     function playMark(svg) {
       if (!svg) return;
@@ -516,12 +709,71 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout !== 'pills' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout !== 'pills' && layout !== 'photos' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
-        '<button type="button" class="cz-opt" data-value="' + esc(x.value) + '" ' + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
+        '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
+        (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
         (x.icon && ICO[x.icon] ? '<span class="cz-opt__ico">' + ICO[x.icon] + '</span>' : '') +
-        '<span class="cz-opt__txt"><b>' + esc(x.label) + '</b>' + (x.small ? '<small>' + esc(x.small) + '</small>' : '') + '</span>' +
+        '<span class="cz-opt__txt"><b>' + esc(x.label) + '</b>' + (x.small ? '<small>' + esc(x.small) + '</small>' : '') + (x.tag ? '<em>' + esc(x.tag) + '</em>' : '') + (x.code ? '<em>' + esc(x.code) + '</em>' : '') + '</span>' +
         '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
+    }
+    function calendarHTML(s) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const start = s.mode === 'range' ? plan.arrival : plan.preferred;
+      const end = s.mode === 'range' ? plan.departure : '';
+      const seed = parseDay(start) || today;
+      if (plan._calY == null) { plan._calY = seed.getFullYear(); plan._calM = seed.getMonth(); }
+      const y = plan._calY, m = plan._calM;
+      const label = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(y, m, 1));
+      const week = lang === 'it' ? ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const first = new Date(y, m, 1);
+      const lead = (first.getDay() + 6) % 7;
+      const count = new Date(y, m + 1, 0).getDate();
+      const cells = [];
+      for (let i = 0; i < lead; i++) cells.push('');
+      for (let day = 1; day <= count; day++) cells.push(isoDay(new Date(y, m, day)));
+      while (cells.length % 7) cells.push('');
+      const min = today.getFullYear() * 12 + today.getMonth();
+      const atMin = y * 12 + m <= min;
+      const nights = s.mode === 'range' ? nightsBetween(plan.arrival, plan.departure) : '';
+      const summary = s.mode === 'range'
+        ? (nights ? stayLength(nights) : t.chooseDates)
+        : (formatDay(plan.preferred) || t.chooseDate);
+      return '<div class="cz-cal" data-cal>' +
+        '<div class="cz-cal__bar"><button type="button" data-cal-prev aria-label="' + esc(t.prevMonth) + '"' + (atMin ? ' disabled' : '') + '>‹</button><strong>' + esc(label) + '</strong><button type="button" data-cal-next aria-label="' + esc(t.nextMonth) + '">›</button></div>' +
+        '<div class="cz-cal__week">' + week.map(d => '<span>' + d + '</span>').join('') + '</div>' +
+        '<div class="cz-cal__grid">' + cells.map(value => {
+          if (!value) return '<span></span>';
+          const past = parseDay(value) < today;
+          const on = value === start || (s.mode === 'range' && end && value === end);
+          const inside = s.mode === 'range' && start && end && value > start && value < end;
+          return '<button type="button" data-day="' + value + '"' + (past ? ' disabled' : '') + (on ? ' class="is-on"' : inside ? ' class="is-in"' : '') + '>' + Number(value.slice(8)) + '</button>';
+        }).join('') + '</div>' +
+        '<p class="cz-cal__sum">' + esc(summary) + '</p></div>';
+    }
+    function monthsHTML() {
+      const now = new Date();
+      const min = now.getFullYear() * 12 + now.getMonth();
+      const max = min + 17;
+      if (plan._monthYear == null) plan._monthYear = now.getFullYear();
+      const year = plan._monthYear;
+      const names = lang === 'it' ? ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const selected = new Set(String(plan.month || '').split(',').map(p => p.trim()).filter(p => /^\d{4}-\d{2}$/.test(p)));
+      return '<div class="cz-cal cz-months" data-months>' +
+        '<div class="cz-cal__bar"><button type="button" data-year-prev aria-label="' + esc(t.prevYear) + '"' + (year <= Math.floor(min / 12) ? ' disabled' : '') + '>‹</button><strong>' + year + '</strong><button type="button" data-year-next aria-label="' + esc(t.nextYear) + '"' + (year >= Math.floor(max / 12) ? ' disabled' : '') + '>›</button></div>' +
+        '<div class="cz-month-grid">' + names.map((name, index) => {
+          const key = year + '-' + String(index + 1).padStart(2, '0');
+          const at = year * 12 + index;
+          const on = selected.has(key);
+          return '<button type="button" data-month="' + key + '" role="checkbox" aria-checked="' + on + '"' + (at < min || at > max ? ' disabled' : '') + (on ? ' class="is-on"' : '') + '>' + name + '</button>';
+        }).join('') + '</div>' +
+        '<p class="cz-cal__sum">' + esc(formatMonths(plan.month) || t.chooseMonth) + '</p></div>';
+    }
+    function countsHTML(s) {
+      return '<div class="cz-counts" data-wl-row>' + s.counts.map(c => {
+        const v = Number(plan[c.key] || 0);
+        return '<div class="cz-count"><span>' + esc(c.label) + '</span><div><button type="button" data-count="' + c.key + '" data-dir="-1" aria-label="-">−</button><strong>' + v + '</strong><button type="button" data-count="' + c.key + '" data-dir="1" aria-label="+">+</button></div></div>';
+      }).join('') + '</div>';
     }
     function actionsHTML(s) {
       return '<div class="cz-actions" data-actions>' +
@@ -539,6 +791,14 @@
           '<div data-wl-note aria-live="polite"></div>' +
           (s.optional ? '<button type="button" class="wl-btn wl-skip" data-wl-skip>' + t.skip + '</button>' : '') + '</div></div></form>');
       }
+      if (s.kind === 'select') {
+        const v = plan[s.field] || '';
+        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
+          '<div class="wl-row" data-wl-row><div class="wl-grow"><label class="wl-ring"><select data-wl-input aria-label="' + esc(s.title) + '"><option value="">' + esc(s.placeholder || '') + '</option>' +
+          s.choices.map(name => '<option value="' + esc(name) + '"' + (v === name ? ' selected' : '') + '>' + esc(name) + '</option>').join('') +
+          '</select></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
+          '<div data-wl-note aria-live="polite"></div></div></div></form>');
+      }
       if (s.kind === 'textarea') {
         const v = plan[s.field] || '';
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
@@ -546,20 +806,33 @@
           '<div data-wl-note aria-live="polite"></div></div></div></form>');
       }
       if (s.kind === 'fields') {
+        const ages = Array.from({ length: 18 }, (_, n) => '<option value="' + n + '">' + n + '</option>').join('');
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in><div class="cz-fields" data-wl-row>' +
-          s.fields.map(f => '<div class="cz-field"><span>' + esc(f.label) + '</span><label class="wl-ring"><input data-age="' + f.key + '" type="text" inputmode="numeric" value="' + esc(plan.childAges[Number(f.key.slice(3))] || '') + '" aria-label="' + esc(f.label) + '"></label></div>').join('') +
+          s.fields.map(f => {
+            const cur = plan.childAges[Number(f.key.slice(3))] || '';
+            return '<div class="cz-field"><span>' + esc(f.label) + '</span><label class="wl-ring"><select data-age="' + f.key + '" aria-label="' + esc(f.label) + '"><option value="">' + esc(t.agePick) + '</option>' + ages.replace('value="' + cur + '"', 'value="' + cur + '" selected') + '</select></label></div>';
+          }).join('') +
           '</div>' + actionsHTML(s) + '</div></div></form>');
+      }
+      if (s.kind === 'calendar' || s.kind === 'months' || s.kind === 'counts') {
+        const body = s.kind === 'calendar' ? calendarHTML(s) : s.kind === 'months' ? monthsHTML() : countsHTML(s);
+        return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'slider' || s.kind === 'budget') {
         const isBudget = s.kind === 'budget';
         const min = isBudget ? 250 : s.min, max = isBudget ? 30000 : s.max, step = isBudget ? 50 : s.step;
         if (isBudget && !String(plan.budget || '').trim()) plan.budget = '1500';
-        const val = isBudget ? (Number(plan.budget) || 1500) : Number(plan[s.key] || 0);
+        if (s.key === 'rooms' && !String(plan.rooms || '').trim()) plan.rooms = '1';
+        const raw = s.key === 'rooms' ? Number(plan.rooms) || 1 : Number(plan[s.key] || 0);
+        const val = isBudget ? (Number(plan.budget) || 1500) : raw;
         const shown = isBudget ? ('€ ' + val) : String(val);
+        const typed = isBudget && plan._budgetEntry === 'type';
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in><div class="cz-budget" data-wl-row>' +
+          (isBudget ? '<div class="cz-budget-mode" role="radiogroup"><button type="button" data-budget-mode="slider" aria-checked="' + (!typed) + '">' + esc(t.budgetSlider) + '</button><button type="button" data-budget-mode="type" aria-checked="' + typed + '">' + esc(t.budgetType) + '</button></div>' : '') +
           '<output class="cz-budget__value" data-budget-output>' + esc(shown) + '</output>' +
-          '<input class="cz-range" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" aria-label="' + esc(s.title) + '">' +
-          '<div class="cz-scale"><span>' + min + '</span><span>' + max + (isBudget ? '+' : '') + '</span></div>' +
+          (typed
+            ? '<label class="cz-budget-type"><span>€</span><input data-budget-typed inputmode="numeric" value="' + esc(String(val)) + '" aria-label="' + esc(s.title) + '"></label>'
+            : '<input class="cz-range" type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + Math.min(max, Math.max(min, val)) + '" aria-label="' + esc(s.title) + '"><div class="cz-scale"><span>' + (isBudget ? '€ 250' : min) + '</span><span>' + (isBudget ? (lang === 'it' ? '€ 30.000' : '€ 30,000') : max) + '</span></div>') +
           (isBudget ? '<button type="button" class="wl-btn cz-unknown" data-budget-unknown>' + t.budgetUnknown + '</button>' : '') +
           '</div>' + actionsHTML(s) + '</div></div></form>');
       }
@@ -634,6 +907,7 @@
         blocks.forEach(b => enter(b, { wait: b.classList.contains('wl-head-block') ? .55 : .7, move: SETTLE }));
       }
       chrome();
+      saveDraft();
       if (dialog.open) focusStep();
     }
     function focusStep() {
@@ -670,7 +944,7 @@
         return;
       }
       const note = q('[data-wl-note]');
-      if (s.kind === 'text' || s.kind === 'textarea') {
+      if (s.kind === 'text' || s.kind === 'textarea' || s.kind === 'select') {
         const row = q('[data-wl-row]'), ring = q('.wl-ring'), sendEl = q('[data-wl-send]'), input = q('[data-wl-input]');
         const okNow = () => { const v = input.value; if (s.optional) return true; if (s.kind === 'textarea') return Boolean(v.trim()); return v.trim() !== '' && (!s.validate || !s.validate(v)); };
         const sync = (animate = true) => {
@@ -694,11 +968,13 @@
             }
           }
         };
-        input.addEventListener('input', () => {
+        const onField = () => {
           plan[s.field] = input.value;
           ring.removeAttribute('data-invalid'); if (note) note.innerHTML = '';
-          sync(); chrome();
-        });
+          sync(); chrome(); saveDraft();
+        };
+        input.addEventListener('input', onField);
+        input.addEventListener('change', onField);
         const skip = q('[data-wl-skip]');
         if (skip) skip.onclick = () => { plan[s.field] = ''; input.value = ''; advance(); };
         const fail = msg => {
@@ -725,6 +1001,7 @@
 
       if (s.kind === 'single' || s.kind === 'multi') {
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
+          if (btn.disabled) return;
           const v = btn.dataset.value, multi = s.kind === 'multi';
           if (multi) {
             const list = (plan[s.key] || []).slice();
@@ -736,38 +1013,119 @@
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
           else if (s.key === 'privacyChoice') plan.privacy = v === 'yes';
           else plan[s.key] = plan[s.key] === v ? '' : v;
-          if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; }
+          if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
+          if (s.key === 'flex') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
+          if (s.key === 'chauffeurPickup') plan.chauffeurFrom = '';
+          if (s.key === 'stay' && plan.stay && plan.stay !== 'none' && !plan.rooms) plan.rooms = '1';
+          if (s.key === 'stay' && plan.stay === 'none') { plan.rooms = ''; plan.wishes = []; }
+          if (s.key === 'categories') {
+            const keep = new Set();
+            data.CATEGORIES.forEach(cat => { if (plan.categories.includes(cat.id)) cat.items.forEach(item => keep.add(item.id)); });
+            plan.specs = plan.specs.filter(id => keep.has(id));
+          }
           refresh();
           el.querySelectorAll('.cz-opt').forEach(b => {
             const bv = b.dataset.value;
             const on = multi ? (plan[s.key] || []).includes(bv) : valueOf(s) === bv;
             b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
           });
-          changed();
+          changed(); saveDraft();
         });
       }
       if (s.kind === 'slider' || s.kind === 'budget') {
         const range = q('.cz-range'), out = q('[data-budget-output]');
         const paint = () => {
+          if (!range) return;
           const v = Number(range.value), min = Number(range.min), max = Number(range.max);
           range.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%');
           out.textContent = s.kind === 'budget' ? ('€ ' + v) : String(v);
         };
-        range.addEventListener('input', () => {
-          if (s.kind === 'budget') plan.budget = range.value;
+        if (range) range.addEventListener('input', () => {
+          if (s.kind === 'budget') { plan.budget = range.value; plan.budgetScope = ''; }
+          else if (s.key === 'rooms') plan.rooms = String(range.value);
           else plan[s.key] = Number(range.value);
           if (s.key === 'children') plan.childAges = Array.from({ length: plan.children }, (_, i) => plan.childAges[i] || '');
-          paint(); changed(); refresh();
+          if (s.key === 'adults' || s.key === 'children' || s.key === 'older') plan.group = suggestGroup();
+          paint(); changed(); refresh(); saveDraft();
+        });
+        const typed = q('[data-budget-typed]');
+        if (typed) typed.addEventListener('input', () => {
+          const digits = typed.value.replace(/[^\d]/g, '');
+          typed.value = digits;
+          const n = Math.min(30000, Math.max(0, Number(digits) || 0));
+          plan.budget = String(n);
+          plan.budgetScope = '';
+          out.textContent = '€ ' + n;
+          changed(); saveDraft();
+        });
+        el.querySelectorAll('[data-budget-mode]').forEach(btn => btn.onclick = () => {
+          plan._budgetEntry = btn.getAttribute('data-budget-mode');
+          if (plan._budgetEntry === 'slider') {
+            const snapped = Math.min(30000, Math.max(250, Math.round((Number(plan.budget) || 1500) / 50) * 50));
+            plan.budget = String(snapped);
+          }
+          render();
         });
         const unk = q('[data-budget-unknown]');
-        if (unk) unk.onclick = () => { plan.budget = plan.budget || '1500'; paint(); changed(); tryAdvance(); };
+        if (unk) unk.onclick = () => { plan.budget = plan.budget || '1500'; if (range) paint(); changed(); tryAdvance(); };
         paint();
       }
       if (s.kind === 'fields') {
-        el.querySelectorAll('[data-age]').forEach(inp => inp.addEventListener('input', () => {
+        el.querySelectorAll('[data-age]').forEach(inp => inp.addEventListener('change', () => {
           plan.childAges[Number(inp.dataset.age.slice(3))] = inp.value;
-          changed();
+          changed(); saveDraft();
         }));
+      }
+      if (s.kind === 'calendar') {
+        const redraw = () => { const box = q('[data-cal]'); if (box) box.outerHTML = calendarHTML(s); wireCalendar(el, s); changed(); saveDraft(); };
+        const wireCalendar = (rootEl, step) => {
+          rootEl.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+            if (plan._calM === 0) { plan._calY -= 1; plan._calM = 11; } else plan._calM -= 1;
+            redraw();
+          });
+          rootEl.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+            if (plan._calM === 11) { plan._calY += 1; plan._calM = 0; } else plan._calM += 1;
+            redraw();
+          });
+          rootEl.querySelectorAll('[data-day]').forEach(btn => btn.onclick = () => {
+            const value = btn.getAttribute('data-day');
+            if (step.mode === 'single') plan.preferred = value;
+            else if (!plan.arrival || plan.departure) { plan.arrival = value; plan.departure = ''; plan.nights = ''; }
+            else if (value < plan.arrival) { plan.departure = plan.arrival; plan.arrival = value; plan.nights = nightsBetween(plan.arrival, plan.departure); }
+            else { plan.departure = value; plan.nights = nightsBetween(plan.arrival, plan.departure); }
+            redraw();
+          });
+        };
+        wireCalendar(el, s);
+      }
+      if (s.kind === 'months') {
+        const redraw = () => { const box = q('[data-months]'); if (box) box.outerHTML = monthsHTML(); wireMonths(el); changed(); saveDraft(); };
+        const wireMonths = rootEl => {
+          rootEl.querySelector('[data-year-prev]')?.addEventListener('click', () => { plan._monthYear -= 1; redraw(); });
+          rootEl.querySelector('[data-year-next]')?.addEventListener('click', () => { plan._monthYear += 1; redraw(); });
+          rootEl.querySelectorAll('[data-month]').forEach(btn => btn.onclick = () => {
+            const key = btn.getAttribute('data-month');
+            const set = new Set(String(plan.month || '').split(',').map(p => p.trim()).filter(p => /^\d{4}-\d{2}$/.test(p)));
+            if (set.has(key)) set.delete(key); else set.add(key);
+            plan.month = [...set].sort().join(', ');
+            redraw();
+          });
+        };
+        wireMonths(el);
+      }
+      if (s.kind === 'counts') {
+        const bindCounts = () => {
+          el.querySelectorAll('[data-count]').forEach(btn => btn.onclick = () => {
+            const spec = s.counts.find(c => c.key === btn.getAttribute('data-count'));
+            const next = Math.min(spec.max, Math.max(spec.min, Number(plan[spec.key] || 0) + Number(btn.getAttribute('data-dir'))));
+            plan[spec.key] = next;
+            const box = q('.cz-counts');
+            if (box) box.outerHTML = countsHTML(s);
+            bindCounts();
+            changed(); saveDraft();
+          });
+        };
+        bindCounts();
       }
       const skip = q('[data-skip]');
       if (skip) skip.onclick = () => advance();
@@ -839,6 +1197,7 @@
       try {
         const result = await opts.submit(plan, lang);
         sentSummary = result && result.summary ? result.summary : '';
+        try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
       } finally {
         busy = false;
       }
