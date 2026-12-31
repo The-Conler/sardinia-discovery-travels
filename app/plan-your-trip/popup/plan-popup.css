@@ -85,7 +85,7 @@
   box-shadow: 0 0 0 var(--ring-w) var(--ring), 0 0 0 calc(var(--ring-w) + 2px) var(--glow);
   transition: box-shadow .15s ease; outline: none;
 }
-.wl-ring:focus-within, button.wl-ring:focus-visible { --ring: color-mix(in oklab, var(--accent, var(--site-color-accent)) 60%, transparent); --ring-w: 2px; --glow: color-mix(in oklab, var(--accent, var(--site-color-accent)) 20%, transparent); }
+.wl-ring:focus-within, button.wl-ring:focus-visible { --ring: #11b6bb; --ring-w: 1px; --glow: transparent; }
 .wl-ring[data-valid] { --accent: var(--wl-success-ring); --ring: var(--wl-success-ring); --ring-w: 2px; }
 .wl-ring[data-invalid] { --accent: var(--wl-danger); --ring: var(--wl-danger); --ring-w: 2px; }
 .wl-ring input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; caret-color: var(--site-color-accent); height: 100%; }
@@ -226,8 +226,8 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 }
 [data-plan-modal] .cz-opt:hover { background: rgba(255, 255, 255, .06); }
 [data-plan-modal] .cz-opt:active { scale: .985; }
-[data-plan-modal] .cz-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in oklab, var(--site-color-accent) 60%, transparent), 0 0 0 4px color-mix(in oklab, var(--site-color-accent) 20%, transparent); }
-[data-plan-modal] .cz-opt[aria-checked="true"], [data-plan-modal] .cz-opt[aria-pressed="true"] { box-shadow: 0 0 0 2px #11b6bb; }
+[data-plan-modal] .cz-opt:focus-visible { outline: none; box-shadow: 0 0 0 1px #11b6bb; }
+[data-plan-modal] .cz-opt[aria-checked="true"], [data-plan-modal] .cz-opt[aria-pressed="true"] { box-shadow: 0 0 0 1px #11b6bb; }
 [data-plan-modal] .cz-opt__ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--site-button-background); font-size: 14px; color: var(--wl-primary); transition: background .15s, color .15s; }
 [data-plan-modal] .cz-opt[aria-checked="true"] .cz-opt__ico, [data-plan-modal] .cz-opt[aria-pressed="true"] .cz-opt__ico { background: #11b6bb; color: #fff; }
 [data-plan-modal] .cz-opt__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
@@ -270,7 +270,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-plan-modal] .cz-check input::after { content: ""; width: 10px; height: 6px; border-left: 1.8px solid #121313; border-bottom: 1.8px solid #121313; transform: rotate(-45deg) translate(1px, -1px); opacity: 0; transition: opacity .15s; }
 [data-plan-modal] .cz-check input:checked { background: #11b6bb; box-shadow: 0 0 0 1px var(--site-color-text); }
 [data-plan-modal] .cz-check input:checked::after { opacity: 1; }
-[data-plan-modal] .cz-check input:focus-visible { outline: none; box-shadow: 0 0 0 2px color-mix(in oklab, var(--site-color-accent) 60%, transparent); }
+[data-plan-modal] .cz-check input:focus-visible { outline: none; box-shadow: 0 0 0 1px #11b6bb; }
 [data-plan-modal] .cz-check small { color: var(--wl-tertiary); }
 [data-plan-modal] .cz-check a { color: inherit; }
 [data-plan-modal] .cz-checks[data-invalid] .cz-check input[required] { box-shadow: 0 0 0 2px var(--wl-danger); }
@@ -300,7 +300,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-plan-modal] .cz-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px #11b6bb, 0 2px 6px rgba(0,0,0,.35); }
 [data-plan-modal] .cz-range:active::-webkit-slider-thumb { scale: 1.1; }
 [data-plan-modal] .cz-range:focus-visible { outline: none; }
-[data-plan-modal] .cz-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px #11b6bb, 0 0 0 6px color-mix(in oklab, #11b6bb 25%, transparent); }
+[data-plan-modal] .cz-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 1px #11b6bb, 0 2px 6px rgba(0,0,0,.35); }
 [data-plan-modal] .cz-budget[data-unknown] .cz-range { opacity: .4; }
 [data-plan-modal] .cz-scale { display: flex; justify-content: space-between; width: 100%; font-size: 13px; color: var(--wl-tertiary); margin-top: -10px; }
 [data-plan-modal] .cz-tiers { display: flex; justify-content: space-between; width: 100%; gap: 6px; }
