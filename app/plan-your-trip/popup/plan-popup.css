@@ -389,9 +389,8 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-plan-modal] .wl-title { color: #f8f4ee; }
 [data-plan-modal] .wl-logo { display: block; height: 36px; width: auto; }
 [data-plan-modal] .wl-qicon-wrap { display: flex; justify-content: center; flex: none; }
-[data-plan-modal] .wl-qicon { width: 64px; height: 64px; color: var(--wl-success); }
-[data-plan-modal] .wl-qicon circle { transform-box: fill-box; transform-origin: center; }
-[data-plan-modal] .wl-done .wl-check { width: 64px; height: 64px; }
+[data-plan-modal] .wl-qicon { width: 44px; height: 44px; color: #11b6bb; transform-origin: center; }
+[data-plan-modal] .wl-done .wl-check { width: 44px; height: 44px; color: #11b6bb; transform-origin: center; }
 [data-plan-modal] .wl-form { gap: 20px; }
 [data-plan-modal] .wl-screen { overflow: hidden; }
 [data-plan-modal] .cz-options.cz-pills { gap: 6px; }

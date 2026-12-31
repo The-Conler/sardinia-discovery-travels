@@ -494,17 +494,16 @@
     function questionIcon(s) {
       const key = STEP_ICON[s.id] || (String(s.id).indexOf('specs-') === 0 ? 'leaf' : 'compass');
       const paths = QPATH[key] || QPATH.compass;
-      return '<svg class="wl-check wl-qicon" width="64" height="64" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + paths.replace(/<(path|circle|rect) /g, '<$1 stroke-dasharray="1" ') + '</g></svg>';
+      return '<svg class="wl-qicon" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="#11b6bb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + paths.replace(/<(path|circle|rect) /g, '<$1 stroke-dasharray="1" ') + '</g></svg>';
     }
     function headHTML(s) {
       return '<div class="wl-qicon-wrap">' + questionIcon(s) + '</div><div class="wl-head-block" data-wl-in>' + titleHTML(s.title) + (s.sub ? '<p class="cz-sub">' + esc(s.sub) + '</p>' : '') + '</div>';
     }
     function playMark(svg) {
       if (!svg) return;
-      const c = svg.querySelector('circle');
-      anim(c, { scale: [.6, 1] }, { duration: 250, delay: 100, easing: 'cubic-bezier(.34,1.56,.64,1)' });
-      anim(c, { opacity: [0, 1] }, { duration: 200, delay: 100, easing: 'ease-out' });
-      svg.querySelectorAll('path, rect, g circle').forEach(p => {
+      anim(svg, { scale: [.6, 1] }, { duration: 250, delay: 100, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+      anim(svg, { opacity: [0, 1] }, { duration: 200, delay: 100, easing: 'ease-out' });
+      svg.querySelectorAll('path, rect, circle').forEach(p => {
         anim(p, { strokeDashoffset: [1, 0] }, { duration: 400, delay: 400, easing: 'ease-out' });
         anim(p, { opacity: [0, 1] }, { duration: 120, delay: 400 });
       });
@@ -576,7 +575,7 @@
     function renderDone(s) {
       return make('<div class="wl-screen wl-done wl-contact-done">' +
         '<div data-wl-in><img class="wl-logo" src="' + esc(opts.logoSrc || '/sardinia-logo.webp') + '" alt="Sardinia Discovery Travels"></div>' +
-        '<div data-wl-in><svg class="wl-check" width="48" height="48" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M8.35 12.46 11.16 15.25 15.85 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/></svg></div>' +
+        '<div data-wl-in><svg class="wl-check" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 12.4 10.1 17 18.6 7.4" pathLength="1" stroke="#11b6bb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/></svg></div>' +
         '<div data-wl-in><h3 class="wl-title" id="cm-title">' + esc(s.title) + '</h3></div>' +
         '<div data-wl-in><p class="wl-first" style="margin-inline:auto!important">' + esc(t.doneSub) + '</p></div>' +
         '<div class="wl-alt" data-wl-in>' +
