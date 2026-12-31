@@ -7,6 +7,7 @@ import { experienceById, maxGuestsFor } from "../basket/lookup";
 import { clearBasket, readBasket, toggleBasket, updateBasket } from "../basket/store";
 import { experienceStock } from "../stock/slots";
 import { useSiteLang } from "../siteLang";
+import { cardFaceFor } from "./cardFace";
 import { AVAIL_OPEN, BASKET_REVIEW_OPEN, type AvailabilityOpen } from "./open";
 import { quoteAvailability } from "./quote";
 import { submitAvailabilityState } from "./submit";
@@ -17,6 +18,9 @@ type LineState = {
   id: string;
   title: string;
   photo: string;
+  photoPos?: string;
+  category: string;
+  meta: string[];
   page: string;
   date: string;
   period: string;
@@ -30,11 +34,15 @@ type LineState = {
 function linesFromBasket(lang: "en" | "it"): LineState[] {
   return readBasket().map((line) => {
     const item = experienceById(line.id, lang);
-    const src = item ? (item.image || experienceStock(item.title) || "") : "";
+    const face = cardFaceFor(line.id, lang);
+    const src = face?.photo || (item ? (item.image || experienceStock(item.title) || "") : "");
     return {
       id: line.id,
-      title: item?.title || line.id,
+      title: face?.title || item?.title || line.id,
       photo: src,
+      photoPos: face?.photoPos,
+      category: face?.category || item?.category || "",
+      meta: face?.meta || [],
       page: item?.page || "",
       date: line.date,
       period: line.period,
@@ -70,10 +78,16 @@ export function AvailabilityHost() {
       const detail = (event as CustomEvent<AvailabilityOpen>).detail;
       if (!detail) return;
       const perPerson = Boolean(detail.rates?.some((row) => row.adult != null || row.reduced != null || row.child != null));
+      const face = cardFaceFor(detail.id, ui);
       setJob({
         mode: "experience",
         seed: {
           ...detail,
+          title: face?.title || detail.title,
+          photo: face?.photo || detail.photo,
+          photoPos: face?.photoPos,
+          category: face?.category || "",
+          meta: face?.meta || [],
           people: Math.min(detail.maxGuests, Math.max(1, detail.people || 1)),
           perPerson,
           exclusive: Boolean(detail.exclusive),

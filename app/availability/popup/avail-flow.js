@@ -343,11 +343,21 @@
       const paths = QPATH[key] || QPATH.compass;
       return '<svg class="wl-qicon" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="#11b6bb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + paths.replace(/<(path|circle|rect) /g, '<$1 stroke-dasharray="1" ') + '</g></svg>';
     }
+    function cardHTML(card) {
+      if (!card || !card.title) return '';
+      const meta = (card.meta || []).filter(Boolean).map(item => '<span>' + esc(item) + '</span>').join('');
+      return '<article class="xp-card xp-card-mini">' +
+        '<div class="xp-card-photo">' + (card.photo ? '<img src="' + esc(card.photo) + '" alt=""' + (card.photoPos ? ' style="object-position:' + esc(card.photoPos) + '"' : '') + '>' : '') + '</div>' +
+        '<div class="xp-card-blur" aria-hidden="true"></div>' +
+        '<div class="xp-card-shade" aria-hidden="true"></div>' +
+        (card.category ? '<div class="xp-card-top"><span class="xp-card-badge">' + esc(card.category) + '</span></div>' : '') +
+        '<div class="xp-card-body"><h3>' + esc(card.title) + '</h3>' + (meta ? '<div class="xp-card-meta">' + meta + '</div>' : '') + '</div>' +
+        '</article>';
+    }
     function xpHTML() {
       if (mode === 'experience') {
         if (!state.title) return '';
-        return '<div class="cz-xp" data-wl-in>' + (state.photo ? '<img src="' + esc(state.photo) + '" alt="">' : '') +
-          '<div><b>' + esc(state.title) + '</b>' + (state.price ? '<span>' + esc(state.price) + '</span>' : '') + '</div></div>';
+        return '<div class="cz-xp" data-wl-in>' + cardHTML(state) + '</div>';
       }
       return '';
     }
@@ -432,10 +442,7 @@
       }).join('') + '</div>';
     }
     function listHTML() {
-      return '<div class="cz-lines" data-wl-row>' + (state.lines || []).map(line =>
-        '<div class="cz-line">' + (line.photo ? '<img src="' + esc(line.photo) + '" alt="">' : '') +
-        '<div><b>' + esc(line.title) + '</b><span>' + esc([line.date ? formatDay(line.date) : '', line.period ? formatMonths(line.period) : '', line.people ? String(line.people) : ''].filter(Boolean).join(' · ')) + '</span></div></div>'
-      ).join('') + '</div>';
+      return '<div class="cz-lines" data-wl-row>' + (state.lines || []).map(line => cardHTML(line)).join('') + '</div>';
     }
     function whenHTML(s) {
       const line = lineAt(s.lineId) || { date: '', period: '', mode: 'date' };
