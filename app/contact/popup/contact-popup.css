@@ -484,6 +484,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-contact-modal] .cz-slot { height: 36px; border: 0; border-radius: 999px; background: #121313; color: #f4f2ec; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 [data-contact-modal] .cz-slot.is-on { box-shadow: 0 0 0 2px #11b6bb; }
 [data-contact-modal] .cz-attach { display: flex; width: 100%; margin-top: 10px; }
+[data-contact-modal] .wl-form:has(.cz-area-row[data-ready]) .cz-attach { padding-right: 72px; }
 [data-contact-modal] .cz-file { position: relative; display: flex; width: 100%; }
 [data-contact-modal] .cz-file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 [data-contact-modal] .cz-file span { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px 14px; border: 1px dashed rgba(244,242,236,.28); border-radius: 16px; background: #121313; color: #f4f2ec; font-size: 14px; line-height: 18px; cursor: pointer; }
@@ -536,6 +537,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
   [data-contact-modal] .cz-opt__txt b { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   [data-contact-modal] .cz-options:not(.cz-pills) .cz-opt__txt b { display: block; -webkit-line-clamp: unset; overflow: visible; }
   [data-contact-modal] .wl-row[data-ready] > .wl-spacer { width: 68px; }
+  [data-contact-modal] .wl-form:has(.cz-area-row[data-ready]) .cz-attach { padding-right: 68px; }
   [data-contact-modal] .wl-send { right: 0; }
   [data-contact-modal] .wl-btn.wl-arrow { width: 56px; }
   [data-contact-modal] .wl-contact-done .wl-alt {
