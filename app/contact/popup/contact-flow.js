@@ -69,7 +69,7 @@
       emailPh: 'you@example.com',
       messageTitle: 'What would you like to write?',
       messagePh: 'Your message...',
-      fileChoose: 'Choose a file',
+      fileChoose: 'Attach a PDF or a photo (optional)',
       fileRemove: 'Remove',
       whatsappTitle: 'Do you have WhatsApp?',
       ratherTitle: 'Or would you rather be contacted by phone call?',
@@ -105,7 +105,7 @@
       emailPh: 'tu@esempio.com',
       messageTitle: 'Cosa vuoi scriverci?',
       messagePh: 'Il tuo messaggio...',
-      fileChoose: 'Scegli un file',
+      fileChoose: 'Allega un PDF o una foto (facoltativo)',
       fileRemove: 'Rimuovi',
       whatsappTitle: 'Hai WhatsApp?',
       ratherTitle: 'Oppure preferisci essere contattato con una telefonata?',
@@ -463,13 +463,17 @@
         '<button type="button" class="cz-slot' + (plan.time === slot ? ' is-on' : '') + '" data-slot="' + slot + '">' + slot + '</button>'
       ).join('') + '</div>';
     }
+    const CLIP_ICON = '<svg class="cz-attach-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11b6bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a5 5 0 0 1-7.1-7.1l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
+    const FILE_ICON = '<svg class="cz-attach-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11b6bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
+    const X_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     function attachHTML() {
       const chosen = Boolean(plan.fileName);
       return '<div class="cz-attach" data-attach>' +
-        '<label class="cz-file"' + (chosen ? ' hidden' : '') + '><input data-file type="file" accept="application/pdf,image/*"><span>' + esc(t.fileChoose) + '</span></label>' +
+        '<label class="cz-file"' + (chosen ? ' hidden' : '') + '><input data-file type="file" accept="application/pdf,image/*"><span>' + CLIP_ICON + '<b>' + esc(t.fileChoose) + '</b></span></label>' +
         '<div class="cz-attach-chosen"' + (chosen ? '' : ' hidden') + '>' +
+        FILE_ICON +
         '<span class="cz-attach-name" data-file-name>' + esc(plan.fileName || '') + '</span>' +
-        '<button type="button" class="cz-attach-remove" data-file-remove>' + esc(t.fileRemove) + '</button>' +
+        '<button type="button" class="cz-attach-remove" data-file-remove aria-label="' + esc(t.fileRemove) + '">' + X_ICON + '</button>' +
         '</div></div>';
     }
     function actionsHTML(s) {
