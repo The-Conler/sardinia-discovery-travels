@@ -409,6 +409,22 @@
   [data-plan-modal] .wl-contact-done .wl-alt { flex-wrap: nowrap; gap: 6px; }
   [data-plan-modal] .wl-contact-done .wl-alt .wl-btn { flex: 1 1 0; height: 44px; font-size: 13px; padding: 0 8px; }
 }
+@media (max-width: 767px) {
+  [data-plan-modal] .wl-screen { padding-inline: 3px; }
+  [data-plan-modal] .wl-done .wl-alt { width: 100%; max-width: 100%; min-width: 0; }
+  [data-plan-modal] .wl-contact-done .wl-alt {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 8px;
+  }
+  [data-plan-modal] .wl-contact-done .wl-alt .wl-btn {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
 [data-plan-modal] .wl-as { align-items: center; justify-content: center; }
 [data-plan-modal] .wl-ring { background: #121313; color: #f4f2ec; }
 [data-plan-modal] .cz-opt { background: #121313; color: #f4f2ec; }
