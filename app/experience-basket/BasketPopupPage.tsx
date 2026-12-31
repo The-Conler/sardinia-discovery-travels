@@ -5,6 +5,7 @@ import { useSiteLang } from "../siteLang";
 import { basketCopy } from "../basket/copy";
 import { readBasket } from "../basket/store";
 import { openBasketReviewPopup } from "../availability/open";
+import "../plan-your-trip/popup/plan-popup.css";
 import "../availability/popup/avail-popup.css";
 
 export function BasketPopupPage() {

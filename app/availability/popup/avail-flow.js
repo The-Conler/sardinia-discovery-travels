@@ -14,6 +14,7 @@
     boat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h16l-1.6 4H5.6z"/><path d="M7 15V9h10v6M12 9V6"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
     bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2L15 14"/></svg>',
   };
 
   const COPY = {
@@ -376,7 +377,7 @@
     function optionsHTML(s) {
       const selected = v => valueOf(s) === v;
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout !== 'pills' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="radiogroup">' + s.options().map(x =>
         '<button type="button" class="cz-opt" data-value="' + esc(x.value) + '" aria-checked="' + selected(x.value) + '">' +
         (x.icon && ICO[x.icon] ? '<span class="cz-opt__ico">' + ICO[x.icon] + '</span>' : '') +
@@ -447,9 +448,9 @@
     function whenHTML(s) {
       const line = lineAt(s.lineId) || { date: '', period: '', mode: 'date' };
       const modeWhen = line.mode || (line.period && !line.date ? 'period' : 'date');
-      return '<div class="cz-when-tabs" role="radiogroup">' +
-        '<button type="button" data-when="date" aria-checked="' + (modeWhen === 'date') + '">' + esc(t.dateTab) + '</button>' +
-        '<button type="button" data-when="period" aria-checked="' + (modeWhen === 'period') + '">' + esc(t.periodTab) + '</button></div>' +
+      return '<div class="cz-options cz-pills" role="radiogroup">' +
+        '<button type="button" class="cz-opt" data-when="date" aria-checked="' + (modeWhen === 'date') + '"><span class="cz-opt__ico">' + ICO.calendar + '</span><span class="cz-opt__txt"><b>' + esc(t.dateTab) + '</b></span><span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>' +
+        '<button type="button" class="cz-opt" data-when="period" aria-checked="' + (modeWhen === 'period') + '"><span class="cz-opt__ico">' + ICO.clock + '</span><span class="cz-opt__txt"><b>' + esc(t.periodTab) + '</b></span><span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button></div>' +
         (modeWhen === 'period' ? monthsHTML(line.period) : calendarHTML(line.date));
     }
     function actionsHTML(s) {
@@ -486,12 +487,14 @@
         const body = s.kind === 'list' ? listHTML() : countsHTML(s);
         return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + actionsHTML(s) + '</div></div></form>');
       }
-      return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
-        '<div class="cz-group" data-wl-row>' + optionsHTML(s) + '</div>' + actionsHTML(s) + '</div></div></form>');
+      const many = s.options().length > 8;
+      const lots = s.options().length > 12;
+      return make('<form novalidate class="wl-screen' + (many ? ' cz-top cz-many' : '') + (lots ? ' cz-lots' : '') + '"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
+        '<div class="cz-group' + (many ? ' cz-scroll' : '') + '" data-wl-row>' + optionsHTML(s) + '</div>' + actionsHTML(s) + '</div></div></form>');
     }
 
     const WA_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
-    const GM_ICON = '<svg width="22" height="17" viewBox="0 0 88 66" aria-hidden="true"><path fill="#4285f4" d="M6 66h14V32L0 17v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M68 66h14c3.32 0 6-2.69 6-6V17L68 32"/><path fill="#fbbc04" d="M68 6v26l20-15V9c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M20 32V6l24 18 24-18v26L44 50"/><path fill="#c5221f" d="M0 9v8l20 15V6L14.6 1.8C8.66-2.65.2 1.58.2 9"/></svg>';
+    const GM_ICON = '<svg width="22" height="17" viewBox="52 42 88 66" aria-hidden="true"><path fill="#4285f4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34a853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/><path fill="#fbbc04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#ea4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#c5221f" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg>';
     const PDF_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
     function renderDone(s) {
       return make('<div class="wl-screen wl-done wl-contact-done">' +
@@ -763,8 +766,6 @@
         li.lastChild.textContent = d.label;
         if (d.on && !d.complete) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
-      const mini = root.querySelector('[data-avail-mini]');
-      if (mini) mini.textContent = mode === 'experience' ? (state.title || '') : (lang === 'it' ? 'La tua selezione' : 'Your trip selection');
     }
 
     function go(i) {

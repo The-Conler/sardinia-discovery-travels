@@ -11,6 +11,7 @@ import { cardFaceFor } from "./cardFace";
 import { AVAIL_OPEN, BASKET_REVIEW_OPEN, type AvailabilityOpen } from "./open";
 import { quoteAvailability } from "./quote";
 import { submitAvailabilityState } from "./submit";
+import "../plan-your-trip/popup/plan-popup.css";
 import "./popup/avail-popup.css";
 import "./popup/avail-flow.d.ts";
 
@@ -194,7 +195,6 @@ export function AvailabilityHost() {
               </div>
               <div className="wl-as" data-wl-as>
                 <img className="wl-logo" src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
-                <span className="cz-xp-mini" data-avail-mini />
               </div>
               <button type="button" className="wl-btn wl-icon wl-close" data-wl-close aria-label={it ? "Chiudi" : "Close"}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="m7 7 10 10M17 7 7 17" /></svg>
