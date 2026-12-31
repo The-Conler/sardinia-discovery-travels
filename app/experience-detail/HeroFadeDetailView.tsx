@@ -57,11 +57,13 @@ export function HeroFadeDetailView({
   booking,
   basketOn = false,
   onBasket,
+  onCheck,
 }: {
   model: DetailModel;
   booking: ReactNode;
   basketOn?: boolean;
   onBasket?: () => void;
+  onCheck?: () => void;
 }) {
   const copy = detailCopy(model.it);
   const photos = model.photos.filter((photo) => photo.src);
@@ -319,7 +321,7 @@ export function HeroFadeDetailView({
             <small>{price}</small>
           </div>
           <div className="hf-cta-actions">
-            <button type="button" className="hf-cta-go" onClick={scrollToBook}>{copy.request}</button>
+            <button type="button" className="hf-cta-go" onClick={onCheck || scrollToBook}>{copy.request}</button>
             <button type="button" className="hf-cta-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
               <BagIcon />
               {basket.length > 0 ? <i>{basket.length}</i> : null}

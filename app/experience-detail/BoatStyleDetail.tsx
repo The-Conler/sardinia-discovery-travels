@@ -11,11 +11,13 @@ export function BoatStyleDetail({
   booking,
   basketOn = false,
   onBasket,
+  onCheck,
 }: {
   model: DetailModel;
   booking: ReactNode;
   basketOn?: boolean;
   onBasket?: () => void;
+  onCheck?: () => void;
 }) {
   const [phone, setPhone] = useState(false);
   useEffect(() => {
@@ -26,7 +28,7 @@ export function BoatStyleDetail({
     return () => mq.removeEventListener("change", sync);
   }, []);
   if (phone) {
-    return <HeroFadeDetailView model={model} booking={booking} basketOn={basketOn} onBasket={onBasket} />;
+    return <HeroFadeDetailView model={model} booking={booking} basketOn={basketOn} onBasket={onBasket} onCheck={onCheck} />;
   }
-  return <ExperienceDetailView model={model} booking={booking} />;
+  return <ExperienceDetailView model={model} booking={booking} onCheck={onCheck} />;
 }

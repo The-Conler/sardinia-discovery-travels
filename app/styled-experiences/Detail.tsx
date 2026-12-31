@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { askHref } from "../contact/ask";
+import { openAvailabilityPopup } from "../availability/open";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { useSiteLang } from "../siteLang";
@@ -77,14 +77,36 @@ export function Detail({ card }: { card: StyledCard }) {
       model={model}
       basketOn={inBasket}
       onBasket={saveGuests}
+      onCheck={() => {
+        if (!inBasket) toggleBasket(id);
+        updateBasket(id, { date, people: guests });
+        openAvailabilityPopup({
+          id,
+          title,
+          photo: card.image,
+          date,
+          people: guests,
+          maxGuests,
+          basketOn: true,
+          page: card.href ?? `/${card.group}/${card.slug}`,
+        });
+      }}
       booking={(
         <BookingCard
           it={it}
           onCheck={() => {
             if (!inBasket) toggleBasket(id);
             updateBasket(id, { date, people: guests });
-            const bits = [title, date, guests ? `${guests} ${it ? "persone" : "guests"}` : ""].filter(Boolean);
-            window.location.href = askHref(card.slug, bits.join(" · "));
+            openAvailabilityPopup({
+              id,
+              title,
+              photo: card.image,
+              date,
+              people: guests,
+              maxGuests,
+              basketOn: true,
+              page: card.href ?? `/${card.group}/${card.slug}`,
+            });
           }}
           onBasket={saveGuests}
           basketOn={inBasket}

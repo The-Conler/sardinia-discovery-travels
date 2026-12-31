@@ -10,6 +10,7 @@ import { experienceStock } from "../stock/slots";
 import { EXPERIENCES_HREF, basketCopy } from "./copy";
 import { experienceById } from "./lookup";
 import { BASKET_CHANGE, BASKET_OPEN, clearBasket, openBasketDrawer, removeFromBasket, useBasket, type BasketChange, type BasketLine } from "./store";
+import { openBasketReviewPopup, openPlanTripPopup } from "../availability/open";
 import "./basket.css";
 
 function BagIcon() {
@@ -272,9 +273,9 @@ export function BasketChrome() {
                   <strong>{t.freeLead}</strong>
                   <span>{t.freeSub}</span>
                 </div>
-                <a className="xb-primary xb-desk-only" href="/experience-basket">{t.review} <UiArrow /></a>
-                <a className="xb-primary xb-phone-only" href="/experience-basket">{t.checkout} <UiArrow /></a>
-                <a className="xb-secondary" href="/plan-your-trip?from=basket">{t.continuePlan}</a>
+                <button type="button" className="xb-primary xb-desk-only" onClick={() => { close(); openBasketReviewPopup(); }}>{t.review} <UiArrow /></button>
+                <button type="button" className="xb-primary xb-phone-only" onClick={() => { close(); openBasketReviewPopup(); }}>{t.checkout} <UiArrow /></button>
+                <button type="button" className="xb-secondary" onClick={() => { close(); openPlanTripPopup(true); }}>{t.continuePlan}</button>
                 <p className="xb-desk-only">{t.note}</p>
               </footer>
             )}
