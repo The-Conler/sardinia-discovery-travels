@@ -459,20 +459,23 @@
         }).join('') + '</div></div>';
     }
     function slotsHTML() {
-      return '<div class="cz-slots" data-wl-row>' + slots().map(slot =>
-        '<button type="button" class="cz-slot' + (plan.time === slot ? ' is-on' : '') + '" data-slot="' + slot + '">' + slot + '</button>'
+      return '<div class="cz-options cz-pills" role="radiogroup" data-wl-row>' + slots().map(slot =>
+        '<button type="button" class="cz-opt" data-slot="' + slot + '" aria-checked="' + (plan.time === slot) + '">' +
+        '<span class="cz-opt__txt"><b>' + slot + '</b></span>' +
+        '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>'
       ).join('') + '</div>';
     }
-    const CLIP_ICON = '<svg class="cz-attach-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11b6bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a5 5 0 0 1-7.1-7.1l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
-    const FILE_ICON = '<svg class="cz-attach-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#11b6bb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
+    const CLIP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-9.2 9.2a5 5 0 0 1-7.1-7.1l9.2-9.2a3.5 3.5 0 0 1 5 5l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>';
+    const FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>';
     const X_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
     function attachHTML() {
       const chosen = Boolean(plan.fileName);
-      return '<div class="cz-attach" data-attach>' +
-        '<label class="cz-file"' + (chosen ? ' hidden' : '') + '><input data-file type="file" accept="application/pdf,image/*"><span>' + CLIP_ICON + '<b>' + esc(t.fileChoose) + '</b></span></label>' +
-        '<div class="cz-attach-chosen"' + (chosen ? '' : ' hidden') + '>' +
-        FILE_ICON +
-        '<span class="cz-attach-name" data-file-name>' + esc(plan.fileName || '') + '</span>' +
+      return '<div class="cz-attach cz-options cz-pills" data-attach>' +
+        '<label class="cz-opt cz-file"' + (chosen ? ' hidden' : '') + '><input data-file type="file" accept="application/pdf,image/*"><span class="cz-opt__ico">' + CLIP_ICON + '</span><span class="cz-opt__txt"><b>' + esc(t.fileChoose) + '</b></span></label>' +
+        '<div class="cz-opt cz-attach-chosen"' + (chosen ? '' : ' hidden') + ' aria-checked="true">' +
+        '<span class="cz-opt__ico">' + FILE_ICON + '</span>' +
+        '<span class="cz-opt__txt"><b class="cz-attach-name" data-file-name>' + esc(plan.fileName || '') + '</b></span>' +
+        '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span>' +
         '<button type="button" class="cz-attach-remove" data-file-remove aria-label="' + esc(t.fileRemove) + '">' + X_ICON + '</button>' +
         '</div></div>';
     }
@@ -519,7 +522,7 @@
       if (s.kind === 'calendar' || s.kind === 'months' || s.kind === 'counts' || s.kind === 'book' || s.kind === 'slots') {
         const body = s.kind === 'book' ? bookHTML() : s.kind === 'slots' ? slotsHTML() : s.kind === 'calendar' ? calendarHTML(s) : s.kind === 'months' ? monthsHTML() : countsHTML(s);
         const extra = s.id === 'rather' ? '<p class="cz-note-center"><a href="https://apps.apple.com/app/whatsapp-messenger/id310633997" target="_blank" rel="noreferrer noopener">' + esc(t.appStore) + '</a> · <a href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" rel="noreferrer noopener">' + esc(t.play) + '</a></p>' : '';
-        return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + extra + actionsHTML(s) + '</div></div></form>');
+        return make('<form novalidate class="wl-screen' + (s.kind === 'slots' ? ' cz-many' : '') + '"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + extra + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'slider' || s.kind === 'budget') {
         const isBudget = s.kind === 'budget';
@@ -880,7 +883,7 @@
       if (s.kind === 'slots') {
         el.querySelectorAll('[data-slot]').forEach(btn => btn.onclick = () => {
           plan.time = btn.getAttribute('data-slot');
-          el.querySelectorAll('[data-slot]').forEach(b => b.classList.toggle('is-on', b.getAttribute('data-slot') === plan.time));
+          el.querySelectorAll('[data-slot]').forEach(b => b.setAttribute('aria-checked', String(b.getAttribute('data-slot') === plan.time)));
           changed(); saveDraft();
         });
       }
