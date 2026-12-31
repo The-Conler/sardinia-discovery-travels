@@ -485,6 +485,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 .xb-popup-page h1 { margin: 0 0 12px; font: 500 32px/1.2 var(--font-display-serif), "Playfair Display", Georgia, serif; color: #f8f4ee; }
 .xb-popup-page p { margin: 0 0 24px; color: #b9b1a7; max-width: 42ch; }
 .xb-popup-reopen { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: #11b6bb; color: #121313; font: 500 15px/1 var(--font-geist-sans), Geist, sans-serif; cursor: pointer; }
+[data-avail-modal] .wl-screen .cz-cal__grid button { height: 28px; }
 [data-avail-modal] .cz-xp {
   display: flex; align-items: center; gap: 12px; width: min(520px, 100%);
   padding: 8px; border-radius: 16px; background: #121313;
