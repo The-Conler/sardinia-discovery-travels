@@ -114,6 +114,7 @@ function MobileDetail({
   openInfo,
   setOpenInfo,
   onOpen,
+  onCheck,
 }: {
   model: DetailModel;
   booking: ReactNode;
@@ -124,6 +125,7 @@ function MobileDetail({
   openInfo: Set<string>;
   setOpenInfo: (update: (prev: Set<string>) => Set<string>) => void;
   onOpen: (index: number) => void;
+  onCheck?: () => void;
 }) {
   const title = mobileTitle(model.title);
   const description = model.overview.join("\n\n") || model.lead;
@@ -363,7 +365,7 @@ function MobileDetail({
             <b>{leadLine}</b>
             <small>{copy.barSub}</small>
           </div>
-          <button type="button" onClick={scrollToBook}>{copy.barCheck} <UiArrow /></button>
+          <button type="button" onClick={onCheck || scrollToBook}>{copy.barCheck} <UiArrow /></button>
           <button type="button" className="ed-m-bar-bag" aria-label={model.it ? "Apri la selezione" : "Open your trip selection"} onClick={() => openBasketDrawer()}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
             {basket.length > 0 ? <i>{basket.length}</i> : null}
@@ -388,7 +390,7 @@ function FactList({ items, excluded }: { items: string[]; excluded?: boolean }) 
   );
 }
 
-export function ExperienceDetailView({ model, booking }: { model: DetailModel; booking: ReactNode }) {
+export function ExperienceDetailView({ model, booking, onCheck }: { model: DetailModel; booking: ReactNode; onCheck?: () => void }) {
   const copy = detailCopy(model.it);
   const [light, setLight] = useState<number | null>(null);
   const [more, setMore] = useState(false);
@@ -664,6 +666,7 @@ export function ExperienceDetailView({ model, booking }: { model: DetailModel; b
         openInfo={openInfo}
         setOpenInfo={setOpenInfo}
         onOpen={open}
+        onCheck={onCheck}
       />
 
       {light != null && photos[light] ? createPortal(

@@ -310,7 +310,8 @@ body:has(.xb-drawer) .xb-dock { display: none; }
   text-decoration: none;
 }
 .xb-drawer .xb-phone-only { display: none; }
-.xb-drawer .xb-primary { background: #11b6bb; color: #0d1414; }
+.xb-drawer .xb-primary { background: #11b6bb; color: #0d1414; border: 0; cursor: pointer; font-family: inherit; }
+.xb-drawer button.xb-secondary { cursor: pointer; font-family: inherit; }
 .xb-drawer .xb-secondary {
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: transparent;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { BasketCheckout } from "../basket/BasketCheckout";
+import { BasketPopupPage } from "./BasketPopupPage";
 import "../basket/basket.css";
 
 export const metadata: Metadata = {
@@ -16,11 +16,11 @@ export default function ExperienceBasketPage() {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <main>
-            <BasketCheckout />
+            <BasketPopupPage />
           </main>
           <SiteFooter />
         </div>
       </div>
-      </>
+    </>
   );
 }
