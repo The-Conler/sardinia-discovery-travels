@@ -25,6 +25,7 @@ const IT_TITLES: Record<string, string> = {
   "/blue-zone": "La Blue Zone | Sardinia Discovery Travels",
   "/food-and-wine": "Cibo e vino | Sardinia Discovery Travels",
   "/contact": "Contatti | Sardinia Discovery Travels",
+  "/contatti": "Contatti | Sardinia Discovery Travels",
   "/plan-your-trip": "Pianifica il viaggio | Sardinia Discovery Travels",
   "/pianifica-il-viaggio": "Pianifica il viaggio | Sardinia Discovery Travels",
   "/events": "Top Eventi | Sardinia Discovery Travels",
@@ -55,7 +56,7 @@ function barePath(path: string) {
 function routeLang(path = pagePath()): SiteLang | null {
   const bare = barePath(path);
   const section = bare.split("/").filter(Boolean)[0] ?? "";
-  if (section === "pacchetti" || section === "pianifica-il-viaggio" || bare.endsWith("termini-partner")) return "it";
+  if (section === "pacchetti" || section === "pianifica-il-viaggio" || section === "contatti" || bare.endsWith("termini-partner")) return "it";
   if (section === "packages") return "en";
   return null;
 }
