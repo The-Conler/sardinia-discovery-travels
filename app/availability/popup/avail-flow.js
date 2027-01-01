@@ -584,7 +584,28 @@
         blocks.forEach(b => enter(b, { wait: b.classList.contains('wl-head-block') ? .55 : .7, move: SETTLE }));
       }
       chrome();
+      fitMobileScreen(el);
       if (dialog.open) focusStep();
+    }
+    let fitObserver = null;
+    let fitting = false;
+    function fitMobileScreen(screenEl) {
+      if (!screenEl || fitting) return;
+      fitting = true;
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      screenEl.classList.remove('is-overflowing');
+      if (mobile) {
+        const block = screenEl.querySelector('.wl-form') || screenEl;
+        const style = getComputedStyle(screenEl);
+        const pad = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+        const overflow = screenEl.scrollHeight > screenEl.clientHeight + 1 || block.scrollHeight + pad > screenEl.clientHeight + 1;
+        screenEl.classList.toggle('is-overflowing', overflow);
+        if (fitObserver) fitObserver.disconnect();
+        fitObserver = new ResizeObserver(() => fitMobileScreen(screenEl));
+        fitObserver.observe(screenEl);
+        fitObserver.observe(block);
+      }
+      fitting = false;
     }
     function focusStep() {
       const f = screen && (screen.querySelector('[data-wl-input]') || screen.querySelector('[data-privacy]') || screen.querySelector('input:not([type=checkbox]):not([type=range]), textarea, .cz-opt'));
@@ -606,6 +627,7 @@
         holder.innerHTML = arrowBtn;
         const b = holder.firstChild;
         b.onclick = () => tryAdvance();
+        fitMobileScreen(el);
         if (animate) {
           anim(b, { translate: ['0 12px', '0 0'], scale: [.9, 1] }, { ...PRESS, delay: 50 });
           anim(b, { opacity: [0, 1] }, { duration: 200, delay: 50, easing: 'ease-out' });
