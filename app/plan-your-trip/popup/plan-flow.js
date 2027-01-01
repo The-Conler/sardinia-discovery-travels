@@ -42,6 +42,9 @@
     baby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>',
     standing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>',
     paw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
+    swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
+    wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v5"/><path d="M5.2 9.5h13.6"/><path d="m7.2 16.2 3.2-2.4"/><path d="m16.8 16.2-3.2-2.4"/></svg>',
+    hotel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M16 10h2a2 2 0 0 1 2 2v8"/><path d="M8 8h2M8 12h2M8 16h2"/><path d="M3 20h18"/></svg>',
   };
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
@@ -496,34 +499,34 @@
           const city = code ? (lang === 'it' ? x.it.replace(/^Aeroporto di /, '') : x.en.replace(/ airport$/, '')) : x[lang];
           return { value: x.id, label: city, small: code ? ((lang === 'it' ? 'Aeroporto' : 'Airport') + ' · ' + code) : '', icon: OPTION_ICON[x.id] || 'pin' };
         }) });
-        add({ id: 'transfer', kind: 'single', group: 2, key: 'transfer', layout: 'cards', title: t.transferTitle, options: () => [
+        add({ id: 'transfer', kind: 'single', group: 2, key: 'transfer', layout: 'rows', title: t.transferTitle, options: () => [
           { value: 'trasferimento_singolo', label: labelOf(data.TRANSFERS, 'trasferimento_singolo'), small: t.transferOne, icon: 'car' },
-          { value: 'andata_ritorno', label: labelOf(data.TRANSFERS, 'andata_ritorno'), small: t.transferReturn, icon: 'return' },
-          { value: 'noleggio_conducente', label: labelOf(data.TRANSFERS, 'noleggio_conducente'), small: t.transferDriver, icon: 'guide' },
+          { value: 'andata_ritorno', label: labelOf(data.TRANSFERS, 'andata_ritorno'), small: t.transferReturn, icon: 'swap' },
+          { value: 'noleggio_conducente', label: labelOf(data.TRANSFERS, 'noleggio_conducente'), small: t.transferDriver, icon: 'wheel' },
           { value: 'rent_a_car', label: labelOf(data.TRANSFERS, 'rent_a_car'), small: t.transferCar, icon: 'key' },
         ] });
         if (plan.transfer === 'noleggio_conducente') {
-          add({ id: 'chauffeurTrip', kind: 'single', group: 2, key: 'chauffeurTrip', layout: 'pills', title: t.chTripTitle, options: () => [
-            { value: 'oneway', label: lang === 'it' ? 'Solo andata' : 'One way' },
-            { value: 'return', label: lang === 'it' ? 'Andata e ritorno' : 'Return' },
+          add({ id: 'chauffeurTrip', kind: 'single', group: 2, key: 'chauffeurTrip', layout: 'rows', title: t.chTripTitle, options: () => [
+            { value: 'oneway', label: lang === 'it' ? 'Solo andata' : 'One way', icon: 'car' },
+            { value: 'return', label: lang === 'it' ? 'Andata e ritorno' : 'Return', icon: 'swap' },
           ] });
-          add({ id: 'chauffeurPickup', kind: 'single', group: 2, key: 'chauffeurPickup', layout: 'pills', title: t.chPickTitle, options: () => [
-            { value: 'airport', label: lang === 'it' ? 'Aeroporto' : 'Airport' },
-            { value: 'hotel', label: 'Hotel' },
-            { value: 'other', label: lang === 'it' ? 'Altro' : 'Other' },
+          add({ id: 'chauffeurPickup', kind: 'single', group: 2, key: 'chauffeurPickup', layout: 'rows', title: t.chPickTitle, options: () => [
+            { value: 'airport', label: lang === 'it' ? 'Aeroporto' : 'Airport', icon: 'plane' },
+            { value: 'hotel', label: 'Hotel', icon: 'hotel' },
+            { value: 'other', label: lang === 'it' ? 'Altro' : 'Other', icon: 'pin' },
           ] });
-          add({ id: 'chauffeurDate', kind: 'text', group: 2, field: 'chauffeurDate', type: 'date', title: t.chDateTitle, validate: v => v ? null : t.needDate });
-          add({ id: 'chauffeurTime', kind: 'text', group: 2, field: 'chauffeurTime', type: 'time', title: t.chTimeTitle, validate: v => v ? null : t.need });
+          add({ id: 'chauffeurDate', kind: 'calendar', group: 2, mode: 'single', field: 'chauffeurDate', title: t.chDateTitle });
+          add({ id: 'chauffeurTime', kind: 'text', group: 2, field: 'chauffeurTime', type: 'time', pill: true, title: t.chTimeTitle, validate: v => v ? null : t.need });
           if (plan.chauffeurTrip === 'return') {
-            add({ id: 'chauffeurReturnDate', kind: 'text', group: 2, field: 'chauffeurReturnDate', type: 'date', title: t.chRetDateTitle, validate: v => v ? null : t.needDate });
-            add({ id: 'chauffeurReturnTime', kind: 'text', group: 2, field: 'chauffeurReturnTime', type: 'time', title: t.chRetTimeTitle, validate: v => v ? null : t.need });
+            add({ id: 'chauffeurReturnDate', kind: 'calendar', group: 2, mode: 'single', field: 'chauffeurReturnDate', title: t.chRetDateTitle });
+            add({ id: 'chauffeurReturnTime', kind: 'text', group: 2, field: 'chauffeurReturnTime', type: 'time', pill: true, title: t.chRetTimeTitle, validate: v => v ? null : t.need });
           }
           if (plan.chauffeurPickup === 'airport') {
-            add({ id: 'chauffeurFrom', kind: 'select', group: 2, field: 'chauffeurFrom', title: t.chFromTitle, placeholder: t.chAirportPh, choices: CHAUFFEUR_AIRPORTS });
+            add({ id: 'chauffeurFrom', kind: 'select', group: 2, field: 'chauffeurFrom', pill: true, title: t.chFromTitle, placeholder: t.chAirportPh, choices: CHAUFFEUR_AIRPORTS });
           } else {
-            add({ id: 'chauffeurFrom', kind: 'text', group: 2, field: 'chauffeurFrom', title: t.chFromTitle, placeholder: plan.chauffeurPickup === 'hotel' ? t.chHotelPh : t.chAddressPh, validate: v => v.trim() ? null : t.need });
+            add({ id: 'chauffeurFrom', kind: 'text', group: 2, field: 'chauffeurFrom', pill: true, title: t.chFromTitle, placeholder: plan.chauffeurPickup === 'hotel' ? t.chHotelPh : t.chAddressPh, validate: v => v.trim() ? null : t.need });
           }
-          add({ id: 'chauffeurTo', kind: 'text', group: 2, field: 'chauffeurTo', title: t.chToTitle, placeholder: t.chAddressPh, validate: v => v.trim() ? null : t.need });
+          add({ id: 'chauffeurTo', kind: 'text', group: 2, field: 'chauffeurTo', pill: true, title: t.chToTitle, placeholder: t.chAddressPh, validate: v => v.trim() ? null : t.need });
           add({ id: 'chauffeurPeople', kind: 'counts', group: 2, title: t.chPeopleTitle, counts: [
             { key: 'chauffeurAdults', label: t.chAdults, min: 1, max: 30 },
             { key: 'chauffeurChildren', label: t.chChildren, min: 0, max: 30 },
@@ -639,6 +642,7 @@
       if (s.kind === 'slider' || s.kind === 'chips') return true;
       if (s.kind === 'select') return Boolean(String(plan[s.field] || '').trim());
       if (s.kind === 'calendar') {
+        if (s.field) return Boolean(plan[s.field]);
         if (s.mode === 'range') return Boolean(plan.arrival && plan.departure && plan.departure >= plan.arrival);
         return Boolean(plan.preferred);
       }
@@ -723,7 +727,7 @@
           '<span class="cz-need__label">' + esc(x.label) + '</span>' +
           '<span class="cz-switch" aria-hidden="true"><i></i></span></button>').join('') + '</div>';
       }
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', (s.id === 'transfer' || s.id === 'chauffeurTrip' || s.id === 'chauffeurPickup') ? 'cz-drive' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
@@ -740,10 +744,11 @@
     }
     function calendarHTML(s) {
       const today = new Date(); today.setHours(0, 0, 0, 0);
-      const start = s.mode === 'range' ? plan.arrival : plan.preferred;
+      const start = s.field ? plan[s.field] : (s.mode === 'range' ? plan.arrival : plan.preferred);
       const end = s.mode === 'range' ? plan.departure : '';
       const seed = parseDay(start) || today;
-      if (plan._calY == null) { plan._calY = seed.getFullYear(); plan._calM = seed.getMonth(); }
+      const calOwner = s.field || s.id;
+      if (plan._calY == null || plan._calOwner !== calOwner) { plan._calOwner = calOwner; plan._calY = seed.getFullYear(); plan._calM = seed.getMonth(); }
       const y = plan._calY, m = plan._calM;
       const labelRaw = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(y, m, 1));
       const label = lang === 'it' ? labelRaw.toLocaleLowerCase('it-IT') : labelRaw;
@@ -766,7 +771,7 @@
           const past = parseDay(value) < today;
           const col = index % 7;
           const classes = [];
-          if (s.mode === 'single' && value === start) classes.push('is-on');
+          if ((s.mode === 'single' || s.field) && value === start) classes.push('is-on');
           if (s.mode === 'range' && start && value === start) {
             classes.push('is-on');
             if (end && end !== start) classes.push('is-start');
@@ -842,15 +847,17 @@
       if (s.kind === 'done') return renderDone(s);
       if (s.kind === 'text') {
         const v = plan[s.field] || '';
+        const pillIco = s.pill ? '<span class="cz-pill__ico">' + (s.type === 'time' ? ICO.clock : ICO.pin) + '</span>' : '';
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
-          '<div class="wl-row" data-wl-row><div class="wl-grow"><label class="wl-ring"><input data-wl-input type="' + (s.type || 'text') + '" autocomplete="' + (s.autocomplete || 'off') + '" aria-label="' + esc(s.title) + '" placeholder="' + esc(s.placeholder || '') + '" value="' + esc(v) + '"></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
+          '<div class="wl-row' + (s.pill ? ' cz-pill-field' : '') + '" data-wl-row><div class="wl-grow"><label class="wl-ring">' + pillIco + '<input data-wl-input type="' + (s.type || 'text') + '" autocomplete="' + (s.autocomplete || 'off') + '" aria-label="' + esc(s.title) + '" placeholder="' + esc(s.placeholder || '') + '" value="' + esc(v) + '"></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
           '<div data-wl-note aria-live="polite"></div>' +
           (s.optional ? '<button type="button" class="wl-btn wl-skip" data-wl-skip>' + t.skip + '</button>' : '') + '</div></div></form>');
       }
       if (s.kind === 'select') {
         const v = plan[s.field] || '';
+        const pillIco = s.pill ? '<span class="cz-pill__ico">' + ICO.pin + '</span>' : '';
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
-          '<div class="wl-row" data-wl-row><div class="wl-grow"><label class="wl-ring"><select data-wl-input aria-label="' + esc(s.title) + '"><option value="">' + esc(s.placeholder || '') + '</option>' +
+          '<div class="wl-row' + (s.pill ? ' cz-pill-field' : '') + '" data-wl-row><div class="wl-grow"><label class="wl-ring">' + pillIco + '<select data-wl-input aria-label="' + esc(s.title) + '"><option value="">' + esc(s.placeholder || '') + '</option>' +
           s.choices.map(name => '<option value="' + esc(name) + '"' + (v === name ? ' selected' : '') + '>' + esc(name) + '</option>').join('') +
           '</select></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
           '<div data-wl-note aria-live="polite"></div></div></div></form>');
@@ -1179,7 +1186,8 @@
           });
           rootEl.querySelectorAll('[data-day]').forEach(btn => btn.onclick = () => {
             const value = btn.getAttribute('data-day');
-            if (step.mode === 'single') plan.preferred = value;
+            if (step.field) plan[step.field] = value;
+            else if (step.mode === 'single') plan.preferred = value;
             else if (!plan.arrival || plan.departure) { plan.arrival = value; plan.departure = ''; plan.nights = ''; }
             else if (value < plan.arrival) { plan.departure = plan.arrival; plan.arrival = value; plan.nights = nightsBetween(plan.arrival, plan.departure); }
             else { plan.departure = value; plan.nights = nightsBetween(plan.arrival, plan.departure); }
