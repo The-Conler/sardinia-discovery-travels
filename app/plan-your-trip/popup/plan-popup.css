@@ -729,7 +729,26 @@
   [data-plan-modal] .wl-head,
   [data-plan-modal] .wl-progress { flex: none; }
   [data-plan-modal] .wl-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
-  [data-plan-modal] .wl-screen { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  [data-plan-modal] .wl-form { max-height: none; }
+  [data-plan-modal] .wl-screen {
+    justify-content: flex-start;
+    align-items: stretch;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 18px 6px 16px;
+    scroll-padding-top: 8px;
+    scroll-padding-bottom: 20px;
+  }
+  [data-plan-modal] .wl-screen.cz-top { padding-top: 18px; }
+  [data-plan-modal] .wl-form { max-height: none; min-height: 100%; flex: 1 0 auto; }
+  [data-plan-modal] .wl-form > [data-wl-in].cz-body { flex: 1 0 auto; }
   [data-plan-modal] .cz-group { overflow: visible; }
+  [data-plan-modal] .cz-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-top: auto;
+    padding: 12px 0 2px;
+    background: #1a1b1b;
+  }
 }
