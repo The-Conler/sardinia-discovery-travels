@@ -128,7 +128,7 @@
 .wl-done p.wl-first { margin-top: 16px !important; }
 .wl-done a { color: var(--wl-primary); text-decoration: none; }
 [data-contact-modal] .wl-done .wl-btn { margin-top: 48px; }
-.wl-check { color: var(--wl-success); }
+.wl-check { color: #11b6bb; }
 .wl-check circle { transform-box: fill-box; transform-origin: center; }
 
 .wl-progress { display: flex; flex-direction: column; align-items: center; gap: 8px; flex: none; }
@@ -227,7 +227,7 @@
 [data-contact-modal] .cz-opt__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
 [data-contact-modal] .cz-opt__txt b { font-weight: 500; }
 [data-contact-modal] .cz-opt__txt small { font-size: 13px; line-height: 17px; color: var(--wl-tertiary); }
-[data-contact-modal] .cz-opt__check { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--wl-success); color: #fff; font-size: 10px; opacity: 0; scale: .5; transition: opacity .15s, scale .2s cubic-bezier(.34,1.56,.64,1); }
+[data-contact-modal] .cz-opt__check { flex: none; width: 16px; height: 16px; border-radius: 0; display: grid; place-items: center; background: transparent; color: #11b6bb; font-size: 10px; opacity: 0; scale: .5; transition: opacity .15s, scale .2s cubic-bezier(.34,1.56,.64,1); }
 [data-contact-modal] .cz-opt[aria-checked="true"] .cz-opt__check, [data-contact-modal] .cz-opt[aria-pressed="true"] .cz-opt__check { opacity: 1; scale: 1; }
 [data-contact-modal] .cz-options.cz-pills .cz-opt { min-height: 44px; border-radius: 9999px; padding: 8px 16px 8px 10px; gap: 10px; }
 [data-contact-modal] .cz-options.cz-pills .cz-opt__ico { width: 28px; height: 28px; font-size: 12px; }
@@ -415,7 +415,7 @@
 [data-contact-modal] .cz-opt[aria-checked="true"] .cz-opt__ico,
 [data-contact-modal] .cz-opt[aria-pressed="true"] .cz-opt__ico { background: #11b6bb; color: #121313; }
 [data-contact-modal] .cz-opt__ico svg { width: 16px; height: 16px; }
-[data-contact-modal] .cz-opt__check svg { width: 10px; height: 10px; }
+[data-contact-modal] .cz-opt__check svg { width: 14px; height: 14px; }
 [data-contact-modal] .wl-btn:focus-visible { outline-color: #11b6bb; }
 [data-contact-modal] .cz-range::-webkit-slider-thumb { background: #f8f4ee; }
 [data-contact-modal] .cz-range::-moz-range-thumb { background: #f8f4ee; }
@@ -616,4 +616,28 @@
     pointer-events: none;
     background: linear-gradient(to bottom, rgba(26, 27, 27, 0), #1a1b1b);
   }
+}
+/* One focus ring: the rounded wrapper. The inner field must not draw a second outline. */
+[data-contact-modal] .wl-ring :is(input, select, textarea),
+[data-contact-modal] .wl-ring :is(input, select, textarea):focus,
+[data-contact-modal] .wl-ring :is(input, select, textarea):focus-visible,
+html[data-focus-source="key"] [data-contact-modal] :is(input:not([type="hidden"]):not([type="checkbox"]), select, textarea):focus,
+html[data-focus-source="key"] [data-contact-modal] :is(input:not([type="hidden"]):not([type="checkbox"]), select, textarea):focus-visible {
+  outline: none !important;
+  outline-offset: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+[data-contact-modal] .cz-options.cz-channel .cz-opt { background: #121313; }
+[data-contact-modal] .cz-options.cz-channel .cz-opt__ico,
+[data-contact-modal] .cz-options.cz-channel .cz-opt[aria-checked="true"] .cz-opt__ico {
+  width: 20px; height: 20px; border-radius: 0; background: transparent; color: #11b6bb;
+}
+[data-contact-modal] .cz-options.cz-channel .cz-opt__ico svg { width: 18px; height: 18px; }
+[data-contact-modal] .cz-options.cz-channel .cz-opt[data-value="whatsapp"] .cz-opt__ico,
+[data-contact-modal] .cz-options.cz-channel .cz-opt[data-value="whatsapp"][aria-checked="true"] .cz-opt__ico { color: #25D366; }
+[data-contact-modal] .cz-options.cz-channel .cz-opt__check,
+[data-contact-modal] .cz-options.cz-channel .cz-opt[aria-checked="true"] .cz-opt__check {
+  width: 16px; height: 16px; border-radius: 0; background: transparent; color: #11b6bb;
 }

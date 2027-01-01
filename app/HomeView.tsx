@@ -959,8 +959,7 @@ export function HomeView() {
                 const value = String(data.get(key) || "").trim();
                 if (value) params.set(key, value);
               }
-              const planHref = "/plan-your-trip";
-              window.location.href = params.size ? planHref + "?" + params.toString() : planHref;
+              void import("./availability/open").then((mod) => mod.openPlanTripPopup(false, params.toString()));
             }}
           >
             <div className="trip-plan-kind" role="radiogroup" aria-label={selectedLanguage.code === "it" ? "Cosa stai organizzando?" : "What are you planning?"}>
