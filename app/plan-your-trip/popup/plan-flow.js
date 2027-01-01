@@ -163,7 +163,7 @@
       channelTitle: 'How should we reply?',
       languageTitle: 'Which language should we use?',
       privacyHead: 'One last step.',
-      privacyConsent: 'I have read the <em>privacy notice</em> and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).',
+      privacyConsent: 'I have read the <a class="cz-privacy-link" href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and agree to the processing of my personal data to answer this request (EU Reg. 2016/679)',
       doneTitle: 'Thank you. We have your trip request.',
       doneSub: 'We will read it and come back with a proposal. You can also write to us now.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'Summary PDF',
@@ -286,7 +286,7 @@
       channelTitle: 'Come preferisci che ti rispondiamo?',
       languageTitle: 'In quale lingua dobbiamo scriverti?',
       privacyHead: 'Un ultimo passo.',
-      privacyConsent: 'Ho letto l\'<em>informativa privacy</em> e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).',
+      privacyConsent: 'Ho letto la <a class="cz-privacy-link" href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento al trattamento dei miei dati personali per rispondere a questa richiesta (Reg. UE 2016/679)',
       doneTitle: 'Grazie. Abbiamo la tua richiesta di viaggio.',
       doneSub: 'La leggiamo e ti rispondiamo con una proposta. Puoi anche scriverci subito.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'PDF riepilogo',
@@ -1005,6 +1005,7 @@
       if (s.kind === 'consent') {
         const box = q('[data-privacy]');
         box.onchange = () => { plan.privacy = box.checked; changed(); saveDraft(); };
+        el.querySelectorAll('.cz-privacy-link').forEach(link => link.addEventListener('click', e => e.stopPropagation()));
       }
       if (s.kind === 'single' || s.kind === 'multi') {
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
