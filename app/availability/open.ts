@@ -65,8 +65,8 @@ export function openPlanTripPopup(fromBasket = false, query = "") {
 export function planTripHref(href: string) {
   try {
     const url = new URL(href, window.location.href);
-    const path = url.pathname.replace(/^\/sardinia-discovery-travels(?=\/|$)/, "") || "/";
-    return path === "/plan-your-trip" || path === "/plan-your-trip/" || path === "/pianifica-il-viaggio" || path === "/pianifica-il-viaggio/";
+    const path = url.pathname.replace(/\/$/, "") || "/";
+    return path.endsWith("/plan-your-trip") || path.endsWith("/pianifica-il-viaggio");
   } catch {
     return false;
   }
