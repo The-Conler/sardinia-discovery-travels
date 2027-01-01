@@ -50,6 +50,8 @@
     waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
     parking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>',
     wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg>',
+    palm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35Z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-12"/></svg>',
+    ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>',
   };
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
@@ -60,7 +62,7 @@
     hs_breakfast: 'coffee', hs_restaurant: 'utensils', hs_pool: 'waves', hs_parking: 'parking', hs_spa: 'spa', hs_access: 'accessibility', hs_pets: 'paw', hs_wifi: 'wifi',
     sv_olb: 'plane', sv_aho: 'plane', sv_cag: 'plane', sv_ports: 'ferry', here: 'pin',
     trasferimento_singolo: 'car', andata_ritorno: 'return', noleggio_conducente: 'guide', rent_a_car: 'key',
-    st_hotel: 'building', st_resort: 'spa', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'compass',
+    st_hotel: 'hotel', st_resort: 'palm', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'ban',
     artigianato: 'craft', enogastronomia: 'fork', cultura: 'landmark', natura: 'mountain', mare: 'wave', guide: 'guide', trasporti: 'bus', sport: 'bike', benessere: 'spa',
     north: 'pin', south: 'pin', east: 'pin', west: 'pin', central: 'mountain',
   };
@@ -724,6 +726,19 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
+      if (s.id === 'stay') {
+        const opts = s.options();
+        const tiles = opts.filter(x => x.value !== 'none');
+        const none = opts.find(x => x.value === 'none');
+        const tile = x => '<button type="button" class="cz-opt cz-stay__tile" data-value="' + esc(x.value) + '" aria-checked="' + selected(x.value) + '">' +
+          '<span class="cz-stay__ico">' + (ICO[x.icon] || '') + '</span>' +
+          '<span class="cz-stay__label">' + esc(x.label) + '</span>' +
+          '<span class="cz-stay__check" aria-hidden="true">' + ICO.check + '</span></button>';
+        return '<div class="cz-stay" role="radiogroup">' +
+          '<div class="cz-stay__grid">' + tiles.map(tile).join('') + '</div>' +
+          (none ? '<button type="button" class="cz-opt cz-stay__none" data-value="none" aria-checked="' + selected('none') + '"><span class="cz-stay__ico">' + (ICO[none.icon] || '') + '</span><span>' + esc(none.label) + '</span><span class="cz-stay__check" aria-hidden="true">' + ICO.check + '</span></button>' : '') +
+          '</div>';
+      }
       if (s.id === 'access' || s.id === 'wishes') {
         return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="group">' + s.options().map(x =>
           '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="switch" aria-checked="' + selected(x.value) + '">' +
