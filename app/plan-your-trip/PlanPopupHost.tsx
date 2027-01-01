@@ -110,16 +110,17 @@ export function PlanPopupHost() {
     };
     window.addEventListener(PLAN_POPUP_OPEN, onOpen);
     const onPlanClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const link = (event.target as Element | null)?.closest?.("a[href]");
       if (!link) return;
       const href = link.getAttribute("href") || "";
       if (!planTripHref(href)) return;
       event.preventDefault();
+      event.stopPropagation();
       const url = new URL(href, window.location.href);
       openPlanTripPopup(url.searchParams.get("from") === "basket", url.search.replace(/^\?/, ""));
     };
-    document.addEventListener("click", onPlanClick);
+    document.addEventListener("click", onPlanClick, true);
     const path = window.location.pathname;
     const pending = window.__sdtPlanOpen;
     const wantsPlan = new URLSearchParams(window.location.search).get("plan") === "1";
@@ -128,7 +129,7 @@ export function PlanPopupHost() {
     }
     return () => {
       window.removeEventListener(PLAN_POPUP_OPEN, onOpen);
-      document.removeEventListener("click", onPlanClick);
+      document.removeEventListener("click", onPlanClick, true);
     };
   }, []);
 
