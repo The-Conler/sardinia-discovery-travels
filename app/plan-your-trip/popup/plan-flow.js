@@ -63,6 +63,7 @@
     honey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M12 8v8M8.5 10.5 12 12.5l3.5-2"/></svg>',
     package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v9L12 22 3 17.5z"/><path d="M12 22V12.5"/><path d="m3 8.5 9 4 9-4"/></svg>',
     apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3.5 0-6 2.6-6 6.2C6 17.2 8.4 21 12 21s6-3.8 6-7.8C18 9.6 15.5 7 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>',
+    circleX: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
   };
   const SHOW_EVENTS = false; // Restore the Top Events question by setting this to true.
   const OPTION_ICON = {
@@ -570,7 +571,7 @@
       });
       if (SHOW_EVENTS) add({ id: 'events', kind: 'multi', group: 3, key: 'events', layout: 'pills', optional: true, title: t.eventsTitle, sub: t.eventsSub, options: () => data.EVENTS.map(e => ({ value: e.id, label: e[lang] })) });
       add({ id: 'blueZone', kind: 'single', group: 3, key: 'blueChoice', layout: 'pills', title: t.blueTitle, options: () => [
-        { value: 'yes', label: t.blueYes }, { value: 'no', label: t.blueNo },
+        { value: 'yes', label: t.blueYes, icon: 'leaf' }, { value: 'no', label: t.blueNo, icon: 'circleX' },
       ] });
       add({ id: 'areas', kind: 'multi', group: 3, key: 'areas', layout: 'pills', title: t.areasTitle, options: () => optsOf(data.AREAS.filter(x => x.id !== 'none'), 'pin') });
       add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'photos', title: t.modeTitle, options: () => [
@@ -760,9 +761,10 @@
           '<span class="cz-pick__label">' + esc(x.label) + '</span>' +
           '<span class="cz-pick__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
       }
-      if (s.id === 'access' || s.id === 'wishes') {
-        return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="group">' + s.options().map(x =>
-          '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="switch" aria-checked="' + selected(x.value) + '">' +
+      if (s.id === 'access' || s.id === 'wishes' || s.id === 'blueZone') {
+        const radio = s.id === 'blueZone';
+        return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="' + (radio ? 'radiogroup' : 'group') + '">' + s.options().map(x =>
+          '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="' + (radio ? 'radio' : 'switch') + '" aria-checked="' + selected(x.value) + '">' +
           '<span class="cz-need__ico">' + (ICO[x.icon] || '') + '</span>' +
           '<span class="cz-need__label">' + esc(x.label) + '</span>' +
           '<span class="cz-switch" aria-hidden="true"><i></i></span></button>').join('') + '</div>';
