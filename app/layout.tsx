@@ -72,7 +72,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#121313" />
         <script dangerouslySetInnerHTML={{ __html: THEME_HEAD_SCRIPT }} />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var p=location.pathname.replace(/^\\/sardinia-discovery-travels(?=\\/|$)/,"")||"/";var lang=(q==="it"||q==="en"||q==="nl")?q:((p==="/pacchetti"||p.indexOf("/pacchetti/")===0||p==="/termini-partner")?"it":(localStorage.getItem("sdt-site-lang")||"en"));if(lang==="it"||lang==="en"||lang==="nl")document.documentElement.lang=lang;}catch(e){}})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var q=new URLSearchParams(location.search).get("lang");var p=location.pathname.replace(/^\\/sardinia-discovery-travels(?=\\/|$)/,"")||"/";var lang=(q==="it"||q==="en"||q==="nl")?q:((p==="/pacchetti"||p.indexOf("/pacchetti/")===0||p==="/termini-partner"||p==="/pianifica-il-viaggio")?"it":(localStorage.getItem("sdt-site-lang")||"en"));if(lang==="it"||lang==="en"||lang==="nl")document.documentElement.lang=lang;}catch(e){}})();` }} />
         <JsonLd data={agencyJsonLd} />
         <script dangerouslySetInnerHTML={{ __html: `(function(){function fit(){document.querySelectorAll('meta[name="viewport"]').forEach(function(meta){if(!/viewport-fit\\s*=/.test(meta.content))meta.content+=", viewport-fit=cover";});}fit();document.addEventListener("DOMContentLoaded",fit);new MutationObserver(fit).observe(document.documentElement,{childList:true,subtree:true});})();` }} />
         {/* Framed Page Transition: hold the first render until the page markup is parsed. */}

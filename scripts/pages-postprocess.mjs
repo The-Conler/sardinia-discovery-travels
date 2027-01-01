@@ -6,6 +6,7 @@ const BASE = "/sardinia-discovery-travels";
 const [, , out, extra] = process.argv;
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync("dist/client", out, { recursive: true });
+fs.rmSync(path.join(out, "_reference"), { recursive: true, force: true });
 if (extra && fs.existsSync(extra)) fs.cpSync(extra, out, { recursive: true });
 for (const f of ["_headers", "vinext-client-entry-manifest.json", ".assetsignore", ".DS_Store", "menu/SOURCES.txt", "partner-form/SOURCES.txt", "off-road/CREDITS.md", "transfers/situations/credits.md", ".vite/manifest.json"]) fs.rmSync(path.join(out, f), { force: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
