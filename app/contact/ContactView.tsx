@@ -152,7 +152,10 @@ export function ContactView() {
                   </button>
                 </div>
                 <div className="wl-body" data-wl-body />
-                <ol className="wl-foot" data-wl-foot aria-label={it ? "Avanzamento" : "Progress"} />
+                <div className="wl-progress">
+                  <p className="wl-step-name" data-wl-step-name></p>
+                  <ol className="wl-foot" data-wl-foot aria-label={it ? "Avanzamento" : "Progress"} />
+                </div>
               </div>
             </div>
           </dialog>

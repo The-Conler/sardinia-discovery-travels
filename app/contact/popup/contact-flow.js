@@ -908,7 +908,6 @@
       syncActionArrow(el, s, false);
     }
 
-    const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
     function chrome() {
       const s = current();
       const DONE = steps.length - 1;
@@ -918,20 +917,21 @@
       forward.setAttribute('aria-label', t.next);
       const group = s.group, last = t.groups.length - 1;
       const info = t.groups.map((label, g) => {
-        if (g === last) return index === DONE ? { label, complete: true, on: true } : { label };
-        if (index === DONE || g < group) return { label, complete: true, on: true };
+        if (index === DONE) return g === last ? { label, current: true } : { label, complete: true };
+        if (g < group) return { label, complete: true };
         if (g > group) return { label };
-        const members = steps.map((x, i) => x.group === g ? i : -1).filter(i => i >= 0);
-        const pos = members.indexOf(index);
-        return { label, progress: (pos + 1) / (members.length + 1), on: true };
+        return { label, current: true };
       });
-      if (!foot.children.length) foot.innerHTML = t.groups.map(() => '<li>' + MARK + '</li>').join('');
+      if (!foot.children.length) foot.innerHTML = t.groups.map(label => '<li><span class="wl-sr">' + label + '</span></li>').join('');
+      const stepName = popup.querySelector('[data-wl-step-name]');
+      const active = info.find(d => d.current);
+      if (stepName && active) stepName.textContent = active.label;
       info.forEach((d, i) => {
-        const li = foot.children[i], ringEl = li.querySelector('.wl-prog'), p = d.complete ? 1 : d.progress || 0;
-        li.toggleAttribute('data-on', !!d.on); li.toggleAttribute('data-complete', !!d.complete);
-        ringEl.style.strokeDashoffset = 1 - p; ringEl.style.opacity = p ? 1 : 0;
-        li.lastChild.textContent = d.label;
-        if (d.on && !d.complete) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+        const li = foot.children[i];
+        li.toggleAttribute('data-complete', !!d.complete);
+        li.toggleAttribute('data-current', !!d.current);
+        li.querySelector('.wl-sr').textContent = d.label;
+        if (d.current) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
     }
 
