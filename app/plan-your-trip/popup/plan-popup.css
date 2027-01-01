@@ -131,7 +131,7 @@
 .wl-check { color: var(--wl-success); }
 .wl-check circle { transform-box: fill-box; transform-origin: center; }
 
-.wl-foot { display: flex; align-items: center; justify-content: center; gap: 32px; list-style: none; min-height: 24px; padding-top: 2px; overflow: visible; }
+.wl-foot { display: flex; align-items: center; justify-content: center; gap: 32px; list-style: none; min-height: 28px; padding-top: 4px; padding-bottom: 2px; overflow: visible; }
 .wl-foot li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--wl-tertiary); transition: color .15s; }
 .wl-foot li[data-on] { color: var(--wl-primary); font-weight: 500; }
 .wl-mark { position: relative; width: 20px; height: 20px; }
