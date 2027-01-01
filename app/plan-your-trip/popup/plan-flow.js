@@ -711,7 +711,7 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
