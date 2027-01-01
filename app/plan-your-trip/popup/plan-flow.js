@@ -38,6 +38,10 @@
     building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V6h9v14M14 10h5v10M8 9h3M8 12h3M8 15h3"/></svg>',
     barn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-6h6v6"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2L15 14"/></svg>',
+    sunrise: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6M3 16h18"/><path d="M7 16a5 5 0 0 1 10 0"/><path d="M12 16v3"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.2A7.8 7.8 0 1 0 19.8 15 6.2 6.2 0 0 1 15.5 4.2z"/></svg>',
+    day: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="11" r="3.2"/><path d="M12 4.5v1.6M12 15.9v1.6M5.5 11H3.9M20.1 11h-1.6M7.1 6.1l1.1 1.1M15.8 14.8l1.1 1.1M16.9 6.1l-1.1 1.1M8.2 14.8l-1.1 1.1"/><path d="M4 19.5h16"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.2 4.2 4.2L19 7.5"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>',
     whatsapp: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>',
@@ -580,10 +584,10 @@
         { value: 'entrambe', label: labelOf(data.MODES, 'entrambe'), small: t.modeBoth, icon: 'group' },
       ] });
       add({ id: 'bands', kind: 'multi', group: 3, key: 'bands', layout: 'cards', title: t.timeTitle, options: () => [
-        { value: 'band_morning', label: labelOf(data.BANDS, 'band_morning'), small: t.timeMorning, icon: 'clock' },
-        { value: 'band_afternoon', label: labelOf(data.BANDS, 'band_afternoon'), small: t.timeAfternoon, icon: 'clock' },
-        { value: 'band_evening', label: labelOf(data.BANDS, 'band_evening'), small: t.timeEvening, icon: 'clock' },
-        { value: 'band_full', label: labelOf(data.BANDS, 'band_full'), small: t.timeFull, icon: 'clock' },
+        { value: 'band_morning', label: labelOf(data.BANDS, 'band_morning'), small: t.timeMorning, icon: 'sunrise' },
+        { value: 'band_afternoon', label: labelOf(data.BANDS, 'band_afternoon'), small: t.timeAfternoon, icon: 'sun' },
+        { value: 'band_evening', label: labelOf(data.BANDS, 'band_evening'), small: t.timeEvening, icon: 'moon' },
+        { value: 'band_full', label: labelOf(data.BANDS, 'band_full'), small: t.timeFull, icon: 'day' },
       ] });
       if (needsLevel()) add({ id: 'level', kind: 'single', group: 3, key: 'level', layout: 'cards', title: t.levelTitle, options: () => [
         { value: 'diff_easy', label: labelOf(data.LEVELS, 'diff_easy'), small: t.levelEasy, icon: 'leaf' },
@@ -790,7 +794,7 @@
           '<span class="cz-switch" aria-hidden="true"><i></i></span></button>').join('') + '</div>';
       }
       if (s.id === 'channel') return channelHTML(s, selected);
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', (s.id === 'transfer' || s.id === 'chauffeurTrip' || s.id === 'chauffeurPickup') ? 'cz-drive' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', s.id === 'bands' ? 'cz-bands' : '', (s.id === 'transfer' || s.id === 'chauffeurTrip' || s.id === 'chauffeurPickup') ? 'cz-drive' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
@@ -1167,7 +1171,8 @@
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
           if (btn.disabled) return;
           const v = btn.dataset.value, multi = s.kind === 'multi';
-          if (multi) {
+          if (s.id === 'bands') plan.bands = [v];
+          else if (multi) {
             const list = (plan[s.key] || []).slice();
             const i = list.indexOf(v);
             if (i >= 0) list.splice(i, 1); else list.push(v);
