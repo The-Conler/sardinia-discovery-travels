@@ -711,3 +711,25 @@
   [data-plan-modal] .cz-pick--food .cz-pick__check { top: 50%; right: 8px; transform: translateY(-50%); width: 14px; height: 14px; }
   [data-plan-modal] .cz-pick--food .cz-pick__check svg { width: 14px; height: 14px; }
 }
+@media (max-width: 767px) {
+  [data-plan-modal] .wl-center {
+    padding: max(12px, env(safe-area-inset-top, 0px)) max(12px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    align-items: stretch;
+    justify-content: stretch;
+  }
+  [data-plan-modal] .wl-popup {
+    margin: 0 !important;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    border-radius: 16px;
+  }
+  [data-plan-modal] .wl-head,
+  [data-plan-modal] .wl-progress { flex: none; }
+  [data-plan-modal] .wl-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+  [data-plan-modal] .wl-screen { overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  [data-plan-modal] .wl-form { max-height: none; }
+  [data-plan-modal] .cz-group { overflow: visible; }
+}
