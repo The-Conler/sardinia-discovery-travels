@@ -522,5 +522,5 @@
 [data-plan-modal] .cz-options.cz-flex .cz-opt__txt b { font-size: 16px; line-height: 20px; font-weight: 500; }
 [data-plan-modal] .cz-options.cz-flex .cz-opt[aria-checked="true"] { background: rgba(17, 182, 187, .10); }
 @media (max-width: 767px) {
-  [data-plan-modal] .cz-options.cz-flex .cz-opt { min-height: 76px; height: 76px; }
+  [data-plan-modal] .cz-options.cz-rows.cz-flex:not(.cz-pills) .cz-opt { min-height: 76px; height: 76px; }
 }
