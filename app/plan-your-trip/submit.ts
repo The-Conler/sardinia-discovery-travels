@@ -147,7 +147,6 @@ export function planSummary(p: PlanState): string {
     row("Chauffeur extras", extras);
   }
   row("Stay", en(p.stay));
-  row("Rooms", p.rooms);
   row("Stay wishes", join(p.wishes));
   row("Dietary needs", join(p.diets));
   row("Allergies", p.allergies);

@@ -45,6 +45,11 @@
     swap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>',
     wheel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v5"/><path d="M5.2 9.5h13.6"/><path d="m7.2 16.2 3.2-2.4"/><path d="m16.8 16.2-3.2-2.4"/></svg>',
     hotel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v14"/><path d="M16 10h2a2 2 0 0 1 2 2v8"/><path d="M8 8h2M8 12h2M8 16h2"/><path d="M3 20h18"/></svg>',
+    coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2M14 2v2"/><path d="M6 8h10v7a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M6 21h12"/></svg>',
+    utensils: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
+    waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
+    parking: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg>',
+    wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg>',
   };
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
@@ -52,6 +57,7 @@
     d12: 'clock', d35: 'calendar', w1: 'calendar',
     solo: 'person', couple: 'heart', family: 'home', friends: 'people', company: 'building',
     acc_mobility: 'accessibility', acc_families: 'baby', acc_seniors: 'standing', acc_pets: 'paw',
+    hs_breakfast: 'coffee', hs_restaurant: 'utensils', hs_pool: 'waves', hs_parking: 'parking', hs_spa: 'spa', hs_access: 'accessibility', hs_pets: 'paw', hs_wifi: 'wifi',
     sv_olb: 'plane', sv_aho: 'plane', sv_cag: 'plane', sv_ports: 'ferry', here: 'pin',
     trasferimento_singolo: 'car', andata_ritorno: 'return', noleggio_conducente: 'guide', rent_a_car: 'key',
     st_hotel: 'building', st_resort: 'spa', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'compass',
@@ -348,7 +354,6 @@
     const DRAFT_KEY = 'sdt-plan-draft';
     let plan = Object.assign(emptyPlan(), opts.seed || {});
     if (!plan.language) plan.language = lang;
-    if (!plan.rooms && plan.stay && plan.stay !== 'none') plan.rooms = '1';
     function saveDraft() {
       try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ plan: plan, step: current() ? current().id : '' })); } catch (e) { /* ignore quota */ }
     }
@@ -540,7 +545,6 @@
         }
         add({ id: 'stay', kind: 'single', group: 2, key: 'stay', layout: 'cards', title: t.stayTitle, options: () => optsOf(data.STAYS, 'home') });
         if (plan.stay && plan.stay !== 'none') {
-          add({ id: 'rooms', kind: 'slider', group: 2, key: 'rooms', min: 1, max: 20, step: 1, title: t.roomsTitle });
           add({ id: 'wishes', kind: 'multi', group: 2, key: 'wishes', layout: 'pills', title: t.wishesTitle, options: () => optsOf(data.WISHES) });
         }
       }
@@ -720,8 +724,8 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      if (s.id === 'access') {
-        return '<div class="cz-needs" role="group">' + s.options().map(x =>
+      if (s.id === 'access' || s.id === 'wishes') {
+        return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="group">' + s.options().map(x =>
           '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="switch" aria-checked="' + selected(x.value) + '">' +
           '<span class="cz-need__ico">' + (ICO[x.icon] || '') + '</span>' +
           '<span class="cz-need__label">' + esc(x.label) + '</span>' +
@@ -887,8 +891,7 @@
         const isBudget = s.kind === 'budget';
         const min = isBudget ? 250 : s.min, max = isBudget ? 30000 : s.max, step = isBudget ? 50 : s.step;
         if (isBudget && !String(plan.budget || '').trim()) plan.budget = '1500';
-        if (s.key === 'rooms' && !String(plan.rooms || '').trim()) plan.rooms = '1';
-        const raw = s.key === 'rooms' ? Number(plan.rooms) || 1 : Number(plan[s.key] || 0);
+        const raw = Number(plan[s.key] || 0);
         const val = isBudget ? (Number(plan.budget) || 1500) : raw;
         const shown = isBudget ? ('€ ' + val) : String(val);
         const typed = isBudget && plan._budgetEntry === 'type';
@@ -1085,8 +1088,7 @@
           if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'flex') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'chauffeurPickup') plan.chauffeurFrom = '';
-          if (s.key === 'stay' && plan.stay && plan.stay !== 'none' && !plan.rooms) plan.rooms = '1';
-          if (s.key === 'stay' && plan.stay === 'none') { plan.rooms = ''; plan.wishes = []; }
+          if (s.key === 'stay' && plan.stay === 'none') plan.wishes = [];
           if (s.key === 'categories') {
             const keep = new Set();
             data.CATEGORIES.forEach(cat => { if (plan.categories.includes(cat.id)) cat.items.forEach(item => keep.add(item.id)); });
@@ -1111,7 +1113,6 @@
         };
         if (range) range.addEventListener('input', () => {
           if (s.kind === 'budget') { plan.budget = range.value; plan.budgetScope = ''; }
-          else if (s.key === 'rooms') plan.rooms = String(range.value);
           else plan[s.key] = Number(range.value);
           if (s.key === 'children') plan.childAges = Array.from({ length: plan.children }, (_, i) => plan.childAges[i] || '');
           if (s.key === 'adults' || s.key === 'children' || s.key === 'older') plan.group = suggestGroup();
