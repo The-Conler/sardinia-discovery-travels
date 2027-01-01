@@ -64,6 +64,7 @@
     package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v9L12 22 3 17.5z"/><path d="M12 22V12.5"/><path d="m3 8.5 9 4 9-4"/></svg>',
     apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3.5 0-6 2.6-6 6.2C6 17.2 8.4 21 12 21s6-3.8 6-7.8C18 9.6 15.5 7 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>',
   };
+  const SHOW_EVENTS = false; // Restore the Top Events question by setting this to true.
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
     fixed: 'calendar', flex: 'clock', idea: 'compass',
@@ -143,7 +144,7 @@
       roomsTitle: 'How many rooms?',
       wishesTitle: 'What should the stay include?',
       catsTitle: 'What would you like to do?',
-      catsSub: 'Choose every interest that fits. You can also continue with events or the Blue Zone.',
+      catsSub: 'Choose every interest that fits. You can also continue with the Blue Zone.',
       specsTitle: (name) => 'Which ' + name.toLowerCase() + ' experiences?',
       eventsTitle: 'Any Top Events in mind?',
       eventsSub: 'Optional. Skip if none.',
@@ -269,7 +270,7 @@
       roomsTitle: 'Quante camere?',
       wishesTitle: 'Cosa deve includere il soggiorno?',
       catsTitle: 'Cosa vorresti fare?',
-      catsSub: 'Scegli tutti gli interessi che ti riguardano. Puoi anche proseguire con eventi o la Blue Zone.',
+      catsSub: 'Scegli tutti gli interessi che ti riguardano. Puoi anche proseguire con la Blue Zone.',
       specsTitle: (name) => 'Quali esperienze di ' + name.toLowerCase() + '?',
       eventsTitle: 'Hai in mente qualche Top Evento?',
       eventsSub: 'Facoltativo. Salta se non ce ne sono.',
@@ -478,7 +479,7 @@
       return groupOk(plan.group) ? plan.group : '';
     }
     function hasInterest() {
-      return plan.categories.length > 0 || plan.blueZone || plan.events.length > 0;
+      return plan.categories.length > 0 || plan.blueZone || (SHOW_EVENTS && plan.events.length > 0);
     }
 
     function buildSteps() {
@@ -567,7 +568,7 @@
         if (!plan.categories.includes(cat.id) || !cat.items.length) return;
         add({ id: 'specs-' + cat.id, kind: 'multi', group: 3, key: 'specs', filter: cat.items.map(i => i.id), layout: 'pills', title: t.specsTitle(cat[lang]), options: () => optsOf(cat.items) });
       });
-      add({ id: 'events', kind: 'multi', group: 3, key: 'events', layout: 'pills', optional: true, title: t.eventsTitle, sub: t.eventsSub, options: () => data.EVENTS.map(e => ({ value: e.id, label: e[lang] })) });
+      if (SHOW_EVENTS) add({ id: 'events', kind: 'multi', group: 3, key: 'events', layout: 'pills', optional: true, title: t.eventsTitle, sub: t.eventsSub, options: () => data.EVENTS.map(e => ({ value: e.id, label: e[lang] })) });
       add({ id: 'blueZone', kind: 'single', group: 3, key: 'blueChoice', layout: 'pills', title: t.blueTitle, options: () => [
         { value: 'yes', label: t.blueYes }, { value: 'no', label: t.blueNo },
       ] });

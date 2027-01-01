@@ -1,6 +1,7 @@
 import { emptyData } from "../contact/contactData";
 import { submitContactRequest } from "../contact/submit";
 import { EVENTS } from "../events/events";
+const SHOW_EVENTS = false; // Restore the Top Events summary line by setting this to true.
 import { packageLabel } from "../pacchetti/packages";
 import { CATEGORIES, textOf, type Lng } from "./options";
 import { readBasket } from "../basket/store";
@@ -156,7 +157,7 @@ export function planSummary(p: PlanState): string {
     const picked = cat.items.filter((item) => p.specs.includes(item.id)).map((item) => item.en);
     row(cat.en, picked.length ? picked.join(", ") : "Selected");
   }
-  row("Events", p.events.map((id) => EVENTS.find((event) => event.id === id)?.en.name || id).join(", "));
+  if (SHOW_EVENTS) row("Events", p.events.map((id) => EVENTS.find((event) => event.id === id)?.en.name || id).join(", "));
   row("Blue Zone", p.blueZone ? "Yes" : "");
   row("Areas", join(p.areas));
   row("Places in mind", p.places);
