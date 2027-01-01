@@ -545,3 +545,46 @@
 @media (max-width: 767px) {
   [data-plan-modal] .cz-options.cz-rows.cz-flex:not(.cz-pills) .cz-opt { min-height: 76px; height: 76px; }
 }
+[data-plan-modal] .cz-chips { display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; }
+[data-plan-modal] .cz-chips__grid { display: grid; gap: 12px; justify-content: center; }
+[data-plan-modal] .cz-chips--5 .cz-chips__grid { grid-template-columns: repeat(5, 62px); }
+[data-plan-modal] .cz-chips--kids .cz-chips__grid { grid-template-columns: repeat(6, 62px); }
+[data-plan-modal] .cz-chip { width: 62px; height: 62px; border-radius: 50%; border: 1px solid rgba(248, 244, 238, .25); background: transparent; color: #f8f4ee; font: 500 18px/1 var(--site-font-body); cursor: pointer; padding: 0; }
+[data-plan-modal] .cz-chip[aria-checked="true"] { background: #11b6bb; border-color: #11b6bb; color: #121313; }
+[data-plan-modal] .cz-chip:focus, [data-plan-modal] .cz-chip:focus-visible { outline: none; }
+[data-plan-modal] .cz-chips__hint { margin: 0; font-size: 13px; line-height: 18px; color: #b9b1a7; text-align: center; }
+[data-plan-modal] .cz-step { display: flex; align-items: center; justify-content: center; gap: 16px; }
+[data-plan-modal] .cz-step button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(248, 244, 238, .25); background: transparent; color: #f8f4ee; font: 500 18px/1 var(--site-font-body); cursor: pointer; padding: 0; }
+[data-plan-modal] .cz-step button:disabled { opacity: .35; cursor: default; }
+[data-plan-modal] .cz-step button:focus, [data-plan-modal] .cz-step button:focus-visible { outline: none; }
+[data-plan-modal] .cz-step strong { min-width: 28px; text-align: center; font: 500 22px/1 var(--site-font-display); color: #f8f4ee; }
+[data-plan-modal] .cz-ages { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+[data-plan-modal] .cz-age span { display: block; margin: 0 0 8px; font-size: 13px; line-height: 18px; color: #b9b1a7; text-align: center; }
+[data-plan-modal] .cz-age__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+[data-plan-modal] .cz-age .cz-chip { width: 40px; height: 40px; font-size: 15px; }
+[data-plan-modal] .cz-ages--many .cz-age .cz-chip { width: 32px; height: 32px; font-size: 13px; }
+[data-plan-modal] .cz-ages--lots { gap: 8px; }
+[data-plan-modal] .cz-ages--lots .cz-age { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 6px; }
+[data-plan-modal] .cz-ages--lots .cz-age span { margin: 0; text-align: left; }
+[data-plan-modal] .cz-ages--lots .cz-age__chips { justify-content: flex-start; gap: 4px; }
+[data-plan-modal] .cz-ages--lots .cz-age .cz-chip { width: 26px; height: 26px; font-size: 11px; }
+[data-plan-modal] .cz-options.cz-who .cz-opt { min-height: 44px; border-radius: 9999px; background: transparent; box-shadow: none; border: 1px solid rgba(248, 244, 238, .25); color: #f8f4ee; }
+[data-plan-modal] .cz-options.cz-who .cz-opt:hover { background: transparent; }
+[data-plan-modal] .cz-options.cz-who .cz-opt:focus, [data-plan-modal] .cz-options.cz-who .cz-opt:focus-visible { box-shadow: none; border-color: rgba(248, 244, 238, .25); }
+[data-plan-modal] .cz-options.cz-who .cz-opt[aria-checked="true"] { background: #11b6bb; border-color: #11b6bb; color: #121313; box-shadow: none; }
+[data-plan-modal] .cz-options.cz-who .cz-opt__ico,
+[data-plan-modal] .cz-options.cz-who .cz-opt[aria-checked="true"] .cz-opt__ico { width: 18px; height: 18px; border-radius: 0; background: transparent; color: inherit; }
+[data-plan-modal] .cz-options.cz-who .cz-opt__ico svg { width: 16px; height: 16px; }
+[data-plan-modal] .cz-options.cz-who .cz-opt__txt b { color: inherit; }
+[data-plan-modal] .cz-options.cz-who .cz-opt__check { width: 16px; height: 16px; border-radius: 0; background: transparent; color: #121313; }
+[data-plan-modal] .cz-options.cz-who .cz-opt__check svg { width: 14px; height: 14px; }
+[data-plan-modal] .cz-options.cz-who .cz-opt:disabled { opacity: .38; }
+@media (max-width: 767px) {
+  [data-plan-modal] .cz-chips--5 .cz-chips__grid,
+  [data-plan-modal] .cz-chips--kids .cz-chips__grid { grid-template-columns: repeat(5, 44px); }
+  [data-plan-modal] .cz-chip { width: 44px; height: 44px; font-size: 16px; }
+  [data-plan-modal] .cz-age .cz-chip { width: 36px; height: 36px; font-size: 14px; }
+  [data-plan-modal] .cz-ages--many .cz-age .cz-chip { width: 30px; height: 30px; font-size: 12px; }
+  [data-plan-modal] .cz-ages--lots .cz-age { grid-template-columns: 72px minmax(0, 1fr); }
+  [data-plan-modal] .cz-ages--lots .cz-age .cz-chip { width: 24px; height: 24px; font-size: 11px; }
+}

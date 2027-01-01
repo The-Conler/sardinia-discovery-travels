@@ -79,6 +79,9 @@
       dateNote: 'We will use this to suggest an experience that suits your preferred period.',
       adultsTitle: 'How many adults?',
       childrenTitle: 'How many children?',
+      adultsHint: 'From 1 to 40',
+      childrenHint: 'From 0 to 12',
+      olderHint: 'From 0 to 20',
       agesTitle: 'How old is each child?',
       agePick: 'Select age',
       childN: (n) => 'Child ' + n,
@@ -202,6 +205,9 @@
       dateNote: 'Useremo questo periodo per proporti un\'esperienza adatta.',
       adultsTitle: 'Quanti adulti?',
       childrenTitle: 'Quanti bambini?',
+      adultsHint: 'Da 1 a 40',
+      childrenHint: 'Da 0 a 12',
+      olderHint: 'Da 0 a 20',
       agesTitle: 'Quanti anni ha ogni bambino?',
       agePick: 'Seleziona l\'età',
       childN: (n) => 'Bambino ' + n,
@@ -474,10 +480,10 @@
       if (plan.flex === 'idea') {
         add({ id: 'month', kind: 'months', group: 0, title: t.monthTitle, sub: t.dateNote });
       }
-      add({ id: 'adults', kind: 'slider', group: 1, key: 'adults', min: 1, max: 40, step: 1, title: t.adultsTitle });
-      add({ id: 'children', kind: 'slider', group: 1, key: 'children', min: 0, max: 12, step: 1, title: t.childrenTitle });
+      add({ id: 'adults', kind: 'chips', group: 1, key: 'adults', min: 1, max: 40, title: t.adultsTitle, hint: t.adultsHint });
+      add({ id: 'children', kind: 'chips', group: 1, key: 'children', min: 0, max: 12, title: t.childrenTitle, hint: t.childrenHint });
       if (plan.children > 0) add({ id: 'ages', kind: 'fields', group: 1, title: t.agesTitle, fields: Array.from({ length: plan.children }, (_, i) => ({ key: 'age' + i, label: t.childN(i + 1), validate: v => String(v).trim() ? null : t.need })) });
-      add({ id: 'older', kind: 'slider', group: 1, key: 'older', min: 0, max: 20, step: 1, title: t.olderTitle, sub: t.olderSub, optional: true });
+      add({ id: 'older', kind: 'chips', group: 1, key: 'older', min: 0, max: 20, title: t.olderTitle, sub: t.olderSub, hint: t.olderHint, optional: true });
       add({ id: 'group', kind: 'single', group: 1, key: 'group', layout: 'pills', title: t.groupTitle, options: () => data.GROUPS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'people', disabled: !groupOk(x.id) })) });
       add({ id: 'access', kind: 'multi', group: 1, key: 'access', layout: 'cards', optional: true, title: t.accessTitle, sub: t.accessSub, options: () => optsOf(data.ACCESS) });
       if (holiday()) {
@@ -605,7 +611,7 @@
         return plan[s.key] || '';
       }
       if (s.kind === 'multi') return plan[s.key] || [];
-      if (s.kind === 'slider') return plan[s.key];
+      if (s.kind === 'slider' || s.kind === 'chips') return plan[s.key];
       return plan[s.field] || '';
     }
     function stepValid(s) {
@@ -626,7 +632,7 @@
       }
       if (s.kind === 'fields') return s.fields.every(f => !f.validate || !f.validate(plan.childAges[Number(f.key.slice(3))] || ''));
       if (s.kind === 'budget') return Boolean(String(plan.budget || '').trim());
-      if (s.kind === 'slider') return true;
+      if (s.kind === 'slider' || s.kind === 'chips') return true;
       if (s.kind === 'select') return Boolean(String(plan[s.field] || '').trim());
       if (s.kind === 'calendar') {
         if (s.mode === 'range') return Boolean(plan.arrival && plan.departure && plan.departure >= plan.arrival);
@@ -706,7 +712,7 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
@@ -783,6 +789,31 @@
         (picked ? '<p class="cz-cal__sum">' + esc(picked) + '</p>' : '') +
         '</div>';
     }
+    function chipsHTML(s) {
+      const value = Number(plan[s.key] || 0);
+      const labels = [];
+      for (let n = s.min; n <= 9; n++) labels.push(String(n));
+      labels.push('10+');
+      const plusOn = value >= 10;
+      return '<div class="cz-chips ' + (s.key === 'adults' ? 'cz-chips--5' : 'cz-chips--kids') + '" data-chips="' + s.key + '">' +
+        '<div class="cz-chips__grid" role="radiogroup" aria-label="' + esc(s.title) + '">' +
+        labels.map(label => {
+          const on = label === '10+' ? plusOn : Number(label) === value && !plusOn;
+          return '<button type="button" class="cz-chip" data-chip="' + label + '" role="radio" aria-checked="' + on + '">' + label + '</button>';
+        }).join('') + '</div>' +
+        (plusOn ? '<div class="cz-step" data-stepper><button type="button" data-step="-1" aria-label="-"' + (value <= 10 ? ' disabled' : '') + '>−</button><strong>' + value + '</strong><button type="button" data-step="1" aria-label="+"' + (value >= s.max ? ' disabled' : '') + '>+</button></div>' : '') +
+        '<p class="cz-chips__hint">' + esc(s.hint || '') + '</p></div>';
+    }
+    function agesHTML(s) {
+      const many = plan.children > 2;
+      const lots = plan.children > 6;
+      return '<div class="cz-ages' + (many ? ' cz-ages--many' : '') + (lots ? ' cz-ages--lots' : '') + '" data-ages>' + s.fields.map(f => {
+        const cur = String(plan.childAges[Number(f.key.slice(3))] || '');
+        return '<div class="cz-age"><span>' + esc(f.label) + '</span><div class="cz-age__chips" role="radiogroup" aria-label="' + esc(f.label) + '">' +
+          Array.from({ length: 18 }, (_, n) => '<button type="button" class="cz-chip" data-age="' + f.key + '" data-age-value="' + n + '" role="radio" aria-checked="' + (String(n) === cur) + '">' + n + '</button>').join('') +
+          '</div></div>';
+      }).join('') + '</div>';
+    }
     function countsHTML(s) {
       return '<div class="cz-counts" data-wl-row>' + s.counts.map(c => {
         const v = Number(plan[c.key] || 0);
@@ -820,13 +851,10 @@
           '<div data-wl-note aria-live="polite"></div></div></div></form>');
       }
       if (s.kind === 'fields') {
-        const ages = Array.from({ length: 18 }, (_, n) => '<option value="' + n + '">' + n + '</option>').join('');
-        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in><div class="cz-fields" data-wl-row>' +
-          s.fields.map(f => {
-            const cur = plan.childAges[Number(f.key.slice(3))] || '';
-            return '<div class="cz-field"><span>' + esc(f.label) + '</span><label class="wl-ring"><select data-age="' + f.key + '" aria-label="' + esc(f.label) + '"><option value="">' + esc(t.agePick) + '</option>' + ages.replace('value="' + cur + '"', 'value="' + cur + '" selected') + '</select></label></div>';
-          }).join('') +
-          '</div>' + actionsHTML(s) + '</div></div></form>');
+        return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + agesHTML(s) + actionsHTML(s) + '</div></div></form>');
+      }
+      if (s.kind === 'chips') {
+        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' + chipsHTML(s) + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'consent') {
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
@@ -1094,10 +1122,38 @@
         paint();
       }
       if (s.kind === 'fields') {
-        el.querySelectorAll('[data-age]').forEach(inp => inp.addEventListener('change', () => {
-          plan.childAges[Number(inp.dataset.age.slice(3))] = inp.value;
-          changed(); saveDraft();
-        }));
+        const wireAges = () => {
+          el.querySelectorAll('[data-age]').forEach(btn => btn.onclick = () => {
+            plan.childAges[Number(btn.getAttribute('data-age').slice(3))] = btn.getAttribute('data-age-value');
+            const box = q('[data-ages]');
+            if (box) box.outerHTML = agesHTML(s);
+            wireAges();
+            changed(); saveDraft();
+          });
+        };
+        wireAges();
+      }
+      if (s.kind === 'chips') {
+        const applyCount = value => {
+          plan[s.key] = value;
+          if (s.key === 'children') plan.childAges = Array.from({ length: plan.children }, (_, i) => plan.childAges[i] || '');
+          if (s.key === 'adults' || s.key === 'children' || s.key === 'older') plan.group = suggestGroup();
+          const box = q('[data-chips]');
+          if (box) box.outerHTML = chipsHTML(s);
+          wire();
+          changed(); refresh(); saveDraft();
+        };
+        const wire = () => {
+          el.querySelectorAll('[data-chip]').forEach(btn => btn.onclick = () => {
+            const label = btn.getAttribute('data-chip');
+            applyCount(label === '10+' ? Math.max(10, Number(plan[s.key] || 0)) : Number(label));
+          });
+          el.querySelectorAll('[data-step]').forEach(btn => btn.onclick = () => {
+            const next = Math.min(s.max, Math.max(10, Number(plan[s.key] || 0) + Number(btn.getAttribute('data-step'))));
+            applyCount(next);
+          });
+        };
+        wire();
       }
       if (s.kind === 'calendar') {
         const redraw = () => { const box = q('[data-cal]'); if (box) box.outerHTML = calendarHTML(s); wireCalendar(el, s); changed(); saveDraft(); };
