@@ -629,15 +629,30 @@ html[data-focus-source="key"] [data-contact-modal] :is(input:not([type="hidden"]
   box-shadow: none !important;
   background: transparent !important;
 }
-[data-contact-modal] .cz-options.cz-channel .cz-opt { background: #121313; }
-[data-contact-modal] .cz-options.cz-channel .cz-opt__ico,
-[data-contact-modal] .cz-options.cz-channel .cz-opt[aria-checked="true"] .cz-opt__ico {
-  width: 20px; height: 20px; border-radius: 0; background: transparent; color: #11b6bb;
+[data-contact-modal] .cz-options.cz-channel {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 8px;
 }
-[data-contact-modal] .cz-options.cz-channel .cz-opt__ico svg { width: 18px; height: 18px; }
-[data-contact-modal] .cz-options.cz-channel .cz-opt[data-value="whatsapp"] .cz-opt__ico,
-[data-contact-modal] .cz-options.cz-channel .cz-opt[data-value="whatsapp"][aria-checked="true"] .cz-opt__ico { color: #25D366; }
-[data-contact-modal] .cz-options.cz-channel .cz-opt__check,
-[data-contact-modal] .cz-options.cz-channel .cz-opt[aria-checked="true"] .cz-opt__check {
-  width: 16px; height: 16px; border-radius: 0; background: transparent; color: #11b6bb;
+[data-contact-modal] .cz-channel .cz-opt.wl-btn {
+  margin-top: 0; height: 44px; min-height: 44px; padding: 0 24px; gap: 10px;
+  border: 0; border-radius: 9999px; box-shadow: none;
+  font: 400 15px/1 var(--site-font-body); white-space: nowrap; text-align: center;
+}
+[data-contact-modal] .cz-channel .wl-btn--whatsapp { background: #25D366; color: #fff; }
+[data-contact-modal] .cz-channel .wl-btn--whatsapp:hover { background: #1ebe5d; filter: none; }
+[data-contact-modal] .cz-channel .wl-btn--email { background: #f8f4ee; color: #121313; }
+[data-contact-modal] .cz-channel .wl-btn--email:hover { background: #f8f4ee; filter: none; }
+[data-contact-modal] .cz-channel .cz-opt.wl-btn:focus,
+[data-contact-modal] .cz-channel .cz-opt.wl-btn:focus-visible,
+[data-contact-modal] .cz-channel .cz-opt.wl-btn[aria-checked="true"] {
+  outline: none; outline-offset: 0; box-shadow: none;
+}
+[data-contact-modal] .cz-channel .cz-opt.wl-btn[aria-checked="true"] { border: 1.5px solid #11b6bb; }
+[data-contact-modal] .cz-options.cz-channel .cz-opt__check {
+  position: static; top: auto; right: auto; width: 14px; height: 14px; color: currentColor; opacity: 0;
+}
+[data-contact-modal] .cz-channel .cz-opt.wl-btn[aria-checked="true"] .cz-opt__check { opacity: 1; }
+[data-contact-modal] .cz-channel .cz-opt__check svg { width: 14px; height: 14px; }
+@media (max-width: 767px) {
+  [data-contact-modal] .cz-options.cz-channel { flex-direction: column; align-items: stretch; }
+  [data-contact-modal] .cz-channel .cz-opt.wl-btn { width: 100%; font-size: 15px; white-space: nowrap; }
 }
