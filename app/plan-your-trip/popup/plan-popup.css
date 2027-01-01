@@ -900,11 +900,11 @@ html[data-focus-source="key"] :is([data-plan-modal], [data-avail-modal]) :is(inp
   :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-rows.cz-kind:not(.cz-pills) .cz-opt { height: auto; min-height: 0; padding: 12px 14px; }
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%;
+  display: flex; flex-direction: column; grid-template-columns: none; gap: 8px; width: 100%;
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt {
-  display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start;
-  gap: 8px; min-height: 112px; height: auto; padding: 14px 36px 14px 14px;
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 12px; min-height: 0; height: auto; width: 100%; padding: 12px 14px;
   border: 1px solid transparent; border-radius: 16px; background: #222; box-shadow: none;
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt:hover { background: #222; }
@@ -912,24 +912,28 @@ html[data-focus-source="key"] :is([data-plan-modal], [data-avail-modal]) :is(inp
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt:focus-visible,
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-pressed="true"],
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-checked="true"] {
-  outline: none; outline-offset: 0; box-shadow: none;
+  outline: none; outline-offset: 0; box-shadow: none; background: #222;
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-pressed="true"],
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-checked="true"] { border-color: #11b6bb; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__ico,
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-pressed="true"] .cz-opt__ico,
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt[aria-checked="true"] .cz-opt__ico {
-  width: 22px; height: 22px; border-radius: 0; background: transparent; color: #11b6bb;
+  width: 22px; height: 22px; margin: 0; border-radius: 0; background: transparent; color: #11b6bb;
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__ico svg { width: 22px; height: 22px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__txt { display: flex; flex-direction: column; gap: 2px; width: 100%; }
+:is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__txt { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; width: auto; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__txt b { display: block; font-size: 16px; line-height: 20px; font-weight: 500; color: #f8f4ee; -webkit-line-clamp: unset; overflow: visible; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__txt small { font-size: 13px; line-height: 17px; color: #b9b1a7; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__check {
-  position: absolute; top: 14px; right: 12px; width: 16px; height: 16px;
+  position: static; top: auto; right: auto; margin-left: auto; width: 16px; height: 16px;
   border-radius: 0; background: transparent; color: #11b6bb;
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__check svg { width: 16px; height: 16px; }
+@media (min-width: 768px) {
+  :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands { max-width: 480px; margin-inline: auto; }
+  :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt { border-radius: 18px; }
+}
 @media (max-width: 767px) {
   :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands { display: flex; flex-direction: column; grid-template-columns: none; gap: 8px; }
   :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt {
