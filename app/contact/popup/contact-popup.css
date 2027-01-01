@@ -559,7 +559,7 @@
   [data-contact-modal] .wl-progress { flex: none; }
   [data-contact-modal] .wl-body { flex: 1 1 auto; min-height: 0; overflow: hidden; }
   [data-contact-modal] .wl-screen {
-    justify-content: flex-start;
+    justify-content: center;
     align-items: stretch;
     overflow-x: hidden;
     overflow-y: auto;
@@ -569,13 +569,22 @@
     scroll-padding-bottom: 88px;
   }
   [data-contact-modal] .wl-screen.cz-top { padding: 18px 6px 28px; }
-  [data-contact-modal] .wl-form { max-height: none; min-height: 100%; flex: 1 0 auto; }
-  [data-contact-modal] .wl-form > [data-wl-in].cz-body { flex: 1 0 auto; }
-  [data-contact-modal] .cz-group { overflow: visible; }
+  [data-contact-modal] .wl-form { max-height: none; min-height: 0; flex: 0 0 auto; margin-block: auto !important; }
+  [data-contact-modal] .wl-form > [data-wl-in].cz-body { flex: 0 0 auto; min-height: auto; gap: 24px; }
+  [data-contact-modal] .wl-screen.is-overflowing { justify-content: flex-start; }
+  [data-contact-modal] .wl-screen.is-overflowing .wl-form { min-height: 100%; flex: 1 0 auto; margin-block: 0 !important; }
+  [data-contact-modal] .wl-screen.is-overflowing .wl-form > [data-wl-in].cz-body { flex: 1 0 auto; }
+  [data-contact-modal] .cz-group { flex: none; min-height: auto; overflow: visible; }
   [data-contact-modal] .cz-opt { min-width: 0; max-width: 100%; }
   [data-contact-modal] .cz-opt__txt,
   [data-contact-modal] .cz-opt__txt b { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   [data-contact-modal] .cz-actions {
+    position: static;
+    margin-top: 0;
+    padding: 0;
+    background: transparent;
+  }
+  [data-contact-modal] .wl-screen.is-overflowing .cz-actions {
     position: sticky;
     bottom: 0;
     z-index: 3;
@@ -583,6 +592,8 @@
     padding: 12px 0 10px;
     background: #1a1b1b;
   }
+  [data-contact-modal] .wl-screen:not(.is-overflowing) .cz-actions::before,
+  [data-contact-modal] .wl-screen:not(.is-overflowing) .cz-actions::after { content: none; }
   [data-contact-modal] .cz-actions::before {
     content: "";
     position: absolute;
