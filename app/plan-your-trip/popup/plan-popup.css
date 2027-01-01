@@ -437,22 +437,44 @@
 [data-plan-modal] .cz-opt__txt em { font-style: normal; font-size: 11px; letter-spacing: .04em; color: #11b6bb; }
 [data-plan-modal] .cz-opt:disabled { opacity: .38; cursor: not-allowed; }
 [data-plan-modal] .wl-ring select { appearance: none; flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; height: 100%; cursor: pointer; }
-[data-plan-modal] .cz-cal { width: 100%; }
-[data-plan-modal] .cz-cal__bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-[data-plan-modal] .cz-cal__bar strong { font: 500 16px/1.2 var(--site-font-display); color: #f8f4ee; }
-[data-plan-modal] .cz-cal__bar button { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #121313; color: #f4f2ec; cursor: pointer; }
-[data-plan-modal] .cz-cal__bar button:disabled { opacity: .35; }
-[data-plan-modal] .cz-cal__week, [data-plan-modal] .cz-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
-[data-plan-modal] .cz-cal__week { font-size: 11px; color: #b9b1a7; margin-bottom: 4px; }
-[data-plan-modal] .cz-cal__grid button { height: 32px; border: 0; border-radius: 10px; background: transparent; color: #f4f2ec; cursor: pointer; }
-[data-plan-modal] .cz-cal__grid button:disabled { opacity: .28; }
-[data-plan-modal] .cz-cal__grid button.is-in { background: rgba(17,182,187,.16); }
-[data-plan-modal] .cz-cal__grid button.is-on { background: #11b6bb; color: #121313; }
-[data-plan-modal] .cz-cal__sum { margin: 8px 0 0; text-align: center; font-size: 13px; color: #b9b1a7; }
-[data-plan-modal] .cz-month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-[data-plan-modal] .cz-month-grid button { height: 40px; border: 0; border-radius: 12px; background: #121313; color: #f4f2ec; cursor: pointer; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
-[data-plan-modal] .cz-month-grid button.is-on { box-shadow: 0 0 0 2px #11b6bb; }
-[data-plan-modal] .cz-month-grid button:disabled { opacity: .3; }
+[data-plan-modal] .cz-cal { width: 100%; background: transparent; padding: 0; box-shadow: none; }
+[data-plan-modal] .cz-cal__bar { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+[data-plan-modal] .cz-cal__bar strong { font: 500 22px/1.2 var(--site-font-display); color: #f8f4ee; text-align: left; }
+[data-plan-modal] .cz-cal__nav { display: flex; align-items: center; gap: 2px; }
+[data-plan-modal] .cz-cal__bar button { width: 36px; height: 36px; border: 0; border-radius: 0; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+[data-plan-modal] .cz-cal__bar [data-cal-prev], [data-plan-modal] .cz-cal__bar [data-year-prev] { color: #b9b1a7; }
+[data-plan-modal] .cz-cal__bar [data-cal-next], [data-plan-modal] .cz-cal__bar [data-year-next] { color: #11b6bb; }
+[data-plan-modal] .cz-cal__bar button:disabled { opacity: .35; cursor: default; }
+[data-plan-modal] .cz-cal__bar button:focus, [data-plan-modal] .cz-cal__bar button:focus-visible { outline: none; }
+[data-plan-modal] .cz-cal__week, [data-plan-modal] .cz-cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; text-align: center; }
+[data-plan-modal] .cz-cal__week { font-size: 12px; line-height: 16px; color: #b9b1a7; margin-bottom: 4px; }
+[data-plan-modal] .cz-cal__grid button { position: relative; isolation: isolate; height: 52px; border: 0; border-radius: 0; background: transparent; color: #f8f4ee; font: 400 17px/1 var(--site-font-body); cursor: pointer; }
+[data-plan-modal] .cz-cal__grid button:disabled { color: #b9b1a7; opacity: .4; cursor: default; }
+[data-plan-modal] .cz-cal__grid button:focus, [data-plan-modal] .cz-cal__grid button:focus-visible { outline: none; }
+[data-plan-modal] .cz-cal__grid button.is-in::before,
+[data-plan-modal] .cz-cal__grid button.is-start::before,
+[data-plan-modal] .cz-cal__grid button.is-end::before { content: ""; position: absolute; top: 50%; height: 40px; transform: translateY(-50%); background: rgba(17, 182, 187, .18); z-index: -1; }
+[data-plan-modal] .cz-cal__grid button.is-in::before { left: 0; right: 0; }
+[data-plan-modal] .cz-cal__grid button.is-start::before { left: 50%; right: 0; }
+[data-plan-modal] .cz-cal__grid button.is-end::before { left: 0; right: 50%; }
+[data-plan-modal] .cz-cal__grid button.is-in.is-week-start::before,
+[data-plan-modal] .cz-cal__grid button.is-end.is-week-start::before { border-radius: 999px 0 0 999px; }
+[data-plan-modal] .cz-cal__grid button.is-in.is-week-end::before,
+[data-plan-modal] .cz-cal__grid button.is-start.is-week-end::before { border-radius: 0 999px 999px 0; }
+[data-plan-modal] .cz-cal__grid button.is-on { color: #121313; }
+[data-plan-modal] .cz-cal__grid button.is-on::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; background: #11b6bb; z-index: -1; }
+[data-plan-modal] .cz-cal__sum { margin: 12px 0 0; text-align: center; font: 500 15px/1.3 var(--site-font-body); color: #f8f4ee; }
+[data-plan-modal] .cz-month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+[data-plan-modal] .cz-month-grid button { position: relative; isolation: isolate; height: 52px; border: 0; border-radius: 0; background: transparent; color: #f8f4ee; font: 400 17px/1 var(--site-font-body); cursor: pointer; box-shadow: none; }
+[data-plan-modal] .cz-month-grid button.is-on { color: #121313; box-shadow: none; }
+[data-plan-modal] .cz-month-grid button.is-on::after { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); border-radius: 50%; background: #11b6bb; z-index: -1; }
+[data-plan-modal] .cz-month-grid button:disabled { color: #b9b1a7; opacity: .4; cursor: default; }
+[data-plan-modal] .cz-month-grid button:focus, [data-plan-modal] .cz-month-grid button:focus-visible { outline: none; }
+@media (max-width: 767px) {
+  [data-plan-modal] .cz-cal__grid button { height: 50px; }
+  [data-plan-modal] .cz-cal__grid button.is-on::after { width: 44px; height: 44px; }
+  [data-plan-modal] .cz-month-grid button { height: 50px; }
+}
 [data-plan-modal] .cz-counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 [data-plan-modal] .cz-count { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 6px 10px; border-radius: 16px; background: #121313; box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 [data-plan-modal] .cz-count span { font-size: 13px; line-height: 16px; }
@@ -486,7 +508,6 @@
   [data-plan-modal] .cz-options.cz-kind .cz-opt--photo { display: grid; flex-direction: unset; align-items: stretch; height: 110px; min-height: 110px; padding: 12px 38px 12px 14px; }
   [data-plan-modal] .cz-options.cz-kind .cz-opt--photo img { position: absolute; inset: 0; width: 100%; height: 100%; }
   [data-plan-modal] .cz-options.cz-kind .cz-opt--photo .cz-opt__ico { margin: 0; }
-  [data-plan-modal] .cz-cal__grid button { height: 28px; }
   [data-plan-modal] .cz-counts { grid-template-columns: 1fr; }
   [data-plan-modal] .cz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

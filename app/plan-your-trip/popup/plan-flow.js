@@ -719,6 +719,13 @@
         '<span class="cz-opt__txt"><b>' + esc(x.label) + '</b>' + (x.small ? '<small>' + esc(x.small) + '</small>' : '') + (x.tag ? '<em>' + esc(x.tag) + '</em>' : '') + (x.code ? '<em>' + esc(x.code) + '</em>' : '') + '</span>' +
         '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
     }
+    function calChevrons(prevAttr, nextAttr, prevLabel, nextLabel, prevOff, nextOff) {
+      const chev = dir => '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="' + (dir < 0 ? 'M14.5 5.5 8 12l6.5 6.5' : 'M9.5 5.5 16 12l-6.5 6.5') + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      return '<div class="cz-cal__nav">' +
+        '<button type="button" ' + prevAttr + ' aria-label="' + esc(prevLabel) + '"' + (prevOff ? ' disabled' : '') + '>' + chev(-1) + '</button>' +
+        '<button type="button" ' + nextAttr + ' aria-label="' + esc(nextLabel) + '"' + (nextOff ? ' disabled' : '') + '>' + chev(1) + '</button>' +
+        '</div>';
+    }
     function calendarHTML(s) {
       const today = new Date(); today.setHours(0, 0, 0, 0);
       const start = s.mode === 'range' ? plan.arrival : plan.preferred;
@@ -726,7 +733,8 @@
       const seed = parseDay(start) || today;
       if (plan._calY == null) { plan._calY = seed.getFullYear(); plan._calM = seed.getMonth(); }
       const y = plan._calY, m = plan._calM;
-      const label = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(y, m, 1));
+      const labelRaw = new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' }).format(new Date(y, m, 1));
+      const label = lang === 'it' ? labelRaw.toLocaleLowerCase('it-IT') : labelRaw;
       const week = lang === 'it' ? ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'] : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       const first = new Date(y, m, 1);
       const lead = (first.getDay() + 6) % 7;
@@ -738,20 +746,27 @@
       const min = today.getFullYear() * 12 + today.getMonth();
       const atMin = y * 12 + m <= min;
       const nights = s.mode === 'range' ? nightsBetween(plan.arrival, plan.departure) : '';
-      const summary = s.mode === 'range'
-        ? (nights ? stayLength(nights) : t.chooseDates)
-        : (formatDay(plan.preferred) || t.chooseDate);
       return '<div class="cz-cal" data-cal>' +
-        '<div class="cz-cal__bar"><button type="button" data-cal-prev aria-label="' + esc(t.prevMonth) + '"' + (atMin ? ' disabled' : '') + '>‹</button><strong>' + esc(label) + '</strong><button type="button" data-cal-next aria-label="' + esc(t.nextMonth) + '">›</button></div>' +
+        '<div class="cz-cal__bar"><strong>' + esc(label) + '</strong>' + calChevrons('data-cal-prev', 'data-cal-next', t.prevMonth, t.nextMonth, atMin, false) + '</div>' +
         '<div class="cz-cal__week">' + week.map(d => '<span>' + d + '</span>').join('') + '</div>' +
-        '<div class="cz-cal__grid">' + cells.map(value => {
+        '<div class="cz-cal__grid">' + cells.map((value, index) => {
           if (!value) return '<span></span>';
           const past = parseDay(value) < today;
-          const on = value === start || (s.mode === 'range' && end && value === end);
-          const inside = s.mode === 'range' && start && end && value > start && value < end;
-          return '<button type="button" data-day="' + value + '"' + (past ? ' disabled' : '') + (on ? ' class="is-on"' : inside ? ' class="is-in"' : '') + '>' + Number(value.slice(8)) + '</button>';
+          const col = index % 7;
+          const classes = [];
+          if (s.mode === 'single' && value === start) classes.push('is-on');
+          if (s.mode === 'range' && start && value === start) {
+            classes.push('is-on');
+            if (end && end !== start) classes.push('is-start');
+          }
+          if (s.mode === 'range' && end && value === end && start && start !== end) classes.push('is-on', 'is-end');
+          if (s.mode === 'range' && start && end && value > start && value < end) classes.push('is-in');
+          if (col === 0) classes.push('is-week-start');
+          if (col === 6) classes.push('is-week-end');
+          return '<button type="button" data-day="' + value + '"' + (past ? ' disabled' : '') + (classes.length ? ' class="' + classes.join(' ') + '"' : '') + '>' + Number(value.slice(8)) + '</button>';
         }).join('') + '</div>' +
-        '<p class="cz-cal__sum">' + esc(summary) + '</p></div>';
+        (s.mode === 'range' && nights ? '<p class="cz-cal__sum">' + esc(stayLength(nights)) + '</p>' : '') +
+        '</div>';
     }
     function monthsHTML() {
       const now = new Date();
@@ -761,15 +776,17 @@
       const year = plan._monthYear;
       const names = lang === 'it' ? ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'] : ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
       const selected = new Set(String(plan.month || '').split(',').map(p => p.trim()).filter(p => /^\d{4}-\d{2}$/.test(p)));
+      const picked = formatMonths(plan.month);
       return '<div class="cz-cal cz-months" data-months>' +
-        '<div class="cz-cal__bar"><button type="button" data-year-prev aria-label="' + esc(t.prevYear) + '"' + (year <= Math.floor(min / 12) ? ' disabled' : '') + '>‹</button><strong>' + year + '</strong><button type="button" data-year-next aria-label="' + esc(t.nextYear) + '"' + (year >= Math.floor(max / 12) ? ' disabled' : '') + '>›</button></div>' +
+        '<div class="cz-cal__bar"><strong>' + year + '</strong>' + calChevrons('data-year-prev', 'data-year-next', t.prevYear, t.nextYear, year <= Math.floor(min / 12), year >= Math.floor(max / 12)) + '</div>' +
         '<div class="cz-month-grid">' + names.map((name, index) => {
           const key = year + '-' + String(index + 1).padStart(2, '0');
           const at = year * 12 + index;
           const on = selected.has(key);
           return '<button type="button" data-month="' + key + '" role="checkbox" aria-checked="' + on + '"' + (at < min || at > max ? ' disabled' : '') + (on ? ' class="is-on"' : '') + '>' + name + '</button>';
         }).join('') + '</div>' +
-        '<p class="cz-cal__sum">' + esc(formatMonths(plan.month) || t.chooseMonth) + '</p></div>';
+        (picked ? '<p class="cz-cal__sum">' + esc(picked) + '</p>' : '') +
+        '</div>';
     }
     function countsHTML(s) {
       return '<div class="cz-counts" data-wl-row>' + s.counts.map(c => {
