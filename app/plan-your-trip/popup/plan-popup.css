@@ -932,6 +932,7 @@ html[data-focus-source="key"] :is([data-plan-modal], [data-avail-modal]) :is(inp
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt__check svg { width: 16px; height: 16px; }
 @media (min-width: 768px) {
   :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands { max-width: 480px; margin-inline: auto; }
+  :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands .cz-opt { border-radius: 18px; }
 }
 @media (max-width: 767px) {
   :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-bands { display: flex; flex-direction: column; grid-template-columns: none; gap: 8px; }
