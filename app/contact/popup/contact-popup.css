@@ -220,7 +220,7 @@
 }
 [data-contact-modal] .cz-opt:hover { background: rgba(255, 255, 255, .06); }
 [data-contact-modal] .cz-opt:active { scale: .985; }
-[data-contact-modal] .cz-opt:focus-visible { outline: none; box-shadow: 0 0 0 1px #11b6bb; }
+[data-contact-modal] .cz-opt:focus, [data-contact-modal] .cz-opt:focus-visible { outline: none !important; outline-offset: 0 !important; box-shadow: 0 0 0 1px #11b6bb; }
 [data-contact-modal] .cz-opt[aria-checked="true"], [data-contact-modal] .cz-opt[aria-pressed="true"] { box-shadow: 0 0 0 1px #11b6bb; }
 [data-contact-modal] .cz-opt__ico { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--site-button-background); font-size: 14px; color: var(--wl-primary); transition: background .15s, color .15s; }
 [data-contact-modal] .cz-opt[aria-checked="true"] .cz-opt__ico, [data-contact-modal] .cz-opt[aria-pressed="true"] .cz-opt__ico { background: #11b6bb; color: #fff; }
