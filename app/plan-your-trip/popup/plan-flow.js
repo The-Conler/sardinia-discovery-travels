@@ -761,6 +761,20 @@
           '<span class="cz-pick__label">' + esc(x.label) + '</span>' +
           '<span class="cz-pick__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
       }
+      if (s.id === 'areas') {
+        const photo = {
+          north: '/images/stock/experiences/castelsardo.webp',
+          south: '/images/stock/experiences/boat-cagliari.webp',
+          east: '/images/about-sardinia/stock/hero.webp',
+          west: '/images/stock/experiences/bosa.webp',
+          central: '/images/about-sardinia/stock/pace-car.webp',
+        };
+        return '<div class="cz-zones" role="group">' + s.options().map(x =>
+          '<button type="button" class="cz-opt cz-zone" data-value="' + esc(x.value) + '" aria-pressed="' + selected(x.value) + '">' +
+          '<img class="cz-zone__photo" src="' + esc(photo[x.value] || '') + '" alt="">' +
+          '<span class="cz-zone__label">' + esc(x.label) + '</span>' +
+          '<span class="cz-zone__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
+      }
       if (s.id === 'access' || s.id === 'wishes' || s.id === 'blueZone') {
         const radio = s.id === 'blueZone';
         return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="' + (radio ? 'radiogroup' : 'group') + '">' + s.options().map(x =>
