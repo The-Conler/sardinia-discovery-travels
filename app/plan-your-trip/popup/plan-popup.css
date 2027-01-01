@@ -674,9 +674,11 @@
   [data-plan-modal] .cz-pick--food .cz-opt.cz-pick__item { min-height: 92px; padding: 12px 10px 10px; }
 }
 @media (max-width: 767px) {
-  [data-plan-modal] .wl-screen.cz-picks { justify-content: flex-start; padding-top: 8px; }
-  [data-plan-modal] .wl-screen.cz-picks .wl-form { gap: 14px; }
-  [data-plan-modal] .cz-pick--cats { display: flex; flex-direction: column; gap: 6px; }
+  [data-plan-modal] .wl-screen.cz-picks { justify-content: flex-start; padding-top: 0; }
+  [data-plan-modal] .wl-screen.cz-picks .wl-form { gap: 10px; }
+  [data-plan-modal] .wl-screen.cz-picks .cz-body { gap: 10px; }
+  [data-plan-modal] .wl-screen.cz-picks .cz-sub { font-size: 13px; line-height: 18px; }
+  [data-plan-modal] .cz-pick--cats { display: flex; flex-direction: column; gap: 4px; }
   [data-plan-modal] .cz-pick--cats .cz-opt.cz-pick__item,
   [data-plan-modal] .cz-pick--cats .cz-opt.cz-pick__item:hover { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 50px; height: 50px; padding: 0 40px 0 14px; border-radius: 14px; text-align: left; }
   [data-plan-modal] .cz-pick--cats .cz-pick__label { font-size: 16px; line-height: 20px; font-weight: 500; }
