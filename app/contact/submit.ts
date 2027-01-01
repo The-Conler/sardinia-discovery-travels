@@ -59,7 +59,7 @@ export function buildReviewSections(d: ContactData): ReviewSection[] {
 
   out.push({ step: "guests", title: "Who's coming", rows: rows([
     ["Adults", String(d.adults)],
-    ["Children (2 to 12)", d.children ? `${d.children} (ages ${d.childAges.join(", ")})` : "0"],
+    ["Children (2 to 12)", d.children ? (d.childAges.filter(Boolean).length ? `${d.children} (ages ${d.childAges.join(", ")})` : String(d.children)) : "0"],
     ["Infants (under 2)", String(d.infants)],
     ["Everyone swims", wantsBoat(d) ? labelOf(SWIMMING, d.swimming) : ""],
     ["Large group", isLargeGroup(d) ? "13 or more — tailor-made trip" : ""],

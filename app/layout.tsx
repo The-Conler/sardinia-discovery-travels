@@ -17,6 +17,7 @@ import { JsonLd, agencyJsonLd } from "./JsonLd";
 import { BasketChrome } from "./basket/BasketChrome";
 import { AvailabilityHost } from "./availability/AvailabilityHost";
 import { PlanPopupHost } from "./plan-your-trip/PlanPopupHost";
+import { ContactPopupHost } from "./contact/ContactPopupHost";
 import { FloatingActions } from "./FloatingActions";
 import { BackToTop } from "./BackToTop";
 
@@ -108,6 +109,7 @@ export default function RootLayout({
         <BasketChrome />
         <AvailabilityHost />
         <PlanPopupHost />
+        <ContactPopupHost />
         <FloatingActions />
         <BackToTop />
         <div className="vt-backdrop" aria-hidden="true" />
