@@ -86,6 +86,7 @@
       whatsappOpt: 'WhatsApp', emailOpt: 'Email', meet: 'Google Meet', teams: 'Microsoft Teams', zoom: 'Zoom', facetime: 'FaceTime',
       privacyHead: 'One last step.',
       privacyTitle: 'I agree to the processing of my personal data to answer this request.',
+      privacyConsent: 'I have read the <a class="cz-privacy-link" href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and agree to the processing of my personal data to answer this request (EU Reg. 2016/679)',
       privacyNl: 'Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.',
       doneTitle: 'Thank you. We have your request.',
       doneSub: 'We will read it and come back to you. You can also write to us now.',
@@ -122,6 +123,7 @@
       whatsappOpt: 'WhatsApp', emailOpt: 'Email', meet: 'Google Meet', teams: 'Microsoft Teams', zoom: 'Zoom', facetime: 'FaceTime',
       privacyHead: 'Un ultimo passo.',
       privacyTitle: 'Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.',
+      privacyConsent: 'Ho letto la <a class="cz-privacy-link" href="/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> e acconsento al trattamento dei miei dati personali per rispondere a questa richiesta (Reg. UE 2016/679)',
       privacyNl: 'Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.',
       doneTitle: 'Grazie. Abbiamo la tua richiesta.',
       doneSub: 'La leggiamo e ti rispondiamo. Puoi anche scriverci subito.',
@@ -520,9 +522,8 @@
           '</div>' + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'consent') {
-        const label = opts.consent || t.privacyTitle;
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
-          '<div class="cz-checks" data-wl-row><label class="cz-check"><input type="checkbox" data-privacy required' + (plan.privacy ? ' checked' : '') + '><span>' + esc(label) + ' *</span></label></div>' +
+          '<div class="cz-checks" data-wl-row><label class="cz-check"><input type="checkbox" data-privacy required' + (plan.privacy ? ' checked' : '') + '><span>' + t.privacyConsent + ' *</span></label></div>' +
           actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'calendar' || s.kind === 'months' || s.kind === 'counts' || s.kind === 'book' || s.kind === 'slots') {
@@ -740,6 +741,7 @@
       if (s.kind === 'consent') {
         const box = q('[data-privacy]');
         box.onchange = () => { plan.privacy = box.checked; changed(); saveDraft(); };
+        el.querySelectorAll('.cz-privacy-link').forEach(link => link.addEventListener('click', e => e.stopPropagation()));
       }
       if (s.kind === 'single' || s.kind === 'multi') {
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {

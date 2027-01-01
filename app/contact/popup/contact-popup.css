@@ -273,6 +273,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-contact-modal] .cz-check input:focus-visible { outline: none; box-shadow: 0 0 0 1px #11b6bb; }
 [data-contact-modal] .cz-check small { color: var(--wl-tertiary); }
 [data-contact-modal] .cz-check a { color: inherit; }
+[data-contact-modal] .cz-check a.cz-privacy-link { color: #11b6bb; text-decoration: underline; }
 [data-contact-modal] .cz-checks[data-invalid] .cz-check input[required] { box-shadow: 0 0 0 2px var(--wl-danger); }
 [data-contact-modal] .cz-checks { display: flex; flex-direction: column; gap: 8px; padding: 4px 8px; }
 
