@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "../seo";
-import { SiteHeader } from "../SiteHeader";
-import { SiteFooter } from "../SiteFooter";
-import { ContactView } from "../contact/ContactView";
-import "../contact/popup/contact-popup.css";
+import { ContactRouteRedirect } from "../contact/ContactRouteRedirect";
 
 export const metadata: Metadata = pageMeta({
   title: "Contatti | Sardinia Discovery Travels",
@@ -13,15 +10,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function ContattiPage() {
-  return (
-    <>
-      <SiteHeader />
-      <div id="smooth-wrapper"><div id="smooth-content">
-        <main className="ct-page">
-          <ContactView />
-        </main>
-        <SiteFooter />
-      </div></div>
-    </>
-  );
+  return <ContactRouteRedirect italian />;
 }
