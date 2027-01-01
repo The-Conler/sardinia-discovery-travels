@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { Detail } from "../../styled-experiences/Detail";
 import { COOKING, cardBySlug } from "../../styled-experiences/data";
 
@@ -39,7 +38,6 @@ export default async function CookingDetailPage({ params }: Props) {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

@@ -23,9 +23,9 @@ const bottom: Img[] = [
 
 const homeImages: MosaicImages = { top, middleLeft, featured, middleRight, bottom };
 
-const Tile = ({ img, eager }: { img: Img; eager?: boolean }) => (
+const Tile = ({ img, sizes }: { img: Img; sizes: string }) => (
   <div className="tile">
-    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading={eager ? "eager" : "lazy"} decoding="async" />
+    <img src={img.src} width={img.w} height={img.h} alt={img.alt} loading="lazy" decoding="async" sizes={sizes} />
     <StockMark src={img.src} />
   </div>
 );
@@ -42,53 +42,59 @@ export function MosaicReveal({ images = homeImages, headline = ["Somewhere to", 
     const w = window as unknown as {
       gsap?: unknown;
       ScrollTrigger?: { refresh: () => void };
-      ScrollSmoother?: { get?: () => unknown };
     };
-    // The CDN gsap scripts and the ScrollSmoother.create() call in layout.tsx
-    // (afterInteractive) can run after this effect, so wait for the smoother
-    // to exist before creating the pin (max ~3s, then go anyway).
-    const start = () => {
+    const startScroll = () => {
       if (cancelled || !ref.current) return;
-      const ready = w.gsap && w.ScrollTrigger && (w.ScrollSmoother?.get?.() || !document.getElementById("smooth-wrapper"));
-      if (!ready && tries++ < 180) { raf = requestAnimationFrame(start); return; }
-      if (!w.gsap || !w.ScrollTrigger) return;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        cleanup = mosaicRevealScroll(ref.current);
+        return;
+      }
+      if (!(w.gsap && w.ScrollTrigger)) {
+        if (tries++ < 180) raf = requestAnimationFrame(startScroll);
+        return;
+      }
       cleanup = mosaicRevealScroll(ref.current);
       w.ScrollTrigger.refresh();
     };
-    start();
-    // Content above (images, lazy sections) keeps changing height after mount,
-    // which leaves the trigger's start stale. Refresh (debounced) when the page
-    // content height actually changes.
+    startScroll();
+    const refresh = () => w.ScrollTrigger?.refresh();
+    window.addEventListener("load", refresh);
+    document.fonts?.ready.then(refresh).catch(() => {});
     let lastH = 0;
-    let t: ReturnType<typeof setTimeout> | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const content = document.getElementById("smooth-content") ?? document.body;
     const ro = new ResizeObserver(() => {
       const h = content.offsetHeight;
       if (Math.abs(h - lastH) < 2) return;
       lastH = h;
-      clearTimeout(t);
-      t = setTimeout(() => w.ScrollTrigger?.refresh(), 200);
+      clearTimeout(timer);
+      timer = setTimeout(refresh, 160);
     });
     ro.observe(content);
-    const onLoad = () => w.ScrollTrigger?.refresh();
-    window.addEventListener("load", onLoad);
-    return () => { cancelled = true; cancelAnimationFrame(raf); ro.disconnect(); clearTimeout(t); window.removeEventListener("load", onLoad); cleanup(); };
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(raf);
+      cleanup();
+      ro.disconnect();
+      clearTimeout(timer);
+      window.removeEventListener("load", refresh);
+    };
   }, []);
 
   return (
-    <section className="mosaic-reveal" data-mosaic-reveal ref={ref}>
+    <section className="mosaic-reveal" data-mosaic-reveal ref={ref} aria-label={headline.join(" ")}>
       <div className="camera">
         <div className="collage" data-collage>
-          <div className="row outer">{top.map((i) => <Tile key={i.src} img={i} />)}</div>
+          <div className="row outer">{top.map((img) => <Tile key={img.src} img={img} sizes="(max-width: 767px) 50vw, 40vw" />)}</div>
           <div className="row">
-            <Tile img={middleLeft} />
+            <Tile img={middleLeft} sizes="(max-width: 767px) 28vw, 22vw" />
             <div className="tile featured" data-featured>
-              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} decoding="async" />
+              <img src={featured.src} width={featured.w} height={featured.h} alt={featured.alt} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" />
               <StockMark src={featured.src} />
             </div>
-            <Tile img={middleRight} />
+            <Tile img={middleRight} sizes="(max-width: 767px) 28vw, 22vw" />
           </div>
-          <div className="row outer">{bottom.map((i) => <Tile key={i.src} img={i} />)}</div>
+          <div className="row outer">{bottom.map((img) => <Tile key={img.src} img={img} sizes="(max-width: 767px) 50vw, 40vw" />)}</div>
         </div>
         <h2 className="headline" data-mosaic-headline>
           <span className="line">{headline[0]}</span>

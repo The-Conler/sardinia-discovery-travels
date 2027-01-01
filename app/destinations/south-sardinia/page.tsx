@@ -13,7 +13,7 @@ export default function SouthSardiniaPage() {
     <RegionPage
       title="South Sardinia"
       description="Soft beaches, ancient routes, and sun-warmed villages."
-      image="/destinations/south-sardinia.png"
+      image="/destinations/south-sardinia.webp"
       region="south"
       titleId="south-title"
     />

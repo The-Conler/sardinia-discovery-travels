@@ -1,140 +1,255 @@
 /* Mosaic Reveal Scroll — scoped to [data-mosaic-reveal] */
+[data-mosaic-reveal],
+[data-mosaic-reveal] * {
+  box-sizing: border-box;
+}
+
 [data-mosaic-reveal] {
-  /* customization points */
-  --mosaic-height: calc(200 * var(--svh));
   --mosaic-gap: 12px;
-  --mosaic-radius: 14px;
-  --mosaic-bg: #1f1d1c;
-  --mosaic-tile-bg: #2a2725;
-  --mosaic-text: #fbf4ec;            /* resting warm white */
-  --mosaic-sweep-1: #f6c89f;         /* apricot */
-  --mosaic-sweep-2: #e8a87c;
-  --mosaic-sweep-3: #c96f4a;         /* clay */
-  --mosaic-sweep-4: #d9826f;
-  --mosaic-sweep-5: #e49a8c;         /* dusty coral */
-  --mosaic-sweep-blur: blur(6px);
-  /* geometry system: final featured size (half), outer rows, side widths */
-  --mosaic-end-w: calc(50 * var(--cqw));
-  --mosaic-end-h: calc(50 * var(--svh));
+  --mosaic-radius: 3px;
+  --mosaic-headline-color: #fffdfa;
+  --mosaic-sweep-blur: 3px;
+  --mosaic-sweep-color-1: #ffe0b8;
+  --mosaic-sweep-color-2: #f3bf91;
+  --mosaic-sweep-color-3: #e7a278;
+  --mosaic-sweep-color-4: #d5886b;
+  --mosaic-sweep-color-5: #bd7270;
+  --mosaic-background: rgb(12, 10, 9);
+  --mosaic-tile-background: rgb(32, 30, 29);
 
   position: relative;
-  display: block;
-  width: 100%;
-  height: var(--mosaic-height);
+  height: 400svh;
   margin: 0;
   padding: 0;
-  background: var(--mosaic-bg);
+  background: var(--mosaic-background);
 }
+
 @media (max-width: 767px) {
   [data-mosaic-reveal] {
     --mosaic-gap: 4px;
-    --mosaic-end-w: calc(72 * var(--cqw));
-    --mosaic-end-h: calc(58 * var(--svh));
   }
 }
+
 [data-mosaic-reveal] .camera {
-  /* held by a ScrollTrigger pin (ScrollSmoother breaks native sticky) */
-  position: relative;
-  height: calc(100 * var(--svh));
-  width: 100%;
-  overflow: clip;
   container-type: inline-size;
-  background: var(--mosaic-bg);
-}
-[data-mosaic-reveal] .collage {
-  position: absolute;
-  inset: 0;
+  position: sticky;
+  top: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--mosaic-gap);
-  transform-origin: 50% 50%;
-  will-change: transform;
-  backface-visibility: hidden;
+  height: 100svh;
+  overflow: clip;
 }
-[data-mosaic-reveal] .row {
+
+[data-mosaic-reveal] .camera .collage {
+  --mosaic-scale: 1;
+
+  position: absolute;
+  bottom: 50%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--mosaic-gap);
+  width: 100%;
+  transform: translateY(50%);
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .collage {
+    transform: translateY(50%) scale(calc(1 + (1 - var(--mosaic-scale)) * 0.4));
+  }
+}
+
+[data-mosaic-reveal] .camera .collage .row {
   display: flex;
   justify-content: center;
+  align-items: stretch;
   gap: var(--mosaic-gap);
-  flex: none;
-  width: calc(100 * var(--cqw));
 }
-[data-mosaic-reveal] .row.outer {
-  height: calc((calc(100 * var(--svh)) - var(--mosaic-end-h)) / 2 - var(--mosaic-gap));
+
+[data-mosaic-reveal] .camera .collage .row.outer {
+  height: calc(25svh - var(--mosaic-gap));
 }
-[data-mosaic-reveal] .row.outer .tile {
-  width: calc((calc(100 * var(--cqw)) - 3 * var(--mosaic-gap)) / 2);
-}
-[data-mosaic-reveal] .row:not(.outer) .tile:not(.featured) {
-  width: calc((calc(100 * var(--cqw)) - var(--mosaic-end-w)) / 2 - 2 * var(--mosaic-gap));
-}
-[data-mosaic-reveal] .tile {
+
+[data-mosaic-reveal] .camera .collage .row .tile {
   position: relative;
-  flex: none;
-  height: 100%;
-  overflow: hidden;
-  border-radius: var(--mosaic-radius);
-  background: var(--mosaic-tile-bg);
-}
-[data-mosaic-reveal] .tile img {
-  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  border-radius: var(--mosaic-radius);
+  overflow: clip;
+  background: var(--mosaic-tile-background);
 }
-[data-mosaic-reveal] .tile.featured {
-  --mosaic-shade: 0;
-  width: var(--mosaic-end-w);
-  height: var(--mosaic-end-h);
+
+[data-mosaic-reveal] .camera .collage .row .tile.featured {
+  flex: none;
+  width: calc(100% * var(--mosaic-scale));
+  height: calc(100svh * var(--mosaic-scale));
 }
-[data-mosaic-reveal] .tile.featured::after {
+
+[data-mosaic-reveal] .camera .collage .row .tile.featured::after {
   content: "";
   position: absolute;
   inset: 0;
   background: #000;
-  opacity: var(--mosaic-shade);
+  opacity: var(--mosaic-shade, 0);
   pointer-events: none;
 }
-[data-mosaic-reveal] .row:not(.outer) {
-  height: var(--mosaic-end-h);
-}
-[data-mosaic-reveal] .headline {
+
+[data-mosaic-reveal] .camera .collage .row .tile img {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+[data-mosaic-reveal] .camera .collage .row:not(.outer) .tile:not(.featured) img {
+  left: 50%;
+  right: auto;
+  width: calc((50cqw - var(--mosaic-gap) * 2) * var(--mosaic-scale));
+  max-width: none;
+  transform: translateX(-50%);
+}
+
+[data-mosaic-reveal] .camera .headline {
+  position: relative;
+  z-index: 1;
+  width: calc(100% - 32px);
   margin: 0;
-  pointer-events: none;
+  padding: 0;
+  color: var(--mosaic-headline-color);
   font-family: var(--font-display-serif), Georgia, serif;
   font-weight: 500;
-  font-size: clamp(48px, calc(6.5 * var(--cqw)), 104px);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-size: 56px;
+  line-height: 0.98;
   text-align: center;
+  pointer-events: none;
 }
+
+@media (max-width: 1024px) {
+  [data-mosaic-reveal] .camera .headline {
+    font-size: 36px;
+  }
+}
+
 @media (max-width: 767px) {
-  [data-mosaic-reveal] .headline { font-size: 40px; }
+  [data-mosaic-reveal] .camera .headline {
+    font-size: 32px;
+  }
+
+  /* Settled collage if motion is reduced or the scroll script has not started. */
+  [data-mosaic-reveal] {
+    height: auto;
+  }
+
+  [data-mosaic-reveal] .camera {
+    position: relative;
+    height: 100svh;
+  }
+
+  [data-mosaic-reveal] .camera .collage {
+    --mosaic-scale: 0.78;
+  }
+
+  [data-mosaic-reveal] .camera .collage .row .tile.featured {
+    --mosaic-shade: 0.28;
+  }
+
+  /* Scroll zoom uses transform only. The collage stays laid out at its final size. */
+  [data-mosaic-reveal].is-live {
+    height: 240svh;
+  }
+
+  [data-mosaic-reveal].is-live .camera {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  [data-mosaic-reveal].is-live .camera .collage {
+    transform: translate3d(0, 50%, 0) scale(1);
+    transform-origin: 50% 50%;
+    will-change: transform;
+  }
+
+  [data-mosaic-reveal].is-live .camera .collage .row .tile {
+    will-change: transform;
+  }
+
+  [data-mosaic-reveal].is-live .camera .headline {
+    opacity: 1;
+  }
+
+  [data-mosaic-reveal] .camera::before,
+  [data-mosaic-reveal] .camera::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  [data-mosaic-reveal] .camera::before {
+    top: 0;
+    height: 108px;
+    background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 42%, rgba(18, 19, 19, 0) 100%);
+  }
+
+  [data-mosaic-reveal] .camera::after {
+    bottom: 0;
+    height: 72px;
+    background: linear-gradient(0deg, #121313 0%, rgba(18, 19, 19, 0) 100%);
+  }
+
+  [data-mosaic-reveal] .stock-label {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(18, 16, 15, 0.82);
+  }
 }
-[data-mosaic-reveal] .headline .line {
+
+[data-mosaic-reveal] .camera .headline .line {
   display: block;
   width: fit-content;
   margin-inline: auto;
-  padding-bottom: 0.08em;
-  background-image: linear-gradient(90deg,
-    var(--mosaic-text) 0%, var(--mosaic-text) 34%,
-    var(--mosaic-sweep-1) 40%, var(--mosaic-sweep-2) 44%, var(--mosaic-sweep-3) 48%,
-    var(--mosaic-sweep-4) 52%, var(--mosaic-sweep-5) 56%,
-    transparent 64%, transparent 100%);
-  background-size: 300% 100%;
-  background-position: 100% 0%;
-  background-repeat: no-repeat;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
   color: transparent;
-  filter: var(--mosaic-sweep-blur);
+  background-image: linear-gradient(
+    90deg,
+    var(--mosaic-headline-color) 0%,
+    var(--mosaic-headline-color) 33.33%,
+    var(--mosaic-sweep-color-1) 40%,
+    var(--mosaic-sweep-color-2) 45%,
+    var(--mosaic-sweep-color-3) 50%,
+    var(--mosaic-sweep-color-4) 55%,
+    var(--mosaic-sweep-color-5) 60%,
+    transparent 66.67%,
+    transparent 100%
+  );
+  background-position: 100% 0%;
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: blur(var(--mosaic-sweep-blur));
+}
+
+@media (max-width: 767px) {
+  [data-mosaic-reveal] .camera .headline .line {
+    color: var(--mosaic-headline-color);
+    background-image: none;
+    -webkit-text-fill-color: var(--mosaic-headline-color);
+    filter: none;
+  }
+}
+
+/* Desktop site zoom shrinks page content to 50%. Counter-zoom keeps the
+   camera at a true viewport while the reference geometry stays in svh. */
+@media (min-width: 1024px) {
+  [data-mosaic-reveal] {
+    zoom: calc(1 / var(--site-zoom));
+    width: 100%;
+  }
 }

@@ -9,6 +9,7 @@
   border: 0;
   background: #1f1d1c;
 }
+body:has(.pf-page) .floating-actions { display: none; }
 
 /* SITE ZOOM exception: the form is its own full-size app, so its frame keeps
    100% size on desktop (like the homepage hero). */

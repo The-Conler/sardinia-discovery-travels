@@ -1,7 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSiteLang } from "../siteLang";
+import { UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
+import { useEffect, useMemo, useState } from "react";
+import { useSiteLang, useStoredLang } from "../siteLang";
 import { StockMark } from "../stock/StockLabel";
 
 /**
@@ -30,6 +32,9 @@ const COPY = {
     emailPhInput: "you@example.com",
     messagePh: "Your message...",
     send: "Send request",
+    about: "Asking about",
+    people: "How many people",
+    transfer: "Do you need a transfer?",
     whatsapp: "Do you have WhatsApp?",
     yes: "Yes",
     no: "No",
@@ -71,6 +76,9 @@ const COPY = {
     emailPhInput: "tu@esempio.com",
     messagePh: "Il tuo messaggio...",
     send: "Invia richiesta",
+    about: "Richiesta per",
+    people: "Quante persone",
+    transfer: "Ti serve un transfer?",
     whatsapp: "Hai WhatsApp?",
     yes: "Sì",
     no: "No",
@@ -107,7 +115,7 @@ const LEGAL = [
   "Cod. Fisc. LSACLD95H16L093P",
   "Via Giovanni XXIII 2/a, 07029 Tempio Pausania (SS)",
   "Bacino SUAP Tempio Pausania N. Protocollo 4894",
-  "REVO Speciality Liability – Travel Agencies N. OX00052607",
+  "REVO Specialty Liability Travel Agencies N. OX00052607",
   "Allianz Enterprise RC N. 506336849",
 ];
 
@@ -149,8 +157,16 @@ function isBookable(date: Date, today: Date) {
   return probe >= start && date.getDay() !== 0;
 }
 
+const CONSENT = {
+  en: "I agree to the processing of my personal data to answer this request.",
+  it: "Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.",
+  nl: "Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.",
+} as const;
+
 export function ContactForm() {
+  const stored = useStoredLang();
   const t = COPY[useSiteLang()];
+  const consent = CONSENT[stored];
   const today = useMemo(() => new Date(), []);
   const [cursor, setCursor] = useState(() => new Date(today.getFullYear(), today.getMonth(), 1));
   const [date, setDate] = useState<Date | null>(null);
@@ -159,6 +175,15 @@ export function ContactForm() {
   const [whatsapp, setWhatsapp] = useState<"" | "yes" | "no">("");
   const [method, setMethod] = useState<Method>("");
   const [otherAppName, setOtherAppName] = useState("");
+  const [ask, setAsk] = useState<{ slug: string; title: string } | null>(null);
+  const [people, setPeople] = useState(2);
+  const [needsTransfer, setNeedsTransfer] = useState<"" | "yes" | "no">("");
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const slug = query.get("experience") || "";
+    const title = query.get("title") || "";
+    if (slug || title) setAsk({ slug, title: title || slug });
+  }, []);
 
   const times = slots();
   const year = cursor.getFullYear();
@@ -178,7 +203,7 @@ export function ContactForm() {
   return (
     <div className="cf">
       <header className="cf-hero">
-        <img src="/contact/sunset-hero-1200.webp" alt="" />
+        <img src="/contact/sunset-hero-1200.webp" alt={t.title} />
         <StockMark src="/contact/sunset-hero-1200.webp" corner="right" />
         <div className="cf-hero-copy">
           <p className="cf-kicker">{t.kicker}</p>
@@ -187,7 +212,28 @@ export function ContactForm() {
       </header>
 
       <div className="cf-layout">
-        <form className="cf-card" onSubmit={(event) => event.preventDefault()}>
+        <form className="cf-card" onSubmit={(event) => { event.preventDefault(); void import("../analytics").then((mod) => mod.trackGenerateLead("contact")); }}>
+          {ask ? (
+            <div className="cf-ask">
+              <p className="cf-kicker">{t.about}</p>
+              <h2>{ask.title}</h2>
+              <label className="cf-field">
+                <span>{t.people}</span>
+                <span className="cf-input"><input type="number" name="people" min={1} max={40} value={people} onChange={(event) => setPeople(Math.max(1, Number(event.target.value) || 1))} /></span>
+              </label>
+              <fieldset className="cf-block">
+                <legend>{t.transfer}</legend>
+                <div className="cf-seg" role="radiogroup" aria-label={t.transfer}>
+                  {(["yes", "no"] as const).map((value) => (
+                    <button key={value} type="button" role="radio" aria-checked={needsTransfer === value} className={needsTransfer === value ? "is-on" : ""} onClick={() => setNeedsTransfer(value)}>{t[value]}</button>
+                  ))}
+                </div>
+                <input type="hidden" name="transfer" value={needsTransfer} />
+              </fieldset>
+              <input type="hidden" name="experience" value={ask.slug} />
+              <input type="hidden" name="experienceTitle" value={ask.title} />
+            </div>
+          ) : null}
           <div className="cf-row">
             <label className="cf-field">
               <span>{t.phone}</span>
@@ -211,7 +257,7 @@ export function ContactForm() {
             </label>
           </div>
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-split">
             <fieldset className="cf-block">
               <legend>{t.whatsapp}</legend>
@@ -247,7 +293,7 @@ export function ContactForm() {
             </label>
           )}
 
-          <hr className="cf-rule" />
+          <div className="cf-rule" aria-hidden="true" />
           <div className="cf-foot">
             <fieldset className="cf-block">
               <legend>{t.method}</legend>
@@ -268,7 +314,13 @@ export function ContactForm() {
               </div>
               <input type="hidden" name="contactVia" value={method} />
             </fieldset>
-            <button className="cf-send" type="submit">{t.send}<Icon name="chevron" /></button>
+            <div className="cf-send-block">
+              <label className="cf-consent">
+                <input type="checkbox" name="consent" required />
+                <span>{consent}</span>
+              </label>
+              <button className="cf-send" type="submit">{t.send}<Icon name="chevron" /></button>
+            </div>
           </div>
           <input type="hidden" name="date" value={date ? date.toISOString().slice(0, 10) : ""} />
           <input type="hidden" name="time" value={time} />
@@ -281,9 +333,9 @@ export function ContactForm() {
               <p className="cf-label">{t.date}</p>
               <div className="cf-cal">
                 <div className="cf-cal-bar">
-                  <button type="button" aria-label={t.prev} onClick={() => setCursor(new Date(year, month - 1, 1))}>‹</button>
+                  <button type="button" aria-label={t.prev} onClick={() => setCursor(new Date(year, month - 1, 1))}><UiChevronLeft /></button>
                   <strong>{t.months[month]} {year}</strong>
-                  <button type="button" aria-label={t.next} onClick={() => setCursor(new Date(year, month + 1, 1))}>›</button>
+                  <button type="button" aria-label={t.next} onClick={() => setCursor(new Date(year, month + 1, 1))}><UiChevronRight /></button>
                 </div>
                 <div className="cf-cal-week">{t.week.map((day) => <span key={day}>{day}</span>)}</div>
                 <div className="cf-cal-grid">

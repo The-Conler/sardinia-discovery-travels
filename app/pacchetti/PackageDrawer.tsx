@@ -1,11 +1,13 @@
 "use client";
 
+import { UiArrow, UiCross, UiChevronLeft, UiChevronRight } from "../UiGlyph";
+
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow } from "../galleryKey";
 import { PK } from "./copy";
 import { StockMark } from "../stock/StockLabel";
-import { THEMES, packagePrice, spareNotes } from "./packages";
+import { THEMES, packageDays, packageFare, packagePrice, packageStay, spareNotes } from "./packages";
 import type { SamplePackage } from "./packages";
 
 const lineProps = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
@@ -53,11 +55,11 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
   }, [onClose, onNav]);
   return createPortal(
     <div className="north-lightbox" role="dialog" aria-modal="true" onClick={onClose}>
-      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close">×</button>
-      <button type="button" className="north-lightbox-nav prev" onClick={(event) => { event.stopPropagation(); onNav(-1); }} aria-label="Previous image">‹</button>
-      <img className="north-lightbox-img" src={images[index]} alt="" onClick={(event) => event.stopPropagation()} />
+      <button type="button" className="north-lightbox-close" onClick={onClose} aria-label="Close"><UiCross /></button>
+      <button type="button" className="north-lightbox-nav prev" onClick={(event) => { event.stopPropagation(); onNav(-1); }} aria-label="Previous image"><UiChevronLeft /></button>
+      <img className="north-lightbox-img" src={images[index]} alt="Package photograph" onClick={(event) => event.stopPropagation()} />
       <StockMark src={images[index]} corner="right" />
-      <button type="button" className="north-lightbox-nav next" onClick={(event) => { event.stopPropagation(); onNav(1); }} aria-label="Next image">›</button>
+      <button type="button" className="north-lightbox-nav next" onClick={(event) => { event.stopPropagation(); onNav(1); }} aria-label="Next image"><UiChevronRight /></button>
       <div className="north-lightbox-count">{index + 1} / {images.length}</div>
     </div>,
     document.body,
@@ -88,10 +90,10 @@ export function PackageDrawer({
   const group = copy.notes?.find((note) => /grupp|person|people|persone/i.test(note)) ?? "";
   const stay = copy.notes?.find((note) => /camera|room|colazione|breakfast/i.test(note)) ?? "";
   const facts = [
-    { icon: "timer" as const, label: t.duration, value: t.nights(pkg.days, pkg.nights) },
+    { icon: "timer" as const, label: t.duration, value: pkg.stay ? packageStay(pkg, lang) : t.nights(pkg.days, pkg.nights) },
     pkg.dates.length ? { icon: "calendar" as const, label: t.factDates, value: pkg.dates.map((d) => d[lang]).join(" · ") } : null,
     group ? { icon: "users" as const, label: t.factGroup, value: group } : null,
-    pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
+    packageFare(pkg, lang) ? { icon: "euro" as const, label: t.factPrice, value: packageFare(pkg, lang)! } : pkg.priceFrom == null ? null : { icon: "euro" as const, label: t.factPrice, value: pkg.slug === "pacchetto-carnevale" ? `${price} ${t.per}` : `${t.from} ${price} ${t.per}${pkg.example ? ` · ${t.priceNote}` : ""}` },
   ].filter((row): row is { icon: "timer" | "calendar" | "users" | "euro"; label: string; value: string } => !!row);
   const know = [
     stay ? { label: t.factStay, value: stay } : null,
@@ -155,7 +157,7 @@ export function PackageDrawer({
           {n > 0 && (
           <div className="nsp-carousel">
             <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`${slide + 1} / ${n}`}>
-              {images.map((src, i) => <img key={src + i} src={src} alt="" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+              {images.map((src, i) => <img key={src + i} src={src} alt="Package photograph" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
               <StockMark src={images[slide]} />
             </button>
             {n > 1 && <>
@@ -194,7 +196,7 @@ export function PackageDrawer({
           <div className="nsp-tabbody" key={tab}>
             {tab === "itinerary" ? (
               <ol className="nsp-timeline">
-                {copy.days.map((day, i) => {
+                {packageDays(pkg, lang).map((day, i) => {
                   const bits = day.title.split(" – ");
                   const when = shortDate(bits[0], lang);
                   const mark = when ? `${t.day(i + 1)} – ${when}` : t.day(i + 1);
@@ -229,8 +231,8 @@ export function PackageDrawer({
           )}
         </div>
         <div className="nsp-foot">
-          <a className="button-02" href="/contact"><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
-          <a className="button-02 button-02--teal" href="/contact"><span className="inner">View availability</span><span className="circle" aria-hidden="true"><span>→</span></span></a>
+          <a className="button-02" href={`/contact?${new URLSearchParams({ experience: pkg.slug, title: copy.title })}`}><span className="inner">{t.request}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
+          <a className="button-02 button-02--teal" href="/contact"><span className="inner">View availability</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
           <ul className="nsp-checks">
             <li><Line name="check" /> Free cancellation up to 24 hours before</li>
             <li><Line name="check" /> Confirmation within 24 hours</li>

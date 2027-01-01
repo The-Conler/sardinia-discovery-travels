@@ -1,3 +1,4 @@
+import { UiArrow } from "./UiGlyph";
 import type { Metadata } from "next";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 function Arrow() {
-  return <span aria-hidden="true">→</span>;
+  return <UiArrow />;
 }
 
 export default function NotFound() {
@@ -29,11 +30,11 @@ export default function NotFound() {
               <div className="nf-actions">
                 <a className="button-02 button-02--teal nf-btn" href="/">
                   <span className="inner">Home</span>
-                  <span className="circle"><Arrow /></span>
+                  <span className="circle"><span><UiArrow /></span></span>
                 </a>
                 <a className="button-02 nf-btn" href="/contact">
                   <span className="inner">Contact</span>
-                  <span className="circle"><Arrow /></span>
+                  <span className="circle"><span><UiArrow /></span></span>
                 </a>
               </div>
             </section>

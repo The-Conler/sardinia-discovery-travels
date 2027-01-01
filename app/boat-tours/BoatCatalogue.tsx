@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { importedCatalogueCards } from "./importedTours";
 import { toggleBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
+import { CardExploreLink } from "../CardExplore";
 import "./boat-catalogue.css";
 
 const BOAT_OPTIONS = ["Catamaran", "Sailboat", "Monomaran", "RIB", "Motorboat"] as const;
@@ -102,7 +103,7 @@ function matchesPort(card: CatalogueCard, port: string) {
   return [card.departure, ...card.locations].some((name) => name.toLowerCase().includes(needle));
 }
 
-export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
+export function BoatCatalogue({ search, query = "" }: { search?: BoatSearch | null; query?: string }) {
   const lang = useSiteLang();
   const it = lang === "it";
   const basket = useBasket();
@@ -121,10 +122,20 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   useEffect(() => {
     const onType = (event: Event) => {
       const type = (event as CustomEvent<string>).detail;
+      if (type === "all") setBoat("all");
+      if (type === "Yacht") setBoat("Motorboat");
       if (type === "Catamaran" || type === "Sailboat" || type === "Monomaran" || type === "RIB" || type === "Motorboat") setBoat(type);
     };
+    const onPlace = (event: Event) => {
+      const placeName = (event as CustomEvent<string>).detail;
+      if (placeName) setPlace(placeName);
+    };
     window.addEventListener("sdt-boat-type", onType);
-    return () => window.removeEventListener("sdt-boat-type", onType);
+    window.addEventListener("sdt-boat-place", onPlace);
+    return () => {
+      window.removeEventListener("sdt-boat-type", onType);
+      window.removeEventListener("sdt-boat-place", onPlace);
+    };
   }, []);
 
   const cards = useMemo(
@@ -144,7 +155,9 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
   const visible = cards.filter((card) => {
     const boatOk = boat === "all" || card.boats.includes(boat);
     const placeOk = place === "all" || card.locations.some((name) => name.toLowerCase() === place.toLowerCase() || name.toLowerCase().includes(place.toLowerCase()));
-    return boatOk && placeOk && covers(card, destination);
+    const blob = `${card.title} ${card.description} ${card.departure} ${card.locations.join(" ")} ${card.boats.join(" ")}`;
+    const queryOk = !query.trim() || blob.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(query.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, ""));
+    return boatOk && placeOk && covers(card, destination) && queryOk;
   });
 
   const toggleFav = (id: string) => {
@@ -190,46 +203,44 @@ export function BoatCatalogue({ search }: { search?: BoatSearch | null }) {
           const saved = favs.includes(card.id);
           const savedBasket = inBasket.has(card.id);
           return (
-            <article className="card" key={card.id}>
-              <a className="bc-open" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`} />
+            <article className="card xp-card" key={card.id}>
+              <a className="bc-open xp-card-open" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`} />
               {card.image ? (
-                <div className="photo">
-                  <img src={card.image} srcSet={card.imageSrcSet} sizes={card.imageSrcSet ? "(min-width: 1024px) 326px, 92vw" : undefined} alt="" loading={card.imageSrcSet ? "lazy" : undefined} />
+                <div className="photo xp-card-photo">
+                  <img src={card.image} srcSet={card.imageSrcSet} sizes={card.imageSrcSet ? "(min-width: 1024px) 326px, 92vw" : undefined} alt={catalogueTitle(card.title)} loading="lazy" decoding="async" />
                 </div>
               ) : null}
-              <div className="content">
-                <div className="top">
-                  {badge ? <span className="badge"><Icon name={badge === "Monomaran" ? "sailboat" : "boat"} />{boatLabel(badge)}{card.tier ? ` · ${card.tier}` : ""}</span> : <span />}
-                  <span className="actions">
-                    <button type="button" className="plain" aria-pressed={saved} aria-label={saved ? (it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`) : (it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`)} onClick={() => toggleFav(card.id)}>
-                      <Icon name="heart" />
-                    </button>
-                    <button type="button" className="plain" aria-pressed={savedBasket} aria-label={savedBasket ? (it ? `Rimuovi ${card.title} dal basket` : `Remove ${card.title} from the basket`) : (it ? `Salva ${card.title} nel basket` : `Save ${card.title} to the basket`)} onClick={() => toggleBasket(card.id)}>
-                      <Icon name="bookmark" />
-                    </button>
-                  </span>
-                </div>
-                <div>
-                  <h2>{catalogueTitle(card.title)}</h2>
-                  <p className="desc">{card.description}</p>
-                </div>
-                {(card.duration || card.capacity) ? (
-                  <div className="meta">
-                    {card.duration ? <span><Icon name="clock" />{card.duration}</span> : <span />}
-                    {card.capacity ? <span><Icon name="users" />{card.capacity}</span> : <span />}
+              <div className="xp-card-blur" aria-hidden="true" />
+              <div className="xp-card-shade" aria-hidden="true" />
+              <div className="top xp-card-top">
+                {badge ? <span className="badge xp-card-badge"><Icon name={badge === "Monomaran" ? "sailboat" : "boat"} />{boatLabel(badge)}{card.tier ? ` · ${card.tier}` : ""}</span> : <span />}
+                <span className="actions xp-card-actions">
+                  <button type="button" className="plain xp-card-save" aria-pressed={saved} aria-label={saved ? (it ? `Rimuovi ${card.title} dai preferiti` : `Remove ${card.title} from favourites`) : (it ? `Aggiungi ${card.title} ai preferiti` : `Save ${card.title}`)} onClick={() => toggleFav(card.id)}>
+                    <Icon name="heart" />
+                  </button>
+                </span>
+              </div>
+              <div className="content xp-card-body">
+                <h2>{catalogueTitle(card.title)}</h2>
+                {card.description ? <p className="desc xp-card-desc">{card.description}</p> : null}
+                {(card.duration || card.departure || card.capacity) ? (
+                  <div className="meta xp-card-meta">
+                    {card.duration ? <span><Icon name="clock" />{card.duration}</span> : null}
+                    {card.departure ? <span><Icon name="map-pin" />{card.departure}</span> : null}
+                    {card.capacity ? <span><Icon name="users" />{card.capacity}</span> : null}
                   </div>
                 ) : null}
-                <div className="footer">
-                  <div className="departure">
-                    <Icon name="map-pin" />
-                    <div>
-                      <small>{it ? "Partenza da" : "Departure from"}</small>
-                      {card.departure ? <strong>{card.departure}</strong> : null}
-                    </div>
-                  </div>
-                  <a className="go" href={card.href} aria-label={it ? `Apri ${card.title}` : `Open ${card.title}`}>
-                    <Icon name="arrow-up-right" />
-                  </a>
+                <div className="xp-card-cta">
+                  <CardExploreLink className="go" href={card.href}>
+                    {it ? "Scopri l'esperienza" : "Explore experience"}
+                  </CardExploreLink>
+                  <button type="button" className={`xp-card-basket${savedBasket ? " is-on" : ""}`} aria-pressed={savedBasket} aria-label={savedBasket ? (it ? `Rimuovi ${card.title} dalla selezione` : `Remove ${card.title} from your trip`) : (it ? `Aggiungi ${card.title} al tuo viaggio` : `Add ${card.title} to your trip`)} onClick={() => toggleBasket(card.id)}>
+                    {savedBasket ? (
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" /><path d="M3 6h18" /><path d="M16 10a4 4 0 0 1-8 0" /></svg>
+                    )}
+                  </button>
                 </div>
               </div>
             </article>

@@ -15,29 +15,37 @@ export function pageMeta({
   title,
   description,
   path,
+  images,
+  canonical: canonicalOverride,
 }: {
   title: string;
   description: string;
   path: string;
+  images?: { url: string; width: number; height: number; alt: string }[];
+  canonical?: string;
 }): Metadata {
+  const canonical = canonicalOverride ?? (path === "/pacchetti" || path.startsWith("/pacchetti/")
+    ? path.replace(/^\/pacchetti/, "/packages")
+    : path);
   return {
     title,
     description,
-    alternates: { canonical: path },
+    metadataBase: new URL(SITE_URL),
+    alternates: { canonical },
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
       locale: "en_US",
-      url: path,
+      url: canonical,
       title,
       description,
-      images: [SHARE_IMAGE],
+      images: images?.length ? images : [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [SHARE_IMAGE.url],
+      images: images?.length ? images.map((image) => image.url) : [SHARE_IMAGE.url],
     },
   };
 }

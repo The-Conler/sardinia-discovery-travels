@@ -441,7 +441,10 @@ type Scope = {
   covered: Set<string>;
 };
 
-const entries = data.experiences as unknown as Entry[];
+/** Empty boat-area pages. They only showed the generic banner, so they are not published. */
+const REMOVED_BOAT_PAGES = new Set(["boat-alghero", "boat-asinara", "boat-baunei", "boat-cagliari", "boat-corsica", "boat-tavolara"]);
+
+const entries = (data.experiences as unknown as Entry[]).filter((item) => !REMOVED_BOAT_PAGES.has(item.id));
 
 function displayClause(clause: Tagged): string {
   return clause.region ? clause.text.replace(/^(north|south|west|east|nord|sud|est|ovest|centre|centro|interlands|islands|isole)\s*:\s*/i, "").trim() : clause.text;

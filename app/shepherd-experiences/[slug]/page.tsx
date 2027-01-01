@@ -3,7 +3,6 @@ import { notFound } from "next/navigation";
 import { pageMeta } from "../../seo";
 import { SiteHeader } from "../../SiteHeader";
 import { SiteFooter } from "../../SiteFooter";
-import { FloatingActions } from "../../FloatingActions";
 import { Detail } from "../../styled-experiences/Detail";
 import { SHEPHERD } from "../../styled-experiences/shepherd";
 
@@ -41,7 +40,6 @@ export default async function ShepherdDetailPage({ params }: Props) {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

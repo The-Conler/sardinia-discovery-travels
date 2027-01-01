@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { CategoryListing } from "../styled-experiences/CategoryListing";
 import { KAYAK } from "../styled-experiences/kayak";
 
@@ -24,7 +23,6 @@ export default function KayakPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

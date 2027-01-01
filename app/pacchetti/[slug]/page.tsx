@@ -18,10 +18,21 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = packageBySlug((await params).slug);
   if (!pkg) return {};
+  if (pkg.slug === "longevity-in-sardinia") {
+    const { LONGEVITY_HERO, LONGEVITY_LIVE_BASE, LONGEVITY_PAGE_SEO } = await import("../longevityPhotos");
+    const seo = LONGEVITY_PAGE_SEO.en;
+    return pageMeta({
+      title: seo.title,
+      description: seo.meta_description,
+      path: `/pacchetti/${pkg.slug}`,
+      images: [{ url: `${LONGEVITY_LIVE_BASE}/${LONGEVITY_HERO.filename}`, width: LONGEVITY_HERO.width, height: LONGEVITY_HERO.height, alt: LONGEVITY_HERO.alt_en }],
+    });
+  }
   return pageMeta({
     title: `${pkg.en.title} | Sardinia Discovery Travels`,
     description: pkg.en.intro,
     path: `/pacchetti/${pkg.slug}`,
+    canonical: pkg.slug === "pacchetto-carnevale" ? "https://carnevale.sardiniadiscoverytravels.com/" : undefined,
   });
 }
 

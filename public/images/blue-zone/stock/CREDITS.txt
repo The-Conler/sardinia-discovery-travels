@@ -17,3 +17,8 @@ territory.jpg
 close.jpg
   Unsplash, free to use under the Unsplash License
   https://unsplash.com/photos/1509440159596-0249088772ff
+
+movement.webp
+  Hiking trail above Oliena toward Scala e' Pradu, Supramonte, Falk2
+  https://commons.wikimedia.org/wiki/File:14_673_Supramonte,_Richtung_Scala_e%E2%80%99_Pradu.jpg
+  CC BY-SA 4.0

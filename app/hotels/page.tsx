@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { pageMeta } from "../seo";
 import { SiteHeader } from "../SiteHeader";
 import { SiteFooter } from "../SiteFooter";
-import { FloatingActions } from "../FloatingActions";
 import { HotelsView } from "./HotelsView";
 import "../contact/contact.css";
 import "./hotels.css";
@@ -10,7 +9,7 @@ import "./hotels.css";
 export const metadata: Metadata = pageMeta({
   title: "Hotels and stays in Sardinia | Sardinia Discovery Travels",
   description:
-    "Hotels, villas, apartments, resorts and agriturismi across Sardinia. Choose an area and your dates and we check availability for you.",
+    "Request a hotel, villa, apartment, resort or agriturismo in Sardinia. Tell us the area, dates and type of stay, and we send suitable options.",
   path: "/hotels",
 });
 
@@ -26,7 +25,6 @@ export default function HotelsPage() {
           <SiteFooter />
         </div>
       </div>
-      <FloatingActions />
-    </>
+      </>
   );
 }

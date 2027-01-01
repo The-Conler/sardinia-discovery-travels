@@ -1,63 +1,198 @@
 /* Mosaic Reveal Scroll — vanilla GSAP + ScrollTrigger.
  * gsap / ScrollTrigger are loaded globally from the CDN in app/layout.tsx,
  * so this reads them from window instead of importing a second copy. */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-type Any = any;
+
 type MosaicRoot = HTMLElement & { mosaicRevealCleanup?: () => void };
-import { siteZoom } from "./siteZoom";
+
+type GsapLike = {
+  registerPlugin: (plugin: unknown) => void;
+  context: (fn: () => void, scope: Element) => { revert: () => void };
+  timeline: (vars: unknown) => {
+    fromTo: (target: unknown, from: unknown, to: unknown, position?: number) => unknown;
+  };
+};
+
+type ScrollTriggerLike = {
+  refresh: () => void;
+};
+
+function releaseStickyAncestors(root: HTMLElement) {
+  const smoother = (window as unknown as {
+    ScrollSmoother?: { get?: () => { kill: () => void } | undefined };
+  }).ScrollSmoother?.get?.();
+  smoother?.kill();
+
+  const wrapper = document.getElementById("smooth-wrapper");
+  const content = document.getElementById("smooth-content");
+  if (wrapper) {
+    wrapper.style.overflow = "visible";
+    wrapper.style.transform = "none";
+  }
+  if (content) {
+    content.style.transform = "none";
+    content.style.willChange = "auto";
+  }
+
+  let node: HTMLElement | null = root.parentElement;
+  while (node && node !== document.body) {
+    const style = getComputedStyle(node);
+    if (style.transform !== "none") node.style.transform = "none";
+    if (style.overflow === "hidden" || style.overflowX === "hidden" || style.overflowY === "hidden") {
+      node.style.overflow = "visible";
+    }
+    node = node.parentElement;
+  }
+}
+
+function bindMobileMosaic(root: MosaicRoot): () => void {
+  const camera = root.querySelector<HTMLElement>(".camera");
+  const collage = root.querySelector<HTMLElement>("[data-collage]");
+  const featured = root.querySelector<HTMLElement>("[data-featured]");
+  const headline = root.querySelector<HTMLElement>("[data-mosaic-headline]");
+  if (!camera || !collage || !featured) return () => {};
+
+  releaseStickyAncestors(root);
+  root.classList.add("is-live");
+
+  let start = 0;
+  let travel = 1;
+  let fromScale = 1;
+  let frame = 0;
+
+  const measure = () => {
+    const view = camera.offsetHeight || window.innerHeight;
+    start = root.getBoundingClientRect().top + window.scrollY;
+    travel = Math.max(1, root.offsetHeight - view);
+    const featuredW = featured.offsetWidth || 1;
+    const featuredH = featured.offsetHeight || 1;
+    fromScale = Math.max(camera.clientWidth / featuredW, view / featuredH);
+  };
+
+  const paint = () => {
+    frame = 0;
+    const progress = Math.min(1, Math.max(0, (window.scrollY - start) / travel));
+    const scale = fromScale + (1 - fromScale) * progress;
+    collage.style.transform = `translate3d(0, 50%, 0) scale(${scale})`;
+    featured.style.setProperty("--mosaic-shade", String(0.28 * progress));
+    if (headline) {
+      const inView = window.scrollY + (camera.offsetHeight || window.innerHeight) > start;
+      headline.style.opacity = inView ? "1" : "0";
+    }
+  };
+
+  const onScroll = () => {
+    if (!frame) frame = window.requestAnimationFrame(paint);
+  };
+  const onResize = () => {
+    measure();
+    onScroll();
+  };
+
+  measure();
+  paint();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onResize);
+  window.addEventListener("load", onResize);
+  const observer = new ResizeObserver(onResize);
+  observer.observe(document.body);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("scroll", onScroll);
+    window.removeEventListener("resize", onResize);
+    window.removeEventListener("load", onResize);
+    if (frame) window.cancelAnimationFrame(frame);
+    root.classList.remove("is-live");
+    collage.style.transform = "";
+    featured.style.removeProperty("--mosaic-shade");
+    if (headline) headline.style.opacity = "";
+  };
+}
 
 export function mosaicRevealScroll(scope: Element | Document = document): () => void {
-  const w = window as Any;
+  const w = window as unknown as { gsap?: GsapLike; ScrollTrigger?: ScrollTriggerLike };
   const gsap = w.gsap;
   const ScrollTrigger = w.ScrollTrigger;
+  const phone = window.matchMedia("(max-width: 767px)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (phone) {
+    const selector = "[data-mosaic-reveal]";
+    const roots: MosaicRoot[] = [];
+    if (scope instanceof HTMLElement && scope.matches(selector)) roots.push(scope);
+    scope.querySelectorAll<HTMLElement>(selector).forEach((root) => roots.push(root));
+    const cleanups = roots.map((root) => {
+      root.mosaicRevealCleanup?.();
+      if (reduce) {
+        const cleanup = () => {
+          if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+        };
+        root.mosaicRevealCleanup = cleanup;
+        return cleanup;
+      }
+      const stop = bindMobileMosaic(root);
+      const cleanup = () => {
+        stop();
+        if (root.mosaicRevealCleanup === cleanup) delete root.mosaicRevealCleanup;
+      };
+      root.mosaicRevealCleanup = cleanup;
+      return cleanup;
+    });
+    return () => cleanups.forEach((cleanup) => cleanup());
+  }
   if (!gsap || !ScrollTrigger) return () => {};
   gsap.registerPlugin(ScrollTrigger);
 
+  const selector = "[data-mosaic-reveal]";
   const roots: MosaicRoot[] = [];
-  if (scope instanceof HTMLElement && scope.matches("[data-mosaic-reveal]")) roots.push(scope);
-  scope.querySelectorAll<HTMLElement>("[data-mosaic-reveal]").forEach((r) => roots.push(r));
+  if (scope instanceof HTMLElement && scope.matches(selector)) roots.push(scope);
+  scope.querySelectorAll<HTMLElement>(selector).forEach((root) => roots.push(root));
 
   const cleanups = roots.map((root) => {
     root.mosaicRevealCleanup?.();
+    releaseStickyAncestors(root);
     const camera = root.querySelector<HTMLElement>(".camera");
+    const collage = root.querySelector<HTMLElement>("[data-collage]");
     const featured = root.querySelector<HTMLElement>("[data-featured]");
-    const lines = root.querySelectorAll<HTMLElement>("[data-mosaic-headline] .line");
-    if (!camera || !featured) return () => {};
+    const headline = root.querySelector<HTMLElement>("[data-mosaic-headline]");
+    const lines = headline ? [...headline.querySelectorAll<HTMLElement>(".line")] : [];
+    if (!camera || !collage || !featured || !lines.length) {
+      throw new Error("Mosaic Reveal Scroll requires a camera, collage, featured tile, and headline lines.");
+    }
 
     const context = gsap.context(() => {
-      const blur = getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim() || "blur(6px)";
-      // The site wraps every page in ScrollSmoother, which transforms
-      // #smooth-content, so native sticky can't hold the camera. Always hold it
-      // with a ScrollTrigger pin over the same interval (section height gives the space).
-      const tl = gsap.timeline({
-        defaults: { ease: "none" },
+      const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: root,
           start: "top top",
-          // Screen-pixel heights so the pin length is right under the site zoom.
-          end: () => `+=${root.getBoundingClientRect().height - camera.getBoundingClientRect().height}`,
-          scrub: 0.6,
+          end: () => `+=${root.clientHeight - camera.clientHeight}`,
+          scrub: true,
           invalidateOnRefresh: true,
-          pin: camera,
-          pinSpacing: false,
-          anticipatePin: 1,
         },
       });
-      // GPU-only shrink: the collage is laid out at its final size and starts
-      // scaled up around the centre so the featured photo fills the camera.
-      const collage = root.querySelector<HTMLElement>("[data-collage]");
-      tl.fromTo(
+      timeline.fromTo(
         collage,
-        // The camera is kept unzoomed and the collage inside it is zoomed (see SITE ZOOM in globals.css).
-        { scale: () => { const z = siteZoom(); return Math.max(camera.clientWidth / (featured.offsetWidth * z), camera.clientHeight / (featured.offsetHeight * z)); } },
-        { scale: 1, duration: 1, ease: "power1.inOut" },
+        { "--mosaic-scale": 1 },
+        { "--mosaic-scale": 0.5, duration: 0.752, ease: "none" },
         0,
       );
-      tl.fromTo(featured, { "--mosaic-shade": 0 }, { "--mosaic-shade": 0.3, duration: 0.26 }, 0.18);
-      tl.fromTo(
+      timeline.fromTo(
         lines,
-        { backgroundPosition: "100% 0%", filter: blur },
-        { backgroundPosition: "0% 0%", filter: "blur(0px)", duration: 0.32, stagger: 0.1 },
+        {
+          backgroundPosition: "100% 0%",
+          filter: () => `blur(${getComputedStyle(root).getPropertyValue("--mosaic-sweep-blur").trim()})`,
+        },
+        {
+          backgroundPosition: "0% 0%",
+          filter: "blur(0px)",
+          duration: 0.32,
+          stagger: 0.1,
+          ease: "none",
+        },
+        0.18,
+      );
+      timeline.fromTo(
+        featured,
+        { "--mosaic-shade": 0 },
+        { "--mosaic-shade": 0.3, duration: 0.26, ease: "none" },
         0.18,
       );
     }, root);
@@ -70,5 +205,5 @@ export function mosaicRevealScroll(scope: Element | Document = document): () => 
     return cleanup;
   });
 
-  return () => cleanups.forEach((c) => c());
+  return () => cleanups.forEach((cleanup) => cleanup());
 }
