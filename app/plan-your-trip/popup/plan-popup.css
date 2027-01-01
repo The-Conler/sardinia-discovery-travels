@@ -428,6 +428,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
 [data-plan-modal] .cz-range::-webkit-slider-thumb { background: #f8f4ee; }
 [data-plan-modal] .cz-range::-moz-range-thumb { background: #f8f4ee; }
 [data-plan-modal] .cz-unknown[aria-pressed="true"] { background: #11b6bb; color: #121313; }
+[data-plan-modal] .cz-check input { box-shadow: 0 0 0 1px rgba(244, 242, 236, .55); }
 [data-plan-modal] .cz-check input:checked { background: #11b6bb; box-shadow: 0 0 0 1px #11b6bb; }
 [data-plan-modal] .cz-check input::after { content: ""; width: 10px; height: 6px; border-left: 1.8px solid #121313; border-bottom: 1.8px solid #121313; transform: rotate(-45deg) translate(1px, -1px); font-family: inherit; }
 [data-plan-modal] .wl-modal { z-index: 80; }

@@ -162,8 +162,8 @@
       countryPh: 'Country',
       channelTitle: 'How should we reply?',
       languageTitle: 'Which language should we use?',
-      privacyTitle: 'May we use these details to reply?',
-      privacyYes: 'Yes, I agree',
+      privacyHead: 'One last step.',
+      privacyConsent: 'I have read the <em>privacy notice</em> and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).',
       doneTitle: 'Thank you. We have your trip request.',
       doneSub: 'We will read it and come back with a proposal. You can also write to us now.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'Summary PDF',
@@ -285,8 +285,8 @@
       countryPh: 'Paese',
       channelTitle: 'Come preferisci che ti rispondiamo?',
       languageTitle: 'In quale lingua dobbiamo scriverti?',
-      privacyTitle: 'Possiamo usare questi dati per risponderti?',
-      privacyYes: 'Sì, acconsento',
+      privacyHead: 'Un ultimo passo.',
+      privacyConsent: 'Ho letto l\'<em>informativa privacy</em> e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).',
       doneTitle: 'Grazie. Abbiamo la tua richiesta di viaggio.',
       doneSub: 'La leggiamo e ti rispondiamo con una proposta. Puoi anche scriverci subito.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'PDF riepilogo',
@@ -582,7 +582,7 @@
       } });
       add({ id: 'country', kind: 'text', group: 4, field: 'country', title: t.countryTitle, placeholder: t.countryPh, autocomplete: 'country-name', validate: v => v.trim() ? null : t.need });
       add({ id: 'channel', kind: 'single', group: 4, key: 'channel', layout: 'pills', title: t.channelTitle, options: () => optsOf(data.CHANNELS) });
-      add({ id: 'privacy', kind: 'single', group: 4, key: 'privacyChoice', layout: 'pills', title: t.privacyTitle, options: () => [{ value: 'yes', label: t.privacyYes }] });
+      add({ id: 'privacy', kind: 'consent', group: 4, title: t.privacyHead });
       add({ id: 'done', kind: 'done', group: 5, title: t.doneTitle });
       return S;
     }
@@ -603,7 +603,6 @@
     function valueOf(s) {
       if (s.kind === 'single') {
         if (s.key === 'blueChoice') return plan.blueZone ? 'yes' : (plan._blueSet ? 'no' : '');
-        if (s.key === 'privacyChoice') return plan.privacy ? 'yes' : '';
         return plan[s.key] || '';
       }
       if (s.kind === 'multi') return plan[s.key] || [];
@@ -638,6 +637,7 @@
       if (s.kind === 'counts') return s.counts.every(c => Number(plan[c.key]) >= c.min);
       if (s.id === 'areas') return hasInterest() && (plan.areas || []).length > 0;
       if (s.id === 'group') return Boolean(plan.group) && groupOk(plan.group);
+      if (s.kind === 'consent') return Boolean(plan.privacy);
       return true;
     }
 
@@ -811,6 +811,11 @@
             return '<div class="cz-field"><span>' + esc(f.label) + '</span><label class="wl-ring"><select data-age="' + f.key + '" aria-label="' + esc(f.label) + '"><option value="">' + esc(t.agePick) + '</option>' + ages.replace('value="' + cur + '"', 'value="' + cur + '" selected') + '</select></label></div>';
           }).join('') +
           '</div>' + actionsHTML(s) + '</div></div></form>');
+      }
+      if (s.kind === 'consent') {
+        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
+          '<div class="cz-checks" data-wl-row><label class="cz-check"><input type="checkbox" data-privacy required' + (plan.privacy ? ' checked' : '') + '><span>' + t.privacyConsent + ' *</span></label></div>' +
+          actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'calendar' || s.kind === 'months' || s.kind === 'counts') {
         const body = s.kind === 'calendar' ? calendarHTML(s) : s.kind === 'months' ? monthsHTML() : countsHTML(s);
@@ -997,6 +1002,10 @@
       el.wlValidate = () => { if (stepValid(s)) return true; fail(t.need); return false; };
       const changed = () => { clearErr(); syncActionArrow(el, s); chrome(); };
 
+      if (s.kind === 'consent') {
+        const box = q('[data-privacy]');
+        box.onchange = () => { plan.privacy = box.checked; changed(); saveDraft(); };
+      }
       if (s.kind === 'single' || s.kind === 'multi') {
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
           if (btn.disabled) return;
@@ -1009,7 +1018,6 @@
             else if (s.key === 'areas') plan.areas = list.filter(x => x !== 'none');
             else plan[s.key] = list;
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
-          else if (s.key === 'privacyChoice') plan.privacy = v === 'yes';
           else plan[s.key] = plan[s.key] === v ? '' : v;
           if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'flex') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
