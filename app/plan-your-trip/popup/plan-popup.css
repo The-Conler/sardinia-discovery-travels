@@ -131,7 +131,7 @@
 .wl-check { color: var(--wl-success); }
 .wl-check circle { transform-box: fill-box; transform-origin: center; }
 
-.wl-foot { display: flex; align-items: center; justify-content: center; gap: 32px; list-style: none; min-height: 20px; }
+.wl-foot { display: flex; align-items: center; justify-content: center; gap: 32px; list-style: none; min-height: 24px; padding-top: 2px; overflow: visible; }
 .wl-foot li { display: flex; align-items: center; gap: 8px; font-size: 14px; line-height: 20px; color: var(--wl-tertiary); transition: color .15s; }
 .wl-foot li[data-on] { color: var(--wl-primary); font-weight: 500; }
 .wl-mark { position: relative; width: 20px; height: 20px; }
@@ -355,7 +355,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
   [data-plan-modal] .cz-fields { grid-template-columns: 1fr; gap: 10px; }
   [data-plan-modal] .cz-field .wl-ring, [data-plan-modal] .cz-idea .wl-ring { height: 46px; }
   [data-plan-modal] .cz-budget__value { font-size: 40px; }
-  [data-plan-modal] .wl-foot { gap: 8px; padding: 0 4px 8px !important; justify-content: center; max-width: 100%; overflow: hidden; }
+  [data-plan-modal] .wl-foot { gap: 8px; padding: 4px 4px 8px !important; justify-content: center; max-width: 100%; overflow: visible; min-height: 32px; }
   [data-plan-modal] .wl-foot li { gap: 0; flex: none; }
   [data-plan-modal] .wl-foot li > span:last-child { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   [data-plan-modal] .wl-foot li[aria-current] > span:last-child { position: static !important; width: auto; height: auto; clip: auto; margin-left: 6px; }
@@ -406,7 +406,7 @@ li[data-complete] .wl-full path { stroke-dashoffset: 0; transition: stroke-dasho
   [data-plan-modal] .cz-budget { gap: 10px; }
   [data-plan-modal] .cz-area-row .wl-area { min-height: 96px; }
   [data-plan-modal] .wl-head { min-height: 32px; }
-  [data-plan-modal] .wl-foot { min-height: 16px; padding-bottom: 0 !important; }
+  [data-plan-modal] .wl-foot { min-height: 28px; padding-top: 4px; padding-bottom: 0 !important; overflow: visible; }
 }
 @media (max-width: 767px) {
   [data-plan-modal] .wl-screen.cz-many .cz-options.cz-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
