@@ -190,7 +190,7 @@
       flexTitle: 'Quanto sono fisse le date?',
       flexFixed: 'Date fisse', flexFixedText: 'Ho già una data precisa.',
       flexFlex: 'Date flessibili', flexFlexText: 'Posso anticipare o posticipare.',
-      flexIdea: 'Solo un idea', flexIdeaText: 'Sto ancora valutando il periodo.',
+      flexIdea: 'Solo un\'idea', flexIdeaText: 'Sto ancora valutando il periodo.',
       rangeTitle: 'Quali date per il viaggio?',
       preferredTitle: 'Quale data preferisci?',
       monthTitle: 'Quali mesi possono andare bene?',
@@ -463,7 +463,7 @@
         { value: 'break', label: t.kindBreak, small: t.kindBreakText, tag: t.tagBreak, icon: 'calendar', photo: KIND_PHOTO.break },
         { value: 'experience', label: t.kindOne, small: t.kindOneText, tag: t.tagDay, icon: 'compass', photo: KIND_PHOTO.experience },
       ] });
-      add({ id: 'flex', kind: 'single', group: 0, key: 'flex', layout: 'cards', title: t.flexTitle, options: () => [
+      add({ id: 'flex', kind: 'single', group: 0, key: 'flex', layout: 'rows', title: t.flexTitle, options: () => [
         { value: 'fixed', label: t.flexFixed, small: t.flexFixedText, icon: 'calendar' },
         { value: 'flex', label: t.flexFlex, small: t.flexFlexText, icon: 'calendar' },
         { value: 'idea', label: t.flexIdea, small: t.flexIdeaText, icon: 'compass' },
@@ -711,7 +711,7 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +
