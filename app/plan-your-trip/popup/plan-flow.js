@@ -52,6 +52,17 @@
     wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg>',
     palm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35Z"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-12"/></svg>',
     ban: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></svg>',
+    wine: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/></svg>',
+    chef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13.5V20h12v-6.5"/><path d="M6 13.5a4 4 0 0 1-.5-7.9A4.5 4.5 0 0 1 12 3a4.5 4.5 0 0 1 6.5 2.6 4 4 0 0 1-.5 7.9"/></svg>',
+    store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path d="M3 10 5 4h14l2 6"/><path d="M9 20v-6h6v6"/></svg>',
+    cheese: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4l6 4v10H4z"/><circle cx="10" cy="14" r="1"/><circle cx="15" cy="12" r="1"/></svg>',
+    droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.2 6 10.2A6 6 0 0 1 6 13.2C6 9.2 12 3 12 3z"/></svg>',
+    grape: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M9 5c1.2-1.4 4.8-1.4 6 0"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/><circle cx="12" cy="13.5" r="2"/><circle cx="8.5" cy="16.5" r="2"/><circle cx="15.5" cy="16.5" r="2"/><circle cx="12" cy="19.5" r="2"/></svg>',
+    beef: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 4.6A8 8 0 0 0 5 16.2L7.8 19a2.1 2.1 0 0 0 3 0l8.4-8.4a4 4 0 0 0-2.8-6z"/><circle cx="10" cy="12" r="1.4"/></svg>',
+    wheat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="M12 8c-2-3-2-5 0-6 2 1 2 3 0 6z"/><path d="M12 12c-3-1-5-3-5-5 3 0 5 2 5 5z"/><path d="M12 12c3-1 5-3 5-5-3 0-5 2-5 5z"/><path d="M12 16c-3-1-5-3-5-5 3 0 5 2 5 5z"/><path d="M12 16c3-1 5-3 5-5-3 0-5 2-5 5z"/></svg>',
+    honey: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21 4 16.5v-9z"/><path d="M12 8v8M8.5 10.5 12 12.5l3.5-2"/></svg>',
+    package: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5 12 4l9 4.5v9L12 22 3 17.5z"/><path d="M12 22V12.5"/><path d="m3 8.5 9 4 9-4"/></svg>',
+    apple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3.5 0-6 2.6-6 6.2C6 17.2 8.4 21 12 21s6-3.8 6-7.8C18 9.6 15.5 7 12 7z"/><path d="M12 7c0-2 1-3.5 3-4"/></svg>',
   };
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
@@ -64,6 +75,7 @@
     trasferimento_singolo: 'car', andata_ritorno: 'return', noleggio_conducente: 'guide', rent_a_car: 'key',
     st_hotel: 'hotel', st_resort: 'palm', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'ban',
     artigianato: 'craft', enogastronomia: 'fork', cultura: 'landmark', natura: 'mountain', mare: 'wave', guide: 'guide', trasporti: 'bus', sport: 'bike', benessere: 'spa',
+    degustazione: 'wine', cooking_class: 'chef', visita_produttore: 'store', pranzo_cena: 'utensils', esperienza_culinaria: 'fork', vino: 'wine', formaggi: 'cheese', olio: 'droplet', mirto: 'grape', salumi_carni: 'beef', panificazione: 'wheat', miele: 'honey', prodotti_tipici: 'package', altri_alimentari: 'apple',
     north: 'pin', south: 'pin', east: 'pin', west: 'pin', central: 'mountain',
   };
 
@@ -739,6 +751,14 @@
           (none ? '<button type="button" class="cz-opt cz-stay__none" data-value="none" aria-checked="' + selected('none') + '"><span class="cz-stay__ico">' + (ICO[none.icon] || '') + '</span><span>' + esc(none.label) + '</span><span class="cz-stay__check" aria-hidden="true">' + ICO.check + '</span></button>' : '') +
           '</div>';
       }
+      if (s.id === 'categories' || s.id === 'specs-enogastronomia') {
+        const food = s.id === 'specs-enogastronomia';
+        return '<div class="cz-pick' + (food ? ' cz-pick--food' : ' cz-pick--cats') + '" role="group">' + s.options().map(x =>
+          '<button type="button" class="cz-opt cz-pick__item" data-value="' + esc(x.value) + '" aria-pressed="' + selected(x.value) + '">' +
+          '<span class="cz-pick__ico">' + (ICO[x.icon] || '') + '</span>' +
+          '<span class="cz-pick__label">' + esc(x.label) + '</span>' +
+          '<span class="cz-pick__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
+      }
       if (s.id === 'access' || s.id === 'wishes') {
         return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="group">' + s.options().map(x =>
           '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="switch" aria-checked="' + selected(x.value) + '">' +
@@ -919,9 +939,10 @@
           (isBudget ? '<button type="button" class="wl-btn cz-unknown" data-budget-unknown>' + t.budgetUnknown + '</button>' : '') +
           '</div>' + actionsHTML(s) + '</div></div></form>');
       }
-      const many = s.options().length > 8;
-      const lots = s.options().length > 12;
-      return make('<form novalidate class="wl-screen' + (many ? ' cz-top cz-many' : '') + (lots ? ' cz-lots' : '') + (s.id === 'wishes' ? ' cz-wishes' : '') + '"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
+      const pick = s.id === 'categories' || s.id === 'specs-enogastronomia';
+      const many = !pick && s.options().length > 8;
+      const lots = !pick && s.options().length > 12;
+      return make('<form novalidate class="wl-screen' + (many ? ' cz-top cz-many' : '') + (lots ? ' cz-lots' : '') + (s.id === 'wishes' ? ' cz-wishes' : '') + (pick ? ' cz-picks' : '') + '"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
         '<div class="cz-group' + (many ? ' cz-scroll' : '') + '" data-wl-row>' + optionsHTML(s) + '</div>' + actionsHTML(s) + '</div></div></form>');
     }
 

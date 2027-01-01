@@ -653,3 +653,41 @@
 @media (max-width: 767px) {
   [data-plan-modal] .cz-options.cz-rows.cz-drive:not(.cz-pills) .cz-opt { min-height: 76px; height: auto; padding: 12px 14px; }
 }
+[data-plan-modal] .cz-pick { display: grid; width: 100%; gap: 10px; }
+[data-plan-modal] .cz-pick--cats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+[data-plan-modal] .cz-pick--food { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+[data-plan-modal] .cz-pick--food .cz-pick__item:nth-last-child(-n+2) { grid-column: span 2; }
+[data-plan-modal] .cz-opt.cz-pick__item,
+[data-plan-modal] .cz-opt.cz-pick__item:hover { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 104px; padding: 16px 12px 14px; border: 0; border-radius: 14px; background: #121313; box-shadow: none; text-align: center; }
+[data-plan-modal] .cz-pick__ico { display: grid; place-items: center; width: 24px; height: 24px; color: #11b6bb; }
+[data-plan-modal] .cz-pick__ico svg { width: 22px; height: 22px; }
+[data-plan-modal] .cz-pick__label { font: 500 15px/1.25 var(--site-font-body); color: #f8f4ee; }
+[data-plan-modal] .cz-pick__check { position: absolute; top: 8px; right: 8px; width: 16px; height: 16px; color: #11b6bb; opacity: 0; }
+[data-plan-modal] .cz-pick__check svg { width: 16px; height: 16px; }
+[data-plan-modal] .cz-opt.cz-pick__item[aria-pressed="true"] { background: rgba(17, 182, 187, .10); box-shadow: 0 0 0 1px #11b6bb; }
+[data-plan-modal] .cz-opt.cz-pick__item[aria-pressed="true"] .cz-pick__check { opacity: 1; }
+[data-plan-modal] .cz-opt.cz-pick__item:focus,
+[data-plan-modal] .cz-opt.cz-pick__item:focus-visible { outline: none !important; box-shadow: 0 0 0 1px #11b6bb; }
+@media (min-width: 768px) {
+  [data-plan-modal] .wl-screen.cz-picks { justify-content: flex-start; padding-top: 28px; }
+  [data-plan-modal] .wl-screen.cz-picks .wl-form { gap: 22px; }
+  [data-plan-modal] .cz-pick--food .cz-opt.cz-pick__item { min-height: 92px; padding: 12px 10px 10px; }
+}
+@media (max-width: 767px) {
+  [data-plan-modal] .wl-screen.cz-picks { justify-content: flex-start; padding-top: 8px; }
+  [data-plan-modal] .wl-screen.cz-picks .wl-form { gap: 14px; }
+  [data-plan-modal] .cz-pick--cats { display: flex; flex-direction: column; gap: 6px; }
+  [data-plan-modal] .cz-pick--cats .cz-opt.cz-pick__item,
+  [data-plan-modal] .cz-pick--cats .cz-opt.cz-pick__item:hover { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 50px; height: 50px; padding: 0 40px 0 14px; border-radius: 14px; text-align: left; }
+  [data-plan-modal] .cz-pick--cats .cz-pick__label { font-size: 16px; line-height: 20px; font-weight: 500; }
+  [data-plan-modal] .cz-pick--cats .cz-pick__check { top: 50%; right: 14px; transform: translateY(-50%); }
+  [data-plan-modal] .cz-pick--food { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  [data-plan-modal] .cz-pick--food .cz-pick__item:nth-last-child(-n+2) { grid-column: auto; }
+  [data-plan-modal] .cz-pick--food .cz-opt.cz-pick__item,
+  [data-plan-modal] .cz-pick--food .cz-opt.cz-pick__item:hover { flex-direction: row; justify-content: flex-start; align-items: center; gap: 8px; min-height: 50px; height: auto; padding: 8px 28px 8px 10px; border-radius: 12px; text-align: left; }
+  [data-plan-modal] .cz-pick--food .cz-pick__ico { width: 18px; height: 18px; }
+  [data-plan-modal] .cz-pick--food .cz-pick__ico svg { width: 18px; height: 18px; }
+  [data-plan-modal] .cz-pick--food .cz-pick__label { font-size: 13px; line-height: 16px; font-weight: 500; }
+  [data-plan-modal] .cz-pick--food .cz-pick__check { top: 50%; right: 8px; transform: translateY(-50%); width: 14px; height: 14px; }
+  [data-plan-modal] .cz-pick--food .cz-pick__check svg { width: 14px; height: 14px; }
+}
