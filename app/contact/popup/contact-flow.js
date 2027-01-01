@@ -253,7 +253,7 @@
         { value: 'zoom', label: t.zoom, icon: 'cam' },
         { value: 'facetime', label: t.facetime, icon: 'cam' },
       ] });
-      add({ id: 'privacy', kind: 'single', group: 2, key: 'privacyChoice', layout: 'pills', title: opts.consent || t.privacyTitle, options: () => [{ value: 'yes', label: t.privacyYes }] });
+      add({ id: 'privacy', kind: 'consent', group: 2, title: opts.consent || t.privacyTitle });
       add({ id: 'done', kind: 'done', group: 3, title: t.doneTitle });
       return S;
     }
@@ -273,7 +273,6 @@
     function valueOf(s) {
       if (s.kind === 'single') {
         if (s.key === 'blueChoice') return plan.blueZone ? 'yes' : (plan._blueSet ? 'no' : '');
-        if (s.key === 'privacyChoice') return plan.privacy ? 'yes' : '';
         return plan[s.key] || '';
       }
       if (s.kind === 'multi') return plan[s.key] || [];
@@ -307,6 +306,7 @@
       if (s.kind === 'months') return Boolean(String(plan.month || '').trim());
       if (s.kind === 'counts') return s.counts.every(c => Number(plan[c.key]) >= c.min);
       if (s.kind === 'book' || s.kind === 'slots') return true;
+      if (s.kind === 'consent') return Boolean(plan.privacy);
       return true;
     }
 
@@ -518,6 +518,12 @@
             return '<div class="cz-field"><span>' + esc(f.label) + '</span><label class="wl-ring"><select data-age="' + f.key + '" aria-label="' + esc(f.label) + '"><option value="">' + esc(t.agePick) + '</option>' + ages.replace('value="' + cur + '"', 'value="' + cur + '" selected') + '</select></label></div>';
           }).join('') +
           '</div>' + actionsHTML(s) + '</div></div></form>');
+      }
+      if (s.kind === 'consent') {
+        const label = opts.consent || t.privacyTitle;
+        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' +
+          '<div class="cz-checks" data-wl-row><label class="cz-check"><input type="checkbox" data-privacy required' + (plan.privacy ? ' checked' : '') + '><span>' + esc(label) + ' *</span></label></div>' +
+          actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'calendar' || s.kind === 'months' || s.kind === 'counts' || s.kind === 'book' || s.kind === 'slots') {
         const body = s.kind === 'book' ? bookHTML() : s.kind === 'slots' ? slotsHTML() : s.kind === 'calendar' ? calendarHTML(s) : s.kind === 'months' ? monthsHTML() : countsHTML(s);
@@ -731,6 +737,10 @@
       el.wlValidate = () => { if (stepValid(s)) return true; fail(t.need); return false; };
       const changed = () => { clearErr(); syncActionArrow(el, s); chrome(); };
 
+      if (s.kind === 'consent') {
+        const box = q('[data-privacy]');
+        box.onchange = () => { plan.privacy = box.checked; changed(); saveDraft(); };
+      }
       if (s.kind === 'single' || s.kind === 'multi') {
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
           if (btn.disabled) return;
@@ -743,7 +753,6 @@
             else if (s.key === 'areas') plan.areas = list.filter(x => x !== 'none');
             else plan[s.key] = list;
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
-          else if (s.key === 'privacyChoice') plan.privacy = v === 'yes';
           else plan[s.key] = plan[s.key] === v ? '' : v;
           if (s.key === 'rather') plan.method = v;
           if (s.key === 'whatsapp' && v === 'yes' && (plan.rather === 'other' || plan.method === 'other')) { plan.rather = ''; if (plan.method === 'other') plan.method = ''; }
