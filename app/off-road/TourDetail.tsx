@@ -6,6 +6,7 @@ import type { Tour } from "./offRoadData";
 import { useSiteLang } from "../siteLang";
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { BookingCard } from "../experience-detail/BookingCard";
+import { openAvailabilityPopup } from "../availability/open";
 import { BoatStyleDetail } from "../experience-detail/BoatStyleDetail";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
 import { detailCopy, publicText } from "../experience-detail/copy";
@@ -89,7 +90,17 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
   const requestTour = () => {
     if (!inBasket) toggleBasket(t.id);
     updateBasket(t.id, { date, people });
-    window.location.href = "/plan-your-trip";
+    openAvailabilityPopup({
+      id: t.id,
+      title: name,
+      photo: gallery[0]?.src || t.img,
+      price: t.price,
+      date,
+      people,
+      maxGuests,
+      basketOn: true,
+      page: `/off-road/${t.id}`,
+    });
   };
 
   return (
@@ -98,6 +109,7 @@ export function TourDetail({ tour: t }: { tour: Tour }) {
         model={model}
         basketOn={inBasket}
         onBasket={saveGuests}
+        onCheck={requestTour}
         booking={(
           <BookingCard
             it={it}

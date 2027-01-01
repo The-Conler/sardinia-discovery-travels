@@ -8,6 +8,7 @@ import type { ExperienceCard } from "../destinations/north-sardinia/ExperienceBr
 import { toggleBasket, updateBasket, useBasket } from "../basket/store";
 import { useSiteLang } from "../siteLang";
 import { BookingCard } from "../experience-detail/BookingCard";
+import { openAvailabilityPopup } from "../availability/open";
 import { ExperienceDetailView } from "../experience-detail/ExperienceDetailView";
 import { HeroFadeDetailView } from "../experience-detail/HeroFadeDetailView";
 import { GuestSelect, maxGuestsFrom } from "../experience-detail/GuestSelect";
@@ -462,26 +463,6 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
       return next;
     });
   };
-  const submit = () => {
-    if (!id || !date || !estimate || people < 1) return;
-    if (!basket.some((line) => line.id === id)) toggleBasket(id);
-    const labels = it
-      ? { departure: "Partenza", guests: "Persone", exclusive: "Esclusiva", estimate: "Stima", note: "Nota" }
-      : { departure: "Departure", guests: "Guests", exclusive: "Exclusive", estimate: "Estimate", note: "Note" };
-    updateBasket(id, {
-      date,
-      people,
-      answers: {
-        ...(choice ? { [it ? "Barca" : "Boat"]: choice.label } : {}),
-        [labels.departure]: departure,
-        [labels.guests]: String(people),
-        [labels.exclusive]: exclusiveOn ? (it ? "Sì" : "Yes") : (it ? "No" : "No"),
-        [labels.estimate]: euro(estimate, lang),
-        [labels.note]: detail?.confirmNote || "",
-      },
-    });
-    router.push("/experience-basket");
-  };
   const share = async () => {
     const title = detail?.title || card.title;
     const url = window.location.href;
@@ -559,12 +540,27 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
           onCheck={() => {
             if (!date) { setNeedDate(true); return; }
             setNeedDate(false);
-            if (detail?.rates?.length) submit();
-            else {
-              if (id && !basket.some((line) => line.id === id)) toggleBasket(id);
-              if (id) updateBasket(id, { date, people, answers: departure ? { [it ? "Partenza" : "Departure"]: departure } : {} });
-              router.push("/experience-basket");
-            }
+            if (id && !basket.some((line) => line.id === id)) toggleBasket(id);
+            if (id) updateBasket(id, { date, people, answers: departure ? { [it ? "Partenza" : "Departure"]: departure } : {} });
+            openAvailabilityPopup({
+              id,
+              title,
+              photo: lightShots[0]?.src,
+              price: model.priceLine,
+              date,
+              people,
+              maxGuests,
+              basketOn: true,
+              page: `/boat-tours/${slug}`,
+              confirmNote: detail?.confirmNote,
+              choices: choices.map((item) => ({ id: item.id, label: item.label })),
+              choiceId: choice?.id,
+              departures: detail?.departures,
+              departure,
+              rates: detail?.rates,
+              exclusive,
+              requireDate: true,
+            });
           }}
         >
           <div className="ed-book-pair">
@@ -615,6 +611,10 @@ export function BoatExperienceDetail({ slug }: { slug: string }) {
         if (adding) updateBasket(id, { date, people });
       }}
       booking={booking}
+      onCheck={() => {
+        const button = document.querySelector<HTMLButtonElement>(".ed-booking .ed-primary");
+        button?.click();
+      }}
     />
   );
 }
@@ -624,11 +624,13 @@ function BoatDetailSwitch({
   booking,
   basketOn,
   onBasket,
+  onCheck,
 }: {
   model: DetailModel;
   booking: ReactNode;
   basketOn: boolean;
   onBasket: () => void;
+  onCheck?: () => void;
 }) {
   const [phone, setPhone] = useState(false);
   useEffect(() => {
@@ -639,7 +641,7 @@ function BoatDetailSwitch({
     return () => mq.removeEventListener("change", sync);
   }, []);
   if (phone) {
-    return <HeroFadeDetailView model={model} booking={booking} basketOn={basketOn} onBasket={onBasket} />;
+    return <HeroFadeDetailView model={model} booking={booking} basketOn={basketOn} onBasket={onBasket} onCheck={onCheck} />;
   }
-  return <ExperienceDetailView model={model} booking={booking} />;
+  return <ExperienceDetailView model={model} booking={booking} onCheck={onCheck} />;
 }

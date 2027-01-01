@@ -357,7 +357,8 @@
 
   function mount(opts) {
     const root = document.querySelector('[data-plan-modal]');
-    if (!root || root.dataset.ready) return global.SDTPlanFlow;
+    if (!root) return global.SDTPlanFlow;
+    if (root.dataset.ready && global.SDTPlanFlow) return global.SDTPlanFlow;
     root.dataset.ready = '1';
     const lang = opts.lang === 'it' ? 'it' : 'en';
     const t = COPY[lang];

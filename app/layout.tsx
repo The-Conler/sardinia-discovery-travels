@@ -15,6 +15,8 @@ import { THEME_HEAD_SCRIPT } from "./themeHead";
 import { SHARE_IMAGE, SITE_NAME, SITE_URL } from "./seo";
 import { JsonLd, agencyJsonLd } from "./JsonLd";
 import { BasketChrome } from "./basket/BasketChrome";
+import { AvailabilityHost } from "./availability/AvailabilityHost";
+import { PlanPopupHost } from "./plan-your-trip/PlanPopupHost";
 import { FloatingActions } from "./FloatingActions";
 import { BackToTop } from "./BackToTop";
 
@@ -104,6 +106,8 @@ export default function RootLayout({
       >
         {children}
         <BasketChrome />
+        <AvailabilityHost />
+        <PlanPopupHost />
         <FloatingActions />
         <BackToTop />
         <div className="vt-backdrop" aria-hidden="true" />
