@@ -13,7 +13,7 @@ import { nightsBetween } from "./configurator";
 import { readBasket } from "../basket/store";
 import { experienceById } from "../basket/lookup";
 import { EVENTS } from "../events/events";
-import { PLAN_POPUP_OPEN } from "../availability/open";
+import { PLAN_POPUP_OPEN, openPlanTripPopup, planTripHref } from "../availability/open";
 import "./popup/plan-popup.css";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -49,7 +49,8 @@ function readDraft(): PlanState | null {
 
 function seedFromPage(): PlanState {
   const draft = readDraft();
-  const q = new URLSearchParams(window.location.search);
+  const q = new URLSearchParams(window.__sdtPlanQuery || window.location.search);
+  window.__sdtPlanQuery = "";
   const kind = q.get("kind") || "";
   const when = (q.get("when") || "").trim();
   const [whenStart, whenEnd = ""] = when.split("/");
@@ -108,12 +109,27 @@ export function PlanPopupHost() {
       setSession((n) => n + 1);
     };
     window.addEventListener(PLAN_POPUP_OPEN, onOpen);
+    const onPlanClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (!planTripHref(href)) return;
+      event.preventDefault();
+      const url = new URL(href, window.location.href);
+      openPlanTripPopup(url.searchParams.get("from") === "basket", url.search.replace(/^\?/, ""));
+    };
+    document.addEventListener("click", onPlanClick);
     const path = window.location.pathname;
     const pending = window.__sdtPlanOpen;
-    if (pending || path.includes("plan-your-trip") || path.includes("pianifica-il-viaggio")) {
+    const wantsPlan = new URLSearchParams(window.location.search).get("plan") === "1";
+    if (pending || wantsPlan || path.includes("plan-your-trip") || path.includes("pianifica-il-viaggio")) {
       queueMicrotask(() => onOpen(new CustomEvent(PLAN_POPUP_OPEN, { detail: pending || { fromBasket: new URLSearchParams(window.location.search).get("from") === "basket" } })));
     }
-    return () => window.removeEventListener(PLAN_POPUP_OPEN, onOpen);
+    return () => {
+      window.removeEventListener(PLAN_POPUP_OPEN, onOpen);
+      document.removeEventListener("click", onPlanClick);
+    };
   }, []);
 
   useEffect(() => {

@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { pageMeta } from "../seo";
-import { SiteHeader } from "../SiteHeader";
-import { PlanView } from "./PlanView";
-import "./popup/plan-popup.css";
+import { PlanRouteRedirect } from "./PlanRouteRedirect";
 
 export const metadata: Metadata = pageMeta({
   title: "Plan your trip | Sardinia Discovery Travels",
@@ -11,14 +9,5 @@ export const metadata: Metadata = pageMeta({
 });
 
 export default function PlanYourTripPage() {
-  return (
-    <>
-      <SiteHeader />
-      <div id="smooth-wrapper">
-        <div id="smooth-content">
-          <PlanView />
-        </div>
-      </div>
-    </>
-  );
+  return <PlanRouteRedirect />;
 }

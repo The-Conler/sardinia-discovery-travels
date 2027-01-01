@@ -42,6 +42,7 @@ declare global {
     __sdtAvailOpen?: AvailabilityOpen;
     __sdtBasketReview?: boolean;
     __sdtPlanOpen?: PendingPlan;
+    __sdtPlanQuery?: string;
   }
 }
 
@@ -55,7 +56,18 @@ export function openBasketReviewPopup() {
   window.dispatchEvent(new Event(BASKET_REVIEW_OPEN));
 }
 
-export function openPlanTripPopup(fromBasket = false) {
+export function openPlanTripPopup(fromBasket = false, query = "") {
   window.__sdtPlanOpen = { fromBasket };
+  window.__sdtPlanQuery = query;
   window.dispatchEvent(new CustomEvent(PLAN_POPUP_OPEN, { detail: { fromBasket } }));
+}
+
+export function planTripHref(href: string) {
+  try {
+    const url = new URL(href, window.location.href);
+    const path = url.pathname.replace(/^\/sardinia-discovery-travels(?=\/|$)/, "") || "/";
+    return path === "/plan-your-trip" || path === "/plan-your-trip/" || path === "/pianifica-il-viaggio" || path === "/pianifica-il-viaggio/";
+  } catch {
+    return false;
+  }
 }
