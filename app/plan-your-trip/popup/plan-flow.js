@@ -119,9 +119,6 @@
       adultsHint: 'From 1 to 40',
       childrenHint: 'From 0 to 12',
       olderHint: 'From 0 to 20',
-      agesTitle: 'How old is each child?',
-      agePick: 'Select age',
-      childN: (n) => 'Child ' + n,
       olderTitle: 'Any older guests?',
       olderSub: 'You can skip this if it does not apply.',
       groupTitle: 'Who is travelling?',
@@ -245,9 +242,6 @@
       adultsHint: 'Da 1 a 40',
       childrenHint: 'Da 0 a 12',
       olderHint: 'Da 0 a 20',
-      agesTitle: 'Quanti anni ha ogni bambino?',
-      agePick: 'Seleziona l\'età',
-      childN: (n) => 'Bambino ' + n,
       olderTitle: 'Ci sono ospiti anziani?',
       olderSub: 'Puoi saltare se non serve.',
       groupTitle: 'Chi viaggia?',
@@ -347,7 +341,7 @@
   function emptyPlan() {
     return {
       kind: '', arrival: '', departure: '', preferred: '', month: '', flex: '', flexWindow: '', nights: '',
-      adults: 2, children: 0, childAges: [], older: 0, group: '', access: [],
+      adults: 2, children: 0, older: 0, group: '', access: [],
       arrivalPoint: '', transfer: '',
       chauffeurTrip: '', chauffeurPickup: '', chauffeurDate: '', chauffeurTime: '12:00',
       chauffeurReturnDate: '', chauffeurReturnTime: '12:00', chauffeurFrom: '', chauffeurTo: '',
@@ -514,7 +508,6 @@
       }
       add({ id: 'adults', kind: 'chips', group: 1, key: 'adults', min: 1, max: 40, title: t.adultsTitle, hint: t.adultsHint });
       add({ id: 'children', kind: 'chips', group: 1, key: 'children', min: 0, max: 12, title: t.childrenTitle, hint: t.childrenHint });
-      if (plan.children > 0) add({ id: 'ages', kind: 'fields', group: 1, title: t.agesTitle, fields: Array.from({ length: plan.children }, (_, i) => ({ key: 'age' + i, label: t.childN(i + 1), validate: v => String(v).trim() ? null : t.need })) });
       add({ id: 'older', kind: 'chips', group: 1, key: 'older', min: 0, max: 20, title: t.olderTitle, sub: t.olderSub, hint: t.olderHint, optional: true });
       add({ id: 'group', kind: 'single', group: 1, key: 'group', layout: 'pills', title: t.groupTitle, options: () => data.GROUPS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'people', disabled: !groupOk(x.id) })) });
       add({ id: 'access', kind: 'multi', group: 1, key: 'access', layout: 'cards', optional: true, title: t.accessTitle, sub: t.accessSub, options: () => optsOf(data.ACCESS) });
@@ -665,7 +658,6 @@
         if (s.kind === 'textarea') return Boolean(v.trim());
         return v.trim() !== '' && (!s.validate || !s.validate(v));
       }
-      if (s.kind === 'fields') return s.fields.every(f => !f.validate || !f.validate(plan.childAges[Number(f.key.slice(3))] || ''));
       if (s.kind === 'budget') return Boolean(String(plan.budget || '').trim());
       if (s.kind === 'slider' || s.kind === 'chips') return true;
       if (s.kind === 'select') return Boolean(String(plan[s.field] || '').trim());
@@ -709,7 +701,7 @@
     };
     const STEP_ICON = {
       kind: 'compass', flex: 'calendar', dates: 'calendar', preferred: 'calendar', month: 'calendar', flexWindow: 'calendar',
-      adults: 'people', children: 'people', ages: 'people', older: 'people', group: 'people', access: 'heart',
+      adults: 'people', children: 'people', older: 'people', group: 'people', access: 'heart',
       arrivalPoint: 'pin', transfer: 'car', chauffeurTrip: 'car', chauffeurPickup: 'pin', chauffeurDate: 'calendar', chauffeurTime: 'clock',
       chauffeurReturnDate: 'calendar', chauffeurReturnTime: 'clock', chauffeurFrom: 'pin', chauffeurTo: 'pin',
       chauffeurPeople: 'people', chauffeurExtras: 'car',
@@ -887,16 +879,6 @@
         (plusOn ? '<div class="cz-step" data-stepper><button type="button" data-step="-1" aria-label="-"' + (value <= 10 ? ' disabled' : '') + '>−</button><strong>' + value + '</strong><button type="button" data-step="1" aria-label="+"' + (value >= s.max ? ' disabled' : '') + '>+</button></div>' : '') +
         '<p class="cz-chips__hint">' + esc(s.hint || '') + '</p></div>';
     }
-    function agesHTML(s) {
-      const many = plan.children > 2;
-      const lots = plan.children > 6;
-      return '<div class="cz-ages' + (many ? ' cz-ages--many' : '') + (lots ? ' cz-ages--lots' : '') + '" data-ages>' + s.fields.map(f => {
-        const cur = String(plan.childAges[Number(f.key.slice(3))] || '');
-        return '<div class="cz-age"><span>' + esc(f.label) + '</span><div class="cz-age__chips" role="radiogroup" aria-label="' + esc(f.label) + '">' +
-          Array.from({ length: 18 }, (_, n) => '<button type="button" class="cz-chip" data-age="' + f.key + '" data-age-value="' + n + '" role="radio" aria-checked="' + (String(n) === cur) + '">' + n + '</button>').join('') +
-          '</div></div>';
-      }).join('') + '</div>';
-    }
     function countsHTML(s) {
       return '<div class="cz-counts" data-wl-row>' + s.counts.map(c => {
         const v = Number(plan[c.key] || 0);
@@ -934,9 +916,6 @@
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in>' +
           '<div class="wl-row cz-area-row" data-wl-row><div class="wl-grow wl-area"><label class="wl-ring"><textarea data-wl-input rows="4" aria-label="' + esc(s.title) + '" placeholder="' + esc(s.placeholder || '') + '">' + esc(v) + '</textarea></label></div><div class="wl-spacer"></div><div class="wl-send" data-wl-send></div></div>' +
           '<div data-wl-note aria-live="polite"></div></div></div></form>');
-      }
-      if (s.kind === 'fields') {
-        return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + agesHTML(s) + actionsHTML(s) + '</div></div></form>');
       }
       if (s.kind === 'chips') {
         return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' + chipsHTML(s) + actionsHTML(s) + '</div></div></form>');
@@ -1211,7 +1190,6 @@
         if (range) range.addEventListener('input', () => {
           if (s.kind === 'budget') { plan.budget = range.value; plan.budgetScope = ''; }
           else plan[s.key] = Number(range.value);
-          if (s.key === 'children') plan.childAges = Array.from({ length: plan.children }, (_, i) => plan.childAges[i] || '');
           if (s.key === 'adults' || s.key === 'children' || s.key === 'older') plan.group = suggestGroup();
           paint(); changed(); refresh(); saveDraft();
         });
@@ -1237,22 +1215,9 @@
         if (unk) unk.onclick = () => { plan.budget = plan.budget || '1500'; if (range) paint(); changed(); tryAdvance(); };
         paint();
       }
-      if (s.kind === 'fields') {
-        const wireAges = () => {
-          el.querySelectorAll('[data-age]').forEach(btn => btn.onclick = () => {
-            plan.childAges[Number(btn.getAttribute('data-age').slice(3))] = btn.getAttribute('data-age-value');
-            const box = q('[data-ages]');
-            if (box) box.outerHTML = agesHTML(s);
-            wireAges();
-            changed(); saveDraft();
-          });
-        };
-        wireAges();
-      }
       if (s.kind === 'chips') {
         const applyCount = value => {
           plan[s.key] = value;
-          if (s.key === 'children') plan.childAges = Array.from({ length: plan.children }, (_, i) => plan.childAges[i] || '');
           if (s.key === 'adults' || s.key === 'children' || s.key === 'older') plan.group = suggestGroup();
           const box = q('[data-chips]');
           if (box) box.outerHTML = chipsHTML(s);

@@ -118,7 +118,7 @@ export function planSummary(p: PlanState): string {
   row("Flexibility", [en(p.flex), p.flexWindow ? en(p.flexWindow) : ""].filter(Boolean).join(", "));
   row("Nights", p.nights);
   row("Adults", String(p.adults));
-  row("Children", p.children ? `${p.children} (ages ${p.childAges.filter(Boolean).join(", ")})` : "0");
+  row("Children", String(p.children));
   row("Older guests", p.older ? String(p.older) : "");
   row("Group", en(p.group));
   row("Accessibility", join(p.access));
@@ -193,7 +193,7 @@ export async function submitPlan(p: PlanState, uiLang: Lng) {
     replyVia,
     adults: p.adults,
     children: p.children,
-    childAges: p.childAges,
+    childAges: [],
     tripArrival: p.arrival || p.preferred,
     tripDeparture: p.departure,
     datesFlexible: p.flex === "flex" || p.flex === "idea",

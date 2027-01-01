@@ -591,16 +591,6 @@
 :is([data-plan-modal], [data-avail-modal]) .cz-step button:disabled { opacity: .35; cursor: default; }
 :is([data-plan-modal], [data-avail-modal]) .cz-step button:focus, :is([data-plan-modal], [data-avail-modal]) .cz-step button:focus-visible { outline: none; }
 :is([data-plan-modal], [data-avail-modal]) .cz-step strong { min-width: 28px; text-align: center; font: 500 22px/1 var(--site-font-display); color: #f8f4ee; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages { display: flex; flex-direction: column; gap: 14px; width: 100%; }
-:is([data-plan-modal], [data-avail-modal]) .cz-age span { display: block; margin: 0 0 8px; font-size: 13px; line-height: 18px; color: #b9b1a7; text-align: center; }
-:is([data-plan-modal], [data-avail-modal]) .cz-age__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-age .cz-chip { width: 40px; height: 40px; font-size: 15px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--many .cz-age .cz-chip { width: 32px; height: 32px; font-size: 13px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--lots { gap: 8px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 6px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age span { margin: 0; text-align: left; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age__chips { justify-content: flex-start; gap: 4px; }
-:is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age .cz-chip { width: 26px; height: 26px; font-size: 11px; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-who .cz-opt { min-height: 44px; border-radius: 9999px; background: transparent; box-shadow: none; border: 1px solid rgba(248, 244, 238, .25); color: #f8f4ee; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-who .cz-opt:hover { background: transparent; }
 :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-who .cz-opt:focus, :is([data-plan-modal], [data-avail-modal]) .cz-options.cz-who .cz-opt:focus-visible { box-shadow: none; border-color: rgba(248, 244, 238, .25); }
@@ -616,10 +606,6 @@
   :is([data-plan-modal], [data-avail-modal]) .cz-chips--5 .cz-chips__grid,
   :is([data-plan-modal], [data-avail-modal]) .cz-chips--kids .cz-chips__grid { grid-template-columns: repeat(5, 44px); }
   :is([data-plan-modal], [data-avail-modal]) .cz-chip { width: 44px; height: 44px; font-size: 16px; }
-  :is([data-plan-modal], [data-avail-modal]) .cz-age .cz-chip { width: 36px; height: 36px; font-size: 14px; }
-  :is([data-plan-modal], [data-avail-modal]) .cz-ages--many .cz-age .cz-chip { width: 30px; height: 30px; font-size: 12px; }
-  :is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age { grid-template-columns: 72px minmax(0, 1fr); }
-  :is([data-plan-modal], [data-avail-modal]) .cz-ages--lots .cz-age .cz-chip { width: 24px; height: 24px; font-size: 11px; }
 }
 :is([data-plan-modal], [data-avail-modal]) .cz-needs { display: flex; flex-direction: column; gap: 32px; width: 100%; }
 @media (min-width: 768px) {
