@@ -38,13 +38,17 @@
     barn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l8-5 8 5v10"/><path d="M9 20v-6h6v6"/></svg>',
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2L15 14"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.2 4.2 4.2L19 7.5"/></svg>',
+    accessibility: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/></svg>',
+    baby: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></svg>',
+    standing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg>',
+    paw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>',
   };
   const OPTION_ICON = {
     holiday: 'suitcase', break: 'calendar', experience: 'compass',
     fixed: 'calendar', flex: 'clock', idea: 'compass',
     d12: 'clock', d35: 'calendar', w1: 'calendar',
     solo: 'person', couple: 'heart', family: 'home', friends: 'people', company: 'building',
-    acc_mobility: 'person', acc_families: 'home', acc_seniors: 'people', acc_pets: 'heart',
+    acc_mobility: 'accessibility', acc_families: 'baby', acc_seniors: 'standing', acc_pets: 'paw',
     sv_olb: 'plane', sv_aho: 'plane', sv_cag: 'plane', sv_ports: 'ferry', here: 'pin',
     trasferimento_singolo: 'car', andata_ritorno: 'return', noleggio_conducente: 'guide', rent_a_car: 'key',
     st_hotel: 'building', st_resort: 'spa', st_guesthouse: 'home', st_bb: 'bed', st_agriturismo: 'barn', st_casavacanze: 'key', none: 'compass',
@@ -712,6 +716,13 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
+      if (s.id === 'access') {
+        return '<div class="cz-needs" role="group">' + s.options().map(x =>
+          '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="switch" aria-checked="' + selected(x.value) + '">' +
+          '<span class="cz-need__ico">' + (ICO[x.icon] || '') + '</span>' +
+          '<span class="cz-need__label">' + esc(x.label) + '</span>' +
+          '<span class="cz-switch" aria-hidden="true"><i></i></span></button>').join('') + '</div>';
+      }
       const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
@@ -1078,7 +1089,7 @@
           el.querySelectorAll('.cz-opt').forEach(b => {
             const bv = b.dataset.value;
             const on = multi ? (plan[s.key] || []).includes(bv) : valueOf(s) === bv;
-            b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
+            b.setAttribute(b.getAttribute('role') === 'switch' || !multi ? 'aria-checked' : 'aria-pressed', String(on));
           });
           changed(); saveDraft();
         });
