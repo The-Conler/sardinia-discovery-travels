@@ -486,7 +486,11 @@
       add({ id: 'group', kind: 'single', group: 1, key: 'group', layout: 'pills', title: t.groupTitle, options: () => data.GROUPS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'people', disabled: !groupOk(x.id) })) });
       add({ id: 'access', kind: 'multi', group: 1, key: 'access', layout: 'cards', optional: true, title: t.accessTitle, sub: t.accessSub, options: () => optsOf(data.ACCESS) });
       if (holiday()) {
-        add({ id: 'arrivalPoint', kind: 'single', group: 2, key: 'arrivalPoint', layout: 'cards', title: t.pointTitle, options: () => data.ARRIVALS.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || 'pin', code: ARRIVAL_CODE[x.id] || '' })) });
+        add({ id: 'arrivalPoint', kind: 'single', group: 2, key: 'arrivalPoint', layout: 'rows', title: t.pointTitle, options: () => data.ARRIVALS.map(x => {
+          const code = ARRIVAL_CODE[x.id] || '';
+          const city = code ? (lang === 'it' ? x.it.replace(/^Aeroporto di /, '') : x.en.replace(/ airport$/, '')) : x[lang];
+          return { value: x.id, label: city, small: code ? ((lang === 'it' ? 'Aeroporto' : 'Airport') + ' · ' + code) : '', icon: OPTION_ICON[x.id] || 'pin' };
+        }) });
         add({ id: 'transfer', kind: 'single', group: 2, key: 'transfer', layout: 'cards', title: t.transferTitle, options: () => [
           { value: 'trasferimento_singolo', label: labelOf(data.TRANSFERS, 'trasferimento_singolo'), small: t.transferOne, icon: 'car' },
           { value: 'andata_ritorno', label: labelOf(data.TRANSFERS, 'andata_ritorno'), small: t.transferReturn, icon: 'return' },
@@ -707,7 +711,7 @@
         return list.includes(v);
       };
       const layout = s.layout || 'cards';
-      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout !== 'pills' && layout !== 'photos' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
+      const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
         '<button type="button" class="cz-opt' + (x.photo ? ' cz-opt--photo' : '') + '" data-value="' + esc(x.value) + '" ' + (x.disabled ? 'disabled ' : '') + (multi ? 'aria-pressed="' : 'aria-checked="') + selected(x.value) + '">' +
         (x.photo ? '<img src="' + esc(x.photo) + '" alt="">' : '') +

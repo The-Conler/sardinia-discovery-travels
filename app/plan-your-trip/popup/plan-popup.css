@@ -484,3 +484,20 @@
   [data-plan-modal] .wl-screen.cz-lots .cz-options.cz-pills { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   [data-plan-modal] .wl-screen.cz-many .cz-opt { min-height: 32px; padding: 4px 6px; }
 }
+[data-plan-modal] .cz-options.cz-rows { display: flex; flex-direction: column; grid-template-columns: none; gap: 8px; width: 100%; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt { width: 100%; min-height: 62px; height: 62px; padding: 0 16px; gap: 12px; border-radius: 18px; background: #121313; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__ico,
+[data-plan-modal] .cz-options.cz-rows .cz-opt[aria-checked="true"] .cz-opt__ico { width: 22px; height: 22px; border-radius: 0; background: transparent; color: #11b6bb; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__ico svg { width: 20px; height: 20px; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__txt b { display: block; font-size: 15px; line-height: 20px; -webkit-line-clamp: unset; overflow: visible; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__txt small { font-size: 12px; line-height: 16px; color: #b9b1a7; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__check { position: static; margin-left: auto; width: 18px; height: 18px; border-radius: 0; background: transparent; color: #11b6bb; }
+[data-plan-modal] .cz-options.cz-rows .cz-opt__check svg { width: 16px; height: 16px; }
+@media (max-width: 767px) {
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) { display: flex; flex-direction: column; grid-template-columns: none; }
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) .cz-opt { min-height: 62px; height: 62px; padding: 0 14px; gap: 12px; }
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) .cz-opt__ico { width: 22px; height: 22px; }
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) .cz-opt__ico svg { width: 20px; height: 20px; }
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) .cz-opt__check { position: static; top: auto; right: auto; width: 18px; height: 18px; }
+  [data-plan-modal] .cz-options.cz-rows:not(.cz-pills) .cz-opt__txt b { display: block; -webkit-line-clamp: unset; }
+}
