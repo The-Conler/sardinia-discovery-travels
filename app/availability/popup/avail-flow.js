@@ -770,7 +770,6 @@
       syncActionArrow(el, s, false);
     }
 
-    const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="-1 -1 26 26" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
     function groups() { return mode === 'basket' ? t.groupsBasket : t.groupsExp; }
     function chrome() {
       const s = current();
@@ -780,22 +779,18 @@
       forward.disabled = index >= DONE - 1 || index + 1 > reachedIndex();
       back.setAttribute('aria-label', t.back);
       forward.setAttribute('aria-label', t.next);
-      const group = s.group, last = labels.length - 1;
-      const info = labels.map((label, g) => {
-        if (g === last) return index === DONE ? { label, complete: true, on: true } : { label };
-        if (index === DONE || g < group) return { label, complete: true, on: true };
-        if (g > group) return { label };
-        const members = steps.map((x, i) => x.group === g ? i : -1).filter(i => i >= 0);
-        const pos = members.indexOf(index);
-        return { label, progress: (pos + 1) / (members.length + 1), on: true };
-      });
-      if (foot.children.length !== labels.length) foot.innerHTML = labels.map(() => '<li>' + MARK + '</li>').join('');
-      info.forEach((d, i) => {
-        const li = foot.children[i], ringEl = li.querySelector('.wl-prog'), p = d.complete ? 1 : d.progress || 0;
-        li.toggleAttribute('data-on', !!d.on); li.toggleAttribute('data-complete', !!d.complete);
-        ringEl.style.strokeDashoffset = 1 - p; ringEl.style.opacity = p ? 1 : 0;
-        li.lastChild.textContent = d.label;
-        if (d.on && !d.complete) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      const group = index === DONE ? labels.length - 1 : s.group;
+      if (foot.dataset.dots !== String(labels.length)) {
+        foot.dataset.dots = String(labels.length);
+        foot.innerHTML = '<li class="wl-progress-name"></li>' + labels.map(() => '<li class="wl-progress-dot" aria-hidden="true"></li>').join('');
+      }
+      foot.querySelector('.wl-progress-name').textContent = labels[group];
+      labels.forEach((_, i) => {
+        const dot = foot.children[i + 1];
+        const state = i < group ? 'done' : i === group ? 'current' : 'next';
+        dot.dataset.state = state;
+        if (state === 'current') dot.setAttribute('aria-current', 'step');
+        else dot.removeAttribute('aria-current');
       });
     }
 

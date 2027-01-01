@@ -37,19 +37,50 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-/* Completed progress circles are 24px and sit 2px outside the 20px mark.
-   Keep the footer tall enough, and let the filled circle paint past its box. */
-[data-avail-modal] .wl-foot,
-[data-avail-modal] .wl-foot li,
-[data-avail-modal] .wl-mark {
-  overflow: visible;
-}
+/* Option B progress: current step name above a centred row of dots. */
 [data-avail-modal] .wl-foot {
-  min-height: 28px;
-  padding-top: 4px !important;
-}
-[data-avail-modal] .wl-mark .wl-full {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 10px;
+  row-gap: 8px;
+  min-height: 0;
+  max-width: 100%;
+  padding: 0 !important;
   overflow: visible;
+}
+[data-avail-modal] .wl-foot .wl-progress-name {
+  flex: 0 0 100%;
+  display: block;
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0;
+  overflow: visible !important;
+  clip: auto !important;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: #b9b1a7;
+  text-align: center;
+}
+[data-avail-modal] .wl-foot .wl-progress-dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(244, 242, 236, .25);
+  box-shadow: none;
+  transition: width 300ms ease, background-color 300ms ease;
+}
+[data-avail-modal] .wl-foot .wl-progress-dot[data-state="done"],
+[data-avail-modal] .wl-foot .wl-progress-dot[data-state="current"] {
+  background: #11b6bb;
+}
+[data-avail-modal] .wl-foot .wl-progress-dot[data-state="current"] {
+  width: 24px;
 }
 @media (max-width: 767px) {
   [data-avail-modal] .xp-card-mini {
