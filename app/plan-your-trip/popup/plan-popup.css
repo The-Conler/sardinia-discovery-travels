@@ -591,6 +591,10 @@
 [data-plan-modal] .cz-needs { display: flex; flex-direction: column; gap: 32px; width: 100%; }
 @media (min-width: 768px) {
   [data-plan-modal] .cz-needs { max-width: 480px; margin-inline: auto; }
+  [data-plan-modal] .wl-screen.cz-wishes { justify-content: flex-start; padding-top: 40px; }
+  [data-plan-modal] .wl-screen.cz-wishes .wl-form { gap: 24px; }
+  [data-plan-modal] .cz-needs.cz-needs--many { gap: 10px; }
+  [data-plan-modal] .cz-needs.cz-needs--many .cz-need { min-height: 28px; height: 28px; }
 }
 [data-plan-modal] .cz-opt.cz-need,
 [data-plan-modal] .cz-opt.cz-need:hover,
