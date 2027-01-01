@@ -85,8 +85,8 @@
   box-shadow: 0 0 0 var(--ring-w) var(--ring), 0 0 0 calc(var(--ring-w) + 2px) var(--glow);
   transition: box-shadow .15s ease; outline: none;
 }
-.wl-ring:focus-within, button.wl-ring:focus-visible { --ring: #11b6bb; --ring-w: 1px; --glow: transparent; }
-.wl-ring[data-valid] { --accent: var(--wl-success-ring); --ring: var(--wl-success-ring); --ring-w: 2px; }
+.wl-ring[data-valid] { --accent: #11b6bb; --ring: var(--wl-border); --ring-w: 1px; }
+.wl-ring:focus-within, button.wl-ring:focus-visible, .wl-ring[data-valid]:focus-within { --ring: #11b6bb; --ring-w: 1px; --glow: transparent; }
 .wl-ring[data-invalid] { --accent: var(--wl-danger); --ring: var(--wl-danger); --ring-w: 2px; }
 .wl-ring input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; caret-color: var(--site-color-accent); height: 100%; }
 .wl-ring input::placeholder, .wl-area textarea::placeholder { color: var(--wl-tertiary); }
@@ -735,12 +735,12 @@
     overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
-    padding: 18px 6px 16px;
+    padding: 18px 6px 28px;
     scroll-padding-top: 8px;
-    scroll-padding-bottom: 20px;
+    scroll-padding-bottom: 88px;
   }
   [data-plan-modal] .wl-screen.cz-top,
-  [data-plan-modal] .wl-screen.cz-picks { padding: 18px 6px 16px; }
+  [data-plan-modal] .wl-screen.cz-picks { padding: 18px 6px 28px; }
   [data-plan-modal] .wl-form { max-height: none; min-height: 100%; flex: 1 0 auto; }
   [data-plan-modal] .wl-form > [data-wl-in].cz-body { flex: 1 0 auto; }
   [data-plan-modal] .cz-group { overflow: visible; }
@@ -753,7 +753,43 @@
     bottom: 0;
     z-index: 3;
     margin-top: auto;
-    padding: 12px 0 2px;
+    padding: 12px 0 10px;
     background: #1a1b1b;
+  }
+  [data-plan-modal] .cz-actions::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    bottom: 100%;
+    height: 28px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(26, 27, 27, 0), #1a1b1b);
+  }
+  [data-plan-modal] .cz-actions::after {
+    content: "";
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 100%;
+    height: 28px;
+    pointer-events: none;
+    background: #1a1b1b;
+  }
+  [data-plan-modal] .wl-progress {
+    position: relative;
+    z-index: 4;
+    background: #1a1b1b;
+    padding-top: 4px;
+  }
+  [data-plan-modal] .wl-popup:not(:has(.cz-actions)) .wl-progress::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 24px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(26, 27, 27, 0), #1a1b1b);
   }
 }
