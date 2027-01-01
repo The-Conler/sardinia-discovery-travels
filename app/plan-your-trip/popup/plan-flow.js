@@ -425,11 +425,6 @@
       if (lang === 'it') return n + (n === 1 ? ' notte' : ' notti') + ' · ' + days + (days === 1 ? ' giorno' : ' giorni');
       return n + (n === 1 ? ' night' : ' nights') + ' · ' + days + (days === 1 ? ' day' : ' days');
     }
-    function formatDay(value) {
-      const d = parseDay(value);
-      if (!d) return '';
-      return new Intl.DateTimeFormat(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(d);
-    }
     function formatMonths(value) {
       return String(value || '').split(',').map(part => part.trim()).filter(part => /^\d{4}-\d{2}$/.test(part)).map(part => {
         const p = part.split('-').map(Number);
