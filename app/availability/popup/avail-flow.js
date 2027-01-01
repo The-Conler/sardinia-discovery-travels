@@ -52,11 +52,14 @@
       notesTitle: 'Anything else we should know?', notesPh: 'Any special requests, preferences or additional information?',
       privacyTitle: 'May we use these details to reply?',
       privacyYes: 'Yes, I agree',
-      privacyText: 'I have read the privacy notice and agree to the processing of my personal data to prepare this trip request (EU Regulation 2016/679).',
+      privacyText: 'I have read the Privacy Policy and agree to the processing of my personal data to answer this request (EU Reg. 2016/679)',
+      privacyBefore: 'I have read the ',
+      privacyAfter: ' and agree to the processing of my personal data to answer this request (EU Reg. 2016/679)',
       doneTitle: 'Thank you. We have your request.',
       doneSub: 'We will reply with availability and the details. You can also write to us now.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'Summary PDF',
       need: 'Complete this step to continue.',
+      needPrivacy: 'The privacy consent is required to send.',
       needEmail: 'This email does not look complete.',
       needPhone: 'This number does not look complete.',
       needDate: 'Add a preferred date or an approximate period.',
@@ -101,11 +104,14 @@
       notesTitle: 'C\'è altro che dovremmo sapere?', notesPh: 'Richieste particolari, preferenze o altre informazioni?',
       privacyTitle: 'Possiamo usare questi dati per risponderti?',
       privacyYes: 'Sì, acconsento',
-      privacyText: 'Ho letto l\'informativa privacy e acconsento al trattamento dei miei dati personali per preparare questa richiesta di viaggio (Regolamento UE 2016/679).',
+      privacyText: 'Ho letto la Privacy Policy e acconsento al trattamento dei miei dati personali per rispondere a questa richiesta (Reg. UE 2016/679)',
+      privacyBefore: 'Ho letto la ',
+      privacyAfter: ' e acconsento al trattamento dei miei dati personali per rispondere a questa richiesta (Reg. UE 2016/679)',
       doneTitle: 'Grazie. Abbiamo la tua richiesta.',
       doneSub: 'Ti rispondiamo con disponibilità e dettagli. Puoi anche scriverci subito.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'PDF riepilogo',
       need: 'Completa questo passaggio per continuare.',
+      needPrivacy: 'Il consenso privacy è necessario per inviare.',
       needEmail: 'Questo indirizzo non sembra completo.',
       needPhone: 'Questo numero non sembra completo.',
       needDate: 'Aggiungi una data preferita o un periodo indicativo.',
@@ -250,7 +256,7 @@
         { value: 'email', label: 'Email' }, { value: 'phone', label: lang === 'it' ? 'Telefono' : 'Phone' }, { value: 'whatsapp', label: 'WhatsApp' },
       ] });
       add({ id: 'notes', kind: 'textarea', group: mode === 'basket' ? 1 : 2, field: 'notes', title: t.notesTitle, placeholder: t.notesPh, optional: true });
-      add({ id: 'privacy', kind: 'single', group: mode === 'basket' ? 1 : 2, key: 'privacyChoice', layout: 'pills', title: t.privacyTitle, sub: t.privacyText, options: () => [{ value: 'yes', label: t.privacyYes }] });
+      add({ id: 'privacy', kind: 'consent', group: mode === 'basket' ? 1 : 2, title: t.privacyTitle });
       add({ id: 'done', kind: 'done', group: mode === 'basket' ? 2 : 3, title: t.doneTitle });
       return S;
     }
@@ -286,6 +292,7 @@
       if (!s) return true;
       if (s.kind === 'list') return (state.lines || []).length > 0;
       if (s.kind === 'single') return Boolean(valueOf(s));
+      if (s.kind === 'consent') return Boolean(state.contact.privacy);
       if (s.kind === 'text' || s.kind === 'textarea') {
         const v = String(contactVal(s.field) || '');
         if (s.optional) return !s.validate || !s.validate(v);
@@ -442,6 +449,12 @@
         return '<div class="cz-count"><span>' + esc(c.label) + '</span><div><button type="button" data-count="' + c.key + '" data-dir="-1" aria-label="-">−</button><strong>' + v + '</strong><button type="button" data-count="' + c.key + '" data-dir="1" aria-label="+">+</button></div></div>';
       }).join('') + '</div>';
     }
+    function consentHTML() {
+      const link = '<a href="/privacy-policy/" target="_blank" rel="noopener noreferrer" data-privacy-link>Privacy Policy</a>';
+      return '<div class="cz-checks" data-wl-row>' +
+        '<label class="cz-check"><input type="checkbox" data-privacy required' + (state.contact.privacy ? ' checked' : '') + '><span>' + esc(t.privacyBefore) + link + esc(t.privacyAfter) + ' *</span></label>' +
+        '</div>';
+    }
     function listHTML() {
       return '<div class="cz-lines" data-wl-row>' + (state.lines || []).map(line => cardHTML(line)).join('') + '</div>';
     }
@@ -486,6 +499,9 @@
       if (s.kind === 'counts' || s.kind === 'list') {
         const body = s.kind === 'list' ? listHTML() : countsHTML(s);
         return make('<form novalidate class="wl-screen"><div class="wl-form cz-wide">' + headHTML(s) + '<div data-wl-in class="cz-body">' + body + actionsHTML(s) + '</div></div></form>');
+      }
+      if (s.kind === 'consent') {
+        return make('<form novalidate class="wl-screen"><div class="wl-form">' + headHTML(s) + '<div data-wl-in class="cz-body">' + consentHTML() + actionsHTML(s) + '</div></div></form>');
       }
       const many = s.options().length > 8;
       const lots = s.options().length > 12;
@@ -560,13 +576,21 @@
       if (dialog.open) focusStep();
     }
     function focusStep() {
-      const f = screen && (screen.querySelector('[data-wl-input]') || screen.querySelector('input:not([type=checkbox]):not([type=range]), textarea, .cz-opt'));
+      const f = screen && (screen.querySelector('[data-wl-input]') || screen.querySelector('[data-privacy]') || screen.querySelector('input:not([type=checkbox]):not([type=range]), textarea, .cz-opt'));
       (f || popup).focus({ preventScroll: true });
     }
     function syncActionArrow(el, s, animate = true) {
       const holder = el.querySelector('[data-action-arrow]');
       if (!holder) return;
       const ok = stepValid(s), had = Boolean(holder.firstChild);
+      if (s.kind === 'consent') {
+        if (!had) {
+          holder.innerHTML = arrowBtn;
+          holder.firstChild.onclick = () => tryAdvance();
+        }
+        holder.firstChild.disabled = !ok;
+        return;
+      }
       if (ok && !had) {
         holder.innerHTML = arrowBtn;
         const b = holder.firstChild;
@@ -653,7 +677,7 @@
           fail(info.noRate ? ((state.rates || []).some(rate => rate.start) ? t.noRateTable : t.noRateSeason) : t.dateNeed);
           return false;
         }
-        fail(s.kind === 'when' || s.kind === 'calendar' ? t.needDate : t.need);
+        fail(s.kind === 'consent' ? t.needPrivacy : s.kind === 'when' || s.kind === 'calendar' ? t.needDate : t.need);
         return false;
       };
       const changed = () => { clearErr(); syncActionArrow(el, s); chrome(); persist(); };
@@ -719,6 +743,13 @@
         });
         void selectedDate;
       }
+      if (s.kind === 'consent') {
+        const box = q('[data-privacy]');
+        if (box) box.onchange = () => { state.contact.privacy = box.checked; changed(); };
+        el.querySelectorAll('[data-privacy-link]').forEach(link => {
+          link.addEventListener('click', e => { e.stopPropagation(); });
+        });
+      }
       if (s.kind === 'counts') {
         el.querySelectorAll('[data-count]').forEach(btn => btn.onclick = () => {
           const spec = s.counts[0];
@@ -739,7 +770,7 @@
       syncActionArrow(el, s, false);
     }
 
-    const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
+    const MARK = '<span class="wl-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle class="wl-track" cx="12" cy="12" r="9"/><circle class="wl-prog" cx="12" cy="12" r="9" pathLength="1" stroke-linecap="round" transform="rotate(-90 12 12)" style="stroke-dashoffset:1;opacity:0"/></svg><svg class="wl-full" viewBox="-1 -1 26 26" fill="none"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7.75 12.46 10.56 15.25 15.25 8.75" pathLength="1" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span></span>';
     function groups() { return mode === 'basket' ? t.groupsBasket : t.groupsExp; }
     function chrome() {
       const s = current();
