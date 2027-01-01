@@ -84,6 +84,7 @@
       prevMonth: 'Previous month', nextMonth: 'Next month',
       methodTitle: 'How would you like to be contacted?',
       whatsappOpt: 'WhatsApp', emailOpt: 'Email', meet: 'Google Meet', teams: 'Microsoft Teams', zoom: 'Zoom', facetime: 'FaceTime',
+      privacyHead: 'One last step.',
       privacyTitle: 'I agree to the processing of my personal data to answer this request.',
       privacyNl: 'Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.',
       doneTitle: 'Thank you. We have your request.',
@@ -119,6 +120,7 @@
       prevMonth: 'Mese precedente', nextMonth: 'Mese successivo',
       methodTitle: 'Come preferisci essere contattato?',
       whatsappOpt: 'WhatsApp', emailOpt: 'Email', meet: 'Google Meet', teams: 'Microsoft Teams', zoom: 'Zoom', facetime: 'FaceTime',
+      privacyHead: 'Un ultimo passo.',
       privacyTitle: 'Acconsento al trattamento dei miei dati personali per rispondere a questa richiesta.',
       privacyNl: 'Ik ga akkoord met de verwerking van mijn persoonsgegevens om dit verzoek te beantwoorden.',
       doneTitle: 'Grazie. Abbiamo la tua richiesta.',
@@ -251,7 +253,7 @@
         { value: 'zoom', label: t.zoom, icon: 'cam' },
         { value: 'facetime', label: t.facetime, icon: 'cam' },
       ] });
-      add({ id: 'privacy', kind: 'consent', group: 2, title: opts.consent || t.privacyTitle });
+      add({ id: 'privacy', kind: 'consent', group: 2, title: t.privacyHead });
       add({ id: 'done', kind: 'done', group: 3, title: t.doneTitle });
       return S;
     }
