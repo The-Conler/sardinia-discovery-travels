@@ -362,15 +362,13 @@
         '<div class="xp-card-body"><h3>' + esc(card.title) + '</h3>' + (meta ? '<div class="xp-card-meta">' + meta + '</div>' : '') + '</div>' +
         '</article>';
     }
-    function xpHTML() {
-      if (mode === 'experience') {
-        if (!state.title) return '';
-        return '<div class="cz-xp" data-wl-in>' + cardHTML(state) + '</div>';
-      }
-      return '';
+    function xpHTML(s) {
+      if (mode !== 'experience' || !state.title) return '';
+      if (!steps.length || s.id !== steps[0].id) return '';
+      return '<div class="cz-xp" data-wl-in>' + cardHTML(state) + '</div>';
     }
     function headHTML(s) {
-      return '<div class="wl-qicon-wrap">' + questionIcon(s) + '</div><div class="wl-head-block" data-wl-in>' + titleHTML(s.title) + (s.sub ? '<p class="cz-sub">' + esc(s.sub) + '</p>' : '') + '</div>' + xpHTML();
+      return '<div class="wl-qicon-wrap">' + questionIcon(s) + '</div><div class="wl-head-block" data-wl-in>' + titleHTML(s.title) + (s.sub ? '<p class="cz-sub">' + esc(s.sub) + '</p>' : '') + '</div>' + xpHTML(s);
     }
     function playMark(svg) {
       if (!svg) return;
