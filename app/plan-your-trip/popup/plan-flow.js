@@ -21,6 +21,7 @@
     fork: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M6 3v5a2 2 0 0 0 4 0V3M8 11v10M16 3v18M16 3c2.2 0 3.5 1.8 3.5 4.2S18 11 16 11"/></svg>',
     people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5S14 16 14.5 19"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.6c2 .3 3.6 1.6 4.2 4.4"/></svg>',
     person: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3"/><path d="M5.5 19c.7-3.2 3-5 6.5-5s5.8 1.8 6.5 5"/></svg>',
+    group: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.6" r="2.5"/><path d="M7.2 18.2c.5-2.6 2.3-4 4.8-4s4.3 1.4 4.8 4"/><circle cx="5.4" cy="9" r="1.8"/><path d="M2.6 17.4c.4-1.8 1.6-2.8 3.2-3"/><circle cx="18.6" cy="9" r="1.8"/><path d="M21.4 17.4c-.4-1.8-1.6-2.8-3.2-3"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.2S4.8 14.6 4.8 9.6A3.8 3.8 0 0 1 12 7.4a3.8 3.8 0 0 1 7.2 2.2c0 5-7.2 9.6-7.2 9.6z"/></svg>',
     craft: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4-1 6-4 7-8"/><path d="M14 6.5 18.5 11 11 18.5 6.5 14z"/><path d="m16.2 4.8 3 3"/></svg>',
     landmark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M6 19V10l6-4 6 4v9M9 19v-5h6v5"/></svg>',
@@ -574,10 +575,10 @@
         { value: 'yes', label: t.blueYes, icon: 'leaf' }, { value: 'no', label: t.blueNo, icon: 'circleX' },
       ] });
       add({ id: 'areas', kind: 'multi', group: 3, key: 'areas', layout: 'pills', title: t.areasTitle, options: () => optsOf(data.AREAS.filter(x => x.id !== 'none'), 'pin') });
-      add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'photos', title: t.modeTitle, options: () => [
-        { value: 'privata', label: labelOf(data.MODES, 'privata'), small: t.modePrivate, icon: 'person', photo: MODE_PHOTO.privata },
-        { value: 'condivisa', label: labelOf(data.MODES, 'condivisa'), small: t.modeShared, icon: 'people', photo: MODE_PHOTO.condivisa },
-        { value: 'entrambe', label: labelOf(data.MODES, 'entrambe'), small: t.modeBoth, icon: 'people', photo: MODE_PHOTO.entrambe },
+      add({ id: 'mode', kind: 'single', group: 3, key: 'mode', layout: 'pills', title: t.modeTitle, options: () => [
+        { value: 'privata', label: labelOf(data.MODES, 'privata'), small: t.modePrivate, icon: 'person' },
+        { value: 'condivisa', label: labelOf(data.MODES, 'condivisa'), small: t.modeShared, icon: 'people' },
+        { value: 'entrambe', label: labelOf(data.MODES, 'entrambe'), small: t.modeBoth, icon: 'group' },
       ] });
       add({ id: 'bands', kind: 'multi', group: 3, key: 'bands', layout: 'cards', title: t.timeTitle, options: () => [
         { value: 'band_morning', label: labelOf(data.BANDS, 'band_morning'), small: t.timeMorning, icon: 'clock' },
@@ -775,12 +776,14 @@
           '<span class="cz-zone__label">' + esc(x.label) + '</span>' +
           '<span class="cz-zone__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
       }
-      if (s.id === 'access' || s.id === 'wishes' || s.id === 'blueZone') {
-        const radio = s.id === 'blueZone';
-        return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + '" role="' + (radio ? 'radiogroup' : 'group') + '">' + s.options().map(x =>
+      if (s.id === 'access' || s.id === 'wishes' || s.id === 'blueZone' || s.id === 'mode') {
+        const radio = s.id === 'blueZone' || s.id === 'mode';
+        return '<div class="cz-needs' + (s.id === 'wishes' ? ' cz-needs--many' : '') + (s.id === 'mode' ? ' cz-needs--mode' : '') + '" role="' + (radio ? 'radiogroup' : 'group') + '">' + s.options().map(x =>
           '<button type="button" class="cz-opt cz-need" data-value="' + esc(x.value) + '" role="' + (radio ? 'radio' : 'switch') + '" aria-checked="' + selected(x.value) + '">' +
           '<span class="cz-need__ico">' + (ICO[x.icon] || '') + '</span>' +
-          '<span class="cz-need__label">' + esc(x.label) + '</span>' +
+          (s.id === 'mode'
+            ? '<span class="cz-need__text"><span class="cz-need__label">' + esc(x.label) + '</span><span class="cz-need__desc">' + esc(x.small || '') + '</span></span>'
+            : '<span class="cz-need__label">' + esc(x.label) + '</span>') +
           '<span class="cz-switch" aria-hidden="true"><i></i></span></button>').join('') + '</div>';
       }
       const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout === 'rows' ? 'cz-rows' : '', s.id === 'kind' ? 'cz-kind' : '', s.id === 'flex' ? 'cz-flex' : '', s.id === 'group' ? 'cz-who' : '', (s.id === 'transfer' || s.id === 'chauffeurTrip' || s.id === 'chauffeurPickup') ? 'cz-drive' : '', layout !== 'pills' && layout !== 'photos' && layout !== 'rows' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
@@ -1137,6 +1140,7 @@
             else if (s.key === 'areas') plan.areas = list.filter(x => x !== 'none');
             else plan[s.key] = list;
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
+          else if (s.id === 'mode') plan.mode = v;
           else plan[s.key] = plan[s.key] === v ? '' : v;
           if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'flex') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
