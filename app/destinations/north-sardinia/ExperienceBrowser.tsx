@@ -327,8 +327,13 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
   const active = tabs.some(([id]) => id === tab) ? tab : tabs[0]?.[0];
   const chosen = h.variants[variant] ?? h.variants[0];
   const lang = useSiteLang();
+  const basket = useBasket();
   const ask = lang === "it" ? "Chiedi di questa" : "Ask about this";
-  const availability = lang === "it" ? "Vedi disponibilità" : "View availability";
+  const addBasket = lang === "it" ? "Aggiungi al carrello" : "Add to basket";
+  const addToBasket = () => {
+    if (!h.id || basket.some((line) => line.id === h.id)) return;
+    toggleBasket(h.id);
+  };
   return (
     <aside ref={panelRef} className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
       {onClose && (
@@ -412,7 +417,7 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
       )}
       <div data-anim className="nsp-foot">
         <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
-        <a className="button-02 button-02--teal" href="/contact"><span className="inner">{availability}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
+        <button type="button" className="button-02 button-02--teal" onClick={addToBasket}><span className="inner">{addBasket}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></button>
       </div>
       </div>
       {lightbox !== null && slides.length > 0 && typeof document !== "undefined" && <Lightbox images={slides} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
