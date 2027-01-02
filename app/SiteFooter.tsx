@@ -24,6 +24,52 @@ type GsapWindow = Window & {
   ScrollSmoother?: { get: () => { scrollTo: (n: number, smooth?: boolean) => void } | undefined };
 };
 
+function clearColour(value: string) {
+  return !value || value === "transparent" || value === "rgba(0, 0, 0, 0)";
+}
+
+function opaqueBackground(start: Element | null) {
+  let node = start;
+  while (node) {
+    const colour = getComputedStyle(node).backgroundColor;
+    if (!clearColour(colour)) return colour;
+    node = node.parentElement;
+  }
+  return "";
+}
+
+function seamColour(footer: HTMLElement) {
+  const rect = footer.getBoundingClientRect();
+  const x = Math.min(window.innerWidth - 2, Math.max(2, rect.left + Math.min(48, rect.width / 2)));
+  const y = rect.top - 3;
+  if (y >= 0 && y < window.innerHeight) {
+    const hit = document.elementFromPoint(x, y);
+    if (hit && hit !== footer && !footer.contains(hit)) {
+      const painted = opaqueBackground(hit);
+      if (painted) return painted;
+    }
+  }
+  const previous = footer.previousElementSibling;
+  if (!previous) return opaqueBackground(document.body);
+  const width = rect.width;
+  const nodes = [previous, ...previous.querySelectorAll("*")];
+  for (let index = nodes.length - 1; index >= 0; index -= 1) {
+    const node = nodes[index];
+    if (node.getBoundingClientRect().width < width * 0.92) continue;
+    const colour = getComputedStyle(node).backgroundColor;
+    if (!clearColour(colour)) return colour;
+  }
+  return opaqueBackground(previous) || opaqueBackground(document.body);
+}
+
+function footerSurface(footer: HTMLElement) {
+  // The band sits on the footer fill. Read that fill before the fade variable
+  // is rewritten, and fall back to the colour already painted above the band.
+  const fill = getComputedStyle(footer).backgroundColor;
+  if (!clearColour(fill)) return fill;
+  return seamColour(footer);
+}
+
 export function SiteFooter() {
   const it = useSiteLang() === "it";
   const rootRef = useRef<HTMLElement>(null);
@@ -44,6 +90,31 @@ export function SiteFooter() {
     { href: "/private-transfers", label: it ? "Trasferimenti privati" : "Private Transfers" },
     { href: "/hotels", label: it ? "Hotel" : "Hotels" },
   ];
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const apply = () => {
+      const colour = seamColour(root);
+      if (!colour) return;
+      root.style.setProperty("--footer-fade-from", colour);
+      root.style.setProperty("--footer-fade-to", footerSurface(root) || colour);
+    };
+    apply();
+    const frame = window.requestAnimationFrame(apply);
+    const seen = new IntersectionObserver(() => apply(), { threshold: [0, 0.01] });
+    seen.observe(root);
+    window.addEventListener("resize", apply);
+    window.addEventListener("load", apply);
+    window.addEventListener("scroll", apply, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      seen.disconnect();
+      window.removeEventListener("resize", apply);
+      window.removeEventListener("load", apply);
+      window.removeEventListener("scroll", apply);
+    };
+  }, []);
 
   useEffect(() => {
     const root = rootRef.current;
