@@ -1,0 +1,183 @@
+/* SDT Partner Pop-up Graphics (light SDT theme) */
+[data-consult-modal] .pp-viz {
+  width: 100%;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(18, 19, 19, .09);
+  box-shadow: 0 1px 3px rgba(18, 19, 19, .04);
+  overflow: hidden;
+}
+
+/* 1. Hiking elevation profile */
+[data-consult-modal] .pp-hk-viz { padding: 10px 14px 8px; display: flex; flex-direction: column; gap: 6px; }
+[data-consult-modal] .pp-hk-head { display: flex; align-items: center; justify-content: space-between; min-height: 22px; gap: 8px; }
+[data-consult-modal] .pp-hk-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px;
+  font: 500 12px/1.2 "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif;
+  color: var(--hk, #1d6e78);
+  background: color-mix(in srgb, var(--hk, #1d6e78) 12%, #ffffff);
+  border: 1px solid color-mix(in srgb, var(--hk, #1d6e78) 28%, transparent);
+}
+[data-consult-modal] .pp-hk-hint { font-size: 12px; color: rgba(18, 19, 19, .50); }
+[data-consult-modal] .pp-hk-scene { width: 100%; }
+[data-consult-modal] .pp-hk-svg { width: 100%; height: auto; max-height: 102px; display: block; overflow: visible; }
+[data-consult-modal] .pp-hk-grid line { stroke: rgba(18, 19, 19, .10); stroke-width: .7; vector-effect: non-scaling-stroke; }
+[data-consult-modal] .pp-hk-grid line.is-base { stroke: rgba(18, 19, 19, .20); }
+[data-consult-modal] .pp-hk-axis text { fill: rgba(18, 19, 19, .48); font-size: 9px; font-family: "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .pp-hk-line {
+  fill: none; stroke: var(--hk, #1d6e78); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
+  path-length: 1; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: pp-hk-draw 1.15s cubic-bezier(.22, 1, .36, 1) forwards;
+  transition: d .65s cubic-bezier(.22, 1, .36, 1), stroke .35s ease;
+}
+[data-consult-modal] .pp-hk-area { opacity: 0; animation: pp-hk-fade .7s ease .22s forwards; transition: d .65s cubic-bezier(.22, 1, .36, 1); }
+[data-consult-modal] .pp-hk-halo, [data-consult-modal] .pp-hk-summit { transition: cx .65s cubic-bezier(.22, 1, .36, 1), cy .65s cubic-bezier(.22, 1, .36, 1), fill .35s ease; }
+@keyframes pp-hk-draw { to { stroke-dashoffset: 0; } }
+@keyframes pp-hk-fade { to { opacity: 1; } }
+
+[data-consult-modal] .pp-hk-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  list-style: none; padding-top: 6px; border-top: 1px solid rgba(18, 19, 19, .07);
+}
+[data-consult-modal] .pp-hk-metrics li { display: flex; flex-direction: column; gap: 1px; }
+[data-consult-modal] .pp-hk-metrics b { font: 500 14px/1.15 "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; color: var(--sdt-bg); font-variant-numeric: tabular-nums; }
+[data-consult-modal] .pp-hk-metrics b.is-empty { color: rgba(18, 19, 19, .28); }
+[data-consult-modal] .pp-hk-metrics span { font-size: 10px; letter-spacing: .05em; text-transform: uppercase; color: rgba(18, 19, 19, .48); }
+
+[data-consult-modal] .pp-cai-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+[data-consult-modal] .pp-cai-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 5px 8px;
+  border-radius: 999px; border: 1px solid rgba(18, 19, 19, .14); background: #ffffff; color: var(--sdt-bg);
+  font: 500 13px/1 "Aeonik-Medium", Arial, sans-serif; cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+[data-consult-modal] .pp-cai-btn i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+[data-consult-modal] .pp-cai-btn[data-cai="t"] { --cai-c: #1f9d55; }
+[data-consult-modal] .pp-cai-btn[data-cai="e"] { --cai-c: #15803d; }
+[data-consult-modal] .pp-cai-btn[data-cai="ee"] { --cai-c: #d97706; }
+[data-consult-modal] .pp-cai-btn[data-cai="eea"] { --cai-c: #dc2626; }
+[data-consult-modal] .pp-cai-btn i { background: var(--cai-c); }
+[data-consult-modal] .pp-cai-btn[aria-checked="true"] {
+  border-color: var(--cai-c); box-shadow: 0 0 0 1.5px var(--cai-c);
+  background: color-mix(in srgb, var(--cai-c) 10%, #ffffff);
+}
+
+/* 2. Diving depth chart */
+[data-consult-modal] .pp-sc-viz { padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+[data-consult-modal] .pp-sc-chart {
+  position: relative; width: 100%; border-radius: 12px; background: #f4f8f8;
+  border: 1px solid rgba(29, 110, 120, .12); overflow: hidden; touch-action: none; cursor: crosshair;
+}
+[data-consult-modal] .pp-sc-svg { width: 100%; height: auto; max-height: 150px; display: block; }
+[data-consult-modal] .pp-sc-grid line { stroke: rgba(18, 19, 19, .13); stroke-width: 1; stroke-dasharray: 4 5; }
+[data-consult-modal] .pp-sc-labels text { fill: rgba(18, 19, 19, .54); font-size: 13px; font-family: "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .pp-sc-line {
+  fill: none; stroke: #1d6e78; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round;
+  path-length: 1; stroke-dasharray: 1; stroke-dashoffset: 1;
+  animation: pp-hk-draw .9s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+[data-consult-modal] .pp-sc-area { opacity: 0; animation: pp-hk-fade .55s ease .15s forwards; }
+[data-consult-modal] .pp-sc-stop { fill: #1d6e78; font: 500 12px/1 "Aeonik-Medium", Arial, sans-serif; }
+[data-consult-modal] .pp-sc-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 12px; font-size: 13px; color: rgba(18, 19, 19, .48); text-align: center; pointer-events: none; }
+[data-consult-modal] .pp-sc-scrub { position: absolute; inset: 0; pointer-events: none; }
+[data-consult-modal] .pp-sc-vline { position: absolute; width: 1.5px; background: rgba(29, 110, 120, .55); transform: translateX(-50%); }
+[data-consult-modal] .pp-sc-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #1d6e78; border: 2px solid #ffffff; box-shadow: 0 0 0 3px rgba(29, 110, 120, .22); transform: translate(-50%, -50%); }
+[data-consult-modal] .pp-sc-tip { position: absolute; padding: 3px 9px; border-radius: 999px; background: #121313; color: #f7f5f0; font: 500 12px/1.2 "Aeonik-Medium", Arial, sans-serif; transform: translate(-50%, -35%); white-space: nowrap; }
+[data-consult-modal] .pp-sc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+[data-consult-modal] .pp-sc-stat { display: flex; flex-direction: column; gap: 1px; padding: 6px 10px; border-radius: 10px; background: rgba(18, 19, 19, .035); }
+[data-consult-modal] .pp-sc-stat span { font-size: 11px; color: rgba(18, 19, 19, .54); }
+[data-consult-modal] .pp-sc-stat b { font: 500 14px/1.2 "Aeonik-Medium", Arial, sans-serif; color: var(--sdt-bg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 3. 3D Boat preview */
+[data-consult-modal] .pp-bt3d { display: flex; flex-direction: column; background: #f0ede6; border-color: rgba(18, 19, 19, .10); }
+[data-consult-modal] .pp-bt3d-view { position: relative; width: 100%; height: 215px; cursor: grab; touch-action: none; display: grid; place-items: center; }
+[data-consult-modal] .pp-bt3d-view:active { cursor: grabbing; }
+[data-consult-modal] .pp-bt3d-view canvas { width: 100% !important; height: 100% !important; display: block; }
+[data-consult-modal] .pp-bt3d-hud { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 12px; background: rgba(255, 255, 255, .74); border-top: 1px solid rgba(18, 19, 19, .08); font-size: 12px; }
+[data-consult-modal] .pp-bt3d-spin { border: 1px solid rgba(18, 19, 19, .16); background: #ffffff; color: var(--sdt-bg); border-radius: 999px; padding: 4px 12px; font: 500 12px/1.2 "Aeonik-Medium", Arial, sans-serif; cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+[data-consult-modal] .pp-bt3d-spin.is-on { background: var(--sdt-teal-deep); border-color: var(--sdt-teal-deep); color: #ffffff; }
+[data-consult-modal] .pp-bt3d-drag { color: rgba(18, 19, 19, .54); font-size: 12px; }
+[data-consult-modal] .pp-bt3d-telem { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: rgba(18, 19, 19, .56); font-variant-numeric: tabular-nums; }
+[data-consult-modal] .bt-wire { display: inline-grid; place-items: center; color: var(--sdt-teal-deep); }
+[data-consult-modal] .bt-wire svg { width: 124px; height: 106px; overflow: visible; animation: pp-bt-yaw 7s ease-in-out infinite; }
+@keyframes pp-bt-yaw { 0%, 100% { transform: rotateX(14deg) rotateY(-30deg); } 50% { transform: rotateX(14deg) rotateY(30deg); } }
+
+/* 4. Clickable Sardinia boat map */
+[data-consult-modal] .pp-map-wrap { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; }
+[data-consult-modal] .pp-map-frame { width: 100%; max-width: 240px; aspect-ratio: 640 / 900; margin-inline: auto; border-radius: 16px; background: #e4eff0; border: 1px solid rgba(29, 110, 120, .16); overflow: hidden; touch-action: manipulation; }
+[data-consult-modal] .pp-map-svg { width: 100%; height: 100%; display: block; }
+[data-consult-modal] .pp-map-land { fill: #f7f5f0; stroke: rgba(18, 19, 19, .45); stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+[data-consult-modal] .pp-map-zone { cursor: pointer; fill: rgba(29, 110, 120, .18); stroke: rgba(29, 110, 120, .75); stroke-width: 1.3px; vector-effect: non-scaling-stroke; transition: fill .18s ease, stroke .18s ease; }
+[data-consult-modal] .pp-map-zone:hover { fill: rgba(29, 110, 120, .34); }
+[data-consult-modal] .pp-map-zone.is-on { fill: rgba(29, 110, 120, .62); stroke: #0f444b; stroke-width: 1.8px; }
+[data-consult-modal] .pp-map-pin { cursor: pointer; }
+[data-consult-modal] .pp-map-hit { fill: transparent; stroke: none; pointer-events: all; }
+[data-consult-modal] .pp-map-dot { fill: #ffffff; stroke: #1d6e78; stroke-width: 2.2px; vector-effect: non-scaling-stroke; transition: fill .18s ease; }
+[data-consult-modal] .pp-map-pin:hover .pp-map-dot { fill: rgba(29, 110, 120, .25); }
+[data-consult-modal] .pp-map-pin.is-on .pp-map-dot { fill: #1d6e78; stroke: #0f444b; }
+[data-consult-modal] .pp-map-zone text, [data-consult-modal] .pp-map-pin text { fill: #121313; font: 500 24px/1 "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; paint-order: stroke; stroke: rgba(247, 245, 240, .90); stroke-width: 5px; stroke-linejoin: round; }
+[data-consult-modal] .pp-map-city circle { fill: rgba(18, 19, 19, .40); pointer-events: none; }
+[data-consult-modal] .pp-map-city text { fill: rgba(18, 19, 19, .52); font: 400 19px/1 "Aeonik-Regular", Arial, sans-serif; pointer-events: none; }
+[data-consult-modal] .pp-map-dash { fill: none; stroke: #1d6e78; stroke-width: 2.2px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; pointer-events: none; }
+[data-consult-modal] .pp-map-pdot { fill: #121313; stroke: #f7f5f0; stroke-width: 1.5px; pointer-events: none; }
+[data-consult-modal] .pp-map-badge circle { fill: #1d6e78; stroke: #ffffff; stroke-width: 2px; pointer-events: none; }
+[data-consult-modal] .pp-map-badge text { fill: #ffffff; font: 600 14px/1 "Aeonik-Medium", Arial, sans-serif; pointer-events: none; }
+[data-consult-modal] .pp-map-side { display: flex; flex-direction: column; gap: 12px; text-align: left; }
+[data-consult-modal] .pp-map-lead { font-size: 13px; line-height: 1.4; color: rgba(18, 19, 19, .62); }
+[data-consult-modal] .pp-map-tags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; align-items: center; }
+[data-consult-modal] .pp-map-none { font-size: 13px; color: rgba(18, 19, 19, .42); }
+[data-consult-modal] .pp-map-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 6px; border-radius: 999px; background: color-mix(in srgb, var(--sdt-teal-deep) 12%, #ffffff); border: 1px solid color-mix(in srgb, var(--sdt-teal-deep) 30%, transparent); font-size: 13px; font-weight: 500; color: var(--sdt-bg); }
+[data-consult-modal] .pp-map-tag b { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--sdt-teal-deep); color: #ffffff; font-size: 11px; }
+[data-consult-modal] .pp-map-tag button { border: 0; background: none; color: rgba(18, 19, 19, .55); font-size: 15px; line-height: 1; cursor: pointer; padding: 0 2px; }
+[data-consult-modal] .pp-map-port { display: flex; flex-direction: column; gap: 6px; }
+[data-consult-modal] .pp-map-plabel { font-size: 13px; color: rgba(18, 19, 19, .68); }
+[data-consult-modal] .pp-map-port .wl-ring { height: 42px; }
+[data-consult-modal] .pp-map-port input { height: 42px; font-size: 14px; padding: 0 14px; }
+
+/* Tighter vertical rhythm on screens with graphics so everything fits without overflow */
+[data-consult-modal] .wl-screen.pp-has-viz .wl-form { gap: 12px; }
+[data-consult-modal] .wl-screen.pp-has-viz .wl-head-block { gap: 4px; }
+[data-consult-modal] .wl-screen.pp-has-viz .cz-body { gap: 10px; }
+[data-consult-modal] .wl-screen.pp-has-viz .pp-fields { gap: 9px; }
+[data-consult-modal] .wl-screen.pp-has-viz .pp-fields .cz-fields { gap: 8px 10px; }
+[data-consult-modal] .wl-screen.pp-has-viz .cz-field .wl-ring,
+[data-consult-modal] .wl-screen.pp-has-viz .cz-field input { height: 40px; font-size: 14px; }
+[data-consult-modal] .wl-screen.pp-has-viz .wl-step-icon { margin-bottom: 0; }
+[data-consult-modal] .wl-screen.pp-has-viz .wl-step-icon svg { width: 38px; height: 38px; }
+
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-screen.pp-has-viz .wl-form { gap: 8px; }
+  [data-consult-modal] .wl-screen.pp-has-viz .wl-step-icon svg { width: 32px; height: 32px; }
+  [data-consult-modal] .wl-screen.pp-has-viz .wl-title { font-size: 19px; line-height: 1.2; }
+  [data-consult-modal] .pp-hk-viz { padding: 7px 10px; gap: 5px; }
+  [data-consult-modal] .pp-hk-svg { max-height: 76px; }
+  [data-consult-modal] .pp-hk-metrics b { font-size: 13px; }
+  [data-consult-modal] .pp-cai-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+  [data-consult-modal] .pp-cai-btn { min-height: 31px; font-size: 12px; }
+  [data-consult-modal] .wl-screen.pp-has-viz .cz-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+  [data-consult-modal] .wl-screen.pp-has-viz .cz-field .wl-ring,
+  [data-consult-modal] .wl-screen.pp-has-viz .cz-field input { height: 36px; font-size: 13px; }
+  [data-consult-modal] .wl-screen.pp-has-viz .cz-field > span { font-size: 11px; }
+  [data-consult-modal] .pp-sc-viz { padding: 8px 10px; gap: 6px; }
+  [data-consult-modal] .pp-sc-svg { max-height: 112px; }
+  [data-consult-modal] .pp-sc-stat { padding: 5px 7px; }
+  [data-consult-modal] .pp-sc-stat b { font-size: 12px; }
+  [data-consult-modal] .pp-bt3d-view { height: 170px; }
+  [data-consult-modal] .pp-bt3d-drag { display: none; }
+  [data-consult-modal] .pp-bt3d-hud { padding: 6px 10px; }
+  [data-consult-modal] .pp-map-wrap { grid-template-columns: 1fr; gap: 8px; }
+  [data-consult-modal] .pp-map-frame { max-width: 175px; }
+  [data-consult-modal] .pp-map-side { gap: 7px; }
+  [data-consult-modal] .pp-map-lead { font-size: 12px; }
+  [data-consult-modal] .pp-map-tag { font-size: 12px; padding: 3px 7px 3px 5px; }
+  [data-consult-modal] .pp-map-port .wl-ring,
+  [data-consult-modal] .pp-map-port input { height: 36px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-consult-modal] .pp-hk-line, [data-consult-modal] .pp-hk-area,
+  [data-consult-modal] .pp-sc-line, [data-consult-modal] .pp-sc-area,
+  [data-consult-modal] .bt-wire svg { animation: none; transition: none; }
+  [data-consult-modal] .pp-hk-line, [data-consult-modal] .pp-sc-line { stroke-dashoffset: 0; }
+  [data-consult-modal] .pp-hk-area, [data-consult-modal] .pp-sc-area { opacity: 1; }
+}

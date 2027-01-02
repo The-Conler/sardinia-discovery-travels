@@ -18,6 +18,7 @@ import { BasketChrome } from "./basket/BasketChrome";
 import { AvailabilityHost } from "./availability/AvailabilityHost";
 import { PlanPopupHost } from "./plan-your-trip/PlanPopupHost";
 import { ContactPopupHost } from "./contact/ContactPopupHost";
+import { PartnerPopupHost } from "./partner/PartnerPopupHost";
 import { FloatingActions } from "./FloatingActions";
 import { BackToTop } from "./BackToTop";
 
@@ -110,6 +111,7 @@ export default function RootLayout({
         <AvailabilityHost />
         <PlanPopupHost />
         <ContactPopupHost />
+        <PartnerPopupHost />
         <FloatingActions />
         <BackToTop />
         <div className="vt-backdrop" aria-hidden="true" />
