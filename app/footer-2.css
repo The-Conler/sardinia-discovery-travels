@@ -360,4 +360,22 @@
   /* One cover photo on the footer, including the space under the links and any bar padding. */
   [data-footer-2] .scene { background: transparent; }
   [data-footer-2] .film { visibility: visible; }
+  /* The panel starts on the scene's bottom edge. Carry the fade colour into the glass so that edge stays continuous. */
+  [data-footer-2] .panel::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 96px;
+    border-radius: 12px 12px 0 0;
+    background: linear-gradient(
+      180deg,
+      var(--footer-fade-to) 0%,
+      var(--footer-fade-to) 18%,
+      color-mix(in srgb, var(--footer-fade-to) 62%, transparent) 52%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
 }
