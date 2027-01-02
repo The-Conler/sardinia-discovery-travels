@@ -136,6 +136,13 @@ export function PlanPopupHost() {
   useEffect(() => {
     if (!mounted || !session) return;
     let cancelled = false;
+    const heroQuery = new URLSearchParams(window.__sdtPlanQuery || window.location.search);
+    const prefill = heroQuery.get("from") === "hero" ? {
+      kind: Boolean((heroQuery.get("kind") || "").trim()),
+      dates: Boolean((heroQuery.get("when") || "").trim()),
+      people: Boolean((heroQuery.get("people") || "").trim()),
+      budget: Boolean((heroQuery.get("budget") || "").trim()),
+    } : null;
     const seed = seedFromPage();
     const ui = lang === "it" ? "it" : "en";
     const basket = readBasket().map((line) => experienceById(line.id, ui)?.title || line.id);
@@ -147,6 +154,7 @@ export function PlanPopupHost() {
       window.SDTPlanPopup?.mount({
         lang: ui,
         seed,
+        prefill,
         basket,
         packageTitle: pack ? pack[ui].title : "",
         logoSrc: "/sardinia-logo.webp",
