@@ -959,6 +959,7 @@ export function HomeView() {
                 const value = String(data.get(key) || "").trim();
                 if (value) params.set(key, value);
               }
+              params.set("from", "hero");
               void import("./availability/open").then((mod) => mod.openPlanTripPopup(false, params.toString()));
             }}
           >

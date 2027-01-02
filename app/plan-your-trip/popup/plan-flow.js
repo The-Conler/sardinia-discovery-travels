@@ -373,6 +373,29 @@
     const DRAFT_KEY = 'sdt-plan-draft';
     let plan = Object.assign(emptyPlan(), opts.seed || {});
     if (!plan.language) plan.language = lang;
+    const prefill = opts.prefill || null;
+    const skipIds = new Set();
+    if (prefill) {
+      if (prefill.kind && plan.kind) skipIds.add('kind');
+      if (prefill.dates && (plan.arrival || plan.preferred || plan.departure)) {
+        skipIds.add('flex');
+        skipIds.add('dates');
+        skipIds.add('preferred');
+        skipIds.add('flexWindow');
+        skipIds.add('month');
+      }
+      if (prefill.people && plan.adults >= 1) skipIds.add('adults');
+      if (prefill.budget && String(plan.budget || '').trim()) skipIds.add('budget');
+    }
+    const skipped = s => Boolean(s && skipIds.has(s.id));
+    function nextOpenIndex(from) {
+      let i = from + 1;
+      while (i < steps.length - 1 && skipped(steps[i])) i += 1;
+      return Math.min(i, steps.length - 1);
+    }
+    function prevIndex(from) {
+      return Math.max(0, from - 1);
+    }
     function saveDraft() {
       try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ plan: plan, step: current() ? current().id : '' })); } catch (e) { /* ignore quota */ }
     }
@@ -621,6 +644,10 @@
     }
 
     let steps = buildSteps();
+    if (skipIds.size) {
+      const first = steps.findIndex(s => s.kind !== 'done' && !skipped(s));
+      if (first > 0) index = first;
+    }
     const current = () => steps[index];
     function refresh() {
       if (current() && current().id === 'group') plan.group = suggestGroup();
@@ -1349,7 +1376,7 @@
       busy = false;
       if (from !== screen) return;
       refresh();
-      go(Math.min(index + 1, steps.length - 1));
+      go(nextOpenIndex(index));
     }
     async function send() {
       if (busy) return;
@@ -1430,11 +1457,11 @@
     }
 
     $('[data-wl-close]').addEventListener('click', close);
-    back.addEventListener('click', () => { if (index === 0 || current().kind === 'done') return; busy = false; refresh(); go(index - 1); });
+    back.addEventListener('click', () => { if (index === 0 || current().kind === 'done') return; busy = false; refresh(); go(prevIndex(index)); });
     forward.addEventListener('click', () => {
       if (forward.disabled) return;
       if (screen && screen.wlValidate && !screen.wlValidate()) return;
-      busy = false; refresh(); go(index + 1);
+      busy = false; refresh(); go(nextOpenIndex(index));
     });
     dialog.addEventListener('cancel', e => { e.preventDefault(); close(); });
     dialog.addEventListener('click', e => {
@@ -1458,6 +1485,7 @@
       go,
     };
     global.SDTPlanFlow = api;
+    if (skipIds.size && steps[index]) reachedId = steps[index].id;
     if (opts.autoOpen !== false) open();
     return api;
   }
