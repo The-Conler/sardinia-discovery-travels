@@ -34,7 +34,7 @@ body:has(.hf) .travel-header.is-scrolled .nav-pill {
   }
   .hf-hero-top {
     height: 148px;
-    background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.55) 42%, rgba(18, 19, 19, 0) 100%);
+    background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.7) 24%, rgba(18, 19, 19, 0.28) 58%, rgba(18, 19, 19, 0) 100%);
   }
   .hf-body, .lg-m-form { padding-right: 52px; }
 }
@@ -88,7 +88,7 @@ body:has(.hf) [data-footer-2] .scene::after {
   inset: 0 0 auto;
   z-index: 2;
   height: 190px;
-  background: linear-gradient(rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.28) 48%, transparent);
+  background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 22%, rgba(18, 19, 19, 0.28) 58%, rgba(18, 19, 19, 0) 100%);
   pointer-events: none;
 }
 .hf-hero-fade {
@@ -734,7 +734,7 @@ body:has(.hf) [data-footer-2] .scene::after {
     max-height: none;
   }
   .hf-hero img[src*="cooking-class"] { height: 148%; object-fit: cover; object-position: 50% 100%; }
-  .hf-hero-top { height: 120px; border-radius: 0; background: linear-gradient(180deg, rgba(18, 19, 19, 0.72) 0%, rgba(18, 19, 19, 0.28) 48%, rgba(18, 19, 19, 0) 100%); }
+  .hf-hero-top { height: 120px; border-radius: 0; background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 26%, rgba(18, 19, 19, 0.28) 62%, rgba(18, 19, 19, 0) 100%); }
   .hf-hero-fade {
     height: 46%;
     background: linear-gradient(
