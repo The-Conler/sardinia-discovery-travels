@@ -1,0 +1,18 @@
+/* The Plan your trip and Contact pop-ups ship unscoped .wl-foot li rules
+   that shrink each step to a 6px dot. Restore the approved partner footer. */
+[data-consult-modal] .wl-foot li,
+[data-consult-modal] .wl-foot li[data-complete],
+[data-consult-modal] .wl-foot li[data-current],
+[data-consult-modal] .wl-foot li[data-on] {
+  display: flex !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 0;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+[data-consult-modal] .wl-mark {
+  width: 20px !important;
+  height: 20px !important;
+  flex: none;
+}
