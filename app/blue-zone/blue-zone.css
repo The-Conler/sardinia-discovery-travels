@@ -723,11 +723,11 @@
 
 .bz-close-shade {
   background:
-    linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.38) 22%, rgba(18, 19, 19, 0.52) 58%, rgba(18, 19, 19, 0.18) 100%),
+    linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.82) 18%, rgba(18, 19, 19, 0.36) 42%, rgba(18, 19, 19, 0.42) 68%, rgba(18, 19, 19, 0.18) 100%),
     rgba(18, 19, 19, 0.18);
 }
-/* The footer already paints its own top fade. A second dark fade on the
-   closing photo leaves a black band between the two pictures. */
+/* The footer photo meets this closing photo, not the page background.
+   A second dark fade on the footer would leave a black band between them. */
 body:has(.bz-close) [data-footer-2] .scene::after {
   height: 0;
   background: none;

@@ -86,9 +86,9 @@
   left: 0;
   right: 0;
   z-index: 2;
-  height: clamp(140px, 22vh, 200px);
+  height: clamp(200px, 32vh, 280px);
   pointer-events: none;
-  background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.72) 28%, rgba(18, 19, 19, 0.28) 62%, rgba(18, 19, 19, 0) 100%);
+  background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.94) 14%, rgba(18, 19, 19, 0.72) 36%, rgba(18, 19, 19, 0.38) 62%, rgba(18, 19, 19, 0.12) 82%, rgba(18, 19, 19, 0) 100%);
 }
 [data-footer-2] .dim { z-index: 2; opacity: 0; }
 [data-footer-2] .callout {
