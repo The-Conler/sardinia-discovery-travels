@@ -38,28 +38,57 @@ function opaqueBackground(start: Element | null) {
   return "";
 }
 
-function seamColour(footer: HTMLElement) {
-  const rect = footer.getBoundingClientRect();
-  const x = Math.min(window.innerWidth - 2, Math.max(2, rect.left + Math.min(48, rect.width / 2)));
-  const y = rect.top - 3;
-  if (y >= 0 && y < window.innerHeight) {
-    const hit = document.elementFromPoint(x, y);
-    if (hit && hit !== footer && !footer.contains(hit)) {
-      const painted = opaqueBackground(hit);
-      if (painted) return painted;
+function headerHit(node: Element | null) {
+  return Boolean(node?.closest("header, .travel-header"));
+}
+
+function colourAtPoint(root: Element, x: number, y: number) {
+  const nodes = [root, ...root.querySelectorAll("*")];
+  let painted = "";
+  for (const node of nodes) {
+    if (headerHit(node)) continue;
+    const box = node.getBoundingClientRect();
+    if (x < box.left || x > box.right || y < box.top || y > box.bottom) continue;
+    const colour = getComputedStyle(node).backgroundColor;
+    if (!clearColour(colour)) painted = colour;
+  }
+  return painted || opaqueBackground(root);
+}
+
+function majorityColour(colours: string[]) {
+  const counts = new Map<string, number>();
+  for (const colour of colours) {
+    if (!colour) continue;
+    counts.set(colour, (counts.get(colour) ?? 0) + 1);
+  }
+  let best = "";
+  let bestCount = 0;
+  for (const [colour, count] of counts) {
+    if (count > bestCount) {
+      best = colour;
+      bestCount = count;
     }
   }
+  return best;
+}
+
+function seamColour(footer: HTMLElement) {
+  const rect = footer.getBoundingClientRect();
   const previous = footer.previousElementSibling;
   if (!previous) return opaqueBackground(document.body);
-  const width = rect.width;
-  const nodes = [previous, ...previous.querySelectorAll("*")];
-  for (let index = nodes.length - 1; index >= 0; index -= 1) {
-    const node = nodes[index];
-    if (node.getBoundingClientRect().width < width * 0.92) continue;
-    const colour = getComputedStyle(node).backgroundColor;
-    if (!clearColour(colour)) return colour;
-  }
-  return opaqueBackground(previous) || opaqueBackground(document.body);
+  const y = rect.top - 3;
+  const colours = [0.08, 0.28, 0.5, 0.72, 0.92].map((frac) => {
+    const x = Math.min(window.innerWidth - 2, Math.max(2, rect.left + rect.width * frac));
+    if (y >= 0 && y < window.innerHeight) {
+      const hit = document.elementFromPoint(x, y);
+      if (hit && hit !== footer && !footer.contains(hit) && !headerHit(hit)) {
+        const painted = opaqueBackground(hit);
+        if (painted) return painted;
+      }
+    }
+    return colourAtPoint(previous, x, y);
+  });
+  return majorityColour(colours) || opaqueBackground(previous) || opaqueBackground(document.body);
 }
 
 function footerSurface(footer: HTMLElement) {

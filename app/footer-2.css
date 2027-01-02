@@ -89,10 +89,13 @@
   position: absolute;
   left: 0;
   right: 0;
-  z-index: 2;
   height: 220px;
   pointer-events: none;
 }
+/* The dim overlay is painted after the bottom fade. Keep that fade above the dim
+   so the band still ends on the footer colour. The callout stays above both. */
+[data-footer-2] .scene::before { z-index: 3; }
+[data-footer-2] .scene::after { z-index: 2; }
 [data-footer-2] .scene::after {
   top: 0;
   background: linear-gradient(
