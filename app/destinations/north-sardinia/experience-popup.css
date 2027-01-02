@@ -103,7 +103,8 @@ html[data-theme="light"] .dest-modal-dialog {
 }
 .xp-slide img.is-on,
 .xp-slide img.xp-ghost { opacity: 1; }
-.xp-gallery .stock-label {
+.xp-gallery .stock-label,
+.xp-thumbs .stock-label {
   top: 12px;
   left: 12px;
   right: auto;
@@ -113,6 +114,8 @@ html[data-theme="light"] .dest-modal-dialog {
   line-height: 18px;
   font-weight: 400;
 }
+.xp-popup .stock-label .stock-full { display: inline; }
+.xp-popup .stock-label .stock-short { display: none; }
 .xp-arrow {
   position: absolute;
   top: 50%;
