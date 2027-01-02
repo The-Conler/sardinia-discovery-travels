@@ -76,6 +76,11 @@ html[data-theme="light"] .dest-modal-dialog {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 28px;
 }
+.xp-sheet { display: contents; }
+.xp-below {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
 .xp-gallery {
   position: relative;
   min-width: 0;
@@ -161,6 +166,7 @@ html[data-theme="light"] .dest-modal-dialog {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 100%;
 }
 .xp-title {
   margin: 0;
@@ -181,7 +187,7 @@ html[data-theme="light"] .dest-modal-dialog {
   color: #b9b1a7;
 }
 .xp-desc + .xp-facts,
-.xp-info > .xp-facts { margin-top: 14px; }
+.xp-info .xp-facts { margin-top: auto; padding-top: 14px; }
 .xp-facts {
   display: flex;
   flex-direction: column;
@@ -389,6 +395,7 @@ html[data-theme="light"] .dest-modal-dialog {
   }
   .xp-scroll { padding: 0; }
   .xp-top { display: flex; flex-direction: column; gap: 0; }
+  .xp-below { grid-column: auto; }
   .xp-gallery {
     width: 100%;
     height: 248px;
@@ -400,12 +407,15 @@ html[data-theme="light"] .dest-modal-dialog {
   .xp-count { bottom: 46px; right: 16px; }
   .xp-ph { min-height: 248px; }
   .xp-sheet {
+    display: block;
     position: relative;
     margin-top: -32px;
     background: #1b1c1c;
     border-radius: 26px 26px 0 0;
     padding: 20px 18px 10px;
   }
+  .xp-info { min-height: 0; }
+  .xp-info .xp-facts { margin-top: 14px; padding-top: 0; }
   .xp-title { text-align: left; }
   .xp-cat, .xp-desc { text-align: left; }
   .xp-facts {
@@ -424,10 +434,12 @@ html[data-theme="light"] .dest-modal-dialog {
     padding: 8px 10px;
     border-radius: 14px;
   }
-  .xp-fact svg { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
-  .xp-fact span { grid-column: 2; font-size: 13px; line-height: 18px; }
+  .xp-fact { align-content: start; }
+  .xp-fact svg { grid-column: 1; grid-row: 1; align-self: center; }
+  .xp-fact span { grid-column: 2; grid-row: 1; font-size: 13px; line-height: 18px; }
   .xp-fact strong {
     grid-column: 2;
+    grid-row: 2;
     margin-left: 0;
     text-align: left;
     font-size: 15px;

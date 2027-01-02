@@ -289,11 +289,10 @@ function FactList({ rows, it }: { rows: FactRow[]; it: boolean }) {
           <div className={`xp-fact${languages ? " is-lang" : ""}`} key={row.label}>
             <Line name={factIcon(row)} />
             <span>{plainCopy(row.label, it)}</span>
+            <strong>{plainCopy(row.value, it)}</strong>
             {languages && pills.length > 1 ? (
               <div className="xp-lang-pills">{pills.map((pill) => <span key={pill}>{plainCopy(pill, it)}</span>)}</div>
-            ) : (
-              <strong>{plainCopy(row.value, it)}</strong>
-            )}
+            ) : null}
           </div>
         );
       })}
@@ -448,40 +447,42 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
               <p className="xp-cat">{plainCopy(h.category, it)}</p>
               <BodyCopy body={h.body} it={it} />
             </div>
-            {tabs.length > 0 && active && (
-              <>
-                <div className="xp-tabs" role="tablist" aria-label={it ? "Dettagli esperienza" : "Experience details"}>
-                  {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={active === id} className="xp-tab" onClick={() => setTab(id)}>{plainCopy(label, it)}</button>)}
-                </div>
-                <div className="xp-panel" key={active}>
-                  {active === "included" && <BulletList items={h.body.included} it={it} />}
-                  {active === "excluded" && <BulletList items={h.body.notIncluded} excluded it={it} />}
-                  {active === "itinerary" && <ItineraryList steps={h.body.itinerary} lang={it ? "it" : "en"} />}
-                  {active === "options" && <BulletList items={h.body.options} it={it} />}
-                  {active === "notes" && <BulletList items={h.body.notes} it={it} />}
-                  {active === "gallery" && n > 0 && (
-                    <div className="xp-thumbs">
-                      {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={it ? `Apri foto ${i + 1} di ${n}` : `Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
+            <div className="xp-below">
+              {tabs.length > 0 && active && (
+                <>
+                  <div className="xp-tabs" role="tablist" aria-label={it ? "Dettagli esperienza" : "Experience details"}>
+                    {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={active === id} className="xp-tab" onClick={() => setTab(id)}>{plainCopy(label, it)}</button>)}
+                  </div>
+                  <div className="xp-panel" key={active}>
+                    {active === "included" && <BulletList items={h.body.included} it={it} />}
+                    {active === "excluded" && <BulletList items={h.body.notIncluded} excluded it={it} />}
+                    {active === "itinerary" && <ItineraryList steps={h.body.itinerary} lang={it ? "it" : "en"} />}
+                    {active === "options" && <BulletList items={h.body.options} it={it} />}
+                    {active === "notes" && <BulletList items={h.body.notes} it={it} />}
+                    {active === "gallery" && n > 0 && (
+                      <div className="xp-thumbs">
+                        {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={it ? `Apri foto ${i + 1} di ${n}` : `Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
+                      </div>
+                    )}
+                  </div>
+                </>
+              )}
+              {h.variants.length > 0 && chosen && (
+                <div className="xp-variants">
+                  {h.variants.length > 1 && (
+                    <div className="xp-tabs" role="tablist" aria-label={it ? "Varianti" : "Variants"}>
+                      {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="xp-tab" onClick={() => setVariant(i)}>{plainCopy(item.label, it)}</button>)}
                     </div>
                   )}
+                  <BodyCopy body={chosen.body} it={it} />
+                  <BulletList items={chosen.body.included} it={it} />
+                  <BulletList items={chosen.body.notIncluded} excluded it={it} />
+                  {chosen.body.itinerary.length > 0 ? <ItineraryList steps={chosen.body.itinerary} lang={it ? "it" : "en"} /> : null}
+                  <BulletList items={chosen.body.options} it={it} />
+                  <BulletList items={chosen.body.notes} it={it} />
                 </div>
-              </>
-            )}
-            {h.variants.length > 0 && chosen && (
-              <div className="xp-variants">
-                {h.variants.length > 1 && (
-                  <div className="xp-tabs" role="tablist" aria-label={it ? "Varianti" : "Variants"}>
-                    {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="xp-tab" onClick={() => setVariant(i)}>{plainCopy(item.label, it)}</button>)}
-                  </div>
-                )}
-                <BodyCopy body={chosen.body} it={it} />
-                <BulletList items={chosen.body.included} it={it} />
-                <BulletList items={chosen.body.notIncluded} excluded it={it} />
-                {chosen.body.itinerary.length > 0 ? <ItineraryList steps={chosen.body.itinerary} lang={it ? "it" : "en"} /> : null}
-                <BulletList items={chosen.body.options} it={it} />
-                <BulletList items={chosen.body.notes} it={it} />
-              </div>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </div>
