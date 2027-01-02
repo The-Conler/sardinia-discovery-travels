@@ -42,6 +42,9 @@
       basketKeep: 'Keep it in the selection', basketOff: 'Leave it out for now',
       selectedTitle: 'Your selected experiences',
       selectedSub: 'Review each experience, then add your details.',
+      removeLine: 'Remove',
+      prevPage: 'Previous experiences',
+      nextPage: 'Next experiences',
       whenTitle: (name) => 'When for ' + name + '?',
       dateTab: 'Preferred date', periodTab: 'Approximate period',
       periodTitle: 'Which months could work?',
@@ -94,6 +97,9 @@
       basketKeep: 'Lasciala nella selezione', basketOff: 'Per ora no',
       selectedTitle: 'Le esperienze selezionate',
       selectedSub: 'Rivedi ogni esperienza, poi aggiungi i tuoi dati.',
+      removeLine: 'Rimuovi',
+      prevPage: 'Esperienze precedenti',
+      nextPage: 'Esperienze successive',
       whenTitle: (name) => 'Quando per ' + name + '?',
       dateTab: 'Data preferita', periodTab: 'Periodo indicativo',
       periodTitle: 'Quali mesi possono andare bene?',
@@ -354,16 +360,23 @@
       const paths = QPATH[key] || QPATH.compass;
       return '<svg class="wl-qicon" width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g fill="none" stroke="#11b6bb" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + paths.replace(/<(path|circle|rect) /g, '<$1 stroke-dasharray="1" ') + '</g></svg>';
     }
-    function cardHTML(card) {
+    function cardHTML(card, basket) {
       if (!card || !card.title) return '';
       const meta = (card.meta || []).filter(Boolean).map(item => '<span>' + esc(item) + '</span>').join('');
-      return '<article class="xp-card xp-card-mini">' +
-        '<div class="xp-card-photo">' + (card.photo ? '<img src="' + esc(card.photo) + '" alt=""' + (card.photoPos ? ' style="object-position:' + esc(card.photoPos) + '"' : '') + '>' : '') + '</div>' +
-        '<div class="xp-card-blur" aria-hidden="true"></div>' +
-        '<div class="xp-card-shade" aria-hidden="true"></div>' +
-        (card.category ? '<div class="xp-card-top"><span class="xp-card-badge">' + esc(card.category) + '</span></div>' : '') +
-        '<div class="xp-card-body"><h3>' + esc(card.title) + '</h3>' + (meta ? '<div class="xp-card-meta">' + meta + '</div>' : '') + '</div>' +
-        '</article>';
+      const photo = '<div class="xp-card-photo">' + (card.photo ? '<img src="' + esc(card.photo) + '" alt=""' + (card.photoPos ? ' style="object-position:' + esc(card.photoPos) + '"' : '') + '>' : '') + '</div>';
+      if (!basket) {
+        return '<article class="xp-card xp-card-mini">' + photo +
+          '<div class="xp-card-blur" aria-hidden="true"></div>' +
+          '<div class="xp-card-shade" aria-hidden="true"></div>' +
+          (card.category ? '<div class="xp-card-top"><span class="xp-card-badge">' + esc(card.category) + '</span></div>' : '') +
+          '<div class="xp-card-body"><h3>' + esc(card.title) + '</h3>' + (meta ? '<div class="xp-card-meta">' + meta + '</div>' : '') + '</div>' +
+          '</article>';
+      }
+      return '<article class="xp-card xp-card-mini" data-line-id="' + esc(card.id || '') + '">' + photo +
+        '<div class="xp-card-body"><div class="basket-title-row"><h3>' + esc(card.title) + '</h3>' +
+        (card.category ? '<span class="xp-card-badge">' + esc(card.category) + '</span>' : '') +
+        '<button type="button" class="basket-remove" data-remove-line="' + esc(card.id || '') + '" aria-label="' + esc(t.removeLine + ' ' + card.title) + '"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>' +
+        '</div>' + (meta ? '<div class="xp-card-meta">' + meta + '</div>' : '') + '</div></article>';
     }
     function xpHTML(s) {
       if (mode !== 'experience' || !state.title) return '';
@@ -457,8 +470,22 @@
         '<label class="cz-check"><input type="checkbox" data-privacy required' + (state.contact.privacy ? ' checked' : '') + '><span>' + esc(t.privacyBefore) + link + esc(t.privacyAfter) + ' *</span></label>' +
         '</div>';
     }
+    const BASKET_PAGE = 6;
     function listHTML() {
-      return '<div class="cz-lines" data-wl-row>' + (state.lines || []).map(line => cardHTML(line)).join('') + '</div>';
+      const lines = state.lines || [];
+      const pages = Math.max(1, Math.ceil(lines.length / BASKET_PAGE));
+      const page = Math.min(Math.max(0, Number(state._basketPage) || 0), pages - 1);
+      state._basketPage = page;
+      const cards = lines.map((line, i) => {
+        const html = cardHTML(line, true);
+        return Math.floor(i / BASKET_PAGE) === page ? html : html.replace('<article ', '<article hidden ');
+      }).join('');
+      const pager = pages < 2 ? '' : '<div class="basket-pager">' +
+        '<button type="button" class="wl-btn wl-icon" data-basket-prev aria-label="' + esc(t.prevPage) + '"' + (page === 0 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg></button>' +
+        '<div class="basket-dots">' + Array.from({ length: pages }, (_, i) => '<button type="button" class="basket-dot" data-basket-page="' + i + '" aria-label="' + (i + 1) + '"' + (i === page ? ' aria-current="true"' : '') + '></button>').join('') + '</div>' +
+        '<button type="button" class="wl-btn wl-icon" data-basket-next aria-label="' + esc(t.nextPage) + '"' + (page === pages - 1 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6 15 12l-5.5 6"/></svg></button>' +
+        '</div>';
+      return '<div class="cz-lines' + (lines.length <= 4 ? ' is-roomy' : '') + '" data-wl-row>' + cards + '</div>' + pager;
     }
     function whenHTML(s) {
       const line = lineAt(s.lineId) || { date: '', period: '', mode: 'date' };
@@ -568,6 +595,7 @@
 
     function render() {
       const s = current();
+      popup.classList.toggle('basket-wide', s.id === 'selected');
       if (screen) leave(screen);
       const el = renderScreen(s);
       el.dataset.stepId = s.id;
@@ -804,6 +832,25 @@
       }
       const skip = q('[data-skip]');
       if (skip) skip.onclick = () => advance();
+      if (s.kind === 'list') {
+        const pages = Math.max(1, Math.ceil((state.lines || []).length / BASKET_PAGE));
+        const goPage = next => { state._basketPage = Math.min(Math.max(0, next), pages - 1); render(); };
+        const prev = q('[data-basket-prev]');
+        const next = q('[data-basket-next]');
+        if (prev) prev.onclick = () => goPage((state._basketPage || 0) - 1);
+        if (next) next.onclick = () => goPage((state._basketPage || 0) + 1);
+        el.querySelectorAll('[data-basket-page]').forEach(btn => { btn.onclick = () => goPage(Number(btn.getAttribute('data-basket-page')) || 0); });
+        el.querySelectorAll('[data-remove-line]').forEach(btn => {
+          btn.onclick = () => {
+            const id = btn.getAttribute('data-remove-line');
+            state.lines = (state.lines || []).filter(line => line.id !== id);
+            persist();
+            if (!state.lines.length) { close(); return; }
+            refresh();
+            render();
+          };
+        });
+      }
       if (el.tagName === 'FORM') el.onsubmit = e => { e.preventDefault(); tryAdvance(); };
       syncActionArrow(el, s, false);
     }

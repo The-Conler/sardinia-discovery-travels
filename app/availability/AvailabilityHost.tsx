@@ -4,7 +4,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import { extraFieldsFor } from "../basket/fields";
 import { experienceById, maxGuestsFor } from "../basket/lookup";
-import { clearBasket, readBasket, toggleBasket, updateBasket } from "../basket/store";
+import { clearBasket, readBasket, removeFromBasket, toggleBasket, updateBasket } from "../basket/store";
 import { experienceStock } from "../stock/slots";
 import { useSiteLang } from "../siteLang";
 import { cardFaceFor } from "./cardFace";
@@ -61,6 +61,10 @@ function linesFromBasket(lang: "en" | "it"): LineState[] {
 }
 
 function persistBasket(state: { lines?: LineState[] }) {
+  const keep = new Set((state.lines || []).map((line) => line.id));
+  readBasket().forEach((line) => {
+    if (!keep.has(line.id)) removeFromBasket(line.id);
+  });
   (state.lines || []).forEach((line) => {
     updateBasket(line.id, { date: line.date, period: line.period, people: line.people, answers: line.answers });
   });
