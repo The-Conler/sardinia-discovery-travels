@@ -1,0 +1,178 @@
+/* Full-size pop-up: the site zooms body children on desktop, and this portal stays at 1. */
+[data-consult-modal] { zoom: 1 !important; }
+
+/* Sardinia Discovery Travels brand layer for the partner pop-up. */
+   Only colours, fonts, logo and page styling change. Sizes, layout and motion stay as in the engine. */
+@font-face { font-family: "Aeonik-Regular"; src: url("../assets/sdt/Aeonik-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Aeonik-Medium"; src: url("../assets/sdt/Aeonik-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
+[data-consult-modal]{
+  --sdt-bg: #121313;
+  --sdt-teal: #11b6bb;
+  --sdt-teal-deep: #1d6e78;
+  --sdt-cream: #f7f5f0;
+  --sdt-muted: #a8aba8;
+}
+
+/* pop-up: SDT palette on the same light card structure */
+[data-consult-modal]{
+  --site-font-display: "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif;
+  --site-font-body: "Aeonik-Regular", Arial, sans-serif;
+  --site-color-surface: var(--sdt-cream);
+  --site-color-text: var(--sdt-bg);
+  --site-color-accent: var(--sdt-teal-deep);
+  --site-button-background: rgba(18, 19, 19, .06);
+  --site-button-text: rgba(18, 19, 19, .8);
+  --wl-success: var(--sdt-teal-deep);
+  --wl-success-ring: var(--sdt-teal);
+}
+[data-consult-modal] .wl-modal{ font-family: "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .wl-title{ font-family: "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; font-weight: 500; letter-spacing: -.01em; }
+[data-consult-modal] .wl-foot li[data-on]{ font-weight: 500; font-family: "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .cz-opt__txt b{ font-weight: 500; font-family: "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .cz-budget__value{ font-family: "Aeonik-Medium", "Aeonik-Regular", Arial, sans-serif; }
+[data-consult-modal] .cz-opt:hover{ background: color-mix(in srgb, var(--sdt-bg) 3%, var(--sdt-cream)); }
+[data-consult-modal] .cz-opt[aria-checked="true"], [data-consult-modal] .cz-opt[aria-pressed="true"]{ box-shadow: 0 0 0 2px var(--sdt-teal-deep); }
+[data-consult-modal] .cz-opt[aria-checked="true"] .cz-opt__ico, [data-consult-modal] .cz-opt[aria-pressed="true"] .cz-opt__ico{ background: var(--sdt-teal-deep); color: #fff; }
+[data-consult-modal] .cz-check input:checked{ background: var(--sdt-teal-deep); box-shadow: 0 0 0 1px var(--sdt-teal-deep); }
+[data-consult-modal] .cz-range::-webkit-slider-runnable-track{ background: linear-gradient(90deg, var(--sdt-teal-deep) 0 var(--p), rgba(18,19,19,.08) var(--p) 100%); }
+[data-consult-modal] .cz-range::-moz-range-progress{ background: var(--sdt-teal-deep); }
+[data-consult-modal] .cz-range::-webkit-slider-thumb{ box-shadow: 0 0 0 2px var(--sdt-teal-deep), 0 2px 6px rgba(0,0,0,.15); }
+[data-consult-modal] .cz-range::-moz-range-thumb{ box-shadow: 0 0 0 2px var(--sdt-teal-deep), 0 2px 6px rgba(0,0,0,.15); }
+[data-consult-modal] .cz-actions .wl-btn--dark{ background: var(--sdt-teal-deep); color: #fff; }
+[data-consult-modal] .cz-actions .wl-btn--dark:hover{ background: #185e67; }
+[data-consult-modal] .wl-btn.wl-arrow{ background: var(--sdt-teal-deep); color: #fff; }
+[data-consult-modal] .pp-code b{ font-weight: 500; color: var(--wl-primary); font-family: "Aeonik-Medium", Arial, sans-serif; }
+[data-consult-modal] .pp-preview-note{ font-size: 12px !important; opacity: .8; }
+[data-consult-modal] .wl-done .wl-alt .wl-btn--email{ background: var(--sdt-bg); color: #fff; border-color: var(--sdt-bg); }
+[data-consult-modal] .wl-done .wl-alt .wl-btn--email:hover{ background: #262828; border-color: #262828; }
+
+/* SDT logo centred in the header (same centre cell as "Richiesta di") */
+[data-consult-modal] .wl-head{ position: relative; }
+[data-consult-modal] .wl-head::before{
+  content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  background: url("../assets/sdt/sdt-logo-dark.png") center / contain no-repeat; pointer-events: none;
+}
+[data-consult-modal] .wl-as{ visibility: hidden; }
+
+/* preview page */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 767px) {  }
+
+/* step icon above every question title: bare glyph in SDT teal, no circle background */
+[data-consult-modal] .wl-step-icon{ display: grid; place-items: center; margin: 0 auto 6px; }
+[data-consult-modal] .wl-step-icon svg{ display: block; width: 44px; height: 44px; color: var(--sdt-teal-deep); transform-origin: center; }
+[data-consult-modal] .wl-done .wl-check{ width: 48px; height: 48px; color: var(--sdt-teal-deep); transform-origin: center; }
+
+/* keep every screen inside the viewport: tighter vertical rhythm once the 64px icon is added */
+[data-consult-modal] .wl-form{ gap: 22px; }
+[data-consult-modal] .wl-head-block{ gap: 8px; }
+[data-consult-modal] .cz-body{ gap: 14px; }
+[data-consult-modal] .cz-budget{ gap: 14px; }
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-form{ gap: 16px; }
+  [data-consult-modal] .wl-step-icon{ margin-bottom: 2px; }
+  [data-consult-modal] .wl-step-icon svg{ width: 40px; height: 40px; }
+  [data-consult-modal] .cz-options.cz-pills .cz-opt{ min-height: 42px; padding: 6px 14px 6px 8px; }
+  [data-consult-modal] .wl-foot li[data-complete]:not(:last-child) > span:last-child{ position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 767px) and (max-height: 760px) {
+  [data-consult-modal] .wl-step-icon svg{ width: 36px; height: 36px; }
+  [data-consult-modal] .wl-form{ gap: 12px; }
+}
+
+/* mobile: services pills in two columns so the step fits without scrolling */
+@media (max-width: 767px) {
+  [data-consult-modal] .wl-screen[data-step-id="offer"] .cz-options.cz-pills{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  [data-consult-modal] .wl-screen[data-step-id="offer"] .cz-options.cz-pills .cz-opt{ width: 100%; padding: 6px 10px 6px 8px; gap: 8px; font-size: 14px; }
+  [data-consult-modal] .wl-screen[data-step-id="offer"] .cz-opt__check{ display: none; }
+}
+
+/* v2: grouped pill fields, includes, conditions, photo upload */
+[data-consult-modal] .pp-fields-form .cz-fields{ width: 100%; }
+[data-consult-modal] .pp-fields{ display: flex; flex-direction: column; gap: 14px; width: 100%; }
+[data-consult-modal] .pp-fields .cz-fields{ gap: 12px 12px; }
+[data-consult-modal] .pp-area .wl-ring{ height: auto; min-height: 76px; border-radius: 22px; padding: 12px 20px !important; align-items: stretch; }
+[data-consult-modal] .pp-area textarea{ flex: 1; width: 100%; border: 0; outline: 0; resize: none; background: transparent; font: inherit; color: inherit; line-height: 1.4; }
+[data-consult-modal] .pp-money{ display: flex; align-items: center; gap: 8px; }
+[data-consult-modal] .pp-money > span{ color: var(--sdt-teal-deep); font-family: "Aeonik-Medium", Arial, sans-serif; font-size: 18px; }
+[data-consult-modal] .pp-money input{ flex: 1; min-width: 0; }
+[data-consult-modal] .pp-glabel{ display: block; font-size: 13px; line-height: 18px; color: var(--wl-tertiary); margin: 0 0 6px 4px; text-align: left; }
+[data-consult-modal] .pp-pillgroup{ width: 100%; }
+[data-consult-modal] .pp-sq{ display: flex; flex-direction: column; gap: 12px; }
+[data-consult-modal] .pp-toggle{ margin: 0; }
+[data-consult-modal] .pp-incl{ display: flex; flex-direction: column; gap: 8px; width: 100%; }
+[data-consult-modal] .pp-incl-row{ display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 6px 8px 6px 18px; border-radius: 999px; background: rgba(18,19,19,.04); }
+[data-consult-modal] .pp-incl-name{ text-align: left; font-size: 15px; }
+[data-consult-modal] .pp-seg{ display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(18,19,19,.06); }
+[data-consult-modal] .pp-seg button{ border: 0; background: transparent; cursor: pointer; padding: 7px 12px; border-radius: 999px; font: 500 13px/1 "Aeonik-Medium", Arial, sans-serif; color: rgba(18,19,19,.7); }
+[data-consult-modal] .pp-seg button[aria-checked="true"]{ background: var(--sdt-teal-deep); color: #fff; }
+[data-consult-modal] .pp-incl-price{ height: 40px; width: 120px; border-radius: 999px; padding: 0 14px !important; }
+[data-consult-modal] .cz-group[data-wl-row]{ width: 100%; }
+
+/* photo upload */
+[data-consult-modal] .pp-photos{ display: flex; flex-direction: column; align-items: center; gap: 10px; }
+[data-consult-modal] .pp-drop{ width: 100%; max-width: 560px; min-height: 190px; border: 1.5px dashed rgba(29,110,120,.55); border-radius: 24px; background: rgba(17,182,187,.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; cursor: pointer; padding: 18px; transition: background .15s, border-color .15s; }
+[data-consult-modal] .pp-drop:hover, [data-consult-modal] .pp-drop.is-over, [data-consult-modal] .pp-drop:focus-visible{ background: rgba(17,182,187,.12); border-color: var(--sdt-teal-deep); outline: none; }
+[data-consult-modal] .pp-drop-badge{ width: 52px; height: 52px; border-radius: 50%; background: var(--sdt-teal-deep); display: grid; place-items: center; margin-bottom: 4px; }
+[data-consult-modal] .pp-drop b{ font: 500 17px/1.3 "Aeonik-Medium", Arial, sans-serif; }
+[data-consult-modal] .pp-drop small{ font-size: 13px; color: var(--wl-tertiary); }
+[data-consult-modal] .pp-browse{ margin-top: 8px; display: inline-flex; align-items: center; height: 40px; padding: 0 20px; border-radius: 999px; background: var(--sdt-bg); color: #fff; font: 500 14px/1 "Aeonik-Medium", Arial, sans-serif; }
+[data-consult-modal] .pp-photo-spec{ margin: 0; font-size: 12px; line-height: 1.4; color: var(--wl-tertiary); text-align: center; max-width: 520px; }
+[data-consult-modal] .pp-photo-err{ text-align: center; }
+[data-consult-modal] .pp-up-status{ display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--wl-tertiary); }
+[data-consult-modal] .pp-meter{ display: inline-flex; gap: 4px; }
+[data-consult-modal] .pp-meter i{ width: 22px; height: 4px; border-radius: 2px; background: rgba(18,19,19,.12); }
+[data-consult-modal] .pp-meter i.is-on{ background: var(--sdt-teal-deep); }
+[data-consult-modal] .pp-ups{ width: 100%; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+[data-consult-modal] .pp-up{ position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; background: rgba(18,19,19,.06); }
+[data-consult-modal] .pp-up img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-consult-modal] .pp-up.is-cover{ box-shadow: 0 0 0 2px var(--sdt-teal-deep); }
+[data-consult-modal] .pp-up-tag, [data-consult-modal] .pp-up-cover{ position: absolute; left: 6px; bottom: 6px; border: 0; border-radius: 999px; padding: 4px 8px; font: 500 11px/1 "Aeonik-Medium", Arial, sans-serif; }
+[data-consult-modal] .pp-up-tag{ background: var(--sdt-teal-deep); color: #fff; }
+[data-consult-modal] .pp-up-cover{ background: rgba(247,245,240,.92); color: var(--sdt-bg); cursor: pointer; }
+[data-consult-modal] .pp-up-x{ position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(18,19,19,.72); color: #fff; cursor: pointer; }
+[data-consult-modal] .pp-up-x:hover{ background: var(--sdt-bg); }
+[data-consult-modal] .pp-up-add{ aspect-ratio: 4 / 3; border-radius: 14px; border: 1.5px dashed rgba(29,110,120,.55); background: rgba(17,182,187,.06); color: var(--sdt-teal-deep); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; font: 500 12px/1 "Aeonik-Medium", Arial, sans-serif; }
+@media (max-width: 767px) {
+  [data-consult-modal] .pp-ups{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  [data-consult-modal] .pp-drop{ min-height: 160px; }
+  [data-consult-modal] .pp-incl-row{ grid-template-columns: minmax(0, 1fr) auto; border-radius: 18px; }
+  [data-consult-modal] .pp-incl-price{ grid-column: 1 / -1; width: 100%; }
+  [data-consult-modal] .wl-screen[data-step-id="collab"] .cz-options{ grid-template-columns: 1fr; }
+  [data-consult-modal] .wl-screen[data-step-id="legalForm"] .cz-options, [data-consult-modal] .wl-screen[data-step-id="role"] .cz-options{ grid-template-columns: 1fr; }
+}
+
+/* readable footer groups: each label stays on one line below its marker */
+@media (min-width: 768px) {
+  [data-consult-modal] .wl-foot{ gap: 26px; }
+  [data-consult-modal] .wl-foot li{ flex: 0 0 auto; flex-direction: column; gap: 3px; font-size: 12px; line-height: 16px; white-space: nowrap; }
+  [data-consult-modal] .wl-foot li > span:last-child{ white-space: nowrap; }
+}
+
+@media (min-width: 768px) {
+ [data-consult-modal] .wl-screen[data-step-id="addrPlace"] .cz-fields{ grid-template-columns: 1fr 2fr 1fr; }
+}
+@media (max-width: 767px) {
+ [data-consult-modal] .wl-screen[data-step-id="addrPlace"] .cz-fields{ grid-template-columns: 1fr 1fr; }
+ [data-consult-modal] .wl-screen[data-step-id="addrPlace"] .cz-field:nth-child(2){ grid-column: 1 / -1; order: -1; }
+}
+
+@media (min-width: 768px) { [data-consult-modal] .wl-foot{ width: 100%; justify-content: center; align-self: stretch; margin-inline: auto; padding-inline: 0; } }
