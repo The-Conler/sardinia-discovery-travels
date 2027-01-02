@@ -337,9 +337,10 @@ function ItineraryList({ steps, lang }: { steps: string[]; lang: "en" | "it" }) 
         const label = !time ? sentenceCase(stop.activity || activityLabel(stepText, lang)) : "";
         const already = label && raw.toLowerCase().startsWith(label.toLowerCase());
         const lead = label && !already ? label : "";
+        const when = time || lead;
         return (
-          <li key={`${index}-${stepText}`} className={time ? undefined : "no-when"}>
-            <span className="xp-when">{time ? plainCopy(time, it) : ""}</span>
+          <li key={`${index}-${stepText}`} className={[time ? "has-time" : "no-when", lead ? "has-label" : ""].filter(Boolean).join(" ")}>
+            <span className="xp-when">{when ? plainCopy(when, it) : ""}</span>
             <span className="xp-rail" aria-hidden="true"><span className="xp-dot" /></span>
             <span className="xp-what">
               {lead ? <strong>{plainCopy(lead, it)}. </strong> : null}
