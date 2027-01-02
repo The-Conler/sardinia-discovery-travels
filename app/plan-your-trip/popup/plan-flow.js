@@ -1086,6 +1086,10 @@
       const holder = el.querySelector('[data-action-arrow]');
       if (!holder) return;
       const ok = stepValid(s), had = Boolean(holder.firstChild);
+      if (s.kind === 'single') {
+        if (had) holder.innerHTML = '';
+        return;
+      }
       if (ok && !had) {
         holder.innerHTML = arrowBtn;
         const b = holder.firstChild;
@@ -1187,7 +1191,7 @@
             else plan[s.key] = list;
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
           else if (s.id === 'mode') plan.mode = v;
-          else plan[s.key] = plan[s.key] === v ? '' : v;
+          else plan[s.key] = v;
           if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'flex') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
           if (s.key === 'chauffeurPickup') plan.chauffeurFrom = '';
@@ -1204,6 +1208,7 @@
             b.setAttribute(b.getAttribute('role') === 'switch' || !multi ? 'aria-checked' : 'aria-pressed', String(on));
           });
           changed(); saveDraft();
+          if (!multi && s.id !== 'bands') later(() => advance(), 250);
         });
       }
       if (s.kind === 'slider' || s.kind === 'budget') {

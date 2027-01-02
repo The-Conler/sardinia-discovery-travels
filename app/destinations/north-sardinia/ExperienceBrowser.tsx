@@ -1,6 +1,6 @@
 "use client";
 
-import { UiArrow, UiCross, UiChevronLeft, UiChevronRight } from "../../UiGlyph";
+import { UiCross, UiChevronLeft, UiChevronRight } from "../../UiGlyph";
 import { useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { galleryArrow } from "../../galleryKey";
@@ -9,9 +9,12 @@ import { StockLabel } from "../../stock/StockLabel";
 import { isStockPhoto } from "../../stock/slots";
 import { experienceStock } from "../../stock/slots";
 import { toggleBasket, useBasket } from "../../basket/store";
-import { itineraryStopView } from "../../itineraryTime";
+import { activityLabel, itineraryStopView } from "../../itineraryTime";
 import { basketCopy } from "../../basket/copy";
 import { CardExploreButton } from "../../CardExplore";
+import { openAvailabilityPopup } from "../../availability/open";
+import { maxGuestsFor } from "../../basket/lookup";
+import "./experience-popup.css";
 
 type Experience = { title: string };
 export type FactRow = { icon: "clock" | "timer" | "users" | "pin" | "globe" | "calendar" | "check"; label: string; value: string };
@@ -115,7 +118,7 @@ function Lightbox({ images, index, onClose, onNav }: { images: string[]; index: 
 
 // Small line icons from the Lucide set (ISC licence), inlined.
 const lineProps = { viewBox: "0 0 24 24", width: 16, height: 16, fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
-type LineName = "arrow" | "left" | "right" | "clock" | "timer" | "users" | "pin" | "globe" | "check-circle" | "undo" | "calendar" | "check";
+type LineName = "arrow" | "left" | "right" | "clock" | "timer" | "users" | "pin" | "globe" | "check-circle" | "undo" | "calendar" | "check" | "close";
 function Line({ name, className }: { name: LineName; className?: string }) {
   const p = { ...lineProps, className };
   switch (name) {
@@ -130,6 +133,7 @@ function Line({ name, className }: { name: LineName; className?: string }) {
     case "check-circle": return <svg {...p}><circle cx="12" cy="12" r="10" /><path d="m9 12 2 2 4-4" /></svg>;
     case "undo": return <svg {...p}><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>;
     case "calendar": return <svg {...p}><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M16 2v4" /><path d="M8 2v4" /><path d="M3 10h18" /></svg>;
+    case "close": return <svg {...p}><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>;
     default: return <svg {...p}><path d="M20 6 9 17l-5-5" /></svg>;
   }
 }
@@ -255,35 +259,97 @@ function SplitCard({ h, active, saved, inBasket, onSelect, onToggleSave, onToggl
 
 type Tab = "included" | "excluded" | "itinerary" | "options" | "notes" | "gallery";
 
-function FactList({ rows }: { rows: FactRow[] }) {
+function plainCopy(text: string, it: boolean) {
+  return it ? text.replace(/[\u2013\u2014]/g, "-") : text;
+}
+
+function sentenceCase(label: string) {
+  const clean = label.replace(/\s+/g, " ").trim().toLowerCase();
+  if (!clean) return "";
+  return clean.charAt(0).toUpperCase() + clean.slice(1);
+}
+
+function languagePills(value: string) {
+  return value.split(/\s*[|,/]\s*|\s+(?:e|and)\s+/i).map((part) => part.trim()).filter(Boolean);
+}
+
+function factIcon(row: FactRow): LineName {
+  if (row.icon === "timer" || row.icon === "clock") return "clock";
+  return row.icon;
+}
+
+function FactList({ rows, it }: { rows: FactRow[]; it: boolean }) {
   if (!rows.length) return null;
   return (
-    <dl className="nsp-facts">
-      {rows.map(row => (
-        <div data-anim key={row.label} {...(row.value.length > 36 ? { "data-long": "true" } : {})}><dt><Line name={row.icon} /> {row.label}</dt><dd>{row.value}</dd></div>
-      ))}
-    </dl>
+    <div className="xp-facts">
+      {rows.map((row) => {
+        const languages = /language|lingue/i.test(row.label);
+        const pills = languages ? languagePills(row.value) : [];
+        return (
+          <div className={`xp-fact${languages ? " is-lang" : ""}`} key={row.label}>
+            <Line name={factIcon(row)} />
+            <span>{plainCopy(row.label, it)}</span>
+            {languages && pills.length > 1 ? (
+              <div className="xp-lang-pills">{pills.map((pill) => <span key={pill}>{plainCopy(pill, it)}</span>)}</div>
+            ) : (
+              <strong>{plainCopy(row.value, it)}</strong>
+            )}
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
-function BulletList({ items }: { items: string[] }) {
+function BulletList({ items, excluded, it }: { items: string[]; excluded?: boolean; it: boolean }) {
   if (!items.length) return null;
-  return <ul className="nsp-list">{items.map(item => <li key={item}><Line name="check" />{item}</li>)}</ul>;
+  return (
+    <ul className="xp-list">
+      {items.map((item) => (
+        <li key={item}>
+          {excluded ? <Line name="close" /> : <Line name="check" />}
+          <span>{plainCopy(item, it)}</span>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-function BodyCopy({ body }: { body: DetailBody }) {
+function BodyCopy({ body, it }: { body: DetailBody; it: boolean }) {
   return (
     <>
-      {body.lead ? <p data-anim className="nsp-summary">{body.lead}</p> : null}
-      {body.extra ? <p data-anim className="nsp-summary">{body.extra}</p> : null}
-      {body.mode ? <p data-anim className="nsp-summary"><strong>{body.modeLabel}</strong> {body.mode}</p> : null}
-      <FactList rows={body.facts} />
-      {body.other.length > 0 && (
-        <dl className="nsp-facts">
-          {body.other.map(row => <div data-anim key={row.label}><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
-        </dl>
-      )}
+      {body.lead ? <p className="xp-desc">{plainCopy(body.lead, it)}</p> : null}
+      {body.extra ? <p className="xp-desc">{plainCopy(body.extra, it)}</p> : null}
+      {body.mode ? <p className="xp-desc"><strong>{body.modeLabel ? `${plainCopy(body.modeLabel, it)} ` : ""}</strong>{plainCopy(body.mode, it)}</p> : null}
+      <FactList rows={body.facts} it={it} />
+      {body.other.length > 0 ? <FactList rows={body.other.map((row) => ({ icon: "check" as const, label: row.label, value: row.value }))} it={it} /> : null}
     </>
+  );
+}
+
+function ItineraryList({ steps, lang }: { steps: string[]; lang: "en" | "it" }) {
+  const it = lang === "it";
+  return (
+    <ol className="xp-timeline">
+      {steps.map((stepText, index) => {
+        const stop = itineraryStopView({ title: stepText }, index, lang);
+        const time = (stop.time || "").trim();
+        const raw = (stop.title || stepText).replace(/\s+/g, " ").trim();
+        const label = !time ? sentenceCase(stop.activity || activityLabel(stepText, lang)) : "";
+        const already = label && raw.toLowerCase().startsWith(label.toLowerCase());
+        const lead = label && !already ? label : "";
+        return (
+          <li key={`${index}-${stepText}`} className={time ? undefined : "no-when"}>
+            <span className="xp-when">{time ? plainCopy(time, it) : ""}</span>
+            <span className="xp-rail" aria-hidden="true"><span className="xp-dot" /></span>
+            <span className="xp-what">
+              {lead ? <strong>{plainCopy(lead, it)}. </strong> : null}
+              {plainCopy(raw, it)}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -327,99 +393,102 @@ function DetailPanel({ h, sheet, onClose, ghost }: { h: ExperienceCard; sheet?: 
   const active = tabs.some(([id]) => id === tab) ? tab : tabs[0]?.[0];
   const chosen = h.variants[variant] ?? h.variants[0];
   const lang = useSiteLang();
-  const basket = useBasket();
-  const ask = lang === "it" ? "Chiedi di questa" : "Ask about this";
-  const addBasket = lang === "it" ? "Aggiungi al carrello" : "Add to basket";
-  const addToBasket = () => {
-    if (!h.id || basket.some((line) => line.id === h.id)) return;
-    toggleBasket(h.id);
+  const it = lang === "it";
+  const ask = it ? "Chiedi di questa" : "Ask about this";
+  const availability = it ? "Vedi disponibilità" : "View availability";
+  const photoAlt = it ? `Foto di ${h.title}` : `${h.title} photo`;
+  const openAvailability = () => {
+    const id = h.id || h.title;
+    openAvailabilityPopup({
+      id,
+      title: h.title,
+      photo: slides[slide] || slides[0],
+      date: "",
+      people: 2,
+      maxGuests: h.id ? maxGuestsFor(h.id, lang) : 12,
+      basketOn: false,
+    });
   };
   return (
-    <aside ref={panelRef} className={`nsp${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
-      {onClose && (
-        <button type="button" className="nsp-close" onClick={onClose} aria-label={`Close details for ${h.title}`}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
-        </button>
-      )}
-      <div className="nsp-scroll">
-      <div className="nsp-top">
-        <div className="nsp-carousel">
-          {slides.length ? (
-            <button type="button" className="nsp-slide" onClick={() => setLightbox(slide)} aria-label={`Open photo ${slide + 1} of ${slides.length}`}>
-              {slides.map((src, i) => <img key={src + i} src={src} alt="Experience photo from North Sardinia" className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
-              {isStockPhoto(slides[slide]) ? <StockLabel /> : null}
-              {ghost && <img src={ghost} alt="Experience photo from North Sardinia" className="nsp-ghost" />}
-            </button>
-          ) : (
-            <p className="north-split-ph">{lang === "it" ? "Foto in arrivo" : "Photo coming soon"}</p>
-          )}
-          {n > 1 && <>
-            <button type="button" className="nsp-arrow prev" onClick={() => step(-1)} aria-label="Previous photo"><Line name="left" /></button>
-            <button type="button" className="nsp-arrow next" onClick={() => step(1)} aria-label="Next photo"><Line name="right" /></button>
-          </>}
-          {n > 0 && <span className="nsp-count" aria-live="polite">{slide + 1} / {n}</span>}
-        </div>
-        <div className="nsp-intro">
-          <h3 data-anim className="nsp-title">{h.title}</h3>
-          <p data-anim className="nsp-cat">{h.category}</p>
-          <BodyCopy body={h.body} />
-        </div>
-      </div>
-      {tabs.length > 0 && active && (
-        <>
-          <div data-anim className="nsp-tabs" role="tablist" aria-label="Experience details">
-            {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={active === id} className="nsp-tab" onClick={() => setTab(id)}>{label}</button>)}
+    <aside ref={panelRef} className={`xp-popup${sheet ? " is-sheet" : ""}`} aria-label={`${h.title} details`}>
+      <header className="xp-head">
+        {onClose ? (
+          <button type="button" className="xp-icon xp-back" onClick={onClose} aria-label={it ? "Indietro" : "Back"}>
+            <Line name="left" />
+          </button>
+        ) : <span />}
+        <img className="xp-logo" src="/sardinia-logo.webp" alt="Sardinia Discovery Travels" />
+        {onClose ? (
+          <button type="button" className="xp-icon xp-close" onClick={onClose} aria-label={it ? `Chiudi i dettagli di ${h.title}` : `Close details for ${h.title}`}>
+            <Line name="close" />
+          </button>
+        ) : <span />}
+      </header>
+      <div className="xp-scroll">
+        <div className="xp-top">
+          <div className="xp-gallery">
+            {slides.length ? (
+              <button type="button" className="xp-slide" onClick={() => setLightbox(slide)} aria-label={it ? `Apri foto ${slide + 1} di ${slides.length}` : `Open photo ${slide + 1} of ${slides.length}`}>
+                {slides.map((src, i) => <img key={src + i} src={src} alt={photoAlt} className={i === slide ? "is-on" : ""} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+                {isStockPhoto(slides[slide]) ? <StockLabel /> : null}
+                {ghost && <img src={ghost} alt="" className="xp-ghost" />}
+              </button>
+            ) : (
+              <p className="xp-ph">{it ? "Foto in arrivo" : "Photo coming soon"}</p>
+            )}
+            {slides.length > 1 && <>
+              <button type="button" className="xp-arrow prev" onClick={() => step(-1)} aria-label={it ? "Foto precedente" : "Previous photo"}><Line name="left" /></button>
+              <button type="button" className="xp-arrow next" onClick={() => step(1)} aria-label={it ? "Foto successiva" : "Next photo"}><Line name="right" /></button>
+            </>}
+            {slides.length > 0 && <span className="xp-count" aria-live="polite">{slide + 1} / {slides.length}</span>}
           </div>
-          <div className="nsp-mid">
-            <div data-anim className="nsp-tabbody" key={active}>
-              {active === "included" && <BulletList items={h.body.included} />}
-              {active === "excluded" && <BulletList items={h.body.notIncluded} />}
-              {active === "itinerary" && (
-                <ol className="nsp-timeline">
-                  {h.body.itinerary.map((stepText, index) => {
-                    const stop = itineraryStopView({ title: stepText }, index, lang === "it" ? "it" : "en");
-                    return <li key={stepText}><span className="t"><span className="t-desk">{stop.desktop}</span><span className="t-mob">{stop.mobile}</span></span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
-                  })}
-                </ol>
-              )}
-              {active === "options" && <BulletList items={h.body.options} />}
-              {active === "notes" && <BulletList items={h.body.notes} />}
-              {active === "gallery" && n > 0 && (
-                <div className="nsp-gallery">
-                  {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={`Open photo ${i + 1} of ${n}`}><img src={src} alt="Experience photo from North Sardinia" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
+          <div className="xp-sheet">
+            <div className="xp-info">
+              <h3 className="xp-title">{plainCopy(h.title, it)}</h3>
+              <p className="xp-cat">{plainCopy(h.category, it)}</p>
+              <BodyCopy body={h.body} it={it} />
+            </div>
+            {tabs.length > 0 && active && (
+              <>
+                <div className="xp-tabs" role="tablist" aria-label={it ? "Dettagli esperienza" : "Experience details"}>
+                  {tabs.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={active === id} className="xp-tab" onClick={() => setTab(id)}>{plainCopy(label, it)}</button>)}
                 </div>
-              )}
-            </div>
+                <div className="xp-panel" key={active}>
+                  {active === "included" && <BulletList items={h.body.included} it={it} />}
+                  {active === "excluded" && <BulletList items={h.body.notIncluded} excluded it={it} />}
+                  {active === "itinerary" && <ItineraryList steps={h.body.itinerary} lang={it ? "it" : "en"} />}
+                  {active === "options" && <BulletList items={h.body.options} it={it} />}
+                  {active === "notes" && <BulletList items={h.body.notes} it={it} />}
+                  {active === "gallery" && n > 0 && (
+                    <div className="xp-thumbs">
+                      {gallery.map((src, i) => <button type="button" key={src + i} onClick={() => setLightbox(i)} aria-label={it ? `Apri foto ${i + 1} di ${n}` : `Open photo ${i + 1} of ${n}`}><img src={src} alt="" loading="lazy" />{isStockPhoto(src) ? <StockLabel /> : null}</button>)}
+                    </div>
+                  )}
+                </div>
+              </>
+            )}
+            {h.variants.length > 0 && chosen && (
+              <div className="xp-variants">
+                {h.variants.length > 1 && (
+                  <div className="xp-tabs" role="tablist" aria-label={it ? "Varianti" : "Variants"}>
+                    {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="xp-tab" onClick={() => setVariant(i)}>{plainCopy(item.label, it)}</button>)}
+                  </div>
+                )}
+                <BodyCopy body={chosen.body} it={it} />
+                <BulletList items={chosen.body.included} it={it} />
+                <BulletList items={chosen.body.notIncluded} excluded it={it} />
+                {chosen.body.itinerary.length > 0 ? <ItineraryList steps={chosen.body.itinerary} lang={it ? "it" : "en"} /> : null}
+                <BulletList items={chosen.body.options} it={it} />
+                <BulletList items={chosen.body.notes} it={it} />
+              </div>
+            )}
           </div>
-        </>
-      )}
-      {h.variants.length > 0 && chosen && (
-        <div className="nsp-mid">
-          {h.variants.length > 1 && (
-            <div className="nsp-tabs" role="tablist" aria-label="Variants">
-              {h.variants.map((item, i) => <button key={item.label} type="button" role="tab" aria-selected={i === variant} className="nsp-tab" onClick={() => setVariant(i)}>{item.label}</button>)}
-            </div>
-          )}
-          <BodyCopy body={chosen.body} />
-          <BulletList items={chosen.body.included} />
-          <BulletList items={chosen.body.notIncluded} />
-          {chosen.body.itinerary.length > 0 && (
-            <ol className="nsp-timeline">
-              {chosen.body.itinerary.map((stepText, index) => {
-                const stop = itineraryStopView({ title: stepText }, index, lang === "it" ? "it" : "en");
-                return <li key={stepText}><span className="t"><span className="t-desk">{stop.desktop}</span><span className="t-mob">{stop.mobile}</span></span><span className="dot" /><div><strong>{stop.text}</strong></div></li>;
-              })}
-            </ol>
-          )}
-          <BulletList items={chosen.body.options} />
-          <BulletList items={chosen.body.notes} />
         </div>
-      )}
-      <div data-anim className="nsp-foot">
-        <a className="button-02" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}><span className="inner">{ask}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></a>
-        <button type="button" className="button-02 button-02--teal" onClick={addToBasket}><span className="inner">{addBasket}</span><span className="circle" aria-hidden="true"><span><UiArrow /></span></span></button>
       </div>
-      </div>
+      <footer className="xp-foot">
+        <a className="xp-cta xp-ask" href={`/contact?${new URLSearchParams({ experience: h.id || h.title, title: h.title })}`}>{ask}</a>
+        <button type="button" className="xp-cta xp-avail" onClick={openAvailability}>{availability}</button>
+      </footer>
       {lightbox !== null && slides.length > 0 && typeof document !== "undefined" && <Lightbox images={slides} index={lightbox} onClose={() => setLightbox(null)} onNav={nav} />}
     </aside>
   );

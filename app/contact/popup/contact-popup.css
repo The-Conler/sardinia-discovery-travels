@@ -87,7 +87,7 @@
 }
 .wl-ring[data-valid] { --accent: #11b6bb; --ring: var(--wl-border); --ring-w: 1px; }
 .wl-ring:focus-within, button.wl-ring:focus-visible, .wl-ring[data-valid]:focus-within { --ring: #11b6bb; --ring-w: 1px; --glow: transparent; }
-.wl-ring[data-invalid] { --accent: var(--wl-danger); --ring: var(--wl-danger); --ring-w: 2px; }
+.wl-ring[data-invalid] { --accent: rgba(248, 244, 238, .72); --ring: rgba(248, 244, 238, .72); --ring-w: 1px; }
 .wl-ring input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; color: inherit; caret-color: var(--site-color-accent); height: 100%; }
 .wl-ring input::placeholder, .wl-area textarea::placeholder { color: var(--wl-tertiary); }
 .wl-ring .wl-prefix { white-space: pre; }
@@ -125,6 +125,9 @@
 .wl-done { align-items: center; text-align: center; }
 .wl-done .wl-title { margin-top: 32px; }
 .wl-done p { max-width: 384px; font-size: 14px; line-height: 24px; color: var(--wl-tertiary); margin-top: 8px !important; }
+@media (min-width: 768px) {
+  .wl-done p.wl-first { max-width: 640px; }
+}
 .wl-done p.wl-first { margin-top: 16px !important; }
 .wl-done a { color: var(--wl-primary); text-decoration: none; }
 [data-contact-modal] .wl-done .wl-btn { margin-top: 48px; }
@@ -672,4 +675,29 @@ html[data-focus-source="key"] [data-contact-modal] :is(input:not([type="hidden"]
 @media (max-width: 767px) {
   [data-contact-modal] .cz-options.cz-channel { grid-template-columns: 1fr; width: 100%; }
   [data-contact-modal] .cz-channel .cz-opt.wl-btn { width: 100%; height: 44px; min-height: 44px; padding: 0 8px; font-size: 13px; white-space: nowrap; }
+}
+[data-contact-modal] .cz-options.cz-video {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: center;
+  gap: 8px; width: min(100%, 540px); margin: 8px auto 0;
+}
+[data-contact-modal] .cz-video .cz-video-btn {
+  position: relative; width: 100%; height: 48px; min-height: 48px; padding: 0 22px;
+  border: 1px solid transparent; border-radius: 9999px; box-shadow: none;
+  background: #f8f4ee; color: #121313; font-size: 15px; white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+}
+[data-contact-modal] .cz-video .cz-video-btn[aria-checked="true"] { border: 1.5px solid #11b6bb; }
+[data-contact-modal] .cz-video .cz-opt__check {
+  position: absolute; top: 50%; right: 12px; translate: 0 -50%;
+  width: 14px; height: 14px; opacity: 0;
+}
+[data-contact-modal] .cz-video .cz-video-btn[aria-checked="true"] .cz-opt__check { opacity: 1; }
+[data-contact-modal] .cz-method-id { display: flex; flex-direction: column; gap: 8px; width: min(100%, 540px); margin: 14px auto 0; text-align: left; }
+[data-contact-modal] .cz-method-id span { font-size: 14px; color: #b9b1a7; }
+[data-contact-modal] .cz-method-id .wl-ring { display: flex; align-items: center; min-height: 48px; padding: 0 16px; }
+[data-contact-modal] .cz-method-id input { width: 100%; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; }
+@media (max-width: 767px) {
+  [data-contact-modal] .cz-options.cz-video { grid-template-columns: 1fr; width: 100%; }
+  [data-contact-modal] .cz-video .cz-video-btn { width: 100%; height: 44px; min-height: 44px; font-size: 13px; }
+  [data-contact-modal] .cz-method-id { width: 100%; }
 }

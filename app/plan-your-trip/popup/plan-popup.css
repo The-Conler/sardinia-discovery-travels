@@ -125,6 +125,9 @@
 .wl-done { align-items: center; text-align: center; }
 .wl-done .wl-title { margin-top: 32px; }
 .wl-done p { max-width: 384px; font-size: 14px; line-height: 24px; color: var(--wl-tertiary); margin-top: 8px !important; }
+@media (min-width: 768px) {
+  .wl-done p.wl-first { max-width: 640px; }
+}
 .wl-done p.wl-first { margin-top: 16px !important; }
 .wl-done a { color: var(--wl-primary); text-decoration: none; }
 :is([data-plan-modal], [data-avail-modal]) .wl-done .wl-btn { margin-top: 48px; }

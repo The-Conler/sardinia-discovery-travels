@@ -235,11 +235,26 @@ export function experienceById(id: string, lang: SiteLang): BasketExperience | n
   return null;
 }
 
+function listedMax(text: string | undefined) {
+  const nums = (text || "").match(/\d+/g)?.map(Number).filter((n) => Number.isFinite(n) && n > 0) || [];
+  if (!nums.length) return null;
+  return Math.max(...nums);
+}
+
+/** Participants maximum from the experience data, or null when none is listed. */
+export function listedMaxGuests(id: string, lang: SiteLang) {
+  const tour = TOURS.find((item) => item.id === id);
+  if (tour) return listedMax(tour.facts.find((fact) => fact.icon === "users")?.label);
+  const item = experienceById(id, lang);
+  const users = item?.body.facts.find((fact) => fact.icon === "users" || /participant|partecipant|guest|grupp/i.test(fact.label));
+  return listedMax(users?.value || users?.label);
+}
+
 /** Real guest cap for a basket line. Off-road tours without a listed cap stay at 8, matching the detail page. */
 export function maxGuestsFor(id: string, lang: SiteLang) {
+  const listed = listedMaxGuests(id, lang);
+  if (listed) return listed;
   const tour = TOURS.find((item) => item.id === id);
   if (tour) return maxGuestsFrom(tour.facts.find((fact) => fact.icon === "users")?.label, 8);
-  const item = experienceById(id, lang);
-  const users = item?.body.facts.find((fact) => fact.icon === "users");
-  return maxGuestsFrom(users?.value || users?.label, 12);
+  return 12;
 }

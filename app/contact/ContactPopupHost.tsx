@@ -6,6 +6,7 @@ import { useSiteLang, useStoredLang } from "../siteLang";
 import { emptyData } from "./contactData";
 import { submitContactRequest } from "./submit";
 import { CONTACT_POPUP_OPEN, contactHref, openContactPopup } from "./open";
+import { listedMaxGuests } from "../basket/lookup";
 import "./popup/contact-popup.css";
 
 type ContactPlan = {
@@ -23,6 +24,8 @@ type ContactPlan = {
   date: string;
   time: string;
   method: string;
+  methodId: string;
+  maxGuests: number;
   privacy: boolean;
   language: string;
 };
@@ -38,10 +41,13 @@ function seedFromPage(): Partial<ContactPlan> {
   window.__sdtContactQuery = "";
   const slug = q.get("experience") || "";
   const title = q.get("title") || "";
+  const listed = slug ? listedMaxGuests(slug, "en") : null;
+  const maxGuests = listed || 40;
   return {
     askSlug: slug,
     askTitle: title || slug,
-    people: 2,
+    people: Math.min(2, maxGuests),
+    maxGuests,
   };
 }
 
@@ -58,7 +64,10 @@ function contactMessage(plan: ContactPlan) {
     plan.otherApp ? `Messaging app: ${plan.otherApp}` : "",
     plan.date ? `Appointment date: ${plan.date}` : "",
     plan.time ? `Appointment time: ${plan.time}` : "",
+    plan.phone.trim() ? `Phone: ${plan.phone.trim()}` : "",
+    plan.email.trim() ? `Email: ${plan.email.trim()}` : "",
     plan.method ? `Contact method: ${plan.method}` : "",
+    plan.methodId ? `Contact ID: ${plan.methodId}` : "",
   ].filter(Boolean);
   return lines.join("\n");
 }
@@ -74,7 +83,7 @@ async function sendContact(plan: ContactPlan) {
     message: contactMessage(plan),
     replyVia,
     quickPeople: plan.askSlug || plan.askTitle ? plan.people : 0,
-    quickDates: [plan.date, plan.time].filter(Boolean).join(" "),
+    quickDates: plan.date || "",
   });
 }
 
