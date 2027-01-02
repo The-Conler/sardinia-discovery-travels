@@ -44,18 +44,35 @@ for (const f of walk(out)) {
 // declared hex length, so a stale length closes the stream on detail pages.
 function fixFlightTextLengths(source, ext) {
   if (ext === ".html") {
-    return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)(\s*<\/script>\s*<script>\(\(self\[Symbol\.for\("vinext\.navigationRuntime"\)\][\s\S]*?\.rsc\.push\()("(?:\\.|[^"\\])*")\)/g, (full, lenLit, mid, textLit) => {
+    // A text chunk can continue across later pushes. Measure it on the joined
+    // flight stream; the next push alone is sometimes only the first slice.
+    const pushes = [...source.matchAll(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g)];
+    if (!pushes.length) return source;
+    let joined = "";
+    try {
+      joined = pushes.map((match) => JSON.parse(match[1])).join("");
+    } catch {
+      return source;
+    }
+    const lengths = new Map();
+    joined.replace(/(^|\n)([0-9a-f]+):T([0-9a-f]+),/g, (full, lead, id, hex, offset) => {
+      const start = offset + full.length;
+      const rest = joined.slice(start);
+      const next = rest.search(/\n(?:[0-9a-f]+:|:HL)/);
+      const text = next === -1 ? rest : rest.slice(0, next);
+      lengths.set(id, Buffer.byteLength(text, "utf8").toString(16));
+      return full;
+    });
+    return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g, (full, lenLit) => {
       let header;
-      let text;
       try {
         header = JSON.parse(lenLit);
-        text = JSON.parse(textLit);
       } catch {
         return full;
       }
       const match = /^([0-9a-f]+):T([0-9a-f]+),$/.exec(header);
-      if (!match) return full;
-      const next = `${match[1]}:T${Buffer.byteLength(text, "utf8").toString(16)},`;
+      if (!match || !lengths.has(match[1])) return full;
+      const next = `${match[1]}:T${lengths.get(match[1])},`;
       return full.replace(lenLit, JSON.stringify(next));
     });
   }
