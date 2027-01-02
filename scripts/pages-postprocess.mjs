@@ -27,7 +27,15 @@ for (const f of walk(out)) {
   if (![".html", ".rsc", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest"].includes(ext)) continue;
   let s = fs.readFileSync(f, "utf8");
   const o = s;
-  s = s.replace(re, `$1${BASE}/$2`);
+  const htmlLengths = ext === ".html" ? rewrittenHtmlFlightLengths(s) : null;
+  s = rewritePages(s, ext);
+  if (ext === ".html" && htmlLengths) s = applyHtmlFlightLengths(s, htmlLengths);
+  if (ext === ".rsc") s = fixFlightTextLengths(s, ext);
+  if (s !== o) { fs.writeFileSync(f, s); n++; }
+}
+
+function rewritePages(source, ext) {
+  let s = source.replace(re, `$1${BASE}/$2`);
   if (ext === ".html" || ext === ".rsc") s = s.replace(/href=(["'])\/\1/g, `href=$1${BASE}/$1`).replace(/"href":"\/"/g, `"href":"${BASE}/"`).replace(/\\"href\\":\\"\/\\"/g, `\\"href\\":\\"${BASE}/\\"`);
   s = s.replace(/href:(["`])\/\1/g, `href:$1${BASE}/$1`);
   // Vite's modulepreload base and srcset candidates (", /path 2x").
@@ -36,46 +44,55 @@ for (const f of walk(out)) {
   // Home-page hashes written as "/#section" otherwise resolve at the domain root and 404 on GitHub Pages.
   s = s.replace(/(["'`])\/#([A-Za-z0-9_-]+)/g, `$1${BASE}/#$2`);
   s = s.replaceAll("The specific message is omitted in production builds", "The specific message is hidden in production builds");
-  if (ext === ".html" || ext === ".rsc") s = fixFlightTextLengths(s, ext);
-  if (s !== o) { fs.writeFileSync(f, s); n++; }
+  return s;
+}
+
+function htmlPushes(source) {
+  return [...source.matchAll(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g)].map((match) => JSON.parse(match[1]));
+}
+
+function takeUtf8(source, charIndex, byteLength) {
+  return Buffer.from(source.slice(charIndex), "utf8").subarray(0, byteLength).toString("utf8");
+}
+
+function rewrittenHtmlFlightLengths(source) {
+  let pushes;
+  try {
+    pushes = htmlPushes(source);
+  } catch {
+    return null;
+  }
+  if (!pushes.length) return null;
+  const joined = pushes.join("");
+  const lengths = new Map();
+  const header = /(^|\n)([0-9a-f]+):T([0-9a-f]+),/g;
+  let match;
+  while ((match = header.exec(joined))) {
+    const payloadStart = match.index + match[0].length;
+    const payload = takeUtf8(joined, payloadStart, Number.parseInt(match[3], 16));
+    lengths.set(match[2], Buffer.byteLength(rewritePages(payload, "html"), "utf8").toString(16));
+    header.lastIndex = payloadStart + payload.length;
+  }
+  return lengths;
+}
+
+function applyHtmlFlightLengths(source, lengths) {
+  return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g, (full, lenLit) => {
+    let header;
+    try {
+      header = JSON.parse(lenLit);
+    } catch {
+      return full;
+    }
+    const match = /^([0-9a-f]+):T([0-9a-f]+),$/.exec(header);
+    if (!match || !lengths.has(match[1])) return full;
+    return full.replace(lenLit, JSON.stringify(`${match[1]}:T${lengths.get(match[1])},`));
+  });
 }
 
 // Path prefixes change the byte length of flight text chunks. React reads the
 // declared hex length, so a stale length closes the stream on detail pages.
 function fixFlightTextLengths(source, ext) {
-  if (ext === ".html") {
-    // A text chunk can continue across later pushes. Measure it on the joined
-    // flight stream; the next push alone is sometimes only the first slice.
-    const pushes = [...source.matchAll(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g)];
-    if (!pushes.length) return source;
-    let joined = "";
-    try {
-      joined = pushes.map((match) => JSON.parse(match[1])).join("");
-    } catch {
-      return source;
-    }
-    const lengths = new Map();
-    joined.replace(/(^|\n)([0-9a-f]+):T([0-9a-f]+),/g, (full, lead, id, hex, offset) => {
-      const start = offset + full.length;
-      const rest = joined.slice(start);
-      const next = rest.search(/\n(?:[0-9a-f]+:|:HL)/);
-      const text = next === -1 ? rest : rest.slice(0, next);
-      lengths.set(id, Buffer.byteLength(text, "utf8").toString(16));
-      return full;
-    });
-    return source.replace(/\.rsc\.push\(("(?:\\.|[^"\\])*")\)/g, (full, lenLit) => {
-      let header;
-      try {
-        header = JSON.parse(lenLit);
-      } catch {
-        return full;
-      }
-      const match = /^([0-9a-f]+):T([0-9a-f]+),$/.exec(header);
-      if (!match || !lengths.has(match[1])) return full;
-      const next = `${match[1]}:T${lengths.get(match[1])},`;
-      return full.replace(lenLit, JSON.stringify(next));
-    });
-  }
   return source.replace(/(^|\n)([0-9a-f]+):T([0-9a-f]+),/g, (full, lead, id, hex, offset) => {
     const start = offset + full.length;
     const rest = source.slice(start);
