@@ -1,7 +1,10 @@
 /* Footer 2. Lengths are rendered pixels: this block is not site-zoomed. */
 [data-footer-2] {
-  /* The photo paints the whole footer, including any sliver past the scene, so the page background never shows under it. */
-  background: #1f1d1c url("/footer/closing-coast.webp") center / cover no-repeat;
+  /* Seam colour is set from the painted surface directly above this band. */
+  --footer-fade-from: #1f1d1c;
+  --footer-fade-to: #1f1d1c;
+  background-color: var(--footer-fade-to);
+  background-image: none;
   /* Overlap the section above so ScrollSmoother and parallax never open a hairline. */
   margin-top: -4px;
   --ease-out-quad: cubic-bezier(.25, .46, .45, .94);
@@ -26,7 +29,8 @@
   position: relative;
   z-index: 1;
   overflow-x: clip;
-  overflow-y: clip;
+  /* Visible vertically so the seam cap can cover the parallax film's 1px leak above the band. */
+  overflow-y: visible;
   color: #fff;
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -79,23 +83,46 @@
   background: transparent;
   pointer-events: none;
 }
+[data-footer-2] .scene::before,
 [data-footer-2] .scene::after {
   content: "";
   position: absolute;
-  top: 0;
   left: 0;
   right: 0;
   z-index: 2;
-  height: clamp(200px, 32vh, 280px);
+  height: 220px;
   pointer-events: none;
-  background: linear-gradient(180deg, #121313 0%, rgba(18, 19, 19, 0.94) 14%, rgba(18, 19, 19, 0.72) 36%, rgba(18, 19, 19, 0.38) 62%, rgba(18, 19, 19, 0.12) 82%, rgba(18, 19, 19, 0) 100%);
+}
+[data-footer-2] .scene::after {
+  top: 0;
+  background: linear-gradient(
+    180deg,
+    var(--footer-fade-from) 0%,
+    var(--footer-fade-from) 14%,
+    color-mix(in srgb, var(--footer-fade-from) 78%, transparent) 38%,
+    color-mix(in srgb, var(--footer-fade-from) 42%, transparent) 64%,
+    color-mix(in srgb, var(--footer-fade-from) 12%, transparent) 84%,
+    transparent 100%
+  );
+}
+[data-footer-2] .scene::before {
+  bottom: 0;
+  background: linear-gradient(
+    0deg,
+    var(--footer-fade-to) 0%,
+    var(--footer-fade-to) 14%,
+    color-mix(in srgb, var(--footer-fade-to) 78%, transparent) 38%,
+    color-mix(in srgb, var(--footer-fade-to) 42%, transparent) 64%,
+    color-mix(in srgb, var(--footer-fade-to) 12%, transparent) 84%,
+    transparent 100%
+  );
 }
 [data-footer-2] .dim { z-index: 2; opacity: 0; }
 [data-footer-2] .callout {
   position: absolute;
   inset: 0;
   min-height: 100%;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -316,7 +343,19 @@
   [data-footer-2] .mark img { height: 46px; }
   [data-footer-2] .lead .value { margin-top: 6px; }
 }
-[data-footer-2].site-footer { overflow: clip; }
+[data-footer-2].site-footer { overflow-x: clip; overflow-y: visible; }
+/* The transformed coastline film can paint one row past the scene clip. This cap is the seam colour and sits on that row. */
+[data-footer-2]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -4px;
+  z-index: 6;
+  height: 8px;
+  background: var(--footer-fade-from);
+  pointer-events: none;
+}
 @media (max-width: 768px), (pointer: coarse) {
   /* One cover photo on the footer, including the space under the links and any bar padding. */
   [data-footer-2] .scene { background: transparent; }

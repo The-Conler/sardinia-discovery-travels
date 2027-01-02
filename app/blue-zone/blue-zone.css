@@ -728,7 +728,9 @@
 }
 /* The footer photo meets this closing photo, not the page background.
    A second dark fade on the footer would leave a black band between them. */
-body:has(.bz-close) [data-footer-2] .scene::after {
+body:has(.bz-close) [data-footer-2] .scene::after,
+body:has(.bz-close) [data-footer-2] .scene::before,
+body:has(.bz-close) [data-footer-2]::before {
   height: 0;
   background: none;
 }
