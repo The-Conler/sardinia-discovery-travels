@@ -91,8 +91,8 @@ export function AvailabilityHost() {
           meta: face?.meta || [],
           people: Math.min(detail.maxGuests, Math.max(1, detail.people || 1)),
           perPerson,
-          exclusive: Boolean(detail.exclusive),
-          basketChoice: detail.basketOn ? "on" : "",
+          exclusive: false,
+          basketChoice: "",
           contact: { name: "", email: "", phone: "", country: "", channel: "", notes: "", privacy: false },
         },
       });

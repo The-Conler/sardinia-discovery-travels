@@ -149,6 +149,7 @@
     const timers = new Set(), later = (f, ms) => { const id = setTimeout(() => { timers.delete(id); f(); }, ms); timers.add(id); return id; };
     let state = JSON.parse(JSON.stringify(opts.seed || {}));
     if (!state.contact) state.contact = { name: '', email: '', phone: '', country: '', channel: '', notes: '', privacy: false };
+    if (state.maxGuests && Number(state.people) > Number(state.maxGuests)) state.people = Number(state.maxGuests);
     let index = 0, busy = false, screen = null, reachedId = null, closing = 0, sentSummary = '';
 
     function spring(stiffness, damping) {
@@ -249,9 +250,8 @@
       }
       add({ id: 'name', kind: 'text', group: mode === 'basket' ? 1 : 2, field: 'name', title: t.nameTitle, placeholder: t.namePh, autocomplete: 'name', validate: v => v.trim() ? null : t.need });
       add({ id: 'email', kind: 'text', group: mode === 'basket' ? 1 : 2, field: 'email', type: 'email', title: t.emailTitle, placeholder: t.emailPh, autocomplete: 'email', validate: v => !v.trim() ? t.need : (hasEmail(v) ? null : t.needEmail) });
-      add({ id: 'phone', kind: 'text', group: mode === 'basket' ? 1 : 2, field: 'phone', type: 'tel', title: t.phoneTitle, placeholder: t.phonePh, autocomplete: 'tel', optional: true, validate: v => {
-        if (!String(v || '').trim()) return null;
-        const d = String(v).replace(/\D/g, '');
+      add({ id: 'phone', kind: 'text', group: mode === 'basket' ? 1 : 2, field: 'phone', type: 'tel', title: t.phoneTitle, placeholder: t.phonePh, autocomplete: 'tel', validate: v => {
+        const d = String(v || '').replace(/\D/g, '');
         return d.length >= 6 && d.length <= 15 ? null : t.needPhone;
       } });
       add({ id: 'country', kind: 'text', group: mode === 'basket' ? 1 : 2, field: 'country', title: t.countryTitle, placeholder: t.countryPh, autocomplete: 'country-name', optional: true });
@@ -281,8 +281,8 @@
       if (s.kind === 'single') {
         if (s.key === 'privacyChoice') return state.contact.privacy ? 'yes' : '';
         if (s.key === 'channel') return state.contact.channel || '';
-        if (s.key === 'exclusiveChoice') return state.exclusive ? 'private' : 'shared';
-        if (s.key === 'basketChoice') return state.basketChoice || (state.basketOn ? 'on' : '');
+        if (s.key === 'exclusiveChoice') return state._exclusiveSet ? (state.exclusive ? 'private' : 'shared') : '';
+        if (s.key === 'basketChoice') return state.basketChoice || '';
         if (s.extraId) {
           const line = lineAt(s.lineId);
           return (line && line.answers && line.answers[s.extraId]) || '';
@@ -615,6 +615,10 @@
       const holder = el.querySelector('[data-action-arrow]');
       if (!holder) return;
       const ok = stepValid(s), had = Boolean(holder.firstChild);
+      if (s.kind === 'single') {
+        if (had) holder.innerHTML = '';
+        return;
+      }
       if (s.kind === 'consent') {
         if (!had) {
           holder.innerHTML = arrowBtn;
@@ -720,7 +724,7 @@
           const v = btn.dataset.value;
           if (s.key === 'privacyChoice') state.contact.privacy = v === 'yes';
           else if (s.key === 'channel') state.contact.channel = v;
-          else if (s.key === 'exclusiveChoice') state.exclusive = v === 'private';
+          else if (s.key === 'exclusiveChoice') { state.exclusive = v === 'private'; state._exclusiveSet = true; }
           else if (s.key === 'basketChoice') { state.basketChoice = v; state.basketOn = v === 'on'; }
           else if (s.extraId) {
             const line = lineAt(s.lineId);
@@ -728,6 +732,7 @@
           } else state[s.key] = v;
           el.querySelectorAll('.cz-opt').forEach(b => b.setAttribute('aria-checked', String(b.dataset.value === v)));
           changed();
+          later(() => advance(), 250);
         });
       }
       if (s.kind === 'calendar' || s.kind === 'when') {

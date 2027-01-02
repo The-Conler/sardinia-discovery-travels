@@ -95,6 +95,15 @@
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'Summary PDF',
       need: 'Complete this step to continue.',
       needEmail: 'This email does not look complete.',
+      needPhone: 'This number does not look complete.',
+      meetId: 'Google email address',
+      teamsId: 'Teams or Microsoft email',
+      zoomId: 'Email or Zoom ID',
+      faceId: 'Phone number or Apple ID email',
+      needMeet: 'Enter the Google email address for Meet.',
+      needTeams: 'Enter the Teams or Microsoft email.',
+      needZoom: 'Enter an email or Zoom ID.',
+      needFace: 'Enter a phone number or Apple ID email.',
     },
     it: {
       groups: ['Richiesta', 'Appuntamento', 'Risposta', 'Fatto'],
@@ -131,6 +140,15 @@
       doneSub: 'La leggiamo e ti rispondiamo. Puoi anche scriverci subito.',
       wa: 'WhatsApp', emailBtn: 'Email', pdf: 'PDF riepilogo',
       need: 'Completa questo passaggio per continuare.',
+      needPhone: 'Questo numero non sembra completo.',
+      meetId: 'Indirizzo email Google',
+      teamsId: 'Email Teams o Microsoft',
+      zoomId: 'Email o ID Zoom',
+      faceId: 'Numero di telefono o email Apple ID',
+      needMeet: 'Inserisci l\'indirizzo email Google per Meet.',
+      needTeams: 'Inserisci l\'email Teams o Microsoft.',
+      needZoom: 'Inserisci un\'email o un ID Zoom.',
+      needFace: 'Inserisci un numero di telefono o un\'email Apple ID.',
       needEmail: 'Questo indirizzo non sembra completo.',
     },
   };
@@ -140,7 +158,7 @@
       askSlug: '', askTitle: '', people: 2, transfer: '',
       phone: '', email: '', message: '', fileName: '',
       whatsapp: '', rather: '', otherApp: '',
-      date: '', time: '', method: '', privacy: false, language: '',
+      date: '', time: '', method: '', methodId: '', maxGuests: 40, privacy: false, language: '',
     };
   }
 
@@ -199,6 +217,16 @@
     const make = html => { const tpl = document.createElement('template'); tpl.innerHTML = html.trim(); return tpl.content.firstChild; };
     const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const hasEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+    const hasPhone = v => { const d = String(v || '').replace(/\D/g, ''); return d.length >= 6 && d.length <= 15; };
+    const videoMethod = v => v === 'meet' || v === 'teams' || v === 'zoom' || v === 'facetime';
+    function methodIdOk(method, value) {
+      const v = String(value || '').trim();
+      if (!v) return false;
+      if (method === 'meet' || method === 'teams') return hasEmail(v);
+      if (method === 'zoom') return hasEmail(v) || /^\d[\d\s-]{5,}$/.test(v);
+      if (method === 'facetime') return hasEmail(v) || hasPhone(v);
+      return true;
+    }
     const labelOf = (list, id) => { const item = list.find(x => x.id === id); return item ? item[lang] : id; };
     const optsOf = (list, icon) => list.map(x => ({ value: x.id, label: x[lang], icon: OPTION_ICON[x.id] || icon || '' }));
 
@@ -228,14 +256,16 @@
       const S = [];
       const add = s => S.push(s);
       if (plan.askSlug || plan.askTitle) {
-        add({ id: 'people', kind: 'slider', group: 0, key: 'people', min: 1, max: 40, step: 1, title: t.peopleTitle, sub: plan.askTitle || '' });
-        add({ id: 'transfer', kind: 'single', group: 0, key: 'transfer', layout: 'pills', optional: true, title: t.transferTitle, options: () => [
+        const peopleMax = Math.max(1, Number(plan.maxGuests) || 40);
+        if (Number(plan.people) > peopleMax) plan.people = peopleMax;
+        add({ id: 'people', kind: 'slider', group: 0, key: 'people', min: 1, max: peopleMax, step: 1, title: t.peopleTitle, sub: plan.askTitle || '' });
+        add({ id: 'transfer', kind: 'single', group: 0, key: 'transfer', layout: 'pills', title: t.transferTitle, options: () => [
           { value: 'yes', label: t.yes }, { value: 'no', label: t.no },
         ] });
       }
-      add({ id: 'phone', kind: 'text', group: 0, field: 'phone', type: 'tel', optional: true, title: t.phoneTitle, placeholder: t.phonePh, autocomplete: 'tel' });
-      add({ id: 'email', kind: 'text', group: 0, field: 'email', type: 'email', optional: true, title: t.emailTitle, placeholder: t.emailPh, autocomplete: 'email', validate: v => !v.trim() || hasEmail(v) ? null : t.needEmail });
-      add({ id: 'message', kind: 'textarea', group: 0, field: 'message', optional: true, title: t.messageTitle, placeholder: t.messagePh });
+      add({ id: 'phone', kind: 'text', group: 0, field: 'phone', type: 'tel', title: t.phoneTitle, placeholder: t.phonePh, autocomplete: 'tel', validate: v => hasPhone(v) ? null : t.needPhone });
+      add({ id: 'email', kind: 'text', group: 0, field: 'email', type: 'email', title: t.emailTitle, placeholder: t.emailPh, autocomplete: 'email', validate: v => hasEmail(v) ? null : t.needEmail });
+      add({ id: 'message', kind: 'textarea', group: 0, field: 'message', title: t.messageTitle, placeholder: t.messagePh });
       add({ id: 'whatsapp', kind: 'single', group: 0, key: 'whatsapp', layout: 'pills', optional: true, title: t.whatsappTitle, options: () => [
         { value: 'yes', label: t.yes }, { value: 'no', label: t.no },
       ] });
@@ -247,7 +277,7 @@
         if (plan.rather === 'other') add({ id: 'otherApp', kind: 'text', group: 0, field: 'otherApp', optional: true, title: t.whichAppTitle });
       }
       add({ id: 'date', kind: 'book', group: 1, optional: true, title: t.dateTitle });
-      if (plan.date) add({ id: 'time', kind: 'slots', group: 1, optional: true, title: t.timeTitle });
+      if (plan.date && !(plan.askSlug || plan.askTitle)) add({ id: 'time', kind: 'slots', group: 1, optional: true, title: t.timeTitle });
       add({ id: 'method', kind: 'single', group: 2, key: 'method', layout: 'cards', optional: true, title: t.methodTitle, options: () => [
         { value: 'phone', label: t.phoneCall, icon: 'phone' },
         { value: 'whatsapp', label: t.whatsappOpt, icon: 'whatsapp' },
@@ -285,7 +315,10 @@
     }
     function stepValid(s) {
       if (!s) return true;
-      if (s.kind === 'single') return s.optional || Boolean(valueOf(s));
+      if (s.kind === 'single') {
+        if (s.id === 'method' && videoMethod(plan.method)) return methodIdOk(plan.method, plan.methodId);
+        return s.optional || Boolean(valueOf(s));
+      }
       if (s.kind === 'multi') {
         if (s.id === 'areas' && !hasInterest()) return false;
         if (s.optional) return true;
@@ -376,12 +409,16 @@
       if (s.id === 'method') {
         const channels = s.options().filter(x => x.value === 'email' || x.value === 'phone' || x.value === 'whatsapp');
         const rest = s.options().filter(x => x.value !== 'email' && x.value !== 'phone' && x.value !== 'whatsapp');
+        const idLabel = plan.method === 'meet' ? t.meetId : plan.method === 'teams' ? t.teamsId : plan.method === 'zoom' ? t.zoomId : plan.method === 'facetime' ? t.faceId : '';
+        const idField = videoMethod(plan.method)
+          ? '<label class="cz-method-id"><span>' + esc(idLabel) + '</span><span class="wl-ring"><input data-method-id type="' + (plan.method === 'facetime' ? 'text' : 'text') + '" value="' + esc(plan.methodId || '') + '" aria-label="' + esc(idLabel) + '"></span></label>'
+          : '';
         return channelHTML({ options: () => channels }, selected) +
-          '<div class="cz-options" role="radiogroup">' + rest.map(x =>
-          '<button type="button" class="cz-opt" data-value="' + esc(x.value) + '" aria-checked="' + selected(x.value) + '">' +
-          (x.icon && ICO[x.icon] ? '<span class="cz-opt__ico">' + ICO[x.icon] + '</span>' : '') +
-          '<span class="cz-opt__txt"><b>' + esc(x.label) + '</b></span>' +
-          '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>';
+          '<div class="cz-options cz-video" role="radiogroup">' + rest.map(x =>
+          '<button type="button" class="cz-opt wl-btn cz-video-btn cz-video-' + esc(x.value) + '" data-value="' + esc(x.value) + '" role="radio" aria-checked="' + selected(x.value) + '">' +
+          '<span class="cz-opt__ico">' + videoIcon(x.value) + '</span>' +
+          '<span>' + esc(x.label) + '</span>' +
+          '<span class="cz-opt__check" aria-hidden="true">' + ICO.check + '</span></button>').join('') + '</div>' + idField;
       }
       const cls = ['cz-options', layout === 'pills' ? 'cz-pills' : '', layout === 'photos' ? 'cz-photos' : '', layout !== 'pills' && layout !== 'photos' && s.cols ? 'cz-cols-' + s.cols : ''].join(' ');
       return '<div class="' + cls + '" role="' + (multi ? 'group' : 'radiogroup') + '">' + s.options().map(x =>
@@ -569,6 +606,12 @@
     }
 
     const PHONE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2Z"/></svg>';
+    function videoIcon(value) {
+      if (value === 'meet') return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#00832d" d="M3 7.5A2.5 2.5 0 0 1 5.5 5H14v14H5.5A2.5 2.5 0 0 1 3 16.5z"/><path fill="#0066da" d="M14 8.2 20.2 5v14L14 15.8z"/><path fill="#e94235" d="M14 5h1.2L20.2 5 14 8.2z"/><path fill="#2684fc" d="M14 15.8 20.2 19H15.2L14 19z"/><path fill="#00ac47" d="M3 7.5h3.2V5H5.5A2.5 2.5 0 0 0 3 7.5z"/><path fill="#ffba00" d="M3 16.5A2.5 2.5 0 0 0 5.5 19H6.2v-2.5H3z"/></svg>';
+      if (value === 'teams') return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2" fill="#5059c9"/><circle cx="16.5" cy="8" r="2.4" fill="#7b83eb"/><path fill="#7b83eb" d="M14.2 12.2h5.2A2.6 2.6 0 0 1 22 14.8V18h-7.8z"/><path fill="#fff" d="M6.2 9.2h5.2v1.3H9.4V16H8.1v-5.5H6.2z"/></svg>';
+      if (value === 'zoom') return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#2d8cff"/><path fill="#fff" d="M6 9.2h7.2v5.6H6z"/><path fill="#fff" d="M14.2 10.4 18 8.6v6.8l-3.8-1.8z"/></svg>';
+      return '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#34c759"/><path fill="#fff" d="M6.2 9h7.1v6H6.2z"/><path fill="#fff" d="M14.2 10.3 18.2 8.4v7.2l-4-1.9z"/></svg>';
+    }
     function channelHTML(s, selected) {
       return '<div class="cz-options cz-channel" role="radiogroup">' + s.options().map(x => {
         const tone = x.value === 'whatsapp' ? 'wl-btn--whatsapp' : 'wl-btn--email';
@@ -674,6 +717,10 @@
       const holder = el.querySelector('[data-action-arrow]');
       if (!holder) return;
       const ok = stepValid(s), had = Boolean(holder.firstChild);
+      if (s.kind === 'single' && !(s.id === 'method' && videoMethod(plan.method))) {
+        if (had) holder.innerHTML = '';
+        return;
+      }
       if (ok && !had) {
         holder.innerHTML = arrowBtn;
         const b = holder.firstChild;
@@ -778,7 +825,15 @@
         if (note) { note.textContent = msg; note.classList.add('wl-error'); enter(note, { wait: .1 }); }
       };
       const clearErr = () => { if (row) row.removeAttribute('data-invalid'); if (note && note.classList.contains('wl-error')) { note.classList.remove('wl-error'); note.textContent = ''; } };
-      el.wlValidate = () => { if (stepValid(s)) return true; fail(t.need); return false; };
+      el.wlValidate = () => {
+        if (stepValid(s)) return true;
+        if (s.id === 'method' && videoMethod(plan.method)) {
+          fail(plan.method === 'meet' ? t.needMeet : plan.method === 'teams' ? t.needTeams : plan.method === 'zoom' ? t.needZoom : t.needFace);
+          q('[data-method-id]')?.closest('.wl-ring')?.setAttribute('data-invalid', '');
+          return false;
+        }
+        fail(t.need); return false;
+      };
       const changed = () => { clearErr(); syncActionArrow(el, s); chrome(); };
 
       if (s.kind === 'consent') {
@@ -790,6 +845,7 @@
         el.querySelectorAll('.cz-opt').forEach(btn => btn.onclick = () => {
           if (btn.disabled) return;
           const v = btn.dataset.value, multi = s.kind === 'multi';
+          const prevMethod = plan.method;
           if (multi) {
             const list = (plan[s.key] || []).slice();
             const i = list.indexOf(v);
@@ -798,7 +854,8 @@
             else if (s.key === 'areas') plan.areas = list.filter(x => x !== 'none');
             else plan[s.key] = list;
           } else if (s.key === 'blueChoice') { plan.blueZone = v === 'yes'; plan._blueSet = true; }
-          else plan[s.key] = plan[s.key] === v ? '' : v;
+          else plan[s.key] = v;
+          if (s.key === 'method' && prevMethod !== v) plan.methodId = '';
           if (s.key === 'rather') plan.method = v;
           if (s.key === 'whatsapp' && v === 'yes' && (plan.rather === 'other' || plan.method === 'other')) { plan.rather = ''; if (plan.method === 'other') plan.method = ''; }
           if (s.key === 'kind') { plan.arrival = ''; plan.departure = ''; plan.preferred = ''; plan.month = ''; plan.flex = ''; plan.flexWindow = ''; plan.nights = ''; plan._calY = null; }
@@ -818,6 +875,10 @@
             b.setAttribute(multi ? 'aria-pressed' : 'aria-checked', String(on));
           });
           changed(); saveDraft();
+          if (!multi) {
+            if (s.id === 'method' && videoMethod(v)) { render(); return; }
+            later(() => advance(), 250);
+          }
         });
       }
       if (s.kind === 'slider' || s.kind === 'budget') {
@@ -941,6 +1002,12 @@
           changed(); saveDraft();
         });
       }
+      const methodId = q('[data-method-id]');
+      if (methodId) methodId.addEventListener('input', () => {
+        plan.methodId = methodId.value;
+        methodId.closest('.wl-ring')?.removeAttribute('data-invalid');
+        changed(); saveDraft();
+      });
       const skip = q('[data-skip]');
       if (skip) skip.onclick = () => {
         if (s.id === 'date') { plan.date = ''; plan.time = ''; }
