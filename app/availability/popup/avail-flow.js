@@ -470,15 +470,18 @@
         '<label class="cz-check"><input type="checkbox" data-privacy required' + (state.contact.privacy ? ' checked' : '') + '><span>' + esc(t.privacyBefore) + link + esc(t.privacyAfter) + ' *</span></label>' +
         '</div>';
     }
-    const BASKET_PAGE = 6;
+    function basketPageSize() {
+      return window.matchMedia('(max-width: 767px)').matches ? 3 : 6;
+    }
     function listHTML() {
       const lines = state.lines || [];
-      const pages = Math.max(1, Math.ceil(lines.length / BASKET_PAGE));
+      const pageSize = basketPageSize();
+      const pages = Math.max(1, Math.ceil(lines.length / pageSize));
       const page = Math.min(Math.max(0, Number(state._basketPage) || 0), pages - 1);
       state._basketPage = page;
       const cards = lines.map((line, i) => {
         const html = cardHTML(line, true);
-        return Math.floor(i / BASKET_PAGE) === page ? html : html.replace('<article ', '<article hidden ');
+        return Math.floor(i / pageSize) === page ? html : html.replace('<article ', '<article hidden ');
       }).join('');
       const pager = pages < 2 ? '' : '<div class="basket-pager">' +
         '<button type="button" class="wl-btn wl-icon" data-basket-prev aria-label="' + esc(t.prevPage) + '"' + (page === 0 ? ' disabled' : '') + '><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6 9 12l5.5 6"/></svg></button>' +
@@ -833,7 +836,7 @@
       const skip = q('[data-skip]');
       if (skip) skip.onclick = () => advance();
       if (s.kind === 'list') {
-        const pages = Math.max(1, Math.ceil((state.lines || []).length / BASKET_PAGE));
+        const pages = Math.max(1, Math.ceil((state.lines || []).length / basketPageSize()));
         const goPage = next => { state._basketPage = Math.min(Math.max(0, next), pages - 1); render(); };
         const prev = q('[data-basket-prev]');
         const next = q('[data-basket-next]');

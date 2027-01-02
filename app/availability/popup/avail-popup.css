@@ -170,29 +170,41 @@
   [data-avail-modal] .cz-lines { gap: 6px; }
   [data-avail-modal] .cz-lines .xp-card-mini,
   [data-avail-modal] .cz-lines.is-roomy .xp-card-mini {
-    height: 72px;
-    min-height: 72px;
+    height: auto;
+    min-height: 88px;
     grid-template-columns: 64px minmax(0, 1fr);
+    overflow: hidden;
   }
   [data-avail-modal] .cz-lines .xp-card-mini .xp-card-photo {
     position: relative;
     inset: auto;
     width: 64px;
-    height: 72px;
+    height: auto;
+    align-self: stretch;
   }
-  [data-avail-modal] .cz-lines .xp-card-body { padding: 6px 8px; justify-content: center; gap: 4px; }
+  [data-avail-modal] .cz-lines .xp-card-body { padding: 8px; justify-content: center; gap: 6px; }
   [data-avail-modal] .cz-lines .basket-title-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     margin-bottom: 0;
     gap: 4px 6px;
-    align-items: center;
+    align-items: start;
   }
-  [data-avail-modal] .cz-lines .xp-card-body h3 { grid-column: 1; -webkit-line-clamp: 1; }
+  [data-avail-modal] .cz-lines .xp-card-body h3 {
+    grid-column: 1;
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    white-space: normal;
+  }
   [data-avail-modal] .cz-lines .basket-remove { grid-column: 2; grid-row: 1; }
   [data-avail-modal] .cz-lines .basket-title-row .xp-card-badge { display: none; }
-  [data-avail-modal] .cz-lines .xp-card-meta { flex-wrap: nowrap; }
-  [data-avail-modal] .cz-lines .xp-card-meta span { padding: 2px 7px; }
+  [data-avail-modal] .cz-lines .xp-card-meta { flex-wrap: wrap; }
+  [data-avail-modal] .cz-lines .xp-card-meta span {
+    padding: 2px 7px;
+    max-width: 100%;
+    white-space: normal;
+  }
   [data-avail-modal] .basket-pager { margin-top: 8px; }
   [data-avail-modal] .cz-xp .xp-card-mini {
     display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto 1fr;
