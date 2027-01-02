@@ -1,4 +1,4 @@
-/* Experience details pop-up. Desktop A3 from 768px, mobile A below that. */
+/* Experience details pop-up. Desktop A2 from 768px, mobile A below that. */
 .dest-modal {
   z-index: 70;
   padding: 28px;
@@ -78,7 +78,7 @@ html[data-theme="light"] .dest-modal-dialog {
 }
 .xp-sheet { display: contents; }
 .xp-below {
-  grid-column: 1 / -1;
+  grid-column: 1;
   min-width: 0;
 }
 .xp-gallery {
@@ -218,7 +218,7 @@ html[data-theme="light"] .dest-modal-dialog {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 20px 0 12px;
+  margin: 16px 0 12px;
 }
 .xp-tab {
   min-height: 40px;
@@ -245,21 +245,24 @@ html[data-theme="light"] .dest-modal-dialog {
 }
 .xp-timeline li {
   display: grid;
-  grid-template-columns: 72px 22px minmax(0, 1fr);
-  column-gap: 14px;
+  grid-template-columns: 9px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 15px;
   align-items: start;
-  min-height: 46px;
+  min-height: 0;
 }
 .xp-when {
-  font-size: 13px;
-  line-height: 21px;
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 12px;
+  line-height: 18px;
   font-weight: 500;
   color: #11b6bb;
   text-align: left;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
 }
 .xp-rail {
+  grid-column: 1;
+  grid-row: 1 / span 2;
   position: relative;
   align-self: stretch;
   display: flex;
@@ -286,13 +289,17 @@ html[data-theme="light"] .dest-modal-dialog {
   box-shadow: 0 0 0 4px #1b1c1c;
 }
 .xp-what {
+  grid-column: 2;
+  grid-row: 2;
   font-size: 15px;
   line-height: 21px;
   color: #f8f4ee;
   font-weight: 400;
-  padding-bottom: 22px;
+  padding-bottom: 8px;
 }
-.xp-what strong { font-weight: 600; color: #f8f4ee; }
+.xp-what strong { display: none; }
+.xp-timeline li.no-when:not(.has-label) .xp-when { display: none; }
+.xp-timeline li.no-when:not(.has-label) .xp-what { grid-row: 1 / span 2; }
 .xp-timeline li:last-child .xp-what { padding-bottom: 0; }
 .xp-list {
   list-style: none;
@@ -343,7 +350,7 @@ html[data-theme="light"] .dest-modal-dialog {
   display: flex;
   gap: 12px;
   flex: none;
-  padding-top: 18px;
+  padding-top: 14px;
 }
 .xp-cta {
   height: 48px;
@@ -479,12 +486,14 @@ html[data-theme="light"] .dest-modal-dialog {
   }
   .xp-timeline li {
     grid-template-columns: 22px minmax(0, 1fr);
+    grid-template-rows: none;
     column-gap: 12px;
     min-height: 0;
   }
   .xp-when {
     grid-column: 2;
     grid-row: 1;
+    font-size: 13px;
     line-height: 18px;
   }
   .xp-rail { grid-column: 1; grid-row: 1 / span 2; }
@@ -493,6 +502,7 @@ html[data-theme="light"] .dest-modal-dialog {
     grid-row: 2;
     padding-bottom: 18px;
   }
+  .xp-what strong { display: inline; font-weight: 600; color: #f8f4ee; }
   .xp-timeline li.no-when .xp-when { display: none; }
   .xp-timeline li.no-when .xp-rail { grid-row: 1; }
   .xp-timeline li.no-when .xp-what { grid-row: 1; }
